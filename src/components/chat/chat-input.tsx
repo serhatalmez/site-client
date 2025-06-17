@@ -7,7 +7,9 @@ import {
   useRef,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
+import { useAppStore } from "@/features/app/store";
 import { sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
@@ -16,6 +18,7 @@ import { useModal } from "@/hooks/useModal";
 import Emoji from "@/icons/emoji.svg";
 import ChatRules from "@/icons/rules.svg";
 import SendIcon from "@/icons/send.svg";
+import { cn } from "@/lib/utils";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "../app-chat-emoji";
@@ -29,6 +32,8 @@ interface ChatInputProps {
 
 const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
   (props, ref) => {
+    const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+
     const inputRef = useRef<HTMLTextAreaElement>(null);
     const mentionAddedRef = useRef(false);
 
@@ -99,18 +104,14 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
       }
     };
 
+    const handleSendTipButtonClick = () => {
+      if (!me) return;
+      tipModal.openModal();
+    };
+
     return (
       <div className="-mt-4 flex w-full flex-col gap-2">
         <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
-          {/* Input */}
-          {/* <Input
-          placeholder="Type message"
-          className="flex sizso it's justyDown}
-          ref={(el) => {
-            setInputRef(el);
-          }}
-        /> */}
-
           <textarea
             placeholder="Type message"
             className="relative flex size-full resize-none text-wrap bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3"
@@ -119,6 +120,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             ref={inputRef}
             rows={1}
             maxLength={160}
+            disabled={!me}
             style={{ height: "auto", overflow: "auto" }}
           />
 
@@ -137,14 +139,18 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             variant={"secondary"}
             className="!h-full min-w-[34px] p-2"
             onClick={handleSendMessage}
+            disabled={!me}
           >
             <SendIcon className="size-[18px]" />
           </Button>
         </div>
         <div className="flex w-full justify-between px-0.5">
           <div
-            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
-            onClick={() => tipModal.openModal()}
+            className={cn(
+              "flex cursor-not-allowed items-center gap-1 text-light-5",
+              me && "hover:text-light-2 cursor-pointer",
+            )}
+            onClick={handleSendTipButtonClick}
           >
             <div className="text-sm font-semibold">Send Tip</div>
           </div>

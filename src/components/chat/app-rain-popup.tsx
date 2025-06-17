@@ -196,28 +196,30 @@ const RainPopup = () => {
             </div>
           </div>
         ) : (
-          <div className="flex w-full gap-3">
-            <Button
-              variant="secondary"
-              className="w-full"
-              onClick={() => {
-                if (rainTipModal) {
-                  rainTipModal.openModal();
-                }
-              }}
-              {...(!me && { disabled: true })}
-            >
-              Tip Rain
-            </Button>
-            <Button
-              className="w-full font-semibold"
-              onClick={handleJoinRain}
-              {...(!me && { disabled: true })}
-              disabled={!me || playerJoined}
-            >
-              {playerJoined ? "Joined" : "Join"}
-            </Button>
-          </div>
+          <>
+            {me && (
+              <div className="flex w-full gap-3">
+                <Button
+                  variant="secondary"
+                  className="w-full"
+                  onClick={() => {
+                    if (rainTipModal) {
+                      rainTipModal.openModal();
+                    }
+                  }}
+                >
+                  Tip Rain
+                </Button>
+                <Button
+                  className="w-full font-semibold"
+                  onClick={handleJoinRain}
+                  disabled={!me || playerJoined}
+                >
+                  {playerJoined ? "Joined" : "Join"}
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </div>
       <span
