@@ -13,16 +13,14 @@ import { useAppStore } from "@/features/app/store";
 import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
+import type { NavbarItem } from "@/features/navbar/constants";
+import { Game_Items } from "@/features/navbar/constants";
 import { useModal } from "@/hooks/useModal";
-import BattlesIcon from "@/icons/battles.svg";
-import CasesIcon from "@/icons/cases.svg";
 import GiftIcon from "@/icons/gift_filled.svg";
 import LeaderboardIcon from "@/icons/leaderboard.svg";
 import LinkIcon from "@/icons/link.svg";
-import MinesIcon from "@/icons/mines.svg";
 import RedeemCode from "@/icons/redeem.svg";
 import RewardsIcon from "@/icons/rewards.svg";
-import RouletteIcon from "@/icons/spin.svg";
 import Support from "@/icons/support.svg";
 import Vault from "@/icons/vault.svg";
 import { cn } from "@/lib/utils";
@@ -44,54 +42,6 @@ import {
   SidebarSeparator,
   SidebarTrigger,
 } from "./navbar-wrapper";
-
-const items = [
-  {
-    title: "Spin",
-    url: "/spin",
-    icon: RouletteIcon,
-    isGambling: true,
-  },
-  // {
-  //   title: "Plinko",
-  //   url: "/plinko",
-  //   icon: Icons.Plinko,
-  //   isGambling: true,
-  // },
-  {
-    title: "Cases",
-    url: "/cases",
-    icon: CasesIcon,
-  },
-  {
-    title: "Battles",
-    url: "/battles",
-    icon: BattlesIcon,
-  },
-  {
-    title: "Mines",
-    url: "/mines",
-    icon: MinesIcon,
-  },
-];
-
-const divided_items = [
-  {
-    title: "Affiliates",
-    url: "/affiliates",
-    icon: LinkIcon,
-  },
-  {
-    title: "Rewards",
-    url: "/rewards",
-    icon: RewardsIcon,
-  },
-  {
-    title: "Leaderboard",
-    url: "/leaderboard",
-    icon: LeaderboardIcon,
-  },
-];
 
 export function AppSidebar() {
   const { me } = useAppStore(
@@ -274,6 +224,45 @@ export function AppSidebar() {
     };
   }, []);
 
+  const Other_Items: NavbarItem[] = [
+    {
+      title: "Affiliates",
+      url: "/affiliates",
+      icon: LinkIcon,
+    },
+    {
+      title: "Rewards",
+      url: "/rewards",
+      icon: RewardsIcon,
+      needAuth: true,
+    },
+    {
+      title: "Leaderboard",
+      url: "/leaderboard",
+      icon: LeaderboardIcon,
+    },
+    {
+      title: "Vault",
+      icon: Vault,
+      onClick: () => {
+        if (!me) return ssoModal.openModal();
+        vaultModal.openModal({ amount: "20" });
+        if (isMobileMode) setOpen(false);
+      },
+      needAuth: true,
+    },
+    {
+      title: "Redeem Code",
+      icon: RedeemCode,
+      onClick: () => {
+        if (!me) return ssoModal.openModal();
+        redeemAffiliateModal.openModal({ code: "" });
+        if (isMobileMode) setOpen(false);
+      },
+      needAuth: true,
+    },
+  ];
+
   return (
     <SidebarProvider>
       <Sidebar
@@ -320,7 +309,12 @@ export function AppSidebar() {
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarGroup className="hide-scrollbar mt-2 overflow-y-auto overflow-x-hidden">
+          <SidebarGroup
+            className={cn(
+              "hide-scrollbar overflow-y-auto overflow-x-hidden",
+              me && "mt-2",
+            )}
+          >
             <div className="w-full">
               <AppSidebarUser />
             </div>
@@ -350,10 +344,14 @@ export function AppSidebar() {
                     <span className="flex text-green-2">Rewards</span>
                   </div>
                   <div className="ml-auto flex items-center justify-end">
-                    {rewardsDropdownOpen ? (
-                      <ChevronUp className="flex size-5" />
-                    ) : (
-                      <ChevronDown className="flex size-5" />
+                    {me && (
+                      <>
+                        {rewardsDropdownOpen ? (
+                          <ChevronUp className="flex size-5" />
+                        ) : (
+                          <ChevronDown className="flex size-5" />
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
@@ -369,26 +367,32 @@ export function AppSidebar() {
             {activeView === "games" && (
               <>
                 <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                  {items.map((item) =>
-                    item.isGambling && activeURL === "/play" ? null : (
+                  {Game_Items.map((item) =>
+                    item.isGambling &&
+                    activeURL === "/play" ? null : item.needAuth && // Skip rendering if the item needAuth is true and user is not authenticated
+                      !me ? null : (
                       <SidebarMenuItem
                         key={item.title} // Ensure unique key
                         onClick={() => isMobileMode && setOpen(false)}
                       >
                         <SidebarMenuButton
-                          isActive={activeURL.startsWith(item.url)}
+                          isActive={
+                            item.url ? activeURL.startsWith(item.url) : false
+                          }
                           asChild
                           tooltip={item.title}
                           size="lg"
                           className="text-light-4 hover:text-light-2"
                         >
-                          <Link
-                            href={item.url}
-                            className="flex items-center gap-3"
-                          >
-                            <item.icon className="size-5" />
-                            <span>{item.title}</span>
-                          </Link>
+                          {item.url && (
+                            <Link
+                              href={item.url}
+                              className="flex items-center gap-3"
+                            >
+                              {item.icon && <item.icon className="size-5" />}
+                              <span>{item.title}</span>
+                            </Link>
+                          )}
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ),
@@ -429,70 +433,42 @@ export function AppSidebar() {
             <>
               <SidebarSeparator className="m-4" />
               <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                {divided_items.map((item) => (
-                  <SidebarMenuItem
-                    key={item.title}
-                    onClick={() => isMobileMode && setOpen(false)}
-                  >
-                    <SidebarMenuButton
-                      isActive={item.url === activeURL}
-                      asChild
-                      tooltip={item.title}
-                      size="lg"
-                      className="text-light-4 hover:text-light-2"
+                {Other_Items.map((item) =>
+                  item.needAuth && !me ? null : (
+                    <SidebarMenuItem
+                      key={item.title}
+                      onClick={() => isMobileMode && setOpen(false)}
                     >
-                      <Link
-                        href={item.url}
-                        className={cn(
-                          "flex items-center gap-2",
-                          // item.green && "text-green-500/80",
-                        )}
+                      <SidebarMenuButton
+                        isActive={item.url === activeURL}
+                        asChild
+                        tooltip={item.title}
+                        size="lg"
+                        className="text-light-4 hover:text-light-2"
+                        onClick={item.onClick ? item.onClick : undefined}
                       >
-                        <item.icon className="size-5" />
+                        {item.url ? (
+                          <Link
+                            href={item.url}
+                            className={cn(
+                              "flex items-center gap-2",
+                              // item.green && "text-green-500/80",
+                            )}
+                          >
+                            {item.icon && <item.icon className="size-5" />}
 
-                        <span>{item.title}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    asChild
-                    size="lg"
-                    tooltip={"Vault"}
-                    onClick={() => {
-                      if (!me) return ssoModal.openModal();
-                      vaultModal.openModal({ amount: "20" });
-                      if (isMobileMode) setOpen(false);
-                    }}
-                    className="text-light-4 hover:text-light-2"
-                  >
-                    <span>
-                      <Vault />
-                      <span>Vault</span>
-                    </span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    asChild
-                    size="lg"
-                    tooltip={"Redeem Code"}
-                    onClick={() => {
-                      if (!me) return ssoModal.openModal();
-                      redeemAffiliateModal.openModal({ code: "" });
-                      if (isMobileMode) setOpen(false);
-                    }}
-                    className="text-light-4 hover:text-light-2"
-                  >
-                    <span>
-                      <RedeemCode />
-                      <span>Redeem Code</span>
-                    </span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                            <span>{item.title}</span>
+                          </Link>
+                        ) : (
+                          <span className="flex items-center gap-2">
+                            {item.icon && <item.icon className="size-5" />}
+                            <span>{item.title}</span>
+                          </span>
+                        )}
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ),
+                )}
 
                 <SidebarMenuItem>
                   <SidebarMenuButton
