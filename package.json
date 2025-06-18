@@ -10,7 +10,8 @@
     "knip": "knip",
     "lint": "next lint",
     "prepare": "husky install",
-    "start": "next start"
+    "start": "next start",
+    "sso": "aws sso login --sso-session=csgold"
   },
   "dependencies": {
     "@headlessui/react": "^2.1.2",

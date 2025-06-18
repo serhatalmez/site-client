@@ -28,7 +28,7 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       buttonTextColor: "#000000",
       connected: Boolean(me.twitterId),
       isActive: false,
-      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/twitter`,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=TWITTER`,
     },
     {
       type: "Steam",

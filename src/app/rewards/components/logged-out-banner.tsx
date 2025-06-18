@@ -19,7 +19,10 @@ function LoggedOutBanner() {
         size="md"
         onClick={() =>
           window
-            .open(`${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`, "_self")
+            .open(
+              `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
+              "_self",
+            )
             ?.focus()
         }
       >

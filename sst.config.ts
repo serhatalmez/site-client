@@ -26,8 +26,9 @@ export default $config({
       $app.stage === "production"
         ? "api.csgold.com"
         : $app.stage === "dev"
-          ? "api2.rainabuse.com"
+          ? "api.rainabuse.com"
           : `api-${$app.stage}.rainabuse.com`;
+
     const GTM_ID = new sst.Secret("GTM_ID");
 
     new sst.aws.Nextjs("main_client_web", {
