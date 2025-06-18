@@ -237,7 +237,7 @@ module.exports = {
           "repeating-linear-gradient(135deg, #ffffff33, #ffffff33 6px, transparent 6px, transparent 12px)",
       },
       animation: {
-        "hide": "hide 0.5s forwards",
+        hide: "hide 0.5s forwards",
         "play-sprite": "play-sprite 2s steps(120) infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
@@ -246,11 +246,12 @@ module.exports = {
         "slide-in-right": "slide-in-right 0.3s ease-out",
         "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
         "balance-update": "balance-update 2.5s ease-in-out",
-        "reveal": "pulse 1s linear",
+        reveal: "pulse 1s linear",
         "mines-pulse": "pulse 3s ease-out",
         "mines-reveal-tile-icon": "reveal-tile-icon .16s linear",
         "mines-tile-icon-pending": "tile-pending reveal-tile-icon .2s linear",
-        "mines-icon-transition": "icon-transition 0.2s linear",
+        "mines-icon-transition":
+          "icon-transition 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards",
         "mines-icon-exit": "mines-icon-exit .125s ease-out forwards",
         "mines-tile-click": "tile-click .66s linear forwards",
       },
@@ -262,7 +263,10 @@ module.exports = {
         "mines-icon-exit": {
           "0%": { transform: "scale(.9)" },
           "70%": { transform: "scale(0.01)", filter: "opacity(0.05)" },
-          "100%": { transform: "scale(0)", filter: "opacity(0.2) mix-blend-multiply" },
+          "100%": {
+            transform: "scale(0)",
+            filter: "opacity(0.2) mix-blend-multiply",
+          },
         },
 
         "tile-click": {
@@ -273,7 +277,7 @@ module.exports = {
           "85%": { transform: "scale(.9)", filter: "opacity(.2)" },
           "100%": { transform: "scale(.9)", filter: "opacity(1)" },
         },
-        "reveal": {
+        reveal: {
           "0%": { transform: "scale(1.15)", brightness: 1 },
           "20%": { transform: "scale(1.15)", brightness: 1 },
           "90%": { transform: "scale(1)", brightness: 1.3 },

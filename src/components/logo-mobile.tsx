@@ -20,7 +20,7 @@ export default function LogoAreaMobile() {
     >
       <Image
         src={`/shared/logo-mobile.svg`}
-        alt="CSGOLD.bet"
+        alt="CSGOLD"
         width={32}
         height={32}
         draggable={false}

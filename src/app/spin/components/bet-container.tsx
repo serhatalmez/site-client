@@ -6,14 +6,13 @@ import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { rouletteColors } from "@/app/spin/constants/colors";
-import type { IRouletteRound } from "@/app/spin/constants/types";
-import { ERouletteColors } from "@/app/spin/constants/types";
 import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
 import { GameType } from "@/features/site/types";
 import { placeBet as placeRouletteBet } from "@/features/spin/domains";
-import { ERouletteStates } from "@/features/spin/types";
+import type { RouletteRound } from "@/features/spin/types";
+import { RouletteColorsEnum, RouletteStatesEnum } from "@/features/spin/types";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackBet, trackButtonClick } from "@/utils/google";
@@ -26,39 +25,38 @@ import {
 } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
-import DesktopBetListItem from "./desktop-bet-container";
+import BetListItem from "./bet-list-item";
 import { getMultiplierColor } from "./helpers/bet-container-utils";
 import { getBetsWithColor, getImagePath } from "./helpers/utils";
-import MobileBetListItem from "./mobile-bet-container";
 
 interface IColorsThatPlayed {
-  color: ERouletteColors;
+  color: RouletteColorsEnum;
   amount: number;
 }
 
 const decorationConfig = {
-  [ERouletteColors.BLACK]: {
+  [RouletteColorsEnum.BLACK]: {
     image: "/assets/summer/fish.webp",
     alt: "Summer fish icon",
     position: "-left-3 -top-3",
     width: 32,
     height: 24,
   },
-  [ERouletteColors.BAIT]: {
+  [RouletteColorsEnum.BAIT]: {
     image: "/assets/summer/beach-umbrella.webp",
     alt: "Beach umbrella icon",
     position: "right-1 -top-6",
     width: 32,
     height: 24,
   },
-  [ERouletteColors.GOLD]: {
+  [RouletteColorsEnum.GOLD]: {
     image: "/assets/summer/ice-cream.webp",
     alt: "Ice cream icon",
     position: "right-1 -top-5",
     width: 32,
     height: 24,
   },
-  [ERouletteColors.RED]: {
+  [RouletteColorsEnum.RED]: {
     image: "/assets/summer/shell.webp",
     alt: "shell icon",
     position: "-right-4 top-10",
@@ -72,7 +70,7 @@ const BetContainer = ({
   round,
 }: {
   localBetAmount: number;
-  round: IRouletteRound;
+  round: RouletteRound;
 }) => {
   const { me, houseEdge } = useAppStore(
     useShallow((state) => ({ me: state.me, houseEdge: state.houseEdge })),
@@ -107,7 +105,7 @@ const BetContainer = ({
     setAdditionalWinningColor(getBaitAdditionalColor(round.result) || "");
   }, [round]);
 
-  const handlePlaceBet = (amount: number, color: ERouletteColors) => {
+  const handlePlaceBet = (amount: number, color: RouletteColorsEnum) => {
     trackButtonClick({
       button_type: ButtonTypes.PLAY_GAME,
       button_context: ButtonContexts.GAME_PAGE,
@@ -124,7 +122,7 @@ const BetContainer = ({
     if (!me) return;
     if (!round) return;
 
-    if (round.state === ERouletteStates.FINISHED) {
+    if (round.state === RouletteStatesEnum.FINISHED) {
       setTimeout(() => {
         setColorsThatPlayed([]);
       }, 2500);
@@ -133,7 +131,7 @@ const BetContainer = ({
       setColorsThatPlayed([]);
     }
 
-    Object.values(ERouletteColors).forEach((color) => {
+    Object.values(RouletteColorsEnum).forEach((color) => {
       const allBets = getBetsWithColor(color, round);
       if (allBets.length > 0) {
         allBets.forEach((bet) => {
@@ -154,7 +152,7 @@ const BetContainer = ({
   return (
     <div className="mt-3 flex w-full flex-col gap-3 lg:mt-8">
       <div className="grid grid-cols-4 justify-normal gap-2 lg:gap-3">
-        {Object.values(ERouletteColors).map((color) => {
+        {Object.values(RouletteColorsEnum).map((color, index) => {
           const decoration = decorationConfig[color];
 
           return (
@@ -183,7 +181,7 @@ const BetContainer = ({
                       color.toLowerCase() as "red" | "black" | "gold" | "bait",
                     ),
                 )}
-                disabled={round.state !== ERouletteStates.PREPARATION}
+                disabled={round.state !== RouletteStatesEnum.PREPARATION}
                 requiresAuth
               >
                 <div className="flex size-full flex-col items-center justify-center lg:flex-row lg:justify-between">
@@ -213,7 +211,7 @@ const BetContainer = ({
                           <span>
                             {
                               rouletteColors[
-                                color.toUpperCase() as ERouletteColors
+                                color.toUpperCase() as RouletteColorsEnum
                               ].name
                             }
                           </span>
@@ -251,31 +249,17 @@ const BetContainer = ({
                   </div>
                 </div>
               </Button>
-              <div className="mt-3 hidden w-full justify-center lg:flex">
-                <DesktopBetListItem
+              <div className="mt-3 flex w-full justify-center">
+                <BetListItem
                   key={color}
                   color={color}
                   round={round}
                   winningColor={winningColor}
                   additionalWinningColor={additionalWinningColor}
+                  index={index}
                 />
               </div>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="flex gap-px lg:hidden">
-        {Object.values(ERouletteColors).map((color, index) => {
-          return (
-            <MobileBetListItem
-              key={color}
-              color={color}
-              round={round}
-              winningColor={winningColor}
-              additionalWinningColor={additionalWinningColor}
-              index={index}
-            />
           );
         })}
       </div>

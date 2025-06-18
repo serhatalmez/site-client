@@ -21,7 +21,7 @@ const LogoArea = () => {
     >
       <Image
         src={"/shared/logo-summer.webp"}
-        alt="CSGOLD.bet"
+        alt="CSGOLD"
         width={166}
         height={42}
         draggable={false}

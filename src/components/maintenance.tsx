@@ -1,11 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { useAppStore } from "@/features/app/store";
-import type { IMaintenance } from "@/features/site/types";
 import Discord from "@/icons/discord.svg";
 import Twitter from "@/icons/twitter.svg";
 import { settings } from "@/utils/settings";
@@ -13,25 +10,6 @@ import { settings } from "@/utils/settings";
 import { Button } from "./ui/button";
 
 const MaintenancePage = () => {
-  const { serverInfo } = useAppStore();
-  const [activeMaintenances, setActiveMaintenances] = useState<IMaintenance[]>(
-    [],
-  );
-  useEffect(() => {
-    if (serverInfo?.maintenances) {
-      setActiveMaintenances([]);
-      Object.values(serverInfo.maintenances).forEach((maintenance) => {
-        if (maintenance.isActive) {
-          setActiveMaintenances((prev) => [...prev, maintenance]);
-        }
-      });
-    }
-  }, [serverInfo]);
-
-  if (activeMaintenances.length === 0) {
-    return null;
-  }
-
   return (
     <div
       className={twMerge(
@@ -56,13 +34,13 @@ const MaintenancePage = () => {
                 ? "https://cdn.csgold.bet/assets/v2/logo.svg"
                 : "https://cdn.csgold.bet/assets/v2/xmas/xmas-logo-v2.svg"
             }
-            alt="CSGOLD.bet"
+            alt="CSGOLD"
             className="-mb-2"
             width={205}
             height={52}
             priority
           />
-          {Object.values(activeMaintenances).map((maintenance, index) => (
+          {/* {Object.values(activeMaintenances).map((maintenance, index) => (
             <div className="flex flex-col items-center gap-4" key={index}>
               <div className="text-2xl font-medium text-white">
                 {maintenance.title}
@@ -71,7 +49,7 @@ const MaintenancePage = () => {
                 {maintenance.description}
               </div>
             </div>
-          ))}
+          ))} */}
           <div className="z-[99999999] mt-2.5 flex items-center justify-center gap-2">
             <Button
               variant={"secondary"}

@@ -33,6 +33,7 @@ interface AppStore {
     chat: number;
   };
   region: string;
+  debug: boolean;
   houseEdge: Record<GameType, number>;
   getServerTime: () => number;
   isTwoFactorEnabled: boolean;

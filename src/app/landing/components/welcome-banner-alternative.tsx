@@ -8,6 +8,7 @@ import RewardsBonusesIcon from "@/icons/rewards_bonuses.svg";
 import SteamNew from "@/icons/steam_new.svg";
 import TicketYellowIcon from "@/icons/ticketYellow.svg";
 import TipRainIcon from "@/icons/tip-rain.svg";
+
 const CarousalData = [
   {
     name: "Rain Drops",

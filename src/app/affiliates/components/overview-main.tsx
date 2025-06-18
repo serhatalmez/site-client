@@ -58,7 +58,7 @@ export default function OverviewMain({
                 Affiliate Banners
               </div>
               <div className="text-sm text-light-3">
-                Reach bigger audiences with customised CSGold graphics
+                Reach bigger audiences with customised CSGOLD graphics.
               </div>
             </div>
           </div>

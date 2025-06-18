@@ -97,35 +97,37 @@ export default function CreateAffiliateBranding({
 
   return (
     <Modal
-      className="min-h-[70vh] min-w-[70vw] [background-image:radial-gradient(50%_100%_at_50%_0%,_#4a5c75_0%,_#111218_100%)]"
       isOpen={isOpen}
       onClose={closeModal}
-      disableXButton
+      title="Create Affiliate Branding"
     >
-      <div className="absolute top-8 -ml-6 flex h-[66%] w-full flex-col items-center justify-center overflow-hidden px-6">
-        <div className="flex size-full items-center justify-center gap-4 p-2">
-          {/* 9:16 Image */}
-          <div className="capture-wrapper relative w-[25vh] ">
-            <img
-              src="/create-affiliate-banner/clean-slate/9_16.png"
-              alt="9_16"
-              width={1080}
-              height={1920}
-            />
-            <div
-              style={{
-                top: "78.8%",
-                left: "10%",
-                position: "absolute",
-                color: "white",
-                fontSize: "1.5rem",
-                fontWeight: "bold",
-              }}
-            >
-              {code}
-            </div>
+      <div className="flex h-full items-stretch justify-center gap-10">
+        {/* 9:16 Image */}
+        <div className="capture-wrapper relative w-[25vh] ">
+          <img
+            src="/create-affiliate-banner/clean-slate/9_16.png"
+            alt="9_16"
+            width={1080}
+            height={1920}
+          />
+          <div
+            style={{
+              top: "78.85%",
+              left: "26%",
+              width: "46%",
+              rotate: "0.5deg",
+              textAlign: "center",
+              position: "absolute",
+              color: "white",
+              fontSize: "1.5rem",
+              fontWeight: "bold",
+            }}
+          >
+            {code}
           </div>
+        </div>
 
+        <div className="flex flex-col items-center justify-between">
           {/* 16:9 Image */}
           <div className="capture-wrapper relative w-[25vh]">
             <img
@@ -137,6 +139,8 @@ export default function CreateAffiliateBranding({
             <div
               style={{
                 top: "50.5%",
+                textAlign: "center",
+                width: "45%",
                 left: "8.5%",
                 position: "absolute",
                 color: "white",
@@ -149,7 +153,7 @@ export default function CreateAffiliateBranding({
           </div>
 
           {/* 1:1 Image */}
-          <div className="capture-wrapper relative w-[25vh]">
+          <div className="capture-wrapper relative w-[25vh] ">
             <img
               src="/create-affiliate-banner/clean-slate/1_1.png"
               alt="1_1"
@@ -160,8 +164,11 @@ export default function CreateAffiliateBranding({
               className="absolute text-xl font-bold text-white"
               style={{
                 top: "67.5%",
+                textAlign: "center",
                 left: "14%",
                 position: "absolute",
+                width: "72%",
+                rotate: "1deg",
                 color: "white",
                 fontSize: "1.5rem",
                 fontWeight: "bold",
@@ -173,20 +180,14 @@ export default function CreateAffiliateBranding({
         </div>
       </div>
 
-      <div className="absolute bottom-24  left-0 flex w-full items-center justify-center gap-2 text-xl text-white">
-        Current code:{" "}
-        <span className="text-center text-xl font-bold text-white">{code}</span>
-      </div>
-
-      <div className="absolute bottom-14 left-0  flex w-full items-center justify-center">
-        <Button
-          className="absolute flex items-center justify-center"
-          id="download"
-          onClick={handleDownload}
-        >
-          Download All
-        </Button>
-      </div>
+      <Button
+        className="mt-6 flex w-full items-center justify-center"
+        size="lg"
+        variant="secondary"
+        onClick={handleDownload}
+      >
+        Download All
+      </Button>
     </Modal>
   );
 }

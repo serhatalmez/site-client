@@ -2,25 +2,10 @@ import Image from "next/image";
 
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
+import type { RouletteBet, RouletteRound } from "@/features/spin/types";
+import { RouletteStatesEnum } from "@/features/spin/types";
 import Pin from "@/icons/pin.svg";
 import { cn } from "@/lib/utils";
-
-import {
-  ERouletteStates,
-  type IRouletteBet,
-  type IRouletteRound,
-} from "../constants/types";
-
-interface INewBetItem {
-  bet: IRouletteBet;
-  index: number;
-  round: IRouletteRound;
-  betsWithColor: IRouletteBet[];
-  winningColor: string;
-  additionalWinningColor?: string;
-  color: string;
-  isMe?: boolean;
-}
 
 const colorsToOwnBetColor: Record<string, { pin: string; bg: string }> = {
   RED: {
@@ -41,7 +26,7 @@ const colorsToOwnBetColor: Record<string, { pin: string; bg: string }> = {
   },
 };
 
-const NewBetItem = ({
+const BetItem = ({
   bet,
   index,
   round,
@@ -50,14 +35,23 @@ const NewBetItem = ({
   additionalWinningColor,
   color,
   isMe = false,
-}: INewBetItem) => {
+}: {
+  bet: RouletteBet;
+  index: number;
+  round: RouletteRound;
+  betsWithColor: RouletteBet[];
+  winningColor: string;
+  additionalWinningColor?: string;
+  color: string;
+  isMe?: boolean;
+}) => {
   const isBetWinning =
     bet.color === winningColor || bet.color === additionalWinningColor;
 
   return (
     <div
       className={cn(
-        "flex h-12 max-h-12 w-full relative items-center justify-between bg-dark-1 px-4 py-3",
+        "flex h-fit lg:h-12 lg:max-h-12 max-lg:gap-2 flex-col lg:flex-row w-full relative items-center justify-between bg-dark-1 lg:px-4 p-3",
         index === betsWithColor.length - 1 && "rounded-b-lg",
         isMe && colorsToOwnBetColor[color]?.bg,
       )}
@@ -77,7 +71,7 @@ const NewBetItem = ({
         />
         <span
           className={cn(
-            "text-xs font-semibold text-light-2",
+            "text-xs font-semibold text-light-2 lg:block hidden",
             isMe && "text-light-1",
           )}
         >
@@ -91,8 +85,16 @@ const NewBetItem = ({
           size={"sm"}
         />
       </div>
+      <span
+        className={cn(
+          "text-xs lg:hidden font-semibold text-light-2 text-ellipsis max-w-14 overflow-hidden text-center",
+          isMe && "text-light-1",
+        )}
+      >
+        {bet.username}
+      </span>
       <div className="flex items-center gap-1">
-        {round.state === ERouletteStates.FINISHED ? (
+        {round.state === RouletteStatesEnum.FINISHED ? (
           isBetWinning ? (
             <>
               <span className="text-sm font-semibold text-green-1">+</span>
@@ -115,4 +117,4 @@ const NewBetItem = ({
   );
 };
 
-export default NewBetItem;
+export default BetItem;

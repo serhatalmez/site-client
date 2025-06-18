@@ -1,4 +1,4 @@
-import { ERouletteColors } from "@/features/spin/types";
+import { RouletteColorsEnum } from "@/features/spin/types";
 
 const numberToColor = (num: number): "red" | "black" | "gold" | "bait" => {
   if (num >= 1 && num <= 7) return "red";
@@ -11,11 +11,11 @@ export const getBaitAdditionalColor = (rollIndex: number): string | null => {
   if (rollIndex === 16) return "BLACK";
   return null;
 };
-const colorToNumber = (color: ERouletteColors) => {
-  if (color === ERouletteColors.GOLD) return 0;
-  if (color === ERouletteColors.RED) return 1;
-  if (color === ERouletteColors.BLACK) return 8;
-  if (color === ERouletteColors.BAIT) return 15;
+const colorToNumber = (color: RouletteColorsEnum) => {
+  if (color === RouletteColorsEnum.GOLD) return 0;
+  if (color === RouletteColorsEnum.RED) return 1;
+  if (color === RouletteColorsEnum.BLACK) return 8;
+  if (color === RouletteColorsEnum.BAIT) return 15;
   return -1; // Invalid color
 };
 
@@ -52,15 +52,15 @@ const colorToPlayedClassName = (color: "red" | "black" | "gold" | "bait") => {
   return "";
 };
 
-function colorToConfetti(color: ERouletteColors) {
+function colorToConfetti(color: RouletteColorsEnum) {
   switch (color) {
-    case ERouletteColors.RED:
+    case RouletteColorsEnum.RED:
       return "#ffffff";
-    case ERouletteColors.BLACK:
+    case RouletteColorsEnum.BLACK:
       return "#424A97";
-    case ERouletteColors.GOLD:
+    case RouletteColorsEnum.GOLD:
       return "#FFC537";
-    case ERouletteColors.BAIT:
+    case RouletteColorsEnum.BAIT:
       return "#FF4D4D";
     default:
       return "#ffffff";

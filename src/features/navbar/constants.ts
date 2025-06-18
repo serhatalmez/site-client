@@ -33,6 +33,7 @@ const Game_Items: NavbarItem[] = [
     title: "Mines",
     url: "/mines",
     icon: MinesIcon,
+    isGambling: true,
   },
 ];
 

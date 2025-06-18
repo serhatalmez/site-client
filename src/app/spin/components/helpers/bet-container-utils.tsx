@@ -1,38 +1,38 @@
-import { ERouletteColors } from "@/app/spin/constants/types";
+import { RouletteColorsEnum } from "@/features/spin/types";
 
-const getTextColorForColor = (color: ERouletteColors) => {
+const getTextColorForColor = (color: RouletteColorsEnum) => {
   switch (color) {
-    case ERouletteColors.GOLD:
+    case RouletteColorsEnum.GOLD:
       return "text-[#302100]";
-    case ERouletteColors.RED:
+    case RouletteColorsEnum.RED:
       return "text-black";
-    case ERouletteColors.BLACK:
+    case RouletteColorsEnum.BLACK:
       return "text-white";
-    case ERouletteColors.BAIT:
+    case RouletteColorsEnum.BAIT:
       return "text-white";
   }
 };
 
-const getMultiplierColor = (color: ERouletteColors) => {
+const getMultiplierColor = (color: RouletteColorsEnum) => {
   switch (color) {
-    case ERouletteColors.GOLD:
+    case RouletteColorsEnum.GOLD:
       return "text-[#FFC178]";
-    case ERouletteColors.RED:
+    case RouletteColorsEnum.RED:
       return "text-[#EBEBEB]";
-    case ERouletteColors.BLACK:
+    case RouletteColorsEnum.BLACK:
       return "text-[#8A9BFF]";
-    case ERouletteColors.BAIT:
+    case RouletteColorsEnum.BAIT:
       return "text-[#E25D5D]";
   }
 };
 
-const getBlurColor = (color: ERouletteColors) => {
+const getBlurColor = (color: RouletteColorsEnum) => {
   switch (color) {
-    case ERouletteColors.RED:
+    case RouletteColorsEnum.RED:
       return "bg-white";
-    case ERouletteColors.BLACK:
+    case RouletteColorsEnum.BLACK:
       return "bg-[#343940]";
-    case ERouletteColors.BAIT:
+    case RouletteColorsEnum.BAIT:
       return "bg-red-400";
     default:
       return "bg-white";
@@ -40,37 +40,37 @@ const getBlurColor = (color: ERouletteColors) => {
 };
 
 const getGlowColor = (
-  color: ERouletteColors,
+  color: RouletteColorsEnum,
   state: string,
   isMobile?: boolean,
 ) => {
   if (state !== "FINISHED") {
-    return "bg-light-5";
+    return "bg-light-3";
   }
 
   switch (color) {
-    case ERouletteColors.RED:
-      return "bg-light-5";
-    case ERouletteColors.BLACK:
+    case RouletteColorsEnum.RED:
+      return "bg-light-3";
+    case RouletteColorsEnum.BLACK:
       if (isMobile) {
         return "bg-[#444BB2]";
       } else {
         return "bg-[#5059B0]";
       }
-    case ERouletteColors.BAIT:
+    case RouletteColorsEnum.BAIT:
       if (isMobile) {
         return "bg-[#8B4646]";
       } else {
         return "bg-red-3";
       }
-    case ERouletteColors.GOLD:
+    case RouletteColorsEnum.GOLD:
       if (isMobile) {
         return "bg-[#82642D]";
       } else {
         return "bg-[#AF792D]";
       }
     default:
-      return "bg-light-5";
+      return "bg-light-3";
   }
 };
 

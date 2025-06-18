@@ -2,10 +2,10 @@
 
 import React from "react";
 
-import { LeaderBoardWrapper } from "@/app/leaderboard/components/leaderboard";
+import { LeaderboardWrapper } from "@/app/leaderboard/components/leaderboard-wrapper";
 
 function LeaderBoardClient() {
-  return <LeaderBoardWrapper />;
+  return <LeaderboardWrapper />;
 }
 
 export default LeaderBoardClient;

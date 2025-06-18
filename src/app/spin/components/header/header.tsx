@@ -2,8 +2,8 @@
 
 import { memo } from "react";
 
-import type { IRouletteHeaderProps } from "@/app/spin/constants/types";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import type { RouletteRound } from "@/features/spin/types";
 
 import SpinHeaderButtons from "./header-buttons";
 import HeaderHistoryTile from "./header-history-tile";
@@ -75,7 +75,12 @@ const Header = ({
   counts,
   round,
   isLoading = false,
-}: IRouletteHeaderProps & { isLoading?: boolean }) => {
+}: {
+  history: number[];
+  counts: Record<string, number>;
+  round: RouletteRound;
+  isLoading?: boolean;
+}) => {
   const { isMobile } = useDeviceSize();
 
   return (

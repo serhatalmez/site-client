@@ -1,11 +1,3 @@
-interface IMaintenance {
-  id: number;
-  title: string;
-  description: string;
-  expiresAt: string;
-  isActive: boolean;
-}
-
 enum GameType {
   ROULETTE = "ROULETTE",
   CASE_BATTLES = "CASE_BATTLES",
@@ -93,13 +85,12 @@ interface IServerInfo {
     PLINKO: number;
   };
   spinnerTimings: RoundTimingsInterface;
-  maintenances: IMaintenance[];
   blockedCountry: string | null;
   region: string;
   houseEdge: Record<GameType, number>;
   cloudflare_siteKey: string;
 }
 
-export type { IMaintenance, IServerInfo };
+export type { IServerInfo };
 
 export { GameType };

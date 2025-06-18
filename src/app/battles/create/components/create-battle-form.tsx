@@ -89,7 +89,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-light-5" />
+                    <InfoFilled className="size-5 text-light-2" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -98,7 +98,9 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold"> Golden Spin</Label>
+              <Label className="text-sm font-semibold text-light-2">
+                Golden Spin
+              </Label>
               <Switch
                 checked={isGoldenSpin}
                 onCheckedChange={() => {
@@ -111,14 +113,16 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-light-5" />
+                    <InfoFilled className="size-5 text-light-2" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>Toggle to speed up the battle.</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold">Fast Spin</Label>
+              <Label className="text-sm font-semibold text-light-2">
+                Fast Spin
+              </Label>
               <Switch
                 checked={isFastSpin}
                 onCheckedChange={() => {

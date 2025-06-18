@@ -5,15 +5,16 @@ import { useShallow } from "zustand/react/shallow";
 import { BetComponent } from "@/app/spin/components/bet-input-component";
 import { Game } from "@/app/spin/components/game";
 import { Header } from "@/app/spin/components/header/header";
-import type {
-  IRouletteBet,
-  IRouletteRound,
-  IRoulleteProvablyFair,
-} from "@/app/spin/constants/types";
-import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
 import { useAppStore } from "@/features/app/store";
-import type { IRouletteRoundResponse } from "@/features/spin/types";
+import {
+  type RouletteBet,
+  RouletteColorsEnum,
+  type RouletteRound,
+  type RouletteRoundResponse,
+  RouletteStatesEnum,
+  type RoulleteProvablyFair,
+} from "@/features/spin/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
 
@@ -23,16 +24,16 @@ function SpinClient() {
   const getServerTime = useServerTime();
   const [history, setHistory] = useState<number[]>([]);
 
-  const [round, setRound] = useState<IRouletteRound>({
+  const [round, setRound] = useState<RouletteRound>({
     id: 0,
-    state: ERouletteStates.PREPARATION,
+    state: RouletteStatesEnum.PREPARATION,
     result: null,
     wobble: 0,
     bets: {
-      [ERouletteColors.RED]: {},
-      [ERouletteColors.BLACK]: {},
-      [ERouletteColors.GOLD]: {},
-      [ERouletteColors.BAIT]: {},
+      [RouletteColorsEnum.RED]: {},
+      [RouletteColorsEnum.BLACK]: {},
+      [RouletteColorsEnum.GOLD]: {},
+      [RouletteColorsEnum.BAIT]: {},
     },
     provablyFair: {
       eosBlockId: null,
@@ -41,11 +42,11 @@ function SpinClient() {
     },
   });
 
-  const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
-    [ERouletteColors.RED]: 0,
-    [ERouletteColors.BLACK]: 0,
-    [ERouletteColors.GOLD]: 0,
-    [ERouletteColors.BAIT]: 0,
+  const [counts, setCounts] = useState<Record<RouletteColorsEnum, number>>({
+    [RouletteColorsEnum.RED]: 0,
+    [RouletteColorsEnum.BLACK]: 0,
+    [RouletteColorsEnum.GOLD]: 0,
+    [RouletteColorsEnum.BAIT]: 0,
   });
 
   const [startingAt, setStartingAt] = useState<number>(0);
@@ -62,7 +63,7 @@ function SpinClient() {
       publicSeed,
       serverSeed,
       eosBlockId,
-    }: IRouletteRoundResponse) => {
+    }: RouletteRoundResponse) => {
       setHistory(last10Rolls);
       setCounts(counts);
       setStartingAt((timestamp + 15) * 1000);
@@ -78,20 +79,21 @@ function SpinClient() {
         },
       }));
 
-      const timeElapsed = getServerTime() - (timestamp + 15) * 1000;
+      const timeElapsed =
+        (getServerTime() || Date.now()) - (timestamp + 15) * 1000;
 
       if (isFinished) {
         setRound((prev) => ({
           ...prev,
           wobble,
-          state: ERouletteStates.SPINNING,
+          state: RouletteStatesEnum.SPINNING,
           result: last10Rolls[0],
         }));
 
         setTimeout(() => {
           setRound((prev) => ({
             ...prev,
-            state: ERouletteStates.FINISHED,
+            state: RouletteStatesEnum.FINISHED,
           }));
         }, 8000 - timeElapsed);
       }
@@ -99,7 +101,7 @@ function SpinClient() {
     [getServerTime],
   );
 
-  const handlePushBet = (bet: IRouletteBet) => {
+  const handlePushBet = (bet: RouletteBet) => {
     setRound((prev) => ({
       ...prev,
       bets: {
@@ -112,20 +114,20 @@ function SpinClient() {
     }));
   };
 
-  const handleUpdateRound = (update: IRouletteRoundResponse) => {
+  const handleUpdateRound = (update: RouletteRoundResponse) => {
     if (update.startingAt) {
       setStartingAt(update.startingAt * 1000);
 
       setRound((prev) => ({
         ...prev,
         id: update.roundId,
-        state: ERouletteStates.PREPARATION,
+        state: RouletteStatesEnum.PREPARATION,
         result: null,
         bets: {
-          [ERouletteColors.RED]: {},
-          [ERouletteColors.BLACK]: {},
-          [ERouletteColors.GOLD]: {},
-          [ERouletteColors.BAIT]: {},
+          [RouletteColorsEnum.RED]: {},
+          [RouletteColorsEnum.BLACK]: {},
+          [RouletteColorsEnum.GOLD]: {},
+          [RouletteColorsEnum.BAIT]: {},
         },
       }));
       return;
@@ -136,7 +138,7 @@ function SpinClient() {
         ...prev,
         id: update.roundId,
         wobble: update.wobble,
-        state: ERouletteStates.SPINNING,
+        state: RouletteStatesEnum.SPINNING,
         result: update.last10Rolls[0],
       }));
 
@@ -148,7 +150,7 @@ function SpinClient() {
 
         setRound((prev) => ({
           ...prev,
-          state: ERouletteStates.FINISHED,
+          state: RouletteStatesEnum.FINISHED,
         }));
       }, 8000);
 
@@ -159,7 +161,7 @@ function SpinClient() {
   const handleProvablyFair = ({
     eosBlockId,
     serverSeed,
-  }: IRoulleteProvablyFair) => {
+  }: RoulleteProvablyFair) => {
     setRound((prev) => {
       const newState = {
         ...prev,
@@ -182,10 +184,6 @@ function SpinClient() {
   useSocket({
     event: "game:roulette:pushBet",
     handler: handlePushBet,
-  });
-
-  useSocket({
-    emit: "game:roulette:getLastRoundInfo",
   });
 
   useSocket({
@@ -224,10 +222,8 @@ function SpinClient() {
         startingAt={startingAt}
         history={history}
         counts={counts}
-        roundId={round.id}
-        currentRoundState={round.state}
-        serverInfo={serverInfo}
       />
+
       <Header
         history={history}
         counts={counts}

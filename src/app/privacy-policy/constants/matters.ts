@@ -11,7 +11,7 @@ const policyMatters = [
         </li>
         <li>
           <strong>Account Information:</strong>
-          This includes login credentials and other details necessary for creating and securing your account on CSGOLD.bet.
+          This includes login credentials and other details necessary for creating and securing your account on CSGOLD.
         </li>
       </ul>
       <strong>Usage Data:</strong>
@@ -112,7 +112,7 @@ const policyMatters = [
     explanation: `
       If you have any questions or comments regarding this Privacy Policy, please email us at support@csgold.bet or write to us at:
       <br />
-      CSGOLD.bet is operated by Opuline LTD  (Reg. Number: HE459095), located at Kalymnou 1, Larnaca, Cyprus.
+      CSGOLD is operated by Opuline LTD  (Reg. Number: HE459095), located at Kalymnou 1, Larnaca, Cyprus.
       <br />
       If you are a resident in the EEA, the "data controller" responsible for your personal information is Opuline LTD  (Reg. Number: HE459095), located at Kalymnou 1, Larnaca, Cyprus 
     `,

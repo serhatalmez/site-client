@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
 
-import type { IRouletteRound } from "@/app/spin/constants/types";
+import type { RouletteRound } from "@/features/spin/types";
 
 import { BetContainer } from "./bet-container";
 import { BetInput } from "./bet-input";
 
-export const BetComponent = ({ round }: { round: IRouletteRound }) => {
+export const BetComponent = ({ round }: { round: RouletteRound }) => {
   const [localBetAmount, setLocalBetAmount] = useState<number>(0);
 
   return (

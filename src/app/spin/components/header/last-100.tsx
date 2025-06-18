@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { memo } from "react";
 
-import { ERouletteColors } from "@/app/spin/constants/types";
+import { RouletteColorsEnum } from "@/features/spin/types";
 import { colorToNumber } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
@@ -9,7 +9,7 @@ import { getImagePath } from "../helpers/utils";
 import { Last100Skeleton } from "./last-100-skeleton";
 
 interface ColorCounterProps {
-  color: ERouletteColors;
+  color: RouletteColorsEnum;
   count: number;
 }
 
@@ -43,7 +43,7 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
 ColorCounter.displayName = "ColorCounter";
 
 interface Last100Props {
-  counts: Record<ERouletteColors, number>;
+  counts: Record<RouletteColorsEnum, number>;
   isLoading?: boolean;
 }
 
@@ -56,7 +56,7 @@ const Last100 = ({ counts, isLoading = false }: Last100Props) => {
     <div className="z-50 flex items-center gap-4 rounded-md">
       <div className="text-sm font-semibold text-light-3">Last 100</div>
 
-      {Object.values(ERouletteColors).map((color) => (
+      {Object.values(RouletteColorsEnum).map((color) => (
         <ColorCounter
           key={`count-${color}`}
           color={color}

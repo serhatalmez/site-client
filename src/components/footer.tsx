@@ -1,6 +1,7 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
 import Image from "next/image";
 import React from "react";
+import toast from "react-hot-toast";
 
 import { LogoArea } from "./app-siderbar-logo-area";
 
@@ -21,6 +22,20 @@ const Community = [
 ];
 
 function Footer() {
+  const handleLogoClick = () => {
+    "use client";
+
+    const mode = localStorage.getItem("debug");
+
+    if (mode === "true") {
+      toast.success("Debug mode disabled");
+      localStorage.setItem("debug", "false");
+    } else {
+      toast.success("Debug mode enabled");
+      localStorage.setItem("debug", "true");
+    }
+  };
+
   return (
     <div className="relative flex w-full justify-center border-t  border-dark-1 bg-dark-4 py-12 lg:min-h-80">
       <div className="main-padding flex size-full text-foreground">
@@ -34,8 +49,8 @@ function Footer() {
                 The Most Innovative And Rewarding Online Skins Platform
               </div>
               <div className="text-sm">
-                CSGOLD.bet is owned and operated by Opuline LTD located at
-                Kalymnou 1, 6037, Larnaca, Cyprus.
+                CSGOLD is owned and operated by Opuline LTD located at Kalymnou
+                1, 6037, Larnaca, Cyprus.
               </div>
               <div className="flex items-center justify-between gap-6 lg:justify-normal">
                 {Providers.map((provider) => (
@@ -52,7 +67,13 @@ function Footer() {
               </div>
             </div>
             <div className="text-sm text-foreground">
-              <span>&copy; 2025 CSGold. All rights reserved.</span>
+              <span>
+                &copy; 2025{" "}
+                <span className="font-bold" onDoubleClick={handleLogoClick}>
+                  CSGOLD
+                </span>{" "}
+                | All rights reserved.
+              </span>
             </div>
           </div>
           <div className="flex w-auto justify-between lg:gap-24">

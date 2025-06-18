@@ -27,9 +27,21 @@ interface MinesSessionResponse {
   data: null;
 }
 
+interface RoundStateInterface {
+  betAmount: number;
+  minesCount: number;
+  mines?: number[];
+  currentMultiplier: number;
+  nextMultiplier: number;
+  revealedTiles: number[];
+  isPostGame: boolean;
+  state: MinesGameStates;
+}
+
 export type {
   MinesBetResponse,
   MinesInterface,
   MinesRoundInterface,
   MinesSessionResponse,
+  RoundStateInterface,
 };

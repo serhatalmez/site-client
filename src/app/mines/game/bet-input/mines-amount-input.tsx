@@ -12,21 +12,19 @@ function MinesAmountInput({
   amount: number;
   updateAmount: (amount: number) => void;
 }) {
-  const betOptions = [1, 3, 5, 10, 16, 24];
-
   return (
     <div className="mt-3 flex w-full flex-col gap-3">
-      <p className="relative ml-1 flex w-full justify-start text-sm text-light-2 ">
+      <p className="relative flex w-full justify-start text-sm font-medium text-light-2">
         Number of Mines
       </p>
 
-      <div className="relative bottom-0 flex h-[58px] w-full items-center justify-between gap-2  rounded-lg bg-dark-2 px-4 py-3">
+      <div className="relative bottom-0 flex w-full items-center justify-between gap-2  rounded-lg bg-dark-2 px-4 py-3">
         <div className="flex items-center gap-2">
-          <MinesIcon className="size-6 text-red-2" />
+          <MinesIcon className="size-[18px] text-red-2" />
           <input
             type="number"
             value={amount}
-            className=" text-start text-light-2"
+            className="text-start text-sm font-medium text-light-2"
             placeholder="0"
             min="0"
             max="24"

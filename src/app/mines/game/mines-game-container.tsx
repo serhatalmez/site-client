@@ -88,7 +88,7 @@ export default function MinesGameContainer({
   return (
     <div
       className={cn(
-        "relative flex lg:w-[630px] max-size-[630px] bg-dark-2 border-dark-1",
+        "relative flex lg:w-[630px] w-full lg:max-size-[630px] bg-dark-2 border-dark-1",
         "border-2 rounded-[24px] text-center items-center justify-center",
         "md:p-4 p-3 overflow-hidden",
       )}

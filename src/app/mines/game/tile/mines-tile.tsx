@@ -59,6 +59,7 @@ function MinesTile({ isMine, onClick, isRevealed, isPending }: MinesTileProps) {
       return () => clearTimeout(timeout);
     }
   }, [clicked]);
+
   useEffect(() => {
     if (isRevealed && type !== prevType) {
       setPrevType(type);
@@ -109,7 +110,7 @@ function MinesTile({ isMine, onClick, isRevealed, isPending }: MinesTileProps) {
               !isPending && isRevealed
                 ? "animate-mines-icon-transition"
                 : isPending && !isRevealed
-                  ? "animate-mines-icon-exit"
+                  ? "animate-mines-icon-wait"
                   : "",
             )}
           >

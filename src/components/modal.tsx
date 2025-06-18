@@ -54,10 +54,10 @@ const Modal = memo(
         >
           <div className="flex size-full flex-col ">
             {showHeader && title && (
-              <div className="mb-4 flex items-center justify-between">
-                <div className="mb-2 flex items-center gap-2">
+              <div className="mb-6 flex items-center justify-between">
+                <div className="flex items-center gap-2">
                   {titleIcon && (
-                    <span className=" size-5 text-light-3">{titleIcon}</span>
+                    <span className="size-5 text-light-3">{titleIcon}</span>
                   )}
                   <span className="text-lg font-semibold leading-none text-white">
                     {title}

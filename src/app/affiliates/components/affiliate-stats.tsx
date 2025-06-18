@@ -12,7 +12,7 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           <LinkIcon className="size-6 text-yellow-2" />
         </div>
         <div className="flex flex-col justify-between gap-1">
-          <div className="text-xs text-foreground/50">AFFILIATES</div>
+          <div className="text-xs text-light-3">AFFILIATES</div>
           <div className="font-semibold text-white">{affiliate.usersCount}</div>
         </div>
       </div>
@@ -21,9 +21,9 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           <WageredIcon className="size-6 text-yellow-2" />
         </div>
         <div className="flex flex-col justify-between gap-1">
-          <div className="text-xs text-foreground/50">TOTAL PLAYED</div>
-          <div className="flex items-center gap-1">
-            <CoinIcon className="size-3 text-yellow-2" />
+          <div className="text-xs text-light-3">TOTAL PLAYED</div>
+          <div className="flex items-center gap-1.5">
+            <CoinIcon className="size-3.5 text-yellow-2" />
             <div className="font-semibold text-white">
               {affiliate.totalWagered}
             </div>
@@ -35,9 +35,9 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           <DepositIcon className="size-6 text-yellow-2" />
         </div>
         <div className="flex flex-col justify-between gap-1">
-          <div className="text-xs text-foreground/50">TOTAL DEPOSITED</div>
-          <div className="flex items-center gap-1">
-            <CoinIcon className="size-3 text-yellow-2" />
+          <div className="text-xs text-light-3">TOTAL DEPOSITED</div>
+          <div className="flex items-center gap-1.5">
+            <CoinIcon className="size-3.5 text-yellow-2" />
             <div className="font-semibold text-white">
               {affiliate.totalDeposited}
             </div>

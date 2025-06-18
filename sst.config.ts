@@ -22,6 +22,7 @@ export default $config({
         : $app.stage === "dev"
           ? "rainabuse.com"
           : `${$app.stage}-rainabuse.com`;
+          
     const apiDomainName =
       $app.stage === "production"
         ? "api.csgold.com"

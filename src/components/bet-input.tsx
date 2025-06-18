@@ -85,7 +85,7 @@ const BetInput = ({
             inputClassName,
           )}
           onChange={handleInput}
-          placeholder="Enter bet amount"
+          placeholder="Enter play amount"
           value={betAmount > 0 ? betAmount : ""}
           ref={inputRef}
           variant={type === "mines" ? "transparent" : "default"}
@@ -95,7 +95,7 @@ const BetInput = ({
       <div className="flex items-center gap-2 max-md:pr-px">
         {type && type !== "mines" && (
           <div className="flex gap-2 max-md:hidden">
-            <Button variant="secondary" className="h-9 px-2" onClick={clear}>
+            <Button variant="ghost" className="h-9 px-2" onClick={clear}>
               <span>CLEAR</span>
             </Button>
 
@@ -103,7 +103,7 @@ const BetInput = ({
               <Button
                 className="h-9 w-12"
                 key={amount.toString()}
-                variant="secondary"
+                variant="ghost"
                 onClick={() => {
                   handleButtonPressSound();
                   setAmount(
@@ -119,7 +119,7 @@ const BetInput = ({
         )}
 
         <Button
-          variant="secondary"
+          variant="ghost"
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
             handleButtonPressSound();
@@ -129,7 +129,7 @@ const BetInput = ({
           <span>1/2</span>
         </Button>
         <Button
-          variant="secondary"
+          variant="ghost"
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
             handleButtonPressSound();
@@ -139,7 +139,7 @@ const BetInput = ({
           <span>x2</span>
         </Button>
         <Button
-          variant="secondary"
+          variant="ghost"
           className="h-9 w-12 max-md:w-12 max-md:px-0"
           onClick={() => {
             handleButtonPressSound();

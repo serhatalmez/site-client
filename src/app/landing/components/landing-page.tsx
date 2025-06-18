@@ -95,9 +95,8 @@ const alternativeGameLinks = [
   },
   {
     name: "Battles",
-    imagePath: "/assets/house_games/.webp",
+    imagePath: "/assets/house_games/battles.webp",
     path: "/battles",
-    isComingSoon: false,
   },
 ];
 

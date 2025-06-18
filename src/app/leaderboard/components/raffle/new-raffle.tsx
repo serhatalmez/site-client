@@ -5,6 +5,7 @@ import Clock from "@/icons/clock.svg";
 import Trophy from "@/icons/trophy.svg";
 
 import { OtherEntries } from "../other-entries";
+
 export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
   const getDaysSinceStart = () => {
     const now = new Date();

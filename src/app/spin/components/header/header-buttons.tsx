@@ -4,16 +4,15 @@ import { useState } from "react";
 import { VolumeSliderSimple } from "@/components/volume-slider-simple";
 import { EModalType } from "@/features/modal/types";
 import { soundManager } from "@/features/sound/sound-manager";
+import type { RouletteRound } from "@/features/spin/types";
 import { useModal } from "@/hooks/useModal";
 import Info from "@/icons/info.svg";
 
-import type { IRouletteRound } from "../../constants/types";
 interface IHeaderButtonsProps {
-  round: IRouletteRound;
-  className?: string;
+  round: RouletteRound;
 }
 
-const SpinHeaderButtons = ({ round, className }: IHeaderButtonsProps) => {
+const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
   const { openModal } = useModal(EModalType.INFO_MODAL);
   const [soundOn, setSoundOn] = useState(true);
 

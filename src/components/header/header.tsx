@@ -171,7 +171,7 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="bg-0 !!bg-transparent relative  top-0 mb-0 flex w-full justify-center bg-dark-3">
+    <div className="relative top-0  mb-0 flex w-full justify-center bg-dark-2/60 bg-clip-padding backdrop-blur-sm">
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
         <div className="flex items-center gap-3">

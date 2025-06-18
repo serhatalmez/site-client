@@ -1,17 +1,20 @@
-import type { ERouletteColors } from "@/app/spin/constants/types";
 import { api } from "@/config/api";
-import type { IBet } from "@/features/spin/types";
 import type { APIResponse } from "@/types/api";
+
+import type { RouletteColorsEnum, RoulettePlaceBetResponse } from "./types";
 
 const placeBet = async ({
   amount,
   color,
 }: {
   amount: number;
-  color: ERouletteColors;
+  color: RouletteColorsEnum;
 }) => {
   return (
-    await api.post<APIResponse<IBet>>("roulette/place-bet", { amount, color })
+    await api.post<APIResponse<RoulettePlaceBetResponse>>(
+      "roulette/place-bet",
+      { amount, color },
+    )
   ).data;
 };
 

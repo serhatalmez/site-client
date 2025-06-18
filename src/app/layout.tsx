@@ -9,7 +9,6 @@ import React, { Suspense } from "react";
 
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
-import { MaintenancePage } from "@/components/maintenance";
 import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { AppSidebar } from "@/components/navbar/navbar";
@@ -117,7 +116,7 @@ export default function RootLayout({
           >
             <BlockedPage />
             <SiteLoader />
-            <MaintenancePage />
+            {/* <MaintenancePage /> */}
 
             <div className="max-w-screen relative z-10 flex">
               <AppSidebar />
