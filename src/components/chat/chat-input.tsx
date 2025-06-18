@@ -115,7 +115,10 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
         <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
           <textarea
             placeholder="Type message"
-            className="relative flex size-full resize-none text-wrap bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3"
+            className={cn(
+              "relative flex size-full resize-none text-wrap bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3",
+              !me && "placeholder:text-light-5 text-light-5",
+            )}
             onChange={(e) => handleInputChange(e.target.value)}
             onKeyDown={handleKeyDown}
             ref={inputRef}
@@ -126,7 +129,13 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           />
 
           <Popover>
-            <PopoverTrigger className="flex !h-full items-center justify-center p-2 text-light-3 hover:text-yellow-2">
+            <PopoverTrigger
+              className={cn(
+                "flex !h-full items-center justify-center p-2 text-light-5",
+                me && "hover:text-yellow-2 text-light-3",
+              )}
+              disabled={!me}
+            >
               <Emoji className="size-[18px]" />
             </PopoverTrigger>
             <PopoverContent
