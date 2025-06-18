@@ -99,11 +99,8 @@ export function AppSidebar() {
 
   useEffect(() => {
     fetchLeaderboard.mutate();
-    if (me) {
-      fetchTicketInfo.mutate();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [me]);
+    fetchTicketInfo.mutate();
+  }, []);
 
   const [count, setCount] = useState(0);
 
