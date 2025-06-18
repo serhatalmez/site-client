@@ -8,12 +8,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select";
 import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
 import type { SortOption } from "@/features/battles/types";
@@ -93,7 +87,7 @@ const BattlesHeader = ({
 
       <div className="flex gap-2 max-md:w-full">
         <div className="flex gap-2 max-md:w-full">
-          <Select
+          {/* <Select
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
           >
@@ -109,7 +103,7 @@ const BattlesHeader = ({
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select>
+          </Select> */}
           <div className="pointer-events-none absolute -top-3 right-12 z-0 hidden -rotate-12 md:block">
             <Image
               src="/assets/summer/Floater.webp"
