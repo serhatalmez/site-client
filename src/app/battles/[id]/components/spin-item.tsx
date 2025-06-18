@@ -3,7 +3,6 @@ import React, { useRef } from "react";
 
 import { ItemName } from "@/app/battles/components/item-name";
 import AnimatedNumber from "@/components/animated-number";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
@@ -28,7 +27,6 @@ const SpinItem = ({
   isSeededRound,
 }: SpinItemProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const { isMobile } = useDeviceSize();
 
   if (!currentCase || !item) return null;
 
@@ -37,6 +35,7 @@ const SpinItem = ({
     : `url(/battles/glows/white.webp)`;
 
   const isGold = item.id === -1;
+  const isGoldWinningItem = isGold && index === 40;
 
   const itemInfoDivId = isSeededRound
     ? `spinner-item-${isSeededRound}-${index}-info`
@@ -48,7 +47,7 @@ const SpinItem = ({
     ? `csg-special-spinner-item-${isSeededRound}-${index}-gold`
     : `csg-special-spinner-item-${currentRound}-${seat}-${index}-gold`;
 
-  if (!isGold)
+  if (!isGold || (isGold && !isGoldWinningItem))
     return (
       <div className="flex items-center justify-center ">
         <div
@@ -77,6 +76,7 @@ const SpinItem = ({
               <AnimatedNumber value={item.price} animate={false} showCoins />
             </div>
           </div>
+          <link rel="preload" href={item.imageUrl} as="image" />
           <img
             src={item.imageUrl}
             id={itemImgDivId}
@@ -112,7 +112,7 @@ const SpinItem = ({
         )}
       >
         <video
-          style={{ willChange: "transform", background: "transparent" }}
+          style={{ willChange: "transform" }}
           ref={videoRef}
           id={goldItemDivId}
           src="/battles/gold.webm"
