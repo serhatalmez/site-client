@@ -751,7 +751,6 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                         user={user}
                         drops={filledDrops[user.seat]}
                         seat={user.seat}
-                        publicSeed={publicSeed}
                         currentRound={currentRound}
                         currentCase={currentCase}
                         currentBattleState={currentBattleState}

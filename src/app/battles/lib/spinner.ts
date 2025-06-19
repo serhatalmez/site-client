@@ -27,7 +27,7 @@ const GOLD_DUMMY_ITEM: CaseSkinInterface = {
   ticketStart: 0,
   id: -1,
   name: "Gold",
-  imageUrl: "/assets/logo_sprite_inital.webp",
+  imageUrl: "/battles/videoframe_0.png",
   price: 0,
   color: PRICE_COLORS.ORANGE,
 };

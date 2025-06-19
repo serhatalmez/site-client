@@ -79,6 +79,7 @@ export default function Spinner({
   const [generatedItems, setGeneratedItems] = useState<CaseSkinInterface[]>([]);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const spinTimeRef = useRef<number | null>(null);
+  const wasPreviousRoundGoldRef = useRef(false);
 
   function getNormalItems({
     currentRound,
@@ -144,15 +145,10 @@ export default function Spinner({
     if (!currentCase || currentRound < 0 || !battle?.isGoldenSpin) return;
 
     const winningItem = drops[currentRound];
-
     const isGold = winningItem && winningItem.price >= currentCase.price * 3;
 
-    if (isGold) {
-      setIsGoldenSpinRound(true);
-      return;
-    }
-
-    setIsGoldenSpinRound(false);
+    setIsGoldenSpinRound(isGold);
+    wasPreviousRoundGoldRef.current = isGold; // <== set here
   }, [currentRound, currentCase]);
 
   useEffect(() => {
@@ -191,6 +187,7 @@ export default function Spinner({
             ? serverInfo.spinnerTimings.FAST_GOLDEN_SPIN
             : serverInfo.spinnerTimings.GOLDEN_SPIN;
 
+          setIsGoldenSpinRound(false);
           setGeneratedItems(items);
         }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
 
@@ -284,7 +281,7 @@ export default function Spinner({
 
         const correctingTimeoutId = setTimeout(() => {
           const highlightTimeoutId = setTimeout(() => {
-            if (seat === 0 || isGoldenSpinRound === true) {
+            if (seat === 0 || wasPreviousRoundGoldRef.current) {
               soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
             }
 
@@ -326,52 +323,53 @@ export default function Spinner({
 
   const lastScaledIndexRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    if (!spinnerHolderRef.current || !itemRefs.current.length) return;
+  const findClosestToCenter = () => {
     const marker = document.getElementById("csg-spinner-center-marker");
 
-    const findClosestToCenter = () => {
-      const container = spinnerHolderRef.current;
-      if (!container || !marker) return;
+    const container = spinnerHolderRef.current;
+    if (!container || !marker) return;
 
-      const markerRect = marker.getBoundingClientRect();
-      const markerCenter = markerRect.top + markerRect.height / 2;
+    const markerRect = marker.getBoundingClientRect();
+    const markerCenter = markerRect.top + markerRect.height / 2;
 
-      let newScaledIndex: number | null = null;
+    let newScaledIndex: number | null = null;
 
-      itemRefs.current.forEach((ref, index) => {
-        if (!ref) return;
+    itemRefs.current.forEach((ref, index) => {
+      if (!ref) return;
 
-        const rect = ref.getBoundingClientRect();
-        const itemCenter = rect.top + rect.height / 2;
+      const rect = ref.getBoundingClientRect();
+      const itemCenter = rect.top + rect.height / 2;
 
-        const distance = Math.abs(itemCenter - markerCenter);
-        const shouldScale = distance < ITEM_HEIGHT / 2;
+      const distance = Math.abs(itemCenter - markerCenter);
+      const shouldScale = distance < ITEM_HEIGHT / 2;
 
-        if (shouldScale) {
-          newScaledIndex = index;
-          ref.style.transform = `scale(1.03)`;
-          ref.style.transition = "all 0.2s ease";
-          ref.style.opacity = "1";
-        } else {
-          ref.style.transform = `scale(0.87)`;
-          ref.style.opacity = "0.45";
-          ref.style.transition = "all 0.2s ease";
-        }
-      });
-
-      // Play sound only when the scaled item changes
-      if (
-        newScaledIndex !== null &&
-        newScaledIndex !== lastScaledIndexRef.current
-      ) {
-        if (seat === 0 || isGoldenSpinRound === true) {
-          soundManager.play(SOUND_KEYS.BATTLES_CLICK);
-        }
-
-        lastScaledIndexRef.current = newScaledIndex;
+      if (shouldScale) {
+        newScaledIndex = index;
+        ref.style.transform = `scale(1.03)`;
+        ref.style.transition = "all 0.2s ease";
+        ref.style.opacity = "1";
+      } else {
+        ref.style.transform = `scale(0.87)`;
+        ref.style.opacity = "0.45";
+        ref.style.transition = "all 0.2s ease";
       }
-    };
+    });
+
+    // Play sound only when the scaled item changes
+    if (
+      newScaledIndex !== null &&
+      newScaledIndex !== lastScaledIndexRef.current
+    ) {
+      if (seat === 0 || wasPreviousRoundGoldRef.current) {
+        soundManager.play(SOUND_KEYS.BATTLES_CLICK);
+      }
+
+      lastScaledIndexRef.current = newScaledIndex;
+    }
+  };
+
+  useEffect(() => {
+    if (!spinnerHolderRef.current || !itemRefs.current.length) return;
 
     findClosestToCenter();
 
