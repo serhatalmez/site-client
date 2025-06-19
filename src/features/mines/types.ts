@@ -30,11 +30,12 @@ interface MinesSessionResponse {
 interface RoundStateInterface {
   betAmount: number;
   minesCount: number;
-  mines?: number[];
+  mines: number[];
   currentMultiplier: number;
   nextMultiplier: number;
   revealedTiles: number[];
   isPostGame: boolean;
+  isBusted?: boolean;
   state: MinesGameStates;
 }
 

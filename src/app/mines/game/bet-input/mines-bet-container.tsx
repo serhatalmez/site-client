@@ -7,8 +7,12 @@ import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useAppStore } from "@/features/app/store";
-import { placeMinesBet } from "@/features/mines/domains";
-import type { MinesInterface } from "@/features/mines/types";
+import { MinesGameStates } from "@/features/mines/constants";
+import { cashoutMinesBet, placeMinesBet } from "@/features/mines/domains";
+import type {
+  MinesInterface,
+  RoundStateInterface,
+} from "@/features/mines/types";
 import { EModalType } from "@/features/modal/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
@@ -21,18 +25,21 @@ function MinesBetContainer({
   onCashout = () => {},
   onPlaceBet = () => {},
 }: {
-  round;
-  onCashout: () => void;
+  round: RoundStateInterface;
+  onCashout: (data: MinesInterface) => void;
   onPlaceBet: (data: MinesInterface) => void;
 }) {
-  const { serverInfo } = useAppStore(
+  const { serverInfo, me } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
+      me: state.me,
     })),
   );
 
   const maxBet = serverInfo?.maxBet.MINES || 1000;
   const minBet = 0.1;
+
+  const isActiveGame = round.state === MinesGameStates.PLAYING;
 
   const [localBetAmount, setLocalBetAmount] = useState<number>(0);
   const [minesAmount, setMinesAmount] = useState<number>(1);
@@ -48,20 +55,25 @@ function MinesBetContainer({
     },
   });
 
-  const { mutate: cashoutHandler, isPending: isCashoutLoading } = useMutation({
-    mutationFn: onCashout,
-    onSuccess() {},
+  const { mutate: cashout, isPending: isCashoutLoading } = useMutation({
+    mutationFn: cashoutMinesBet,
+    onSuccess(res) {
+      if (res?.success && res.data) {
+        onCashout(res.data);
+      }
+    },
   });
 
-  const handleClick = (isCashout: boolean) => {
+  const handleClick = () => {
     soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
-    if (isOfflineMode) {
+
+    if (!me) {
       loginModal.openModal();
       return;
     }
 
-    if (isActiveGame && isCashout) {
-      cashoutHandler();
+    if (isActiveGame) {
+      cashout();
       return;
     }
 
@@ -101,25 +113,21 @@ function MinesBetContainer({
         variant={isActiveGame ? "green" : "default"}
         size="sm-icon"
         className="h-[42px] w-full rounded-lg"
-        loading={isPending}
-        onClick={() => handleClick(isActiveGame)}
+        loading={isCashoutLoading || isPlaceBetLoading}
+        onClick={() => handleClick()}
       >
         {isActiveGame ? "Cashout" : "Place Bet"}
       </Button>
-      {!(
-        !isActiveGame ||
-        currentCashoutMultiplier <= 0 ||
-        currentCashoutAmount <= 0
-      ) && (
+      {isActiveGame && round.currentMultiplier > 0 && round.betAmount > 0 && (
         <div className=" flex w-full items-center justify-center gap-2.5">
           <p className="font-bold text-green-1">
-            {currentCashoutMultiplier.toFixed(2)} x
+            {round.currentMultiplier.toFixed(2)} x
           </p>
 
-          <span className="flex items-center">
-            <Coin className="mx-1 size-4" />
+          <span className="flex items-center gap-1">
+            <Coin className="size-[18px]" />
             <p className="font-bold text-white">
-              {(currentCashoutAmount * currentCashoutMultiplier).toFixed(2)}
+              {(round.betAmount * round.currentMultiplier).toFixed(2)}
             </p>
           </span>
         </div>

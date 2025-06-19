@@ -76,8 +76,8 @@ const BetInput = ({
         inputClassName,
       )}
     >
-      <div className="flex w-full items-center gap-2 pl-4">
-        <Coin size="size-8" />
+      <div className="flex w-full items-center gap-2 pl-2">
+        <Coin className="size-[18px]" />
         <Input
           type="number"
           className={cn(

@@ -3,23 +3,12 @@ import React, { useEffect, useState } from "react";
 
 import { SOUND_KEYS } from "@/constants/sounds";
 import { MinesGameStates } from "@/features/mines/constants";
+import type { RoundStateInterface } from "@/features/mines/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
 import MinesPostgameScreen from "./screens/mines-postgame-screen";
 import MinesTile from "./tile/mines-tile";
-
-interface ContainerProps {
-  isOfflineMode: boolean;
-  tileClickHandler: (index: number) => void;
-  gameState: MinesGameStates;
-  mineLocations: number[];
-  revealedTiles: number[];
-  isPostGame: boolean;
-  isBust: boolean;
-  currentCashoutMultiplier: number;
-  currentCashoutAmount: number;
-}
 
 type TileData = {
   id: number;
@@ -29,36 +18,32 @@ type TileData = {
 };
 
 const TILE_COUNT = 25;
-const MINE_CHANCE = 0.15;
 
 export default function MinesGameContainer({
-  isOfflineMode,
   tileClickHandler,
-  gameState,
-  mineLocations,
-  revealedTiles,
-  isPostGame = false,
-  isBust = false,
-  currentCashoutMultiplier = 0,
-  currentCashoutAmount = 0,
-}: ContainerProps) {
+  round,
+}: {
+  tileClickHandler: (index: number) => void;
+  round: RoundStateInterface;
+}) {
   const [tiles, setTiles] = useState<TileData[]>([]);
 
   useEffect(() => {
     const newTiles = Array.from({ length: TILE_COUNT }, (_, i) => ({
       id: i,
       isMine:
-        gameState === MinesGameStates.PREGAME
+        round.state === MinesGameStates.PREGAME
           ? false
-          : mineLocations.includes(i),
+          : round.mines.includes(i),
       isRevealed:
-        gameState === MinesGameStates.PREGAME
+        round.state === MinesGameStates.PREGAME
           ? false
-          : revealedTiles.includes(i),
+          : round.revealedTiles.includes(i) || round.isPostGame,
       isPending: false,
     }));
+
     setTiles(newTiles);
-  }, [mineLocations, revealedTiles]);
+  }, [round]);
 
   function markTilePending(index: number) {
     setTiles((prev) =>
@@ -94,20 +79,19 @@ export default function MinesGameContainer({
       )}
       onClick={handleClick}
     >
-      {isPostGame && (
-        <MinesPostgameScreen
-          isBust={isBust}
-          showPostgameScreen={isPostGame}
-          winAmount={currentCashoutAmount}
-          winMultiplier={currentCashoutMultiplier}
-        />
-      )}
+      <MinesPostgameScreen round={round} />
+
       <div
         id="csg-mines-ripple-wrapper"
         className="z-1 pointer-events-none absolute inset-0 overflow-hidden"
       />
 
-      <div className="grid size-full grid-cols-5 gap-x-[8px] gap-y-[10px]">
+      <div
+        className={cn(
+          "grid size-full grid-cols-5 gap-x-[8px] gap-y-[10px]",
+          round.isPostGame && "opacity-20",
+        )}
+      >
         {tiles.map((tile, i) => (
           <MinesTile
             key={i}
@@ -115,8 +99,7 @@ export default function MinesGameContainer({
             isRevealed={tile.isRevealed}
             isPending={tile.isPending}
             onClick={() => {
-              if (isOfflineMode || gameState !== MinesGameStates.PLAYING)
-                return;
+              if (round.state !== MinesGameStates.PLAYING) return;
 
               if (!tile.isRevealed && !tile.isPending) {
                 markTilePending(i);

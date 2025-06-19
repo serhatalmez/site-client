@@ -1,7 +1,7 @@
 "use client";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -12,9 +12,7 @@ import type {
   MinesInterface,
   RoundStateInterface,
 } from "@/features/mines/types";
-import { EModalType } from "@/features/modal/types";
 import { soundManager } from "@/features/sound/sound-manager";
-import { useModal } from "@/hooks/useModal";
 
 import MinesBetContainer from "./bet-input/mines-bet-container";
 import MinesHeader from "./header/mines-header";
@@ -26,8 +24,6 @@ function MinesClient() {
     })),
   );
 
-  const loginModal = useModal(EModalType.SSO_MODAL);
-
   const [round, setRound] = useState<RoundStateInterface>({
     betAmount: 0,
     minesCount: 1,
@@ -35,18 +31,10 @@ function MinesClient() {
     currentMultiplier: 0,
     nextMultiplier: 0,
     revealedTiles: [],
+    isBusted: false,
     isPostGame: false,
     state: MinesGameStates.PREGAME,
   });
-
-  const [isPostGame, setIsPostGame] = useState(false);
-
-  const [mineIdx, setMineIdx] = useState<number[]>([]);
-  const [revealedTiles, setRevealedTiles] = useState<number[]>([]);
-
-  const currentGameCoinAmountRef = useRef<number>(0);
-  const currentGameMultiplierRef = useRef<number>(0);
-  const currentGameNextMultiplierRef = useRef<number>(0);
 
   const { data: sessionResponse } = useQuery({
     enabled: !!me,
@@ -60,7 +48,11 @@ function MinesClient() {
       if (result.data) {
         const gameState: MinesInterface | null = result.data;
 
-        soundManager.play(SOUND_KEYS.MINES_TILE_REVEAL);
+        if (gameState.state === MinesGameStates.FINISHED) {
+          soundManager.play(SOUND_KEYS.MINES_POSTGAME_BUST);
+        } else {
+          soundManager.play(SOUND_KEYS.MINES_TILE_REVEAL);
+        }
 
         updateRound(gameState);
       }
@@ -73,9 +65,9 @@ function MinesClient() {
     }
 
     updateRound(sessionResponse.data);
-  }, [sessionResponse, updateRound]);
+  }, [sessionResponse]);
 
-  function updateRound(gameInfo: MinesInterface | null) {
+  function updateRound(gameInfo: MinesInterface | null, cashout = false) {
     if (!gameInfo) return;
 
     setRound((prev) => ({
@@ -90,14 +82,12 @@ function MinesClient() {
       isPostGame:
         gameInfo.state === MinesGameStates.FINISHED &&
         prev.state === MinesGameStates.PLAYING,
+      isBusted:
+        gameInfo.state === MinesGameStates.FINISHED &&
+        prev.state === MinesGameStates.PLAYING &&
+        !cashout,
       state: gameInfo.state || MinesGameStates.PREGAME,
     }));
-
-    if (state === MinesGameStates.FINISHED) {
-      if (round.state !== MinesGameStates.PREGAME) {
-        setIsPostGame(true);
-      }
-    }
   }
 
   return (
@@ -111,9 +101,11 @@ function MinesClient() {
         <div className="z-10 w-full">
           <MinesBetContainer
             round={round}
-            onCashout={cashOutBet}
+            onCashout={(data: MinesInterface) => {
+              updateRound(data, true);
+            }}
             onPlaceBet={(data: MinesInterface) => {
-              updateGameStateFromSession(data, prevGameStateRef);
+              updateRound(data);
             }}
           />
         </div>
@@ -136,12 +128,10 @@ function MinesClient() {
             />
           </div>
           <MinesGameContainer
-            tileClickHandler={handleMineClick}
-            isPostGame={isPostGame}
-            mineLocations={mineIdx}
-            revealedTiles={revealedTiles}
-            currentCashoutMultiplier={currentGameMultiplierRef.current}
-            currentCashoutAmount={currentGameCoinAmountRef.current}
+            tileClickHandler={(index: number) => {
+              selectTile({ field: index });
+            }}
+            round={round}
           />
         </div>
       </div>
