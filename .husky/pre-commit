@@ -1,8 +1,20 @@
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
+# #!/bin/sh
+# . "$(dirname "$0")/_/husky.sh"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+# export NVM_DIR="$HOME/.nvm"
+# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
-yarn format
-git add .
+# yarn format
+# git add .
+
+
+
+#i was getting error
+#Please remove the following two lines from .husky/pre-commit:
+
+#!/usr/bin/env sh
+# . "$(dirname -- "$0")/_/husky.sh"
+
+# They WILL FAIL in v10.0.0
+
+# Usage Error: The project in \client-main\package.json doesn't seem to have been installed - running an install there might help
