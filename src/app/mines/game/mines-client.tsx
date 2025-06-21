@@ -44,7 +44,7 @@ function MinesClient() {
 
   const { mutate: selectTile } = useMutation({
     mutationFn: selectMinesTile,
-    onSuccess: (result: { data: MinesInterface | null; }) => {
+    onSuccess: (result: { data: MinesInterface | null }) => {
       if (result.data) {
         const gameState: MinesInterface | null = result.data;
 
@@ -91,7 +91,7 @@ function MinesClient() {
   }
 
   return (
-    <div className="relative flex size-full max-w-[1048px] flex-col gap-1 -mt-1 md:mt-0 px-0 transition-all md:gap-6">
+    <div className="relative -mt-1 flex size-full max-w-[1048px] flex-col gap-1 px-0 transition-all md:mt-0 md:gap-6">
       <link rel="preload" href="/assets/mines/images/fish.webp" as="image" />
       <link rel="preload" href="/assets/mines/images/crab.webp" as="image" />
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />

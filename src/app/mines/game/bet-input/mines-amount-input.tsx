@@ -13,7 +13,7 @@ function MinesAmountInput({
   updateAmount: (amount: number) => void;
 }) {
   return (
-    <div className="mt-1 md:mt-3 flex w-full flex-col gap-3">
+    <div className="mt-1 flex w-full flex-col gap-3 md:mt-3">
       <p className="relative flex w-full justify-start text-sm font-medium text-light-2">
         Number of Mines
       </p>
