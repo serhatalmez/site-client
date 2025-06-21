@@ -48,7 +48,7 @@ function MinesBetContainer({
 
   const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
     mutationFn: placeMinesBet,
-    onSuccess(res) {
+    onSuccess(res: { success: any; data: MinesInterface; }) {
       if (res?.success && res.data) {
         onPlaceBet(res.data);
       }
@@ -57,7 +57,7 @@ function MinesBetContainer({
 
   const { mutate: cashout, isPending: isCashoutLoading } = useMutation({
     mutationFn: cashoutMinesBet,
-    onSuccess(res) {
+    onSuccess(res: { success: any; data: MinesInterface; }) {
       if (res?.success && res.data) {
         onCashout(res.data);
       }
@@ -89,8 +89,8 @@ function MinesBetContainer({
   }
 
   return (
-    <div className="relative flex h-[340px] w-full flex-col items-start justify-start  gap-3 bg-transparent">
-      <p className="relative flex w-full justify-start text-sm font-medium text-light-2">
+    <div className="relative flex h-[340px] w-full flex-col items-start justify-start md:gap-3 gap-2 bg-transparent">
+      <p className="relative flex w-full justify-start text-sm font-medium text-light-2 -mt-2 md:mt-0">
         Play Amount
       </p>
 

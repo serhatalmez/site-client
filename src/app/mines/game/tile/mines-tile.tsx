@@ -31,7 +31,7 @@ function MinesTile({ isMine, onClick, isRevealed, isPending }: MinesTileProps) {
         />
         <div
           className={cn(
-            `linear relative z-10 flex size-full items-center justify-center rounded-[14px] p-3.5 transition duration-300 group-hover:brightness-125 lg:p-6`,
+            `linear relative z-10 flex size-full items-center justify-center rounded-[10px] p-3.5 transition duration-300 group-hover:brightness-125 lg:p-6`,
             innerStyleMap[type],
           )}
         >

@@ -44,7 +44,7 @@ function MinesClient() {
 
   const { mutate: selectTile } = useMutation({
     mutationFn: selectMinesTile,
-    onSuccess: (result) => {
+    onSuccess: (result: { data: MinesInterface | null; }) => {
       if (result.data) {
         const gameState: MinesInterface | null = result.data;
 
@@ -91,13 +91,13 @@ function MinesClient() {
   }
 
   return (
-    <div className="relative flex size-full max-w-[1048px] flex-col gap-3 px-0 transition-all md:gap-6">
+    <div className="relative flex size-full max-w-[1048px] flex-col gap-1 -mt-1 md:mt-0 px-0 transition-all md:gap-6">
       <link rel="preload" href="/assets/mines/images/fish.webp" as="image" />
       <link rel="preload" href="/assets/mines/images/crab.webp" as="image" />
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <MinesHeader />
-      <div className="flex flex-1 flex-col items-center justify-center gap-0 transition-all md:flex-row md:items-start md:gap-4">
+      <div className="flex flex-1 flex-col-reverse items-center justify-center gap-4 transition-all md:flex-row md:items-start">
         <div className="z-10 w-full">
           <MinesBetContainer
             round={round}
