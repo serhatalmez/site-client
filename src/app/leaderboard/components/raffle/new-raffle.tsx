@@ -10,12 +10,12 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
   const getDaysSinceStart = () => {
     const now = new Date();
     const end = new Date(endDate);
-    const daysInAWeek = 8;
+    const daysInAWeek = 7;
 
     const msInDay = 1000 * 60 * 60 * 24;
     const daysUntilEnd = Math.floor((end.getTime() - now.getTime()) / msInDay);
     const daysSinceStart = Math.max(0, daysInAWeek - daysUntilEnd);
-    return Math.min(daysSinceStart, 7);
+    return Math.min(daysSinceStart, 6);
   };
 
   const maxFrame = getDaysSinceStart();
