@@ -3,19 +3,19 @@ import { api } from "@/config/api";
 import type { RakeCaseTypes } from "./types";
 
 const fetchInfo = async () => {
-  return api.get(`/rewards/info`);
+  return api.get(`/reward/info`);
 };
 
 const fetchRankcase = async (caseId: number) => {
-  return api.get(`/rewards/rank-case/case-info/${caseId}`);
+  return api.get(`/reward/rank-case/case-info/${caseId}`);
 };
 
 const redeemRakeCase = async (rakeType: RakeCaseTypes) => {
-  return api.post("/rewards/rake-case/redeem", { rakeType });
+  return api.post("/reward/rake-case/redeem", { rakeType });
 };
 
 const redeemRankCase = async (caseId: number) => {
-  return api.post("/rewards/rank-case/redeem", { caseId });
+  return api.post("/reward/rank-case/redeem", { caseId });
 };
 
 export { fetchInfo, fetchRankcase, redeemRakeCase, redeemRankCase };
