@@ -267,7 +267,7 @@ const TopThreeMobile = () => {
           </div>
         </div>
       </div>
-      <div className="absolute left-4 top-48 px-6">
+      <div className="absolute left-4 top-44 px-6">
         <Image
           src={`https://cdn.csgold.bet/assets/v2/lb/card_2.png`}
           alt={`Leaderboard Card 2`}
@@ -320,7 +320,7 @@ const TopThreeMobile = () => {
           </div>
         </div>
       </div>
-      <div className="absolute right-4 top-48 px-6">
+      <div className="absolute right-4 top-52 px-6">
         <Image
           src={`https://cdn.csgold.bet/assets/v2/lb/card_3.png`}
           alt={`Leaderboard Card 3`}
