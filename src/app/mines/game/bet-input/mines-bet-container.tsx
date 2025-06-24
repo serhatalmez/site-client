@@ -102,11 +102,13 @@ function MinesBetContainer({
         minAmount={minBet}
         buttonPressSound={true}
         inputClassName="w-full bg-dark-4 flex items-center justify-center rounded-lg"
+        disabled={isActiveGame}
       />
 
       <MinesAmountInput
         amount={minesAmount}
         updateAmount={handleSetMinesAmount}
+        disabled={isActiveGame}
       />
 
       <Button

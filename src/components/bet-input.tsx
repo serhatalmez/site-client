@@ -21,6 +21,7 @@ interface BetInputProps {
   onBetAmountChange: (amount: number) => void;
   inputClassName?: string;
   buttonPressSound?: boolean;
+  disabled?: boolean;
 }
 
 const BetInput = ({
@@ -31,6 +32,7 @@ const BetInput = ({
   onBetAmountChange,
   inputClassName = "",
   buttonPressSound = false,
+  disabled = false,
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
 
@@ -89,6 +91,7 @@ const BetInput = ({
           value={betAmount > 0 ? betAmount : ""}
           ref={inputRef}
           variant={type === "mines" ? "transparent" : "default"}
+          disabled={disabled}
         />
       </div>
 
@@ -111,6 +114,7 @@ const BetInput = ({
                       100,
                   );
                 }}
+                disabled={disabled}
               >
                 <span>+{amount}</span>
               </Button>
@@ -125,6 +129,7 @@ const BetInput = ({
             handleButtonPressSound();
             setAmount(betAmount / 2);
           }}
+          disabled={disabled}
         >
           <span>1/2</span>
         </Button>
@@ -135,6 +140,7 @@ const BetInput = ({
             handleButtonPressSound();
             setAmount(betAmount * 2);
           }}
+          disabled={disabled}
         >
           <span>x2</span>
         </Button>
@@ -146,6 +152,7 @@ const BetInput = ({
             setAmount(Math.min(balance, maxAmount));
             setTicker(ticker + 1);
           }}
+          disabled={disabled}
         >
           <span>MAX</span>
         </Button>

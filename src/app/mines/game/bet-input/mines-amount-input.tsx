@@ -8,9 +8,11 @@ import { cn } from "@/lib/utils";
 function MinesAmountInput({
   amount,
   updateAmount,
+  disabled = false,
 }: {
   amount: number;
   updateAmount: (amount: number) => void;
+  disabled: boolean;
 }) {
   return (
     <div className="mt-1 flex w-full flex-col gap-3 md:mt-3">
@@ -37,6 +39,7 @@ function MinesAmountInput({
 
               updateAmount(newAmount);
             }}
+            disabled={disabled}
           />
         </div>
         <div className="flex items-center">
@@ -46,6 +49,7 @@ function MinesAmountInput({
             onClick={() => {
               updateAmount(amount !== 0 ? amount - 1 : 0);
             }}
+            disabled={amount === 0 || disabled}
           >
             <ChevronDown />
           </Button>
@@ -56,6 +60,7 @@ function MinesAmountInput({
             onClick={() => {
               updateAmount(amount + 1);
             }}
+            disabled={amount === 24 || disabled}
           >
             <ChevronUp />
           </Button>
@@ -72,6 +77,7 @@ function MinesAmountInput({
               "w-full rounded-lg bg-dark-2 text-light-4",
               amount === betAmount && "bg-dark-1",
             )}
+            disabled={disabled}
             onClick={() => updateAmount(betAmount)}
           >
             {betAmount}
