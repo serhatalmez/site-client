@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { OtherEntries } from "@/app/leaderboard/components/other-entries";
-import { TopThreeNormal } from "@/app/leaderboard/components/top-three";
+import { TopThreeWrapper } from "@/app/leaderboard/components/top-three";
 import { useAppStore } from "@/features/app/store";
 import { getLeaderboard } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
@@ -67,17 +67,17 @@ const Leaderboard = () => {
   return (
     <div className="flex w-full flex-col">
       <div className="relative mt-4">
-        <TopThreeNormal />
+        <TopThreeWrapper />
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2.5 max-md:mt-96 lg:mt-96">
           <div className="flex w-full items-center justify-between">
-            <div className="flex items-center gap-2">
+            <div className="z-10 flex items-center gap-2">
               <Trophy className="size-4 text-light-2" />
               <span className="font-semibold text-light-2">
                 {userPlacement ? `#${userPlacement}` : "#N/A"}
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="z-10 flex items-center gap-2">
               <Clock className="size-4 text-yellow-2" />
               <span className="font-medium text-yellow-2">{timeRemaining}</span>
             </div>
