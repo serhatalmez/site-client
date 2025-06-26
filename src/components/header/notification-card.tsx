@@ -4,11 +4,11 @@ import { twMerge } from "tailwind-merge";
 
 import {
   getBgColorByCode,
+  getIconByCode,
   getTextColorByCode,
   NotificationCodeToTitle,
 } from "@/features/notification/constants";
 import type { NotificationInterface } from "@/features/notification/types";
-import Notification from "@/icons/notification.svg";
 import parseNotification from "@/lib/parseNotification";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +19,7 @@ interface NotificationCardProps {
 const NotificationCard: React.FC<NotificationCardProps> = ({
   notification,
 }) => {
+  const IconComponent = getIconByCode(notification.code);
   return (
     <div
       className={twMerge(
@@ -29,12 +30,14 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
     >
       <div className="flex size-16 items-center justify-center rounded-l-md">
         <div className="flex size-full items-center justify-center">
-          <Notification
-            className={cn(
-              "!size-5",
-              getTextColorByCode(notification.code, notification.type),
-            )}
-          />
+          {IconComponent && (
+            <IconComponent
+              className={cn(
+                "size-6",
+                getTextColorByCode(notification.code, notification.type),
+              )}
+            />
+          )}
         </div>
       </div>
       <div className="flex w-full flex-col gap-3 rounded-r bg-dark-1 p-3 px-4">

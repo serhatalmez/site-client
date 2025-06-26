@@ -94,6 +94,42 @@ const getBgColorByCode = (code: NotificationCodeEnum, type: string): string => {
   }
 };
 
+import Deposit from "@/icons/deposit.svg";
+import LevelUp from "@/icons/level_up.svg";
+import Bonus from "@/icons/rewards_bonuses.svg";
+import Tip from "@/icons/tip-rain.svg";
+import Withdraw from "@/icons/withdraw.svg";
+
+const CODE_TO_ICON: Record<NotificationCodeEnum, string> = {
+  PAYMENT_IN_PROGRESS: Deposit,
+  PAYMENT_SUCCESSFUL: Deposit,
+  PAYMENT_FAILED: Deposit,
+  WITHDRAWAL_IN_PROGRESS: Withdraw,
+  TRADE_SUCCESSFUL: Deposit,
+  TRADE_OFFER_SUBMITTED: Deposit,
+  TRADE_MANUAL_APPROVAL_PENDING: Deposit,
+  TRADE_APPROVED_BY_USER: Deposit,
+  TRADE_REJECTED_BY_USER: Deposit,
+  GIFTCARD: Bonus,
+  PROMOCODE: Bonus,
+  STAFF_CREDIT: Bonus,
+  TIP_RECEIVED: Tip,
+  TIP_SENT: Tip,
+  LEVEL_UNLOCKED: LevelUp,
+  RAFFLE_REWARD: Bonus,
+  LEADERBOARD_REWARD: Bonus,
+};
+
+const getIconByCode = (
+  code: NotificationCodeEnum,
+): React.FC<React.SVGProps<SVGSVGElement>> | null => {
+  const IconComponent = CODE_TO_ICON[code];
+  if (IconComponent) {
+    return IconComponent as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+  }
+  return null;
+};
+
 const getTextColorByCode = (
   code: NotificationCodeEnum,
   type: string,
@@ -140,6 +176,7 @@ const getTextColorByCode = (
 export {
   getBgColorByCode,
   getBgColorByType,
+  getIconByCode,
   getTextColorByCode,
   getTextColorByType,
   NOTIFICATION_CODE_TEXTS,
