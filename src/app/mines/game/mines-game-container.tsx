@@ -39,19 +39,11 @@ export default function MinesGameContainer({
         round.state === MinesGameStates.PREGAME
           ? false
           : round.revealedTiles.includes(i) || round.isPostGame,
-      isPending: false,
+      isPending: round.pendingTiles?.includes(i) || false,
     }));
 
     setTiles(newTiles);
-  }, [round.state]);
-
-  function markTilePending(index: number) {
-    setTiles((prev) =>
-      prev.map((tile) =>
-        tile.id === index ? { ...tile, isPending: true } : tile,
-      ),
-    );
-  }
+  }, [round]);
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const wrapper = document.getElementById("csg-mines-ripple-wrapper");
@@ -102,7 +94,6 @@ export default function MinesGameContainer({
               if (round.state !== MinesGameStates.PLAYING) return;
 
               if (!tile.isRevealed && !tile.isPending) {
-                markTilePending(i);
                 tileClickHandler(i);
               }
             }}

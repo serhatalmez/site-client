@@ -34,6 +34,7 @@ interface RoundStateInterface {
   currentMultiplier: number;
   nextMultiplier: number;
   revealedTiles: number[];
+  pendingTiles: number[];
   isPostGame: boolean;
   isBusted?: boolean;
   state: MinesGameStates;

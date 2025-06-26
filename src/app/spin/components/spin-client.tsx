@@ -93,9 +93,12 @@ function SpinClient() {
         setTimeout(() => {
           setRound((prev) => ({
             ...prev,
-            state: RouletteStatesEnum.FINISHED,
+            state:
+              prev.state !== RouletteStatesEnum.PREPARATION
+                ? RouletteStatesEnum.FINISHED
+                : RouletteStatesEnum.PREPARATION,
           }));
-        }, 8000 - timeElapsed);
+        }, 7000 - timeElapsed);
       }
     },
     [getServerTime],
@@ -150,9 +153,12 @@ function SpinClient() {
 
         setRound((prev) => ({
           ...prev,
-          state: RouletteStatesEnum.FINISHED,
+          state:
+            prev.state !== RouletteStatesEnum.PREPARATION
+              ? RouletteStatesEnum.FINISHED
+              : RouletteStatesEnum.PREPARATION,
         }));
-      }, 8000);
+      }, 6500);
 
       return () => clearTimeout(spinTimeout);
     }

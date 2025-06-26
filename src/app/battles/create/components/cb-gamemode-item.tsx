@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -54,7 +55,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   onSelect,
   isCrazy,
 }) => {
-  const isSelectable = () => {
+  const isSelectable = useMemo(() => {
     if (
       itemGamemode === EBattleMode.TERMINAL &&
       selectedMode === EBattleMode.GROUP
@@ -83,7 +84,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
     }
 
     return true;
-  };
+  }, [itemGamemode, selectedMode, isCrazy]);
 
   const hasSelectedVersus = data.some((item) => item.value === selectedVersus);
 
@@ -95,8 +96,6 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   const shouldHighlight =
     selectedMode === itemGamemode ||
     (isSpecialMode && hasSelectedVersus && itemTitle !== "Group");
-
-  const isGamemodeSelectable = isSelectable();
 
   const isValidPlayerMode = (playerMode: string) => {
     if (itemTitle === "Group" && playerMode === EBattlePlayerMode.TWO_V_TWO) {
@@ -111,10 +110,10 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         "flex flex-col gap-6 p-6 border-l-2 w-full bg-dark-3 rounded transition-colors duration-200 ease-out",
         BorderColorsForTitleType[itemTitle],
         !shouldHighlight && "border-transparent",
-        !isGamemodeSelectable && "opacity-50 cursor-not-allowed",
+        !isSelectable && "opacity-50 cursor-not-allowed",
       )}
       style={
-        shouldHighlight && isGamemodeSelectable
+        shouldHighlight && isSelectable
           ? {
               background: `linear-gradient(90deg, ${GradientColorForTitleType[itemTitle]} 0%, #181A22 50%)`,
             }
@@ -133,7 +132,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
           <div
             className={twMerge(
               "font-bold text-white",
-              !isGamemodeSelectable && "text-gray-500",
+              !isSelectable && "text-gray-500",
             )}
           >
             {itemTitle}
@@ -170,16 +169,15 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
                   : "ghost"
               }
               onClick={() => {
-                if (isGamemodeSelectable && isValid) {
+                if (isSelectable && isValid) {
                   onSelect(itemGamemode, item.value as EBattlePlayerMode);
                 }
               }}
               className={twMerge(
                 "font-semibold",
-                (!isValid || !isGamemodeSelectable) &&
-                  "opacity-50 cursor-not-allowed",
+                (!isValid || !isSelectable) && "opacity-50 cursor-not-allowed",
               )}
-              disabled={!isValid || !isGamemodeSelectable}
+              disabled={!isValid || !isSelectable}
             >
               {item.label}
             </Button>

@@ -28,6 +28,7 @@ function MinesClient() {
     betAmount: 0,
     minesCount: 1,
     mines: [],
+    pendingTiles: [],
     currentMultiplier: 0,
     nextMultiplier: 0,
     revealedTiles: [],
@@ -74,6 +75,12 @@ function MinesClient() {
       betAmount: gameInfo.amount,
       minesCount: gameInfo.minesCount,
       mines: gameInfo.mines || [],
+      pendingTiles:
+        gameInfo.state !== MinesGameStates.PLAYING
+          ? []
+          : (prev.pendingTiles || []).filter(
+              (tile) => !gameInfo.rounds.some((round) => round.field === tile),
+            ),
       currentMultiplier: gameInfo.currentMultiplier || 0,
       nextMultiplier: gameInfo.nextMultiplier || 0,
       revealedTiles: gameInfo.rounds
@@ -129,6 +136,11 @@ function MinesClient() {
           </div>
           <MinesGameContainer
             tileClickHandler={(index: number) => {
+              setRound((prev) => ({
+                ...prev,
+                pendingTiles: [...(prev.pendingTiles || []), index],
+              }));
+              soundManager.play(SOUND_KEYS.MINES_TILE_CLICK);
               selectTile({ field: index });
             }}
             round={round}

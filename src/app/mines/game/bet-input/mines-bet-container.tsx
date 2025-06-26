@@ -48,7 +48,7 @@ function MinesBetContainer({
 
   const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
     mutationFn: placeMinesBet,
-    onSuccess(res: { success: boolean; data: MinesInterface }) {
+    onSuccess(res) {
       if (res?.success && res.data) {
         onPlaceBet(res.data);
       }
@@ -57,7 +57,7 @@ function MinesBetContainer({
 
   const { mutate: cashout, isPending: isCashoutLoading } = useMutation({
     mutationFn: cashoutMinesBet,
-    onSuccess(res: { success: boolean; data: MinesInterface }) {
+    onSuccess(res) {
       if (res?.success && res.data) {
         onCashout(res.data);
       }
@@ -117,6 +117,15 @@ function MinesBetContainer({
         className="h-[42px] w-full rounded-lg"
         loading={isCashoutLoading || isPlaceBetLoading}
         onClick={() => handleClick()}
+        disabled={
+          isActiveGame
+            ? isCashoutLoading || !round.betAmount || !round.currentMultiplier
+            : isPlaceBetLoading ||
+              !localBetAmount ||
+              localBetAmount < minBet ||
+              localBetAmount > maxBet ||
+              !minesAmount
+        }
       >
         {isActiveGame ? "Cashout" : "Place Bet"}
       </Button>

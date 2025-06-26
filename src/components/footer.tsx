@@ -43,7 +43,7 @@ function Footer() {
           <div className="font-sm flex w-full flex-col justify-between gap-6 lg:h-full lg:w-[600px]">
             <div className="flex flex-col gap-4">
               <div className="flex w-full">
-                <LogoArea />
+                <LogoArea footer />
               </div>
               <div className="text-sm">
                 The Most Innovative And Rewarding Online Skins Platform
@@ -56,12 +56,12 @@ function Footer() {
                 {Providers.map((provider) => (
                   <Image
                     key={provider}
-                    src={`/assets/v2/cashier/providers-v.2.3/${provider}-provider.webp`}
+                    src={`/assets/providers/${provider}-provider.webp`}
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}
                     unoptimized
-                    className="size-4"
+                    className="size-6"
                   />
                 ))}
               </div>

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-const LogoArea = () => {
+const LogoArea = ({ footer }: { footer?: boolean }) => {
   const router = useRouter();
 
   const goToHome = () => {
@@ -22,8 +22,8 @@ const LogoArea = () => {
       <Image
         src={"/shared/logo-summer.webp"}
         alt="CSGOLD"
-        width={166}
-        height={42}
+        width={footer ? 220 : 166}
+        height={footer ? 60 : 45}
         draggable={false}
         priority
       />
