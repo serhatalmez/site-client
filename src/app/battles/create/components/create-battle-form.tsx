@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Label } from "@/components/ui/label";
@@ -49,6 +50,10 @@ export function CreateBattleForm() {
     })),
   );
 
+  const [selectedGamePlayerMode, setSelectedGamePlayerMode] = useState<
+    EBattleMode.NORMAL | EBattleMode.GROUP | EBattleMode.TEAM
+  >(EBattleMode.NORMAL);
+
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -72,6 +77,12 @@ export function CreateBattleForm() {
               data={mode.data}
               isCrazy={isCrazy}
               onSelect={(value, playerMode) => {
+                setSelectedGamePlayerMode(
+                  value as
+                    | EBattleMode.NORMAL
+                    | EBattleMode.GROUP
+                    | EBattleMode.TEAM,
+                );
                 useBattlesStore.setState({
                   selectedMode: value as EBattleMode,
                   selectedVersus: playerMode as EBattlePlayerMode,
@@ -187,7 +198,7 @@ export function CreateBattleForm() {
                 useBattlesStore.setState({
                   selectedMode:
                     selectedMode === EBattleMode.TERMINAL
-                      ? EBattleMode.NORMAL
+                      ? selectedGamePlayerMode
                       : EBattleMode.TERMINAL,
                 });
               }
@@ -207,7 +218,7 @@ export function CreateBattleForm() {
                 useBattlesStore.setState({
                   selectedMode:
                     selectedMode === EBattleMode.JACKPOT
-                      ? EBattleMode.NORMAL
+                      ? selectedGamePlayerMode
                       : EBattleMode.JACKPOT,
                 });
               }
