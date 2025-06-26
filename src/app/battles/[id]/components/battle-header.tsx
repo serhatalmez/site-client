@@ -104,7 +104,7 @@ export function BattleHeader({
       </div>
       <div className="mt-5 flex w-full items-center justify-between">
         <div className="flex w-max flex-col justify-center gap-3">
-          <span className="flex items-center gap-2 text-sm font-medium text-light-2">
+          <span className="flex items-center gap-2 text-sm font-medium text-light-3">
             <CaseIcon className="size-4" />
             Battle Cost
           </span>

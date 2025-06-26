@@ -43,7 +43,7 @@ export default function MinesGameContainer({
     }));
 
     setTiles(newTiles);
-  }, [round]);
+  }, [round.state]);
 
   function markTilePending(index: number) {
     setTiles((prev) =>

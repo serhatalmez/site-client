@@ -257,11 +257,12 @@ module.exports = {
           "100%": { transform: "scale(.9)" },
         },
         "mines-tile-icon-pending": {
-          "0%": { transform: "scale(.9)", filter: "opacity(0.8)" },
-          "50%": { transform: "scale(1.1)", filter: "opacity(1.0)" },
+          "0%": { transform: "scale(.9)", opacity: "0.8", brightness: "0.8" },
+          "50%": { transform: "scale(1.1)", opacity: "1", brightness: "1.2" },
           "100%": {
             transform: "scale(.9)",
-            filter: "opacity(0.8)",
+            opacity: "0.8",
+            brightness: "0.8",
           },
         },
         "reveal-tile-icon": {
