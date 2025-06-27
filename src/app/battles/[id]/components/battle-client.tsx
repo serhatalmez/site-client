@@ -488,7 +488,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
           drops: [
             ...user.drops,
             Number(
-              roundData.drops.find((drop) => drop.userId === user.id)?.itemId,
+              roundData.drops?.find((drop) => drop.userId === user.id)?.itemId,
             ),
           ],
         })),
@@ -537,7 +537,9 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
       setBattle((prev) => ({
         ...prev!,
-        users: [...prev!.users, user],
+        users: prev!.users.some((u) => u.id === user.id)
+          ? prev!.users
+          : [...prev!.users, user],
       }));
     },
   });
