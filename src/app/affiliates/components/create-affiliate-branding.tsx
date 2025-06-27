@@ -112,7 +112,7 @@ export default function CreateAffiliateBranding({
           />
           <div
             style={{
-              top: "78.85%",
+              top: "80.85%",
               left: "26%",
               width: "46%",
               rotate: "0.5deg",
@@ -138,7 +138,7 @@ export default function CreateAffiliateBranding({
             />
             <div
               style={{
-                top: "50.5%",
+                top: "52.5%",
                 textAlign: "center",
                 width: "45%",
                 left: "8.5%",
