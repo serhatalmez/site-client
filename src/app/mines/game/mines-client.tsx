@@ -92,6 +92,7 @@ function MinesClient() {
       isBusted:
         gameInfo.state === MinesGameStates.FINISHED &&
         prev.state === MinesGameStates.PLAYING &&
+        gameInfo.multiplier === 0 &&
         !cashout,
       state: gameInfo.state || MinesGameStates.PREGAME,
     }));
