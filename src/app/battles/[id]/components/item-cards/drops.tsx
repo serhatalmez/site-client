@@ -36,7 +36,7 @@ const Drops: React.FC<DropsProps> = ({
   }, [drops]);
 
   return (
-    <div className="relative mt-0 grid w-full grid-cols-1 justify-between gap-3 overflow-hidden lg:grid-cols-2">
+    <div className="relative mt-0 grid h-fit w-full grid-cols-1 justify-between gap-3 overflow-hidden lg:grid-cols-2">
       {computedDrops.map((item, index) => (
         <ItemCard key={index} item={item} />
       ))}
