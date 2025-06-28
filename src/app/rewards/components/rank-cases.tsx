@@ -277,7 +277,10 @@ const RankCases: React.FC<RankCasesProps> = ({
                     </Button>
                     <Button
                       size="sm"
-                      disabled={userXP < rank.unlockXP}
+                      disabled={
+                        userXP < rank.unlockXP ||
+                        (rankKeysData[rank.id.toLowerCase()] || 0) <= 0
+                      }
                       onClick={() => handleOpenCase(rank.id)}
                       className="w-full text-sm font-semibold"
                     >

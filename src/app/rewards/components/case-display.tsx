@@ -4,6 +4,7 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { PrizePoolInfo, TPrizePoolType } from "@/features/battles/types";
+import { MINIMUM_RAKEBACK_BALANCE } from "@/features/reward/constants";
 
 interface CaseDisplayProps {
   handleInspectRakeCase: (type: TPrizePoolType) => void;
@@ -102,7 +103,10 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                   <Button
                     size="sm"
                     onClick={() => handleOpenRakeCase(type)}
-                    disabled={isLocked || rakeCase?.redeemable === 0}
+                    disabled={
+                      isLocked ||
+                      (rakeCase?.redeemable ?? 0) < MINIMUM_RAKEBACK_BALANCE
+                    }
                     className="flex-1"
                   >
                     Claim

@@ -2,13 +2,17 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
 import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
 import { Icons } from "@/constants/icons";
 import type { TPrizePoolType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
-import { REWARDS_QUERY_KEYS } from "@/features/reward/constants";
+import {
+  MINIMUM_RAKEBACK_BALANCE,
+  REWARDS_QUERY_KEYS,
+} from "@/features/reward/constants";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
@@ -186,7 +190,11 @@ const RewardsDropDown = ({
                   closeDropDown?.();
                   const poolInfo = rewardsInfo.rakeCases[type];
                   if (!poolInfo || !poolInfo.rakeCase) return;
-
+                  if (poolInfo.redeemable <= MINIMUM_RAKEBACK_BALANCE) {
+                    return toast.error(
+                      `You need to have at least ${MINIMUM_RAKEBACK_BALANCE} in your rakeback balance to claim this case.`,
+                    );
+                  }
                   inspectRewardCaseModal.openModal({
                     response: {
                       success: true,
