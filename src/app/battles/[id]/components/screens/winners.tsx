@@ -4,6 +4,7 @@ import type {
   BattleWinnersInterface,
   DetailedBattleUserInterface,
 } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 import { formatName } from "@/utils/format-name";
 
 export default function Winners({
@@ -18,7 +19,12 @@ export default function Winners({
   );
 
   return (
-    <div className="z-[100] flex items-center gap-2 text-sm font-bold text-white">
+    <div
+      className={cn(
+        "z-[100] flex items-center gap-2 text-sm font-bold text-white",
+        winnerUsers.length > 2 && "max-md:flex-col max-md:gap-0",
+      )}
+    >
       {winnerUsers.map((user, index) => (
         <div
           key={index + user.id + "winners"}
