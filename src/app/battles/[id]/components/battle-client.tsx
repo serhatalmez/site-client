@@ -66,6 +66,11 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   );
 
   useEffect(() => {
+    socket.emit("leave_room", {
+      roomType: ERoomType.SERVICE,
+      value: "case",
+    });
+
     socket.emit("join_room", {
       roomType: ERoomType.BATTLE,
       value: id,
