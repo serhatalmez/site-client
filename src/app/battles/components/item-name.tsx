@@ -59,8 +59,13 @@ const extractComponents = (str: string): ItemComponents => {
     } else {
       components.skinName = parts[1];
     }
+  } else {
+    components.weaponName = str;
+    if (components.isKnife) {
+      components.weaponName = components.weaponName.replace("★", "").trim();
+      components.skinName = "Vanilla";
+    }
   }
-
   return components;
 };
 

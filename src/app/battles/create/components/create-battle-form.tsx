@@ -177,6 +177,7 @@ export function CreateBattleForm() {
             hoverBorder="border-[#473C68]"
             hoverText="text-[#9C7BFF]"
             Icon={BattleCursed}
+            disabled={selectedMode === EBattleMode.GROUP}
             setState={() => {
               if (selectedMode !== EBattleMode.GROUP) {
                 useBattlesStore.setState({
@@ -193,6 +194,7 @@ export function CreateBattleForm() {
             hoverBorder="border-[#614A11]"
             hoverText="text-[#E4A50C]"
             Icon={Warning}
+            disabled={selectedMode === EBattleMode.GROUP}
             setState={() => {
               if (selectedMode !== EBattleMode.GROUP) {
                 useBattlesStore.setState({
@@ -213,6 +215,7 @@ export function CreateBattleForm() {
             hoverBorder="border-[#21482C]"
             hoverText="text-[#58F67B]"
             Icon={Clover}
+            disabled={selectedMode === EBattleMode.GROUP}
             setState={() => {
               if (selectedMode !== EBattleMode.GROUP) {
                 useBattlesStore.setState({

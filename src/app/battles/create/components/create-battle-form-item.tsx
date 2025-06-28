@@ -9,6 +9,7 @@ interface CreateBattleFormItemProps {
   hoverText: string;
   Icon: React.ComponentType<{ className?: string }>;
   setState: () => void;
+  disabled?: boolean;
 }
 const CreateBattleFormItem = ({
   title,
@@ -19,16 +20,24 @@ const CreateBattleFormItem = ({
   hoverText,
   Icon,
   setState,
+  disabled = false,
 }: CreateBattleFormItemProps) => {
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-colors duration-200 ease-out cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 py-6 px-6",
+        "flex w-full h-full transition-colors relative duration-200 ease-out cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 py-6 px-6",
         state && `${hoverBg} ${hoverBorder}`,
         !state && "hover:bg-[#202430] hover:border-[#202430]",
+        // selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
       )}
       onClick={setState}
     >
+      {disabled && (
+        <div className="absolute left-0 top-0 flex size-full items-center justify-center rounded bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
+          {/* Cursed mode is not available in group battles. */}
+          {title} is not available in group battles.
+        </div>
+      )}
       <div className="flex items-center">
         <Icon
           className={cn(
