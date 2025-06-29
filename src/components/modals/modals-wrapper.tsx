@@ -27,6 +27,7 @@ import ChangeUsernameReminderModal from "./change-username-reminder-modal";
 import RedeemCodeModal from "./redeem-code";
 import RulesCardModal from "./rules-card-modal";
 import TipModal from "./tip-modal";
+import { VerifyTwoFactor } from "./verify-two-factor";
 
 // the order matters for modal priority
 const modalPriority = [
@@ -124,6 +125,7 @@ export default function ModalsWrapper() {
       <TipModal />
       <CaseInspector />
       <EnableTwoFactor />
+      <VerifyTwoFactor />
       <InfoCardModal />
       <RulesCardModal />
       <Vault />
