@@ -6,7 +6,7 @@ import { useShallow } from "zustand/react/shallow";
 import { TurnstileComponent } from "@/components/turnstile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
-import { joinRain } from "@/features/rain/domain";
+import { fetchInitialRain, joinRain } from "@/features/rain/domain";
 import { useRainStore } from "@/features/rain/store";
 import type { IRain } from "@/features/rain/types";
 import { useModal } from "@/hooks/useModal";
@@ -50,6 +50,19 @@ const RainPopup = () => {
       reset();
     },
   });
+
+  const handleInitRain = async () => {
+    const respone = await fetchInitialRain();
+    if (respone.data && respone.data.data) {
+      setRain(respone.data.data);
+    }
+  };
+
+  useEffect(() => {
+    if (rain.updatedPrize === 0) {
+      handleInitRain();
+    }
+  }, [rain]);
 
   const handleJoinRain = () => {
     if (!me) return;
