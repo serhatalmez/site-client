@@ -8,7 +8,7 @@ import { useAppStore } from "@/features/app/store";
 const CrispChat = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const crispWebsiteId = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID;
+  const crispWebsiteId = "b4f3512a-e452-4694-bcb3-028da9d8d4e3";
 
   useEffect(() => {
     if (!crispWebsiteId) return;

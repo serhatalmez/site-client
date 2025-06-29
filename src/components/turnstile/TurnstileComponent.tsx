@@ -18,7 +18,7 @@ export const TurnstileComponent: React.FC<TurnstileComponentProps> = ({
   theme = "dark",
   size = "normal",
 }) => {
-  const siteKey = process.env.NEXT_PUBLIC_CLOUDFLARE_SITE_KEY;
+  const siteKey = "0x4AAAAAABfD_-VbQHGRK2ME";
 
   if (!siteKey) {
     return;

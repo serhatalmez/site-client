@@ -18,14 +18,14 @@ export default $config({
   async run() {
     const domainName =
       $app.stage === "production"
-        ? "new.csgold.gg"
+        ? "csgold.gg"
         : $app.stage === "dev"
           ? "rainabuse.com"
           : `${$app.stage}-rainabuse.com`;
 
     const apiDomainName =
       $app.stage === "production"
-        ? "api-new.csgold.gg"
+        ? "api.csgold.gg"
         : $app.stage === "dev"
           ? "api.rainabuse.com"
           : `api-${$app.stage}.rainabuse.com`;
