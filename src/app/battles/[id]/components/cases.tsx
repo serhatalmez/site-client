@@ -127,7 +127,7 @@ const RoundsIndicator = ({
 
   return (
     <div className="absolute -top-2 left-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-5 px-2 font-medium">
-      <Rounds className="size-3.5 text-yellow-2" />
+      <Rounds className="size-3.5 text-light-2" />
       {battle.state === BattleStates.PREPARING && (
         <div className="text-xs text-white">{casesTotal} Rounds</div>
       )}

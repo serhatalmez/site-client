@@ -137,7 +137,7 @@ const BattleTile = ({
     : {
         background: `linear-gradient(90deg, ${gradientStart} 0%, ${gradientEnd} 19.88%)`,
         boxShadow: "inset 0px 0px 0px 1px #202430",
-        borderLeftColor: borderColor,
+        borderLeft: `2px solid ${borderColor}`,
       };
 
   const isWinner = useMemo(() => {
@@ -158,7 +158,6 @@ const BattleTile = ({
           className={cn(
             "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg",
             "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8 md:h-32",
-            isHistory ? "" : "border-l-2",
           )}
           style={tileStyle}
         >

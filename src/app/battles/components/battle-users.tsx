@@ -1,6 +1,12 @@
 import { memo, useMemo } from "react";
 
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   BattleModeColors,
   BattleModeIcons,
   EBattleMode,
@@ -74,34 +80,77 @@ const BattleUsers = memo(
 
           <div className="flex items-center   gap-1 md:gap-2">
             {battle.isFastSpin && (
-              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Bolt className="fill-yellow-2 text-yellow-2" />
-              </div>
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
+                      <Bolt className="size-3.5 fill-yellow-2 text-yellow-2" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>Fast Spin</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
+
             {battle.isPrivate && (
-              <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
-                <TierLocked className="size-3.5 text-red-1" />
-              </div>
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
+                      <TierLocked className="size-3.5 text-red-1" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>Private Battle</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
             {battle.isCrazy && (
-              <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
-                <BattleCursed className="size-3.5 text-purple-2" />
-              </div>
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
+                      <BattleCursed className="size-3.5 text-purple-2" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>Cursed Mode</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
             {battle.battleMode === EBattleMode.TERMINAL && (
-              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Warning className="size-3.5 text-yellow-2" />
-              </div>
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
+                      <Warning className="size-3.5 text-yellow-2" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>Terminal Mode</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
             {battle.battleMode === EBattleMode.JACKPOT && (
-              <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
-                <Clover className="size-3.5 text-green-1" />
-              </div>
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
+                      <Clover className="size-3.5 text-green-1" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>Jackpot Mode</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
             {battle.isGoldenSpin && (
-              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Logo className="size-3.5 text-yellow-2" />
-              </div>
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
+                      <Logo className="size-3.5 text-yellow-2" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>Gold Spin</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             )}
           </div>
         </div>
