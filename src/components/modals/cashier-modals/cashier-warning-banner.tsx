@@ -25,6 +25,12 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
         {type === "DEPOSIT"
           ? `Only transfer ${method.metadata.name} to this wallet using the ${networkName} network. Sending anything else, will result in a permanent loss.`
           : `Your wallet must support the ${networkName} network. Sending anything else, will result in a permanent loss.`}
+        {type === "DEPOSIT" && (
+          <span className="text-light-2">
+            {" "}
+            Minimum deposit amount is 10 coins
+          </span>
+        )}
       </span>
     </div>
   );
