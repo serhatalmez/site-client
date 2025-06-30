@@ -14,6 +14,7 @@ import {
   getUsedAffiliateCode,
 } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
+import { cn } from "@/lib/utils";
 
 const offers = [
   {
@@ -21,7 +22,7 @@ const offers = [
     title: "+5% Deposit Bonus",
     description:
       "Receive a 5% bonus on your first deposit and all future deposits.",
-    image: "/assets/v2/affiliates/5percent.webp",
+    image: "https://cdn.csgold.bet/assets/v2/affiliates/5percent.webp",
     type: "DEPOSIT_BONUS",
   },
   {
@@ -29,7 +30,7 @@ const offers = [
     title: "Free Caramel Case",
     description:
       "After your first deposit, receive a key to unlock this exclusive case! This offer is available once per account.",
-    image: "/assets/v2/cases-compressed/caramel.webp",
+    image: "https://cdn.csgold.bet/assets/v2/cases-compressed/caramel.webp",
     type: "FREE_CASE",
   },
   {
@@ -37,7 +38,8 @@ const offers = [
     title: "Free Golden Beach Case",
     description:
       "After your first deposit, receive a key to unlock this exclusive case! This offer is available once per account.",
-    image: "/assets/v2/cases-compressed/golden_beach.webp",
+    image:
+      "https://cdn.csgold.bet/assets/v2/cases-compressed/golden_beach.webp",
     type: "FREE_CASE",
   },
   {
@@ -45,7 +47,7 @@ const offers = [
     title: "Free Opulent Case",
     description:
       "After your first deposit, receive a key to unlock this exclusive case! This offer is available once per account.",
-    image: "/assets/v2/cases-compressed/opulent.webp",
+    image: "https://cdn.csgold.bet/assets/v2/cases-compressed/opulent.webp",
     type: "FREE_CASE",
   },
 ];
@@ -156,7 +158,10 @@ const AffiliateCodePage = () => {
                 width={200}
                 height={165}
                 // if its not first child, pb-2
-                className="size-full scale-[1.35] object-contain"
+                className={cn(
+                  "size-full scale-[1.35] object-contain",
+                  offer.type === "FREE_CASE" && "pb-3",
+                )}
               />
             </div>
             <div className="flex flex-col gap-1 text-center xs:text-left sm:gap-2">
