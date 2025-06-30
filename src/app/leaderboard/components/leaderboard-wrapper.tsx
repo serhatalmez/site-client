@@ -66,11 +66,11 @@ const LeaderboardWrapper = () => {
         src={
           activeTab === 0
             ? !isMobile
-              ? "/assets/v2/lb/lb_header_image_v2.webp"
-              : "/assets/v2/lb/lb_header_image_mobile.webp"
+              ? "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_v2.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_mobile.webp"
             : !isMobile
-              ? "/assets/v2/lb/rf_header_image.webp"
-              : "/assets/v2/lb/rf_header_image_mobile.webp"
+              ? "https://cdn.csgold.bet/assets/v2/lb/rf_header_image.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/rf_header_image_mobile.webp"
         }
         alt={activeTab === 0 ? "Leaderboard Header" : "Raffle Header"}
         fill
