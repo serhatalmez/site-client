@@ -35,6 +35,12 @@ const Game_Items: NavbarItem[] = [
     icon: MinesIcon,
     isGambling: true,
   },
+  {
+    title: "Upgrader",
+    url: "/upgrader",
+    icon: MinesIcon,
+    isGambling: true,
+  },
 ];
 
 export { Game_Items };

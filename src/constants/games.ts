@@ -10,6 +10,7 @@ const games: IGame[] = [
   { name: "Case Battles", icon: BattlesIcon, routes: ["/battles"] },
   { name: "Cases", icon: CasesIcon, routes: ["/cases"] },
   { name: "Mines", icon: MinesIcon, routes: ["/mines"] },
+  { name: "Upgrader", icon: RouletteIcon, routes: ["/upgrader"] },
 ];
 
 export { games };
