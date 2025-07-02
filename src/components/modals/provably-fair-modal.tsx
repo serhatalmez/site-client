@@ -43,7 +43,6 @@ const ProvablyFairModal = () => {
       <div className="space-y-4">
         {seedPair?.data && (
           <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-            <Label className="mb-3 block text-white">Client Seed Pair</Label>
             <div className="space-y-3">
               <div className="group">
                 <Label className="text-white">Client Seed</Label>
@@ -52,7 +51,6 @@ const ProvablyFairModal = () => {
                   label="clientSeed"
                 />
               </div>
-
               <div className="group">
                 <Label className="text-white">Server Seed</Label>
                 <CopyableField
@@ -65,6 +63,13 @@ const ProvablyFairModal = () => {
                 <CopyableField
                   text={seedPair.data.currentSeed.nonce.toString()}
                   label="nonce"
+                />
+              </div>
+              <div className="group">
+                <Label className="text-white">Next Server Seed</Label>
+                <CopyableField
+                  text={seedPair.data.nextSeed.serverSeed}
+                  label="nextServerSeed"
                 />
               </div>
             </div>
