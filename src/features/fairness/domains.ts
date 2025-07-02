@@ -1,4 +1,5 @@
 import type { GameHistory } from "@/app/provably-fair/page";
+import type { SeedPair } from "@/app/provably-fair/types/provably";
 import { api } from "@/config/api";
 import type { APIResponse } from "@/types/api";
 
@@ -27,10 +28,14 @@ const getRouletteHistory = async (page: number, limit: number) => {
 };
 
 const getClientSeedPair = async () => {
+  return (await api.get<APIResponse<SeedPair>>("/fairness/seed-pair")).data;
+};
+
+const patchClientSeed = async (clientSeed: string) => {
   return (
-    await api.get<{ clientSeed: string; serverSeed: string; nonce: string }>(
-      "/fairness/seed-pair",
-    )
+    await api.patch<APIResponse<SeedPair>>("/fairness/seed-pair", {
+      clientSeed,
+    })
   ).data;
 };
 
@@ -39,4 +44,5 @@ export {
   getCaseHistory,
   getClientSeedPair,
   getRouletteHistory,
+  patchClientSeed,
 };

@@ -1,5 +1,5 @@
 "use client";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { FaLock } from "react-icons/fa";
 
@@ -14,6 +14,10 @@ import {
 } from "@/components/ui/tooltip";
 import { VolumeSliderSimple } from "@/components/volume-slider-simple";
 import { useAppStore } from "@/features/app/store";
+import {
+  getClientSeedPair,
+  patchClientSeed,
+} from "@/features/fairness/domains";
 import { EModalType } from "@/features/modal/types";
 import { changeUsername, setSettings } from "@/features/profile/domain";
 import type { OverviewItemProps } from "@/features/profile/types";
@@ -34,6 +38,16 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   const [usernameToSet, setUsernameToSet] = useState(me.username);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
   const enableTwoFactorModal = useModal(EModalType.ENABLE_TWO_FACTOR);
+
+  const { data: seedPair } = useQuery({
+    queryKey: [],
+    queryFn: getClientSeedPair,
+    enabled: !!me,
+  });
+
+  const [clientSeed, setClientSeed] = useState(
+    seedPair?.data?.currentSeed.clientSeed || "",
+  );
 
   useEffect(() => {
     const updateVolume = () => setVolume(soundManager.getGlobalVolume());
@@ -62,6 +76,13 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
     onSuccess: (res) => {
       if (!me || !res.data) return;
       useAppStore.setState({ me: { ...me, username: res.data } });
+    },
+  });
+
+  const changeClientSeed = useMutation({
+    mutationFn: patchClientSeed,
+    onSuccess: (res) => {
+      setClientSeed(res.data?.currentSeed.clientSeed || "");
     },
   });
 
@@ -197,6 +218,47 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Save
               </Button>
             </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-2">
+            <Link className="size-5 text-light-2" />
+            <span className="text-sm font-semibold text-light-2">
+              Client Seed
+            </span>
+          </div>
+          <div className="flex w-full items-center gap-4">
+            <div className="flex w-full items-center gap-3">
+              <Input
+                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
+                onChange={(e) => setClientSeed(e.target.value)}
+                value={clientSeed}
+                placeholder="Enter your client seed"
+              />
+              <Button
+                variant="secondary"
+                size="sm"
+                className="h-full px-6 py-3"
+                onClick={() => {
+                  changeClientSeed.mutate(clientSeed);
+                }}
+              >
+                Save
+              </Button>
+            </div>
+            <TooltipProvider delayDuration={0}>
+              <Tooltip>
+                <TooltipTrigger>
+                  <InfoFilled className="size-5 text-light-4" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>
+                    Client seed is used to generate random numbers for games. It
+                    is recommended to change it regularly.
+                  </p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
         </div>
         <div className="flex flex-col gap-2">

@@ -31,4 +31,22 @@ interface ProvFairCase {
   amount: number;
 }
 
-export type { GameHistory, IBattleResult, IProvablyFair, ProvFairCase };
+interface SeedPair {
+  currentSeed: {
+    serverSeed: string;
+    clientSeed: string;
+    nonce: number;
+  };
+  nextSeed: {
+    serverSeed: string;
+    clientSeed: string | null;
+  };
+}
+
+export type {
+  GameHistory,
+  IBattleResult,
+  IProvablyFair,
+  ProvFairCase,
+  SeedPair,
+};

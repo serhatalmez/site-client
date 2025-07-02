@@ -17,15 +17,17 @@ const ProvablyFairModal = () => {
   const formatDate = (date: string) => {
     return new Date(date).toLocaleString();
   };
-  const { data: seedPair } = useQuery({
+  const { data: seedPair, refetch } = useQuery({
     queryKey: [],
     queryFn: getClientSeedPair,
     enabled: data?.callSeedPair,
   });
 
   useEffect(() => {
-    console.log("ProvablyFairModal data:", data);
-  }, [data]);
+    if (data?.callSeedPair) {
+      refetch();
+    }
+  }, [data?.callSeedPair, refetch]);
 
   // Return null if modal should not be shown
   if (!isOpen) return null;
@@ -39,37 +41,32 @@ const ProvablyFairModal = () => {
       className="!w-[400px]"
     >
       <div className="space-y-4">
-        {seedPair && (
+        {seedPair?.data && (
           <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
             <Label className="mb-3 block text-white">Client Seed Pair</Label>
             <div className="space-y-3">
-              {data?.clientSeed && (
-                <div className="group">
-                  <Label className="text-white">Client Seed</Label>
-                  <CopyableField
-                    text={seedPair.clientSeed}
-                    label="clientSeed"
-                  />
-                </div>
-              )}
-              {data?.serverSeed && (
-                <div className="group">
-                  <Label className="text-white">Server Seed</Label>
-                  <CopyableField
-                    text={seedPair.serverSeed}
-                    label="serverSeed"
-                  />
-                </div>
-              )}
-              {data?.nonce !== undefined && (
-                <div className="group">
-                  <Label className="text-white">Nonce</Label>
-                  <CopyableField
-                    text={seedPair.nonce.toString()}
-                    label="nonce"
-                  />
-                </div>
-              )}
+              <div className="group">
+                <Label className="text-white">Client Seed</Label>
+                <CopyableField
+                  text={seedPair.data.currentSeed.clientSeed}
+                  label="clientSeed"
+                />
+              </div>
+
+              <div className="group">
+                <Label className="text-white">Server Seed</Label>
+                <CopyableField
+                  text={seedPair.data.currentSeed.serverSeed}
+                  label="serverSeed"
+                />
+              </div>
+              <div className="group">
+                <Label className="text-white">Nonce</Label>
+                <CopyableField
+                  text={seedPair.data.currentSeed.nonce.toString()}
+                  label="nonce"
+                />
+              </div>
             </div>
           </div>
         )}
