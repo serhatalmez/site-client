@@ -78,7 +78,7 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
   This final value is used to determine the multiplier for the round, which is then used to calculate the payout based on the number of mines selected by the player.<br /><br />
   In our Mines game:<br /> 
   • The player selects a number of mines to avoid.<br />
-  • The game reveals tiles one by one, and if a mine is hit, the game ends
+  • The game reveals tiles one by one, and if a mine is hit, the game ends.<br />
   • If no mine is hit, the player can cash out at any time for a multiplier based on the number of tiles revealed.<br />
   • The multiplier increases with each tile revealed, but the risk of hitting a mine also increases.<br /><br />
   
