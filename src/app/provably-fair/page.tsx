@@ -136,6 +136,7 @@ const ProbablyFair: React.FC = () => {
             text={row.original.serverSeed}
             label={""}
             color={row.original.isHashed ? "text-red-500" : "text-foreground"}
+            disabled={row.original.isHashed}
           ></CopyableField>
         ),
         header: "Server Seed",

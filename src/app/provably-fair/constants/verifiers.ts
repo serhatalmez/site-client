@@ -79,7 +79,9 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
   • The player selects a number of mines to avoid.<br />
   • The game reveals tiles one by one, and if a mine is hit, the game ends
   • If no mine is hit, the player can cash out at any time for a multiplier based on the number of tiles revealed.<br />
-  • The multiplier increases with each tile revealed, but the risk of hitting a mine also increases.<br /><br />`,
+  • The multiplier increases with each tile revealed, but the risk of hitting a mine also increases.<br /><br />
+  
+  If you see a red Server Seed in the table below, it's in hashed form. To view the unhashed version, visit your profile and change your client seed.<br /><br />`,
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/MYWYaRy?default-tab=html%2Cresult&theme-id=dark' </iframe>",
     history: getMinesHistory,
