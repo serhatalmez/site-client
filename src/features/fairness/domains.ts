@@ -26,4 +26,17 @@ const getRouletteHistory = async (page: number, limit: number) => {
   ).data;
 };
 
-export { getBattleHistory, getCaseHistory, getRouletteHistory };
+const getClientSeedPair = async () => {
+  return (
+    await api.get<{ clientSeed: string; serverSeed: string; nonce: string }>(
+      "/fairness/seed-pair",
+    )
+  ).data;
+};
+
+export {
+  getBattleHistory,
+  getCaseHistory,
+  getClientSeedPair,
+  getRouletteHistory,
+};

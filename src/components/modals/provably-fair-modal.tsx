@@ -1,8 +1,10 @@
 "use client";
 
-import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import React, { useEffect } from "react";
 
 import { Modal } from "@/components/modal";
+import { getClientSeedPair } from "@/features/fairness/domains";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
@@ -15,6 +17,15 @@ const ProvablyFairModal = () => {
   const formatDate = (date: string) => {
     return new Date(date).toLocaleString();
   };
+  const { data: seedPair } = useQuery({
+    queryKey: [],
+    queryFn: getClientSeedPair,
+    enabled: data?.callSeedPair,
+  });
+
+  useEffect(() => {
+    console.log("ProvablyFairModal data:", data);
+  }, [data]);
 
   // Return null if modal should not be shown
   if (!isOpen) return null;
@@ -28,47 +39,82 @@ const ProvablyFairModal = () => {
       className="!w-[400px]"
     >
       <div className="space-y-4">
+        {seedPair && (
+          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
+            <Label className="mb-3 block text-white">Client Seed Pair</Label>
+            <div className="space-y-3">
+              {data?.clientSeed && (
+                <div className="group">
+                  <Label className="text-white">Client Seed</Label>
+                  <CopyableField
+                    text={seedPair.clientSeed}
+                    label="clientSeed"
+                  />
+                </div>
+              )}
+              {data?.serverSeed && (
+                <div className="group">
+                  <Label className="text-white">Server Seed</Label>
+                  <CopyableField
+                    text={seedPair.serverSeed}
+                    label="serverSeed"
+                  />
+                </div>
+              )}
+              {data?.nonce !== undefined && (
+                <div className="group">
+                  <Label className="text-white">Nonce</Label>
+                  <CopyableField
+                    text={seedPair.nonce.toString()}
+                    label="nonce"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Battle ID and Block ID */}
         <div className="grid grid-cols-1 gap-4">
-          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-            <Label className="text-white">{data?.game || "Game"} ID</Label>
+          {data?.id && (
+            <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
+              <Label className="text-white">{data?.game || "Game"} ID</Label>
 
-            <CopyableField text={data?.id || ""} label="coinflipId" />
-          </div>
+              <CopyableField text={data.id} label="coinflipId" />
+            </div>
+          )}
 
-          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-            <Label className="text-white">EOS Block ID</Label>
+          {data?.eosBlockId && (
+            <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
+              <Label className="text-white">EOS Block ID</Label>
 
-            <CopyableField
-              text={
-                data?.eosBlockId?.toString() || "Waiting for starting game..."
-              }
-              label="blockId"
-            />
-          </div>
+              <CopyableField
+                text={data.eosBlockId.toString()}
+                label="blockId"
+              />
+            </div>
+          )}
         </div>
 
         {/* Seeds */}
-        <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-          <div className="space-y-3">
-            <div className="group">
-              <Label className="text-white">Server Seed</Label>
-              <CopyableField
-                text={data?.serverSeed || "Waiting for game to start"}
-                label="serverSeed"
-              />
+        {(data?.serverSeed || data?.showPbSeed) && (
+          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
+            <div className="space-y-3">
+              {data?.serverSeed && (
+                <div className="group">
+                  <Label className="text-white">Server Seed</Label>
+                  <CopyableField text={data.serverSeed} label="serverSeed" />
+                </div>
+              )}
+              {data?.showPbSeed && data?.publicSeed && (
+                <div className="group">
+                  <Label className="text-white">Public Seed</Label>
+                  <CopyableField text={data.publicSeed} label="publicSeed" />
+                </div>
+              )}
             </div>
-            {data?.showPbSeed && (
-              <div className="group">
-                <Label className="text-white">Public Seed</Label>
-                <CopyableField
-                  text={data?.publicSeed || "Waiting for starting game..."}
-                  label="publicSeed"
-                />
-              </div>
-            )}
           </div>
-        </div>
+        )}
 
         {/* Timestamp */}
         {data?.showCreationTime && (

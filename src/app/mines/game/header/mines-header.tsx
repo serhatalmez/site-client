@@ -12,9 +12,15 @@ export default function MinesHeader() {
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const router = useRouter();
 
+  const handleOpenModal = () => {
+    openModal({
+      game: "Mines",
+      callSeedPair: true,
+    });
+  };
+
   return (
     <div className="flex w-full items-center justify-between">
-      {/* Left side: back button + title */}
       <div className="flex items-center gap-3">
         <Button
           onClick={() => router.back()}
@@ -27,11 +33,10 @@ export default function MinesHeader() {
         <p className="font-bold text-white">Mines</p>
       </div>
 
-      {/* Right side: icons */}
       <div className="flex items-center gap-1">
         <VolumeSlider className="relative w-max " iconColor="text-light-2" />
 
-        <Button variant="ghost" size="icon" onClick={openModal}>
+        <Button variant="ghost" size="icon" onClick={handleOpenModal}>
           <Safety className="size-4 text-light-2" />
         </Button>
       </div>

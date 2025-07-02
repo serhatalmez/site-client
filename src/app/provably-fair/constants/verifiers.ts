@@ -5,7 +5,6 @@ import {
   getCaseHistory,
   getRouletteHistory,
 } from "@/features/fairness/domains";
-import { getPlinkoHistory } from "@/features/plinko/domain";
 import type { APIResponse } from "@/types/api";
 
 import type { GameHistory } from "../page";
@@ -41,7 +40,8 @@ Note: The BAIT dual classification system (T or CT) takes effect after May 27, 2
 </iframe>',
     history: getRouletteHistory,
   },
-  {
+
+  /*   {
     title: "Plinko",
     description: `Our Plinko game ensures fairness by using a combination of server-generated randomness and chosen client seed.<br /><br />
 When a new round starts, our server creates a random seed receives the set client seed. We combine our secret server seed with this public seed to generate the final random number for the Plinko drop.<br /><br />
@@ -51,8 +51,7 @@ In our Plinko game:<br />
       '<iframe  scrolling="no" title="Untitled" src="https://codepen.io/zntj/embed/GRVWWVm?default-tab=js%2Cresult&theme-id=dark"  loading="lazy">\
 </iframe>',
     history: getPlinkoHistory,
-  },
-  {
+  }, */ {
     title: "Case Battle",
     description: `Our Case Battle game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
 When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
@@ -68,6 +67,20 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
     This final value is used to determine the skin that the player will receive from the case by using ticket values. Example: In a case, there is a skin with a 5% odd, and the tickets would be from 0 to 5000, being the total case a range from 0 to 100000. If the winner ticket is 200 the player would win said skin.<br /><br />`,
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/GgRgOBG?default-tab=html%2Cresult&theme-id=dark' </iframe>",
+    history: getCaseHistory,
+  },
+  {
+    title: "Mines",
+    description: `Our Mines game ensures fairness by using a combination of server-generated randomness and client seed.<br /><br />
+  When a new round starts, our server creates a random seed and uses the client seed. We combine our secret server seed with this public seed to generate the final random number for the Mines game.<br /><br />
+  This final value is used to determine the multiplier for the round, which is then used to calculate the payout based on the number of mines selected by the player.<br /><br />
+  In our Mines game:<br /> 
+  • The player selects a number of mines to avoid.<br />
+  • The game reveals tiles one by one, and if a mine is hit, the game ends
+  • If no mine is hit, the player can cash out at any time for a multiplier based on the number of tiles revealed.<br />
+  • The multiplier increases with each tile revealed, but the risk of hitting a mine also increases.<br /><br />`,
+    iframe:
+      "<iframe src='https://codepen.io/zntj/embed/MYWYaRy?default-tab=html%2Cresult&theme-id=dark' </iframe>",
     history: getCaseHistory,
   },
 ];
