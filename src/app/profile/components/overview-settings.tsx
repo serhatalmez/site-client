@@ -246,19 +246,6 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Save
               </Button>
             </div>
-            <TooltipProvider delayDuration={0}>
-              <Tooltip>
-                <TooltipTrigger>
-                  <InfoFilled className="size-5 text-light-4" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>
-                    Client seed is used to generate random numbers for games. It
-                    is recommended to change it regularly.
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
           </div>
         </div>
         <div className="flex flex-col gap-2">
