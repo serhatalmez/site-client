@@ -19,6 +19,14 @@ const getCaseHistory = async (page: number, limit: number) => {
   ).data;
 };
 
+const getMinesHistory = async (page: number, limit: number) => {
+  return (
+    await api.get<APIResponse<GameHistory>>("/fairness/mines/history", {
+      params: { page, limit },
+    })
+  ).data;
+};
+
 const getRouletteHistory = async (page: number, limit: number) => {
   return (
     await api.get<APIResponse<GameHistory>>("/fairness/roulette/history", {
@@ -43,6 +51,7 @@ export {
   getBattleHistory,
   getCaseHistory,
   getClientSeedPair,
+  getMinesHistory,
   getRouletteHistory,
   patchClientSeed,
 };

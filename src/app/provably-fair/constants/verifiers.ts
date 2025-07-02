@@ -3,6 +3,7 @@ import type { SortingState } from "@tanstack/react-table";
 import {
   getBattleHistory,
   getCaseHistory,
+  getMinesHistory,
   getRouletteHistory,
 } from "@/features/fairness/domains";
 import type { APIResponse } from "@/types/api";
@@ -81,7 +82,7 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
   • The multiplier increases with each tile revealed, but the risk of hitting a mine also increases.<br /><br />`,
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/MYWYaRy?default-tab=html%2Cresult&theme-id=dark' </iframe>",
-    history: getCaseHistory,
+    history: getMinesHistory,
   },
 ];
 
