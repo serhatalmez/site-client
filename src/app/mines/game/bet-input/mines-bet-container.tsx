@@ -98,6 +98,8 @@ function MinesBetContainer({
         betAmount={localBetAmount}
         onBetAmountChange={setLocalBetAmount}
         type="mines"
+        noExtraButtons={true}
+        showClear={false}
         maxAmount={maxBet}
         minAmount={minBet}
         buttonPressSound={true}
