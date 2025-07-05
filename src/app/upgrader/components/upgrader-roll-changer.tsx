@@ -10,11 +10,15 @@ const UpgraderRollChanger = ({
   odds?: number;
 }) => {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-solid border-dark-1 bg-dark-2 p-2 pl-4">
-      <div className="min-w-12 text-xs font-semibold text-light-2">
-        {rollType}
+    <div className="flex items-center gap-2 rounded-xl border border-solid border-dark-1 bg-dark-2 p-2 pl-4 max-md:w-full max-md:justify-between">
+      <div className="flex items-center gap-2">
+        <div className="min-w-12 text-xs font-semibold text-light-2">
+          {rollType}
+        </div>
+        <div className="min-w-12 text-sm font-semibold text-light-3">
+          {rollType === "UNDER" ? odds.toFixed(2) : (100 - odds).toFixed(2)}
+        </div>
       </div>
-      <div className="min-w-12 text-sm font-semibold text-light-3">{odds}</div>
       <Button
         variant={"secondary"}
         size={"md-icon"}

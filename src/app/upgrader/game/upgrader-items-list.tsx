@@ -64,9 +64,9 @@ const UpgraderItemsList = () => {
               ))}
             </SelectContent>
           </Select>
-          <Select defaultValue="Lowest Price" onValueChange={() => {}}>
+          <Select defaultValue="Price Ascending" onValueChange={() => {}}>
             <SelectTrigger className="h-11 rounded bg-dark-2 text-xs">
-              <SelectValue placeholder="Lowest Price" />
+              <SelectValue placeholder="Price Ascending" />
             </SelectTrigger>
             <SelectContent>
               {SORT_OPTIONS.map((option) => (

@@ -19,7 +19,7 @@ const UpgraderInput = ({
   handlePlay,
 }: UpgraderInputProps) => {
   return (
-    <div className="flex flex-col gap-6 rounded-lg bg-dark-2 p-6">
+    <div className="flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
       <div className="flex flex-col gap-2.5">
         <div className="text-sm font-medium text-light-4">Play Amount</div>
         <BetInput
@@ -37,7 +37,7 @@ const UpgraderInput = ({
       </div>
       <div className="flex flex-col gap-2.5">
         <div className="text-sm font-medium text-light-4">Multiplier</div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-md:flex-col">
           <UpgradeMultiplierInput
             multiplier={multiplier}
             setMultiplier={setMultiplier}
