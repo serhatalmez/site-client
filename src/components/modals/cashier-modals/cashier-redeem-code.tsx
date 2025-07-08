@@ -38,7 +38,9 @@ const RedeemCode = () => {
 
   return (
     <div className="flex w-full animate-fade-in flex-col gap-4">
-      <span className="text-sm font-medium text-light-3">Redeem Code</span>
+      <span className="text-sm font-semibold text-light-3">
+        Redeem Giftcard
+      </span>
       <div className="items-bcenter flex size-full gap-3">
         <Input
           type="text"

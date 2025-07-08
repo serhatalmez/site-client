@@ -13,4 +13,37 @@ const WithdrawFeeLevelLabels = {
   [WithdrawFeeLevelEnum.LOW]: "Slow",
 };
 
-export { NetworkColorClasses, WithdrawFeeLevelLabels };
+const KinguinGiftcardVariants = [
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-5.webp",
+    link: "https://www.kinguin.net/category/294287/csgold-5-gift-card",
+    name: "$5 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-25.webp",
+    link: "https://www.kinguin.net/category/294293/csgold-25-gift-card",
+    name: "$25 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-50.webp",
+    link: "https://www.kinguin.net/category/294294/csgold-50-gift-card",
+    name: "$50 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-100.webp",
+    link: "https://www.kinguin.net/category/294296/csgold-100-gift-card",
+    name: "$100 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-250.webp",
+    link: "https://www.kinguin.net/category/294298/csgold-250-gift-card",
+    name: "$250 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-500.webp",
+    link: "https://www.kinguin.net/category/294299/csgold-500-gift-card/",
+    name: "$500 Giftcard",
+  },
+];
+
+export { KinguinGiftcardVariants, NetworkColorClasses, WithdrawFeeLevelLabels };

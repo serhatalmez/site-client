@@ -52,7 +52,8 @@ const AffiliateCode = () => {
   const coinsEarned = dailyBonusCap?.data ? 100 - dailyBonusCap.data : 100;
 
   return (
-    <div className="flex w-full animate-fade-in flex-col gap-2">
+    <div className="flex w-full animate-fade-in flex-col gap-3">
+      <div className="flex w-full animate-fade-in flex-col gap-2"></div>
       <span className="text-sm font-medium text-light-3">Referral Code</span>
       <div className="flex size-full items-center gap-3">
         <Input
@@ -100,7 +101,7 @@ const AffiliateCode = () => {
         </p>
       )}
 
-      <div className="flex items-center gap-1 text-sm font-medium text-light-2">
+      <div className="flex items-center gap-1 text-sm font-medium text-light-3">
         <span>
           Don&apos;t have a code? Use code
           <span className=" text-green-1"> CSGOLD </span>
@@ -114,7 +115,7 @@ const AffiliateCode = () => {
             <TooltipContent
               side="top"
               align="center"
-              className="max-w-72 border border-light-5 bg-dark-1 shadow-lg"
+              className="max-w-72 border border-light-3 bg-dark-1 p-0 shadow-lg"
             >
               <div className="flex flex-col gap-3 p-3">
                 <div className="flex items-center justify-between">
