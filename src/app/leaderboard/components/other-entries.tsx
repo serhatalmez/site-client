@@ -251,9 +251,7 @@ const OtherEntriesRaffle = () => {
           entry={entry}
           rank={index + 1}
           isRaffle
-          prize={
-            (leaderboard?.prize ?? 500) / (leaderboard?.entries.length ?? 20)
-          }
+          prize={500 / (leaderboard?.entries.length ?? 20)}
         />
       ))}
     </>

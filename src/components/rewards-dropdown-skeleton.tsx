@@ -131,7 +131,7 @@ export const RewardsDropdownSkeleton = memo(
                 key={`rake-skeleton-${index}`}
                 index={depositCasesCount + index}
                 isLast={index === rakeCasesCount - 1}
-                showTimer={Math.random() > 0.5} // Randomly show timer or claim button
+                showTimer={index % 2 === 0}
               />
             ))}
           </div>

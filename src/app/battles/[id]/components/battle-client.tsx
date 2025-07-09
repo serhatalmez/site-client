@@ -395,34 +395,32 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
       const userTotal = userDrops.reduce((total, drop) => {
         if (!drop) return total;
-
         return total + drop.price;
       }, 0);
 
-      const totalInvertedValue = Object.values(filledDrops).reduce(
-        (acc, item) => {
-          if (!item) return acc;
-
-          return (
-            acc +
-            totalWinnings -
-            item.reduce((total, drop) => {
-              if (!drop) return total;
-
-              return total + drop.price;
-            }, 0)
-          );
-        },
-        0,
-      );
-
       const isCursedMode = isCursedModeBattleRef.current;
 
-      return (
-        (isCursedMode
-          ? (totalWinnings - userTotal) / totalInvertedValue
-          : userTotal / totalWinnings) * 100
-      );
+      if (isCursedMode) {
+        // For cursed mode, calculate based on inverted values (1 / totalValue)
+        const totalInvertedScore = Object.values(filledDrops).reduce(
+          (acc, drops) => {
+            if (!drops) return acc;
+            const playerTotal = drops.reduce((total, drop) => {
+              if (!drop) return total;
+              return total + drop.price;
+            }, 0);
+            return acc + (playerTotal > 0 ? 1 / playerTotal : 0);
+          },
+          0,
+        );
+
+        if (totalInvertedScore === 0 || userTotal === 0) return 0;
+
+        return (1 / userTotal / totalInvertedScore) * 100;
+      } else {
+        // For normal mode, calculate based on direct values
+        return (userTotal / totalWinnings) * 100;
+      }
     },
     [battle, filledDrops, totalWinnings],
   );
