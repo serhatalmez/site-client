@@ -64,8 +64,7 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
   {
     title: "Case",
     description: `Our Case game ensures fairness by using a combination of server-generated randomness and chosen client seed.<br /><br />
-    When a new round starts, our server creates a random seed receives the set client seed. We combine our secret server seed with this public seed to generate the final random number for the Plinko drop.<br /><br />
-    This final value is used to determine the skin that the player will receive from the case by using ticket values. Example: In a case, there is a skin with a 5% odd, and the tickets would be from 0 to 5000, being the total case a range from 0 to 100000. If the winner ticket is 200 the player would win said skin.<br /><br />
+    This combination value is used to determine the skin that the player will receive from the case by using ticket values. Example: In a case, there is a skin with a 5% odd, and the tickets would be from 0 to 5000, being the total case a range from 0 to 100000. If the winner ticket is 200 the player would win said skin.<br /><br />
     If you see a red Server Seed in the table below, it's in hashed form. To view the unhashed version, visit your profile and change your client seed.<br /><br />`,
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/GgRgOBG?default-tab=html%2Cresult&theme-id=dark' </iframe>",
@@ -74,8 +73,8 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
   {
     title: "Mines",
     description: `Our Mines game ensures fairness by using a combination of server-generated randomness and client seed.<br /><br />
-  When a new round starts, our server creates a random seed and uses the client seed. We combine our secret server seed with this public seed to generate the final random number for the Mines game.<br /><br />
-  This final value is used to determine the multiplier for the round, which is then used to calculate the payout based on the number of mines selected by the player.<br /><br />
+   We combine our secret server seed with your public seed to generate the Mines game.<br /><br />
+  This is used to determine the position of  the mines, which is then used to calculate the payout based on the number of mines selected by the player.<br /><br />
   In our Mines game:<br /> 
   • The player selects a number of mines to avoid.<br />
   • The game reveals tiles one by one, and if a mine is hit, the game ends.<br />
