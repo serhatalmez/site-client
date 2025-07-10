@@ -11,6 +11,8 @@
     "lint": "next lint",
     "prepare": "husky install",
     "start": "next start",
+    "deploy:prod": "npx sst deploy --stage production",
+    "deploy:dev": "npx sst deploy --stage dev",
     "sso": "aws sso login --sso-session=csgold"
   },
   "dependencies": {
@@ -41,7 +43,6 @@
     "date-fns": "^4.1.0",
     "embla-carousel-autoplay": "^8.5.2",
     "embla-carousel-react": "^8.5.2",
-    "intersection-observer": "^0.12.2",
     "lucide-react": "^0.454.0",
     "next": "^15.1.7",
     "react": "^18",
@@ -60,9 +61,6 @@
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
-    "@types/crypto-js": "^4.2.2",
-    "@types/matter-js": "^0.19.7",
-    "@types/node": "^22.15.0",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@types/react-window": "1.8.8",
@@ -88,7 +86,6 @@
     "prettier": "^3.4.2",
     "prettier-eslint": "^16.3.0",
     "prettier-plugin-tailwindcss": "^0.6.9",
-    "react-is-visible": "^1.2.0",
     "sass": "^1.77.8",
     "tailwindcss": "^3.4.14",
     "tsconfig-paths-webpack-plugin": "^4.2.0",

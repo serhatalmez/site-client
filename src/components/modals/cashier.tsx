@@ -74,10 +74,6 @@ const Cashier = () => {
   );
   const [currentMethodId, setCurrentMethodId] = useState<string>();
 
-  const [currentMethodProvider, setCurrentMethodProvider] = useState<
-    string | undefined
-  >(undefined);
-
   const {
     setGame,
     setPage,
@@ -90,13 +86,10 @@ const Cashier = () => {
 
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const {
-    data: walletMethods,
-    isFetching: methodsLoading,
-    refetch,
-  } = useQuery({
-    queryKey: ["GET_METHODS"],
+  const { data: walletMethods, isFetching: methodsLoading } = useQuery({
+    queryKey: ["GET_METHODS", region],
     queryFn: () => getMethods(region),
+    enabled: !!region && !!me,
   });
 
   const { data: wagerLock } = useQuery({
@@ -113,7 +106,7 @@ const Cashier = () => {
       );
     }
     return false;
-  }, [wagerLock, cashierModal.data]);
+  }, [wagerLock?.data, cashierType]);
 
   const cryptoMethods = useMemo(() => {
     const filteredMethods = methods.filter(
@@ -178,10 +171,6 @@ const Cashier = () => {
       setMethods(walletMethods.data);
     }
   }, [walletMethods]);
-
-  useEffect(() => {
-    refetch();
-  }, [region, refetch]);
 
   const handleCryptoProvider = async (method: WalletMethodType) => {
     if (currentMethod?.id === method.id) {
@@ -396,7 +385,6 @@ const Cashier = () => {
                                 showProvider={true}
                                 onClick={() => {
                                   setCurrentMethodId(method.id);
-                                  setCurrentMethodProvider(method.provider);
                                 }}
                               />
                             ));
@@ -481,10 +469,6 @@ const Cashier = () => {
             region={region}
             closeModal={cashierModal.closeModal}
           />
-
-          {/* {cashierType === "DEPOSIT" &&
-            (currentMethod?.category !== "FIAT" ||
-              currentMethod?.key === "GIFT_CARD") && <RedeemCode />} */}
         </div>
 
         {cashierType === "WITHDRAW" && currentMethod?.category === "CRYPTO" && (

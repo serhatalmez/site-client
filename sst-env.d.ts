@@ -5,14 +5,6 @@
 
 declare module "sst" {
   export interface Resource {
-    "GTM_ID": {
-      "type": "sst.sst.Secret"
-      "value": string
-    }
-    "main_client_web": {
-      "type": "sst.aws.Nextjs"
-      "url": string
-    }
   }
 }
 /// <reference path="sst-env.d.ts" />

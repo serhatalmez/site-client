@@ -35,7 +35,7 @@ const AffiliateCode = () => {
     queryFn: () => getDailyBonusCap(),
   });
 
-  const displayCode = affiliateData?.data?.code || "Enter referral code";
+  const displayCode = affiliateData?.data?.code || "CSGOLD";
   const activatedAt = affiliateData?.data?.activatedAt;
 
   const canChangeDate =
@@ -54,8 +54,66 @@ const AffiliateCode = () => {
   const coinsEarned = dailyBonusCap?.data ? 100 - dailyBonusCap.data : 100;
 
   return (
-    <div className="flex w-full animate-fade-in flex-col gap-2">
-      <span className="text-sm font-medium text-light-3">Referral Code</span>
+    <div className="flex w-full animate-fade-in flex-col gap-3">
+      <div className="flex w-full items-center gap-1">
+        <span className="text-sm font-medium text-light-3">Referral Code</span>
+        <TooltipProvider delayDuration={300}>
+          <Tooltip>
+            <TooltipTrigger className="cursor-pointer">
+              <Icons.InfoFilled className="size-4 text-light-4" />
+            </TooltipTrigger>
+            <TooltipContent
+              side="top"
+              align="center"
+              className="max-w-72  bg-dark-1 p-0 shadow-lg"
+            >
+              <div className="flex flex-col gap-3 p-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Icons.Coin className="size-4 text-yellow-2" />
+                    <span className="font-semibold text-white">
+                      5% Deposit Bonus
+                    </span>
+                  </div>
+                  <span className={`text-sm font-medium  text-light-2`}>
+                    {dailyBonusCapLoading ? (
+                      <span className="animate-pulse">--</span>
+                    ) : (
+                      `${coinsEarned}/100`
+                    )}
+                  </span>
+                </div>
+
+                {/* Progress bar */}
+                <div className="w-full">
+                  <div className="h-2 w-full rounded-full bg-gray-700">
+                    <div
+                      className={`h-2 rounded-full bg-green-1 transition-all duration-300`}
+                      style={{
+                        width: `${Math.min((coinsEarned / 100) * 100, 100)}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <p className="text-sm text-light-3">
+                  Get up to{" "}
+                  <span className="font-medium text-white">100 coins</span>{" "}
+                  extra every 24 hours by depositing using affiliate codes.
+                </p>
+              </div>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+        <div className="flex gap-1">
+          <div className="rounded-full bg-[#25392E] px-2 py-1 text-xs font-medium text-[#58F67B]">
+            %5 Deposit
+          </div>
+          <div className="rounded-full bg-[#463D20] px-2 py-1 text-xs font-medium text-yellow-2">
+            + 3 Free Cases
+          </div>
+        </div>
+      </div>
       <div className="flex size-full items-center gap-3">
         <Input
           type="text"
@@ -97,66 +155,10 @@ const AffiliateCode = () => {
 
       {isInCooldown && (
         <p className="text-xs text-light-3">
-          You can change your affiliate code on{" "}
+          You can change your affiliate code on again{" "}
           <span className="text-yellow-3">{canChangeDate}</span>
         </p>
       )}
-
-      <div className="flex items-center gap-1 text-sm font-medium text-light-2">
-        <span>
-          Don&apos;t have a code? Use code
-          <span className=" text-green-1"> CSGOLD </span>
-        </span>
-
-        <TooltipProvider delayDuration={300}>
-          <Tooltip>
-            <TooltipTrigger className="cursor-pointer">
-              <Icons.InfoFilled className="size-4 text-light-4" />
-            </TooltipTrigger>
-            <TooltipContent
-              side="top"
-              align="center"
-              className="max-w-72 border border-light-5 bg-dark-1 shadow-lg"
-            >
-              <div className="flex flex-col gap-3 p-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Icons.Coin className="size-5 text-yellow-2" />
-                    <span className="font-semibold text-white">
-                      5% Deposit Bonus
-                    </span>
-                  </div>
-                  <span className={`text-sm font-medium  text-light-2`}>
-                    {dailyBonusCapLoading ? (
-                      <span className="animate-pulse">--</span>
-                    ) : (
-                      `${coinsEarned}/100`
-                    )}
-                  </span>
-                </div>
-
-                {/* Progress bar */}
-                <div className="w-full">
-                  <div className="h-2 w-full rounded-full bg-gray-700">
-                    <div
-                      className={`h-2 rounded-full bg-green-1 transition-all duration-300`}
-                      style={{
-                        width: `${Math.min((coinsEarned / 100) * 100, 100)}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <p className="text-sm text-light-3">
-                  Get up to{" "}
-                  <span className="font-medium text-white">100 coins</span>{" "}
-                  extra every 24 hours by depositing using affiliate codes.
-                </p>
-              </div>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </div>
     </div>
   );
 };

@@ -1,4 +1,3 @@
-// eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./.sst/platform/config.d.ts" />
 export default $config({
   app(input) {
@@ -16,28 +15,35 @@ export default $config({
     };
   },
   async run() {
-    const domainName =
+    let httpProtocol = "https://";
+    let socketProtocol = "wss://";
+
+    let domainName =
       $app.stage === "production"
         ? "csgold.gg"
         : $app.stage === "dev"
           ? "rainabuse.com"
           : `${$app.stage}-rainabuse.com`;
 
-    const apiDomainName =
+    let apiDomainName =
       $app.stage === "production"
         ? "api.csgold.gg"
         : $app.stage === "dev"
           ? "api.rainabuse.com"
           : `api-${$app.stage}.rainabuse.com`;
 
-    const GTM_ID = new sst.Secret("GTM_ID");
+    if ($dev) {
+      httpProtocol = "http://";
+      socketProtocol = "ws://";
+      domainName = `localhost:3000`;
+      apiDomainName = `localhost:3005`;
+    }
 
     new sst.aws.Nextjs("main_client_web", {
       environment: {
-        NEXT_PUBLIC_GTM_ID: GTM_ID.value,
-        NEXT_PUBLIC_API_BASE_URL: `https://${apiDomainName}`,
-        NEXT_PUBLIC_SOCKET_URL: `wss://${apiDomainName}`,
-        NEXT_PUBLIC_APP_URL: `https://${domainName}`,
+        NEXT_PUBLIC_API_BASE_URL: `${httpProtocol}${apiDomainName}`,
+        NEXT_PUBLIC_SOCKET_URL: `${socketProtocol}${apiDomainName}`,
+        NEXT_PUBLIC_APP_URL: `${httpProtocol}${domainName}`,
       },
       domain: {
         name: domainName,
