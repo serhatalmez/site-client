@@ -3,6 +3,7 @@
 import Image from "next/image";
 import React from "react";
 
+import { ProviderColorClasses } from "@/features/wallet/constants";
 import { cn } from "@/lib/utils";
 
 interface IProviderCardProps {
@@ -58,8 +59,7 @@ const ProviderCard = ({
   return (
     <div
       className={cn(
-        `relative flex h-14  w-full items-center justify-start  overflow-hidden rounded-lg border
-         border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300`,
+        `relative flex h-14 w-full items-center justify-between overflow-hidden rounded-lg bg-dark-1 py-3 px-4 gap-3 transition-colors duration-200`,
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
         active && cryptoColors[name as keyof typeof cryptoColors],
         className,
@@ -72,7 +72,6 @@ const ProviderCard = ({
         className={cn(
           "flex gap-3 items-center justify-center",
           hasPaymentMethods && "gap-1.5  sm:mt-1 -mt-5 ",
-          "",
         )}
       >
         <Image
@@ -83,13 +82,18 @@ const ProviderCard = ({
           className="size-4 object-contain md:size-8"
           draggable={false}
         />
-        <div className="w-full truncate text-[clamp(0.875rem,1vw,1rem)] font-semibold text-white md:text-sm">
+        <div className="w-full truncate text-[clamp(0.875rem,1vw,1rem)] font-medium text-white md:text-sm">
           {capitalizeWords(name)}
         </div>
       </div>
 
       {showProvider && provider && (
-        <div className="absolute bottom-0 right-2 text-sm text-white/50 md:bottom-1">
+        <div
+          className={cn(
+            "text-xs rounded-full font-medium px-2 py-1 truncate",
+            ProviderColorClasses[provider.toUpperCase()],
+          )}
+        >
           {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
         </div>
       )}

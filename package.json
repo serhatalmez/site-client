@@ -11,6 +11,8 @@
     "lint": "next lint",
     "prepare": "husky install",
     "start": "next start",
+    "deploy:prod": "npx sst deploy --stage production",
+    "deploy:dev": "npx sst deploy --stage dev",
     "sso": "aws sso login --sso-session=csgold"
   },
   "dependencies": {
