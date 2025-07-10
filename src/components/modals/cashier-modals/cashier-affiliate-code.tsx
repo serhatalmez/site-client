@@ -40,14 +40,14 @@ const AffiliateCode = () => {
 
   const canChangeDate = activatedAt
     ? new Date(
-        new Date(activatedAt).getTime() + 14 * 24 * 60 * 60 * 1000,
+        new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000,
       ).toLocaleDateString()
     : null;
 
   const isInCooldown =
     activatedAt &&
     new Date() <
-      new Date(new Date(activatedAt).getTime() + 14 * 24 * 60 * 60 * 1000);
+      new Date(new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000);
 
   const coinsEarned = dailyBonusCap?.data ? 100 - dailyBonusCap.data : 100;
 
