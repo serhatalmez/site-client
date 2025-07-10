@@ -45,6 +45,7 @@ interface IAffiliateChangeCodeForm {
 interface UsedAffiliateCode {
   code: string;
   activatedAt: number;
+  hasDeposited: boolean;
 }
 
 export type {

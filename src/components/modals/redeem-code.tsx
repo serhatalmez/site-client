@@ -30,18 +30,18 @@ const RedeemCodeModal = () => {
   let currentCode = affiliateData?.data?.code || "CSGOLD";
   const activatedAt = affiliateData?.data?.activatedAt;
 
-  const canChangeDate = activatedAt
-    ? new Date(
-        new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000,
-      ).toLocaleDateString()
-    : null;
+  const canChangeDate =
+    activatedAt && !affiliateData?.data?.hasDeposited
+      ? new Date(
+          new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000,
+        ).toLocaleDateString()
+      : null;
 
   const isInCooldown =
     activatedAt &&
+    !affiliateData?.data?.hasDeposited &&
     new Date() <
       new Date(new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000);
-
-  const displayCode = affiliateData?.data?.code || "CSGOLD";
 
   return (
     <Modal
