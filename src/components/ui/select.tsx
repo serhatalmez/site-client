@@ -52,7 +52,7 @@ const SelectTrigger = React.forwardRef<
         className={cn(!size.includes("icon") && "w-full", className)}
       >
         {(icon && icon) || (
-          <div className="&:last-child:text-yellow-2 flex w-full items-center justify-between gap-2">
+          <div className="&:last-child:text-yellow-2 flex w-full items-center justify-between gap-2 truncate">
             {children}
             <SelectPrimitive.Icon asChild>
               <ChevronDown className="size-4 " />

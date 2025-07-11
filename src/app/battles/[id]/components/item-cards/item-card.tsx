@@ -4,86 +4,11 @@ import React from "react";
 import DetailOverlay from "@/app/battles/components/detail-overlay";
 import { ItemName } from "@/app/battles/components/item-name";
 import AnimatedNumber from "@/components/animated-number";
+import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import DiceNoBorder from "@/icons/dice_no_border.svg";
 import { cn } from "@/lib/utils";
 import type { PRICE_COLORS } from "@/utils/price-to-color";
-
-const GRADE_TO_COLORS = {
-  WHITE: {
-    background: "#191B23",
-    stroke: "#242733",
-    oddContainerBackground: "#282C35",
-    oddContainerText: "#B0C4D8",
-  },
-  LIGHT_GRAY: {
-    background: "#191B23",
-    stroke: "#242733",
-    oddContainerBackground: "#282C35",
-    oddContainerText: "#B0C4D8",
-  },
-  GRAY: {
-    background: "#161923",
-    stroke: "#1E222F",
-    oddContainerBackground: "#1B2939",
-    oddContainerText: "#4BBCFE",
-  },
-  BLUE: {
-    background: "#161826",
-    stroke: "#202337",
-    oddContainerBackground: "#1B203C",
-    oddContainerText: "#4B69FE",
-  },
-  RESTRICTED: {
-    background: "#191626",
-    stroke: "#242037",
-    oddContainerBackground: "#241B3C",
-    oddContainerText: "#8845FF",
-  },
-  PURPLE: {
-    background: "#1B1523",
-    stroke: "#251D30",
-    oddContainerBackground: "#2A1833",
-    oddContainerText: "#B12FC1",
-  },
-  RED: {
-    background: "#1E171D",
-    stroke: "#2B212A",
-    oddContainerBackground: "#331C22",
-    oddContainerText: "#EB4C4B",
-  },
-  ORANGE: {
-    background: "#1C1C1A",
-    stroke: "#282825",
-    oddContainerBackground: "#2D2A18",
-    oddContainerText: "#CAAC05",
-  },
-  GOLD: {
-    background: "#1E1C1C",
-    stroke: "#282525",
-    oddContainerBackground: "#332B1F",
-    oddContainerText: "#F1AE35",
-  },
-
-  unknown: {
-    background: "#15171E",
-    stroke: "#242733",
-    oddContainerBackground: "#282C35",
-    oddContainerText: "#15171E",
-  },
-  LIGHT_BLUE: {
-    background: "#161826",
-    stroke: "#202337",
-    oddContainerBackground: "#1B203C",
-    oddContainerText: "#4B69FE",
-  },
-  PINK: {
-    background: "#1B1523",
-    stroke: "#251D30",
-    oddContainerBackground: "#2A1833",
-    oddContainerText: "#B12FC1",
-  },
-};
 
 const MAIN_COLORS = {
   GOLD: "#F1AE35",
@@ -99,9 +24,11 @@ const MAIN_COLORS = {
 
 interface ItemCardProps {
   item?: CaseSkinInterface;
+  upgrader?: boolean;
+  onClick?: () => void;
 }
 
-const ItemCard = ({ item }: ItemCardProps) => {
+const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
   function formatOdds(odds: number) {
     const percent = odds * 100;
 
@@ -121,7 +48,6 @@ const ItemCard = ({ item }: ItemCardProps) => {
 
   const backgroundColor =
     colorSet?.background || GRADE_TO_COLORS.unknown.background;
-
   return (
     <div
       className={cn(
@@ -131,6 +57,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
       style={{
         backgroundColor: backgroundColor,
       }}
+      onClick={onClick}
     >
       {!itemData ? (
         <div className="flex flex-col items-center">
@@ -149,24 +76,28 @@ const ItemCard = ({ item }: ItemCardProps) => {
             }}
           />
 
-          <DetailOverlay
-            itemData={itemData}
-            className="group-hover:opacity-100"
-          />
+          {!upgrader && (
+            <DetailOverlay
+              itemData={itemData}
+              className="group-hover:opacity-100"
+            />
+          )}
           <div
             className={cn(
               "w-full flex items-center justify-center cursor-pointer",
             )}
           >
-            <div
-              className="absolute right-2 top-2 w-auto rounded px-1 py-0.5 text-[10px] md:px-2 md:py-1 md:text-xs "
-              style={{
-                background: colorSet.oddContainerBackground,
-                color: colorSet.oddContainerText,
-              }}
-            >
-              {formatOdds(itemData.odds)}
-            </div>
+            {!upgrader && (
+              <div
+                className="absolute right-2 top-2 w-auto rounded px-1 py-0.5 text-[10px] md:px-2 md:py-1 md:text-xs "
+                style={{
+                  background: colorSet.oddContainerBackground,
+                  color: colorSet.oddContainerText,
+                }}
+              >
+                {formatOdds(itemData.odds)}
+              </div>
+            )}
 
             <div className="relative top-[-24px] z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px] md:top-[-36px]">
               <link rel="preload" as="image" href={itemData.imageUrl} />

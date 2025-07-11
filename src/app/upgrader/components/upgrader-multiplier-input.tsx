@@ -18,7 +18,7 @@ const UpgradeMultiplierInput = ({
           type="number"
           className="flex w-full items-center justify-center rounded-lg bg-dark-1 bg-transparent pl-0 text-white placeholder:text-light-4"
           placeholder="Enter play amount"
-          value={multiplier > 0 ? multiplier : ""}
+          value={multiplier > 0 ? multiplier.toFixed(2) : ""}
           variant={"transparent"}
           disabled={true}
         />

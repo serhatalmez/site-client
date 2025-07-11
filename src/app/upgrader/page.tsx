@@ -1,7 +1,16 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import type { RollType } from "@/features/upgrader/types";
+import { useAppStore } from "@/features/app/store";
+import { getUpgraderSkins, placeUpgraderBet } from "@/features/upgrader/domain";
+import type {
+  RollType,
+  UpgraderBet,
+  UpgraderBetResponseInterface,
+  UpgraderGameInfo,
+  UpgraderSkinInterface,
+} from "@/features/upgrader/types";
 
 import UpgraderHeader from "./components/upgrader-header";
 import UpgraderInput from "./components/upgrader-input";
@@ -12,13 +21,124 @@ import UpgraderWheel from "./game/upgrader-wheel";
 export default function Upgrader() {
   const [playAmount, setPlayAmount] = useState(0);
   const [playMultiplier, setPlayMultiplier] = useState(1);
-  const [rollType, setRollType] = useState<RollType>("UNDER");
-  const [selectedSkin, setSelectedSkin] = useState<string | null>(null);
+  const [rollType, setRollType] = useState<RollType>("OVER");
+  const [selectedSkin, setSelectedSkin] =
+    useState<UpgraderSkinInterface | null>(null);
   const [skinValue, setSkinValue] = useState<number | null>(null);
   const [resultType, setResultType] = useState<
     "selected" | "success" | "fail" | "empty"
   >("empty");
+  const [initialData, setInitialData] = useState<UpgraderSkinInterface[]>([]);
   const [odds, setOdds] = useState(25.5);
+  const [gameInfo, setGameInfo] = useState<UpgraderGameInfo>({
+    rolling: false,
+    finished: false,
+    winningGame: undefined,
+  });
+
+  const { serverInfo } = useAppStore(
+    useShallow((state) => ({
+      serverInfo: state.serverInfo,
+    })),
+  );
+
+  useEffect(() => {
+    // Simulate fetching initial data
+    const fetchData = async () => {
+      const data = await getUpgraderSkins();
+      if (data.success) {
+        setInitialData(data.data || []);
+      }
+    };
+    fetchData();
+  }, []);
+
+  const calculateOddsFromPlayAmount = (skinValue: number | null) => {
+    if (!skinValue || skinValue <= 0) return 0; //
+    const odds = Math.max(0, Math.min(100, (playAmount / skinValue) * 100));
+    setPlayMultiplier(skinValue / playAmount || 1); // Update multiplier based on skin value and play amount
+    return parseFloat(odds.toFixed(2)); // Ensure odds is a float with 2 decimal places
+  };
+
+  const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
+    if (!skin || value <= 0) {
+      setSelectedSkin(null);
+      setSkinValue(null);
+      setOdds(0);
+      setResultType("empty");
+      return;
+    }
+    if (selectedSkin?.id === skin.id && skinValue === value) {
+      // If the same skin is selected, reset the selection
+      setSelectedSkin(null);
+      setSkinValue(null);
+      setOdds(0);
+      setResultType("empty");
+      return;
+    }
+    setSelectedSkin(skin);
+    setSkinValue(value);
+    setResultType("selected");
+  };
+
+  const handleMultiplierChange = async (multiplier: number) => {
+    if (multiplier <= 0) return;
+    const newSkinValue = playAmount * multiplier;
+
+    // Find the closest value in the skin list
+    const skinsData = initialData;
+    const closestSkin = skinsData.reduce((prev, curr) => {
+      return Math.abs(curr.price - newSkinValue) <
+        Math.abs(prev.price - newSkinValue)
+        ? curr
+        : prev;
+    });
+    setSelectedSkin(closestSkin);
+    setSkinValue(closestSkin.price);
+  };
+
+  useEffect(() => {
+    setOdds(calculateOddsFromPlayAmount(skinValue));
+  }, [playAmount, skinValue]);
+
+  const handleResults = (betResult: UpgraderBetResponseInterface | null) => {
+    if (!betResult) {
+      setResultType("empty");
+      return;
+    }
+
+    setGameInfo({
+      rolling: true,
+      finished: false,
+      winningGame: betResult.won,
+      fastAnimation: false,
+    });
+
+    setTimeout(() => {
+      setGameInfo({
+        rolling: false,
+        finished: true,
+        winningGame: betResult.won,
+        fastAnimation: false,
+      });
+      setResultType(betResult.won ? "success" : "fail");
+    }, 3000);
+  };
+
+  const handlePlay = async () => {
+    if (!selectedSkin || skinValue === null || playAmount <= 0) return;
+    setResultType("selected");
+    const bet: UpgraderBet = {
+      amount: playAmount,
+      targetSkinId: selectedSkin.id,
+      rollType,
+      fastAnimation: false,
+    };
+    const response = await placeUpgraderBet(bet);
+    if (response.success) {
+      handleResults(response.data);
+    }
+  };
 
   return (
     <>
@@ -29,20 +149,33 @@ export default function Upgrader() {
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}
-              maxBet={100}
+              minBet={serverInfo?.minBet.UPGRADER || 0.01}
+              maxBet={serverInfo?.maxBet.UPGRADER || 1000}
               disabled={false}
               multiplier={playMultiplier}
-              setMultiplier={setPlayMultiplier}
+              setMultiplier={handleMultiplierChange}
               rollType={rollType}
               setRollType={setRollType}
               odds={odds}
               skinValue={skinValue}
-              handlePlay={() => {}}
+              handlePlay={handlePlay}
             />
-            <UpgraderWheel odds={25} />
-            <UpgraderResult type={resultType} />
+            <UpgraderWheel
+              odds={odds}
+              rollType={rollType}
+              gameInfo={gameInfo}
+            />
+            <UpgraderResult
+              type={resultType}
+              selectedSkin={selectedSkin}
+              skinValue={skinValue}
+            />
           </div>
-          <UpgraderItemsList />
+          <UpgraderItemsList
+            initialData={initialData}
+            handleSelectSkin={handleSelectSkin}
+            currentPlayAmount={playAmount}
+          />
         </div>
       </div>
     </>

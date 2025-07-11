@@ -1,6 +1,11 @@
+import Image from "next/image";
+
 import { ItemName } from "@/app/battles/components/item-name";
+import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import { resultCircleStyles } from "@/features/upgrader/constants";
 import { type UpgraderResultComponentProps } from "@/features/upgrader/types";
+import type { PRICE_COLORS } from "@/utils/price-to-color";
+import { getPriceColorKey } from "@/utils/price-to-color";
 
 const UpgraderResult = ({
   type,
@@ -10,18 +15,30 @@ const UpgraderResult = ({
   const styles = resultCircleStyles(type || "selected");
   const middleCircleBackground = styles.middleCircleBackground;
   const mainBackground = styles.mainBackground;
+  const circleBackground = styles.circleBackground;
+  const color = getPriceColorKey(skinValue || 0, 100);
+  const colorSet =
+    GRADE_TO_COLORS[color as keyof typeof PRICE_COLORS] ||
+    GRADE_TO_COLORS.unknown;
+
+  const backgroundImage = `url(/assets/battles/glows/${color}.webp)`;
+  const backgroundColor =
+    colorSet?.background || GRADE_TO_COLORS.unknown.background;
   return (
     <div
       className="h-[268px] w-[318px] rounded-2xl p-px pt-[0.5px]"
       style={{ background: mainBackground }}
     >
-      <div className="relative flex size-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#20232D] to-dark-3">
+      <div
+        className="relative flex size-full items-center justify-center rounded-2xl"
+        style={{ background: circleBackground }}
+      >
         <div className="absolute flex size-full items-center justify-center px-8 py-4">
           <div className="flex size-full flex-col justify-between">
             {selectedSkin && (
               <ItemName
                 breakLine
-                name={selectedSkin}
+                name={selectedSkin.name || ""}
                 className="mb-1 w-full text-center text-white"
               />
             )}
@@ -29,10 +46,31 @@ const UpgraderResult = ({
         </div>
         <div className="flex size-[207px] items-center justify-center rounded-full border border-solid border-dark-1">
           <div
-            className="flex size-3/4 items-center justify-center rounded-full bg-dark-2"
+            className="relative flex size-3/4 items-center justify-center rounded-full bg-dark-2"
             style={{ background: middleCircleBackground }}
           >
-            <div className="text-[60px] font-bold text-light-5">?</div>
+            {selectedSkin ? (
+              <>
+                <Image
+                  src={selectedSkin.imageUrl || ""}
+                  alt="item"
+                  className="z-50 object-contain drop-shadow-lg"
+                  width={200}
+                  height={200}
+                />
+                <div
+                  className="absolute left-1/2 top-1/2 size-full -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    backgroundColor: backgroundColor,
+                    backgroundImage: backgroundImage,
+                    backgroundPosition: "50% 50%",
+                    backgroundSize: "cover",
+                  }}
+                />
+              </>
+            ) : (
+              <div className="text-[60px] font-bold text-light-5">?</div>
+            )}
           </div>
         </div>
       </div>

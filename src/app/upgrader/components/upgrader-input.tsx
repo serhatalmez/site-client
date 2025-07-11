@@ -1,11 +1,12 @@
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
 import type { UpgraderInputProps } from "@/features/upgrader/types";
+import Coin from "@/icons/coin.svg";
 
 import UpgradeMultiplierInput from "./upgrader-multiplier-input";
 import UpgraderRollChanger from "./upgrader-roll-changer";
-
 const UpgraderInput = ({
+  minBet,
   maxBet,
   amount,
   setAmount,
@@ -56,7 +57,13 @@ const UpgraderInput = ({
         disabled={disabled || skinValue === null || amount <= 0}
         onClick={handlePlay}
       >
-        Upgrade {skinValue ? `(${skinValue})` : ""}
+        <div className="flex items-center gap-2">
+          Upgrade
+          <div className="flex items-center gap-1">
+            <Coin className="size-[18px]" />
+            <span className="text-sm font-bold">{amount.toFixed(2)}</span>
+          </div>
+        </div>
       </Button>
     </div>
   );
