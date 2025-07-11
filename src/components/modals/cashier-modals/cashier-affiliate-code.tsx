@@ -42,7 +42,7 @@ const AffiliateCode = () => {
     activatedAt && !affiliateData?.data?.hasDeposited
       ? new Date(
           new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000,
-        ).toLocaleDateString()
+        ).toLocaleDateString("en-US", { timeZone: "UTC" })
       : null;
 
   const isInCooldown =
