@@ -37,19 +37,20 @@ const AffiliateCode = () => {
 
   const displayCode = affiliateData?.data?.code || "CSGOLD";
   const activatedAt = affiliateData?.data?.activatedAt;
+  const hasDeposited = affiliateData?.data?.hasDeposited;
 
-  const canChangeDate =
-    activatedAt && !affiliateData?.data?.hasDeposited
-      ? new Date(
-          new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000,
-        ).toLocaleDateString("en-US", { timeZone: "UTC" })
-      : null;
+  const isInCooldown = hasDeposited
+    ? true
+    : activatedAt &&
+      new Date() <
+        new Date(new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000);
 
-  const isInCooldown =
-    activatedAt &&
-    !affiliateData?.data?.hasDeposited &&
-    new Date() <
-      new Date(new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000);
+  const canChangeDate = isInCooldown
+    ? activatedAt &&
+      new Date(
+        new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000,
+      ).toLocaleDateString("en-US", { timeZone: "UTC" })
+    : null;
 
   const coinsEarned = dailyBonusCap?.data ? 100 - dailyBonusCap.data : 100;
 
