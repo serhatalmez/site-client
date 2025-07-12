@@ -125,13 +125,16 @@ export const CreatorLeaderboard = () => {
         </div>
       </div>
       <div className="w-full flex-col rounded-md bg-sidebar py-3">
-        <div className="grid grid-cols-leaderboard-grid justify-between px-4 pb-3 text-xs font-medium uppercase tracking-wider text-gray-500">
-          <div className="text-left">Rank</div>
-          <div className="text-left">
+        <div className="flex justify-between px-4 pb-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:flex-col max-md:gap-2">
+          <div className="w-full text-left">
             {currentTab === "general" ? "User" : "Creator"}
           </div>
-          <div className="text-end">Points</div>
-          <div className="text-right">Prize</div>
+
+          <div className="flex items-center gap-16 max-md:gap-3">
+            <div className="text-left">Points</div>
+            <div className="text-right max-md:w-full">Prize</div>
+            <div className="text-end">Rank</div>
+          </div>
         </div>
         {currentTab === "creator" && (
           <div className="w-full min-w-full border-spacing-8">

@@ -62,7 +62,7 @@ const LeaderboardEntryComponent = ({
           }}
           // levelSize="sm"
           avatarSize={24}
-          usernameClassName="font-semibold text-light-1 text-base w-full max-w-36 lg:max-w-full"
+          usernameClassName="font-semibold text-light-1 text-base w-full !max-w-full"
           onClick={() => {
             if (isRaffleEntry(entry) && !entry.user.isAnon) {
               userProfileModal.openModal({ userId: entry.userId });
