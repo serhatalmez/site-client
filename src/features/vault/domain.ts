@@ -1,41 +1,35 @@
 import { api } from "@/config/api";
-import type { Vault } from "@/contexts/VaultContext/types";
 import type { APIResponse } from "@/types/api";
 
-const getVault = async (): Promise<Vault> => {
-  const response = await api.get<APIResponse<Vault>>("user/vault");
-  return response.data.data as Vault;
+import type { VaultType } from "./types";
+
+const getVault = async () => {
+  return (await api.get<APIResponse<VaultType>>("user/vault")).data;
 };
 
-const depositVault = async (amount: string): Promise<Vault> => {
+const depositVault = async (amount: string) => {
   return (
-    await api.post<APIResponse<Vault>>("user/vault/deposit", {
+    await api.post<APIResponse<VaultType>>("user/vault/deposit", {
       amount: parseFloat(amount),
     })
-  ).data.data as Vault;
+  ).data;
 };
 
-const withdrawVault = async (amount: string): Promise<Vault> => {
+const withdrawVault = async (amount: string) => {
   return (
-    await api.post<APIResponse<Vault>>("user/vault/withdraw", {
+    await api.post<APIResponse<VaultType>>("user/vault/withdraw", {
       amount: parseFloat(amount),
     })
-  ).data.data as Vault;
+  ).data;
 };
 
-const lockVault = async ({
-  days,
-  hours,
-}: {
-  days: number;
-  hours: number;
-}): Promise<Vault> => {
+const lockVault = async ({ days, hours }: { days: number; hours: number }) => {
   return (
-    await api.post<APIResponse<Vault>>("user/vault/lock", {
+    await api.post<APIResponse<VaultType>>("user/vault/lock", {
       days,
       hours,
     })
-  ).data.data as Vault;
+  ).data;
 };
 
 export { depositVault, getVault, lockVault, withdrawVault };

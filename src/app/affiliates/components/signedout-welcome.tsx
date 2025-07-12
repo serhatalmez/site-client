@@ -82,8 +82,8 @@ function SignedoutWelcome() {
                 </div>
               </div>
               <div className="text-sm font-light leading-relaxed text-white/50">
-                Join the Csgold community by signing up at csgold.bet Access the
-                Csgold Affiliate Dashboard and create your unique referral code
+                Join the CSGOLD community by signing up at CSGOLD.gg Access the
+                CSGOLD Affiliate Dashboard and create your unique referral code
                 to start your journey.
               </div>
             </div>
@@ -97,8 +97,8 @@ function SignedoutWelcome() {
                 </div>
               </div>
               <div className="text-sm font-light leading-relaxed text-white/50">
-                Join the Csgold community by signing up at csgold.bet Access the
-                Csgold Affiliate Dashboard and create your unique referral code
+                Join the CSGOLD community by signing up at CSGOLD.bet Access the
+                CSGOLD Affiliate Dashboard and create your unique referral code
                 to start your journey.
               </div>
             </div>

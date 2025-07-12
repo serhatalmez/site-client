@@ -7,25 +7,20 @@ interface PlayRequiredProps {
 }
 
 const PlayRequired = ({ wagered, wagerToWithdraw }: PlayRequiredProps) => {
-  const safetyMessage = `To prevent abuse, you must play your deposit’s value 
-  in totality before you are able to withdraw. For example if you deposit 50 
-  coins you must play through with 50 coins before withdraws are available. 
-  For any questions contact support.`;
-
   return (
     <div className="flex flex-col gap-6">
       <div className="text-sm font-semibold text-light-3">Play Required</div>
       <div className="flex flex-col gap-1.5 text-white">
         <div className="flex items-center gap-2 text-left">
           <div className="flex items-center gap-1.5">
-            <Coin className="size-3" />
+            <Coin className="size-3.5" />
             <span className="text-sm font-bold text-light-1">
               {commafy(wagered)}
             </span>
           </div>
           <span className="font-semibold text-light-3">/</span>
           <div className="flex items-center gap-1.5">
-            <Coin className="size-3" />
+            <Coin className="size-3.5" />
             <span className="text-sm font-bold text-light-1">
               {commafy(wagerToWithdraw)}
             </span>
@@ -40,7 +35,12 @@ const PlayRequired = ({ wagered, wagerToWithdraw }: PlayRequiredProps) => {
           }}
         />
       </div>
-      <DashedWarningBox message={safetyMessage} />
+      <DashedWarningBox
+        message={`To prevent abuse, you must play your deposit\’s value 
+        in totality before you are able to withdraw. For example if you deposit 50 
+        coins you must play through with 50 coins before withdraws are available. 
+        For any questions contact support.`}
+      />
     </div>
   );
 };

@@ -5,6 +5,10 @@
 
 declare module "sst" {
   export interface Resource {
+    "main_client_web": {
+      "type": "sst.aws.Nextjs"
+      "url": string
+    }
   }
 }
 /// <reference path="sst-env.d.ts" />

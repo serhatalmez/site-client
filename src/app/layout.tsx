@@ -1,7 +1,6 @@
 import "@/app/globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
-import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import localFont from "next/font/local";
@@ -127,15 +126,7 @@ export default function RootLayout({
                 <ModalsWrapper />
               </Suspense>
               <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
-                <Suspense
-                  fallback={
-                    <div className="flex size-full animate-spin items-center justify-center">
-                      <Loader2 className="size-12 text-yellow-2" />
-                    </div>
-                  }
-                >
-                  <PageWrapper>{children}</PageWrapper>
-                </Suspense>
+                <PageWrapper>{children}</PageWrapper>
 
                 <Toaster />
               </main>

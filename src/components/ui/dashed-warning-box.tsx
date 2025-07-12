@@ -12,20 +12,20 @@ const DashedWarningBox = ({
 
   return (
     <div
-      className={`rounded-lg border-2 border-dashed border-light-4 bg-light-5 p-4 text-sm font-medium ${
+      className={`rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4 text-sm font-medium ${
         isWarning
           ? "flex flex-col items-start gap-3 text-light-3"
           : "flex items-center gap-3 text-light-3"
       }`}
     >
-      <div className={`flex items-center gap-2 ${isWarning ? "" : ""}`}>
+      <div className={`flex items-center gap-3 ${isWarning ? "" : ""}`}>
         {isWarning ? (
           <>
             <Warn className="size-4 text-light-2" />
             <div className="text-light-2">Warning</div>
           </>
         ) : (
-          <Info className="size-8" />
+          <Info className="size-5" />
         )}
       </div>
       <div className={isWarning ? "text-light-3" : ""}>{message}</div>

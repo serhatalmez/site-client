@@ -1,9 +1,9 @@
 import type { FunctionComponent, SVGProps } from "react";
 
-interface IGame {
+interface GameType {
   name: string;
   icon: FunctionComponent<SVGProps<SVGSVGElement>>;
   routes: string[];
 }
 
-export type { IGame };
+export type { GameType };

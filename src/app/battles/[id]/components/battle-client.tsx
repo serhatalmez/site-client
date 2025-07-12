@@ -52,11 +52,6 @@ interface BattleProps {
   initialData: CaseBattleInterface;
 }
 
-interface IGameInfo {
-  id: number;
-  string_id: string;
-}
-
 export default function BattleClient({ id, initialData }: BattleProps) {
   const { me, serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -95,7 +90,10 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   const isFastSpinBattleRef = useRef<boolean>(false);
   const isCursedModeBattleRef = useRef<boolean>(false);
   const isPrivateBattleRef = useRef<boolean>(false);
-  const gameInfoRef = useRef<IGameInfo | null>(null);
+  const gameInfoRef = useRef<{
+    id: number;
+    string_id: string;
+  } | null>(null);
   const battleModeRef = useRef<EBattleMode>(EBattleMode.NORMAL);
   const battleJoinCostRef = useRef<number>(0);
   const battleServerSeedRef = useRef<string>("");

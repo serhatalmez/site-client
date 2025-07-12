@@ -1,7 +1,6 @@
 import type { SortingState } from "@tanstack/react-table";
 
 import { api } from "@/config/api";
-import type { ISearchUser } from "@/features/user/types";
 import type {
   CryptoAddressResponseType,
   RequiredWagerResponseType,
@@ -87,11 +86,6 @@ const getEstimatedFee = async ({ key }: { key: string }) => {
       `/fireblocks/estimated-fees?assetId=${key}`,
     )
   ).data;
-};
-
-const searchUser = async (nameOrId: string) => {
-  return (await api.get<APIResponse<ISearchUser[]>>(`user/users/${nameOrId}`))
-    .data;
 };
 
 const redeemPromoCode = async ({ code }: { code: string }) => {
@@ -199,6 +193,5 @@ export {
   makeCryptoWithdraw,
   makeNicheclearDeposit,
   redeemPromoCode,
-  searchUser,
   tipUser,
 };

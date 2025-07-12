@@ -7,7 +7,6 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { Vault as IVault } from "@/contexts/VaultContext/types";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import {
@@ -16,6 +15,7 @@ import {
   lockVault as lockVaultApi,
   withdrawVault as withdrawVaultApi,
 } from "@/features/vault/domain";
+import type { VaultType } from "@/features/vault/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import Deposit from "@/icons/deposit.svg";
@@ -33,15 +33,10 @@ import {
   SelectValue,
 } from "../ui/select";
 
-const VaultTabs = [
-  { name: "Deposit", icon: <Deposit /> },
-  { name: "Withdraw", icon: <Withdraw /> },
-];
-
 const Vault = () => {
   const { isOpen, closeModal } = useModal(EModalType.VAULT);
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-  const [vault, setVault] = useState<IVault>({
+  const [vault, setVault] = useState<VaultType>({
     balanceLocked: "0",
     lockUntil: "0",
     userId: "",
@@ -60,7 +55,11 @@ const Vault = () => {
     mutationFn: getVault,
     mutationKey: ["GET_VAULT"],
     onSuccess: (response) => {
-      setVault(response);
+      if (!response.data) {
+        return;
+      }
+
+      setVault(response.data);
     },
   });
 
@@ -68,7 +67,10 @@ const Vault = () => {
     mutationFn: depositVaultApi,
     mutationKey: ["DEPOSIT_VAULT"],
     onSuccess: (response) => {
-      setVault(response);
+      if (!response.data) {
+        return;
+      }
+      setVault(response.data);
     },
   });
 
@@ -76,7 +78,11 @@ const Vault = () => {
     mutationFn: withdrawVaultApi,
     mutationKey: ["WITHDRAW_VAULT"],
     onSuccess: (response) => {
-      setVault(response);
+      if (!response.data) {
+        return;
+      }
+
+      setVault(response.data);
     },
   });
 
@@ -84,7 +90,11 @@ const Vault = () => {
     mutationFn: lockVaultApi,
     mutationKey: ["LOCK_VAULT"],
     onSuccess: (response) => {
-      setVault(response);
+      if (!response.data) {
+        return;
+      }
+
+      setVault(response.data);
       setLock(true);
     },
   });
