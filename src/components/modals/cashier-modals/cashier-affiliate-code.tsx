@@ -40,7 +40,7 @@ const AffiliateCode = () => {
   const hasDeposited = affiliateData?.data?.hasDeposited;
 
   const isInCooldown = hasDeposited
-    ? true
+    ? false
     : activatedAt &&
       new Date() <
         new Date(new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000);
