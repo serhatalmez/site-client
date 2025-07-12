@@ -26,8 +26,6 @@ const tipUser = async ({
 };
 
 const getMethods = async (region: string) => {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-
   return (
     await api.get<APIResponse<WalletMethodType[]>>(
       `wallet/methods?region=${region}`,
@@ -40,8 +38,6 @@ const getDailyBonusCap = async () => {
 };
 
 const getCryptoAddressForMethod = async ({ key }: { key: string }) => {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-
   return (
     await api.get<APIResponse<CryptoAddressResponseType>>(
       `/fireblocks/address?method=${key}`,

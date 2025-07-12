@@ -57,8 +57,6 @@ const getMeBattles = async (
 };
 
 const getBattleWithId = async (id: string) => {
-  await new Promise((resolve) => setTimeout(resolve, 30000)); // Simulate delay for loading
-
   try {
     return (
       await api.get<APIResponse<CaseBattleInterface>>(`/case/battle/${id}`)
