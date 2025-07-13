@@ -39,9 +39,11 @@ interface IServerInfo {
     ROULETTE: number;
     COINFLIP: number;
     PLINKO: number;
+    UPGRADER: number;
   };
   maxBet: {
     MINES: number;
+    UPGRADER: number;
     ROULETTE: {
       GOLD: number;
       RED: number;
