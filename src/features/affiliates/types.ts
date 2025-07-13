@@ -1,3 +1,5 @@
+import type { IMinUser } from "../user/types";
+
 interface IAffiliate {
   id: string;
   ownerId: string;
@@ -15,15 +17,13 @@ interface IAffiliate {
 }
 
 interface IAffiliateReferral {
-  id: string;
-  user: {
-    id: string;
-    displayName: string;
-    avatar: string;
-  };
-  activatedAt: Date;
-  deposited: boolean;
-  wagered: number;
+  id: number;
+  state: "ACTIVE" | "INACTIVE" | "STOLEN";
+  activatedAt: string;
+  deactivatedAt: null | string;
+  totalWagered: number;
+  totalDeposited: number;
+  user: IMinUser;
 }
 
 interface IAffiliateReferralResponse {
