@@ -1,5 +1,6 @@
 import type { UpgraderType } from "./types";
 
+const SPIN_DURATION = 5000; // Duration of the wheel spin in milliseconds
 const resultCircleStyles = (type: UpgraderType) => {
   switch (type) {
     case "selected":
@@ -30,4 +31,4 @@ const resultCircleStyles = (type: UpgraderType) => {
   }
 };
 
-export { resultCircleStyles };
+export { resultCircleStyles, SPIN_DURATION };

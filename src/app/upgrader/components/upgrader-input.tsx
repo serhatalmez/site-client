@@ -20,7 +20,7 @@ const UpgraderInput = ({
   handlePlay,
 }: UpgraderInputProps) => {
   return (
-    <div className="flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
+    <div className="z-50 flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
       <div className="flex flex-col gap-2.5">
         <div className="text-sm font-medium text-light-4">Play Amount</div>
         <BetInput

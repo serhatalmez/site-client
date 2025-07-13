@@ -1,12 +1,14 @@
 import Image from "next/image";
+import { twMerge } from "tailwind-merge";
 
 import { ItemName } from "@/app/battles/components/item-name";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import { resultCircleStyles } from "@/features/upgrader/constants";
 import { type UpgraderResultComponentProps } from "@/features/upgrader/types";
+import Coin from "@/icons/coin.svg";
+import { commafy } from "@/utils/commafy";
 import type { PRICE_COLORS } from "@/utils/price-to-color";
 import { getPriceColorKey } from "@/utils/price-to-color";
-
 const UpgraderResult = ({
   type,
   skinValue,
@@ -26,7 +28,7 @@ const UpgraderResult = ({
     colorSet?.background || GRADE_TO_COLORS.unknown.background;
   return (
     <div
-      className="h-[268px] w-[318px] rounded-2xl p-px pt-[0.5px]"
+      className="h-[309px] min-h-[309px] w-[318px] min-w-[318px] rounded-2xl p-px pt-[0.5px]"
       style={{ background: mainBackground }}
     >
       <div
@@ -36,15 +38,29 @@ const UpgraderResult = ({
         <div className="absolute flex size-full items-center justify-center px-8 py-4">
           <div className="flex size-full flex-col justify-between">
             {selectedSkin && (
-              <ItemName
-                breakLine
-                name={selectedSkin.name || ""}
-                className="mb-1 w-full text-center text-white"
-              />
+              <>
+                <ItemName
+                  breakLine
+                  name={selectedSkin.name || ""}
+                  className="mb-1 w-full text-center text-white"
+                />
+
+                <div className="mb-4 flex items-center justify-center gap-1">
+                  <Coin className="size-[14px]" />
+                  <div className="text-sm font-bold text-light-1">
+                    {commafy(skinValue || 0)}$
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </div>
-        <div className="flex size-[207px] items-center justify-center rounded-full border border-solid border-dark-1">
+        <div
+          className={twMerge(
+            "flex size-[207px] items-center justify-center rounded-full",
+            !selectedSkin && "border border-solid border-dark-1",
+          )}
+        >
           <div
             className="relative flex size-3/4 items-center justify-center rounded-full bg-dark-2"
             style={{ background: middleCircleBackground }}

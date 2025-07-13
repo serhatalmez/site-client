@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
+import { SPIN_DURATION } from "@/features/upgrader/constants";
 import type { RollType, UpgraderGameInfo } from "@/features/upgrader/types";
 
 const UpgraderWheel = ({
@@ -12,64 +13,58 @@ const UpgraderWheel = ({
   rollType: RollType;
   gameInfo: UpgraderGameInfo;
 }) => {
-  // animation rotate wheel
   const wheelRef = useRef<HTMLDivElement>(null);
   const isRolling = gameInfo.rolling;
   const isWinning = gameInfo.winningGame;
-  const spinDuration = 3000; // 3 seconds in milliseconds
+  const spinDuration = SPIN_DURATION || 5000;
 
   useEffect(() => {
     if (wheelRef.current) {
       const wheel = wheelRef.current;
+
       if (isRolling) {
-        // Start spinning animation
+        let angle = 0;
         wheel.style.transition = "none";
         wheel.style.transform = "rotate(0deg)";
-        wheel.style.transition = "transform 0.5s ease-in-out";
-        // After spin duration, stop at final position based on win state
-        const timeout = setTimeout(() => {
-          wheel.style.animation = "none";
-          wheel.style.transition = "transform 0.5s ease-out";
 
-          // Calculate final rotation based on win state
-          // For winning: stop in the filled area (odds range)
-          // For losing: stop outside the filled area
-          let finalAngle;
-          if (isWinning) {
-            // Stop within the winning range (0 to odds percentage of 360 degrees)
-            const winningRange = (odds / 100) * 360;
-            finalAngle = Math.random() * winningRange;
+        let winningZoneDegrees = 0;
+        if (rollType === "OVER") {
+          winningZoneDegrees = 360 - (odds / 100) * 360;
+        } else {
+          winningZoneDegrees = (odds / 100) * 360;
+        }
+        if (isWinning) {
+          angle =
+            Math.random() * (360 - winningZoneDegrees) + winningZoneDegrees;
+        } else {
+          angle = Math.random() * winningZoneDegrees;
+        }
+
+        angle += 360 * 3; // Spin the wheel 3 full rotations for dramatic effect
+
+        setTimeout(() => {
+          if (rollType === "OVER") {
+            wheel.style.transform = `rotate(${angle}deg)`;
           } else {
-            // Stop outside the winning range
-            const losingRange = 360 - (odds / 100) * 360;
-            const winningRange = (odds / 100) * 360;
-            finalAngle = winningRange + Math.random() * losingRange;
+            wheel.style.transform = `rotate(-${angle}deg)`;
           }
-
-          // For UNDER mode, we need to adjust the angle since the wheel is flipped
-          if (rollType === "UNDER") {
-            // In UNDER mode, the winning area is on the opposite side
-            finalAngle = 360 - finalAngle;
-          }
-
-          // Add multiple rotations to the final angle (4 full rotations = 1440 degrees)
-          const finalRotation = 1440 + finalAngle;
-
-          wheel.style.transform = `rotate(${finalRotation}deg)`;
-        }, spinDuration);
-
-        return () => clearTimeout(timeout);
-      } else {
-        // Reset to initial state
-        wheel.style.animation = "none";
-        wheel.style.transition = "none";
-        wheel.style.transform = "rotate(0deg)";
+          wheel.style.transition = `transform ${spinDuration}ms cubic-bezier(0.33, 1, 0.68, 1)`;
+        }, 50);
       }
     }
   }, [isRolling, isWinning, odds, rollType, spinDuration]);
 
+  useEffect(() => {
+    if (wheelRef.current) {
+      // Reset the wheel if odds or rollType changed
+      const wheel = wheelRef.current;
+      wheel.style.transition = "none";
+      wheel.style.transform = "rotate(0deg)";
+    }
+  }, [odds, rollType]);
+
   return (
-    <div className="relative z-50 flex size-[309px] min-h-[309px] min-w-[309px] items-center justify-center rounded-full max-md:-mt-6">
+    <div className="relative z-40 flex size-[309px] min-h-[309px] min-w-[309px] items-center justify-center rounded-full max-md:-mt-6">
       <Image
         // This image is the background for the upgrader wheel
         // There is no fucking way to both add a inner box shadow and a inner border in each elements for the outer wheel without using a monkey code

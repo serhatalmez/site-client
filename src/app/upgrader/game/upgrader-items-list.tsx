@@ -105,7 +105,7 @@ const UpgraderItemsList = ({
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="flex w-full justify-between gap-3">
+      <div className="flex w-full justify-between gap-3 max-md:flex-col">
         <div className="flex h-11 w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
           <SearchIcon className="size-[18px] text-light-4" />
           <Input
@@ -139,7 +139,7 @@ const UpgraderItemsList = ({
             defaultValue="Price Descending"
             onValueChange={setSelectedSortOption}
           >
-            <SelectTrigger className="h-11 truncate rounded bg-dark-2 text-xs max-md:max-w-24">
+            <SelectTrigger className="h-11 truncate rounded bg-dark-2 text-xs">
               <SelectValue placeholder="Price Descending" />
             </SelectTrigger>
             <SelectContent>

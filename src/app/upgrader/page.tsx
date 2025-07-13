@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
+import { SPIN_DURATION } from "@/features/upgrader/constants";
 import { getUpgraderSkins, placeUpgraderBet } from "@/features/upgrader/domain";
 import type {
   RollType,
@@ -43,7 +44,6 @@ export default function Upgrader() {
   );
 
   useEffect(() => {
-    // Simulate fetching initial data
     const fetchData = async () => {
       const data = await getUpgraderSkins();
       if (data.success) {
@@ -57,7 +57,7 @@ export default function Upgrader() {
     if (!skinValue || skinValue <= 0) return 0; //
     const odds = Math.max(0, Math.min(100, (playAmount / skinValue) * 100));
     setPlayMultiplier(skinValue / playAmount || 1); // Update multiplier based on skin value and play amount
-    return parseFloat(odds.toFixed(2)); // Ensure odds is a float with 2 decimal places
+    return parseFloat(odds.toFixed(2));
   };
 
   const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
@@ -114,15 +114,18 @@ export default function Upgrader() {
       fastAnimation: false,
     });
 
-    setTimeout(() => {
-      setGameInfo({
-        rolling: false,
-        finished: true,
-        winningGame: betResult.won,
-        fastAnimation: false,
-      });
-      setResultType(betResult.won ? "success" : "fail");
-    }, 3000);
+    setTimeout(
+      () => {
+        setGameInfo({
+          rolling: false,
+          finished: true,
+          winningGame: betResult.won,
+          fastAnimation: false,
+        });
+        setResultType(betResult.won ? "success" : "fail");
+      },
+      (SPIN_DURATION || 5000) - 500,
+    );
   };
 
   const handlePlay = async () => {
@@ -138,6 +141,20 @@ export default function Upgrader() {
     if (response.success) {
       handleResults(response.data);
     }
+
+    // DEBUG: Simulate a bet result for testing purposes
+    // Please dont delete this part until the feature is fully tested
+    // Uncomment the following lines to simulate a bet result
+    // handleResults({
+    //   id: 1,
+    //   won: Math.random() > 0.5, // Simulate a win/loss for testing
+    //   rolled: Math.random() * 100, // Simulate a rolled value
+    //   multiplier: playMultiplier,
+    //   targetPrice: skinValue,
+    //   targetSkinId: selectedSkin.id,
+    //   roll: rollType,
+    //   amount: playAmount,
+    // } as UpgraderBetResponseInterface);
   };
 
   return (
@@ -145,7 +162,7 @@ export default function Upgrader() {
       <div className="sm:main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full max-w-[1000px] flex-col gap-4 xl:max-w-[1200px]">
           <UpgraderHeader />
-          <div className="flex items-center gap-8 max-md:flex-col-reverse max-md:gap-2">
+          <div className="flex size-full items-center gap-8 max-md:flex-col-reverse max-md:gap-2">
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}
