@@ -157,7 +157,7 @@ const UpgraderItemsList = ({
           </Select>
         </div>
       </div>
-      <div className="relative mt-0 grid h-fit w-full grid-cols-2 justify-between gap-3 overflow-hidden lg:grid-cols-7">
+      <div className="relative mt-0 grid h-fit w-full grid-cols-2 justify-between gap-3 overflow-hidden md:grid-cols-4 lg:grid-cols-7">
         {displayData.length === 0 ? (
           <div className="col-span-7 flex items-center justify-center pt-12 text-light-3">
             No items found

@@ -162,7 +162,7 @@ export default function Upgrader() {
       <div className="sm:main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full max-w-[1000px] flex-col gap-4 xl:max-w-[1200px]">
           <UpgraderHeader />
-          <div className="flex size-full items-center gap-8 max-md:flex-col-reverse max-md:gap-2">
+          <div className="flex size-full items-center gap-8 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse lg:flex-row">
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}
@@ -177,16 +177,18 @@ export default function Upgrader() {
               skinValue={skinValue}
               handlePlay={handlePlay}
             />
-            <UpgraderWheel
-              odds={odds}
-              rollType={rollType}
-              gameInfo={gameInfo}
-            />
-            <UpgraderResult
-              type={resultType}
-              selectedSkin={selectedSkin}
-              skinValue={skinValue}
-            />
+            <div className="flex items-center gap-2 max-md:flex-col-reverse max-md:gap-2">
+              <UpgraderWheel
+                odds={odds}
+                rollType={rollType}
+                gameInfo={gameInfo}
+              />
+              <UpgraderResult
+                type={resultType}
+                selectedSkin={selectedSkin}
+                skinValue={skinValue}
+              />
+            </div>
           </div>
           <UpgraderItemsList
             initialData={initialData}
