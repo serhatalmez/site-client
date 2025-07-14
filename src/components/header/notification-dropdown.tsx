@@ -4,7 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
-import type { NotificationInterface } from "@/features/notification/types";
+import { type NotificationInterface } from "@/features/notification/types";
 import Ghost from "@/icons/ghost.svg";
 import Notification from "@/icons/notification.svg";
 
@@ -51,6 +51,22 @@ const NotificationDropDown = ({
     };
   }, [notifications, setPage]);
 
+  // const debugNotification: NotificationInterface = {
+  //   id: "debug-notification",
+  //   userId: "debug-user",
+  //   type: "SUCCESS",
+  //   code: NotificationCodeEnum.PAYMENT_IN_PROGRESS,
+  //   additionalData: {
+  //     type: "PAYMENT_IN_PROGRESS",
+  //     amount: 0,
+  //     provider: "SKINSBACK",
+  //     way: "INCOMING",
+  //   },
+  //   isRead: false,
+  //   isHidden: false,
+  //   createdAt: new Date().toISOString(),
+  // };
+
   if (!dropDownOpen) return null;
   return (
     <>
@@ -67,9 +83,6 @@ const NotificationDropDown = ({
             <Notification className="text-light-3" />
             Notifications
           </div>
-          {/* <div className="cursor-pointer text-sm font-semibold text-light-4">
-            Clear All
-          </div> */}
         </div>
         <div
           className={twMerge(
