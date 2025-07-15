@@ -48,7 +48,7 @@ const UpgraderResult = ({
                 <div className="mb-4 flex items-center justify-center gap-1">
                   <Coin className="size-[14px]" />
                   <div className="text-sm font-bold text-light-1">
-                    {commafy(skinValue || 0)}$
+                    {commafy(skinValue || 0)}
                   </div>
                 </div>
               </>

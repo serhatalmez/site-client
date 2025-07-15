@@ -1,8 +1,8 @@
-type UpgraderType = "selected" | "success" | "fail" | "empty";
+type UpgraderResultType = "selected" | "success" | "fail" | "empty";
 type RollType = "UNDER" | "OVER";
 
 interface UpgraderResultComponentProps {
-  type: UpgraderType;
+  type: UpgraderResultType;
   skinValue?: number | null;
   selectedSkin?: UpgraderSkinInterface | null;
 }
@@ -13,8 +13,7 @@ interface UpgraderInputProps {
   setAmount: (amount: number) => void;
   minBet: number;
   maxBet: number;
-  disabled?: boolean;
-
+  disabled: boolean;
   // multiplier related props
   multiplier: number;
   setMultiplier: (value: number) => void;
@@ -41,8 +40,8 @@ interface UpgraderBet {
 interface UpgraderGameInfo {
   rolling: boolean;
   finished: boolean;
-  winningGame?: boolean;
-  fastAnimation?: boolean;
+  winningGame: boolean;
+  fastAnimation: boolean;
 }
 
 interface UpgraderBetResponseInterface {
@@ -71,6 +70,6 @@ export type {
   UpgraderGameInfo,
   UpgraderInputProps,
   UpgraderResultComponentProps,
+  UpgraderResultType,
   UpgraderSkinInterface,
-  UpgraderType,
 };

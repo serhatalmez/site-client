@@ -4,10 +4,12 @@ const UpgraderRollChanger = ({
   rollType,
   setRollType,
   odds = 0,
+  disabled,
 }: {
   rollType: "UNDER" | "OVER";
   setRollType: (type: "UNDER" | "OVER") => void;
   odds?: number;
+  disabled: boolean;
 }) => {
   return (
     <div className="flex items-center gap-2 rounded-xl border border-solid border-dark-1 bg-dark-2 p-2 pl-4 max-md:w-full max-md:justify-between">
@@ -30,6 +32,7 @@ const UpgraderRollChanger = ({
         size={"md-icon"}
         onClick={() => setRollType(rollType === "UNDER" ? "OVER" : "UNDER")}
         className="rounded-lg"
+        disabled={disabled}
       >
         <Rounds className="size-[18px] text-light-3" />
       </Button>

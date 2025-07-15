@@ -1,7 +1,8 @@
-import type { UpgraderType } from "./types";
+import type { UpgraderResultType } from "./types";
 
-const SPIN_DURATION = 5000; // Duration of the wheel spin in milliseconds
-const resultCircleStyles = (type: UpgraderType) => {
+const SPIN_DURATION = 8000; // Duration of the wheel spin in milliseconds
+const FAST_SPIN_DURATION = 3000; // Duration of the fast spin in milliseconds
+const resultCircleStyles = (type: UpgraderResultType) => {
   switch (type) {
     case "selected":
       return {
@@ -31,4 +32,23 @@ const resultCircleStyles = (type: UpgraderType) => {
   }
 };
 
-export { resultCircleStyles, SPIN_DURATION };
+const WheelColorset: Record<UpgraderResultType, Record<1 | 2, string>> = {
+  empty: {
+    1: "#FFC91A",
+    2: "#E4A50C",
+  },
+  selected: {
+    1: "#FFC91A",
+    2: "#E4A50C",
+  },
+  success: {
+    1: "#58F67B",
+    2: "#3CBF5A",
+  },
+  fail: {
+    1: "#FF4D4D",
+    2: "#B14141",
+  },
+};
+
+export { FAST_SPIN_DURATION, resultCircleStyles, SPIN_DURATION, WheelColorset };

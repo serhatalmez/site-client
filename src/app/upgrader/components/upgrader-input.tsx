@@ -12,7 +12,7 @@ const UpgraderInput = ({
   setAmount,
   multiplier,
   setMultiplier,
-  disabled = false,
+  disabled,
   rollType,
   setRollType,
   odds,
@@ -48,6 +48,7 @@ const UpgraderInput = ({
             rollType={rollType}
             setRollType={setRollType}
             odds={odds}
+            disabled={disabled}
           />
         </div>
       </div>

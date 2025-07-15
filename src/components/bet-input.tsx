@@ -101,7 +101,12 @@ const BetInput = ({
       <div className="flex items-center gap-2 max-md:pr-px">
         <div className="flex gap-2 max-md:hidden">
           {showClear && (
-            <Button variant="ghost" className="h-9 px-2" onClick={clear}>
+            <Button
+              variant="ghost"
+              className="h-9 px-2"
+              onClick={clear}
+              disabled={disabled}
+            >
               <span>CLEAR</span>
             </Button>
           )}
