@@ -184,12 +184,7 @@ const SkinCard = ({
       </div>
 
       <div className="flex items-center gap-2">
-        <Image
-          src="/assets/img/app/chips.svg"
-          alt="Chips"
-          width={16}
-          height={16}
-        />
+        <Coin className="size-[16px]" />
         <span className="text-lg font-bold text-light-1">
           {Number(skin.price).toLocaleString("en-US", {
             minimumFractionDigits: 2,
