@@ -6,8 +6,8 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import type { SkinsbackSkin } from "@/features/skinsback/types";
+import Coin from "@/icons/coin.svg";
 import { rarityToColor } from "@/utils/rarity-to-color";
-
 const SkinCard = ({
   skin,
   addToCart,
@@ -79,12 +79,7 @@ const SkinCard = ({
         </div>
 
         <div className="flex flex-1 items-center gap-2 font-bold text-light-1">
-          <Image
-            src="/assets/img/app/chips.svg"
-            alt="Chips"
-            width={16}
-            height={16}
-          />
+          <Coin className="size-[16px]" />
           <span>
             {Number(skin.price).toLocaleString("en-US", {
               minimumFractionDigits: 2,
