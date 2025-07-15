@@ -42,9 +42,13 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
       </div>
       <div className="flex w-full flex-col gap-3 rounded-r bg-dark-1 p-3 px-4">
         <div className="text-sm font-bold capitalize">
-          {NotificationCodeToTitle[notification.code]
-            ? NotificationCodeToTitle[notification.code]
-            : notification.type.toLowerCase()}
+          {notification.additionalData && "way" in notification.additionalData
+            ? notification.additionalData.way === "INCOMING"
+              ? "Deposit"
+              : "Withdraw"
+            : NotificationCodeToTitle[notification.code]
+              ? NotificationCodeToTitle[notification.code]
+              : notification.type.toLowerCase()}
         </div>
         {parseNotification(notification)}
       </div>

@@ -1,4 +1,4 @@
-import type { NotificationCodeEnum } from "./types";
+import type { NotificationCodeEnum, TransactionProvider } from "./types";
 
 const NOTIFICATION_CODE_TEXTS: Record<string, string> = {
   TRADE_OFFER_SUBMITTED: "Trade offer submitted",
@@ -11,13 +11,7 @@ const NotificationCodeToTitle: Record<NotificationCodeEnum, string> = {
   PAYMENT_IN_PROGRESS: "Deposit",
   PAYMENT_SUCCESSFUL: "Deposit",
   PAYMENT_FAILED: "Deposit",
-  WITHDRAWAL_IN_PROGRESS: "Withdraw",
-  TRADE_SUCCESSFUL: "Cashier",
-  TRADE_OFFER_SUBMITTED: "Cashier",
-  TRADE_MANUAL_APPROVAL_PENDING: "Cashier",
-  TRADE_APPROVED_BY_USER: "Cashier",
-  TRADE_REJECTED_BY_USER: "Cashier",
-  GIFTCARD: "Cashier",
+  PAYMENT_MANUAL_APPROVAL_PENDING: "Deposit",
   PROMOCODE: "Cashier",
   STAFF_CREDIT: "Bonus",
   TIP_RECEIVED: "Tip",
@@ -25,6 +19,15 @@ const NotificationCodeToTitle: Record<NotificationCodeEnum, string> = {
   LEVEL_UNLOCKED: "Level UP!",
   RAFFLE_REWARD: "Bonus",
   LEADERBOARD_REWARD: "Bonus",
+};
+
+const ProviderCodeToName: Record<TransactionProvider, string> = {
+  CSGOLD: "CSGOLD",
+  FIREBLOCKS: "crypto",
+  SKINSBACK: "skins",
+  KINGUIN: "gift cards",
+  NICHECLEAR: "credit/debit card",
+  PULSE: "gift cards",
 };
 
 const getTextColorByType = (type: string) => {
@@ -61,20 +64,8 @@ const getBgColorByCode = (code: NotificationCodeEnum, type: string): string => {
       return "bg-[#58F67B]/10";
     case "PAYMENT_FAILED":
       return "bg-[#FF0000]/10";
-    case "WITHDRAWAL_IN_PROGRESS":
+    case "PAYMENT_MANUAL_APPROVAL_PENDING":
       return "bg-[#47A6FF]/10";
-    case "TRADE_SUCCESSFUL":
-      return "bg-[#58F67B]/10";
-    case "TRADE_OFFER_SUBMITTED":
-      return "bg-[#47A6FF]/10";
-    case "TRADE_MANUAL_APPROVAL_PENDING":
-      return "bg-[#47A6FF]/10";
-    case "TRADE_APPROVED_BY_USER":
-      return "bg-[#58F67B]/10";
-    case "TRADE_REJECTED_BY_USER":
-      return "bg-[#FF0000]/10";
-    case "GIFTCARD":
-      return "bg-[#58F67B]/10";
     case "PROMOCODE":
       return "bg-[#58F67B]/10";
     case "STAFF_CREDIT":
@@ -98,19 +89,12 @@ import Deposit from "@/icons/deposit.svg";
 import LevelUp from "@/icons/level_up.svg";
 import Bonus from "@/icons/rewards_bonuses.svg";
 import Tip from "@/icons/tip-rain.svg";
-import Withdraw from "@/icons/withdraw.svg";
 
 const CODE_TO_ICON: Record<NotificationCodeEnum, string> = {
   PAYMENT_IN_PROGRESS: Deposit,
   PAYMENT_SUCCESSFUL: Deposit,
   PAYMENT_FAILED: Deposit,
-  WITHDRAWAL_IN_PROGRESS: Withdraw,
-  TRADE_SUCCESSFUL: Deposit,
-  TRADE_OFFER_SUBMITTED: Deposit,
-  TRADE_MANUAL_APPROVAL_PENDING: Deposit,
-  TRADE_APPROVED_BY_USER: Deposit,
-  TRADE_REJECTED_BY_USER: Deposit,
-  GIFTCARD: Bonus,
+  PAYMENT_MANUAL_APPROVAL_PENDING: Deposit,
   PROMOCODE: Bonus,
   STAFF_CREDIT: Bonus,
   TIP_RECEIVED: Tip,
@@ -141,20 +125,8 @@ const getTextColorByCode = (
       return "text-[#58F67B]";
     case "PAYMENT_FAILED":
       return "text-[#FF0000]";
-    case "WITHDRAWAL_IN_PROGRESS":
+    case "PAYMENT_MANUAL_APPROVAL_PENDING":
       return "text-[#47A6FF]";
-    case "TRADE_SUCCESSFUL":
-      return "text-[#58F67B]";
-    case "TRADE_OFFER_SUBMITTED":
-      return "text-[#47A6FF]";
-    case "TRADE_MANUAL_APPROVAL_PENDING":
-      return "text-[#47A6FF]";
-    case "TRADE_APPROVED_BY_USER":
-      return "text-[#58F67B]";
-    case "TRADE_REJECTED_BY_USER":
-      return "text-[#FF0000]";
-    case "GIFTCARD":
-      return "text-[#58F67B]";
     case "PROMOCODE":
       return "text-[#58F67B]";
     case "STAFF_CREDIT":
@@ -180,5 +152,7 @@ export {
   getTextColorByCode,
   getTextColorByType,
   NOTIFICATION_CODE_TEXTS,
+  NotificationCodeEnum,
   NotificationCodeToTitle,
+  ProviderCodeToName,
 };

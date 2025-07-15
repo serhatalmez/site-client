@@ -1,12 +1,38 @@
+type TransactionWay = "INCOMING" | "OUTGOING";
+type TransactionProvider =
+  | "CSGOLD"
+  | "FIREBLOCKS"
+  | "SKINSBACK"
+  | "KINGUIN"
+  | "NICHECLEAR"
+  | "PULSE";
 type NotificationAdditionalDataType =
-  | { type: "PAYMENT_IN_PROGRESS"; amount: number; provider: string }
-  | { type: "PAYMENT_SUCCESSFUL"; amount: number; provider: string }
-  | { type: "PAYMENT_FAILED"; amount: number; provider: string }
-  | { type: "WITHDRAWAL_IN_PROGRESS"; amount: number; transactionId: string }
+  | {
+      type: "PAYMENT_IN_PROGRESS";
+      amount: number;
+      provider: TransactionProvider;
+      way: TransactionWay;
+    }
+  | {
+      type: "PAYMENT_SUCCESSFUL";
+      amount: number;
+      provider: TransactionProvider;
+      way: TransactionWay;
+    }
+  | {
+      type: "PAYMENT_FAILED";
+      amount: number;
+      provider: TransactionProvider;
+      way: TransactionWay;
+    }
+  | {
+      type: "PAYMENT_MANUAL_APPROVAL_PENDING";
+      amount: number;
+      provider: TransactionProvider;
+      way: TransactionWay;
+    }
   | { type: "LEADERBOARD_REWARD"; amount: number; place: number }
   | { type: "RAFFLE_REWARD"; amount: number }
-  | { type: "TRADE_SUCCESSFUL"; amount: number }
-  | { type: "GIFTCARD"; amount: number }
   | { type: "PROMOCODE"; amount: number }
   | { type: "STAFF_CREDIT"; amount: number }
   | { type: "TIP_RECEIVED"; amount: number; username: string }
@@ -22,13 +48,7 @@ enum NotificationCodeEnum {
   PAYMENT_IN_PROGRESS = "PAYMENT_IN_PROGRESS",
   PAYMENT_SUCCESSFUL = "PAYMENT_SUCCESSFUL",
   PAYMENT_FAILED = "PAYMENT_FAILED",
-  WITHDRAWAL_IN_PROGRESS = "WITHDRAWAL_IN_PROGRESS",
-  TRADE_SUCCESSFUL = "TRADE_SUCCESSFUL",
-  TRADE_OFFER_SUBMITTED = "TRADE_OFFER_SUBMITTED",
-  TRADE_MANUAL_APPROVAL_PENDING = "TRADE_MANUAL_APPROVAL_PENDING",
-  TRADE_APPROVED_BY_USER = "TRADE_APPROVED_BY_USER",
-  TRADE_REJECTED_BY_USER = "TRADE_REJECTED_BY_USER",
-  GIFTCARD = "GIFTCARD",
+  PAYMENT_MANUAL_APPROVAL_PENDING = "PAYMENT_MANUAL_APPROVAL_PENDING",
   PROMOCODE = "PROMOCODE",
   STAFF_CREDIT = "STAFF_CREDIT",
   TIP_RECEIVED = "TIP_RECEIVED",
@@ -51,4 +71,8 @@ interface NotificationInterface {
 
 export { NotificationCodeEnum };
 
-export type { NotificationAdditionalDataType, NotificationInterface };
+export type {
+  NotificationAdditionalDataType,
+  NotificationInterface,
+  TransactionProvider,
+};

@@ -1,5 +1,8 @@
 import { LevelArea } from "@/components/level-area";
-import { NOTIFICATION_CODE_TEXTS } from "@/features/notification/constants";
+import {
+  NOTIFICATION_CODE_TEXTS,
+  ProviderCodeToName,
+} from "@/features/notification/constants";
 import type { NotificationInterface } from "@/features/notification/types";
 import { NotificationCodeEnum } from "@/features/notification/types";
 import Coin from "@/icons/coin.svg";
@@ -11,13 +14,32 @@ const parseNotification = (notification: NotificationInterface) => {
       case NotificationCodeEnum.PAYMENT_IN_PROGRESS:
         return (
           <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>Your deposit of</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
+            <span>
+              Your{" "}
+              {notification.additionalData.provider && (
+                <>
+                  {
+                    ProviderCodeToName[
+                      notification.additionalData.provider || ""
+                    ]
+                  }{" "}
+                </>
+              )}
+              {notification.additionalData.way === "INCOMING"
+                ? "deposit"
+                : "withdrawal"}{" "}
+            </span>
+            {notification.additionalData.amount > 0 && (
+              <>
+                <span>of</span>
+                <div className="flex items-center gap-1">
+                  <Coin />
+                  <span className="text-sm font-semibold text-light-1">
+                    {notification.additionalData.amount}
+                  </span>
+                </div>
+              </>
+            )}
             <span>is</span>
             <span>in</span>
             <span>progress.</span>
@@ -26,13 +48,32 @@ const parseNotification = (notification: NotificationInterface) => {
       case NotificationCodeEnum.PAYMENT_SUCCESSFUL:
         return (
           <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>Your deposit of</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
+            <span>
+              Your{" "}
+              {notification.additionalData.provider && (
+                <>
+                  {
+                    ProviderCodeToName[
+                      notification.additionalData.provider || ""
+                    ]
+                  }{" "}
+                </>
+              )}
+              {notification.additionalData.way === "INCOMING"
+                ? "deposit"
+                : "withdrawal"}{" "}
+            </span>
+            {notification.additionalData.amount > 0 && (
+              <>
+                <span>of</span>
+                <div className="flex items-center gap-1">
+                  <Coin />
+                  <span className="text-sm font-semibold text-light-1">
+                    {notification.additionalData.amount}
+                  </span>
+                </div>
+              </>
+            )}
             <span>has</span>
             <span>been</span>
             <span>credited.</span>
@@ -41,30 +82,69 @@ const parseNotification = (notification: NotificationInterface) => {
       case NotificationCodeEnum.PAYMENT_FAILED:
         return (
           <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>Your deposit of</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
+            <span>
+              Your{" "}
+              {notification.additionalData.provider && (
+                <>
+                  {
+                    ProviderCodeToName[
+                      notification.additionalData.provider || ""
+                    ]
+                  }{" "}
+                </>
+              )}
+              {notification.additionalData.way === "INCOMING"
+                ? "deposit"
+                : "withdrawal"}{" "}
+            </span>
+            {notification.additionalData.amount > 0 && (
+              <>
+                <span>of</span>
+                <div className="flex items-center gap-1">
+                  <Coin />
+                  <span className="text-sm font-semibold text-light-1">
+                    {notification.additionalData.amount}
+                  </span>
+                </div>
+              </>
+            )}
             <span>has</span>
             <span>failed.</span>
           </div>
         );
-      case NotificationCodeEnum.WITHDRAWAL_IN_PROGRESS:
+      case NotificationCodeEnum.PAYMENT_MANUAL_APPROVAL_PENDING:
         return (
           <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>Your withdrawal of</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
+            <span>
+              Your{" "}
+              {notification.additionalData.provider && (
+                <>
+                  {
+                    ProviderCodeToName[
+                      notification.additionalData.provider || ""
+                    ]
+                  }{" "}
+                </>
+              )}
+              {notification.additionalData.way === "INCOMING"
+                ? "deposit"
+                : "withdrawal"}{" "}
+            </span>
+            {notification.additionalData.amount > 0 && (
+              <>
+                <span>of</span>
+                <div className="flex items-center gap-1">
+                  <Coin />
+                  <span className="text-sm font-semibold text-light-1">
+                    {notification.additionalData.amount}
+                  </span>
+                </div>
+              </>
+            )}
             <span>is</span>
-            <span>in</span>
-            <span>progress.</span>
+            <span>pending</span>
+            <span>manual</span>
+            <span>approval.</span>
           </div>
         );
       case NotificationCodeEnum.LEADERBOARD_REWARD:
@@ -99,32 +179,6 @@ const parseNotification = (notification: NotificationInterface) => {
             <span>participating</span>
             <span>in the</span>
             <span>raffle</span>
-          </div>
-        );
-      case NotificationCodeEnum.TRADE_SUCCESSFUL:
-        return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>Your trade was successful and you received</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
-          </div>
-        );
-      case NotificationCodeEnum.GIFTCARD:
-        return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You have redeemed</span>
-            <span>a gift card</span>
-            <span>worth</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
           </div>
         );
       case NotificationCodeEnum.PROMOCODE:
