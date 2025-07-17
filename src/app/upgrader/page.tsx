@@ -59,8 +59,8 @@ export default function Upgrader() {
 
   const calculateOddsFromPlayAmount = (skinValue: number | null) => {
     if (!skinValue || skinValue <= 0) return 0; //
-    const odds = Math.max(0, Math.min(100, (playAmount / skinValue) * 100));
-    setPlayMultiplier(skinValue / playAmount || 1); // Update multiplier based on skin value and play amount
+    // calculate odds based on play amount
+    const odds = (playAmount / (skinValue * 1.1)) * 100;
     return parseFloat(odds.toFixed(2));
   };
 
@@ -120,6 +120,9 @@ export default function Upgrader() {
 
   useEffect(() => {
     setOdds(calculateOddsFromPlayAmount(skinValue));
+    setPlayMultiplier(
+      skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
+    );
   }, [playAmount, skinValue]);
 
   const handleResults = (
@@ -186,13 +189,24 @@ export default function Upgrader() {
   };
 
   const calculateMaxBet = () => {
-    // max amount is Math.min(%80 skinValue or serverInfo.maxBet)
     if (!skinValue || skinValue <= 0) return 0;
     const maxBet = Math.min(
-      skinValue * 0.8,
+      (skinValue / 100) * 80 + ((skinValue / 100) * 80) / 10,
       serverInfo?.maxBet.UPGRADER || 1000,
     );
     return parseFloat(maxBet.toFixed(2));
+  };
+
+  const calculateMinBet = () => {
+    // min amount is serverInfo.minBet.UPGRADER or 0.01
+    // if any skin is selected, it should be at %1 odds of skinValue
+    if (!skinValue || skinValue <= 0)
+      return serverInfo?.minBet.UPGRADER || 0.01;
+    const minBet = Math.max(
+      serverInfo?.minBet.UPGRADER || 0.01,
+      skinValue * 0.011,
+    );
+    return parseFloat(minBet.toFixed(2));
   };
 
   return (
@@ -204,7 +218,7 @@ export default function Upgrader() {
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}
-              minBet={serverInfo?.minBet.UPGRADER || 0.01}
+              minBet={calculateMinBet()}
               maxBet={calculateMaxBet()}
               disabled={disabled}
               multiplier={playMultiplier}

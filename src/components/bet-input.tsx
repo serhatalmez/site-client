@@ -55,9 +55,13 @@ const BetInput = ({
     const amount = parseFloat(value);
     if (amount > maxAmount) {
       setAmount(maxAmount);
-    } else {
-      setAmount(amount);
+      return;
     }
+    if (amount < minAmount) {
+      setAmount(minAmount);
+      return;
+    }
+    setAmount(amount);
   };
 
   const setAmount = (amount: number) => {
@@ -151,6 +155,15 @@ const BetInput = ({
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
             handleButtonPressSound();
+            if (betAmount <= 0) return;
+            if (betAmount * 2 > maxAmount) {
+              setAmount(maxAmount);
+              return;
+            }
+            if (betAmount * 2 > balance) {
+              setAmount(balance);
+              return;
+            }
             setAmount(betAmount * 2);
           }}
           disabled={disabled}

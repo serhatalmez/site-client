@@ -25,8 +25,8 @@ const UpgraderInput = ({
         <div className="text-sm font-medium text-light-4">Play Amount</div>
         <BetInput
           type="mines"
+          minAmount={minBet}
           maxAmount={maxBet}
-          minAmount={0.01}
           noExtraButtons={true}
           showClear={true}
           betAmount={amount}

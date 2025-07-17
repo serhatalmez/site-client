@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
+import { SOUND_KEYS } from "@/constants/sounds";
+import { soundManager } from "@/features/sound/sound-manager";
 import {
   FAST_SPIN_DURATION,
   SPIN_DURATION,
@@ -55,6 +57,7 @@ const UpgraderWheel = ({
             angle = 360 + Math.random() * (360 - maxWinningAngleForOver);
           }
         }
+        soundManager.play(SOUND_KEYS.UPGRADER_SPIN);
 
         angle += 360 * 5; // Spin the wheel multiple times for effect
         setTimeout(() => {
