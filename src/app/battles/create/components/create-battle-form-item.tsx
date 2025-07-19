@@ -25,7 +25,7 @@ const CreateBattleFormItem = ({
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-colors relative duration-200 ease-out cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 py-6 px-6",
+        "flex w-full h-full transition-colors relative duration-200 ease-out cursor-pointer gap-6 rounded border-solid border border-dark-1 bg-dark-2 py-6 px-6",
         state && `${hoverBg} ${hoverBorder}`,
         !state && "hover:bg-[#202430] hover:border-[#202430]",
         // selectedMode === EBattleMode.GROUP && "cursor-not-allowed",

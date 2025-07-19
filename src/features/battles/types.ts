@@ -130,7 +130,10 @@ interface BattlesStore {
   isGoldenSpin: boolean;
   isFastSpin: boolean;
   isFunded: boolean;
+  isDiscounted: boolean;
   isCrazy: boolean;
+  discountPercentage?: number;
+  fundedPercentage?: number;
 }
 
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
