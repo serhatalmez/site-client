@@ -18,21 +18,35 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackBet, trackButtonClick } from "@/utils/google";
 import {
   colorToClassName,
-  colorToNumber,
   colorToPlayedClassName,
   getBaitAdditionalColor,
-  numberToColor,
+  numberToColorWihoutBait,
 } from "@/utils/number-to-color";
-import { settings } from "@/utils/settings";
 
 import BetListItem from "./bet-list-item";
 import { getMultiplierColor } from "./helpers/bet-container-utils";
-import { getBetsWithColor, getImagePath } from "./helpers/utils";
+import { getBetsWithColor } from "./helpers/utils";
 
 interface IColorsThatPlayed {
   color: RouletteColorsEnum;
   amount: number;
 }
+
+const tileImages = {
+  [RouletteColorsEnum.RED]: [
+    "/assets/spin_tiles/T.webp",
+    "/assets/spin_tiles/T_Bait.webp",
+  ],
+  [RouletteColorsEnum.BLACK]: [
+    "/assets/spin_tiles/CT.webp",
+    "/assets/spin_tiles/CT_Bait.webp",
+  ],
+  [RouletteColorsEnum.GOLD]: ["/assets/spin_tiles/Gold.webp"],
+  [RouletteColorsEnum.BAIT]: [
+    "/assets/spin_tiles/T_Bait.webp",
+    "/assets/spin_tiles/CT_Bait.webp",
+  ],
+};
 
 const decorationConfig = {
   [RouletteColorsEnum.BLACK]: {
@@ -101,7 +115,7 @@ const BetContainer = ({
   useEffect(() => {
     if (!round.result) return;
 
-    setWinningColor(numberToColor(round.result).toUpperCase());
+    setWinningColor(numberToColorWihoutBait(round.result).toUpperCase());
     setAdditionalWinningColor(getBaitAdditionalColor(round.result) || "");
   }, [round]);
 
@@ -186,17 +200,22 @@ const BetContainer = ({
               >
                 <div className="flex size-full flex-col items-center justify-center lg:flex-row lg:justify-between">
                   <div className="flex w-auto flex-col items-center gap-4 text-base md:flex-row lg:mt-0 ">
-                    <Image
-                      width={32}
-                      height={32}
-                      src={
-                        settings.eventMode === "xmas"
-                          ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
-                          : `${getImagePath(colorToNumber(color))}`
-                      }
-                      alt={`${color} icon`}
-                      style={{ width: 32, height: 32 }}
-                    />
+                    <div className="inline-flex">
+                      {tileImages[color].map((tileImage, idx) => (
+                        <Image
+                          key={`tile-${color}-${idx}`}
+                          className={cn("relative z-0", idx !== 0 && "-ml-2")}
+                          width={32}
+                          height={32}
+                          src={tileImage}
+                          alt={`${color} tile`}
+                          draggable={false}
+                          unoptimized
+                          priority
+                        />
+                      ))}
+                    </div>
+
                     <span className="truncate text-sm text-white/60">
                       {colorsThatPlayed.some((bet) => bet.color === color) ? (
                         <div className="flex flex-col items-center gap-4 md:flex-row">
@@ -254,8 +273,11 @@ const BetContainer = ({
                   key={color}
                   color={color}
                   round={round}
-                  winningColor={winningColor}
-                  additionalWinningColor={additionalWinningColor}
+                  isWinning={
+                    winningColor === color ||
+                    (!!additionalWinningColor &&
+                      color === RouletteColorsEnum.BAIT)
+                  }
                   index={index}
                 />
               </div>

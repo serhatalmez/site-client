@@ -31,8 +31,7 @@ const BetItem = ({
   index,
   round,
   betsWithColor,
-  winningColor,
-  additionalWinningColor,
+  isWinning,
   color,
   isMe = false,
 }: {
@@ -40,14 +39,10 @@ const BetItem = ({
   index: number;
   round: RouletteRound;
   betsWithColor: RouletteBet[];
-  winningColor: string;
-  additionalWinningColor?: string;
+  isWinning: boolean;
   color: string;
   isMe?: boolean;
 }) => {
-  const isBetWinning =
-    bet.color === winningColor || bet.color === additionalWinningColor;
-
   return (
     <div
       className={cn(
@@ -95,7 +90,7 @@ const BetItem = ({
       </span>
       <div className="flex items-center gap-1">
         {round.state === RouletteStatesEnum.FINISHED ? (
-          isBetWinning ? (
+          isWinning ? (
             <>
               <span className="text-sm font-semibold text-green-1">+</span>
               <span className="text-sm font-semibold text-green-1">

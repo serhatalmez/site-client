@@ -1,25 +1,32 @@
-import {
-  type RouletteColorsEnum,
-  type RouletteRound,
-  RouletteStatesEnum,
-} from "@/features/spin/types";
+import type { RouletteColorsEnum, RouletteRound } from "@/features/spin/types";
+import { RouletteStatesEnum } from "@/features/spin/types";
 import { numberToColor } from "@/utils/number-to-color";
-
-import { rouletteColors } from "../../constants/colors";
 
 export const getImagePath = (number: number) => {
   const color = numberToColor(number);
-  const tileColor = color.toUpperCase() as RouletteColorsEnum;
-  const imagePath = rouletteColors[tileColor]?.tileImage || "";
-  return imagePath;
+
+  switch (color) {
+    case "red":
+      return `/assets/spin_tiles/T.webp`;
+    case "black":
+      return `/assets/spin_tiles/CT.webp`;
+    case "gold":
+      return `/assets/spin_tiles/Gold.webp`;
+    case "bait_red":
+      return `/assets/spin_tiles/T_Bait.webp`;
+    case "bait_black":
+      return `/assets/spin_tiles/CT_Bait.webp`;
+  }
 };
 
 export const getBlurColor = (number: number) => {
   const color = numberToColor(number);
 
   switch (color) {
-    case "bait":
-      return "bg-[#D32F2F]";
+    case "bait_red":
+      return "bg-[#F6F6F6]";
+    case "bait_black":
+      return "bg-[#181D25]";
     case "red":
       return "bg-[#F6F6F6]}";
     case "black":

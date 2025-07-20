@@ -35,7 +35,7 @@ const Game = ({
   const DURATION = 8;
   const REPLICATOR_COUNT = 6;
   const SPINNER_INDEXES = [
-    1, 14, 2, 13, 3, 12, 4, 15, 0, 16, 11, 5, 10, 6, 9, 7, 8,
+    1, 14, 2, 13, 3, 12, 4, 16, 0, 15, 11, 5, 10, 6, 9, 7, 8,
   ];
 
   useEffect(() => {

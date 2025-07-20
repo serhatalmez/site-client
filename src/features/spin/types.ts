@@ -2,9 +2,9 @@ import type { LevelInfo } from "@/types/level";
 
 enum RouletteColorsEnum {
   BLACK = "BLACK",
+  BAIT = "BAIT",
   GOLD = "GOLD",
   RED = "RED",
-  BAIT = "BAIT",
 }
 
 interface RoulleteProvablyFair {

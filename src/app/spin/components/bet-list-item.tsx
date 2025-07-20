@@ -17,14 +17,12 @@ import BetItem from "./bet-item";
 function BetListItem({
   color,
   round,
-  winningColor,
-  additionalWinningColor,
+  isWinning,
   index,
 }: {
   color: RouletteColorsEnum;
   round: RouletteRound;
-  winningColor: string;
-  additionalWinningColor?: string;
+  isWinning: boolean;
   index?: number;
 }) {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
@@ -35,9 +33,6 @@ function BetListItem({
   React.useEffect(() => {
     setBetsWithColor(getBetsWithColor(color, round));
   }, [color, round]);
-
-  const isWinningColor =
-    winningColor === color || additionalWinningColor === color;
 
   return (
     <div className="flex h-fit w-full flex-col items-start rounded-lg p-0">
@@ -59,10 +54,10 @@ function BetListItem({
             className={cn(
               "text-sm flex items-center font-semibold text-light-1",
               round.state === RouletteStatesEnum.FINISHED &&
-                isWinningColor &&
+                isWinning &&
                 "text-green-1",
               round.state === RouletteStatesEnum.FINISHED &&
-                !isWinningColor &&
+                !isWinning &&
                 "opacity-30",
             )}
           >
@@ -85,8 +80,7 @@ function BetListItem({
             index={0}
             round={round}
             betsWithColor={betsWithColor}
-            winningColor={winningColor}
-            additionalWinningColor={additionalWinningColor}
+            isWinning={isWinning}
             isMe={true}
           />
         )}
@@ -100,8 +94,7 @@ function BetListItem({
                 index={index}
                 round={round}
                 betsWithColor={betsWithColor}
-                additionalWinningColor={additionalWinningColor}
-                winningColor={winningColor}
+                isWinning={isWinning}
               />
             )}
           </>

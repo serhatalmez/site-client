@@ -3,7 +3,6 @@ import { memo } from "react";
 
 import { RouletteColorsEnum } from "@/features/spin/types";
 import { colorToNumber } from "@/utils/number-to-color";
-import { settings } from "@/utils/settings";
 
 import { getImagePath } from "../helpers/utils";
 import { Last100Skeleton } from "./last-100-skeleton";
@@ -14,24 +13,45 @@ interface ColorCounterProps {
 }
 
 const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
-  const imagePath =
-    settings.eventMode === "xmas"
-      ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
-      : `${getImagePath(colorToNumber(color))}`;
-
   return (
     <>
       <div className="flex items-center justify-between gap-1.5">
-        <Image
-          className="size-[16px]"
-          width={16}
-          height={16}
-          src={imagePath}
-          alt={"counter"}
-          draggable={false}
-          unoptimized
-          priority
-        />
+        {color === RouletteColorsEnum.BAIT ? (
+          <div className="inline-flex">
+            <Image
+              className="relative size-[16px]"
+              width={16}
+              height={16}
+              src="/assets/spin_tiles/T_Bait.webp"
+              alt={"bait"}
+              draggable={false}
+              unoptimized
+              priority
+            />
+            <Image
+              className="relative -ml-1 size-[16px]"
+              width={16}
+              height={16}
+              src="/assets/spin_tiles/CT_Bait.webp"
+              alt={"bait"}
+              draggable={false}
+              unoptimized
+              priority
+            />
+          </div>
+        ) : (
+          <Image
+            className="size-[16px]"
+            width={16}
+            height={16}
+            src={getImagePath(colorToNumber(color))}
+            alt={`${color} tile`}
+            draggable={false}
+            unoptimized
+            priority
+          />
+        )}
+
         <span className={"text-center text-sm font-semibold text-white"}>
           {count}
         </span>
