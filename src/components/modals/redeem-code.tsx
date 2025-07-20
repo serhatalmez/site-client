@@ -60,8 +60,9 @@ const RedeemCodeModal = () => {
                 <span className="font-bold">{currentCode}</span>
                 {isInCooldown ? (
                   <p>
-                    . You can change your affiliate code on{" "}
-                    <span className="text-yellow-3">{canChangeDate}</span>
+                    You can change your affiliate code again on{" "}
+                    <span className="text-yellow-3">{canChangeDate}</span> or
+                    after one deposit.
                   </p>
                 ) : (
                   <p>Click the button below to change your affiliate code.</p>
