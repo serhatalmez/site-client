@@ -156,8 +156,9 @@ const AffiliateCode = () => {
 
       {isInCooldown && (
         <p className="text-xs text-light-3">
-          You can change your affiliate code on again{" "}
-          <span className="text-yellow-3">{canChangeDate}</span>
+          You can change your affiliate code again on{" "}
+          <span className="text-yellow-3">{canChangeDate}</span> or after one
+          deposit.
         </p>
       )}
     </div>
