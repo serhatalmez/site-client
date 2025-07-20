@@ -95,7 +95,7 @@ const Cashier = () => {
   const { data: wagerLock } = useQuery({
     queryKey: ["GET_WAGER_LOCK"],
     queryFn: getRequiredWager,
-    enabled: !!me && cashierType === "WITHDRAW",
+    enabled: !!me && cashierType === "WITHDRAW" && cashierModal.isOpen,
   });
 
   const wagerLockEnabled = useMemo(() => {
