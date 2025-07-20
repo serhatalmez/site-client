@@ -102,6 +102,7 @@ interface CaseBattleInterface {
   isFastSpin: boolean;
   createdAt: string;
   updatedAt: Date;
+  percentPaid: number;
   spin?: boolean;
 }
 

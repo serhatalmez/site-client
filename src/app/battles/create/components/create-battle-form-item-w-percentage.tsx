@@ -59,7 +59,7 @@ const CreateBattleFormItemWPercentage = ({
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-all relative flex-col overflow-hidden duration-200 ease-out cursor-pointer rounded border border-solid border-dark-1 bg-dark-2 md:col-span-2 2xl:col-span-4 ",
+        "flex w-full h-full transition-all relative flex-col overflow-hidden duration-200 ease-out cursor-pointer rounded border border-dark-1 bg-dark-2 md:col-span-2 2xl:col-span-4 ",
         state && "bg-[#202430] border-[#202430]",
         !disabled && "hover:bg-[#202430] hover:border-[#202430]",
       )}
@@ -106,7 +106,7 @@ const CreateBattleFormItemWPercentage = ({
         </div>
       </div>
       {state && (
-        <div className="flex justify-between gap-12 rounded-b border border-solid border-dark-1 bg-dark-2 p-4 pl-8 max-md:flex-col max-md:p-6">
+        <div className="flex justify-between gap-12 rounded-b border border-dark-1 bg-dark-2 p-4 pl-8 max-md:flex-col max-md:p-6">
           <div className="flex gap-6 max-md:flex-col md:items-center">
             <div className="text-sm font-medium text-light-2">
               {title} Amount
@@ -152,7 +152,7 @@ const CreateBattleFormItemWPercentage = ({
                     <Coin className="size-[14px] text-light-2" />
                     <div className="relative text-sm font-bold text-green-2">
                       {commafy(costForThem)}
-                      <div className="absolute -right-4 -top-2.5 rotate-12 text-[10px] font-medium text-light-4 line-through">
+                      <div className="absolute -right-4 -top-3.5 rotate-6 text-[10px] font-medium text-light-4 line-through">
                         {commafy(currentPrice)}
                       </div>
                     </div>
@@ -160,26 +160,16 @@ const CreateBattleFormItemWPercentage = ({
                 </div>
               </>
             ) : (
-              <div className="flex w-fit items-center gap-3 max-md:flex-wrap max-md:gap-1">
-                {/* <TooltipProvider delayDuration={0}>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <Info className="size-[18px] text-light-4" />
-                    </TooltipTrigger>
-                    <TooltipContent>Content</TooltipContent>
-                  </Tooltip>
-                </TooltipProvider> */}
-                <div className="text-sm font-medium text-light-2">
-                  On win, you receive
+              <div className="flex w-fit items-start gap-3 max-md:flex-col max-md:gap-1 max-md:text-left">
+                <div className="text-sm font-medium text-light-2 max-md:leading-8">
+                  On win, you receive{" "}
+                  <span className="font-semibold text-yellow-2">
+                    {percentage > 0 && (
+                      <>{(100 - percentage * 100).toFixed(0)}%</>
+                    )}
+                  </span>{" "}
+                  total of winnings
                 </div>
-                <div className="text-sm font-semibold text-yellow-2">
-                  {percentage > 0 && (
-                    <>{(100 - percentage * 100).toFixed(0)}%</>
-                  )}
-                </div>
-                <div className="text-sm font-medium text-light-2">of</div>
-                <div className="text-sm font-medium text-light-2">total</div>
-                <div className="text-sm font-medium text-light-2">winnings</div>
               </div>
             )}
           </div>

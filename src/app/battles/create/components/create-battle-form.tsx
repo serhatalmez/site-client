@@ -165,7 +165,8 @@ export function CreateBattleForm() {
               />
             </div>
 
-            {me?.role == EUserRoles.YOUTUBER && (
+            {/* OLD Funded mode switch */}
+            {/* {me?.role == EUserRoles.YOUTUBER && (
               <div className="flex flex-row items-center gap-2">
                 <Label className="text-sm">Funded Battle</Label>
                 <Switch
@@ -176,7 +177,7 @@ export function CreateBattleForm() {
                   size={"sm"}
                 />
               </div>
-            )}
+            )} */}
           </div>
         </div>
 
@@ -276,33 +277,29 @@ export function CreateBattleForm() {
               }
             }}
           />
-          <CreateBattleFormItemWPercentage
-            title="Sponsored"
-            description="Sponsor partially or fully the battle for other players"
-            state={isFunded}
-            glowColor="bg-[#FF8433]"
-            textColor="text-[#FF8433]"
-            Icon={PortionIcon}
-            selectedVersus={selectedVersus}
-            // currentPrice={totalCost}
-            disabled={isDiscounted}
-            setState={() => {
-              if (!isDiscounted) {
-                useBattlesStore.setState({
-                  isFunded: !isFunded,
-                });
-                useBattlesStore.setState({ fundedPercentage: 0.2 });
-              }
-            }}
-            percentage={fundedPercentage}
-            setPercentage={(value) => {
-              if (value < 0.2) {
-                useBattlesStore.setState({ fundedPercentage: 0.2 });
-              } else {
-                useBattlesStore.setState({ fundedPercentage: value });
-              }
-            }}
-          />
+          {me?.role == EUserRoles.YOUTUBER && (
+            <CreateBattleFormItemWPercentage
+              title="Sponsored"
+              description="Sponsor partially or fully the battle for other players"
+              state={isFunded}
+              glowColor="bg-[#FF8433]"
+              textColor="text-[#FF8433]"
+              Icon={PortionIcon}
+              selectedVersus={selectedVersus}
+              // currentPrice={totalCost}
+              disabled={isDiscounted}
+              setState={() => {
+                if (!isDiscounted) {
+                  useBattlesStore.setState({
+                    isFunded: !isFunded,
+                  });
+                  useBattlesStore.setState({ fundedPercentage: 1.0 });
+                }
+              }}
+              percentage={fundedPercentage}
+              setPercentage={() => {}}
+            />
+          )}
         </div>
       </div>
     </div>
