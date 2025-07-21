@@ -19,6 +19,7 @@ import { trackBet, trackButtonClick } from "@/utils/google";
 import {
   colorToClassName,
   colorToPlayedClassName,
+  colorToTileImageBorderClassName,
   getBaitAdditionalColor,
   numberToColorWihoutBait,
 } from "@/utils/number-to-color";
@@ -200,11 +201,24 @@ const BetContainer = ({
               >
                 <div className="flex size-full flex-col items-center justify-center lg:flex-row lg:justify-between">
                   <div className="flex w-auto flex-col items-center gap-4 text-base md:flex-row lg:mt-0 ">
-                    <div className="inline-flex">
+                    <div className="inline-flex items-center">
                       {tileImages[color].map((tileImage, idx) => (
                         <Image
                           key={`tile-${color}-${idx}`}
-                          className={cn("relative z-0", idx !== 0 && "-ml-2")}
+                          className={cn(
+                            "relative z-0 size-8",
+                            color,
+                            idx !== 0 &&
+                              "-ml-2 rounded-[18px] size-[36px] z-10",
+                            idx !== 0 &&
+                              colorToTileImageBorderClassName(
+                                color.toLowerCase() as
+                                  | "red"
+                                  | "black"
+                                  | "gold"
+                                  | "bait",
+                              ),
+                          )}
                           width={32}
                           height={32}
                           src={tileImage}
