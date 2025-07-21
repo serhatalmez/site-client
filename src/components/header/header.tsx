@@ -151,7 +151,12 @@ const Header = () => {
   const lastBalanceRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!me?.wallet?.balance) return;
+    if (
+      !me?.wallet ||
+      me.wallet.balance === undefined ||
+      me.wallet.balance === null
+    )
+      return;
 
     const currentBalance = me.wallet.balance;
     const previousBalance = lastBalanceRef.current;
