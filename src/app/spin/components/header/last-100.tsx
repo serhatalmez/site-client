@@ -2,7 +2,11 @@ import Image from "next/image";
 import { memo } from "react";
 
 import { RouletteColorsEnum } from "@/features/spin/types";
-import { colorToNumber } from "@/utils/number-to-color";
+import { cn } from "@/lib/utils";
+import {
+  colorToNumber,
+  colorToTileImageBorderClassName,
+} from "@/utils/number-to-color";
 
 import { getImagePath } from "../helpers/utils";
 import { Last100Skeleton } from "./last-100-skeleton";
@@ -17,7 +21,7 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
     <>
       <div className="flex items-center justify-between gap-1.5">
         {color === RouletteColorsEnum.BAIT ? (
-          <div className="inline-flex">
+          <div className="inline-flex items-center">
             <Image
               className="relative size-[16px]"
               width={16}
@@ -29,7 +33,12 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
               priority
             />
             <Image
-              className="relative -ml-1 size-[16px]"
+              className={cn(
+                "relative -ml-1 size-[18px] rounded-full",
+                colorToTileImageBorderClassName(
+                  "bait" as "red" | "black" | "gold" | "bait",
+                ),
+              )}
               width={16}
               height={16}
               src="/assets/spin_tiles/CT_Bait.webp"

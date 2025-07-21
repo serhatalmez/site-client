@@ -187,7 +187,7 @@ const BetContainer = ({
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
                   `relative !opacity-100 !shadow-none overflow-hidden z-10 flex  w-full transition-all duration-200
-                  items-center justify-between rounded-lg px-4 sm:h-[160px] h-[160px] md:h-[96px] lg:h-[60px] md:flex-row flex-col  md:py-0 py-4 md:w-full `,
+                  items-center justify-between rounded-lg px-4 sm:h-[160px] h-[160px] md:h-[96px] lg:h-[60px] md:flex-row flex-col  md:py-0 py-4 md:w-full group`,
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold" | "bait",
                   ),
