@@ -256,18 +256,12 @@ export function CreateBattleForm() {
                 useBattlesStore.setState({
                   isDiscounted: !isDiscounted,
                 });
-                useBattlesStore.setState({ discountPercentage: 0.2 });
+                useBattlesStore.setState({ discountPercentage: 0 });
               }
             }}
             percentage={discountPercentage}
             setPercentage={(value) => {
-              if (value < 0.2) {
-                useBattlesStore.setState({ discountPercentage: 0.2 });
-              } else if (value > 0.8) {
-                useBattlesStore.setState({ discountPercentage: 0.8 });
-              } else {
-                useBattlesStore.setState({ discountPercentage: value });
-              }
+              useBattlesStore.setState({ discountPercentage: value });
             }}
           />
           {me?.role == EUserRoles.YOUTUBER && (
@@ -275,6 +269,7 @@ export function CreateBattleForm() {
               title="Sponsored"
               description="Sponsor partially or fully the battle for other players"
               state={isFunded}
+              isFunded={true}
               glowColor="bg-[#FF8433]"
               textColor="text-[#FF8433]"
               Icon={PortionIcon}

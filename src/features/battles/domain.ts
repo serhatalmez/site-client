@@ -161,7 +161,7 @@ const createBattle = async ({
         isPrivate,
         isFastSpin,
         isCrazy,
-        percentPaid: isDiscounted ? discountPercentage : 0,
+        percentPaid: isDiscounted ? discountPercentage : 1,
       })
     ).data;
   }
