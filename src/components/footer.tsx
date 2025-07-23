@@ -5,6 +5,7 @@ import React from "react";
 import toast from "react-hot-toast";
 
 import { LogoArea } from "./app-siderbar-logo-area";
+import { LanguageSelector } from "./language-selector";
 
 const Providers = ["ltc", "btc", "eth", "usdt", "usdc"];
 
@@ -67,6 +68,7 @@ function Footer() {
                     className="size-6"
                   />
                 ))}
+                <LanguageSelector />
               </div>
             </div>
             <div className="text-sm text-foreground">

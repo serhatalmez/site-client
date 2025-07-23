@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -297,7 +298,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleSignInClick}
               >
-                Sign In
+                <Trans>Sign In</Trans>
               </Button>
             </div>
           )}

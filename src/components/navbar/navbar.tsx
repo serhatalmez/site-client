@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, ChevronUp, HeadphoneOff } from "lucide-react";
@@ -290,7 +291,7 @@ export function AppSidebar() {
                 variant={activeView === "games" ? "default" : "ghost"}
                 onClick={() => handleActiveView("games")}
               >
-                Games
+                <Trans>Games</Trans>
               </Button>
               <Button
                 className={cn(
@@ -300,7 +301,7 @@ export function AppSidebar() {
                 variant={activeView === "events" ? "default" : "ghost"}
                 onClick={() => handleActiveView("events")}
               >
-                Events
+                <Trans>Events</Trans>
               </Button>
             </div>
           </div>
@@ -366,7 +367,7 @@ export function AppSidebar() {
                 <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                   {Game_Items.map((item) =>
                     item.isGambling &&
-                    activeURL === "/play" ? null : item.needAuth && // Skip rendering if the item needAuth is true and user is not authenticated
+                    activeURL === "/play" ? null : item.needAuth &&
                       !me ? null : (
                       <SidebarMenuItem
                         key={item.title} // Ensure unique key

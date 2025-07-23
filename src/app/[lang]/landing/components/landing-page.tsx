@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -207,7 +208,9 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
 
         <div className="relative z-10 flex items-center gap-1.5 text-lg font-medium text-white">
           <CsgoldVector className="size-5 text-yellow-2" />
-          <span>House Games</span>
+          <span>
+            <Trans>House Games</Trans>
+          </span>
         </div>
         {isMobile ? (
           <Carousel

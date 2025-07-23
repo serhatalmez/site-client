@@ -17,6 +17,14 @@ msgstr ""
 msgid "At CSGold, we believe in rewarding our users for their loyalty and engagement. Our rewards program is structured around ranks based on XP, or experience points, with each rank offering exclusive perks."
 msgstr "Na CSGold, acreditamos em recompensar os nossos utilizadores pela sua lealdade e envolvimento. O nosso programa de recompensas está estruturado em torno de patamares baseados em XP, ou pontos de experiência, sendo que cada patamar oferece vantagens exclusivas."
 
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
+msgstr "Para reportar um bug, por favor junta-te ao discord da CSGold e cria um ticket. Fornece uma descrição detalhada do bug, passos para o reproduzir e quaisquer capturas de ecrã ou gravações de vídeo relevantes."
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
+msgstr "Os bugs que afetam a segurança, estabilidade ou funcionalidade da nossa plataforma são elegíveis para uma recompensa. Isso inclui, mas não se limita a, vulnerabilidades de segurança, exploits e problemas críticos de funcionalidade."
+
 #: src/app/[lang]/spin/components/header/header-buttons.tsx
 msgid "Fairness"
 msgstr "Justiça"
@@ -45,6 +53,10 @@ msgstr "ROLANDO"
 msgid "CSGold: Your Ultimate Skin Gaming Platform"
 msgstr "CSGold: A tua plataforma definitiva de jogos de skins"
 
+#: src/app/[lang]/rewards/components/logged-out-banner.tsx
+msgid "Enjoy Premier Rewards at "
+msgstr "Desfruta de Recompensas Premium em "
+
 #: src/components/info-more.tsx
 msgid "Affiliate Program"
 msgstr "Programa de Afiliados"
@@ -61,6 +73,14 @@ msgstr "Usar a CSGOLD como plataforma de negociação pode resultar no bloqueio 
 msgid "Our dedicated customer support team is available 24/7 to assist you with any questions or issues you may have. Reach out via live chat or email for prompt and professional assistance."
 msgstr "A nossa equipa dedicada de suporte ao cliente está disponível 24/7 para te ajudar com quaisquer dúvidas ou problemas. Contacta-nos via chat ao vivo ou email para assistência rápida e profissional."
 
+#: src/components/footer.tsx
+msgid "All rights reserved."
+msgstr "Todos os direitos reservados."
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
+msgstr "Para contactar a equipa de suporte da CSGold, por favor junta-te ao discord da CSGold (clica no ícone no canto inferior esquerdo do chat para te juntares) e cria um ticket na aba #support. Um membro da equipa estará lá para te ajudar com a tua questão o mais rápido possível."
+
 #: src/app/[lang]/affiliates/components/affiliate-stats.tsx
 msgid "TOTAL DEPOSITED"
 msgstr "TOTAL DEPOSITADO"
@@ -73,6 +93,10 @@ msgstr "Bónus"
 msgid "Welcome back,"
 msgstr "Bem-vindo de volta,"
 
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away: <0/>Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occured."
+msgstr "Por favor, certifica-te de que o teu perfil de Steam é público e que o teu link de troca está atualizado e é válido. Se isso não funcionar e continuares a ter problemas, contacta um dos nossos funcionários no discord da CSGold, indo até à aba #support e clicando em \"criar um ticket\". Dentro do ticket que criaste, por favor publica o seguinte para que um membro da equipa te possa ajudar imediatamente: <0/>Link do perfil de Steam / Steam ID 64 - e uma explicação detalhada do problema e do que ocorreu."
+
 #: src/components/info-more.tsx
 msgid "As a new user, you start at the Gladiator rank with 0 XP, gaining access to an exclusive Gladiator Case and 15% rakeback case right away. As you earn more XP, you'll climb to ranks like Archer, Centurion and Senator all offering their own exclusive cases and 15% rakeback. Reach Amethyst for additional perks like a 24/7 VIP host, tailored bonuses, and a custom lossback percentage, alongside an exclusive Amethyst Case. At the top, the Emperor rank includes an exclusive Emperor Case, 20% rakeback, and all the VIP benefits. "
 msgstr "Como novo utilizador, começas no patamar Gladiador com 0 XP, ganhando acesso imediato a um Case Gladiador exclusivo e 15% de rakeback no case. À medida que ganhas mais XP, subirás a patamares como Arqueiro, Centurião e Senador, cada um oferecendo os seus próprios cases exclusivos e 15% de rakeback. Ao atingir Amethyst, obténs benefícios adicionais como um anfitrião VIP 24/7, bónus personalizados e uma percentagem de lossback customizada, além de um Case Amethyst exclusivo. No topo, o patamar Imperador inclui um Case Imperador exclusivo, 20% de rakeback e todos os benefícios VIP."
@@ -81,17 +105,61 @@ msgstr "Como novo utilizador, começas no patamar Gladiador com 0 XP, ganhando a
 msgid "We take fairness seriously at CSGold, implementing measures like provably fair algorithms and transparent odds to ensure a level playing field for all users."
 msgstr "Levamos a justiça a sério na CSGold, implementando medidas como algoritmos comprovadamente justos e probabilidades transparentes para garantir um campo de jogo equilibrado para todos os utilizadores."
 
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "How do I report a bug?"
+msgstr "Como reporto um bug?"
+
 #: src/app/[lang]/spin/components/header/header.tsx
 msgid "Previous Rolls"
 msgstr "Jogadas Anteriores"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "How do we prove our games are fair?"
+msgstr "Como provamos que os nossos jogos são justos?"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "If you have deposited items or currency to obtain site tokens and have not recieved them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowladge, wether this be recipts or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+msgstr "Se depositaste itens ou moeda para obter tokens do site e não os recebeste, por favor cria um ticket de suporte no discord da CSGold na aba #support, descreve a situação no ticket e fornece todas as provas e informações, sejam recibos ou trocas recentes. Por favor, certifica-te de incluir o teu Steam ID 64 ou link do perfil de Steam para que a equipa saiba qual conta está a ter problemas e possa fornecer os tokens em falta."
+
+#: src/app/[lang]/faq/components/faq-client.tsx
+msgid "Frequently Asked Questions"
+msgstr "Perguntas Frequentes"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.<0/>Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.<1/>No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
+msgstr "A CSGold utiliza um hash seguro e gerado aleatoriamente para garantir que todos os modos de jogo são justos. O sistema da CSGold é projetado de forma que ninguém possa saber ou obter o resultado de um jogo ou jogos antes do final da rodada.<0/>Os jogos são determinados por duas sementes geradas aleatoriamente que, quando combinadas, decidem o resultado do jogo / rodada.<1/>Ninguém da equipe da CSGold sabe o resultado dos jogos antes do final da rodada. O sistema será sempre comprovadamente justo."
 
 #: src/app/[lang]/rewards/components/logged-out.tsx
 msgid "Hassle-Free Benefits"
 msgstr "Benefícios Sem Complicações"
 
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "There is an option to mute sounds or turn them slightly down in the profile page > settings.<0/>If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
+msgstr "Há uma opção para silenciar sons ou reduzi-los um pouco na página de perfil > configurações.<0/>Se não conseguir encontrar como fazer isso, pode clicar com o botão direito do mouse no cabeçalho do domínio onde diz (CSGold) e procurar por \"silenciar site\"."
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "Bounties are rewarded based on the severity and impact of the reported bug. Rewards can range from site tokens to monetary compensation. The exact reward will be determined by our team after evaluating the bug."
+msgstr "As recompensas são concedidas com base na gravidade e no impacto do bug reportado. As recompensas podem variar de tokens do site a compensação monetária. A recompensa exata será determinada pela nossa equipe após a avaliação do bug."
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "How do I mute sounds?"
+msgstr "Como silencio os sons?"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
+msgstr "Sim, podes reportar bugs de forma anónima. No entanto, fornecer informações de contacto pode ajudar-nos a entrar em contacto contigo para obter mais detalhes e garantir que recebes a recompensa apropriada."
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "How to contact support?"
+msgstr "Como contactar o suporte?"
+
 #: src/app/[lang]/spin/components/bet-container.tsx
 msgid "PLAY "
 msgstr "JOGAR "
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "The time to receive a bounty can vary depending on the complexity of the bug and the verification process. Our team will review the report and, if valid, process the reward as quickly as possible."
+msgstr "O tempo para receber uma recompensa pode variar dependendo da complexidade do bug e do processo de verificação. A nossa equipe irá rever o relatório e, se for válido, processar a recompensa o mais rápido possível."
 
 #: src/components/footer.tsx
 msgid "The Most Innovative And Rewarding Online Skins Platform"
@@ -105,9 +173,17 @@ msgstr "Sistema de Recompensas"
 msgid "A luck-based game. Play on outcomes like Black, Gold, White, and Inferno! Come see if fortune favors you."
 msgstr "Um jogo baseado na sorte. Joga em resultados como Preto, Ouro, Branco e Inferno! Vem ver se a sorte te favorece."
 
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support"
+msgstr "Isso pode ser devido a ter um perfil steam privado ou não possuir rust, também pode ser que não tenha #CSGold no seu nome steam. Assim que atualizar o seu nome steam, certifique-se de sair do site (encontrado na aba de perfil) e entrar novamente. Se o problema persistir, por favor crie um ticket no discord da CSGold na aba #support."
+
 #: src/components/info-more.tsx
 msgid "Gamemodes Overview"
 msgstr "Visão Geral dos Modos de Jogo"
+
+#: src/components/navbar/navbar.tsx
+msgid "Games"
+msgstr "Jogos"
 
 #: src/app/[lang]/affiliates/components/affiliate-stats.tsx
 msgid "TOTAL PLAYED"
@@ -117,9 +193,17 @@ msgstr "TOTAL JOGADO"
 msgid "Want to earn while you play? Our affiliate program lets you do just that! By referring friends to CSGold, you can earn commissions based on their activity. They will also receive three cases for free after their first deposit,"
 msgstr "Quer ganhar enquanto jogas? O nosso programa de afiliados permite exatamente isso! Ao referires amigos para a CSGold, podes ganhar comissões baseadas na atividade deles. Eles também receberão três cases grátis após o primeiro depósito,"
 
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "What kind of bugs are eligible for a bounty?"
+msgstr "Que tipo de bugs são elegíveis para uma recompensa?"
+
 #: src/app/[lang]/landing/components/welcome-banner.tsx
 msgid "Sign Up / Login"
 msgstr "Registar / Iniciar Sessão"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "Why can't I deposit?"
+msgstr "Por que não consigo depositar?"
 
 #: src/app/[lang]/rewards/components/logged-out.tsx
 msgid "Ranking System"
@@ -130,24 +214,80 @@ msgid "AFFILIATES"
 msgstr "AFILIADOS"
 
 #: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/[lang]/rewards/components/logged-out.tsx
 msgid "Our expert team stands ready at any hour, day or night, to provide personalized assistance and ensure you have everything you need for a seamless experience."
 msgstr "A nossa equipa de especialistas está disponível a qualquer hora, dia e noite, para fornecer assistência personalizada e garantir que tens tudo o que precisas para uma experiência perfeita."
+
+#: src/app/[lang]/rewards/components/logged-out-banner.tsx
+msgid "Get Started"
+msgstr "Começar"
+
+#: src/components/footer.tsx
+msgid "Community"
+msgstr "Comunidade"
 
 #: src/components/info-more.tsx
 msgid "Open virtual cases to receive exclusive CS:GO skins. Each case holds the potential for rare and valuable items, making every opening a thrill."
 msgstr "Abre cases virtuais para receber skins exclusivas de CS:GO. Cada case tem potencial para itens raros e valiosos, tornando cada abertura uma emoção."
 
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "How long does it take to receive a bounty?"
+msgstr "Quanto tempo demora a receber uma recompensa?"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "Can I report bugs anonymously?"
+msgstr "Sim, podes reportar bugs de forma anónima. No entanto, fornecer informações de contacto pode ajudar-nos a entrar em contacto contigo para obter mais detalhes e garantir que recebes a recompensa apropriada."
+
 #: src/app/[lang]/rewards/components/logged-out.tsx
 msgid "Always Here For You"
 msgstr "Sempre Aqui Para Ti"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "I deposited items but i was not credited?"
+msgstr "Depositei itens, mas não fui creditado?"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "What is a bug bounty?"
+msgstr "O que é uma recompensa por bug?"
 
 #: src/components/info-more.tsx
 msgid "Customer Support"
 msgstr "Suporte ao Cliente"
 
+#: src/components/header/header.tsx
+msgid "Sign In"
+msgstr "Entrar"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "How are bounties rewarded?"
+msgstr "Como são recompensadas as recompensas?"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
+msgstr "Uma recompensa por bug é uma recompensa oferecida a indivíduos por reportar bugs, especialmente aqueles relacionados a vulnerabilidades de segurança, em nosso sistema. Isso nos ajuda a melhorar a segurança e a confiabilidade de nossa plataforma."
+
+#: src/app/[lang]/spin/components/header/last-100.tsx
+#: src/app/[lang]/spin/components/header/last-100-skeleton.tsx
+msgid "Last 100"
+msgstr "Últimos 100"
+
+#: src/components/navbar/navbar.tsx
+msgid "Events"
+msgstr "Eventos"
+
 #: src/components/info-more.tsx
 msgid "CSGold supports a wide range of payment methods for your convenience, including credit cards, cryptocurrencies, and skin deposits."
 msgstr "A CSGold suporta uma grande variedade de métodos de pagamento para a tua conveniência, incluindo cartões de crédito, criptomoedas e depósitos de skins."
+
+#: src/app/[lang]/landing/components/landing-page.tsx
+msgid "House Games"
+msgstr "Jogos de Casa"
+
+#: src/app/[lang]/faq/constants/questions.tsx
+msgid "Why can't I claim faucet or redeem a code?"
+msgstr "Por que não consigo reivindicar a torneira ou resgatar um código?"
 
 #: src/app/[lang]/rewards/components/logged-out.tsx
 msgid "Personal Concierge Service"
@@ -164,3 +304,7 @@ msgstr "Termos de Serviço"
 #: src/app/[lang]/landing/components/welcome-banner.tsx
 msgid "Login"
 msgstr "Iniciar Sessão"
+
+#: src/app/[lang]/rewards/components/logged-out-banner.tsx
+msgid "Tailored to suit players of all types, our program allows you to progress through levels and unlock daily, weekly, and monthly cases."
+msgstr "Adaptado para se adequar a jogadores de todos os tipos, o nosso programa permite-te progredir através de níveis e desbloquear cases diárias, semanais e mensais."
