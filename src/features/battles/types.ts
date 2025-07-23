@@ -106,6 +106,7 @@ interface CaseBattleInterface {
   isFastSpin: boolean;
   createdAt: string;
   updatedAt: Date;
+  percentPaid: number;
   spin?: boolean;
 }
 
@@ -134,7 +135,10 @@ interface BattlesStore {
   isGoldenSpin: boolean;
   isFastSpin: boolean;
   isFunded: boolean;
+  isDiscounted: boolean;
   isCrazy: boolean;
+  discountPercentage?: number;
+  fundedPercentage?: number;
 }
 
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";

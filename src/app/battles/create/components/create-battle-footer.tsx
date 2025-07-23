@@ -31,6 +31,9 @@ export function CreateBattleFooter() {
     isFunded,
     isFastSpin,
     isCrazy,
+    isDiscounted,
+    discountPercentage,
+    fundedPercentage,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -41,6 +44,9 @@ export function CreateBattleFooter() {
       isFunded: state.isFunded,
       isFastSpin: state.isFastSpin,
       isCrazy: state.isCrazy,
+      isDiscounted: state.isDiscounted,
+      discountPercentage: state.discountPercentage,
+      fundedPercentage: state.fundedPercentage,
     })),
   );
 
@@ -91,6 +97,9 @@ export function CreateBattleFooter() {
           isGoldenSpin: false,
           isFastSpin: false,
           isFunded: false,
+          isDiscounted: false,
+          discountPercentage: 0,
+          fundedPercentage: 0,
         });
 
         trackBet(
@@ -120,6 +129,9 @@ export function CreateBattleFooter() {
       isFunded: isFunded,
       isFastSpin: isFastSpin,
       isCrazy: isCrazy,
+      isDiscounted: isDiscounted,
+      discountPercentage: discountPercentage ? discountPercentage : 0,
+      fundedPercentage: fundedPercentage ? fundedPercentage : 0,
     });
   };
 

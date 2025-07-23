@@ -108,6 +108,9 @@ const createBattle = async ({
   isFunded,
   isFastSpin,
   isCrazy,
+  isDiscounted,
+  discountPercentage,
+  fundedPercentage,
 }: {
   cases: CreateBattleCaseInterface[];
   playerMode: EBattlePlayerMode;
@@ -117,6 +120,9 @@ const createBattle = async ({
   isFunded: boolean;
   isFastSpin: boolean;
   isCrazy: boolean;
+  isDiscounted: boolean;
+  discountPercentage: number;
+  fundedPercentage: number;
 }) => {
   if (mode === EBattleMode.TEAM) {
     mode = EBattleMode.NORMAL;
@@ -155,6 +161,7 @@ const createBattle = async ({
         isPrivate,
         isFastSpin,
         isCrazy,
+        percentPaid: isDiscounted ? discountPercentage : 0,
       })
     ).data;
   }

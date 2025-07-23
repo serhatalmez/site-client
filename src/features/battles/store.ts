@@ -12,7 +12,10 @@ const useBattlesStore = create<BattlesStore>(() => ({
   isGoldenSpin: true,
   isFastSpin: false,
   isCrazy: false,
+  isDiscounted: false,
   isFunded: false,
+  discountPercentage: undefined,
+  fundedPercentage: undefined,
 }));
 
 export { useBattlesStore };

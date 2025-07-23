@@ -21,15 +21,18 @@ import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
 import Clover from "@/icons/clover.svg";
+import DiscountIcon from "@/icons/discount.svg";
 import InfoFilled from "@/icons/info_filled.svg";
+import PortionIcon from "@/icons/portion.svg";
 import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
 
 import CreateBattleGamemodeItem from "./cb-gamemode-item";
 import CreateBattleFormItem from "./create-battle-form-item";
-
+import CreateBattleFormItemWPercentage from "./create-battle-form-item-w-percentage";
 export function CreateBattleForm() {
   const {
+    selectedCases,
     selectedVersus,
     selectedMode,
     isPrivate,
@@ -37,6 +40,9 @@ export function CreateBattleForm() {
     isFastSpin,
     isFunded,
     isCrazy,
+    isDiscounted,
+    discountPercentage,
+    fundedPercentage,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -46,7 +52,10 @@ export function CreateBattleForm() {
       isGoldenSpin: state.isGoldenSpin,
       isFastSpin: state.isFastSpin,
       isCrazy: state.isCrazy,
+      isDiscounted: state.isDiscounted,
       isFunded: state.isFunded,
+      discountPercentage: state.discountPercentage,
+      fundedPercentage: state.fundedPercentage,
     })),
   );
 
@@ -59,7 +68,11 @@ export function CreateBattleForm() {
       me: state.me,
     })),
   );
-
+  const totalCost = selectedCases.reduce(
+    (acc, curr) =>
+      acc + (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
+    0,
+  );
   return (
     <div className="flex h-auto w-full flex-col items-center gap-6">
       <div className="flex w-full flex-col gap-4">
@@ -152,7 +165,8 @@ export function CreateBattleForm() {
               />
             </div>
 
-            {me?.role == EUserRoles.YOUTUBER && (
+            {/* OLD Funded mode switch */}
+            {/* {me?.role == EUserRoles.YOUTUBER && (
               <div className="flex flex-row items-center gap-2">
                 <Label className="text-sm">Funded Battle</Label>
                 <Switch
@@ -163,7 +177,7 @@ export function CreateBattleForm() {
                   size={"sm"}
                 />
               </div>
-            )}
+            )} */}
           </div>
         </div>
 
@@ -236,6 +250,56 @@ export function CreateBattleForm() {
               }
             }}
           />
+          <CreateBattleFormItemWPercentage
+            title="Discount"
+            description="Higher prizes, less cost"
+            state={isDiscounted}
+            glowColor="bg-[#47A6FF]"
+            textColor="text-[#47A6FF]"
+            Icon={DiscountIcon}
+            disabled={isFunded}
+            setState={() => {
+              if (!isFunded) {
+                useBattlesStore.setState({
+                  isDiscounted: !isDiscounted,
+                });
+                useBattlesStore.setState({ discountPercentage: 0.2 });
+              }
+            }}
+            percentage={discountPercentage}
+            setPercentage={(value) => {
+              if (value < 0.2) {
+                useBattlesStore.setState({ discountPercentage: 0.2 });
+              } else if (value > 0.8) {
+                useBattlesStore.setState({ discountPercentage: 0.8 });
+              } else {
+                useBattlesStore.setState({ discountPercentage: value });
+              }
+            }}
+          />
+          {me?.role == EUserRoles.YOUTUBER && (
+            <CreateBattleFormItemWPercentage
+              title="Sponsored"
+              description="Sponsor partially or fully the battle for other players"
+              state={isFunded}
+              glowColor="bg-[#FF8433]"
+              textColor="text-[#FF8433]"
+              Icon={PortionIcon}
+              selectedVersus={selectedVersus}
+              // currentPrice={totalCost}
+              disabled={isDiscounted}
+              setState={() => {
+                if (!isDiscounted) {
+                  useBattlesStore.setState({
+                    isFunded: !isFunded,
+                  });
+                  useBattlesStore.setState({ fundedPercentage: 1.0 });
+                }
+              }}
+              percentage={fundedPercentage}
+              setPercentage={() => {}}
+            />
+          )}
         </div>
       </div>
     </div>
