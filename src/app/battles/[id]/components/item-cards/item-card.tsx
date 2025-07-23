@@ -51,8 +51,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
   return (
     <div
       className={cn(
-        `group relative z-10 flex size-full flex-col items-center justify-center rounded-lg w-full h-[150px]
-     md:h-[202px] hover:brightness-110 transition-all duration-120 linear cursor-pointer overflow-hidden`,
+        `group relative z-10 flex pb-3 size-full pt-4 flex-col items-center justify-center rounded-lg w-full hover:brightness-110 transition-all duration-120 linear cursor-pointer overflow-hidden`,
       )}
       style={{
         backgroundColor: backgroundColor,
@@ -60,7 +59,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
       onClick={onClick}
     >
       {!itemData ? (
-        <div className="flex flex-col items-center">
+        <div className="flex min-h-[215px] flex-col items-center justify-center gap-2">
           <DiceNoBorder className="size-11 text-dark-1 md:size-20" />
         </div>
       ) : (
@@ -83,13 +82,13 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
             />
           )}
           <div
-            className={cn(
-              "w-full flex items-center justify-center cursor-pointer",
-            )}
+            className={
+              "flex w-full cursor-pointer items-center justify-center md:py-3"
+            }
           >
             {!upgrader && (
               <div
-                className="absolute right-2 top-2 w-auto rounded px-1 py-0.5 text-[10px] md:px-2 md:py-1 md:text-xs "
+                className="absolute right-2 top-2 w-auto rounded-full px-2 py-1 text-[10px] font-semibold"
                 style={{
                   background: colorSet.oddContainerBackground,
                   color: colorSet.oddContainerText,
@@ -99,7 +98,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
               </div>
             )}
 
-            <div className="relative top-[-24px] z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px] md:top-[-36px]">
+            <div className="max-w-[107px relative z-[100] aspect-[106/97] h-[100px] w-3/4">
               <link rel="preload" as="image" href={itemData.imageUrl} />
 
               <img
@@ -110,14 +109,14 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
             </div>
           </div>
 
-          <div className="absolute bottom-2 flex h-[85px] w-full flex-col items-center justify-center md:bottom-4">
+          <div className="flex w-full flex-col items-center justify-center gap-1">
             <ItemName
               breakLine
               name={itemData.name}
-              className="mb-1 w-full text-center text-white"
+              className="mb-1 w-full text-center font-bold text-white"
             />
 
-            <div className=" absolute bottom-0 items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
+            <div className="items-center gap-1 text-xs font-bold text-yellow-2">
               <AnimatedNumber
                 value={itemData.price}
                 animate={false}

@@ -44,31 +44,15 @@ module.exports = {
         "gold-light": "#FFD94A",
         "gold-light-1": "#F5BE39",
         "light-blue": "#51A8FF",
-        "gray-light": "#1D1E25",
-        "gray-light-1": "#1E222E",
-        "white-dark": "#CED1D8",
         foreground: "#838593",
-        "gray-dark": "#0F1015",
-        "gray-dark-1": "#1B1D23",
-        "gray-lighter": "#1C1D27",
         "gray-b": "#1D1E25",
         "light-b": "#191B24",
-        "white-b": "#E6E6E6",
-        "deposit-green": "#71E42A",
-        "skeleton-gray": "#e5e7eb",
-        "payout-red": "#f33c3c",
-        "payout-green": "#3cf3b1",
-        "payout-gold": "#f6c45a",
+
+        "modal-b": "#1D202A",
+
         "success-toast": "#57f77a",
-        "light-green": "#51FF8B",
         "info-toast": "#ffc919",
         "error-toast": "#ff2d30",
-        "secondary-500": "#13151B",
-        "secondary-b": "#171921",
-        "modal-b": "#1D202A",
-        "gray-extra-light": "#5A6071",
-        "white-dark": "#CED1D8",
-        foreground: "#838593",
 
         transparent: "transparent",
         background: "hsl(var(--background))",
@@ -148,53 +132,19 @@ module.exports = {
         "switch-primary":
           "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
 
-        avatar: "0px 0px 10px 0px rgba(0, 0, 0, 0.1) inset",
-        timer: "0px 4px 4px 0px #00000040 inset",
-        "inner-sm":
-          "inset 0px 1.5px 0px 0px #272C3A, inset 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28 !important",
-        counter:
-          "0px 5px 7.4px -2px rgba(0, 0, 0, 0.1), inset 0px 1.5px 0px #191B24",
+        // ADDITIONAL SHADOWS
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
-        chat: "-5px 0px 10px 0px rgba(0, 0, 0, 0.1)",
-        inner: "inset 0px 2px 5.9px 0px #00000080",
-        "bet-inner": "inset 0px 5px 7.4px -2px #0000001A",
-        gray: "0px 1.5px 0px 0px #272C3A inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
-        "dark-4":
-          "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
-        "gray-reverse":
-          "0px -1.5px 0px 0px #272C3A inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #1B1E28",
         "dark-2-box":
           "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
-        gold: "0px 1.5px 0px 0px #FFDA63 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #E4A50C",
-        "gold-reverse":
-          "0px -1.5px 0px 0px #FFDA63 inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #E4A50C",
-        "deposit-button":
-          "0px 1.5px 0px 0px #9DEB6D inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #51D600",
-        "deposit-reverse":
-          "0px -1.5px 0px 0px #9DEB6D inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #51D600",
-        crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
-        "bait-card": "0px 5px 0px 0px #D32F2F, 0px 10px 8.7px 0px #00000040",
-        "dark-card": "0px 5px 0px 0px #14181F, 0px 10px 8.7px 0px #00000040",
-        "white-card": "0px 5px 0px 0px #A3A3A3, 0px 10px 8.7px 0px #00000040",
-        "gold-card": "0px 5px 0px 0px #F6BC00, 0px 10px 8.7px 0px #00000040",
-        "dark-card-tile": "0px 1.5px 0px 0px #1B1F28",
-        "white-card-tile": "0px 1.5px 0px 0px #A3A3A3",
-        "gold-card-tile": "0px 1.5px 0px 0px #F6BC00",
-        "bait-card-tile": "0px 1.5px 0px 0px #D32F2F",
-        "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
-        "card-counter": "inset 0px 3px 0px #191B24",
         "gold-glow": "0px 0px 10px 0px rgba(255, 201, 26, 0.5)",
-        neutral: "0px 1px 4px rgba(0, 0, 0, 0.15)",
         "top-three":
           "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
         "lb-entries": "0px 2px 0px #1B1E28, inset 0px 1.5px 0px #272C3A",
         "affiliate-icon": "inset 0px 0.5px 0px rgba(255, 255, 255, 0.25)",
-        "green-glow": "0 0 37spx 5px #58F67B50",
       },
       dropShadow: {
         "item-shadow": "0px 13px 8px #00000075",
       },
-
       backgroundImage: {
         "maintenance-artwork":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
@@ -243,6 +193,7 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.3s ease-out",
         "fade-out": "fade-out 0.3s ease-out",
+        "fade-in-up": "fade-in-up 0.4s ease-out forwards",
         "slide-in-right": "slide-in-right 0.3s ease-out",
         "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
         "balance-update": "balance-update 2.5s ease-in-out",
@@ -255,6 +206,16 @@ module.exports = {
         "icon-transition": {
           "0%": { transform: "scale(.1)" },
           "100%": { transform: "scale(.9)" },
+        },
+        "fade-in-up": {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(20px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
         },
         "mines-tile-icon-pending": {
           "0%": { transform: "scale(.9)", opacity: "0.8", brightness: "0.8" },
@@ -359,9 +320,7 @@ module.exports = {
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(9rem), 1fr))",
-        "mobile-drops": "repeat(auto-fill, minmax(calc(5rem), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
-        "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
         "item-cards-horizontal": "repeat(auto-fill, minmax(9rem, 1fr))",
         "landing-grid": "0.4fr 1fr 0.4fr",
@@ -388,22 +347,9 @@ module.exports = {
     },
     function ({ addUtilities }) {
       const newUtilities = {
-        ".text-countdown-small-shadow": {
-          color: "#FFC91A",
-          "text-shadow":
-            "0 2.5px 0px #B2810A, 0 -2.5px 0em #FFD753, 0 0 0.75em #FFD753",
-        },
         ".text-countdown-big-shadow": {
           color: "#FFC91A",
           "text-shadow": "0 8px 0px #B2810A, 0 -8px 0em #FFD753",
-        },
-        ".mask-right": {
-          "mask-image":
-            "linear-gradient(to right, black, black 80%, transparent 100%)",
-        },
-        ".mask-down": {
-          "mask-image":
-            "linear-gradient(to bottom, black, black 10%, transparent 70%, transparent 100%)",
         },
       };
       addUtilities(newUtilities);

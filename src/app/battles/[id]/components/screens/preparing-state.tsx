@@ -120,17 +120,19 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-3 md:gap-6">
-            <Loader2 className=" size-12 animate-spin text-yellow-2 md:size-[72px]" />
-            <div className="text-xxs text-center text-light-2 md:text-base">
+            <Loader2 className=" size-10 animate-spin text-yellow-2 md:size-[72px]" />
+            <div className="text-center text-xs font-medium text-light-3 md:text-base">
               Awaiting player
             </div>
             <Button
               onClick={handleJoinBattle}
-              className="h-6 w-16 text-xs md:h-8 md:w-32"
+              className="h-6 w-16 max-md:text-[10px] md:h-8 md:w-32"
               size="sm"
               loading={loading}
             >
-              {isSelf ? "Call Bot" : "Join"}
+              <span className={cn(loading && "hidden")}>
+                {isSelf ? "Call Bot" : "Join"}
+              </span>
             </Button>
 
             {isSelf && (

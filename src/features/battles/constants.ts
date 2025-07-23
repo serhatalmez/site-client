@@ -4,10 +4,50 @@ import BattleGroup from "@/icons/battle_group.svg";
 import BattleNormal from "@/icons/battle_normal.svg";
 import CasesIcon from "@/icons/cases.svg";
 import Clover from "@/icons/clover.svg";
+import HighRiskIcon from "@/icons/high_risk.svg";
+import LowRiskIcon from "@/icons/low_risk.svg";
+import MediumRiskIcon from "@/icons/medium_risk.svg";
 import Sparkle from "@/icons/sparkle.svg";
 import Warning from "@/icons/warning.svg";
 
 import type { SortOption, SortOptionConfig } from "./types";
+
+export const CASE_TAGS = {
+  LOW_RISK: {
+    label: "Low Risk",
+    icon: LowRiskIcon,
+    selectClassName: "focus:bg-[#25392E] !text-green-1",
+
+    colors: {
+      background: "#25392E",
+      text: "#58F67B",
+    },
+  },
+  MEDIUM_RISK: {
+    label: "Medium Risk",
+    icon: MediumRiskIcon,
+    selectClassName: "focus:bg-[#463124] !text-[#FF9640]",
+    colors: {
+      background: "#463124",
+      text: "#FF9640",
+    },
+  },
+  HIGH_RISK: {
+    label: "High Risk",
+    icon: HighRiskIcon,
+    selectClassName: "focus:bg-[#46242B] !text-red-2",
+    colors: {
+      background: "#46242B",
+      text: "#FF4D4D",
+    },
+  },
+};
+
+export const TAG_OPTIONS = {
+  ALL_TAGS: { label: "Any Risk", value: "", selectClassName: "" },
+  ...CASE_TAGS,
+};
+
 export const BATTLES_QUERY_KEYS = {
   GET_CASES: "GET_CASES",
   GET_ACTIVE_BATTLES: "GET_ACTIVE_BATTLES",
@@ -135,10 +175,10 @@ const BattleModeIcons = {
 const BattleTeamColors: {
   [key: number]: string;
 } = {
-  0: "border-green-2 shadow-green-3",
-  1: "border-yellow-2 shadow-[#E4A50C]",
-  2: "border-purple-1 shadow-purple-2 ",
-  3: "border-red-2 shadow-red-3",
+  0: "border-green-2",
+  1: "border-yellow-2",
+  2: "border-purple-1",
+  3: "border-red-2",
 };
 
 const BattleTieShadows: {

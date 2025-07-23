@@ -46,9 +46,8 @@ interface SpinnerProps {
   localClientId: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   serverInfo: IServerInfo;
-
-  isGoldenSpinBattleRef: React.MutableRefObject<boolean>;
-  isFastSpinBattleRef: React.MutableRefObject<boolean>;
+  isGoldenSpin: boolean;
+  isFastSpin: boolean;
 }
 
 // Separate utility functions
@@ -68,8 +67,8 @@ export default function Spinner({
   currentCase,
   currentBattleState,
   serverInfo,
-  isGoldenSpinBattleRef,
-  isFastSpinBattleRef,
+  isGoldenSpin,
+  isFastSpin,
 }: SpinnerProps) {
   const spinnerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
@@ -103,7 +102,7 @@ export default function Spinner({
       seat || 0,
     );
 
-    const isGoldenSpinEnabled = isGoldenSpinBattleRef.current;
+    const isGoldenSpinEnabled = isGoldenSpin;
 
     return generateItems({
       seed,
@@ -183,7 +182,7 @@ export default function Spinner({
             seat,
             winningItem,
           });
-          spinTimeRef.current = isFastSpinBattleRef.current
+          spinTimeRef.current = isFastSpin
             ? serverInfo.spinnerTimings.FAST_GOLDEN_SPIN
             : serverInfo.spinnerTimings.GOLDEN_SPIN;
 
@@ -222,7 +221,7 @@ export default function Spinner({
       winningItem,
     });
 
-    spinTimeRef.current = isFastSpinBattleRef.current
+    spinTimeRef.current = isFastSpin
       ? serverInfo.spinnerTimings.FAST_SPIN
       : serverInfo.spinnerTimings.NORMAL_SPIN;
 
@@ -309,7 +308,7 @@ export default function Spinner({
 
         timeoutIdsRef.current.push(correctingTimeoutId);
       }
-    }, 50);
+    }, 250);
     timeoutIdsRef.current.push(timeoutId);
 
     return () => {

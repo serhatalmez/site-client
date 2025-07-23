@@ -7,8 +7,8 @@ import Eos from "@/icons/eos.svg";
 import { cn } from "@/lib/utils";
 
 interface CountDownProps {
-  eosBlockId: number | undefined;
-  publicSeed: string | undefined;
+  eosBlockId?: number | null;
+  publicSeed?: string | null;
   countFrom: number;
   currentBattleState: BattleStates;
 }

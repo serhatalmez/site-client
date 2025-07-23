@@ -26,51 +26,51 @@ const CSGoldDesc = () => {
       >
         <div className="grid grid-cols-2 gap-6 p-6">
           <div>
-            <p className="mb-4 text-xl font-bold text-white-b">
+            <p className="mb-4 text-xl font-bold text-light-1">
               CSGold: Your Ultimate Skin Gaming Platform
             </p>
-            <p className="mb-4 text-base font-bold text-white-b">
+            <p className="mb-4 text-base font-bold text-light-1">
               Gamemodes Overview
             </p>
 
             <div className="space-y-3">
-              <div>
-                <p className="text-sm font-bold text-foreground">Spin</p>
-                <p className="text-sm text-foreground">
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-light-2">Spin</p>
+                <p className="text-sm text-light-3">
                   A luck-based game. Play on outcomes like Black, Gold, White,
                   and Inferno! Come see if fortune favors you.
                 </p>
               </div>
 
-              <div>
-                <p className="text-sm font-bold text-foreground">Cases</p>
-                <p className="text-sm text-foreground">
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-light-2">Cases</p>
+                <p className="text-sm text-light-3">
                   Open virtual cases to receive exclusive CS:GO skins. Each case
                   holds the potential for rare and valuable items, making every
                   opening a thrill.
                 </p>
               </div>
 
-              <div>
-                <p className="text-sm font-bold text-foreground">Battles</p>
-                <p className="text-sm text-foreground">
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-light-2">Battles</p>
+                <p className="text-sm text-light-3">
                   Engage in competitive case battles where 2-4 players compete,
                   and the winner takes all the items. It&apos;s a high-stakes
                   PvP mode that adds an extra layer of excitement.
                 </p>
               </div>
 
-              <div>
-                <p className="text-base font-bold text-white-b">
+              <div className="space-y-2">
+                <p className="text-base font-bold text-light-1">
                   Affiliate Program
                 </p>
-                <p className="text-sm text-foreground">
+                <p className="text-sm text-light-3">
                   Want to earn while you play? Our affiliate program lets you do
                   just that! By referring friends to CSGold, you can earn
                   commissions based on their activity. They will also receive
                   three cases for free after their first deposit,
                 </p>
-                <p className="mt-3 text-sm text-foreground">
+                <p className="mt-3 text-sm text-light-3">
                   Sign up at csgold.bet to create your unique referral code and
                   track your progress through the affiliate dashboard.
                   You&apos;ll earn commissions starting at 5% as a Rookie with
@@ -85,16 +85,16 @@ const CSGoldDesc = () => {
           </div>
           <div>
             <div>
-              <p className="mb-3 text-base font-bold text-white-b">
+              <p className="mb-2 text-base font-bold text-light-1">
                 Rewards System
               </p>
-              <p className="text-sm text-foreground">
+              <p className="text-sm text-light-3">
                 At CSGold, we believe in rewarding our users for their loyalty
                 and engagement. Our rewards program is structured around ranks
                 based on XP, or experience points, with each rank offering
                 exclusive perks.
               </p>
-              <p className="mt-4 text-sm text-foreground">
+              <p className="mt-4 text-sm text-light-3">
                 As a new user, you start at the Gladiator rank with 0 XP,
                 gaining access to an exclusive Gladiator Case and 15% rakeback
                 case right away. As you earn more XP, you&apos;ll climb to ranks
@@ -108,8 +108,8 @@ const CSGoldDesc = () => {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-base font-bold text-white-b">Payments</p>
-              <p className="text-sm text-foreground">
+              <p className="mb-2 text-base font-bold text-light-1">Payments</p>
+              <p className="text-sm text-light-3">
                 CSGold supports a wide range of payment methods for your
                 convenience, including credit cards, cryptocurrencies, and skin
                 deposits.
@@ -117,10 +117,10 @@ const CSGoldDesc = () => {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-base font-bold text-white-b">
+              <p className="mb-2 text-base font-bold text-light-1">
                 Customer Support
               </p>
-              <p className="text-sm text-foreground">
+              <p className="text-sm text-light-3">
                 Our dedicated customer support team is available 24/7 to assist
                 you with any questions or issues you may have. Reach out via
                 live chat or email for prompt and professional assistance.
@@ -128,8 +128,8 @@ const CSGoldDesc = () => {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-base font-bold text-white-b">Fairness</p>
-              <p className="text-sm text-foreground">
+              <p className="mb-3 text-base font-bold text-light-1">Fairness</p>
+              <p className="text-sm text-light-3">
                 We take fairness seriously at CSGold, implementing measures like
                 provably fair algorithms and transparent odds to ensure a level
                 playing field for all users.
@@ -139,13 +139,18 @@ const CSGoldDesc = () => {
         </div>
       </div>
 
-      <div className="relative">
+      <div
+        className={cn(
+          "bottom-0 left-0 w-full",
+          expanded ? "relative pb-6" : "absolute z-10 pb-3",
+        )}
+      >
         {!expanded && (
           <div className="absolute bottom-0 left-0 h-60 w-full bg-fade-to-background" />
         )}
 
-        <div className="relative z-10 flex justify-center px-6 pb-6">
-          <Button onClick={() => setExpanded(!expanded)} variant="ghost">
+        <div className="relative z-10 flex justify-center px-6">
+          <Button onClick={() => setExpanded(!expanded)} variant={"ghost"}>
             {expanded ? "Show Less" : "Show More"}
           </Button>
         </div>

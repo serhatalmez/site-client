@@ -1,60 +1,49 @@
 import { ChevronLeft } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import type { Dispatch, SetStateAction } from "react";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
-import { Icons } from "@/constants/icons";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Cases from "@/icons/cases.svg";
 import Info from "@/icons/info.svg";
+
 interface CaseHeaderProps {
-  goldToggle: boolean;
-  setGoldToggle: Dispatch<SetStateAction<boolean>>;
-  fastToggle: boolean;
-  setFastToggle: Dispatch<SetStateAction<boolean>>;
+  caseData: CaseWithSkinsInterface;
 }
 
-const CaseHeader = ({
-  goldToggle,
-  setGoldToggle,
-  fastToggle,
-  setFastToggle,
-}: CaseHeaderProps) => {
+const CaseHeader = ({ caseData }: CaseHeaderProps) => {
   const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
 
   return (
-    <div className="flex size-full  items-center justify-between rounded bg-dark-2 p-4">
+    <div className="relative flex size-full items-center justify-between">
       <div className="left relative z-10 flex items-center gap-4">
         <Link href="/cases/" className="relative">
-          <Button size={"sm-icon"} variant="secondary" className="relative">
+          <Button variant="ghost" className="relative">
             <ChevronLeft />
+            Back
           </Button>
         </Link>
-        <div className="flex items-center gap-2 font-medium text-foreground">
-          <Cases className="size-5" />
-          <span className="text-[#F0F2F5]">Case Opening</span>
-        </div>
+      </div>
+      {/* center case */}
+      <div className="absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1 pr-6">
+        <Image
+          src={caseData.imageUrl}
+          alt={caseData.name}
+          width={110}
+          height={100}
+          className="object-cover pb-4"
+          draggable={false}
+          unoptimized
+          loading="eager"
+        />
+        <h1 className="font-semibold text-light-1">{caseData.name}</h1>
       </div>
       <div className="flex gap-2">
         <VolumeSlider className="relative w-max" buttonSize="sm-icon" left />
         <Button
-          variant={goldToggle ? "default" : "secondary"}
-          size="sm-icon"
-          onClick={() => setGoldToggle((prev) => !prev)}
-        >
-          <Icons.CsgoldVector />
-        </Button>
-        <Button
-          variant={fastToggle ? "default" : "secondary"}
-          size="sm-icon"
-          onClick={() => setFastToggle((prev) => !prev)}
-        >
-          <Icons.Bolt />
-        </Button>
-        <Button
-          variant="secondary"
+          variant="ghost"
           size="sm-icon"
           onClick={() => openInfoModal({ type: "CASE" })}
         >

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { EBattleMode } from "@/features/battles/constants";
+import type { CaseBattleInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import BattleCursed from "@/icons/battle_cursed.svg";
@@ -19,30 +20,10 @@ import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
 
 interface BattleHeaderProps {
-  isCrazyMode: boolean;
-  battleMode: EBattleMode;
-  isFastSpin: boolean;
-  isGoldenSpin: boolean;
-  isPrivate: boolean;
-  createdAt: string;
-  battleId: string;
-  eosBlockId: number | undefined;
-  serverSeed: string;
-  joinCost: number;
+  battle: CaseBattleInterface;
 }
 
-export function BattleHeader({
-  isCrazyMode,
-  battleMode,
-  isFastSpin,
-  isGoldenSpin,
-  isPrivate,
-  createdAt,
-  battleId,
-  eosBlockId,
-  serverSeed,
-  joinCost,
-}: BattleHeaderProps) {
+export function BattleHeader({ battle }: BattleHeaderProps) {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
 
@@ -89,12 +70,11 @@ export function BattleHeader({
             className="relative !px-0 duration-300 ease-in-out hover:px-3"
             onClick={() =>
               openModal({
-                id: battleId,
+                id: battle.id,
                 game: "Case Battle",
-                eosBlockId: eosBlockId,
-                serverSeed: serverSeed,
-
-                timestampCreatedAt: createdAt,
+                eosBlockId: battle.eosBlockId,
+                serverSeed: battle.serverSeed,
+                timestampCreatedAt: battle.createdAt,
               })
             }
           >
@@ -118,39 +98,39 @@ export function BattleHeader({
               height={16}
             />
 
-            {joinCost}
+            <span>{battle.joinCost.toFixed(2)}</span>
           </div>
         </div>
 
         <div className="flex items-center justify-end gap-2 text-sm font-medium">
-          {isPrivate && (
+          {battle.isPrivate && (
             <div className="flex size-8 items-center justify-center rounded-full bg-red-4 px-2 py-1">
               <TierLocked className="size-4 text-red-1" />
             </div>
           )}
-          {isGoldenSpin && (
+          {battle.isGoldenSpin && (
             <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
               <Logo className="size-4 text-yellow-2" />
             </div>
           )}
-          {isFastSpin && (
+          {battle.isFastSpin && (
             <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
               <Bolt className="fill-yellow-2 text-yellow-2" />
             </div>
           )}
-          {isCrazyMode && (
+          {battle.isCrazy && (
             <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-[#38325A] px-3  py-2 text-purple-2">
               <BattleCursed className="size-4" />
               Cursed
             </div>
           )}
-          {battleMode === EBattleMode.TERMINAL && (
+          {battle.battleMode === EBattleMode.TERMINAL && (
             <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-yellow-2">
               <Warning className="size-4" />
               Terminal
             </div>
           )}
-          {battleMode === EBattleMode.JACKPOT && (
+          {battle.battleMode === EBattleMode.JACKPOT && (
             <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-green-4 px-3 py-2 text-green-1">
               <Clover className="size-4" />
               Jackpot

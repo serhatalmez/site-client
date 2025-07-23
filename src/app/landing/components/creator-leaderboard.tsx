@@ -109,7 +109,7 @@ export const CreatorLeaderboard = () => {
           />
         </div>
         <div className="flex h-9 items-center gap-2 max-md:gap-2">
-          <div className="flex h-9 items-center gap-4 rounded-md border border-modal-b bg-dark-4 px-3 py-2 text-xs font-bold text-gray-extra-light max-md:w-full max-md:gap-1 max-md:text-xs">
+          <div className="text-gray-4 flex h-9 items-center gap-4 rounded-md border border-modal-b bg-dark-4 px-3 py-2 text-xs font-bold max-md:w-full max-md:gap-1 max-md:text-xs">
             <span className="">Total Value</span>
 
             <span className="flex items-center gap-2 text-yellow-2 max-md:gap-1">

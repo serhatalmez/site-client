@@ -70,16 +70,15 @@ function BattleFinished({
   return (
     <div
       ref={containerRef}
-      className={`absolute flex w-full flex-col items-center justify-center gap-2 opacity-0 transition-all  ${fadeClass}`}
+      className={`absolute z-20 flex w-full flex-col items-center justify-center gap-2 opacity-0 transition-all  ${fadeClass}`}
     >
       <div className="text-xs font-semibold text-yellow-2">WINNERS</div>
-      <div className="  flex items-center gap-2 text-sm font-bold text-white">
+      <div className="flex items-center gap-2 text-sm font-bold text-white">
         {battle.winners && (
           <Winners users={battle.users} winners={battle.winners} />
         )}
       </div>
       <div className=" mb-1 flex items-center gap-2 text-5xl font-bold text-green-1">
-        {/* <img src="/icons/coin.webp" alt="coin" className="z-[999] size-9" /> */}
         <Coin className="z-[999] size-9" />
         {commafy(amountWonPerUser * amountOfUsers)}
       </div>

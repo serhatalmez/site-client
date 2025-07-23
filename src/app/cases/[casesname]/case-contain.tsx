@@ -8,8 +8,9 @@ interface CaseContainProps {
 
 const CaseContain = ({ caseData }: CaseContainProps) => {
   return (
-    <div className="w-full pt-4">
-      <div className="grid grid-cols-item-cards-horizontal gap-3">
+    <div className="flex w-full flex-col gap-4">
+      <p className="text-sm font-semibold text-light-4">Items in this case</p>
+      <div className="grid grid-cols-item-cards-horizontal gap-2">
         {caseData?.skins
           .slice()
           .sort((a, b) => b.price - a.price)

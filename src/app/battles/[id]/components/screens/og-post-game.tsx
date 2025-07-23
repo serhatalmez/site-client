@@ -42,9 +42,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     DetailedBattleUserInterface[]
   >([]);
   const [displayWinner, setDisplayWinner] = useState(false);
-  const intervalId = useRef<NodeJS.Timeout>(setTimeout(() => {}, 0));
-
-  const hasPlayedRef = useRef(false);
 
   const winningUser = useMemo(() => {
     return users.find((user) => user.id === winners[0]);

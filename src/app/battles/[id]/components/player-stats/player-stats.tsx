@@ -39,7 +39,6 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   isPostGame,
   playerMode,
 }) => {
-  const totalWinningsRef = React.useRef(0);
   const [totalWinnings, setTotalWinnings] = React.useState(0);
 
   React.useEffect(() => {
@@ -79,7 +78,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
   if (isUserEmpty) {
     return (
-      <div className="flex size-full items-center rounded-md bg-dark-1 px-0 pb-0 pt-2 md:p-2 ">
+      <div className="flex size-full items-center rounded-md bg-dark-1 px-0 pb-0 pt-2 md:p-2">
         <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded-md md:h-8 md:flex-row">
           <Image
             src={`https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`}
@@ -104,7 +103,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
   return (
     <div className="flex size-full items-center rounded-md bg-dark-1 px-0 pb-0 pt-2 md:p-2 ">
-      <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded-md md:h-8 md:flex-row">
+      <div className="flex h-32 w-full flex-col items-center gap-3 rounded-md max-md:justify-between md:h-8 md:flex-row md:justify-start">
         <Image
           src={
             user.avatar ||
@@ -119,20 +118,23 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           height={32}
         />
 
-        <LevelArea
-          level={XpToLevel(user.xp || 0)}
-          rank={isBot ? "Gladiator" : user.currentLevel.Tier}
-          role={isBot ? "BOT" : user.role}
-          useRank
-          size={"sm"}
-        />
+        <div className="flex w-full flex-col items-center gap-1.5 md:flex-row">
+          <LevelArea
+            level={XpToLevel(user.xp || 0)}
+            rank={isBot ? "Gladiator" : user.currentLevel.Tier}
+            role={isBot ? "BOT" : user.role}
+            useRank
+            size={"sm"}
+            className="w-10"
+          />
 
-        <div
-          className={
-            " font-small md:text-md flex w-full justify-center overflow-hidden text-ellipsis text-center text-sm text-white md:justify-start md:font-medium"
-          }
-        >
-          {isBot ? botToName(seat) : user.username}
+          <span
+            className={
+              "w-full truncate text-ellipsis text-xs font-medium text-white max-md:px-2 max-md:text-center md:justify-start md:text-sm"
+            }
+          >
+            {isBot ? botToName(seat) : user.username}
+          </span>
         </div>
 
         <div

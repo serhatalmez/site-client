@@ -1,5 +1,6 @@
 // import Image from "next/image";
 import React, { useRef } from "react";
+import type { ClassNameValue } from "tailwind-merge";
 
 import { ItemName } from "@/app/battles/components/item-name";
 import AnimatedNumber from "@/components/animated-number";
@@ -15,6 +16,7 @@ interface SpinItemProps {
   seat: number;
   index: number;
   currentRound: number;
+  className?: ClassNameValue;
   isSeededRound?: string | null;
 }
 
@@ -24,6 +26,7 @@ const SpinItem = ({
   seat,
   index,
   currentRound,
+  className,
   isSeededRound,
 }: SpinItemProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -49,7 +52,7 @@ const SpinItem = ({
 
   if (!isGold || (isGold && !isGoldWinningItem))
     return (
-      <div className="flex items-center justify-center ">
+      <div className={cn("flex items-center justify-center", className)}>
         <div
           className="size-[80px] -scale-100 rounded-full opacity-75 md:size-[135px]"
           style={{
@@ -67,9 +70,9 @@ const SpinItem = ({
         >
           <div
             id={itemInfoDivId}
-            className={` left-0 top-0 z-[999] mt-[110px] flex size-full scale-[0.7] flex-col items-center justify-center opacity-0 md:scale-100`}
+            className={`left-0 top-0 z-[999] mt-[110px] flex size-full  flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8]`}
           >
-            <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate md:mt-0 ">
+            <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate  md:mt-0">
               <ItemName spinItem name={item.name} displayWearContainer={true} />
             </div>
             <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">

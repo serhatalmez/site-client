@@ -62,7 +62,7 @@ const Cart = () => {
 
       {(!isMobile || !isCollapsed) && (
         <>
-          <div className="my-2 h-px w-full rounded-[4px] bg-gradient-to-r from-gray-light to-transparent"></div>
+          <div className="my-2 h-px w-full rounded-[4px] bg-gradient-to-r from-dark-1 to-transparent"></div>
 
           <Button
             variant={"secondary"}
