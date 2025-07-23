@@ -85,7 +85,7 @@ const CasesClient = () => {
         <Link
           href={href}
           key={`${caseItem.id}-${index}`}
-          className="animate-fade-in-up"
+          className="animate-fade-in-up opacity-0"
           style={{
             animationDelay: `${index * 32}ms`,
           }}
