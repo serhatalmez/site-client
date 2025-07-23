@@ -32,10 +32,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl);
   }
 
-  // Continue with the request and check if it results in 404
   const response = NextResponse.next();
 
-  // Add a header to track the original pathname for 404 handling
   response.headers.set("x-original-pathname", pathname);
 
   return response;
