@@ -22,8 +22,8 @@ const buttonVariants = cva(
         secondary: "bg-dark-1 text-light-4  hover:bg-light-5",
         battleSortBy: "bg-dark-2 text-light-1  hover:bg-dark-3",
         ghost: "bg-transparent text-light-4 hover:bg-light-5",
-        flatRed: "bg-[#25392E] text-red-2 hover:bg-[#25392E]",
-        flatOrange: "text-orange-2 bg-[#25392E] hover:bg-[#25392E]",
+        toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
+        toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
       },
       size: {
         default: "h-10 px-4",

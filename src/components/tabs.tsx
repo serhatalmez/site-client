@@ -24,6 +24,7 @@ interface TabsProps {
   showContent?: boolean;
   onClick?: () => void;
   renderContent?: (index: number) => React.ReactNode;
+  disabled?: boolean;
 }
 
 const Tabs = ({
@@ -37,6 +38,7 @@ const Tabs = ({
   renderContent,
   buttonVariant = "default",
   showContent = true,
+  disabled = false,
 }: TabsProps) => {
   const [selectedIndex, setSelectedIndex] = useState(
     currentIndex ? currentIndex : defaultIndex,
@@ -92,6 +94,8 @@ const Tabs = ({
             className={buttonClassName + " flex-grow"}
             onClick={() => handleTabChange(index)}
             variant={index === selectedIndex ? buttonVariant : "ghost"}
+            disabled={disabled}
+            data-active={index === selectedIndex}
             size="sm"
           >
             {tab.icon && (

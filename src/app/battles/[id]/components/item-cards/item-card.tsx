@@ -48,10 +48,11 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
 
   const backgroundColor =
     colorSet?.background || GRADE_TO_COLORS.unknown.background;
+
   return (
     <div
       className={cn(
-        `group relative z-10 flex pb-3 size-full pt-4 flex-col items-center justify-center rounded-lg w-full hover:brightness-110 transition-all duration-120 linear cursor-pointer overflow-hidden`,
+        `group relative min-h-[230px] z-10 flex pb-3 size-full pt-4 flex-col items-center justify-center rounded-lg w-full hover:brightness-110 transition-all duration-120 linear cursor-pointer overflow-hidden`,
       )}
       style={{
         backgroundColor: backgroundColor,
@@ -113,7 +114,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
             <ItemName
               breakLine
               name={itemData.name}
-              className="mb-1 w-full text-center font-bold text-white"
+              className="mb-1 w-full text-center"
             />
 
             <div className="items-center gap-1 text-xs font-bold text-yellow-2">

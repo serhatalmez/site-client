@@ -51,13 +51,13 @@ export const CaseSpinner = ({
           <Arrow className="absolute right-[-14px] z-[11] h-auto w-12 rotate-180 text-dark-4" />
           <Arrow
             className={cn(
-              "absolute -left-[9px] z-[12] h-auto w-6",
+              "absolute -left-[11px] z-[12] h-auto w-8",
               HUD_COLORS.default.selector,
             )}
           />
           <Arrow
             className={cn(
-              "absolute -right-[9px] z-[12] h-auto w-6 rotate-180",
+              "absolute -right-[11px] z-[12] h-auto w-8 rotate-180",
               HUD_COLORS.default.selector,
             )}
           />

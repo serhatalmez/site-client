@@ -96,19 +96,10 @@ export function CreateBattleForm() {
                     | EBattleMode.GROUP
                     | EBattleMode.TEAM,
                 );
-                if (
-                  selectedMode === EBattleMode.JACKPOT ||
-                  selectedMode === EBattleMode.TERMINAL
-                ) {
-                  useBattlesStore.setState({
-                    selectedVersus: playerMode as EBattlePlayerMode,
-                  });
-                } else {
-                  useBattlesStore.setState({
-                    selectedMode: value as EBattleMode,
-                    selectedVersus: playerMode as EBattlePlayerMode,
-                  });
-                }
+                useBattlesStore.setState({
+                  selectedMode: value as EBattleMode,
+                  selectedVersus: playerMode as EBattlePlayerMode,
+                });
               }}
             />
           ))}

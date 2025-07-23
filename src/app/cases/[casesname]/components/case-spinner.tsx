@@ -505,7 +505,7 @@ export default function Spinner({
       className={cn(
         "flex h-full w-full",
         orientation === "horizontal" ? "flex-row" : "flex-col",
-        "items-center justify-center border border-[#202430]",
+        "items-center justify-center",
       )}
       ref={spinnerHolderRef}
     >

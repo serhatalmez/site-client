@@ -90,7 +90,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
       )}
     >
       {displayWearContainer && (
-        <div className="flex max-w-48 flex-row gap-1 truncate text-xs leading-none">
+        <div className="flex max-w-48 flex-row gap-0.5 truncate text-xs font-medium text-white">
           {components.isStatTrak && (
             <div className="font-xs font-medium text-[#CF6A32]">ST</div>
           )}

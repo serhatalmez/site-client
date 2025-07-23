@@ -18,7 +18,9 @@ import {
 } from "@/features/battles/domain";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { GameType } from "@/features/site/types";
+import Bolt from "@/icons/bolt.svg";
 import Coin from "@/icons/coin.svg";
+import Demo from "@/icons/demo.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
@@ -98,7 +100,7 @@ const CasePage = () => {
         () => {
           setIsSpinning(false);
         },
-        fastToggle ? 8000 : 10000,
+        fastToggle ? 6000 : 10000,
       );
     },
   });
@@ -147,9 +149,12 @@ const CasePage = () => {
       }
     }, 200);
 
-    setTimeout(() => {
-      setIsSpinning(false);
-    }, 11000);
+    setTimeout(
+      () => {
+        setIsSpinning(false);
+      },
+      fastToggle ? 6000 : 10000,
+    );
   };
 
   const { serverInfo } = useAppStore(
@@ -206,24 +211,44 @@ const CasePage = () => {
               ),
             )}
           </div> */}
-          <Tabs
-            tabs={Array.from({ length: maxSpinnerCount }, (_, i) => ({
-              name: `${i + 1}`,
-              content: null,
-            }))}
-            buttonClassName="!px-4"
-            tabsClassName="bg-dark-3"
-            containerClassName="w-auto"
-            currentIndex={caseAmount - 1}
-            showContent={false}
-            onTabChange={(index) => {
-              setCaseAmount(index + 1);
-              setDrops([]);
-            }}
-          />
+          <div className="flex items-center gap-2 max-md:w-full">
+            <Tabs
+              tabs={Array.from({ length: maxSpinnerCount }, (_, i) => ({
+                name: `${i + 1}`,
+                content: null,
+              }))}
+              buttonClassName="!px-4"
+              tabsClassName="bg-dark-3 w-full"
+              containerClassName="md:w-auto max-md:w-full"
+              disabled={isSpinning || isPending}
+              currentIndex={caseAmount - 1}
+              showContent={false}
+              onTabChange={(index) => {
+                setCaseAmount(index + 1);
+                setDrops([]);
+              }}
+            />
+            <Button
+              variant={fastToggle ? "toggleEnabled" : "toggleDisabled"}
+              size={"icon"}
+              onClick={() => setFastToggle(!fastToggle)}
+              disabled={isSpinning || isPending}
+            >
+              <Bolt className="size-4" />
+            </Button>
+            {/* <Button
+              variant={goldToggle ? "toggleEnabled" : "toggleDisabled"}
+              size={"icon"}
+              onClick={() => setGoldToggle(!goldToggle)}
+              disabled={isSpinning || isPending}
+            >
+              <DiceNoBorder />
+            </Button> */}
+          </div>
+
           <Button
             variant="green"
-            className="z-20 flex items-center justify-center gap-1 px-6 md:absolute md:left-1/2 md:-translate-x-1/2"
+            className="z-20 flex items-center justify-center gap-1 px-6 max-md:w-full md:absolute md:left-1/2 md:-translate-x-1/2"
             onClick={() => {
               if (!caseData.id) return;
 
@@ -246,15 +271,16 @@ const CasePage = () => {
               </div>
             </div>
           </Button>
-          {/* <Button
-              variant={"secondary"}
-              className="w-full"
-              onClick={handleOpenDemoCase}
-              disabled={isSpinning}
-              requiresAuth
-            >
-              Demo Spin
-            </Button> */}
+          <Button
+            variant={"ghost"}
+            className="max-md:w-full"
+            onClick={handleOpenDemoCase}
+            disabled={isSpinning}
+            requiresAuth
+          >
+            <Demo className="size-4" />
+            Demo Spin
+          </Button>
         </div>
       </div>
 

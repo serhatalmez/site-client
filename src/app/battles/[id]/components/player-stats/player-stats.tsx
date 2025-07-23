@@ -118,7 +118,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           height={32}
         />
 
-        <div className="flex w-full flex-col items-center gap-1.5 md:flex-row">
+        <div className="flex w-full flex-col items-center gap-1.5 truncate md:flex-row">
           <LevelArea
             level={XpToLevel(user.xp || 0)}
             rank={isBot ? "Gladiator" : user.currentLevel.Tier}
