@@ -20,6 +20,8 @@ interface CreateBattleFormItemWPercentageProps {
   percentage?: number;
   selectedVersus?: EBattlePlayerMode; // Adjust type as needed
   setPercentage: (value: number) => void;
+  minPercentage: number; // Optional minimum percentage
+  maxPercentage: number; // Optional maximum percentage
 }
 const CreateBattleFormItemWPercentage = ({
   title,
@@ -34,6 +36,8 @@ const CreateBattleFormItemWPercentage = ({
   disabled = false,
   percentage = 0,
   setPercentage,
+  minPercentage, // Default minimum percentage
+  maxPercentage, // Default maximum percentage
 }: CreateBattleFormItemWPercentageProps) => {
   const [costForThem, setCostForThem] = useState(0);
   const [costForYou, setCostForYou] = useState(0);
@@ -116,8 +120,8 @@ const CreateBattleFormItemWPercentage = ({
                 className="w-48 max-md:w-full"
                 value={[percentage]}
                 onValueChange={(value) => setPercentage(value[0])}
-                max={1}
-                min={0}
+                min={minPercentage}
+                max={maxPercentage}
                 step={0.01}
                 defaultValue={[0.2]}
                 disabled={disabled}

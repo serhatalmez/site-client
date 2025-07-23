@@ -19,7 +19,9 @@ import type {
 import BattleCursed from "@/icons/battle_cursed.svg";
 import Bolt from "@/icons/bolt.svg";
 import Clover from "@/icons/clover.svg";
+import DiscountIcon from "@/icons/discount.svg";
 import Logo from "@/icons/logo.svg";
+import PortionIcon from "@/icons/portion.svg";
 import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
 import { cn } from "@/lib/utils";
@@ -149,6 +151,56 @@ const BattleUsers = memo(
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>Gold Spin</TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            )}
+            {battle.percentPaid > 0 && (
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="flex items-center gap-2 rounded-full bg-[#15324D] p-2 pr-3">
+                      {battle.isFunded ? (
+                        <>
+                          <PortionIcon className="size-full text-[#47A6FF]" />
+                          <div className="text-xs font-medium text-[#47A6FF]">
+                            {battle.percentPaid > 0
+                              ? `${(battle.percentPaid * 100).toFixed(0)}%`
+                              : "No Discount"}
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <DiscountIcon className="size-full text-[#47A6FF]" />
+                          <div className="text-xs font-medium text-[#47A6FF]">
+                            {battle.percentPaid > 0
+                              ? `${(battle.percentPaid * 100).toFixed(0)}%`
+                              : "No Discount"}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    {battle.isFunded
+                      ? "Sponsored Mode, some user paid"
+                      : "Discount Mode, you will receive"}{" "}
+                    {battle.isFunded ? (
+                      <>
+                        {battle.percentPaid > 0
+                          ? `${(battle.percentPaid * 100).toFixed(0)}%`
+                          : ""}
+                      </>
+                    ) : (
+                      <>
+                        {battle.percentPaid > 0
+                          ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
+                          : ""}
+                      </>
+                    )}{" "}
+                    {battle.isFunded
+                      ? " of the battle cost."
+                      : " of the prize."}
+                  </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             )}

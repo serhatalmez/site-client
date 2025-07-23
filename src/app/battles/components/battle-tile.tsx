@@ -21,11 +21,26 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
     <div className="flex flex-col gap-1 md:items-center md:gap-2">
       <Label className="text-sm font-medium text-light-2">Battle Cost</Label>
-      <div className="flex items-center gap-1.5 md:gap-2">
+      <div className="relative flex items-center gap-1.5 md:gap-2">
         <Coin className="size-4" />
-        <span className="font-bold text-white">
-          {battle.isFunded ? "Free" : commafy(battle.joinCost)}
+        <span
+          className={cn(
+            "font-bold text-white",
+            battle.isFunded || (battle.percentPaid > 0 && "text-green-1"),
+          )}
+        >
+          {battle.isFunded || battle.percentPaid > 0
+            ? commafy(battle.joinCost * (1 - battle.percentPaid))
+            : commafy(battle.joinCost)}
         </span>
+        {battle.isFunded ||
+          (battle.percentPaid > 0 && (
+            <div className="absolute top-4 size-full text-center text-xs font-bold text-light-4 line-through">
+              {battle.isFunded || battle.percentPaid > 0
+                ? commafy(battle.joinCost)
+                : ""}
+            </div>
+          ))}
       </div>
     </div>
 
