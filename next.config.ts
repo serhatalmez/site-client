@@ -5,6 +5,7 @@ import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
 const nextConfig: NextConfig = {
   experimental: {
     reactCompiler: false,
+    swcPlugins: [["@lingui/swc-plugin", {}]],
   },
   webpack(config) {
     config.resolve.plugin?.push(new TsconfigPathsPlugin());

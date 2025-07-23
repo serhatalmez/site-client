@@ -1,4 +1,4 @@
-import type { GameHistory } from "@/app/provably-fair/page";
+import type { GameHistory } from "@/app/[lang]/provably-fair/page";
 import { api } from "@/config/api";
 import type { EPlinkoMode } from "@/features/plinko/constants";
 import type {

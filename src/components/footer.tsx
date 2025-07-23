@@ -1,4 +1,5 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React from "react";
 import toast from "react-hot-toast";
@@ -46,11 +47,13 @@ function Footer() {
                 <LogoArea footer />
               </div>
               <div className="text-sm">
-                The Most Innovative And Rewarding Online Skins Platform
+                <Trans>
+                  The Most Innovative And Rewarding Online Skins Platform
+                </Trans>
               </div>
               <div className="text-sm">
-                CSGOLD is owned and operated by Opuline LTD located at Kalymnou
-                1, 6037, Larnaca, Cyprus.
+                CSGOLD <Trans>is owned and operated by </Trans>Opuline LTD
+                located at Kalymnou 1, 6037, Larnaca, Cyprus.
               </div>
               <div className="flex items-center justify-between gap-6 lg:justify-normal">
                 {Providers.map((provider) => (
@@ -72,7 +75,7 @@ function Footer() {
                 <span className="font-bold" onDoubleClick={handleLogoClick}>
                   CSGOLD
                 </span>{" "}
-                | All rights reserved.
+                | <Trans>All rights reserved.</Trans>
               </span>
             </div>
           </div>
@@ -94,7 +97,9 @@ function Footer() {
               </div>
             </div>
             <div className="flex w-[120px] flex-col gap-2">
-              <div className="font-medium text-white">Community</div>
+              <div className="font-medium text-white">
+                <Trans>Community</Trans>
+              </div>
               <div className="flex flex-col gap-1 text-sm text-foreground">
                 {Community.map((link) => (
                   <a

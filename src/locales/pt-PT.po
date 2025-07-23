@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2025-07-23 16:37+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pt-PT\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/components/info-more.tsx
+msgid "At CSGold, we believe in rewarding our users for their loyalty and engagement. Our rewards program is structured around ranks based on XP, or experience points, with each rank offering exclusive perks."
+msgstr "Na CSGold, acreditamos em recompensar os nossos utilizadores pela sua lealdade e envolvimento. O nosso programa de recompensas está estruturado em torno de patamares baseados em XP, ou pontos de experiência, sendo que cada patamar oferece vantagens exclusivas."
+
+#: src/app/[lang]/spin/components/header/header-buttons.tsx
+msgid "Fairness"
+msgstr "Justiça"
+
+#: src/components/info-more.tsx
+msgid "Sign up at csgold.bet to create your unique referral code and track your progress through the affiliate dashboard. You'll earn commissions starting at 5% as a Rookie with no unlock threshold, increasing to 10% as a High Roller after reaching 2,000, 15% as an Ace at 15,000, 20% as a Pit Boss at 50,000, 25% as a Jackpot at 250,000, and up to 30% as a Legend of Luck at 1 million. Each tier requires a minimum of 10 referrals."
+msgstr "Regista-te em csgold.bet para criar o teu código de referência único e acompanhar o teu progresso através do painel de afiliados. Ganharás comissões começando em 5% como Rookie sem limiar de desbloqueio, aumentando para 10% como High Roller ao atingir 2.000, 15% como Ace aos 15.000, 20% como Pit Boss aos 50.000, 25% como Jackpot aos 250.000, e até 30% como Legend of Luck aos 1 milhão. Cada nível requer um mínimo de 10 referências."
+
+#: src/components/info-more.tsx
+msgid "Engage in competitive case battles where 2-4 players compete, and the winner takes all the items. It's a high-stakes PvP mode that adds an extra layer of excitement."
+msgstr "Participa em batalhas competitivas de cases onde 2 a 4 jogadores competem, e o vencedor fica com todos os itens. É um modo PvP de alto risco que adiciona uma camada extra de emoção."
+
+#: src/app/[lang]/landing/components/welcome-banner.tsx
+msgid "& start farming rewards"
+msgstr "& começa a ganhar recompensas"
+
+#: src/components/footer.tsx
+msgid "is owned and operated by "
+msgstr "é propriedade e operado por "
+
+#: src/app/[lang]/spin/components/game.tsx
+msgid "ROLLING IN"
+msgstr "ROLANDO"
+
+#: src/components/info-more.tsx
+msgid "CSGold: Your Ultimate Skin Gaming Platform"
+msgstr "CSGold: A tua plataforma definitiva de jogos de skins"
+
+#: src/components/info-more.tsx
+msgid "Affiliate Program"
+msgstr "Programa de Afiliados"
+
+#: src/app/[lang]/landing/components/welcome-banner.tsx
+msgid "Rewards"
+msgstr "Recompensas"
+
+#: src/app/[lang]/tos/tos.tsx
+msgid "Using CSGOLD as a trading platform may result in your account being locked."
+msgstr "Usar a CSGOLD como plataforma de negociação pode resultar no bloqueio da sua conta."
+
+#: src/components/info-more.tsx
+msgid "Our dedicated customer support team is available 24/7 to assist you with any questions or issues you may have. Reach out via live chat or email for prompt and professional assistance."
+msgstr "A nossa equipa dedicada de suporte ao cliente está disponível 24/7 para te ajudar com quaisquer dúvidas ou problemas. Contacta-nos via chat ao vivo ou email para assistência rápida e profissional."
+
+#: src/app/[lang]/affiliates/components/affiliate-stats.tsx
+msgid "TOTAL DEPOSITED"
+msgstr "TOTAL DEPOSITADO"
+
+#: src/app/[lang]/rewards/components/logged-out.tsx
+msgid "Bonuses"
+msgstr "Bónus"
+
+#: src/app/[lang]/landing/components/welcome-banner.tsx
+msgid "Welcome back,"
+msgstr "Bem-vindo de volta,"
+
+#: src/components/info-more.tsx
+msgid "As a new user, you start at the Gladiator rank with 0 XP, gaining access to an exclusive Gladiator Case and 15% rakeback case right away. As you earn more XP, you'll climb to ranks like Archer, Centurion and Senator all offering their own exclusive cases and 15% rakeback. Reach Amethyst for additional perks like a 24/7 VIP host, tailored bonuses, and a custom lossback percentage, alongside an exclusive Amethyst Case. At the top, the Emperor rank includes an exclusive Emperor Case, 20% rakeback, and all the VIP benefits. "
+msgstr "Como novo utilizador, começas no patamar Gladiador com 0 XP, ganhando acesso imediato a um Case Gladiador exclusivo e 15% de rakeback no case. À medida que ganhas mais XP, subirás a patamares como Arqueiro, Centurião e Senador, cada um oferecendo os seus próprios cases exclusivos e 15% de rakeback. Ao atingir Amethyst, obténs benefícios adicionais como um anfitrião VIP 24/7, bónus personalizados e uma percentagem de lossback customizada, além de um Case Amethyst exclusivo. No topo, o patamar Imperador inclui um Case Imperador exclusivo, 20% de rakeback e todos os benefícios VIP."
+
+#: src/components/info-more.tsx
+msgid "We take fairness seriously at CSGold, implementing measures like provably fair algorithms and transparent odds to ensure a level playing field for all users."
+msgstr "Levamos a justiça a sério na CSGold, implementando medidas como algoritmos comprovadamente justos e probabilidades transparentes para garantir um campo de jogo equilibrado para todos os utilizadores."
+
+#: src/app/[lang]/spin/components/header/header.tsx
+msgid "Previous Rolls"
+msgstr "Jogadas Anteriores"
+
+#: src/app/[lang]/rewards/components/logged-out.tsx
+msgid "Hassle-Free Benefits"
+msgstr "Benefícios Sem Complicações"
+
+#: src/app/[lang]/spin/components/bet-container.tsx
+msgid "PLAY "
+msgstr "JOGAR "
+
+#: src/components/footer.tsx
+msgid "The Most Innovative And Rewarding Online Skins Platform"
+msgstr "A Plataforma de Skins Online Mais Inovadora e Gratificante"
+
+#: src/components/info-more.tsx
+msgid "Rewards System"
+msgstr "Sistema de Recompensas"
+
+#: src/components/info-more.tsx
+msgid "A luck-based game. Play on outcomes like Black, Gold, White, and Inferno! Come see if fortune favors you."
+msgstr "Um jogo baseado na sorte. Joga em resultados como Preto, Ouro, Branco e Inferno! Vem ver se a sorte te favorece."
+
+#: src/components/info-more.tsx
+msgid "Gamemodes Overview"
+msgstr "Visão Geral dos Modos de Jogo"
+
+#: src/app/[lang]/affiliates/components/affiliate-stats.tsx
+msgid "TOTAL PLAYED"
+msgstr "TOTAL JOGADO"
+
+#: src/components/info-more.tsx
+msgid "Want to earn while you play? Our affiliate program lets you do just that! By referring friends to CSGold, you can earn commissions based on their activity. They will also receive three cases for free after their first deposit,"
+msgstr "Quer ganhar enquanto jogas? O nosso programa de afiliados permite exatamente isso! Ao referires amigos para a CSGold, podes ganhar comissões baseadas na atividade deles. Eles também receberão três cases grátis após o primeiro depósito,"
+
+#: src/app/[lang]/landing/components/welcome-banner.tsx
+msgid "Sign Up / Login"
+msgstr "Registar / Iniciar Sessão"
+
+#: src/app/[lang]/rewards/components/logged-out.tsx
+msgid "Ranking System"
+msgstr "Sistema de Classificação"
+
+#: src/app/[lang]/affiliates/components/affiliate-stats.tsx
+msgid "AFFILIATES"
+msgstr "AFILIADOS"
+
+#: src/app/[lang]/rewards/components/logged-out.tsx
+msgid "Our expert team stands ready at any hour, day or night, to provide personalized assistance and ensure you have everything you need for a seamless experience."
+msgstr "A nossa equipa de especialistas está disponível a qualquer hora, dia e noite, para fornecer assistência personalizada e garantir que tens tudo o que precisas para uma experiência perfeita."
+
+#: src/components/info-more.tsx
+msgid "Open virtual cases to receive exclusive CS:GO skins. Each case holds the potential for rare and valuable items, making every opening a thrill."
+msgstr "Abre cases virtuais para receber skins exclusivas de CS:GO. Cada case tem potencial para itens raros e valiosos, tornando cada abertura uma emoção."
+
+#: src/app/[lang]/rewards/components/logged-out.tsx
+msgid "Always Here For You"
+msgstr "Sempre Aqui Para Ti"
+
+#: src/components/info-more.tsx
+msgid "Customer Support"
+msgstr "Suporte ao Cliente"
+
+#: src/components/info-more.tsx
+msgid "CSGold supports a wide range of payment methods for your convenience, including credit cards, cryptocurrencies, and skin deposits."
+msgstr "A CSGold suporta uma grande variedade de métodos de pagamento para a tua conveniência, incluindo cartões de crédito, criptomoedas e depósitos de skins."
+
+#: src/app/[lang]/rewards/components/logged-out.tsx
+msgid "Personal Concierge Service"
+msgstr "Serviço Pessoal de Concierge"
+
+#: src/app/[lang]/rewards/components/logged-out.tsx
+msgid "The Advantages"
+msgstr "As Vantagens"
+
+#: src/app/[lang]/tos/tos.tsx
+msgid "Terms of Service"
+msgstr "Termos de Serviço"
+
+#: src/app/[lang]/landing/components/welcome-banner.tsx
+msgid "Login"
+msgstr "Iniciar Sessão"
