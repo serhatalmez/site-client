@@ -20,6 +20,7 @@ interface CreateBattleFormItemWPercentageProps {
   percentage?: number;
   selectedVersus?: EBattlePlayerMode; // Adjust type as needed
   setPercentage: (value: number) => void;
+  isFunded?: boolean;
 }
 const CreateBattleFormItemWPercentage = ({
   title,
@@ -34,6 +35,7 @@ const CreateBattleFormItemWPercentage = ({
   disabled = false,
   percentage = 0,
   setPercentage,
+  isFunded = false,
 }: CreateBattleFormItemWPercentageProps) => {
   const [costForThem, setCostForThem] = useState(0);
   const [costForYou, setCostForYou] = useState(0);
@@ -119,11 +121,14 @@ const CreateBattleFormItemWPercentage = ({
                 max={1}
                 min={0}
                 step={0.01}
-                defaultValue={[0.2]}
+                defaultValue={[0]}
                 disabled={disabled}
               />
               <span className="text-sm font-semibold text-light-2">
-                {(percentage * 100).toFixed(0)}%
+                {!isFunded
+                  ? (20 + (((80 - 20) * percentage) / 100) * 100).toFixed(0)
+                  : percentage}
+                %
               </span>
             </div>
           </div>
@@ -163,9 +168,17 @@ const CreateBattleFormItemWPercentage = ({
               <div className="flex w-fit items-start gap-3 max-md:flex-col max-md:gap-1 max-md:text-left">
                 <div className="text-sm font-medium text-light-2 max-md:leading-8">
                   On win, you receive{" "}
-                  <span className="font-semibold text-yellow-2">
-                    {percentage > 0 && (
-                      <>{(100 - percentage * 100).toFixed(0)}%</>
+                  <span className="font-semibold tabular-nums text-yellow-2">
+                    {percentage >= 0 && (
+                      <>
+                        {(
+                          100 -
+                          (isFunded
+                            ? percentage
+                            : 20 + (((80 - 20) * percentage) / 100) * 100)
+                        ).toFixed(0)}
+                        %
+                      </>
                     )}
                   </span>{" "}
                   total of winnings

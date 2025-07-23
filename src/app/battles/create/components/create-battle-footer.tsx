@@ -120,6 +120,12 @@ export function CreateBattleFooter() {
       amount: item.amount ? item.amount : 0,
     }));
 
+    // Calculate the discounted value between 20 and 80 based on discountPercentage (0-100)
+    const min = 20;
+    const max = 80;
+    const discount = discountPercentage ? discountPercentage : 0;
+    const discountedValue = min + ((max - min) * discount) / 100;
+
     mutate({
       cases: battleCases,
       playerMode: selectedVersus,
@@ -130,7 +136,7 @@ export function CreateBattleFooter() {
       isFastSpin: isFastSpin,
       isCrazy: isCrazy,
       isDiscounted: isDiscounted,
-      discountPercentage: discountPercentage ? discountPercentage : 0,
+      discountPercentage: discountedValue,
       fundedPercentage: fundedPercentage ? fundedPercentage : 0,
     });
   };
