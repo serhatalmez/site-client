@@ -143,6 +143,7 @@ const createBattle = async ({
         isPrivate,
         isFastSpin,
         isCrazy,
+        percentPaid: 1,
       })
     ).data;
   } else {
