@@ -248,7 +248,7 @@ export function CreateBattleForm() {
             glowColor="bg-[#47A6FF]"
             textColor="text-[#47A6FF]"
             Icon={DiscountIcon}
-            disabled={isFunded}
+            disabled={true}
             minPercentage={0.2}
             maxPercentage={0.8}
             setState={() => {
@@ -277,7 +277,7 @@ export function CreateBattleForm() {
               maxPercentage={1.0}
               selectedVersus={selectedVersus}
               // currentPrice={totalCost}
-              disabled={isDiscounted}
+              disabled={true}
               setState={() => {
                 if (!isDiscounted) {
                   useBattlesStore.setState({
