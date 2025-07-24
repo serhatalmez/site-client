@@ -13,6 +13,8 @@ import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { GameType } from "@/features/site/types";
 import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
@@ -98,8 +100,8 @@ export function CreateBattleFooter() {
           isFastSpin: false,
           isFunded: false,
           isDiscounted: false,
-          discountPercentage: 0,
-          fundedPercentage: 0,
+          discountPercentage: 0.2,
+          fundedPercentage: 0.2,
         });
 
         trackBet(
@@ -129,6 +131,18 @@ export function CreateBattleFooter() {
       discount = 1;
     }
 
+    if (discount < 0.2) {
+      discount = 0.2; // Minimum discount of 20%
+    } else if (discount > 0.8) {
+      if (isFunded) {
+        discount = 1; // No discount for funded battles
+      } else {
+        discount = 0.8; // Maximum discount of 80%
+      }
+    }
+
+    discount = Math.floor(discount * 100) / 100; // Round to two decimal places
+
     mutate({
       cases: battleCases,
       playerMode: selectedVersus,
@@ -149,9 +163,23 @@ export function CreateBattleFooter() {
       <div className="flex gap-4 xl:gap-8">
         <div className="flex items-center gap-2.5">
           <span className="text-sm text-light-2">Join Cost</span>
-          <span className="flex items-center gap-2 text-white">
+          <span className="relative flex items-center gap-1 text-white">
             <Coin className="size-4" />
-            <span className="font-bold">{totalCost.toFixed(2)}</span>
+            {isDiscounted && discountPercentage ? (
+              <span className="text-light-4 line-through">
+                {commafy(totalCost)}
+              </span>
+            ) : null}
+            <span
+              className={cn(
+                "font-bold",
+                isDiscounted && discountPercentage && "text-green-1 ml-2",
+              )}
+            >
+              {isDiscounted && discountPercentage
+                ? commafy(totalCost * (1 - discountPercentage))
+                : totalCost.toFixed(2)}
+            </span>
           </span>
         </div>
         <div className="flex items-center gap-2.5">

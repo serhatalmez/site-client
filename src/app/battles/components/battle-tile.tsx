@@ -29,16 +29,14 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
             battle.isFunded || (battle.percentPaid < 1 && "text-green-1"),
           )}
         >
-          {battle.isFunded || battle.percentPaid < 1
-            ? commafy(battle.joinCost * battle.percentPaid)
-            : commafy(battle.joinCost)}
+          {commafy(battle.joinCost)}
         </span>
         {battle.isFunded ||
           (battle.percentPaid < 1 && (
             <div className="absolute top-4 size-full text-center text-xs font-bold text-light-4 line-through">
-              {battle.isFunded || battle.percentPaid < 1
-                ? commafy(battle.joinCost)
-                : ""}
+              {battle.isFunded ||
+                (battle.percentPaid < 1 &&
+                  commafy(battle.joinCost / battle.percentPaid))}
             </div>
           ))}
       </div>

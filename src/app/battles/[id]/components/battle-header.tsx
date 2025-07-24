@@ -5,19 +5,16 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
-import { EBattleMode } from "@/features/battles/constants";
 import type { CaseBattleInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import BattleCursed from "@/icons/battle_cursed.svg";
-import Bolt from "@/icons/bolt.svg";
 import CaseIcon from "@/icons/cases.svg";
-import Clover from "@/icons/clover.svg";
 import LinkIcon from "@/icons/link.svg";
-import Logo from "@/icons/logo.svg";
 import Safety from "@/icons/safety.svg";
-import TierLocked from "@/icons/tier_locked.svg";
-import Warning from "@/icons/warning.svg";
+import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
+
+import BattleBadges from "../../components/battle-badges";
 
 interface BattleHeaderProps {
   battle: CaseBattleInterface;
@@ -97,46 +94,30 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
               width={16}
               height={16}
             />
+            {battle.percentPaid < 1 && (
+              <div className="text-light-4 line-through">
+                {battle.percentPaid < 1 &&
+                  commafy(battle.joinCost / battle.percentPaid)}
+              </div>
+            )}
+            <span
+              className={cn(
+                "font-bold text-white",
+                battle.isFunded ||
+                  (battle.percentPaid < 1 && "text-green-1 ml-1"),
+              )}
+            >
+              {commafy(battle.joinCost)}
+            </span>
 
-            <span>{battle.joinCost.toFixed(2)}</span>
+            {/* <span>{battle.joinCost.toFixed(2)}</span> */}
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 text-sm font-medium">
-          {battle.isPrivate && (
-            <div className="flex size-8 items-center justify-center rounded-full bg-red-4 px-2 py-1">
-              <TierLocked className="size-4 text-red-1" />
-            </div>
-          )}
-          {battle.isGoldenSpin && (
-            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
-              <Logo className="size-4 text-yellow-2" />
-            </div>
-          )}
-          {battle.isFastSpin && (
-            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
-              <Bolt className="fill-yellow-2 text-yellow-2" />
-            </div>
-          )}
-          {battle.isCrazy && (
-            <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-[#38325A] px-3  py-2 text-purple-2">
-              <BattleCursed className="size-4" />
-              Cursed
-            </div>
-          )}
-          {battle.battleMode === EBattleMode.TERMINAL && (
-            <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-yellow-2">
-              <Warning className="size-4" />
-              Terminal
-            </div>
-          )}
-          {battle.battleMode === EBattleMode.JACKPOT && (
-            <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-green-4 px-3 py-2 text-green-1">
-              <Clover className="size-4" />
-              Jackpot
-            </div>
-          )}
-        </div>
+        <BattleBadges
+          battle={battle}
+          className="flex items-center justify-end gap-2 text-sm font-medium"
+        />
       </div>
     </div>
   );
