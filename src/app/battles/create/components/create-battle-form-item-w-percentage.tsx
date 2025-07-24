@@ -54,9 +54,7 @@ const CreateBattleFormItemWPercentage = ({
 
     if (selectedVersus) {
       const userCount = playerModeToUserCount[selectedVersus];
-      setCostForThem(
-        currentPrice ? Math.round(currentPrice * (1 - percentage)) : 0,
-      );
+      setCostForThem(currentPrice ? Math.round(currentPrice * percentage) : 0);
       const totalForYou = (currentPrice - costForThem) * userCount;
       setCostForYou(totalForYou + currentPrice);
     }
@@ -129,10 +127,7 @@ const CreateBattleFormItemWPercentage = ({
                 disabled={disabled}
               />
               <span className="text-sm font-semibold text-light-2">
-                {!isFunded
-                  ? (20 + (((80 - 20) * percentage) / 100) * 100).toFixed(0)
-                  : percentage}
-                %
+                {percentage >= 0 && <>{(percentage * 100).toFixed(0)}%</>}
               </span>
             </div>
           </div>
@@ -174,15 +169,7 @@ const CreateBattleFormItemWPercentage = ({
                   On win, you receive{" "}
                   <span className="font-semibold tabular-nums text-yellow-2">
                     {percentage >= 0 && (
-                      <>
-                        {(
-                          100 -
-                          (isFunded
-                            ? percentage
-                            : 20 + (((80 - 20) * percentage) / 100) * 100)
-                        ).toFixed(0)}
-                        %
-                      </>
+                      <>{((1 - percentage) * 100).toFixed(0)}%</>
                     )}
                   </span>{" "}
                   total of winnings

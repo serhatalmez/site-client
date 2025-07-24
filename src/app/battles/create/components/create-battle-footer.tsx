@@ -115,16 +115,19 @@ export function CreateBattleFooter() {
   });
 
   const onCreateBattle = () => {
+    let discount = 1;
     const battleCases = selectedCases.map((item) => ({
       id: item.id,
       amount: item.amount ? item.amount : 0,
     }));
 
-    // Calculate the discounted value between 20 and 80 based on discountPercentage (0-100)
-    const min = 20;
-    const max = 80;
-    const discount = discountPercentage ? discountPercentage : 0;
-    const discountedValue = min + ((max - min) * discount) / 100;
+    if (isDiscounted && discountPercentage) {
+      const max = 100;
+      const currentDiscount = discountPercentage * max;
+      discount = 1 - currentDiscount / max;
+    } else {
+      discount = 1;
+    }
 
     mutate({
       cases: battleCases,
@@ -136,8 +139,8 @@ export function CreateBattleFooter() {
       isFastSpin: isFastSpin,
       isCrazy: isCrazy,
       isDiscounted: isDiscounted,
-      discountPercentage: discountedValue,
       fundedPercentage: fundedPercentage ? fundedPercentage : 0,
+      discountPercentage: discount,
     });
   };
 

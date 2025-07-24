@@ -248,7 +248,7 @@ export function CreateBattleForm() {
             glowColor="bg-[#47A6FF]"
             textColor="text-[#47A6FF]"
             Icon={DiscountIcon}
-            disabled={true}
+            disabled={false}
             minPercentage={0.2}
             maxPercentage={0.8}
             setState={() => {

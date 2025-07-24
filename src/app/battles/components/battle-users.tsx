@@ -154,7 +154,7 @@ const BattleUsers = memo(
                 </Tooltip>
               </TooltipProvider>
             )}
-            {battle.percentPaid > 0 && (
+            {battle.percentPaid < 1 && (
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
@@ -163,8 +163,8 @@ const BattleUsers = memo(
                         <>
                           <PortionIcon className="size-full text-[#47A6FF]" />
                           <div className="text-xs font-medium text-[#47A6FF]">
-                            {battle.percentPaid > 0
-                              ? `${(battle.percentPaid * 100).toFixed(0)}%`
+                            {battle.percentPaid < 1
+                              ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
                               : "No Discount"}
                           </div>
                         </>
@@ -172,8 +172,8 @@ const BattleUsers = memo(
                         <>
                           <DiscountIcon className="size-full text-[#47A6FF]" />
                           <div className="text-xs font-medium text-[#47A6FF]">
-                            {battle.percentPaid > 0
-                              ? `${(battle.percentPaid * 100).toFixed(0)}%`
+                            {battle.percentPaid < 1
+                              ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
                               : "No Discount"}
                           </div>
                         </>
@@ -186,14 +186,14 @@ const BattleUsers = memo(
                       : "Discount Mode, you will receive"}{" "}
                     {battle.isFunded ? (
                       <>
-                        {battle.percentPaid > 0
+                        {battle.percentPaid < 1
                           ? `${(battle.percentPaid * 100).toFixed(0)}%`
                           : ""}
                       </>
                     ) : (
                       <>
-                        {battle.percentPaid > 0
-                          ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
+                        {battle.percentPaid < 1
+                          ? `${(battle.percentPaid * 100).toFixed(0)}%`
                           : ""}
                       </>
                     )}{" "}

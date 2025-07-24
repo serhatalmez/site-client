@@ -26,17 +26,17 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
         <span
           className={cn(
             "font-bold text-white",
-            battle.isFunded || (battle.percentPaid > 0 && "text-green-1"),
+            battle.isFunded || (battle.percentPaid < 1 && "text-green-1"),
           )}
         >
-          {battle.isFunded || battle.percentPaid > 0
-            ? commafy(battle.joinCost * (1 - battle.percentPaid))
+          {battle.isFunded || battle.percentPaid < 1
+            ? commafy(battle.joinCost * battle.percentPaid)
             : commafy(battle.joinCost)}
         </span>
         {battle.isFunded ||
-          (battle.percentPaid > 0 && (
+          (battle.percentPaid < 1 && (
             <div className="absolute top-4 size-full text-center text-xs font-bold text-light-4 line-through">
-              {battle.isFunded || battle.percentPaid > 0
+              {battle.isFunded || battle.percentPaid < 1
                 ? commafy(battle.joinCost)
                 : ""}
             </div>
