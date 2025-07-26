@@ -41,6 +41,8 @@ export default function Upgrader() {
   });
   const [disabled, setDisabled] = useState(false);
   const [fastMode, setFastMode] = useState(false);
+  const [minBet, setMinBet] = useState(0.01);
+  const [maxBet, setMaxBet] = useState(1000);
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
@@ -57,11 +59,25 @@ export default function Upgrader() {
     fetchData();
   }, []);
 
+  const calculatePlayAmountFromOdds = (
+    skinValue: number,
+    desiredOddsPercent: number,
+  ) => {
+    if (!skinValue) return 0;
+
+    const formula = desiredOddsPercent * 0.9; // 10% house edge
+    const playAmount = skinValue * formula;
+    return parseFloat(playAmount.toFixed(2));
+  };
+
   const calculateOddsFromPlayAmount = (skinValue: number | null) => {
     if (!skinValue || skinValue <= 0) return 0; //
-    // calculate odds based on play amount
-    const odds = (playAmount / (skinValue * 1.1)) * 100;
-    return parseFloat(odds.toFixed(2));
+
+    const multiplier = skinValue / playAmount;
+    const chance = 1 / multiplier;
+    const chanceWithHouseEdge = chance * (1 - 0.1) * 100; // 10% house edge
+
+    return parseFloat(chanceWithHouseEdge.toFixed(2));
   };
 
   const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
@@ -83,6 +99,7 @@ export default function Upgrader() {
     setSelectedSkin(skin);
     setSkinValue(value);
     setResultType("selected");
+    setDisabled(false);
   };
 
   const handleMultiplierChange = async (multiplier: number) => {
@@ -116,6 +133,13 @@ export default function Upgrader() {
     if (gameInfo.finished) {
       setDisabled(false);
     }
+
+    if (!selectedSkin) {
+      setSkinValue(null);
+      setOdds(0);
+      setDisabled(true);
+      return;
+    }
   }, [gameInfo, selectedSkin, skinValue]);
 
   useEffect(() => {
@@ -123,6 +147,7 @@ export default function Upgrader() {
     setPlayMultiplier(
       skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
     );
+    setResultType("selected");
   }, [playAmount, skinValue]);
 
   const handleResults = (
@@ -167,10 +192,16 @@ export default function Upgrader() {
       fastAnimation: isFastAnim,
     };
     setDisabled(true);
-    const response = await placeUpgraderBet(bet);
-    setDisabled(false);
-    if (response.success) {
-      handleResults(response.data, isFastAnim);
+
+    try {
+      const response = await placeUpgraderBet(bet);
+      if (response.success) {
+        handleResults(response.data, isFastAnim);
+      } else {
+        setDisabled(false);
+      }
+    } catch {
+      setDisabled(false);
     }
 
     // DEBUG: Simulate a bet result for testing purposes
@@ -186,40 +217,29 @@ export default function Upgrader() {
     //   roll: rollType,
     //   amount: playAmount,
     // } as UpgraderBetResponseInterface, fastMode);
+    // setDisabled(false);
   };
 
-  const calculateMaxBet = () => {
-    if (!skinValue || skinValue <= 0) return 0;
-    const maxBet = Math.min(
-      (skinValue / 100) * 80 + ((skinValue / 100) * 80) / 10,
-      serverInfo?.maxBet.UPGRADER || 1000,
-    );
-    return parseFloat(maxBet.toFixed(2));
-  };
-
-  const calculateMinBet = () => {
-    // min amount is serverInfo.minBet.UPGRADER or 0.01
-    // if any skin is selected, it should be at %1 odds of skinValue
-    if (!skinValue || skinValue <= 0)
-      return serverInfo?.minBet.UPGRADER || 0.01;
-    const minBet = Math.max(
-      serverInfo?.minBet.UPGRADER || 0.01,
-      skinValue * 0.011,
-    );
-    return parseFloat(minBet.toFixed(2));
-  };
+  useEffect(() => {
+    if (skinValue) {
+      const newMinBet = calculatePlayAmountFromOdds(skinValue || 0, 0.01);
+      const newMaxBet = calculatePlayAmountFromOdds(skinValue || 0, 0.8);
+      setMinBet(newMinBet);
+      setMaxBet(newMaxBet);
+    }
+  }, [skinValue, odds]);
 
   return (
     <>
       <div className="sm:main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full max-w-[1000px] flex-col gap-4 xl:max-w-[1200px]">
           <UpgraderHeader fastMode={fastMode} setFastMode={setFastMode} />
-          <div className="flex size-full items-center gap-8 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse lg:flex-row">
+          <div className="flex size-full items-center gap-6 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse lg:flex-row">
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}
-              minBet={calculateMinBet()}
-              maxBet={calculateMaxBet()}
+              minBet={minBet}
+              maxBet={maxBet}
               disabled={disabled}
               multiplier={playMultiplier}
               setMultiplier={handleMultiplierChange}
@@ -229,7 +249,7 @@ export default function Upgrader() {
               skinValue={skinValue}
               handlePlay={handlePlay}
             />
-            <div className="flex items-center gap-2 max-md:flex-col-reverse max-md:gap-2">
+            <div className="flex items-center gap-6 max-md:flex-col-reverse max-md:gap-2">
               <UpgraderWheel
                 odds={odds}
                 rollType={rollType}
