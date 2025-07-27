@@ -14,6 +14,7 @@ const VolumeSlider = ({
   buttonSize = "icon",
   sliderClassName,
   left,
+  variant = "ghost",
   iconColor,
 }: {
   className?: string;
@@ -21,6 +22,7 @@ const VolumeSlider = ({
   sliderClassName?: string;
   left?: boolean;
   iconColor?: string;
+  variant?: "ghost" | "ghostLight";
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
@@ -67,7 +69,7 @@ const VolumeSlider = ({
         ref={dropdownRef}
       >
         <Button
-          variant="ghost"
+          variant={variant}
           size={buttonSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >

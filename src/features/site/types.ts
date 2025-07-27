@@ -27,11 +27,6 @@ interface RoundTimingsInterface {
 }
 
 interface IServerInfo {
-  time: {
-    serverTime: number;
-    serverTimeISO: string;
-    diff: number;
-  };
   onlines: {
     chat: number;
   };

@@ -59,24 +59,10 @@ const Header = () => {
   }, [getMeQuery.isPending]);
 
   useEffect(() => {
-    const startRequestTime = Date.now();
-
     const response = getServerInfoQuery.data;
 
     if (response && response.data) {
-      const serverEpochTime = response.data.time.serverTime;
-
-      const endRequestTime = Date.now();
-
-      const roundTripLatency = (endRequestTime - startRequestTime) / 2;
-
-      const timeDifference = serverEpochTime - Date.now() + roundTripLatency;
-
       useAppStore.setState({
-        serverTime: {
-          serverTime: Date.now() + timeDifference,
-          lastServerTimeRequest: Date.now(),
-        },
         serverInfo: response.data,
         region: response.data.region,
         onlines: {

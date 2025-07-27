@@ -20,12 +20,12 @@ import AnimatedNumber from "../animated-number";
 import { Button } from "../ui/button";
 
 const RainPopup = () => {
-  const { me, getServerTime } = useAppStore(
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      getServerTime: state.getServerTime,
     })),
   );
+
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);

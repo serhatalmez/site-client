@@ -1,44 +1,29 @@
-import type { BattleStates } from "@/features/battles/constants";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 
 import CaseCounter from "./case-counter";
 import Cases from "./cases";
 
 interface BattleSubHeaderProps {
-  flatCases: CaseWithSkinsInterface[] | undefined;
+  cases: CaseWithSkinsInterface[];
   currentRound: number;
   totalRounds: number | null;
-  currentBattleState: BattleStates;
 }
 
 export function BattleSubHeader({
-  flatCases,
+  cases,
   currentRound,
   totalRounds,
-  currentBattleState,
 }: BattleSubHeaderProps) {
-  if (!flatCases) return null;
-
   return (
-    <div className="flex w-full flex-col items-center justify-between gap-0 md:gap-[24px]">
-      <div className="relative">
-        <CaseCounter
-          totalRounds={totalRounds}
-          currentBattleState={currentBattleState}
-          currentRound={currentRound}
-        />
-      </div>
+    <div className="flex w-full flex-col items-center justify-between gap-0 md:gap-3">
+      <CaseCounter totalRounds={totalRounds} currentRound={currentRound} />
 
-      <div className="relative">
-        <Cases
-          cases={flatCases}
-          currentRound={currentRound}
-          selector={false}
-          totalRounds={totalRounds}
-          noBorder
-          isTile={false}
-        />
-      </div>
+      <Cases
+        cases={cases}
+        currentRound={currentRound}
+        noBorder
+        isTile={false}
+      />
     </div>
   );
 }

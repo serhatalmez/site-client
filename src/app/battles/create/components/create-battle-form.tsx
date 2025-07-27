@@ -277,7 +277,7 @@ export function CreateBattleForm() {
               maxPercentage={1.0}
               selectedVersus={selectedVersus}
               // currentPrice={totalCost}
-              disabled={isDiscounted}
+              disabled={true}
               setState={() => {
                 if (!isDiscounted) {
                   useBattlesStore.setState({

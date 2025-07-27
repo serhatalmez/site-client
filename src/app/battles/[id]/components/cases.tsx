@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useMemo } from "react";
 
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { BattleStates } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
@@ -9,70 +10,53 @@ import Rounds from "@/icons/rounds.svg";
 import { cn } from "@/lib/utils";
 
 import CaseItem from "./case-item";
+
 export default function Cases({
   cases,
   currentRound,
-  selector,
-  battle,
   isHistory,
+  battle,
   noBorder,
-  totalRounds,
-  containerWidth = 430,
   isTile = false,
 }: {
   cases: CaseWithSkinsInterface[];
   currentRound: number;
-  totalRounds?: number | null;
-  selector: boolean;
-  battle?: CaseBattleInterface;
   isHistory?: boolean;
   noBorder?: boolean;
-  containerWidth?: number;
+  battle?: CaseBattleInterface;
   isTile: boolean;
 }) {
-  const [isBattleFinished, setIsBattleFinished] = React.useState(false);
+  const { isMobile } = useDeviceSize();
 
-  React.useEffect(() => {
-    if (battle?.state === "FINISHED" || battle?.state === "PREPARING") {
-      setIsBattleFinished(true);
-    }
-  }, [battle]);
+  const flatCases = useMemo(() => {
+    return cases.reduce<CaseWithSkinsInterface[]>((acc, caseItem) => {
+      return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+    }, []);
+  }, [cases]);
 
-  if (isBattleFinished && totalRounds) {
-    currentRound = totalRounds;
-  }
+  const windowSize = useMemo(() => {
+    if (isMobile) return 3;
+    return 5;
+  }, [isMobile]);
 
-  const windowSize = 7;
-  const defaultCaseWidth = 54;
-  const activeCaseWidth = 181;
   const halfWindow = Math.floor(windowSize / 2);
-
   let start = Math.max(0, currentRound - halfWindow);
   let end = start + windowSize;
 
-  if (end > totalRounds!) {
-    end = totalRounds!;
+  if (end > flatCases.length) {
+    end = flatCases.length;
+
     start = Math.max(0, end - windowSize);
   }
 
-  const visibleCases = cases.slice(start, end);
-  const relativeIndex = currentRound - start;
-
-  const centerOffset = containerWidth / 2 - activeCaseWidth / 2;
-  const shift =
-    defaultCaseWidth * relativeIndex + (activeCaseWidth - defaultCaseWidth) / 2;
-
-  const transformX =
-    isHistory || isBattleFinished || isTile
-      ? "none"
-      : `translateX(${centerOffset - shift}px)`;
+  const visibleCases = flatCases.slice(start, end);
 
   return (
     <div
-      className={cn("relative flex items-center rounded-lg  h-[60px]")}
-      style={{
-        width: `${containerWidth}px`,
-      }}
+      className={cn(
+        "relative flex size-full overflow-hidden justify-center truncate",
+        isTile && "justify-start",
+      )}
     >
       <RoundsIndicator
         battle={battle}
@@ -81,30 +65,22 @@ export default function Cases({
       />
       <div
         className={cn(
-          "relative flex size-full items-center  mt-6 justify-start overflow-hidden",
-          isTile && "scale-[1.2] ml-[64px]",
+          "flex left-0 flex-row items-center justify-start transition-all duration-300 ease-in-out truncate",
+          isTile && "scale-[1.2] ml-[16px] mt-4",
         )}
       >
-        <div
-          className="absolute flex items-center transition-all duration-300 hover:brightness-110"
-          style={{
-            transform: transformX,
-          }}
-        >
-          {visibleCases.map((battleCase, index) => {
-            const realIndex = start + index;
-            return (
-              <CaseItem
-                key={realIndex}
-                index={realIndex}
-                battleCase={battleCase}
-                currentRound={isBattleFinished ? -1 : currentRound}
-                details={noBorder}
-                isTile={isTile}
-              />
-            );
-          })}
-        </div>
+        {visibleCases.map((battleCase, index) => {
+          return (
+            <CaseItem
+              key={index + start}
+              index={index + start}
+              battleCase={battleCase}
+              currentRound={currentRound}
+              details={noBorder}
+              isTile={isTile}
+            />
+          );
+        })}
       </div>
     </div>
   );
@@ -126,7 +102,7 @@ const RoundsIndicator = ({
   }, 0);
 
   return (
-    <div className="absolute -top-2 left-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-5 px-2 font-medium">
+    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-5 px-2 font-medium">
       <Rounds className="size-3.5 text-light-2" />
       {battle.state === BattleStates.PREPARING && (
         <div className="text-xs text-white">{casesTotal} Rounds</div>

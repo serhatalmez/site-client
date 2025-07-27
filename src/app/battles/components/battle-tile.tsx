@@ -160,7 +160,7 @@ const BattleTile = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex h-full flex-row gap-2">
+      <div className="flexh-full flex-row gap-2">
         {isHistory && (
           <div className="hidden md:flex">
             <WinLossIndicator isWinner={isWinner} />
@@ -182,18 +182,14 @@ const BattleTile = ({
               isHistory={isHistory}
             />
           </div>
-          <div className="relative flex h-[96px] w-full items-center justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4">
-            <div className="relative flex h-full w-[600px] items-center">
-              <Cases
-                cases={battle.cases}
-                selector
-                currentRound={currentRound}
-                battle={battle}
-                isHistory={isHistory}
-                containerWidth={600}
-                isTile
-              />
-            </div>
+          <div className=" flex h-[96px] w-full items-start justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4">
+            <Cases
+              cases={battle.cases}
+              currentRound={currentRound - 1}
+              battle={battle}
+              isHistory={isHistory}
+              isTile
+            />
           </div>
 
           <div className="w-full shrink-0 md:w-56">

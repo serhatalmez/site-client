@@ -126,7 +126,6 @@ const SpinItem = ({
           className={cn(
             "absolute md:mt-0 mt-[-50px] z-[5] w-[66px] md:w-[130px]",
             "invert-(0.02) absolute z-10 !bg-transparent",
-            "drop-shadow-item-shadow",
           )}
           onLoadedMetadata={(e) => (e.currentTarget.currentTime = 0)}
           onEnded={(e) => {

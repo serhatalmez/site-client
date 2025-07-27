@@ -95,7 +95,6 @@ const Tabs = ({
             onClick={() => handleTabChange(index)}
             variant={index === selectedIndex ? buttonVariant : "ghost"}
             disabled={disabled}
-            data-active={index === selectedIndex}
             size="sm"
           >
             {tab.icon && (

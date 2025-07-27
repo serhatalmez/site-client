@@ -1,7 +1,6 @@
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
@@ -21,13 +20,10 @@ interface BattleHeaderProps {
 }
 
 export function BattleHeader({ battle }: BattleHeaderProps) {
-  const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
 
   function handleCopyLink() {
     navigator.clipboard.writeText(window.location.href);
-    setShowTooltip(true);
-    setTimeout(() => setShowTooltip(false), 2000);
   }
 
   return (
@@ -36,7 +32,7 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
         <div className="relative z-10 flex items-center justify-between">
           <Link href="/battles/" className="relative">
             <Button
-              variant="ghost"
+              variant="ghostLight"
               className="relative px-0 font-semibold transition-all duration-300 ease-in-out hover:px-3"
             >
               <ChevronLeft className="size-5" />
@@ -45,24 +41,20 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
           </Link>
         </div>
 
-        <div className="rihgt-0 flex w-full items-center    justify-end  gap-1">
+        <div className="right-0 flex w-full items-center justify-end gap-1">
           <div className="relative">
-            <Button variant="ghost" size="icon" onClick={handleCopyLink}>
+            <Button variant="ghostLight" size="icon" onClick={handleCopyLink}>
               <LinkIcon className="size-5" />
             </Button>
-            {showTooltip && (
-              <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-b px-3 py-1.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-b">
-                Link copied
-              </div>
-            )}
           </div>
           <VolumeSlider
-            className="!relative !w-auto "
+            className="!relative !w-auto"
             sliderClassName="right-0"
+            variant="ghostLight"
             left
           />
           <Button
-            variant="ghost"
+            variant="ghostLight"
             size="icon"
             className="relative !px-0 duration-300 ease-in-out hover:px-3"
             onClick={() =>
@@ -81,21 +73,20 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
       </div>
       <div className="mt-5 flex w-full items-center justify-between">
         <div className="flex w-max flex-col justify-center gap-3">
-          <span className="flex items-center gap-2 text-sm font-medium text-light-3">
+          <span className="flex items-center gap-2 text-sm font-semibold leading-none text-light-2">
             <CaseIcon className="size-4" />
-            Battle Cost
+            <span>Battle Cost</span>
           </span>
-          <div className="flex items-center gap-1 text-sm font-bold text-white">
-            {/* <Coin className="size-3 md:size-3.5" /> */}
+          <div className="flex items-center gap-1.5 text-sm font-bold text-white">
             <Image
               src="/icons/coin.svg"
               alt=""
-              className="size-3 md:size-3.5"
+              className="size-3.5"
               width={16}
               height={16}
             />
             {battle.percentPaid < 1 && (
-              <div className="text-light-4 line-through">
+              <div className="text-light-3 line-through">
                 {battle.percentPaid < 1 &&
                   commafy(battle.joinCost / battle.percentPaid)}
               </div>
@@ -109,8 +100,6 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
             >
               {commafy(battle.joinCost)}
             </span>
-
-            {/* <span>{battle.joinCost.toFixed(2)}</span> */}
           </div>
         </div>
 

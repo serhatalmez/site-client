@@ -21,3 +21,5 @@ export default async function BattlePage({
     </div>
   );
 }
+
+export const dynamic = "force-dynamic";

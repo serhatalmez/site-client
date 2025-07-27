@@ -18,24 +18,18 @@ interface INewXp {
   levelProgress: number;
 }
 
-interface ServerTime {
-  serverTime: number;
-  lastServerTimeRequest: number;
-}
-
 interface AppStore {
   me: IUser | null;
   isSiteLoading: boolean;
   fontFamily: string;
   tabsState: Record<ClosableTabs, boolean>;
-  serverTime: ServerTime;
+  time_offset: number;
   onlines: {
     chat: number;
   };
   region: string;
   debug: boolean;
   houseEdge: Record<GameType, number>;
-  getServerTime: () => number;
   isTwoFactorEnabled: boolean;
   enableTwoFactor: () => Promise<IEnableTwoFactor | null>;
   verifyTwoFactor: (code: string) => Promise<boolean>;
@@ -46,4 +40,4 @@ interface AppStore {
   setServerInfo: (serverInfo: IServerInfo) => void;
 }
 
-export type { AppStore, INewBalance, INewXp, ServerTime };
+export type { AppStore, INewBalance, INewXp };

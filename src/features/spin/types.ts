@@ -25,6 +25,7 @@ interface RouletteRound {
 interface RouletteRoundResponse {
   timestamp: number;
   startingAt: number;
+  createdAt: number;
   roundId: number;
   isFinished: boolean;
   last10Rolls: number[];

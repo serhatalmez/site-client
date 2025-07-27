@@ -5,6 +5,10 @@ module.exports = {
   content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        bungee: ["var(--font-bungee)"],
+        euclid: ["var(--font-euclid)"],
+      },
       colors: {
         yellow: {
           1: "#FDD869",
@@ -344,15 +348,6 @@ module.exports = {
     require("twglow"),
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");
-    },
-    function ({ addUtilities }) {
-      const newUtilities = {
-        ".text-countdown-big-shadow": {
-          color: "#FFC91A",
-          "text-shadow": "0 8px 0px #B2810A, 0 -8px 0em #FFD753",
-        },
-      };
-      addUtilities(newUtilities);
     },
   ],
 };

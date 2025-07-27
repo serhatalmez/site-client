@@ -3,8 +3,8 @@ export default function botToName(seat: number) {
     case 1:
       return "Caesar";
     case 2:
-      return "Doga";
+      return "Viktor";
     case 3:
-      return "Viksy";
+      return "shaN";
   }
 }

@@ -5,7 +5,6 @@ import { useShallow } from "zustand/react/shallow";
 import { BetComponent } from "@/app/spin/components/bet-input-component";
 import { Game } from "@/app/spin/components/game";
 import { Header } from "@/app/spin/components/header/header";
-import { useServerTime } from "@/features/app/hooks/useServerTime";
 import { useAppStore } from "@/features/app/store";
 import {
   type RouletteBet,
@@ -17,11 +16,11 @@ import {
 } from "@/features/spin/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
+import { getTimeOffset } from "@/utils/get-time-offset";
 
 function SpinClient() {
   useJoinRoom("roulette");
 
-  const getServerTime = useServerTime();
   const [history, setHistory] = useState<number[]>([]);
 
   const [round, setRound] = useState<RouletteRound>({
@@ -56,6 +55,7 @@ function SpinClient() {
       roundId,
       bets,
       timestamp,
+      createdAt,
       last10Rolls,
       wobble,
       isFinished,
@@ -64,9 +64,11 @@ function SpinClient() {
       serverSeed,
       eosBlockId,
     }: RouletteRoundResponse) => {
+      const offset = getTimeOffset(timestamp);
+
       setHistory(last10Rolls);
       setCounts(counts);
-      setStartingAt((timestamp + 15) * 1000);
+      setStartingAt(createdAt + 15 * 1000 - offset);
 
       setRound((prev) => ({
         ...prev,
@@ -78,9 +80,6 @@ function SpinClient() {
           publicSeed,
         },
       }));
-
-      const timeElapsed =
-        (getServerTime() || Date.now()) - (timestamp + 15) * 1000;
 
       if (isFinished) {
         setRound((prev) => ({
@@ -98,10 +97,10 @@ function SpinClient() {
                 ? RouletteStatesEnum.FINISHED
                 : RouletteStatesEnum.PREPARATION,
           }));
-        }, 7000 - timeElapsed);
+        }, 7000 - offset);
       }
     },
-    [getServerTime],
+    [],
   );
 
   const handlePushBet = (bet: RouletteBet) => {
@@ -118,8 +117,10 @@ function SpinClient() {
   };
 
   const handleUpdateRound = (update: RouletteRoundResponse) => {
+    const offset = getTimeOffset(update.timestamp);
+
     if (update.startingAt) {
-      setStartingAt(update.startingAt * 1000);
+      setStartingAt(update.startingAt * 1000 - offset);
 
       setRound((prev) => ({
         ...prev,
@@ -158,7 +159,7 @@ function SpinClient() {
               ? RouletteStatesEnum.FINISHED
               : RouletteStatesEnum.PREPARATION,
         }));
-      }, 6500);
+      }, 6500 - offset);
 
       return () => clearTimeout(spinTimeout);
     }

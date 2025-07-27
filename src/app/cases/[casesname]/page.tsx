@@ -170,7 +170,7 @@ const CasePage = () => {
     <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
       <CaseHeader caseData={caseData} />
       <div className="flex size-full flex-col items-stretch gap-4">
-        <CaseSpinner hideArrows={true}>
+        <CaseSpinner showArrows>
           <div
             key={`spinners-container-${caseAmount}`}
             className={cn("flex w-full h-full flex-row")}
