@@ -1,5 +1,6 @@
 import {
   BattleTeamColors,
+  BattleTieShadows,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 
@@ -31,5 +32,17 @@ export const getPlayerModeColor = (
   if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
     return seat < 2 ? BattleTeamColors[0] : BattleTeamColors[1];
   }
+
   return BattleTeamColors[seat];
+};
+
+export const getPlayerModeTieShadow = (
+  playerMode: EBattlePlayerMode,
+  seat: number,
+) => {
+  if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
+    return seat < 2 ? BattleTieShadows[0] : BattleTieShadows[1];
+  }
+
+  return BattleTieShadows[seat];
 };

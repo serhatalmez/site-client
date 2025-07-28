@@ -83,7 +83,7 @@ const Last100 = ({ counts, isLoading = false }: Last100Props) => {
 
   return (
     <div className="z-50 flex items-center gap-4 rounded-md">
-      <div className="text-sm font-semibold text-light-3">Last 100</div>
+      <div className="text-sm font-semibold text-light-2">Last 100</div>
 
       {Object.values(RouletteColorsEnum).map((color) => (
         <ColorCounter

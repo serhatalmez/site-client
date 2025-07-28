@@ -7,14 +7,14 @@ import { BattleStates } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
 
 interface DropsProps {
-  currentBattleState: BattleStates | null;
+  currentState: BattleStates | null;
   totalRounds: number;
   lastRoundId: number;
   drops: CaseSkinInterface[] | null;
 }
 
 const Drops: React.FC<DropsProps> = ({
-  currentBattleState,
+  currentState,
   totalRounds,
   lastRoundId,
   drops,
@@ -23,17 +23,16 @@ const Drops: React.FC<DropsProps> = ({
     return Array.from({ length: totalRounds }, (_, index) => {
       if (!drops) return undefined;
       const drop = drops?.[index];
-      const isFinished = currentBattleState === BattleStates.FINISHED;
+      const isFinished = currentState === BattleStates.FINISHED;
       const isPastRound =
-        currentBattleState === BattleStates.PLAYING &&
-        lastRoundId !== 0 &&
-        lastRoundId !== index;
+        currentState === BattleStates.PLAYING && lastRoundId !== index;
+
       const shouldShow = isFinished || isPastRound;
 
       if (!shouldShow || !drop?.color) return undefined;
       return drop;
     });
-  }, [drops]);
+  }, [currentState, drops, lastRoundId, totalRounds]);
 
   return (
     <div className="relative mt-0 grid h-fit w-full grid-cols-1 justify-between gap-3 overflow-hidden lg:grid-cols-2">

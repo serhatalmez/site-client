@@ -108,12 +108,12 @@ export const CreatorLeaderboard = () => {
             onTabChange={switchTab}
           />
         </div>
-        <div className="flex h-9 items-center gap-2 max-md:gap-2">
-          <div className="flex h-9 items-center gap-4 rounded-md border border-modal-b bg-dark-4 px-3 py-2 text-xs font-bold text-gray-extra-light max-md:w-full max-md:gap-1 max-md:text-xs">
-            <span className="">Total Value</span>
+        <div className="flex h-9 items-center gap-2 text-light-2 max-md:gap-2">
+          <div className="text-gray-4 flex h-9 items-center gap-4 rounded  bg-dark-1 px-3 py-2 text-xs font-bold max-md:w-full max-md:gap-1 max-md:text-xs">
+            <span className="text-light-2">Total Value</span>
 
-            <span className="flex items-center gap-2 text-yellow-2 max-md:gap-1">
-              <Coin className="size-5 max-md:size-3" />
+            <span className="flex items-center gap-1.5 text-yellow-2 max-md:gap-1">
+              <Coin className="size-4 max-md:size-3" />
               {commafy(totalPrize)}
             </span>
           </div>

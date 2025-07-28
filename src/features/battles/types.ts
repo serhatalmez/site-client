@@ -1,9 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { CASE_TAGS } from "@/components/case-tag-selector";
 import type { LevelInfo } from "@/constants/level";
 
 import type { EUserRoles } from "../user/types";
-import type { BattleStates, EBattleMode, EBattlePlayerMode } from "./constants";
+import type {
+  BattleStates,
+  CASE_TAGS,
+  EBattleMode,
+  EBattlePlayerMode,
+} from "./constants";
 
 interface RakeCaseInterface {
   id: string;
@@ -102,6 +106,7 @@ interface CaseBattleInterface {
   isFastSpin: boolean;
   createdAt: string;
   updatedAt: Date;
+  percentPaid: number;
   spin?: boolean;
 }
 
@@ -130,7 +135,10 @@ interface BattlesStore {
   isGoldenSpin: boolean;
   isFastSpin: boolean;
   isFunded: boolean;
+  isDiscounted: boolean;
   isCrazy: boolean;
+  discountPercentage?: number;
+  fundedPercentage?: number;
 }
 
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";

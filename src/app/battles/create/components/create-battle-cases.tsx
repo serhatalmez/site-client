@@ -61,9 +61,9 @@ export function CreateBattleCases() {
     <div className="flex w-full flex-col gap-4">
       <div className="font-medium text-light-2">Cases</div>
       <CaseSelector />
-      <div className="grid grid-cols-[repeat(auto-fill,_minmax(163px,_1fr))] gap-[10px] sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(141px,_1fr))]">
+      <div className="grid grid-cols-[repeat(auto-fill,_minmax(133px,_1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(141px,_1fr))]">
         <div
-          className="relative z-10 flex h-[219px] w-full cursor-pointer flex-col items-center justify-center rounded border border-transparent transition-all duration-300 hover:border-[#313643] sm:w-[150px] md:w-full"
+          className="relative z-10 flex min-h-[240px] w-full cursor-pointer flex-col items-center justify-center rounded border border-transparent transition-all duration-300 hover:border-[#313643] md:w-full"
           onClick={() => openModal("open")}
           style={{
             background: `radial-gradient(73% 54.75% at 4.67% 0%, #1E212C 0%, #181A22 100%)`,

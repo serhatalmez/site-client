@@ -1,12 +1,6 @@
 import { memo, useMemo } from "react";
 
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import {
   BattleModeColors,
   BattleModeIcons,
   EBattleMode,
@@ -16,14 +10,9 @@ import type {
   CaseBattleInterface,
   DetailedBattleUserInterface,
 } from "@/features/battles/types";
-import BattleCursed from "@/icons/battle_cursed.svg";
-import Bolt from "@/icons/bolt.svg";
-import Clover from "@/icons/clover.svg";
-import Logo from "@/icons/logo.svg";
-import TierLocked from "@/icons/tier_locked.svg";
-import Warning from "@/icons/warning.svg";
 import { cn } from "@/lib/utils";
 
+import BattleBadges from "./battle-badges";
 import BattleUser from "./battle-user";
 
 const BattleUsers = memo(
@@ -78,81 +67,10 @@ const BattleUsers = memo(
             </span>
           </div>
 
-          <div className="flex items-center   gap-1 md:gap-2">
-            {battle.isFastSpin && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                      <Bolt className="size-3.5 fill-yellow-2 text-yellow-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Fast Spin</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-
-            {battle.isPrivate && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
-                      <TierLocked className="size-3.5 text-red-1" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Private Battle</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.isCrazy && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
-                      <BattleCursed className="size-3.5 text-purple-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Cursed Mode</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.battleMode === EBattleMode.TERMINAL && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                      <Warning className="size-3.5 text-yellow-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Terminal Mode</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.battleMode === EBattleMode.JACKPOT && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
-                      <Clover className="size-3.5 text-green-1" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Jackpot Mode</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.isGoldenSpin && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                      <Logo className="size-3.5 text-yellow-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Gold Spin</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-          </div>
+          <BattleBadges
+            battle={battle}
+            className="flex items-center gap-1 md:gap-2"
+          />
         </div>
 
         {/* Players section */}

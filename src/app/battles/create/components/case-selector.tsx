@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { CASE_TAGS } from "@/components/case-tag-selector";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAppStore } from "@/features/app/store";
-import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
+import { BATTLES_QUERY_KEYS, TAG_OPTIONS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
@@ -32,11 +31,6 @@ import Search from "@/icons/search.svg";
 
 import { CreationCase } from "./creation-case";
 import filterCases from "./filter-cases";
-
-const TAG_OPTIONS = {
-  ALL_TAGS: { label: "Any Risk", value: "", selectClassName: "" },
-  ...CASE_TAGS,
-};
 
 const SORT_OPTIONS = [
   {
@@ -156,8 +150,8 @@ const CaseSelector = () => {
       className="flex w-full items-center gap-6 rounded border-[#313643] bg-dark-1 p-6 sm:w-fit"
       titleIcon={<PlusFilled className="size-5" />}
     >
-      <div className="flex size-full flex-col items-center gap-2">
-        <div className="flex w-full flex-col gap-4">
+      <div className="flex size-full flex-col items-center gap-3">
+        <div className="flex w-full flex-col gap-3">
           <div className="flex w-full flex-col gap-4">
             <div className="flex w-full flex-col gap-2 md:w-full">
               <Input
@@ -235,9 +229,8 @@ const CaseSelector = () => {
         </div>
         <div className="w-full flex-1 overflow-y-scroll rounded bg-dark-2 p-2">
           <div
-            className="grid grid-cols-2 gap-[10px] overflow-hidden  overflow-y-scroll sm:h-[424px] 
-           sm:w-[641px] 
-          sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(141px,_1fr))]"
+            className="grid grid-cols-2 gap-3 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[640px] 
+          sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))]"
           >
             {filteredCases.map((battleCase) => (
               <CreationCase key={battleCase.id} content={battleCase} />
@@ -245,7 +238,7 @@ const CaseSelector = () => {
           </div>
         </div>
         <div className="bg-0 z-30 flex w-full flex-col gap-0 sm:flex-row md:justify-between">
-          <div className="mb-2 flex  w-full justify-start gap-8">
+          <div className="flex w-full  justify-center gap-8 max-sm:mb-2">
             <div className="flex w-full gap-4  xl:gap-8">
               <div className="flex items-center gap-2.5">
                 <span className="text-sm text-[#707689]">Rounds</span>
@@ -261,7 +254,7 @@ const CaseSelector = () => {
             </div>
           </div>
 
-          <div className="mt-2 flex h-12 w-auto items-center gap-2 sm:h-12">
+          <div className="flex h-12 w-auto items-center gap-2 max-sm:mt-2 sm:h-12">
             <Button
               variant="secondary"
               onClick={resetFilters}

@@ -14,7 +14,8 @@ import { Input } from "./ui/input";
 
 interface BetInputProps {
   type: string;
-  onlyClear?: boolean;
+  showClear?: boolean;
+  noExtraButtons?: boolean;
   maxAmount?: number;
   minAmount?: number;
   betAmount: number;
@@ -26,6 +27,8 @@ interface BetInputProps {
 
 const BetInput = ({
   type,
+  showClear = false,
+  noExtraButtons = false,
   maxAmount = 1000,
   minAmount = 0.01,
   betAmount,
@@ -52,9 +55,13 @@ const BetInput = ({
     const amount = parseFloat(value);
     if (amount > maxAmount) {
       setAmount(maxAmount);
-    } else {
-      setAmount(amount);
+      return;
     }
+    if (amount < minAmount) {
+      setAmount(minAmount);
+      return;
+    }
+    setAmount(amount);
   };
 
   const setAmount = (amount: number) => {
@@ -96,31 +103,41 @@ const BetInput = ({
       </div>
 
       <div className="flex items-center gap-2 max-md:pr-px">
-        {type && type !== "mines" && (
-          <div className="flex gap-2 max-md:hidden">
-            <Button variant="ghost" className="h-9 px-2" onClick={clear}>
+        <div className="flex gap-2 max-md:hidden">
+          {showClear && (
+            <Button
+              variant="ghost"
+              className="h-9 px-2"
+              onClick={clear}
+              disabled={disabled}
+            >
               <span>CLEAR</span>
             </Button>
+          )}
 
-            {[0.1, 0.5, 1, 5, 10].map((amount) => (
-              <Button
-                className="h-9 w-12"
-                key={amount.toString()}
-                variant="ghost"
-                onClick={() => {
-                  handleButtonPressSound();
-                  setAmount(
-                    (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
-                      100,
-                  );
-                }}
-                disabled={disabled}
-              >
-                <span>+{amount}</span>
-              </Button>
-            ))}
-          </div>
-        )}
+          {!noExtraButtons && (
+            <>
+              {[0.1, 0.5, 1, 5, 10].map((amount) => (
+                <Button
+                  className="h-9 w-12"
+                  key={amount.toString()}
+                  variant="ghost"
+                  onClick={() => {
+                    handleButtonPressSound();
+                    setAmount(
+                      (parseFloat((betAmount * 100).toFixed(2)) +
+                        amount * 100) /
+                        100,
+                    );
+                  }}
+                  disabled={disabled}
+                >
+                  <span>+{amount}</span>
+                </Button>
+              ))}
+            </>
+          )}
+        </div>
 
         <Button
           variant="ghost"
@@ -138,6 +155,15 @@ const BetInput = ({
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
             handleButtonPressSound();
+            if (betAmount <= 0) return;
+            if (betAmount * 2 > maxAmount) {
+              setAmount(maxAmount);
+              return;
+            }
+            if (betAmount * 2 > balance) {
+              setAmount(balance);
+              return;
+            }
             setAmount(betAmount * 2);
           }}
           disabled={disabled}

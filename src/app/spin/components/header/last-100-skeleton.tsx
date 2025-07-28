@@ -14,7 +14,7 @@ ColorCounterSkeleton.displayName = "ColorCounterSkeleton";
 export const Last100Skeleton = memo(() => {
   return (
     <div className="z-50 flex items-center gap-4 rounded-md">
-      <div className="text-sm font-semibold text-light-3">Last 100</div>
+      <div className="text-sm font-semibold text-light-2">Last 100</div>
 
       {Array.from({ length: 4 }, (_, index) => (
         <ColorCounterSkeleton key={`counter-skeleton-${index}`} />

@@ -69,12 +69,17 @@ const getBattleWithId = async (id: string) => {
   }
 };
 
-const openSoloCase = async (
-  caseId: number,
-  amount: number,
-  isGolden: boolean,
-  isFastSpin: boolean,
-) => {
+const openSoloCase = async ({
+  caseId,
+  amount,
+  isGolden,
+  isFastSpin,
+}: {
+  caseId: number;
+  amount: number;
+  isGolden: boolean;
+  isFastSpin: boolean;
+}) => {
   return (
     await api.post<APIResponse<OpenCaseResponse>>(`/case/open`, {
       caseId,
@@ -103,6 +108,9 @@ const createBattle = async ({
   isFunded,
   isFastSpin,
   isCrazy,
+  isDiscounted,
+  discountPercentage,
+  fundedPercentage,
 }: {
   cases: CreateBattleCaseInterface[];
   playerMode: EBattlePlayerMode;
@@ -112,6 +120,9 @@ const createBattle = async ({
   isFunded: boolean;
   isFastSpin: boolean;
   isCrazy: boolean;
+  isDiscounted: boolean;
+  discountPercentage: number;
+  fundedPercentage: number;
 }) => {
   if (mode === EBattleMode.TEAM) {
     mode = EBattleMode.NORMAL;
@@ -132,6 +143,7 @@ const createBattle = async ({
         isPrivate,
         isFastSpin,
         isCrazy,
+        percentPaid: 1,
       })
     ).data;
   } else {
@@ -150,6 +162,7 @@ const createBattle = async ({
         isPrivate,
         isFastSpin,
         isCrazy,
+        percentPaid: isDiscounted ? discountPercentage : 1,
       })
     ).data;
   }

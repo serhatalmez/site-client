@@ -68,12 +68,12 @@ const WelcomeBanner = () => {
   const nextXP = me ? me.nextTier.XP.toLocaleString("en") : 6969;
 
   return (
-    <div className="relative flex h-32 w-full rounded border border-white/10 bg-gray-light-1 max-md:h-auto">
+    <div className="relative flex h-32 w-full rounded border border-white/10 bg-dark-1 max-md:h-auto">
       {/* Glow */}
       <div className="absolute z-10 grid size-full grid-cols-3 overflow-hidden">
         <div className="ml-16 size-16 bg-white blur-3xl"></div>
-        <div className="-mb-24 size-32 self-end justify-self-center bg-gold-light-1 blur-3xl max-md:hidden"></div>
-        <div className="-mb-24 ml-16 size-32 self-end justify-self-center bg-deposit-green blur-3xl max-md:-mr-24 max-md:ml-auto"></div>
+        <div className="-mb-24 size-32 self-end justify-self-center text-yellow-2 blur-3xl max-md:hidden"></div>
+        <div className="-mb-24 ml-16 size-32 self-end justify-self-center bg-green-2 blur-3xl max-md:-mr-24 max-md:ml-auto"></div>
       </div>
 
       {/* Content */}
@@ -99,7 +99,7 @@ const WelcomeBanner = () => {
               draggable={false}
               className="h-9 w-8 place-self-center"
             />
-            <div className="flex h-2 w-full place-self-center rounded-full bg-gray-dark-1">
+            <div className="flex h-2 w-full place-self-center rounded-full bg-dark-2  ">
               <div
                 className="h-full rounded-full bg-yellow-2 shadow-gold-glow"
                 style={{ width: xpProgress }}

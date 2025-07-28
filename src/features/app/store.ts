@@ -37,16 +37,9 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       onlines: {
         chat: 0,
       },
-      serverTime: {
-        serverTime: 0,
-        lastServerTimeRequest: 0,
-      },
+      time_offset: 0,
       region: "",
       debug: false,
-      getServerTime: (): number => {
-        return (get().serverTime.serverTime +
-          (Date.now() - get().serverTime.lastServerTimeRequest)) as number;
-      },
       setOnlines: ({ chat }: AppStore["onlines"]) => {
         set({ onlines: { chat } });
       },

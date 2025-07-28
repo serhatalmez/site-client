@@ -83,31 +83,35 @@ export const ItemName: React.FC<ItemNameProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center size-auto",
-        breakLine ? "flex-col space-y-[2px]" : "flex-row items-center",
+        "flex items-center size-auto gap-2 relative",
+        breakLine ? "flex-col" : "flex-row items-center",
         spinItem && "flex-col justify-center",
         className,
       )}
     >
       {displayWearContainer && (
-        <div className="flex max-w-48 flex-row gap-1 truncate text-xs leading-none">
+        <div className="flex max-w-48 flex-row gap-1 truncate text-xs font-medium text-white">
           {components.isStatTrak && (
-            <div className="font-xs font-semibold text-[#CF6A32]">ST</div>
+            <div className="font-xs font-medium text-[#CF6A32]">ST</div>
           )}
 
           {components.isSouvenir && (
-            <div className="font-xs font-semibold text-gold-light-1">SV</div>
+            <div className="font-xs font-medium text-gold-light-1">SV</div>
           )}
 
-          <div className={cn("font-xs text-foreground")}>
+          <div className={"font-xs font-medium text-foreground"}>
             {components.weaponName}
           </div>
         </div>
       )}
 
-      <div className={cn("text-xs text-center text-white -mt-1")}>
+      <span
+        className={
+          "w-full truncate px-2 text-center text-xs font-bold text-white"
+        }
+      >
         {components.skinName}
-      </div>
+      </span>
     </div>
   );
 };

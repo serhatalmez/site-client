@@ -31,6 +31,8 @@ const SOUND_KEYS = {
 
   MINES_TILE_REVEAL: "MINES_TILE_REVEAL",
   MINES_POSTGAME_BUST: "MINES_POSTGAME_BUST",
+
+  UPGRADER_SPIN: "UPGRADER_SPIN",
 } as const;
 
 const SOUND_PATHS = {
@@ -40,7 +42,6 @@ const SOUND_PATHS = {
   [SOUND_KEYS.GOLD_BAG]: "/sound/gold-bag.ogg",
   [SOUND_KEYS.GOLD_SPIN]: "/sound/battle/gold-spin-new-reverb.ogg",
   [SOUND_KEYS.RACE_COUNTDOWN]: "/sound/race-countdown2.ogg",
-
   [SOUND_KEYS.BATTLES_CLICK]: "/sound/battle/new-new-tick.ogg",
 
   [SOUND_KEYS.PLAYER_JOIN]: "/sound/battle/player-join.ogg",
@@ -68,6 +69,7 @@ const SOUND_PATHS = {
   [SOUND_KEYS.MINES_TILE_REVEAL]: "/sound/mines/stake-gem0.mp3",
 
   [SOUND_KEYS.MINES_POSTGAME_BUST]: "/sound/mines/stake-mine.mp3",
+  [SOUND_KEYS.UPGRADER_SPIN]: "/sound/upgrader-spin.mp3",
 } as const;
 
 export type SoundKey = keyof typeof SOUND_KEYS;

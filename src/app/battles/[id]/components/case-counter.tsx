@@ -1,25 +1,31 @@
-import type { BattleStates } from "@/features/battles/constants";
+import { useMemo } from "react";
+
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { cn } from "@/lib/utils";
 
-interface ECaseCounterProps {
+interface CaseCounterProps {
   totalRounds: number | null;
-  currentBattleState: BattleStates;
   currentRound: number;
   className?: string;
 }
 
-const CaseCounter: React.FC<ECaseCounterProps> = ({
+const CaseCounter: React.FC<CaseCounterProps> = ({
   totalRounds,
-  currentBattleState,
   currentRound,
   className,
 }) => {
-  if (totalRounds === null) return null;
+  const { isMobile } = useDeviceSize();
 
-  const windowSize = 7;
+  const windowSize = useMemo(() => {
+    if (isMobile) return 3;
+    return 5;
+  }, [isMobile]);
+
   const halfWindow = Math.floor(windowSize / 2);
   let start = Math.max(0, currentRound - halfWindow);
   let end = start + windowSize;
+
+  if (totalRounds === null) return null;
 
   if (end > totalRounds) {
     end = totalRounds;
@@ -33,27 +39,27 @@ const CaseCounter: React.FC<ECaseCounterProps> = ({
 
   return (
     <div
-      className={cn("relative mx-auto w-[333px] overflow-hidden", className)}
+      className={cn(
+        "relative justify-center flex w-full overflow-hidden pointer-events-none",
+        className,
+      )}
     >
-      <div
-        className="flex items-center transition-all duration-300 ease-in-out"
-        style={{
-          transform: `translateX(calc(150px - ${(currentRound - start + 0.5) * 32}px))`,
-        }}
-      >
-        {visibleRounds.map((index) => (
+      <div className="flex items-center transition-all duration-300 ease-in-out">
+        {visibleRounds.map((index, realIndex) => (
           <div className="flex items-center" key={index}>
             <div
-              className={cn("h-px w-3 bg-dark-1", index === start && "hidden")}
+              className={cn("h-0.5 w-3 bg-dark-1", index === start && "hidden")}
             ></div>
             <div
               key={"case-count-" + index}
               className={cn(
-                "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
-                index === currentRound && "bg-light-3 text-light-1",
+                "bg-dark-1 text-light-4 size-[30px] rounded flex items-center justify-center text-xs font-bold",
+                index === currentRound && "bg-light-4 text-light-1",
               )}
             >
-              {index + 1}
+              {realIndex === visibleRounds.length - 1 && end !== totalRounds
+                ? `+${totalRounds - end}`
+                : index + 1}
             </div>
           </div>
         ))}
