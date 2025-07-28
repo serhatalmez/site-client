@@ -60,6 +60,7 @@ enum EBattlePlayerMode {
   "ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE",
   "ONE_V_ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE_V_ONE",
   "TWO_V_TWO" = "TWO_V_TWO",
+  "THREE_V_THREE" = "THREE_V_THREE",
 }
 
 enum BattleStates {
@@ -80,65 +81,12 @@ enum EBattleMode {
   CRAZY = "CRAZY",
 }
 
-const BattlePlayerIsOnTop: Record<
-  EBattlePlayerMode,
-  Record<number, boolean>
-> = {
-  [EBattlePlayerMode.ONE_V_ONE]: {
-    0: true,
-    1: true,
-  },
-  [EBattlePlayerMode.TWO_V_TWO]: {
-    0: true,
-    1: false,
-    2: true,
-    3: false,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {
-    0: true,
-    1: true,
-    2: false,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: {
-    0: true,
-    1: false,
-    2: true,
-    3: false,
-  },
-};
-
-const BattlePlayerIsOnRight: Record<
-  EBattlePlayerMode,
-  Record<number, boolean>
-> = {
-  [EBattlePlayerMode.ONE_V_ONE]: {
-    0: false,
-    1: true,
-  },
-  [EBattlePlayerMode.TWO_V_TWO]: {
-    0: false,
-    1: false,
-    2: true,
-    3: true,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {
-    0: false,
-    1: true,
-    2: false,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: {
-    0: false,
-    1: false,
-    2: true,
-    3: true,
-  },
-};
-
 const BattleSlots = {
   [EBattlePlayerMode.ONE_V_ONE]: 2,
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
   [EBattlePlayerMode.TWO_V_TWO]: 4,
+  [EBattlePlayerMode.THREE_V_THREE]: 6,
 };
 
 const BattlePlayerModeTexts = {
@@ -146,6 +94,7 @@ const BattlePlayerModeTexts = {
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "3 Way",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "4 Way",
   [EBattlePlayerMode.TWO_V_TWO]: "2v2",
+  [EBattlePlayerMode.THREE_V_THREE]: "3v3",
 };
 
 const BattleModeTexts = {
@@ -275,6 +224,10 @@ export const BATTLE_GAMEMODES = [
         label: "2v2",
         value: EBattlePlayerMode.TWO_V_TWO,
       },
+      {
+        label: "3v3",
+        value: EBattlePlayerMode.THREE_V_THREE,
+      },
     ],
   },
 ];
@@ -360,8 +313,6 @@ export {
   BattleModeColors,
   BattleModeIcons,
   BattleModeTexts,
-  BattlePlayerIsOnRight,
-  BattlePlayerIsOnTop,
   BattlePlayerModeTexts,
   BattleSlots,
   BattleStates,

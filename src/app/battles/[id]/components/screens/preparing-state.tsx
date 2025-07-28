@@ -103,24 +103,25 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               <Button
                 variant="ghost"
                 size="hug-sm"
+                className="!font-medium"
                 onClick={handleCancelBattle}
               >
                 Cancel Battle
               </Button>
             )}
 
-            <div className="flex size-12 items-center justify-center overflow-hidden rounded-lg border border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)] md:size-[72px]">
-              <Image
-                src={
-                  user.avatar
-                    ? user.avatar
-                    : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
-                }
-                alt="user avatar"
-                width={72}
-                height={72}
-              />
-            </div>
+            <Image
+              src={
+                user.avatar
+                  ? user.avatar
+                  : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
+              }
+              loading="eager"
+              alt="user avatar"
+              className="size-12 rounded-2xl border-2 border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)] md:size-[72px]"
+              width={72}
+              height={72}
+            />
 
             <div className="text-balance text-center font-bold text-white max-md:text-xs md:text-base">
               {formatName(user.seat, user.id, user.username)}

@@ -11,6 +11,7 @@ export const commafy = (value: number | string | undefined | null): string => {
   }
   return "0,00";
 };
+
 export const commafyNoDecimal = (value: number | undefined): string => {
   if (value !== undefined) {
     const newValue = value

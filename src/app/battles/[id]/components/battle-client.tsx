@@ -526,6 +526,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
           </div>
         ))}
       </CaseSpinner>
+
       {/* player stats */}
       <div
         className={cn(
@@ -548,15 +549,12 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       {/* drops */}
       <div
         className={cn(
-          "px-1.5 grid md:gap-3 w-full h-full gap-1",
+          "px-1.5 grid md:gap-3 w-full h-full gap-1 overflow-y-auto max-h-[450px]",
           DROP_COLUMNS[battle.userMode],
         )}
       >
         {usersWithSlots.map((user) => (
-          <div
-            key={`drops-${user.id}`}
-            className="relative mt-0 grid w-full grid-cols-1 justify-between gap-3 overflow-hidden"
-          >
+          <div key={`drops-${user.id}`} className="w-full">
             <Drops
               key={`player-${user.seat}}-${user.id}`}
               drops={filledDrops[user.seat]}

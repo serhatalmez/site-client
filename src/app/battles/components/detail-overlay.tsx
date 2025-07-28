@@ -28,7 +28,7 @@ function DetailOverlay({
       )}
     >
       <div className="flex w-full flex-col">
-        <div className=" font-semibold text-light-2">{itemData.caseName}</div>
+        <div className="font-semibold text-light-2">{itemData.caseName}</div>
 
         <div className="mb-[-2px] text-[8px] text-light-3">{grade?.trim()}</div>
         <div

@@ -40,78 +40,81 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   const isUserEmpty = useMemo(() => user.isEmpty === true, [user]);
   const isBot = useMemo(() => user.isBot === true, [user]);
 
-  if (isUserEmpty) {
-    return (
-      <div className="flex size-full items-center rounded bg-dark-1 px-0 pb-0 pt-2 md:p-2">
-        <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded md:h-8 md:flex-row">
+  return (
+    <div
+      className={cn(
+        cn(
+          "flex size-full flex-col items-center gap-3 rounded border border-light-5 bg-dark-1 max-md:pb-0 max-md:justify-between md:flex-row md:justify-start md:px-3 py-2",
+          isUserEmpty && "max-md:justify-start",
+        ),
+      )}
+    >
+      {isUserEmpty ? (
+        <>
           <Image
             src={`https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`}
             alt="Avatar"
-            className={cn("h-8 w-8 rounded border-[1px] border-light-5  ")}
+            className={cn("h-8 w-8 rounded border-1 border-light-5  ")}
             width={32}
             height={32}
           />
           <div
-            className={cn(
-              "justify-center md:justify-start flex text-foreground overflow-hidden text-ellipsis font-small text-sm md:font-medium md:text-md w-full text-center",
-            )}
+            className={
+              "w-full text-ellipsis text-sm font-medium text-light-3 max-md:text-center"
+            }
           >
             Waiting for player...
           </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex size-full items-center rounded  bg-dark-1 px-0 pb-0 pt-2 md:p-2 ">
-      <div className="flex h-32 w-full flex-col items-center gap-3 rounded max-md:justify-between md:h-8 md:flex-row md:justify-start">
-        <Image
-          src={
-            user.avatar ||
-            `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
-          }
-          alt="Avatar"
-          className={cn(
-            "size-full h-8 w-8 rounded border",
-            user && playerModeToColor,
-          )}
-          width={32}
-          height={32}
-        />
-
-        <div className="flex w-full flex-col items-center gap-1.5 truncate md:flex-row">
-          <LevelArea
-            level={XpToLevel(user.xp || 0)}
-            rank={isBot ? "Gladiator" : user.currentLevel.Tier}
-            role={isBot ? "BOT" : user.role}
-            useRank
-            size={"sm"}
-            className="w-10"
-          />
-
-          <span
-            className={
-              "w-full truncate text-ellipsis text-xs font-medium text-white max-md:px-2 max-md:text-center md:justify-start md:text-sm"
+        </>
+      ) : (
+        <>
+          <Image
+            src={
+              user.avatar ||
+              `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
             }
-          >
-            {isBot ? botToName(seat) : user.username}
-          </span>
-        </div>
-
-        <div
-          className={cn(
-            "inline-flex items-center gap-1.5 leading-none px-1.5 py-1 md:rounded max-md:w-[100%] max-md:py-2 justify-center rounded-b",
-            priceColor,
-          )}
-        >
-          <AnimatedNumber
-            value={amount.amount}
-            showCoins={amount.type === "coins"}
+            alt="Avatar"
+            className={cn(
+              "size-full h-8 w-8 rounded-lg",
+              user && playerModeToColor,
+            )}
+            width={32}
+            height={32}
           />
-          {amount.type === "percentage" && <p className="text-xs ">%</p>}
-        </div>
-      </div>
+
+          <div className="flex w-full flex-col items-center gap-1.5 truncate md:flex-row">
+            <LevelArea
+              level={XpToLevel(user.xp || 0)}
+              rank={isBot ? "Gladiator" : user.currentLevel.Tier}
+              role={isBot ? "BOT" : user.role}
+              useRank
+              size={"sm"}
+              className="w-10"
+            />
+
+            <span
+              className={
+                "w-full truncate text-ellipsis text-xs font-medium text-white max-md:px-2 max-md:text-center md:justify-start md:text-sm"
+              }
+            >
+              {isBot ? botToName(seat) : user.username}
+            </span>
+          </div>
+
+          <div
+            className={cn(
+              "inline-flex items-center gap-1.5 leading-none px-1.5 py-1 md:rounded max-md:w-[100%] max-md:py-2 justify-center rounded-b",
+              priceColor,
+            )}
+          >
+            <AnimatedNumber
+              value={amount.amount}
+              showCoins={amount.type === "coins"}
+            />
+            {amount.type === "percentage" && <p className="text-xs ">%</p>}
+          </div>
+        </>
+      )}
     </div>
   );
 };
