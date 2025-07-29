@@ -13,7 +13,7 @@ function FAQClient() {
     <div className="main-padding w-full">
       <div className="mb-6 flex items-center gap-3 text-white">
         <span className="text-2xl font-bold">
-          <Trans>Frequently Asked Questions</Trans>
+          <Trans id="faq.title.1">Frequently Asked Questions</Trans>
         </span>
       </div>
 

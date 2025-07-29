@@ -48,13 +48,16 @@ function Footer() {
                 <LogoArea footer />
               </div>
               <div className="text-sm">
-                <Trans>
+                <Trans id="footer.description.1">
                   The Most Innovative And Rewarding Online Skins Platform
                 </Trans>
               </div>
               <div className="text-sm">
-                CSGOLD <Trans>is owned and operated by </Trans>Opuline LTD
-                located at Kalymnou 1, 6037, Larnaca, Cyprus.
+                CSGOLD{" "}
+                <Trans id="footer.description.2">
+                  is owned and operated by{" "}
+                </Trans>
+                Opuline LTD located at Kalymnou 1, 6037, Larnaca, Cyprus.
               </div>
               <div className="flex items-center justify-between gap-6 lg:justify-normal">
                 {Providers.map((provider) => (
@@ -77,7 +80,7 @@ function Footer() {
                 <span className="font-bold" onDoubleClick={handleLogoClick}>
                   CSGOLD
                 </span>{" "}
-                | <Trans>All rights reserved.</Trans>
+                | <Trans id="footer.description.3">All rights reserved.</Trans>
               </span>
             </div>
           </div>
@@ -100,7 +103,7 @@ function Footer() {
             </div>
             <div className="flex w-[120px] flex-col gap-2">
               <div className="font-medium text-white">
-                <Trans>Community</Trans>
+                <Trans id="footer.community.title">Community</Trans>
               </div>
               <div className="flex flex-col gap-1 text-sm text-foreground">
                 {Community.map((link) => (

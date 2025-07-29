@@ -238,7 +238,7 @@ const Game = ({
           >
             <p className="z-50 -mt-2 flex items-center justify-center text-xs font-semibold text-light-2">
               <span>
-                <Trans>ROLLING IN</Trans>
+                <Trans id="spin.timer">ROLLING IN</Trans>
               </span>
             </p>
             <p className="z-50 flex items-center justify-center text-2xl font-bold tabular-nums text-white">

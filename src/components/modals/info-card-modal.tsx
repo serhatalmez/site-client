@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
-import { GameInfoCards } from "@/constants/info-cards";
+import { getGameInfoCards } from "@/constants/info-cards";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
@@ -42,7 +42,9 @@ const InfoCardModal = () => {
   useEffect(() => {
     if (data) {
       if (data.type) {
-        setGameInfo(GameInfoCards[data.type as keyof typeof GameInfoCards]);
+        setGameInfo(
+          getGameInfoCards[data.type as keyof typeof getGameInfoCards],
+        );
       }
     }
   }, [data]);

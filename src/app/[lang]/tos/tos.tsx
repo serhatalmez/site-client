@@ -34,7 +34,7 @@ export default function TOSClient() {
     <div className="main-padding w-full">
       <div className="mb-6 flex items-center gap-3 text-white">
         <span className="text-2xl font-bold">
-          <Trans>Terms of Service</Trans>
+          <Trans id="tos.title.1">Terms of Service</Trans>
         </span>
       </div>
 
@@ -74,7 +74,7 @@ export default function TOSClient() {
         ))}
       </div>
       <p className="mt-6 text-sm text-foreground">
-        <Trans>
+        <Trans id="tos.description.1">
           Using CSGOLD as a trading platform may result in your account being
           locked.
         </Trans>

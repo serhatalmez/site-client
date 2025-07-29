@@ -16,7 +16,7 @@ export const Last100Skeleton = memo(() => {
   return (
     <div className="z-50 flex items-center gap-4 rounded-md">
       <div className="text-sm font-semibold text-light-3">
-        <Trans>Last 100</Trans>
+        <Trans id="spin.skeleton.history.last100">Last 100</Trans>
       </div>
 
       {Array.from({ length: 4 }, (_, index) => (

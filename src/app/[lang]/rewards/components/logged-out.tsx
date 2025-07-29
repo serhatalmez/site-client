@@ -134,7 +134,7 @@ const RewardsLoggedOut = () => {
             <div className="flex items-center gap-2 text-xl font-semibold">
               <Rank className="mt-1 text-yellow-2" />
               <div>
-                <Trans>Ranking System</Trans>
+                <Trans id="rewards.ranks.title.1">Ranking System</Trans>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ const RewardsLoggedOut = () => {
           <div className="flex items-center gap-2 text-xl font-semibold">
             <Advantages className="mt-1 text-yellow-2" />
             <div>
-              <Trans>The Advantages</Trans>
+              <Trans id="rewards.ranks.title.2">The Advantages</Trans>
             </div>
           </div>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
@@ -183,11 +183,13 @@ const RewardsLoggedOut = () => {
                 <div className="flex items-center gap-3">
                   <RewardsHere className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">
-                    <Trans>Always Here For You</Trans>
+                    <Trans id="rewards.ranks.title.3">
+                      Always Here For You
+                    </Trans>
                   </div>
                 </div>
                 <div className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="rewards.ranks.description.1">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
                     everything you need for a seamless experience.
@@ -200,11 +202,13 @@ const RewardsLoggedOut = () => {
                 <div className="flex items-center gap-3">
                   <RewardsMedal className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">
-                    <Trans>Personal Concierge Service</Trans>
+                    <Trans id="rewards.ranks.title.4">
+                      Personal Concierge Service
+                    </Trans>
                   </div>
                 </div>
                 <div className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="rewards.ranks.description.2">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
                     everything you need for a seamless experience.
@@ -217,11 +221,13 @@ const RewardsLoggedOut = () => {
                 <div className="flex items-center gap-3">
                   <RewardsSparks className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">
-                    <Trans>Hassle-Free Benefits</Trans>
+                    <Trans id="rewards.ranks.title.5">
+                      Hassle-Free Benefits
+                    </Trans>
                   </div>
                 </div>
                 <div className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="rewards.ranks.description.3">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
                     everything you need for a seamless experience.
@@ -234,11 +240,11 @@ const RewardsLoggedOut = () => {
                 <div className="flex items-center gap-3">
                   <RewardsBonuses className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">
-                    <Trans>Bonuses</Trans>
+                    <Trans id="rewards.ranks.title.6">Bonuses</Trans>
                   </div>
                 </div>
                 <div className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="rewards.ranks.description.4">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
                     everything you need for a seamless experience.

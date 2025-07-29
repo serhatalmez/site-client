@@ -209,7 +209,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <div className="relative z-10 flex items-center gap-1.5 text-lg font-medium text-white">
           <CsgoldVector className="size-5 text-yellow-2" />
           <span>
-            <Trans>House Games</Trans>
+            <Trans id="landing.title.1">House Games</Trans>
           </span>
         </div>
         {isMobile ? (

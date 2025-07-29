@@ -32,7 +32,7 @@ const WelcomeBanner = () => {
           />
           <div className="flex flex-col gap-1">
             <span className="text-sm text-yellow-2">
-              <Trans>Welcome back,</Trans>
+              <Trans id="landing.user.section.tittle.1">Welcome back,</Trans>
             </span>
             <div className="flex items-center gap-2 text-balance font-bold text-white">
               <span>{me.username}</span>
@@ -53,14 +53,14 @@ const WelcomeBanner = () => {
       <div className="flex w-full items-center gap-3 max-md:justify-between">
         <div className="flex flex-col gap-1">
           <span className="font-bold text-white">
-            <Trans>Sign Up / Login</Trans>
+            <Trans id="landing.auth.options">Sign Up / Login</Trans>
           </span>
           <span className="text-sm text-yellow-2">
-            <Trans>& start farming rewards</Trans>
+            <Trans id="landing.auth.start"> & start farming rewards</Trans>
           </span>
         </div>
         <Button size="md" onClick={() => ssoModal.openModal()}>
-          <Trans>Login</Trans>
+          <Trans id="landing.auth.login">Login</Trans>
         </Button>
       </div>
     );
@@ -158,7 +158,7 @@ const WelcomeBanner = () => {
           >
             <Rewards />
             <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0 ">
-              <Trans>Rewards</Trans>
+              <Trans id="landing.rewards">Rewards</Trans>
             </span>
           </Button>
         </div>

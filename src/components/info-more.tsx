@@ -28,17 +28,19 @@ const CSGoldDesc = () => {
         <div className="grid grid-cols-2 gap-6 p-6">
           <div>
             <p className="mb-4 text-xl font-bold text-white-b">
-              <Trans>CSGold: Your Ultimate Skin Gaming Platform</Trans>
+              <Trans id="infoMore.title.1">
+                CSGold: Your Ultimate Skin Gaming Platform
+              </Trans>
             </p>
             <p className="mb-4 text-base font-bold text-white-b">
-              <Trans>Gamemodes Overview</Trans>
+              <Trans id="infoMore.title.2">Gamemodes Overview</Trans>
             </p>
 
             <div className="space-y-3">
               <div>
                 <p className="text-sm font-bold text-foreground">Spin</p>
                 <p className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="infoMore.gameMode.spin">
                     A luck-based game. Play on outcomes like Black, Gold, White,
                     and Inferno! Come see if fortune favors you.
                   </Trans>
@@ -48,7 +50,7 @@ const CSGoldDesc = () => {
               <div>
                 <p className="text-sm font-bold text-foreground">Cases</p>
                 <p className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="infoMore.gameMode.cases">
                     Open virtual cases to receive exclusive CS:GO skins. Each
                     case holds the potential for rare and valuable items, making
                     every opening a thrill.
@@ -59,7 +61,7 @@ const CSGoldDesc = () => {
               <div>
                 <p className="text-sm font-bold text-foreground">Battles</p>
                 <p className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="infoMore.gameMode.battles">
                     Engage in competitive case battles where 2-4 players
                     compete, and the winner takes all the items. It&apos;s a
                     high-stakes PvP mode that adds an extra layer of excitement.
@@ -69,10 +71,10 @@ const CSGoldDesc = () => {
 
               <div>
                 <p className="text-base font-bold text-white-b">
-                  <Trans>Affiliate Program</Trans>
+                  <Trans id="infoMore.title.3">Affiliate Program</Trans>
                 </p>
                 <p className="text-sm text-foreground">
-                  <Trans>
+                  <Trans id="infoMore.description.1">
                     Want to earn while you play? Our affiliate program lets you
                     do just that! By referring friends to CSGold, you can earn
                     commissions based on their activity. They will also receive
@@ -80,7 +82,7 @@ const CSGoldDesc = () => {
                   </Trans>
                 </p>
                 <p className="mt-3 text-sm text-foreground">
-                  <Trans>
+                  <Trans id="infoMore.description.2">
                     Sign up at csgold.bet to create your unique referral code
                     and track your progress through the affiliate dashboard.
                     You&apos;ll earn commissions starting at 5% as a Rookie with
@@ -97,10 +99,10 @@ const CSGoldDesc = () => {
           <div>
             <div>
               <p className="mb-3 text-base font-bold text-white-b">
-                <Trans>Rewards System</Trans>
+                <Trans id="infoMore.title.4">Rewards System</Trans>
               </p>
               <p className="text-sm text-foreground">
-                <Trans>
+                <Trans id="infoMore.description.3">
                   At CSGold, we believe in rewarding our users for their loyalty
                   and engagement. Our rewards program is structured around ranks
                   based on XP, or experience points, with each rank offering
@@ -108,7 +110,7 @@ const CSGoldDesc = () => {
                 </Trans>
               </p>
               <p className="mt-4 text-sm text-foreground">
-                <Trans>
+                <Trans id="infoMore.description.4">
                   As a new user, you start at the Gladiator rank with 0 XP,
                   gaining access to an exclusive Gladiator Case and 15% rakeback
                   case right away. As you earn more XP, you&apos;ll climb to
@@ -125,7 +127,7 @@ const CSGoldDesc = () => {
             <div className="mt-6">
               <p className="mb-3 text-base font-bold text-white-b">Payments</p>
               <p className="text-sm text-foreground">
-                <Trans>
+                <Trans id="infoMore.description.5">
                   CSGold supports a wide range of payment methods for your
                   convenience, including credit cards, cryptocurrencies, and
                   skin deposits.
@@ -135,10 +137,10 @@ const CSGoldDesc = () => {
 
             <div className="mt-6">
               <p className="mb-3 text-base font-bold text-white-b">
-                <Trans>Customer Support</Trans>
+                <Trans id="infoMore.title.5">Customer Support</Trans>
               </p>
               <p className="text-sm text-foreground">
-                <Trans>
+                <Trans id="infoMore.description.6">
                   Our dedicated customer support team is available 24/7 to
                   assist you with any questions or issues you may have. Reach
                   out via live chat or email for prompt and professional
@@ -150,7 +152,7 @@ const CSGoldDesc = () => {
             <div className="mt-6">
               <p className="mb-3 text-base font-bold text-white-b">Fairness</p>
               <p className="text-sm text-foreground">
-                <Trans>
+                <Trans id="infoMore.description.7">
                   We take fairness seriously at CSGold, implementing measures
                   like provably fair algorithms and transparent odds to ensure a
                   level playing field for all users.

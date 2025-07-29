@@ -291,7 +291,7 @@ export function AppSidebar() {
                 variant={activeView === "games" ? "default" : "ghost"}
                 onClick={() => handleActiveView("games")}
               >
-                <Trans>Games</Trans>
+                <Trans id="navbar.games">Games</Trans>
               </Button>
               <Button
                 className={cn(
@@ -301,7 +301,7 @@ export function AppSidebar() {
                 variant={activeView === "events" ? "default" : "ghost"}
                 onClick={() => handleActiveView("events")}
               >
-                <Trans>Events</Trans>
+                <Trans id="navbar.events">Events</Trans>
               </Button>
             </div>
           </div>

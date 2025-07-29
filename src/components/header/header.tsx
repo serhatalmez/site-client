@@ -298,7 +298,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleSignInClick}
               >
-                <Trans>Sign In</Trans>
+                <Trans id="header.button.signIn">Sign In</Trans>
               </Button>
             </div>
           )}

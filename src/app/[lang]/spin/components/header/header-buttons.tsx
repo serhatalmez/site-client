@@ -74,7 +74,7 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
       >
         <Info className="size-5 text-light-3" />
         <div className="text-sm font-semibold text-light-3">
-          <Trans>Fairness</Trans>
+          <Trans id="spin.header.button.fairness">Fairness</Trans>
         </div>
       </div>
     </div>

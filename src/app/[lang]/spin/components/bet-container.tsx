@@ -227,7 +227,7 @@ const BetContainer = ({
                         </div>
                       ) : (
                         <span className="flex flex-col items-center gap-1 text-white/50 md:flex-row md:items-start">
-                          <Trans>PLAY </Trans>
+                          <Trans id="spin.colors.play">PLAY </Trans>
                           <span>
                             {
                               rouletteColors[
