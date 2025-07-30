@@ -53,7 +53,7 @@ const annoucementData = [
     icon: <Sparkle />,
     image: "mines.webp",
     label: "New",
-    colors: "bg-light-green/20 text-light-green",
+    colors: "bg-green-1/20 text-green-1",
     link: "/mines",
   },
 ];

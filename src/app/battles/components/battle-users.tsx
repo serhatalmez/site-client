@@ -1,29 +1,18 @@
 import { memo, useMemo } from "react";
 
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import {
   BattleModeColors,
   BattleModeIcons,
-  EBattleMode,
-  EBattlePlayerMode,
+  BattleModeTexts,
 } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   DetailedBattleUserInterface,
 } from "@/features/battles/types";
-import BattleCursed from "@/icons/battle_cursed.svg";
-import Bolt from "@/icons/bolt.svg";
-import Clover from "@/icons/clover.svg";
-import Logo from "@/icons/logo.svg";
-import TierLocked from "@/icons/tier_locked.svg";
-import Warning from "@/icons/warning.svg";
 import { cn } from "@/lib/utils";
 
+import { getBattleMode } from "../utils/get-battle-mode";
+import BattleBadges from "./battle-badges";
 import BattleUser from "./battle-user";
 
 const BattleUsers = memo(
@@ -38,10 +27,10 @@ const BattleUsers = memo(
     newSlots: number;
     isHistory?: boolean;
   }) => {
-    const Icon =
-      BattleModeIcons[battle.battleMode as keyof typeof BattleModeIcons];
-    const colorText =
-      BattleModeColors[battle.battleMode as keyof typeof BattleModeColors];
+    const mode = getBattleMode(battle);
+
+    const Icon = BattleModeIcons[mode as keyof typeof BattleModeIcons];
+    const colorText = BattleModeColors[mode as keyof typeof BattleModeColors];
     const formattedUsers = useMemo(() => {
       return Array.from(
         { length: newSlots },
@@ -60,99 +49,21 @@ const BattleUsers = memo(
         {/* Game mode and tags section */}
         <div className="flex items-center justify-start gap-2 md:gap-4">
           <div className={cn("flex items-center gap-2", colorText)}>
-            {/* <Icon
-                className={cn("size-4", isHistory && "text-[#5A6071]")}
-              /> */}
+            <Icon className={cn("size-3.5", isHistory && "text-[#5A6071]")} />
             <span
               className={cn(
-                "text-sm font-bold capitalize text-white md:text-base",
+                "text-sm font-semibold capitalize text-white md:text-base leading-none mb-0.5",
                 isHistory && "text-[#5A6071]",
               )}
             >
-              {battle.battleMode === EBattleMode.JACKPOT
-                ? battle.userMode === EBattlePlayerMode.TWO_V_TWO
-                  ? "Team"
-                  : "Normal"
-                : battle.battleMode.charAt(0).toUpperCase() +
-                  battle.battleMode.slice(1).toLowerCase()}
+              {BattleModeTexts[mode as keyof typeof BattleModeTexts]}
             </span>
           </div>
 
-          <div className="flex items-center   gap-1 md:gap-2">
-            {battle.isFastSpin && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                      <Bolt className="size-3.5 fill-yellow-2 text-yellow-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Fast Spin</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-
-            {battle.isPrivate && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
-                      <TierLocked className="size-3.5 text-red-1" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Private Battle</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.isCrazy && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
-                      <BattleCursed className="size-3.5 text-purple-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Cursed Mode</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.battleMode === EBattleMode.TERMINAL && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                      <Warning className="size-3.5 text-yellow-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Terminal Mode</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.battleMode === EBattleMode.JACKPOT && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
-                      <Clover className="size-3.5 text-green-1" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Jackpot Mode</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-            {battle.isGoldenSpin && (
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                      <Logo className="size-3.5 text-yellow-2" />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>Gold Spin</TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            )}
-          </div>
+          <BattleBadges
+            battle={battle}
+            className="flex items-center gap-1 md:gap-2"
+          />
         </div>
 
         {/* Players section */}

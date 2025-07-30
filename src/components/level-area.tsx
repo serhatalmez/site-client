@@ -6,7 +6,7 @@ import React from "react";
 import type { LevelTier } from "@/constants/level";
 
 const levelAreaVariants = cva(
-  "flex items-center justify-center rounded-[4px] font-bold",
+  "flex items-center justify-center rounded-[4px] font-semibold",
   {
     variants: {
       variant: {
@@ -34,7 +34,7 @@ const levelAreaVariants = cva(
       size: {
         default:
           "gap-1 px-1.5 py-0.5 text-[10px] md:gap-1.5 md:px-3 md:py-0.5 md:text-sm",
-        sm: "gap-1 px-1 py-0.5 text-[10px] md:gap-1 md:px-2 md:py-0.5 md:text-[10px]",
+        sm: "gap-1 !border-l px-1 py-0.5  text-[10px] md:gap-1 md:px-2 md:text-[10px]",
         sidebar: "text-md !size-10",
       },
     },
@@ -76,10 +76,10 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
           <>
             {size === "sm" ? (
               <Image
-                className={"h-[9px] min-w-[7px] items-center justify-center"}
+                className={"h-[9px] min-w-[8px] items-center justify-center"}
                 src={`/assets/${rank.toLowerCase()}.webp`}
                 alt={rank}
-                width={7}
+                width={8}
                 height={9}
               />
             ) : (
@@ -96,9 +96,11 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
           </>
         )}
         {!isStaff ? (
-          <span>{role?.toLowerCase() === "bot" ? "Bot" : `${level}`}</span>
+          <span className="pt-px leading-none">
+            {role?.toLowerCase() === "bot" ? "Bot" : `${level}`}
+          </span>
         ) : (
-          <span className="capitalize">
+          <span className="capitalize leading-none">
             {role?.toLowerCase() === "administrator"
               ? "Admin"
               : role?.toLowerCase()}

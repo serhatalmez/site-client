@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Rounds from "@/icons/rounds.svg";
+
 const UpgraderRollChanger = ({
   rollType,
   setRollType,
@@ -18,13 +19,7 @@ const UpgraderRollChanger = ({
           {rollType}
         </div>
         <div className="min-w-12 text-sm font-semibold text-light-3">
-          {rollType === "UNDER"
-            ? isNaN(odds)
-              ? "0.00%"
-              : `${odds.toFixed(1)}%`
-            : isNaN(odds)
-              ? "0.00%"
-              : `${(100 - odds).toFixed(1)}%`}
+          {isNaN(odds) ? "0.00%" : `${odds.toFixed(1)}%`}
         </div>
       </div>
       <Button

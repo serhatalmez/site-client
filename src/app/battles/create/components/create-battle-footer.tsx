@@ -13,6 +13,8 @@ import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { GameType } from "@/features/site/types";
 import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
@@ -31,6 +33,9 @@ export function CreateBattleFooter() {
     isFunded,
     isFastSpin,
     isCrazy,
+    isDiscounted,
+    discountPercentage,
+    fundedPercentage,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -41,6 +46,9 @@ export function CreateBattleFooter() {
       isFunded: state.isFunded,
       isFastSpin: state.isFastSpin,
       isCrazy: state.isCrazy,
+      isDiscounted: state.isDiscounted,
+      discountPercentage: state.discountPercentage,
+      fundedPercentage: state.fundedPercentage,
     })),
   );
 
@@ -55,6 +63,7 @@ export function CreateBattleFooter() {
       [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
       [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
       [EBattlePlayerMode.TWO_V_TWO]: 4,
+      [EBattlePlayerMode.THREE_V_THREE]: 6,
     };
 
     return selectedCases.reduce((total, currentCase) => {
@@ -91,6 +100,9 @@ export function CreateBattleFooter() {
           isGoldenSpin: false,
           isFastSpin: false,
           isFunded: false,
+          isDiscounted: false,
+          discountPercentage: 0.2,
+          fundedPercentage: 0.2,
         });
 
         trackBet(
@@ -106,10 +118,31 @@ export function CreateBattleFooter() {
   });
 
   const onCreateBattle = () => {
+    let discount = 1;
     const battleCases = selectedCases.map((item) => ({
       id: item.id,
       amount: item.amount ? item.amount : 0,
     }));
+
+    if (isDiscounted && discountPercentage) {
+      const max = 100;
+      const currentDiscount = discountPercentage * max;
+      discount = 1 - currentDiscount / max;
+    } else {
+      discount = 1;
+    }
+
+    if (discount < 0.2) {
+      discount = 0.2; // Minimum discount of 20%
+    } else if (discount > 0.8) {
+      if (isFunded) {
+        discount = 1; // No discount for funded battles
+      } else {
+        discount = 0.8; // Maximum discount of 80%
+      }
+    }
+
+    discount = Math.floor(discount * 100) / 100; // Round to two decimal places
 
     mutate({
       cases: battleCases,
@@ -120,6 +153,9 @@ export function CreateBattleFooter() {
       isFunded: isFunded,
       isFastSpin: isFastSpin,
       isCrazy: isCrazy,
+      isDiscounted: isDiscounted,
+      fundedPercentage: fundedPercentage ? fundedPercentage : 0,
+      discountPercentage: discount,
     });
   };
 
@@ -128,9 +164,23 @@ export function CreateBattleFooter() {
       <div className="flex gap-4 xl:gap-8">
         <div className="flex items-center gap-2.5">
           <span className="text-sm text-light-2">Join Cost</span>
-          <span className="flex items-center gap-2 text-white">
+          <span className="relative flex items-center gap-1 text-white">
             <Coin className="size-4" />
-            <span className="font-bold">{totalCost.toFixed(2)}</span>
+            {isDiscounted && discountPercentage ? (
+              <span className="text-light-4 line-through">
+                {commafy(totalCost)}
+              </span>
+            ) : null}
+            <span
+              className={cn(
+                "font-bold",
+                isDiscounted && discountPercentage && "text-green-1 ml-2",
+              )}
+            >
+              {isDiscounted && discountPercentage
+                ? commafy(totalCost * (1 - discountPercentage))
+                : totalCost.toFixed(2)}
+            </span>
           </span>
         </div>
         <div className="flex items-center gap-2.5">

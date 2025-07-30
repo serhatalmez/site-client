@@ -121,7 +121,6 @@ export default function Spinner({
     battle,
     seat,
     winningItem,
-    includeDummy = false,
   }: {
     spinnerIndex: number;
     currentCase: CaseWithSkinsInterface;
@@ -160,6 +159,29 @@ export default function Spinner({
     // Clear captured values for fresh start
     capturedValuesRef.current = null;
   }, [currentCase, drops, goldToggle]);
+
+  // Reset spinner when drops resetted
+  useEffect(() => {
+    if (drops.length > 0) return;
+
+    if (spinnerRef.current) {
+      spinnerRef.current.style.transition = `transform 0s`;
+
+      if (orientation === "horizontal") {
+        spinnerRef.current.style.transform = `translate3d(${
+          isMobile
+            ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION
+            : CONSTANTS.INITIAL_HORIZONTAL_POSITION
+        }px, 0, 0)`;
+      } else {
+        spinnerRef.current.style.transform = `translate3d(0, ${
+          isMobile
+            ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
+            : CONSTANTS.INITIAL_VERTICAL_POSITION
+        }px, 0)`;
+      }
+    }
+  }, [drops]);
 
   useEffect(() => {
     if (!currentCase || seat === undefined) return;
@@ -302,6 +324,7 @@ export default function Spinner({
     const timeoutId = setTimeout(() => {
       if (spinnerRef.current && spinTimeRef.current !== null) {
         const randomPosition =
+          // +-
           Math.random() * (ITEM_HEIGHT - ITEM_HEIGHT / 2 - 10);
 
         spinnerRef.current.style.transition = `transform ${spinTimeRef.current}ms cubic-bezier(0.22, 1, 0.6, 1)`;
@@ -409,7 +432,7 @@ export default function Spinner({
 
         timeoutIdsRef.current.push(correctingTimeoutId);
       }
-    }, 50);
+    }, 100);
 
     timeoutIdsRef.current.push(timeoutId);
   };
@@ -444,17 +467,20 @@ export default function Spinner({
         const distance = Math.abs(itemCenter - markerCenter);
         const itemSize =
           orientation === "horizontal" ? rect.width : rect.height;
-        const shouldScale = distance < itemSize / 2;
+        const shouldScale = distance < itemSize / 2 - 5; // 10px tolerance
 
         if (shouldScale) {
+          console.log(
+            `Item ${index} distance: ${distance}, should scale: ${shouldScale}`,
+          );
           newScaledIndex = index;
           ref.style.transform = `scale(1.03)`;
-          ref.style.transition = "all 0.2s ease";
+          ref.style.transition = "all 0.3s ease";
           ref.style.opacity = "1";
         } else {
           ref.style.transform = `scale(0.87)`;
-          ref.style.opacity = "0.45";
-          ref.style.transition = "all 0.2s ease";
+          ref.style.opacity = "0.5";
+          ref.style.transition = "all 0.3s ease";
         }
       });
 
@@ -482,7 +508,7 @@ export default function Spinner({
       className={cn(
         "flex h-full w-full",
         orientation === "horizontal" ? "flex-row" : "flex-col",
-        "items-center justify-center border border-[#202430]",
+        "items-center justify-center",
       )}
       ref={spinnerHolderRef}
     >
@@ -528,6 +554,7 @@ export default function Spinner({
                 index={index}
                 item={item}
                 currentCase={currentCase}
+                className={"animate-fade-in-up"}
                 seat={seat || 0}
                 currentRound={spinnerIndex}
               />

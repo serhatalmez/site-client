@@ -21,14 +21,14 @@ export default function Winners({
   return (
     <div
       className={cn(
-        "z-[100] flex items-center gap-2 text-sm font-bold text-white",
+        "z-[100] flex items-center gap-2 text-sm font-semibold text-white",
         winnerUsers.length > 2 && "max-md:flex-col max-md:gap-0",
       )}
     >
       {winnerUsers.map((user, index) => (
         <div
           key={index + user.id + "winners"}
-          className="z-[100] flex items-center gap-2 text-lg "
+          className="z-[100] flex items-center gap-2 text-lg"
         >
           <Image
             src={
@@ -38,11 +38,11 @@ export default function Winners({
             alt="user avatar"
             width={18}
             height={18}
-            className="rounded"
+            className="size-5 rounded"
           />
           {formatName(user.seat, user.id, user.username)}
           {index !== winnerUsers.length - 1 && (
-            <span className="font-normal">&</span>
+            <span className="font-medium">&</span>
           )}
         </div>
       ))}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
+import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { soundManager } from "@/features/sound/sound-manager";
 import {
@@ -54,7 +55,7 @@ const UpgraderWheel = ({
           if (isWinning) {
             angle = Math.random() * maxWinningAngleForOver;
           } else {
-            angle = 360 + Math.random() * (360 - maxWinningAngleForOver);
+            angle = 360 - Math.random() * (360 - maxWinningAngleForOver);
           }
         }
         soundManager.play(SOUND_KEYS.UPGRADER_SPIN);
@@ -99,9 +100,15 @@ const UpgraderWheel = ({
           boxShadow: "inset 0px 2px 0px rgba(255, 255, 255, 0.05)",
         }}
       >
-        <div className="text-2xl font-bold text-light-2">
-          {odds.toFixed(2)}%
-        </div>
+        {/* <div className=" "></div> */}
+        <AnimatedNumber
+          value={odds}
+          className="text-center text-2xl font-bold text-light-2"
+          formatter={(value) =>
+            isNaN(value) ? "0.00" : value.toFixed(2) + "%"
+          }
+          duration={500}
+        />
         {skinValue !== null && skinValue !== undefined && (
           <div className="absolute mt-16 flex items-center justify-center gap-1">
             <Coin className="size-3 text-light-2" />

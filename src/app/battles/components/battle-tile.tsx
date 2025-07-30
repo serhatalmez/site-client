@@ -8,36 +8,54 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useAppStore } from "@/features/app/store";
 import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";
-import type { CaseBattleInterface } from "@/features/battles/types";
+import type {
+  CaseBattleInterface,
+  CaseWithSkinsInterface,
+} from "@/features/battles/types";
 import Coin from "@/icons/coin.svg";
 import Loss from "@/icons/loss.svg";
 import Trophy from "@/icons/trophy.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
+import { getBattleMode } from "../utils/get-battle-mode";
 import BattleUsers from "./battle-users";
 
 const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
     <div className="flex flex-col gap-1 md:items-center md:gap-2">
       <Label className="text-sm font-medium text-light-2">Battle Cost</Label>
-      <div className="flex items-center gap-1.5 md:gap-2">
+      <div className="relative flex items-center gap-1.5 md:gap-2">
         <Coin className="size-4" />
-        <span className="font-bold text-white">
-          {battle.isFunded ? "Free" : commafy(battle.joinCost)}
+        <span
+          className={cn(
+            "font-bold text-white",
+            battle.isFunded || (battle.percentPaid < 1 && "text-green-1"),
+          )}
+        >
+          {commafy(battle.joinCost)}
         </span>
+        {battle.isFunded ||
+          (battle.percentPaid < 1 && (
+            <div className="absolute top-4 size-full text-center text-xs font-bold text-light-4 line-through">
+              {battle.isFunded ||
+                (battle.percentPaid < 1 &&
+                  commafy(battle.joinCost / battle.percentPaid))}
+            </div>
+          ))}
       </div>
     </div>
 
     <Link href={`/battles/${battle.id}`} className="w-24 md:w-auto">
       <Button
-        className="w-full md:w-24"
+        className="w-full md:w-28"
         variant={
           battle.state === BattleStates.FINISHED
             ? "secondary"
             : battle.battleMode === "GROUP"
               ? "green"
-              : battle.userMode === "TWO_V_TWO"
+              : battle.userMode === "TWO_V_TWO" ||
+                  battle.userMode === "THREE_V_THREE"
                 ? "red"
                 : "default"
         }
@@ -110,6 +128,8 @@ const BattleTile = ({
       case EBattlePlayerMode.TWO_V_TWO:
       case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
         return 4;
+      case EBattlePlayerMode.THREE_V_THREE:
+        return 6;
       default:
         return 2;
     }
@@ -120,13 +140,20 @@ const BattleTile = ({
     return battle.activeRound - 1;
   }, [battle]);
 
+  const flatCases = useMemo(() => {
+    return battle.cases.reduce<CaseWithSkinsInterface[]>((acc, caseItem) => {
+      return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+    }, []);
+  }, [battle.cases]);
+
+  const mode = getBattleMode(battle);
+
   const borderColor =
-    BorderColorsForBattleMode[
-      battle.battleMode as keyof typeof BorderColorsForBattleMode
-    ] || "#FFC91A";
+    BorderColorsForBattleMode[mode as keyof typeof BorderColorsForBattleMode] ||
+    "#FFC91A";
 
   const [gradientStart, gradientEnd] = GradientColorsForBattleMode[
-    battle.battleMode as keyof typeof GradientColorsForBattleMode
+    mode as keyof typeof GradientColorsForBattleMode
   ] || ["#2B2822", "#191B22"];
 
   const tileStyle = isHistory
@@ -161,7 +188,7 @@ const BattleTile = ({
           )}
           style={tileStyle}
         >
-          <div className="w-full shrink-0 md:w-72">
+          <div className="w-full shrink-0 md:w-80">
             <BattleUsers
               battle={battle}
               users={users}
@@ -169,18 +196,14 @@ const BattleTile = ({
               isHistory={isHistory}
             />
           </div>
-          <div className="relative flex h-[96px] w-full items-center justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4">
-            <div className="relative flex h-full w-[600px] items-center">
-              <Cases
-                cases={battle.cases}
-                selector
-                currentRound={currentRound}
-                battle={battle}
-                isHistory={isHistory}
-                containerWidth={600}
-                isTile
-              />
-            </div>
+          <div className="flex h-[96px] w-full items-start justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4">
+            <Cases
+              flatCases={flatCases}
+              currentRound={currentRound - 1}
+              battle={battle}
+              isHistory={isHistory}
+              isTile
+            />
           </div>
 
           <div className="w-full shrink-0 md:w-56">

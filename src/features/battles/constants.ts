@@ -1,13 +1,52 @@
 import { SortAscIcon, SortDescIcon } from "lucide-react";
 
 import BattleGroup from "@/icons/battle_group.svg";
-import BattleNormal from "@/icons/battle_normal.svg";
+import BattleTeam from "@/icons/battle_normal.svg";
 import CasesIcon from "@/icons/cases.svg";
 import Clover from "@/icons/clover.svg";
-import Sparkle from "@/icons/sparkle.svg";
+import HighRiskIcon from "@/icons/high_risk.svg";
+import LowRiskIcon from "@/icons/low_risk.svg";
+import MediumRiskIcon from "@/icons/medium_risk.svg";
 import Warning from "@/icons/warning.svg";
 
 import type { SortOption, SortOptionConfig } from "./types";
+
+export const CASE_TAGS = {
+  LOW_RISK: {
+    label: "Low Risk",
+    icon: LowRiskIcon,
+    selectClassName: "focus:bg-[#25392E] !text-green-1",
+
+    colors: {
+      background: "#25392E",
+      text: "#58F67B",
+    },
+  },
+  MEDIUM_RISK: {
+    label: "Medium Risk",
+    icon: MediumRiskIcon,
+    selectClassName: "focus:bg-[#463124] !text-[#FF9640]",
+    colors: {
+      background: "#463124",
+      text: "#FF9640",
+    },
+  },
+  HIGH_RISK: {
+    label: "High Risk",
+    icon: HighRiskIcon,
+    selectClassName: "focus:bg-[#46242B] !text-red-2",
+    colors: {
+      background: "#46242B",
+      text: "#FF4D4D",
+    },
+  },
+};
+
+export const TAG_OPTIONS = {
+  ALL_TAGS: { label: "Any Risk", value: "", selectClassName: "" },
+  ...CASE_TAGS,
+};
+
 export const BATTLES_QUERY_KEYS = {
   GET_CASES: "GET_CASES",
   GET_ACTIVE_BATTLES: "GET_ACTIVE_BATTLES",
@@ -20,6 +59,7 @@ enum EBattlePlayerMode {
   "ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE",
   "ONE_V_ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE_V_ONE",
   "TWO_V_TWO" = "TWO_V_TWO",
+  "THREE_V_THREE" = "THREE_V_THREE",
 }
 
 enum BattleStates {
@@ -40,65 +80,12 @@ enum EBattleMode {
   CRAZY = "CRAZY",
 }
 
-const BattlePlayerIsOnTop: Record<
-  EBattlePlayerMode,
-  Record<number, boolean>
-> = {
-  [EBattlePlayerMode.ONE_V_ONE]: {
-    0: true,
-    1: true,
-  },
-  [EBattlePlayerMode.TWO_V_TWO]: {
-    0: true,
-    1: false,
-    2: true,
-    3: false,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {
-    0: true,
-    1: true,
-    2: false,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: {
-    0: true,
-    1: false,
-    2: true,
-    3: false,
-  },
-};
-
-const BattlePlayerIsOnRight: Record<
-  EBattlePlayerMode,
-  Record<number, boolean>
-> = {
-  [EBattlePlayerMode.ONE_V_ONE]: {
-    0: false,
-    1: true,
-  },
-  [EBattlePlayerMode.TWO_V_TWO]: {
-    0: false,
-    1: false,
-    2: true,
-    3: true,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {
-    0: false,
-    1: true,
-    2: false,
-  },
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: {
-    0: false,
-    1: false,
-    2: true,
-    3: true,
-  },
-};
-
 const BattleSlots = {
   [EBattlePlayerMode.ONE_V_ONE]: 2,
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
   [EBattlePlayerMode.TWO_V_TWO]: 4,
+  [EBattlePlayerMode.THREE_V_THREE]: 6,
 };
 
 const BattlePlayerModeTexts = {
@@ -106,6 +93,7 @@ const BattlePlayerModeTexts = {
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "3 Way",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "4 Way",
   [EBattlePlayerMode.TWO_V_TWO]: "2v2",
+  [EBattlePlayerMode.THREE_V_THREE]: "3v3",
 };
 
 const BattleModeTexts = {
@@ -113,7 +101,7 @@ const BattleModeTexts = {
   [EBattleMode.GROUP]: "Group",
   [EBattleMode.TERMINAL]: "Terminal",
   [EBattleMode.JACKPOT]: "Jackpot",
-  [EBattleMode.TICKET]: "Ticket",
+  [EBattleMode.TEAM]: "Team",
 };
 
 const BattleModeColors = {
@@ -121,6 +109,7 @@ const BattleModeColors = {
   [EBattleMode.GROUP]: "text-[#58F67B]",
   [EBattleMode.TERMINAL]: "text-[#FF7676]",
   [EBattleMode.JACKPOT]: "text-[#58F67B]",
+  [EBattleMode.TEAM]: "text-[#FF4D4D]",
   CURSED: "text-[#9C7BFF]",
 };
 
@@ -129,16 +118,16 @@ const BattleModeIcons = {
   [EBattleMode.GROUP]: BattleGroup,
   [EBattleMode.TERMINAL]: Warning,
   [EBattleMode.JACKPOT]: Clover,
-  CURSED: Sparkle,
+  [EBattleMode.TEAM]: BattleTeam,
 };
 
 const BattleTeamColors: {
   [key: number]: string;
 } = {
-  0: "border-green-2 shadow-green-3",
-  1: "border-yellow-2 shadow-[#E4A50C]",
-  2: "border-purple-1 shadow-purple-2 ",
-  3: "border-red-2 shadow-red-3",
+  0: "border-green-2",
+  1: "border-yellow-2",
+  2: "border-purple-1",
+  3: "border-red-2",
 };
 
 const BattleTieShadows: {
@@ -226,7 +215,7 @@ export const BATTLE_GAMEMODES = [
   },
   {
     title: "Team",
-    icon: BattleNormal,
+    icon: BattleTeam,
     gamemode: EBattleMode.TEAM,
     description:
       "Battle with a friend against other teams. Open cases and win skins.",
@@ -234,6 +223,10 @@ export const BATTLE_GAMEMODES = [
       {
         label: "2v2",
         value: EBattlePlayerMode.TWO_V_TWO,
+      },
+      {
+        label: "3v3",
+        value: EBattlePlayerMode.THREE_V_THREE,
       },
     ],
   },
@@ -320,8 +313,6 @@ export {
   BattleModeColors,
   BattleModeIcons,
   BattleModeTexts,
-  BattlePlayerIsOnRight,
-  BattlePlayerIsOnTop,
   BattlePlayerModeTexts,
   BattleSlots,
   BattleStates,

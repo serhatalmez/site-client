@@ -1,10 +1,12 @@
 /* eslint-disable no-console */
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { useAppStore } from "@/features/app/store";
 import { BattleStates } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
@@ -12,7 +14,6 @@ import type {
   CaseWithSkinsInterface,
   DetailedBattleUserInterface,
 } from "@/features/battles/types";
-import type { IServerInfo } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
@@ -44,11 +45,8 @@ interface SpinnerProps {
   currentCase: CaseWithSkinsInterface | null;
   currentBattleState?: BattleStates;
   localClientId: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  serverInfo: IServerInfo;
-
-  isGoldenSpinBattleRef: React.MutableRefObject<boolean>;
-  isFastSpinBattleRef: React.MutableRefObject<boolean>;
+  isGoldenSpin: boolean;
+  isFastSpin: boolean;
 }
 
 // Separate utility functions
@@ -67,11 +65,17 @@ export default function Spinner({
   currentRound,
   currentCase,
   currentBattleState,
-  serverInfo,
-  isGoldenSpinBattleRef,
-  isFastSpinBattleRef,
+  isGoldenSpin,
+  isFastSpin,
 }: SpinnerProps) {
+  const { serverInfo } = useAppStore(
+    useShallow((state) => ({
+      serverInfo: state.serverInfo,
+    })),
+  );
+
   const spinnerRef = useRef<HTMLDivElement>(null);
+  const spinnerMarkerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
   const { isMobile } = useDeviceSize();
   const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
@@ -103,7 +107,7 @@ export default function Spinner({
       seat || 0,
     );
 
-    const isGoldenSpinEnabled = isGoldenSpinBattleRef.current;
+    const isGoldenSpinEnabled = isGoldenSpin;
 
     return generateItems({
       seed,
@@ -183,7 +187,7 @@ export default function Spinner({
             seat,
             winningItem,
           });
-          spinTimeRef.current = isFastSpinBattleRef.current
+          spinTimeRef.current = isFastSpin
             ? serverInfo.spinnerTimings.FAST_GOLDEN_SPIN
             : serverInfo.spinnerTimings.GOLDEN_SPIN;
 
@@ -208,6 +212,7 @@ export default function Spinner({
       !currentCase ||
       !user ||
       !battle ||
+      !serverInfo ||
       seat === undefined
     )
       return;
@@ -222,7 +227,7 @@ export default function Spinner({
       winningItem,
     });
 
-    spinTimeRef.current = isFastSpinBattleRef.current
+    spinTimeRef.current = isFastSpin
       ? serverInfo.spinnerTimings.FAST_SPIN
       : serverInfo.spinnerTimings.NORMAL_SPIN;
 
@@ -279,6 +284,8 @@ export default function Spinner({
           transform + randomPosition
         }px, 0)`;
 
+        if (!serverInfo) return;
+
         const correctingTimeoutId = setTimeout(() => {
           const highlightTimeoutId = setTimeout(() => {
             if (seat === 0 || wasPreviousRoundGoldRef.current) {
@@ -309,7 +316,7 @@ export default function Spinner({
 
         timeoutIdsRef.current.push(correctingTimeoutId);
       }
-    }, 50);
+    }, 250);
     timeoutIdsRef.current.push(timeoutId);
 
     return () => {
@@ -323,8 +330,8 @@ export default function Spinner({
 
   const lastScaledIndexRef = useRef<number | null>(null);
 
-  const findClosestToCenter = () => {
-    const marker = document.getElementById("csg-spinner-center-marker");
+  const findClosestToCenter = useCallback(() => {
+    const marker = spinnerMarkerRef.current;
 
     const container = spinnerHolderRef.current;
     if (!container || !marker) return;
@@ -366,7 +373,7 @@ export default function Spinner({
 
       lastScaledIndexRef.current = newScaledIndex;
     }
-  };
+  }, [ITEM_HEIGHT, seat]);
 
   useEffect(() => {
     if (!spinnerHolderRef.current || !itemRefs.current.length) return;
@@ -375,20 +382,24 @@ export default function Spinner({
 
     const intervalId = setInterval(() => {
       findClosestToCenter();
-    }, 1000 / 32);
+    }, 1000 / 8);
 
     return () => {
       clearInterval(intervalId);
     };
-  }, [generatedItems]);
+  }, [findClosestToCenter, generatedItems]);
 
   return (
     <div
       className={cn(
-        "relative grow-1 flex h-full w-full items-center justify-center",
+        "relative grow-1 flex h-full w-full items-center justify-center animate-fade-in-up",
       )}
       ref={spinnerHolderRef}
     >
+      <div
+        className="absolute top-[40%] z-10 h-px w-full -translate-y-1/2 md:top-1/2"
+        ref={spinnerMarkerRef}
+      />
       <div
         className={cn(
           "relative top-0 flex items-center size-full overflow-hidden",

@@ -3,24 +3,13 @@ import React from "react";
 
 import DetailOverlay from "@/app/battles/components/detail-overlay";
 import { ItemName } from "@/app/battles/components/item-name";
-import AnimatedNumber from "@/components/animated-number";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
+import Coin from "@/icons/coin.svg";
 import DiceNoBorder from "@/icons/dice_no_border.svg";
-import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
+import { formatOdds } from "@/utils/format-odds";
 import type { PRICE_COLORS } from "@/utils/price-to-color";
-
-const MAIN_COLORS = {
-  GOLD: "#F1AE35",
-  RED: "#EB4C4B",
-  ORANGE: "#CAAC05",
-  PURPLE: "#B12FC1",
-  BLUE: "#4B69FE",
-  GRAY: "#4BBCFE",
-  LIGHT_GRAY: "#B0C4D8",
-  LIGHT_BLUE: "#4B69FE",
-  unknown: "#15171E",
-};
 
 interface ItemCardProps {
   item?: CaseSkinInterface;
@@ -29,14 +18,6 @@ interface ItemCardProps {
 }
 
 const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
-  function formatOdds(odds: number) {
-    const percent = odds * 100;
-
-    if (percent >= 0.01) return `${percent.toFixed(2)}%`;
-    if (percent >= 0.001) return `${percent.toFixed(4)}%`;
-    return `< 0.001%`;
-  }
-
   const itemData = item;
   const colorSet =
     GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
@@ -48,26 +29,24 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
 
   const backgroundColor =
     colorSet?.background || GRADE_TO_COLORS.unknown.background;
+
   return (
     <div
-      className={cn(
-        `group relative z-10 flex size-full flex-col items-center justify-center rounded-lg w-full h-[150px]
-     md:h-[202px] hover:brightness-110 transition-all duration-120 linear cursor-pointer overflow-hidden`,
-      )}
+      className={
+        "group relative z-10 flex h-[230px]  w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
+      }
       style={{
         backgroundColor: backgroundColor,
       }}
       onClick={onClick}
     >
       {!itemData ? (
-        <div className="flex flex-col items-center">
-          <DiceNoBorder className="size-11 text-dark-1 md:size-20" />
-        </div>
+        <DiceNoBorder className="size-11 text-dark-1 md:size-20" />
       ) : (
         <>
           {/* glow */}
           <div
-            className="mb-[60px] size-full -scale-100  rounded-full blur-[10px] brightness-100 group-hover:brightness-110 md:size-[135px] "
+            className="mb-[60px] size-full -scale-100 rounded-full blur-[20px] brightness-100 group-hover:brightness-110 md:size-[135px]"
             style={{
               position: "absolute",
               backgroundImage,
@@ -83,13 +62,13 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
             />
           )}
           <div
-            className={cn(
-              "w-full flex items-center justify-center cursor-pointer",
-            )}
+            className={
+              "flex w-full cursor-pointer items-center justify-center md:py-3"
+            }
           >
             {!upgrader && (
               <div
-                className="absolute right-2 top-2 w-auto rounded px-1 py-0.5 text-[10px] md:px-2 md:py-1 md:text-xs "
+                className="absolute right-2 top-2 w-auto rounded-full px-2 py-1 text-[10px] font-semibold"
                 style={{
                   background: colorSet.oddContainerBackground,
                   color: colorSet.oddContainerText,
@@ -99,7 +78,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
               </div>
             )}
 
-            <div className="relative top-[-24px] z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px] md:top-[-36px]">
+            <div className="relative z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px]">
               <link rel="preload" as="image" href={itemData.imageUrl} />
 
               <img
@@ -110,19 +89,18 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
             </div>
           </div>
 
-          <div className="absolute bottom-2 flex h-[85px] w-full flex-col items-center justify-center md:bottom-4">
+          <div className="flex w-full flex-col items-center justify-center gap-1">
             <ItemName
               breakLine
               name={itemData.name}
-              className="mb-1 w-full text-center text-white"
+              className="mb-1 w-full text-center"
             />
 
-            <div className=" absolute bottom-0 items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
-              <AnimatedNumber
-                value={itemData.price}
-                animate={false}
-                showCoins
-              />
+            <div className="flex flex-row items-center gap-1">
+              <Coin className="size-3.5" />
+              <span className="text-xs font-bold text-yellow-2">
+                {commafy(itemData.price)}
+              </span>
             </div>
           </div>
         </>

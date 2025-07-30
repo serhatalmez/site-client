@@ -4,6 +4,7 @@ import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { Bungee } from "next/font/google";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 
@@ -17,6 +18,12 @@ import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
+
+const bungee = Bungee({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bungee",
+});
 import { getServerLocale } from "@/utils/locale";
 
 const euclid = localFont({
@@ -109,7 +116,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${euclid.className} relative size-full overflow-hidden bg-dark-4`}
+        className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
         data-mode="dark"
       >
         <Providers initialLocale={locale}>

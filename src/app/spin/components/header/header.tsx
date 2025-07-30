@@ -32,13 +32,13 @@ const HistorySection = memo(
     return (
       <>
         <div className="flex w-full items-center justify-center gap-4">
-          <div className="text-sm font-semibold text-light-3">
+          <div className="text-sm font-semibold text-light-2">
             <Trans id="spin.history.previousRolls">Previous Rolls</Trans>
           </div>
           <div className="flex items-center justify-center gap-1">
             {shownHistory.map((entry, index) => (
               <div
-                key={`entry-${index}`}
+                key={`entry-${entry}-${index}`}
                 className="animate-fadeInScaleSlide flex size-8 items-center justify-center opacity-0"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >

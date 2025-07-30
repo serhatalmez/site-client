@@ -11,6 +11,7 @@ export default function AnimatedNumber({
   formatter = commafy,
   animate = true,
   animateOnIncrease = false,
+  duration,
   showCoins = false,
   className = "",
   staticOnInitial = false,
@@ -18,6 +19,7 @@ export default function AnimatedNumber({
   value: number | null;
   formatter?: ((value: number) => string) | false;
   animate?: boolean;
+  duration?: number;
   showCoins?: boolean;
   className?: string;
   staticOnInitial?: boolean;
@@ -53,14 +55,16 @@ export default function AnimatedNumber({
 
     const start = performance.now();
     const target = value;
-    const duration = Math.max(
-      200,
-      Math.log10(Math.max(Math.abs(target - from), 0.001)) * 300,
-    );
+    const calculatedDuration = duration
+      ? duration
+      : Math.max(
+          200,
+          Math.log10(Math.max(Math.abs(target - from), 0.001)) * 300,
+        );
 
     const step = (now: number) => {
       const elapsed = now - start;
-      const t = Math.min(elapsed / duration, 1);
+      const t = Math.min(elapsed / calculatedDuration, 1);
       const eased = t * (2 - t);
 
       const current = from + (target - from) * eased;
@@ -76,12 +80,12 @@ export default function AnimatedNumber({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-0.5 justify-start text-xs font-semibold tabular-nums",
+        "inline-flex items-center gap-1 justify-start text-xs font-semibold tabular-nums",
         className,
         showCoins && "mx-1",
       )}
     >
-      {showCoins && <Coin className="!size-4" />}
+      {showCoins && <Coin className="!size-3.5" />}
       {display}
     </div>
   );

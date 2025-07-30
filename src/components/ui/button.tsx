@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import * as React from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -22,8 +23,9 @@ const buttonVariants = cva(
         secondary: "bg-dark-1 text-light-4  hover:bg-light-5",
         battleSortBy: "bg-dark-2 text-light-1  hover:bg-dark-3",
         ghost: "bg-transparent text-light-4 hover:bg-light-5",
-        flatRed: "bg-[#25392E] text-red-2 hover:bg-[#25392E]",
-        flatOrange: "text-orange-2 bg-[#25392E] hover:bg-[#25392E]",
+        ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
+        toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
+        toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
       },
       size: {
         default: "h-10 px-4",
@@ -31,6 +33,7 @@ const buttonVariants = cva(
         md: "h-10 px-4",
         lg: "h-10 px-8",
         icon: "size-10 p-0",
+        "hug-sm": "h-auto px-3 py-2 text-sm",
         "md-icon": "size-9 p-0 text-sm",
         "sm-icon": "size-8 p-0 text-sm",
         "xs-icon": "size-6 p-0 text-sm",
@@ -50,6 +53,7 @@ export interface ButtonProps
   asChild?: boolean;
   loading?: boolean;
   requiresAuth?: boolean;
+  mobileSize?: VariantProps<typeof buttonVariants>["size"];
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -62,6 +66,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       loading,
       disabled,
       requiresAuth,
+      mobileSize,
       ...props
     },
     ref,
@@ -72,12 +77,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
     const ssoModal = useModal(EModalType.SSO_MODAL);
 
+    const { isMobile } = useDeviceSize();
+
     return (
       <Comp
         className={cn(
           buttonVariants({
             variant,
-            size,
+            size: mobileSize && isMobile ? mobileSize : size,
             className,
           }),
           "",

@@ -36,27 +36,25 @@ const CaseItem = ({
   return (
     <div
       className={twMerge(
-        "flex size-[60px]  items-center justify-start gap-1 rounded-md transition  hover:cursor-pointer px-3 opacity-40",
-        isActive && isTile === false && "z-20  px-2 w-[181px] transition",
+        "flex h-[60px] items-center justify-start gap-1 transition-all hover:cursor-pointer px-3 opacity-40 group",
+        isActive && isTile === false && "z-20 px-2",
         isActive && "opacity-100",
-        "hover:brightness-[1.3]",
       )}
-      key={`case-${index}`}
       onClick={() => handleViewCase(battleCase)}
     >
       <div
         className={cn(
-          "flex w-[74px] h-[43px] items-center justify-center rounded-md transition -mx-[22px]",
+          "flex w-[74px] h-[43px] items-center justify-center  transition-all -mx-[22px]",
           isActive &&
             isTile === false &&
-            " justify-start w-[118px] h-[60px] mb-2 transition",
+            " justify-start w-[118px] h-[60px] mb-2",
           isActive && isTile !== false && "scale-[1.6] mb-2 px-2",
         )}
       >
         <Image
           src={battleCase.imageUrl}
           alt=""
-          className="relative object-contain "
+          className="relative object-contain transition-all duration-300 group-hover:brightness-[1.2]"
           width={100}
           height={100}
           unoptimized
@@ -67,15 +65,15 @@ const CaseItem = ({
 
       <div
         className={cn(
-          "relative left-[-10px] flex-col gap-1 hidden ",
+          "relative left-[-6px] flex-col gap-1 hidden ",
           isActive && isTile === false && "flex",
         )}
       >
-        <div className="mt-1 w-full truncate text-xs text-light-2">
+        <div className="mt-1 w-full truncate text-xs font-medium text-light-2">
           {battleCase.name}
         </div>
-        <div className="flex items-center gap-1 text-xs font-semibold text-white">
-          <Coin className="size-3 md:size-3.5" />
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+          <Coin className="size-3.5" />
 
           <div>{battleCase.price}</div>
         </div>

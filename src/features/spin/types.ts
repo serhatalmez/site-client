@@ -2,9 +2,9 @@ import type { LevelInfo } from "@/types/level";
 
 enum RouletteColorsEnum {
   BLACK = "BLACK",
-  BAIT = "BAIT",
   GOLD = "GOLD",
   RED = "RED",
+  BAIT = "BAIT",
 }
 
 interface RoulleteProvablyFair {
@@ -25,6 +25,7 @@ interface RouletteRound {
 interface RouletteRoundResponse {
   timestamp: number;
   startingAt: number;
+  createdAt: number;
   roundId: number;
   isFinished: boolean;
   last10Rolls: number[];

@@ -1,6 +1,8 @@
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 
+import { getBattleMode } from "@/app/battles/utils/get-battle-mode";
+import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { BattleStates } from "@/features/battles/constants";
@@ -9,31 +11,30 @@ import type { CaseBattleInterface } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import Cases from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
-import { commafy } from "@/utils/commafy";
 
 import Winners from "./winners";
 
 function BattleFinished({
   battle,
-  currentBattleState,
-  isInitialized,
+  currentState,
 }: {
   battle: CaseBattleInterface;
-  currentBattleState: BattleStates;
-  isInitialized: boolean;
+  currentState: BattleStates;
 }) {
   const router = useRouter();
   const hasPlayedRef = React.useRef(false);
-  const [fadeClass, setFadeClass] = React.useState("");
+
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   const createSameBattle = () => {
     if (!battle) return;
 
+    const mode = getBattleMode(battle);
+
     useBattlesStore.setState({
       selectedCases: battle.cases || [],
       selectedVersus: battle.userMode,
-      selectedMode: battle.battleMode,
+      selectedMode: mode,
       isGoldenSpin: battle.isGoldenSpin,
       isFastSpin: battle.isFastSpin,
       isPrivate: battle.isPrivate,
@@ -45,13 +46,7 @@ function BattleFinished({
   };
 
   useEffect(() => {
-    if (currentBattleState === BattleStates.FINISHED) {
-      setFadeClass("opacity-100 transition-all duration-1500");
-    }
-  }, [currentBattleState]);
-
-  useEffect(() => {
-    if (!hasPlayedRef.current && currentBattleState === BattleStates.FINISHED) {
+    if (!hasPlayedRef.current && currentState === BattleStates.FINISHED) {
       soundManager.play(SOUND_KEYS.WIN);
       hasPlayedRef.current = true;
     }
@@ -59,48 +54,44 @@ function BattleFinished({
     return () => {
       hasPlayedRef.current = false;
     };
-  }, [currentBattleState]);
+  }, [currentState]);
 
   const amountWonPerUser = battle.winners?.amountPerUser || 0;
   const amountOfUsers = battle.winners?.winningTeamUsers?.length || 1;
 
-  if (currentBattleState !== BattleStates.FINISHED || !isInitialized)
-    return null;
+  if (currentState !== BattleStates.FINISHED) return null;
 
   return (
     <div
       ref={containerRef}
-      className={`absolute flex w-full flex-col items-center justify-center gap-2 opacity-0 transition-all  ${fadeClass}`}
+      className={`absolute z-20 flex size-full  flex-col items-center justify-center gap-4 overflow-hidden`}
     >
-      <div className="text-xs font-semibold text-yellow-2">WINNERS</div>
-      <div className="  flex items-center gap-2 text-sm font-bold text-white">
+      <div className="flex animate-fade-in-up flex-col items-center gap-4 opacity-0">
+        <div className="text-xs font-semibold text-yellow-2">WINNERS</div>
+
         {battle.winners && (
           <Winners users={battle.users} winners={battle.winners} />
         )}
       </div>
-      <div className=" mb-1 flex items-center gap-2 text-5xl font-bold text-green-1">
-        {/* <img src="/icons/coin.webp" alt="coin" className="z-[999] size-9" /> */}
-        <Coin className="z-[999] size-9" />
-        {commafy(amountWonPerUser * amountOfUsers)}
+
+      <div className="flex animate-fade-in-up items-center gap-2  opacity-0 delay-150">
+        <Coin className="z-[999] size-12" />
+        <AnimatedNumber
+          animate
+          className="text-5xl font-bold leading-none text-green-1"
+          value={amountWonPerUser * amountOfUsers}
+          duration={2000}
+        />
       </div>
-      <Button onClick={createSameBattle}>
+      <Button
+        size="hug-sm"
+        onClick={createSameBattle}
+        className="animate-fade-in-up opacity-0 delay-300"
+      >
         <Cases />
         Recreate Battle
       </Button>
-      <div
-        className="absolute z-0 size-[300px] rounded-full opacity-15"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(34,197,94,1) 0%, rgba(34,197,94,0) 70%)",
-        }}
-      />
-      <div
-        className="absolute z-0 size-[420px] rounded-full opacity-20"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(34,197,94,.8) 0%, rgba(34,197,94,0) 70%)",
-        }}
-      />
+      <div className="absolute -z-10 size-[160px] animate-fade-in rounded-full bg-green-1/60 blur-[80px]" />
     </div>
   );
 }

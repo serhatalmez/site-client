@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { BattleStates } from "@/features/battles/constants";
 import { callBot, cancelBattle, joinBattle } from "@/features/battles/domain";
 import type { DetailedBattleUserInterface } from "@/features/battles/types";
+import Bot from "@/icons/bot.svg";
 import Checkbox from "@/icons/check.svg";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
@@ -16,20 +16,24 @@ import { formatName } from "@/utils/format-name";
 interface PreparingStateProps {
   battleId?: string;
   user?: DetailedBattleUserInterface;
+  users?: DetailedBattleUserInterface[];
+  localClientId?: string;
   isSelf?: boolean;
   joinPrice?: number;
-  hasPlayers: boolean | undefined;
-  currentBattleState: BattleStates;
+  playerCount: number;
+  slots: number;
   className?: string;
 }
 
 const PreparingState: React.FC<PreparingStateProps> = ({
   battleId,
   user,
+  users,
+  localClientId,
   isSelf,
   joinPrice,
-  hasPlayers,
-  currentBattleState,
+  playerCount,
+  slots,
   className,
 }) => {
   const router = useRouter();
@@ -39,6 +43,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   });
 
   const callBotsMutation = useMutation({
+    mutationKey: ["callBots"],
     mutationFn: callBot,
   });
 
@@ -46,7 +51,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     mutationFn: cancelBattle,
   });
 
-  if (!user || currentBattleState !== BattleStates.PREPARING) return null;
+  if (!user) return null;
 
   function handleCancelBattle() {
     if (!battleId) return;
@@ -72,6 +77,16 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     }
   }
 
+  function handleFillBots() {
+    if (!battleId || !user) return;
+
+    users?.forEach((user) => {
+      if (user.isEmpty) {
+        callBotsMutation.mutate({ id: battleId, seat: user.seat });
+      }
+    });
+  }
+
   const loading = joinBattleMutation.isPending || callBotsMutation.isPending;
 
   return (
@@ -84,56 +99,76 @@ const PreparingState: React.FC<PreparingStateProps> = ({
       <div className="relative flex size-full items-center justify-center">
         {user.username ? (
           <div className="flex flex-col items-center gap-3 md:gap-6">
-            <div className="flex size-12 items-center justify-center overflow-hidden rounded-lg border border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)] md:size-[72px]">
-              <Image
-                src={
-                  user.avatar
-                    ? user.avatar
-                    : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
-                }
-                alt="user avatar"
-                width={72}
-                height={72}
-              />
-            </div>
-
-            <div className="text-balance text-center font-bold text-white max-md:text-xs md:text-base">
-              {formatName(user.seat, user.id, user.username)}
-            </div>
-
-            <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
-              <Checkbox className="size-4" /> Ready
-            </div>
-
-            {isSelf && user.avatar && (
+            {localClientId === user.id && isSelf && playerCount === 1 && (
               <Button
                 variant="ghost"
-                className={cn(
-                  `absolute size-auto p-2 md:px-4 md:py-3 bottom-6 text-[10px] md:text-sm opacity-50 hover:opacity-100 transition-all`,
-                )}
-                disabled={hasPlayers}
+                size="hug-sm"
+                className="!font-medium"
                 onClick={handleCancelBattle}
               >
                 Cancel Battle
               </Button>
             )}
+
+            <Image
+              src={
+                user.avatar
+                  ? user.avatar
+                  : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
+              }
+              loading="eager"
+              alt="user avatar"
+              className="size-12 rounded-2xl border-2 border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)] md:size-[72px]"
+              width={72}
+              height={72}
+            />
+
+            <div className="text-balance text-center font-bold text-white max-md:text-xs md:text-base">
+              {formatName(user.seat, user.id, user.username)}
+            </div>
+
+            {(!isSelf ||
+              !(
+                localClientId === user.id &&
+                isSelf &&
+                playerCount !== slots
+              )) && (
+              <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
+                <Checkbox className="size-4" /> Ready
+              </div>
+            )}
+
+            {localClientId === user.id && isSelf && playerCount !== slots && (
+              <Button
+                loading={loading}
+                onClick={handleFillBots}
+                mobileSize={"sm"}
+                size="hug-sm"
+              >
+                <Bot className="size-[18px]" />
+                Fill Bots
+              </Button>
+            )}
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-3 md:gap-6">
-            <Loader2 className=" size-12 animate-spin text-yellow-2 md:size-[72px]" />
-            <div className="text-xxs text-center text-light-2 md:text-base">
+            <Loader2 className=" size-10 animate-spin text-yellow-2 md:size-[72px]" />
+            <div className="text-center text-xs font-medium text-light-3 md:text-base">
               Awaiting player
             </div>
             <Button
               onClick={handleJoinBattle}
-              className="h-6 w-16 text-xs md:h-8 md:w-32"
-              size="sm"
+              size="hug-sm"
+              className={cn(!isSelf && "md:min-w-24")}
+              mobileSize={"sm"}
               loading={loading}
             >
-              {isSelf ? "Call Bot" : "Join"}
+              <span className={cn(loading && "hidden")}>
+                {isSelf ? "Fill Bot" : "Join"}
+              </span>
             </Button>
 
-            {isSelf && (
+            {!isSelf && (
               <div className="flex items-center justify-center gap-1 text-xs font-bold text-white md:gap-2 md:text-base">
                 <Coin className="size-3 md:size-4" />
                 <div>{commafy(joinPrice)}</div>

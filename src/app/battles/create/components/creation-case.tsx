@@ -7,8 +7,8 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { CaseTags } from "@/components/case-tag-selector";
 import { Button } from "@/components/ui/button";
+import { CASE_TAGS } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
@@ -20,10 +20,9 @@ import { commafy } from "@/utils/commafy";
 
 const CreationCase = ({
   content,
-  lightBg,
   haveAmount = true,
   draggable,
-}: ICreationCaseProps) => {
+}: CreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
@@ -69,41 +68,57 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full sm:w-full h-[219px] md:w-full gap-2 flex-col 
-        items-center cursor-pointer border border-[#202430] justify-center rounded`,
+        `z-5 relative flex w-full sm:w-full md:w-full flex-col hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
+        items-center cursor-pointer border border-dark-1 justify-center rounded-md bg-gradient-to-t from-[#1F2332] to-[#181A22]`,
         draggable && "cursor-move",
       )}
-      style={{
-        background: `radial-gradient(73% 54.75% at 4.67% 0%, #2B2F3E 0%, #191B22 100%)`,
-      }}
     >
-      <div className="relative flex size-full flex-col items-center">
-        <div className="absolute left-2 top-2">
-          <CaseTags tags={content.tags} />
-        </div>
-        <div
-          className="absolute right-2 top-2 z-10 cursor-pointer"
-          onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            openModal({
-              content: content,
-              previous: "CREATE",
-            });
-          }}
-        >
-          <InfoFilled className="size-5 text-light-5" />
-        </div>
+      <div className="absolute left-2 top-2 grid auto-cols-auto grid-flow-col gap-1">
+        {Object.entries(CASE_TAGS)
+          .filter(([key]) =>
+            content.tags.includes(key as keyof typeof CASE_TAGS),
+          )
+          .map(([index, tag]) => (
+            <div
+              key={index}
+              className={twMerge(
+                "rounded-full text-[10px] flex items-center justify-center px-2 py-1 font-medium",
+              )}
+              style={{
+                background: tag.colors.background,
+                color: tag.colors.text,
+              }}
+            >
+              {tag.label}
+            </div>
+          ))}
+      </div>
+      <div className="relative flex size-full flex-col items-center pb-6">
+        {haveAmount && (
+          <div
+            className="absolute right-2 top-2 z-10 cursor-pointer"
+            onClick={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              openModal({
+                content: content,
+                previous: "CREATE",
+              });
+            }}
+          >
+            <InfoFilled className="size-5 text-light-5" />
+          </div>
+        )}
 
         <div
           onContextMenu={(e) => {
             e.preventDefault();
             e.stopPropagation();
           }}
-          className="relative flex size-full items-center justify-center pt-4"
+          className="relative flex size-full items-center justify-center py-6 "
         >
           <Image
-            className="z-1 absolute"
+            className="z-1 relative scale-110"
             src={content.imageUrl}
             alt={content.name}
             width={302}
@@ -115,13 +130,13 @@ const CreationCase = ({
         </div>
         <div
           className={twMerge(
-            "flex flex-col w-full items-center justify-center text-sm px-3 mt-4",
+            "flex flex-col w-full items-center justify-center px-3 gap-4",
           )}
         >
-          <span className="text-balance text-center text-sm font-bold text-white">
+          <span className="max-w-full truncate text-nowrap text-center text-sm font-medium text-light-2">
             {content.name}
           </span>
-          <span className="flex h-[34px] items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
+          <span className="flex items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
             <Coin className="size-4" />
             {commafy(content.price)}
           </span>
@@ -129,11 +144,11 @@ const CreationCase = ({
       </div>
 
       {haveAmount && (
-        <div className="relative  mb-2 flex h-[34px] w-full items-center justify-center px-2">
+        <div className="relative flex h-8 w-full items-center justify-center px-2 pb-6 pt-2">
           {amount === undefined || amount <= 0 ? (
             <Button
               variant="green"
-              className="h-[34px] w-full text-sm font-semibold"
+              className="!h-8 w-full text-sm font-semibold"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
@@ -143,8 +158,7 @@ const CreationCase = ({
           ) : (
             <div
               className={twMerge(
-                "flex bg-dark-1 w-full items-center h-[34px] justify-between rounded-md border shadow-gray border-gray-b/50",
-                lightBg && "border-dark-2 bg-dark-4/40",
+                "flex bg-dark-2 w-full items-center justify-between rounded !h-9",
               )}
             >
               <Button
@@ -160,9 +174,6 @@ const CreationCase = ({
                 type="number"
                 value={amount}
                 className="w-12 text-center font-bold text-white"
-                // className="w-12 text-center font-bold text-white border border-light-5/30 rounded-xl
-                // bg-[linear-gradient(90deg,rgba(49,54,67,0.3)_0%,rgba(255,255,255,0)_50%,rgba(49,54,67,0.3)_100%)]"
-
                 onChange={(e) => {
                   const newAmount = parseInt(e.target.value, 10);
 
@@ -191,9 +202,8 @@ const CreationCase = ({
   );
 };
 
-interface ICreationCaseProps {
+interface CreationCaseProps {
   content: CaseWithSkinsInterface;
-  lightBg?: boolean;
   haveAmount?: boolean;
   draggable?: boolean;
 }

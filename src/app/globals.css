@@ -681,6 +681,35 @@ input[type="number"] {
   margin-right: 280px !important;
 }
 
+.text-countdown-small-shadow {
+  color: #ffc91a;
+  text-shadow:
+    0 2.5px 0px #b2810a,
+    0 -2.5px 0em #ffd753,
+    0 0 0.75em #ffd753;
+}
+
+.text-countdown-big-shadow {
+  color: #ffc91a;
+  text-shadow:
+    0 8px 0px #b2810a,
+    0 -8px 0em #ffd753;
+}
+
+.mask-right {
+  mask-image: linear-gradient(to right, black, black 80%, transparent 100%);
+}
+
+.mask-down {
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    black 10%,
+    transparent 90%,
+    transparent 100%
+  );
+}
+
 /* http://meyerweb.com/eric/tools/css/reset/ 
    v2.0 | 20110126
    License: none (public domain)

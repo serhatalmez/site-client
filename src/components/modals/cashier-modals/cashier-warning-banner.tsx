@@ -1,8 +1,8 @@
 import React from "react";
 
 import type { WalletCryptoMethodType } from "@/features/wallet/types";
+import Coin from "@/icons/coin.svg";
 import Warning from "@/icons/warning.svg";
-
 interface WarningBannerProps {
   type: "DEPOSIT" | "WITHDRAW";
   method: WalletCryptoMethodType;
@@ -28,7 +28,8 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
         {type === "DEPOSIT" && (
           <span className="text-light-2">
             {" "}
-            Minimum deposit amount is 10 coins
+            Minimum deposit amount is 10 coins (10{" "}
+            <Coin className="inline-block" /> = $6)
           </span>
         )}
       </span>

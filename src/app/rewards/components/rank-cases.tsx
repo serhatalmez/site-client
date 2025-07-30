@@ -184,15 +184,15 @@ const RankCases: React.FC<RankCasesProps> = ({
           }}
         >
           {visibleRanks.map((rank, index) => (
-            <div key={rank.id} className="flex flex-col items-center ">
-              <div className="mb-2 flex w-full flex-row items-center gap-3 self-stretch">
-                <div className="relative size-6 flex-none">
+            <div key={rank.id} className="flex flex-col items-center gap-4">
+              <div className="relative flex w-full flex-row items-center gap-3">
+                <div className="relative size-6">
                   <Image
                     src={rank.iconUrl}
                     alt={rank.name}
                     width={23}
                     height={28}
-                    className="absolute left-[4.45px] top-[2px] h-7 w-[23px] object-contain"
+                    className="absolute h-7 w-[23px] object-contain"
                   />
                 </div>
 
@@ -201,7 +201,7 @@ const RankCases: React.FC<RankCasesProps> = ({
                     className={`h-[5px] w-[200px] grow rounded-full ${
                       ranks[index + visibleStartIndex].unlockXP > userXP
                         ? "bg-[#272C3A]"
-                        : "bg-gold-light"
+                        : "bg-yellow-2"
                     }`}
                   ></div>
                 )}

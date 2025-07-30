@@ -43,6 +43,18 @@ const colorToClassName = (color: "red" | "black" | "gold" | "bait") => {
   return "";
 };
 
+const colorToTileImageBorderClassName = (
+  color: "red" | "black" | "gold" | "bait",
+) => {
+  if (color === "red")
+    return `border-[#313341] border-2 group-hover:border-[#4F4E5A]/70`;
+  if (color === "black")
+    return `border-[#222539] border-2 group-hover:border-[#2A325F]/70`;
+  if (color === "bait")
+    return `border-[#382323] border-2 group-hover:border-[#673131]/70`;
+  return "";
+};
+
 const colorToPlayedClassName = (color: "red" | "black" | "gold" | "bait") => {
   if (color === "red")
     return `bg-[#B4B2C3] border-[#FFFFFF]/50 hover:bg-[#B4B2C3] hover:border-[#FFFFFF]/50`;
@@ -59,6 +71,7 @@ export {
   colorToClassName,
   colorToNumber,
   colorToPlayedClassName,
+  colorToTileImageBorderClassName,
   numberToColor,
   numberToColorWihoutBait,
 };

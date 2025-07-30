@@ -50,7 +50,7 @@ const CreatorProgramBanner = () => {
                     height={300}
                     className="translate-x-4 translate-y-4 rotate-[-8deg] object-contain sm:translate-x-6 sm:translate-y-6 md:translate-x-8 md:translate-y-8"
                   />
-                  <div className="absolute top-5 size-32 rounded-full bg-gold-light-1 opacity-20 blur-2xl sm:size-40 md:size-48"></div>
+                  <div className="absolute top-5 size-32 rounded-full text-yellow-2 opacity-20 blur-2xl sm:size-40 md:size-48"></div>
                 </div>
               </div>
             </div>

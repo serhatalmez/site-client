@@ -27,19 +27,19 @@ const CSGoldDesc = () => {
       >
         <div className="grid grid-cols-2 gap-6 p-6">
           <div>
-            <p className="mb-4 text-xl font-bold text-white-b">
+            <p className="mb-4 text-xl font-bold text-light-1">
               <Trans id="infoMore.title.1">
                 CSGold: Your Ultimate Skin Gaming Platform
               </Trans>
             </p>
-            <p className="mb-4 text-base font-bold text-white-b">
+            <p className="mb-4 text-base font-bold text-light-1">
               <Trans id="infoMore.title.2">Gamemodes Overview</Trans>
             </p>
 
             <div className="space-y-3">
-              <div>
-                <p className="text-sm font-bold text-foreground">Spin</p>
-                <p className="text-sm text-foreground">
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-light-2">Spin</p>
+                <p className="text-sm text-light-3">
                   <Trans id="infoMore.gameMode.spin">
                     A luck-based game. Play on outcomes like Black, Gold, White,
                     and Inferno! Come see if fortune favors you.
@@ -47,9 +47,9 @@ const CSGoldDesc = () => {
                 </p>
               </div>
 
-              <div>
-                <p className="text-sm font-bold text-foreground">Cases</p>
-                <p className="text-sm text-foreground">
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-light-2">Cases</p>
+                <p className="text-sm text-light-3">
                   <Trans id="infoMore.gameMode.cases">
                     Open virtual cases to receive exclusive CS:GO skins. Each
                     case holds the potential for rare and valuable items, making
@@ -58,9 +58,9 @@ const CSGoldDesc = () => {
                 </p>
               </div>
 
-              <div>
-                <p className="text-sm font-bold text-foreground">Battles</p>
-                <p className="text-sm text-foreground">
+              <div className="space-y-2">
+                <p className="text-sm font-bold text-light-2">Battles</p>
+                <p className="text-sm text-light-3">
                   <Trans id="infoMore.gameMode.battles">
                     Engage in competitive case battles where 2-4 players
                     compete, and the winner takes all the items. It&apos;s a
@@ -69,11 +69,11 @@ const CSGoldDesc = () => {
                 </p>
               </div>
 
-              <div>
-                <p className="text-base font-bold text-white-b">
+              <div className="space-y-2">
+                <p className="text-base font-bold text-light-1">
                   <Trans id="infoMore.title.3">Affiliate Program</Trans>
                 </p>
-                <p className="text-sm text-foreground">
+                <p className="text-sm text-light-3">
                   <Trans id="infoMore.description.1">
                     Want to earn while you play? Our affiliate program lets you
                     do just that! By referring friends to CSGold, you can earn
@@ -81,7 +81,7 @@ const CSGoldDesc = () => {
                     three cases for free after their first deposit,
                   </Trans>
                 </p>
-                <p className="mt-3 text-sm text-foreground">
+                <p className="mt-3 text-sm text-light-3">
                   <Trans id="infoMore.description.2">
                     Sign up at csgold.bet to create your unique referral code
                     and track your progress through the affiliate dashboard.
@@ -98,10 +98,10 @@ const CSGoldDesc = () => {
           </div>
           <div>
             <div>
-              <p className="mb-3 text-base font-bold text-white-b">
+              <p className="mb-2 text-base font-bold text-light-1">
                 <Trans id="infoMore.title.4">Rewards System</Trans>
               </p>
-              <p className="text-sm text-foreground">
+              <p className="text-sm text-light-3">
                 <Trans id="infoMore.description.3">
                   At CSGold, we believe in rewarding our users for their loyalty
                   and engagement. Our rewards program is structured around ranks
@@ -109,7 +109,7 @@ const CSGoldDesc = () => {
                   exclusive perks.
                 </Trans>
               </p>
-              <p className="mt-4 text-sm text-foreground">
+              <p className="mt-4 text-sm text-light-3">
                 <Trans id="infoMore.description.4">
                   As a new user, you start at the Gladiator rank with 0 XP,
                   gaining access to an exclusive Gladiator Case and 15% rakeback
@@ -125,8 +125,8 @@ const CSGoldDesc = () => {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-base font-bold text-white-b">Payments</p>
-              <p className="text-sm text-foreground">
+              <p className="mb-2 text-base font-bold text-light-1">Payments</p>
+              <p className="text-sm text-light-3">
                 <Trans id="infoMore.description.5">
                   CSGold supports a wide range of payment methods for your
                   convenience, including credit cards, cryptocurrencies, and
@@ -136,10 +136,10 @@ const CSGoldDesc = () => {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-base font-bold text-white-b">
+              <p className="mb-2 text-base font-bold text-light-1">
                 <Trans id="infoMore.title.5">Customer Support</Trans>
               </p>
-              <p className="text-sm text-foreground">
+              <p className="text-sm text-light-3">
                 <Trans id="infoMore.description.6">
                   Our dedicated customer support team is available 24/7 to
                   assist you with any questions or issues you may have. Reach
@@ -150,8 +150,8 @@ const CSGoldDesc = () => {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-base font-bold text-white-b">Fairness</p>
-              <p className="text-sm text-foreground">
+              <p className="mb-3 text-base font-bold text-light-1">Fairness</p>
+              <p className="text-sm text-light-3">
                 <Trans id="infoMore.description.7">
                   We take fairness seriously at CSGold, implementing measures
                   like provably fair algorithms and transparent odds to ensure a
@@ -163,13 +163,18 @@ const CSGoldDesc = () => {
         </div>
       </div>
 
-      <div className="relative">
+      <div
+        className={cn(
+          "bottom-0 left-0 w-full",
+          expanded ? "relative pb-6" : "absolute z-10 pb-3",
+        )}
+      >
         {!expanded && (
           <div className="absolute bottom-0 left-0 h-60 w-full bg-fade-to-background" />
         )}
 
-        <div className="relative z-10 flex justify-center px-6 pb-6">
-          <Button onClick={() => setExpanded(!expanded)} variant="ghost">
+        <div className="relative z-10 flex justify-center px-6">
+          <Button onClick={() => setExpanded(!expanded)} variant={"ghost"}>
             {expanded ? "Show Less" : "Show More"}
           </Button>
         </div>

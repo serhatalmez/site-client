@@ -12,7 +12,7 @@ export function CreateBattleHeader() {
     <div className="flex w-full items-center justify-between rounded">
       <div className="relative flex gap-3">
         <Link href="/battles">
-          <Button variant="ghost" size="icon">
+          <Button variant="ghostLight" size="icon">
             <ChevronLeft className="size-10" />
           </Button>
         </Link>
