@@ -1,7 +1,7 @@
 "use client";
 
 import { useLingui } from "@lingui/react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import {
   Select,
@@ -10,13 +10,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { changeLocale, getClientLocale } from "@/utils/locale";
 import {
-  addLocaleToPathname,
-  getLocaleFromPathname,
   languageConfigs,
-  removeLocaleFromPathname,
   type ValidLocale,
-} from "@/utils/valid-locales";
+} from "@/utils/locale/valid-locales";
 
 interface LanguageSelectorProps {
   className?: string;
@@ -30,18 +28,35 @@ export function LanguageSelector({
   showNativeName = false,
 }: LanguageSelectorProps) {
   const { i18n } = useLingui();
-  const router = useRouter();
-  const pathname = usePathname();
+  const [currentLocale, setCurrentLocale] =
+    useState<ValidLocale>(getClientLocale());
 
-  const currentLocale = getLocaleFromPathname(pathname);
+  useEffect(() => {
+    // Update state when locale changes
+    const checkLocale = () => {
+      const locale = getClientLocale();
+      if (locale !== currentLocale) {
+        setCurrentLocale(locale);
+      }
+    };
+
+    // Check on mount
+    checkLocale();
+
+    // Listen for changes
+    window.addEventListener("focus", checkLocale);
+
+    return () => {
+      window.removeEventListener("focus", checkLocale);
+    };
+  }, [currentLocale]);
+
   const currentLanguage = languageConfigs[currentLocale];
 
   const handleLanguageChange = (newLocale: ValidLocale) => {
-    const pathWithoutLocale = removeLocaleFromPathname(pathname);
-    const newPath = addLocaleToPathname(pathWithoutLocale, newLocale);
-
-    // Navigate to new path
-    router.push(newPath);
+    if (newLocale !== currentLocale) {
+      changeLocale(newLocale);
+    }
   };
 
   return (

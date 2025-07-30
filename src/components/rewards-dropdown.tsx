@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import toast from "react-hot-toast";
 
-import { fetchInfoUser } from "@/app/[lang]/rewards/api/rewards-api";
-import { RAKEBACK_IMAGES } from "@/app/[lang]/rewards/components/case-display";
+import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
 import { Icons } from "@/constants/icons";
 import type { TPrizePoolType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";

@@ -14,142 +14,207 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/affiliates/components/affiliate-stats.tsx
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.description.1"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.description.2"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.description.3"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.description.4"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.title.1"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.tittle.2"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.tittle.3"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.tittle.4"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.tittle.5"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/signedout-welcome.tsx
+msgid "affiliates.logged_out.tittle.6"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/tier-card.tsx
+msgid "affiliates.tiers.title.2"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/tier-card.tsx
+msgid "affiliates.tiers.title.3"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/tier-card.tsx
+msgid "affiliates.tiers.tittle.1"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/affiliate-stats.tsx
 msgid "affiliates.tittle.1"
 msgstr "AFILIADOS"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/affiliates/components/affiliate-stats.tsx
+#: src/app/affiliates/components/affiliate-stats.tsx
 msgid "affiliates.tittle.2"
 msgstr "TOTAL JOGADO"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/affiliates/components/affiliate-stats.tsx
+#: src/app/affiliates/components/affiliate-stats.tsx
 msgid "affiliates.tittle.3"
 msgstr "TOTAL DEPOSITADO"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.1"
 msgstr "CSGold usa um hash seguro e gerado aleatoriamente para tornar todos os modos de jogo justos. O sistema CSGold é projetado para que ninguém possa saber ou obter o resultado de um jogo ou jogos antes que a rodada termine.<0/>Os jogos são determinados por duas sementes geradas aleatoriamente que, quando combinadas, decidem o resultado do jogo / rodada.<1/>Ninguém na equipa CSGold sabe o resultado dos jogos antes que a rodada termine. O sistema será sempre comprovadamente justo."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.10"
 msgstr "As recompensas são atribuídas com base na gravidade e impacto do bug reportado. As recompensas podem variar de tokens do site a compensação monetária. A recompensa exata será determinada pela nossa equipa após avaliar o bug."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.11"
 msgstr "O tempo para receber uma recompensa pode variar dependendo da complexidade do bug e do processo de verificação. A nossa equipa irá rever o relatório e, se válido, processar a recompensa o mais rapidamente possível."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.12"
 msgstr "Sim, pode reportar bugs anonimamente. No entanto, fornecer informações de contacto pode ajudar-nos a entrar em contacto consigo para mais detalhes e garantir que recebe a recompensa apropriada."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.2"
 msgstr "Por favor, certifique-se de que o seu perfil Steam é público e que o seu link de troca está atualizado e válido. Se isso não funcionar e ainda estiver com problemas, entre em contacto com um dos nossos funcionários no Discord CSGold, indo para o separador #suporte e clicando em \"criar um ticket\". Dentro do ticket que criou, por favor, publique o seguinte para que um membro da equipa possa ajudá-lo de imediato: <0/>Link do perfil Steam / Steam ID 64 - e uma explicação detalhada do problema e do que ocorreu."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.3"
 msgstr "Se depositou itens ou moeda para obter tokens do site e não os recebeu, por favor, crie um ticket de suporte no Discord CSGold em #suporte, descreva a situação no ticket e forneça todas as provas e conhecimentos, sejam recibos ou trocas recentes. Por favor, certifique-se de incluir o seu Steam ID 64 ou link do perfil Steam para que a equipa saiba qual conta está com problemas e possa financiar-lhe os tokens em falta."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.4"
 msgstr "Isso pode ser devido a ter um perfil Steam privado ou não possuir Rust, ou também pode ser que não tenha #CSGold no seu nome Steam. Depois de ter atualizado o seu nome Steam, certifique-se de que termina sessão no site (encontrado no separador de perfil) e volta a iniciar sessão. Se o problema persistir, por favor, crie um ticket no Discord CSGold em #suporte."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.5"
 msgstr "Para entrar em contacto com a equipa / suporte CSGold, por favor, junte-se ao Discord CSGold (clique no ícone no canto inferior esquerdo do chat para entrar) e crie um ticket no separador #suporte. Um membro da equipa estará lá para o ajudar com a sua questão o mais rapidamente possível."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.6"
 msgstr "Existe uma opção para silenciar sons ou diminuí-los um pouco na página de perfil > configurações.<0/>Se não conseguir encontrar como fazer isso, pode clicar com o botão direito do rato no cabeçalho do domínio onde diz (CSGold) e procurar por \"silenciar site\"."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.7"
 msgstr "Um bug bounty é uma recompensa oferecida a indivíduos por reportar bugs, especialmente aqueles relacionados a vulnerabilidades de segurança, no nosso sistema. Isso ajuda-nos a melhorar a segurança e a fiabilidade da nossa plataforma."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.8"
 msgstr "Para reportar um bug, por favor, junte-se ao Discord CSGold e crie um ticket. Forneça uma descrição detalhada do bug, passos para reproduzi-lo e quaisquer capturas de ecrã ou gravações de vídeo relevantes."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.answer.9"
 msgstr "Bugs que afetam a segurança, estabilidade ou funcionalidade da nossa plataforma são elegíveis para uma recompensa. Isso inclui, mas não se limita a, vulnerabilidades de segurança, exploits e problemas críticos de funcionalidade."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.1"
 msgstr "Como provamos que os nossos jogos são justos?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.10"
 msgstr "Como são atribuídas as recompensas?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.11"
 msgstr "Quanto tempo demora a receber uma recompensa?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.12"
 msgstr "Posso reportar bugs anonimamente?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.2"
 msgstr "Por que não consigo depositar?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.3"
 msgstr "Depositei itens, mas não fui creditado?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.4"
 msgstr "Por que não consigo reivindicar a torneira ou resgatar um código?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.5"
 msgstr "Como entrar em contacto com o suporte?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.6"
 msgstr "Como silencio os sons?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.7"
 msgstr "O que é um bug bounty?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.8"
 msgstr "Como reporto um bug?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/constants/questions.tsx
+#: src/app/faq/constants/questions.tsx
 msgid "faq.question.9"
 msgstr "Que tipo de bugs são elegíveis para uma recompensa?"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/faq/components/faq-client.tsx
+#: src/app/faq/components/faq-client.tsx
 msgid "faq.title.1"
 msgstr "Perguntas Frequentes"
 
@@ -854,32 +919,32 @@ msgid "infoMore.title.5"
 msgstr "Apoio ao Cliente"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/landing/components/welcome-banner.tsx
+#: src/app/landing/components/welcome-banner.tsx
 msgid "landing.auth.login"
 msgstr "Iniciar sessão"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/landing/components/welcome-banner.tsx
+#: src/app/landing/components/welcome-banner.tsx
 msgid "landing.auth.options"
 msgstr "Registar / Iniciar Sessão"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/landing/components/welcome-banner.tsx
+#: src/app/landing/components/welcome-banner.tsx
 msgid "landing.auth.start"
 msgstr " e comece a ganhar recompensas"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/landing/components/welcome-banner.tsx
+#: src/app/landing/components/welcome-banner.tsx
 msgid "landing.rewards"
 msgstr "Recompensas"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/landing/components/landing-page.tsx
+#: src/app/landing/components/landing-page.tsx
 msgid "landing.title.1"
 msgstr "Jogos da Casa"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/landing/components/welcome-banner.tsx
+#: src/app/landing/components/welcome-banner.tsx
 msgid "landing.user.section.tittle.1"
 msgstr "Bem-vindo de volta,"
 
@@ -894,106 +959,111 @@ msgid "navbar.games"
 msgstr "Jogos"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out-banner.tsx
+#: src/app/rewards/components/logged-out-banner.tsx
 msgid "rewards.loggedOut.description"
 msgstr "Adaptado para atender a jogadores de todos os tipos, o nosso programa permite-lhe progredir através de níveis e desbloquear caixas diárias, semanais e mensais."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out-banner.tsx
+#: src/app/rewards/components/logged-out-banner.tsx
 msgid "rewards.loggedOut.title.1"
 msgstr "Desfrute de Recompensas Premium em "
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out-banner.tsx
+#: src/app/rewards/components/logged-out-banner.tsx
 msgid "rewards.loggedOut.tittle.2"
 msgstr "Comece Agora"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.1"
 msgstr "A nossa equipa de especialistas está pronta a qualquer hora, dia ou noite, para fornecer assistência personalizada e garantir que tem tudo o que precisa para uma experiência perfeita."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.2"
 msgstr "A nossa equipa de especialistas está pronta a qualquer hora, dia ou noite, para fornecer assistência personalizada e garantir que tem tudo o que precisa para uma experiência perfeita."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.3"
 msgstr "A nossa equipa de especialistas está pronta a qualquer hora, dia ou noite, para fornecer assistência personalizada e garantir que tem tudo o que precisa para uma experiência perfeita."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.4"
 msgstr "A nossa equipa de especialistas está pronta a qualquer hora, dia ou noite, para fornecer assistência personalizada e garantir que tem tudo o que precisa para uma experiência perfeita."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.1"
 msgstr "Sistema de Classificação"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.2"
 msgstr "As Vantagens"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.3"
 msgstr "Sempre Aqui Para Si"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.4"
 msgstr "Serviço de Concierge Pessoal"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.5"
 msgstr "Benefícios Sem Complicações"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/rewards/components/logged-out.tsx
+#: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.6"
 msgstr "Bónus"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/spin/components/bet-container.tsx
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.unlock"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/spin/components/bet-container.tsx
 msgid "spin.colors.play"
 msgstr "JOGAR "
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/spin/components/header/header-buttons.tsx
+#: src/app/spin/components/header/header-buttons.tsx
 msgid "spin.header.button.fairness"
 msgstr "Justiça"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/spin/components/header/last-100.tsx
+#: src/app/spin/components/header/last-100.tsx
 msgid "spin.history.last100"
 msgstr "Últimos 100"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/spin/components/header/header.tsx
+#: src/app/spin/components/header/header.tsx
 msgid "spin.history.previousRolls"
 msgstr "Rodadas Anteriores"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/spin/components/header/last-100-skeleton.tsx
+#: src/app/spin/components/header/last-100-skeleton.tsx
 msgid "spin.skeleton.history.last100"
 msgstr "Últimos 100"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/spin/components/game.tsx
+#: src/app/spin/components/game.tsx
 msgid "spin.timer"
 msgstr "A RODAR EM"
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/tos/tos.tsx
+#: src/app/tos/tos.tsx
 msgid "tos.description.1"
 msgstr "Usar o CSGOLD como plataforma de negociação pode resultar no bloqueio da sua conta."
 
 #. js-lingui-explicit-id
-#: src/app/[lang]/tos/tos.tsx
+#: src/app/tos/tos.tsx
 msgid "tos.title.1"
 msgstr "Termos de Serviço"

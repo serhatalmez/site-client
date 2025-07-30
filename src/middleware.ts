@@ -1,40 +1,57 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-import { validLocales } from "./utils/valid-locales";
+import { defaultLocale, isValidLocale } from "./utils/locale/valid-locales";
+
+const LOCALE_COOKIE_NAME = "csgold-locale";
+const LOCALE_QUERY_PARAM = "lang";
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
-  const pathSegments = pathname.split("/").filter(Boolean);
-  const firstSegment = pathSegments[0] || "";
-
-  const foundLocale = validLocales.find(
-    (locale) => locale.toLowerCase() === firstSegment.toLowerCase(),
-  );
-
-  if (!foundLocale) {
-    const acceptLanguage = request.headers.get("accept-language") || "";
-    const preferredLocale =
-      acceptLanguage
-        .split(",")
-        .map((lang) => lang.split(";")[0].trim())
-        .find((lang) => validLocales.includes(lang)) || "en-US";
-
-    const newUrl = new URL(`/${preferredLocale}${pathname}`, request.url);
-    return NextResponse.redirect(newUrl);
-  }
-
-  if (foundLocale && firstSegment !== foundLocale) {
-    const restOfPath = pathSegments.slice(1).join("/");
-    const normalizedPath = `/${foundLocale}${restOfPath ? "/" + restOfPath : ""}`;
-    const newUrl = new URL(normalizedPath, request.url);
-    return NextResponse.redirect(newUrl);
-  }
-
+  const { searchParams } = request.nextUrl;
   const response = NextResponse.next();
 
-  response.headers.set("x-original-pathname", pathname);
+  const queryLocale = searchParams.get(LOCALE_QUERY_PARAM);
+
+  const cookieLocale = request.cookies.get(LOCALE_COOKIE_NAME)?.value;
+
+  const acceptLanguage = request.headers.get("accept-language") || "";
+  const browserLocale = acceptLanguage
+    .split(",")
+    .map((lang) => lang.split(";")[0].trim())
+    .find((lang) => isValidLocale(lang));
+
+  let locale = defaultLocale;
+
+  const setLocaleCookie = (loc: string) => {
+    response.cookies.set(LOCALE_COOKIE_NAME, loc, {
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+    });
+  };
+
+  if (queryLocale && isValidLocale(queryLocale)) {
+    locale = queryLocale;
+    setLocaleCookie(locale);
+  } else if (cookieLocale && isValidLocale(cookieLocale)) {
+    locale = cookieLocale;
+  } else if (browserLocale) {
+    locale = browserLocale;
+    setLocaleCookie(locale);
+  }
+
+  response.headers.set("x-locale", locale);
+  response.headers.set("x-original-pathname", request.nextUrl.pathname);
+
+  if (queryLocale && isValidLocale(queryLocale)) {
+    const newUrl = new URL(request.url);
+    newUrl.searchParams.delete(LOCALE_QUERY_PARAM);
+    return NextResponse.redirect(newUrl, {
+      headers: response.headers,
+      status: 302,
+    });
+  }
 
   return response;
 }
