@@ -23,7 +23,7 @@ const GIFCARD_PROVIDERS = [
         {KinguinGiftcardVariants.map((variant) => (
           <ProviderCard
             key={variant.name + variant.link}
-            logo={variant.logo}
+            logo={"https://cdn.csgold.bet" + variant.logo}
             name={variant.name}
             giftcard
             onClick={() => {
