@@ -75,6 +75,7 @@ export default function Spinner({
   );
 
   const spinnerRef = useRef<HTMLDivElement>(null);
+  const spinnerMarkerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
   const { isMobile } = useDeviceSize();
   const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
@@ -330,7 +331,7 @@ export default function Spinner({
   const lastScaledIndexRef = useRef<number | null>(null);
 
   const findClosestToCenter = useCallback(() => {
-    const marker = document.getElementById("csg-spinner-center-marker");
+    const marker = spinnerMarkerRef.current;
 
     const container = spinnerHolderRef.current;
     if (!container || !marker) return;
@@ -381,7 +382,7 @@ export default function Spinner({
 
     const intervalId = setInterval(() => {
       findClosestToCenter();
-    }, 1000 / 32);
+    }, 1000 / 8);
 
     return () => {
       clearInterval(intervalId);
@@ -395,6 +396,10 @@ export default function Spinner({
       )}
       ref={spinnerHolderRef}
     >
+      <div
+        className="absolute top-[40%] z-10 h-px w-full -translate-y-1/2 md:top-1/2"
+        ref={spinnerMarkerRef}
+      />
       <div
         className={cn(
           "relative top-0 flex items-center size-full overflow-hidden",

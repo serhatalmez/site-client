@@ -53,7 +53,7 @@ const CaseCounter: React.FC<CaseCounterProps> = ({
             <div
               key={"case-count-" + index}
               className={cn(
-                "bg-dark-1 text-light-4 size-[30px] rounded flex items-center justify-center text-xs font-bold",
+                "bg-dark-1 text-light-4 size-6 md:size-[30px] rounded flex items-center justify-center text-xs font-bold",
                 index === currentRound && "bg-light-4 text-light-1",
               )}
             >

@@ -23,6 +23,9 @@ const BattleUser = memo(
       if (battle.userMode === EBattlePlayerMode.TWO_V_TWO) {
         return index === 1;
       }
+      if (battle.userMode === EBattlePlayerMode.THREE_V_THREE) {
+        return index === 2;
+      }
       return index < totalUsers - 1;
     }, [battle.battleMode, battle.userMode, index, totalUsers]);
 

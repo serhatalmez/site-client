@@ -44,11 +44,24 @@ interface CaseSkinInterface {
   price: number;
   odds: number;
   imageUrl: string;
+  color: string;
+  caseUrl?: string;
+  caseName?: string;
   ticketStart: number;
   ticketEnd: number;
-  color: string;
-  caseName?: string;
-  caseUrl?: string;
+  additionalData?: CaseSkinAdditionalData;
+}
+
+interface CaseSkinSticker {
+  id: number;
+  name: string;
+  imageUrl: string;
+}
+
+interface CaseSkinAdditionalData {
+  stickers?: CaseSkinSticker[];
+  pattern?: number;
+  float?: number;
 }
 
 interface CaseInterface {

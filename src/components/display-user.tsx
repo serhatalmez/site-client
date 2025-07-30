@@ -13,6 +13,7 @@ type IShortUser = {
     Level: number;
     Tier: LevelTier;
   };
+  isAnon?: boolean;
   role?: string;
 };
 
@@ -99,7 +100,7 @@ const DisplayUser = ({
             >
               {user.username}
             </span>
-            {!noLevel && user.currentLevel && (
+            {!noLevel && user.currentLevel && !user.isAnon && (
               <LevelArea
                 level={user.currentLevel.Level}
                 rank={user.currentLevel.Tier}

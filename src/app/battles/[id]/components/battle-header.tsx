@@ -4,22 +4,44 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
-import type { CaseBattleInterface } from "@/features/battles/types";
+import {
+  BattleModeColors,
+  BattleModeIcons,
+} from "@/features/battles/constants";
+import type {
+  CaseBattleInterface,
+  CaseWithSkinsInterface,
+} from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import CaseIcon from "@/icons/cases.svg";
 import LinkIcon from "@/icons/link.svg";
 import Safety from "@/icons/safety.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 import BattleBadges from "../../components/battle-badges";
+import { getBattleMode } from "../../utils/get-battle-mode";
+import CaseCounter from "./case-counter";
+import Cases from "./cases";
 
 interface BattleHeaderProps {
   battle: CaseBattleInterface;
+  totalRounds: number;
+  currentRound: number;
+  flatCases: CaseWithSkinsInterface[];
 }
 
-export function BattleHeader({ battle }: BattleHeaderProps) {
+export function BattleHeader({
+  battle,
+  totalRounds,
+  currentRound,
+  flatCases,
+}: BattleHeaderProps) {
+  const mode = getBattleMode(battle);
+
+  const Icon = BattleModeIcons[mode as keyof typeof BattleModeIcons];
+  const colorText = BattleModeColors[mode as keyof typeof BattleModeColors];
+
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
 
   function handleCopyLink() {
@@ -27,23 +49,32 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
   }
 
   return (
-    <div className="relative flex w-full flex-col justify-between gap-0 rounded-md">
-      <div className=" flex w-full items-center justify-between ">
+    <div className="relative flex w-full flex-col">
+      <div className="relative flex w-full items-center justify-between">
         <div className="relative z-10 flex items-center justify-between">
           <Link href="/battles/" className="relative">
             <Button
               variant="ghostLight"
               className="relative px-0 font-semibold transition-all duration-300 ease-in-out hover:px-3"
+              mobileSize="sm"
             >
               <ChevronLeft className="size-5" />
               Back
             </Button>
           </Link>
         </div>
+        <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+          <CaseCounter totalRounds={totalRounds} currentRound={currentRound} />
+        </div>
 
         <div className="right-0 flex w-full items-center justify-end gap-1">
           <div className="relative">
-            <Button variant="ghostLight" size="icon" onClick={handleCopyLink}>
+            <Button
+              variant="ghostLight"
+              size="icon"
+              onClick={handleCopyLink}
+              mobileSize={"sm-icon"}
+            >
               <LinkIcon className="size-5" />
             </Button>
           </div>
@@ -51,11 +82,13 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
             className="!relative !w-auto"
             sliderClassName="right-0"
             variant="ghostLight"
+            mobileSize={"sm-icon"}
             left
           />
           <Button
             variant="ghostLight"
             size="icon"
+            mobileSize={"sm-icon"}
             className="relative !px-0 duration-300 ease-in-out hover:px-3"
             onClick={() =>
               openModal({
@@ -71,12 +104,15 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
           </Button>
         </div>
       </div>
-      <div className="mt-5 flex w-full items-center justify-between">
+      <div className="relative mt-5 flex w-full items-center justify-between">
         <div className="flex w-max flex-col justify-center gap-3">
-          <span className="flex items-center gap-2 text-sm font-semibold leading-none text-light-2">
-            <CaseIcon className="size-4" />
-            <span>Battle Cost</span>
-          </span>
+          <div className={cn("flex items-center gap-2 text-sm", colorText)}>
+            <Icon className={"size-3.5"} />
+            <span className="flex items-center gap-2 text-sm font-semibold leading-none text-white">
+              <span>Battle Cost</span>
+            </span>
+          </div>
+
           <div className="flex items-center gap-1.5 text-sm font-bold text-white">
             <Image
               src="/icons/coin.svg"
@@ -101,6 +137,14 @@ export function BattleHeader({ battle }: BattleHeaderProps) {
               {commafy(battle.joinCost)}
             </span>
           </div>
+        </div>
+        <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+          <Cases
+            flatCases={flatCases}
+            currentRound={currentRound}
+            noBorder
+            isTile={false}
+          />
         </div>
 
         <BattleBadges

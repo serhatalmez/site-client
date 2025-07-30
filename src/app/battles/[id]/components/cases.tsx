@@ -12,14 +12,14 @@ import { cn } from "@/lib/utils";
 import CaseItem from "./case-item";
 
 export default function Cases({
-  cases,
+  flatCases,
   currentRound,
   isHistory,
   battle,
   noBorder,
   isTile = false,
 }: {
-  cases: CaseWithSkinsInterface[];
+  flatCases: CaseWithSkinsInterface[];
   currentRound: number;
   isHistory?: boolean;
   noBorder?: boolean;
@@ -28,14 +28,8 @@ export default function Cases({
 }) {
   const { isMobile } = useDeviceSize();
 
-  const flatCases = useMemo(() => {
-    return cases.reduce<CaseWithSkinsInterface[]>((acc, caseItem) => {
-      return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
-    }, []);
-  }, [cases]);
-
   const windowSize = useMemo(() => {
-    if (isMobile) return 3;
+    if (isMobile) return 1;
     return 5;
   }, [isMobile]);
 
@@ -65,7 +59,7 @@ export default function Cases({
       />
       <div
         className={cn(
-          "flex left-0 flex-row items-center justify-start transition-all duration-300 ease-in-out truncate",
+          "flex left-0 flex-row items-center justify-start transition-all duration-300 ease-in-out truncate relative",
           isTile && "scale-[1.2] ml-[16px] mt-4",
         )}
       >

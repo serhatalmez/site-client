@@ -470,6 +470,9 @@ export default function Spinner({
         const shouldScale = distance < itemSize / 2 - 5; // 10px tolerance
 
         if (shouldScale) {
+          console.log(
+            `Item ${index} distance: ${distance}, should scale: ${shouldScale}`,
+          );
           newScaledIndex = index;
           ref.style.transform = `scale(1.03)`;
           ref.style.transition = "all 0.3s ease";

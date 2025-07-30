@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import Drops from "@/app/battles/[id]/components/item-cards/drops";
@@ -9,6 +10,7 @@ import { CaseSpinner } from "@/components/case-spinner";
 import { socket } from "@/config/socket";
 import { ERoomType } from "@/constants/rooms";
 import { SOUND_KEYS } from "@/constants/sounds";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {
   BattleSlots,
@@ -25,6 +27,7 @@ import type {
 import { soundManager } from "@/features/sound/sound-manager";
 import { useSocket } from "@/hooks/useSocket";
 import BattleDivider from "@/icons/battle_divider.svg";
+import BattleDividerHorizontal from "@/icons/battle_divider_horizontal.svg";
 import BattleDividerMobile from "@/icons/battle_divider_mobile.svg";
 import Versus from "@/icons/versus.svg";
 import VersusMobile from "@/icons/versus-mobile.svg";
@@ -32,7 +35,6 @@ import { cn } from "@/lib/utils";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 import { BattleHeader } from "./battle-header";
-import { BattleSubHeader } from "./battle-subheader";
 import PlayerStats from "./player-stats/player-stats";
 import BattleFinished from "./screens/battle-finished";
 import OverlayContainer from "./screens/container";
@@ -51,6 +53,7 @@ const DROP_COLUMNS = {
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-3 grid-cols-3",
   [EBattlePlayerMode.TWO_V_TWO]: "md:grid-cols-4 grid-cols-4",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "md:grid-cols-4 grid-cols-4",
+  [EBattlePlayerMode.THREE_V_THREE]: "md:grid-cols-6 grid-cols-3",
 };
 
 export default function BattleClient({ id, initialData }: BattleProps) {
@@ -59,6 +62,8 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       me: state.me,
     })),
   );
+
+  const { isMobile } = useDeviceSize();
 
   useEffect(() => {
     socket.emit("leave_room", {
@@ -101,12 +106,23 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     }, []);
   }, [battle.cases]);
 
+  const isTwoRows = useMemo(() => {
+    if (battle.userMode === EBattlePlayerMode.THREE_V_THREE) {
+      return true;
+    }
+
+    return false;
+  }, [battle.userMode]);
+
   const variant = useMemo(() => {
     if (battle.battleMode === EBattleMode.GROUP) {
       return "group";
     }
 
-    if (battle.userMode === EBattlePlayerMode.TWO_V_TWO) {
+    if (
+      battle.userMode === EBattlePlayerMode.TWO_V_TWO ||
+      battle.userMode === EBattlePlayerMode.THREE_V_THREE
+    ) {
       return "team";
     }
 
@@ -141,6 +157,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
           );
 
           if (!foundItem) return currentCase.skins[0];
+
           foundItem.color = getPriceColorKey(
             foundItem.price,
             currentCase.price,
@@ -408,16 +425,16 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     setUsersWithSlots(usersWithSlots);
   }, [battle.users, slots]);
 
+  console.log(activeRound, currentCase, "activeRound");
+
   return (
     <div className="relative flex size-full flex-col items-center gap-3 ">
       {/* header */}
       <div className="relative flex w-full flex-col items-center gap-3">
         <div className="relative z-10 w-full md:mb-2">
-          <BattleHeader battle={battle} />
-        </div>
-        <div className="absolute left-1/2 top-0 z-20 flex w-full max-w-[700px] -translate-x-1/2 items-center justify-center">
-          <BattleSubHeader
-            cases={battle.cases}
+          <BattleHeader
+            battle={battle}
+            flatCases={flatCases}
             currentRound={activeRound - 1}
             totalRounds={totalRounds}
           />
@@ -427,7 +444,12 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       {/* main game */}
       <CaseSpinner
         variant={variant}
-        showArrows={battle.state === BattleStates.PLAYING && !isTie}
+        twoRows={isTwoRows}
+        showSeparate={
+          (battle.state === BattleStates.PLAYING && !isTie) ||
+          battle.state === BattleStates.PREPARING
+        }
+        isSpinning={battle.state === BattleStates.PLAYING && !isTie}
         overlay={
           <>
             <BattleFinished battle={battle} currentState={battle.state} />
@@ -435,28 +457,49 @@ export default function BattleClient({ id, initialData }: BattleProps) {
             {battle.state === BattleStates.PLAYING &&
               !isTie &&
               usersWithSlots.slice(0, -1).map((_, index) => {
+                const isSixSlots =
+                  battle.userMode === EBattlePlayerMode.THREE_V_THREE;
                 const isEven = index % 2 === 0;
                 const isTeamMode =
-                  (isEven &&
-                    initialData.userMode === EBattlePlayerMode.TWO_V_TWO) ||
-                  initialData.battleMode === EBattleMode.GROUP;
+                  (isEven && battle.userMode === EBattlePlayerMode.TWO_V_TWO) ||
+                  battle.battleMode === EBattleMode.GROUP;
 
-                const DesktopIcon = isTeamMode ? BattleDivider : Versus;
-                const MobileIcon = isTeamMode
+                let DesktopIcon = isTeamMode ? BattleDivider : Versus;
+                let MobileIcon = isTeamMode
                   ? BattleDividerMobile
                   : VersusMobile;
+
+                if (isSixSlots) {
+                  if (index !== 0) return null;
+
+                  DesktopIcon = BattleDividerHorizontal;
+                  MobileIcon = BattleDividerHorizontal;
+                }
 
                 return (
                   <div
                     key={`divider-${index}`}
-                    className="absolute z-30 flex h-full w-[21px] flex-col items-center justify-center"
+                    className={cn(
+                      "absolute z-30 flex h-full w-[21px] flex-col items-center justify-center",
+                      isSixSlots && "!w-[250px]",
+                    )}
                     style={{
-                      left: `${((index + 1) / usersWithSlots.length) * 100}%`,
+                      left: `${isSixSlots ? 50 : ((index + 1) / usersWithSlots.length) * 100}%`,
                       transform: "translateX(-50%)",
                     }}
                   >
-                    <DesktopIcon className="hidden h-full w-[24px] md:block" />
-                    <MobileIcon className="absolute mt-4 h-[74px] w-[21px] md:hidden" />
+                    <DesktopIcon
+                      className={cn(
+                        "hidden h-full w-[24px] md:block",
+                        isSixSlots && "!w-[250px] !block",
+                      )}
+                    />
+                    <MobileIcon
+                      className={twMerge(
+                        "absolute mt-4 h-[74px] w-[21px] md:hidden",
+                        isSixSlots && "!hidden",
+                      )}
+                    />
                   </div>
                 );
               })}
@@ -530,26 +573,25 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       {/* player stats */}
       <div
         className={cn(
-          "px-1.5 grid md:gap-3 w-full h-[136px] md:h-[56px] gap-1",
+          "grid md:gap-3 w-full gap-3",
           DROP_COLUMNS[battle.userMode],
         )}
       >
         {usersWithSlots.map((user) => (
-          <div key={`player-${user.seat}-${user.id}`}>
-            <PlayerStats
-              user={user}
-              playerMode={battle.userMode}
-              seat={user.seat}
-              amount={getPlayerAmountWon(user.id)}
-            />
-          </div>
+          <PlayerStats
+            key={`player-stats-${user.id}`}
+            user={user}
+            playerMode={battle.userMode}
+            seat={user.seat}
+            amount={getPlayerAmountWon(user.id)}
+          />
         ))}
       </div>
 
       {/* drops */}
       <div
         className={cn(
-          "px-1.5 grid md:gap-3 w-full h-full gap-1 overflow-y-auto max-h-[450px]",
+          "grid md:gap-3 w-full  gap-1 overflow-y-auto max-h-[450px]",
           DROP_COLUMNS[battle.userMode],
         )}
       >
@@ -559,6 +601,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
               key={`player-${user.seat}}-${user.id}`}
               drops={filledDrops[user.seat]}
               currentState={battle.state}
+              playerMode={battle.userMode}
               totalRounds={totalRounds}
               lastRoundId={activeRound - 1}
             />

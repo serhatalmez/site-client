@@ -1,13 +1,12 @@
 import { SortAscIcon, SortDescIcon } from "lucide-react";
 
 import BattleGroup from "@/icons/battle_group.svg";
-import BattleNormal from "@/icons/battle_normal.svg";
+import BattleTeam from "@/icons/battle_normal.svg";
 import CasesIcon from "@/icons/cases.svg";
 import Clover from "@/icons/clover.svg";
 import HighRiskIcon from "@/icons/high_risk.svg";
 import LowRiskIcon from "@/icons/low_risk.svg";
 import MediumRiskIcon from "@/icons/medium_risk.svg";
-import Sparkle from "@/icons/sparkle.svg";
 import Warning from "@/icons/warning.svg";
 
 import type { SortOption, SortOptionConfig } from "./types";
@@ -102,7 +101,7 @@ const BattleModeTexts = {
   [EBattleMode.GROUP]: "Group",
   [EBattleMode.TERMINAL]: "Terminal",
   [EBattleMode.JACKPOT]: "Jackpot",
-  [EBattleMode.TICKET]: "Ticket",
+  [EBattleMode.TEAM]: "Team",
 };
 
 const BattleModeColors = {
@@ -110,6 +109,7 @@ const BattleModeColors = {
   [EBattleMode.GROUP]: "text-[#58F67B]",
   [EBattleMode.TERMINAL]: "text-[#FF7676]",
   [EBattleMode.JACKPOT]: "text-[#58F67B]",
+  [EBattleMode.TEAM]: "text-[#FF4D4D]",
   CURSED: "text-[#9C7BFF]",
 };
 
@@ -118,7 +118,7 @@ const BattleModeIcons = {
   [EBattleMode.GROUP]: BattleGroup,
   [EBattleMode.TERMINAL]: Warning,
   [EBattleMode.JACKPOT]: Clover,
-  CURSED: Sparkle,
+  [EBattleMode.TEAM]: BattleTeam,
 };
 
 const BattleTeamColors: {
@@ -215,7 +215,7 @@ export const BATTLE_GAMEMODES = [
   },
   {
     title: "Team",
-    icon: BattleNormal,
+    icon: BattleTeam,
     gamemode: EBattleMode.TEAM,
     description:
       "Battle with a friend against other teams. Open cases and win skins.",
@@ -223,10 +223,6 @@ export const BATTLE_GAMEMODES = [
       {
         label: "2v2",
         value: EBattlePlayerMode.TWO_V_TWO,
-      },
-      {
-        label: "3v3",
-        value: EBattlePlayerMode.THREE_V_THREE,
       },
     ],
   },

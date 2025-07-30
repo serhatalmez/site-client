@@ -192,7 +192,7 @@ const Icons = {
   Search: search,
   Info: InfoIcon,
   Logo: logo,
-  BattleNormal: battle_normal,
+  BattleTeam: battle_normal,
   BattleCursed: battle_cursed,
   BattleGroup: battle_group,
   Collapse: collapse,

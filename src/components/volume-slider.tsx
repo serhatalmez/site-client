@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 const VolumeSlider = ({
   className,
   buttonSize = "icon",
+  mobileSize,
   sliderClassName,
   left,
   variant = "ghost",
@@ -19,6 +20,7 @@ const VolumeSlider = ({
 }: {
   className?: string;
   buttonSize?: "icon" | "sm-icon" | "xs-icon";
+  mobileSize?: "icon" | "sm-icon" | "xs-icon";
   sliderClassName?: string;
   left?: boolean;
   iconColor?: string;
@@ -71,6 +73,7 @@ const VolumeSlider = ({
         <Button
           variant={variant}
           size={buttonSize}
+          mobileSize={mobileSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
           <Volume className={iconColor || "text-inherit"} />

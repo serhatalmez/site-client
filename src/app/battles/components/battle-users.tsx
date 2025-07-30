@@ -3,8 +3,7 @@ import { memo, useMemo } from "react";
 import {
   BattleModeColors,
   BattleModeIcons,
-  EBattleMode,
-  EBattlePlayerMode,
+  BattleModeTexts,
 } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
@@ -12,6 +11,7 @@ import type {
 } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 
+import { getBattleMode } from "../utils/get-battle-mode";
 import BattleBadges from "./battle-badges";
 import BattleUser from "./battle-user";
 
@@ -27,10 +27,10 @@ const BattleUsers = memo(
     newSlots: number;
     isHistory?: boolean;
   }) => {
-    const Icon =
-      BattleModeIcons[battle.battleMode as keyof typeof BattleModeIcons];
-    const colorText =
-      BattleModeColors[battle.battleMode as keyof typeof BattleModeColors];
+    const mode = getBattleMode(battle);
+
+    const Icon = BattleModeIcons[mode as keyof typeof BattleModeIcons];
+    const colorText = BattleModeColors[mode as keyof typeof BattleModeColors];
     const formattedUsers = useMemo(() => {
       return Array.from(
         { length: newSlots },
@@ -49,21 +49,14 @@ const BattleUsers = memo(
         {/* Game mode and tags section */}
         <div className="flex items-center justify-start gap-2 md:gap-4">
           <div className={cn("flex items-center gap-2", colorText)}>
-            {/* <Icon
-                className={cn("size-4", isHistory && "text-[#5A6071]")}
-              /> */}
+            <Icon className={cn("size-3.5", isHistory && "text-[#5A6071]")} />
             <span
               className={cn(
-                "text-sm font-bold capitalize text-white md:text-base",
+                "text-sm font-semibold capitalize text-white md:text-base leading-none mb-0.5",
                 isHistory && "text-[#5A6071]",
               )}
             >
-              {battle.battleMode === EBattleMode.JACKPOT
-                ? battle.userMode === EBattlePlayerMode.TWO_V_TWO
-                  ? "Team"
-                  : "Normal"
-                : battle.battleMode.charAt(0).toUpperCase() +
-                  battle.battleMode.slice(1).toLowerCase()}
+              {BattleModeTexts[mode as keyof typeof BattleModeTexts]}
             </span>
           </div>
 

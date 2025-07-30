@@ -78,7 +78,7 @@ const BattlesHeader = ({
         <div className="hidden items-center gap-2 font-medium text-foreground md:flex">
           {currentIndex === BattleTab.ACTIVE && (
             <>
-              Active Battles{" "}
+              <span>Active Battles</span>
               <span className="text-[#F0F2F5]">{totalBattles}</span>
             </>
           )}

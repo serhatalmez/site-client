@@ -21,6 +21,7 @@ import { GameType } from "@/features/site/types";
 import Bolt from "@/icons/bolt.svg";
 import Coin from "@/icons/coin.svg";
 import Demo from "@/icons/demo.svg";
+import DiceNoBorder from "@/icons/dice_no_border.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
@@ -170,7 +171,7 @@ const CasePage = () => {
     <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
       <CaseHeader caseData={caseData} />
       <div className="flex size-full flex-col items-stretch gap-4">
-        <CaseSpinner showArrows>
+        <CaseSpinner isSpinning>
           <div
             key={`spinners-container-${caseAmount}`}
             className={cn("flex w-full h-full flex-row")}
@@ -236,14 +237,14 @@ const CasePage = () => {
             >
               <Bolt className="size-4" />
             </Button>
-            {/* <Button
+            <Button
               variant={goldToggle ? "toggleEnabled" : "toggleDisabled"}
               size={"icon"}
               onClick={() => setGoldToggle(!goldToggle)}
               disabled={isSpinning || isPending}
             >
               <DiceNoBorder />
-            </Button> */}
+            </Button>
           </div>
 
           <Button

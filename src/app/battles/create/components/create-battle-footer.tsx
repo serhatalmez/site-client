@@ -63,6 +63,7 @@ export function CreateBattleFooter() {
       [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
       [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
       [EBattlePlayerMode.TWO_V_TWO]: 4,
+      [EBattlePlayerMode.THREE_V_THREE]: 6,
     };
 
     return selectedCases.reduce((total, currentCase) => {

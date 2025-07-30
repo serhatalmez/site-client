@@ -6,11 +6,19 @@ import {
 
 export const getPriceColor = (playerMode: EBattlePlayerMode, seat: number) => {
   if (!playerMode) return "";
+
   if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
     return seat < 2
       ? "bg-green-2/20 text-green-2"
       : "bg-yellow-2/20 text-yellow-2";
   }
+
+  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
+    return seat < 3
+      ? "bg-green-2/20 text-green-2"
+      : "bg-yellow-2/20 text-yellow-2";
+  }
+
   switch (seat) {
     case 0:
       return "bg-green-2/20 text-green-2";
@@ -33,6 +41,10 @@ export const getPlayerModeColor = (
     return seat < 2 ? BattleTeamColors[0] : BattleTeamColors[1];
   }
 
+  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
+    return seat < 3 ? BattleTeamColors[0] : BattleTeamColors[1];
+  }
+
   return BattleTeamColors[seat];
 };
 
@@ -42,6 +54,10 @@ export const getPlayerModeTieShadow = (
 ) => {
   if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
     return seat < 2 ? BattleTieShadows[0] : BattleTieShadows[1];
+  }
+
+  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
+    return seat < 3 ? BattleTieShadows[0] : BattleTieShadows[1];
   }
 
   return BattleTieShadows[seat];

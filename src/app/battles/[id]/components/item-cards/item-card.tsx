@@ -33,7 +33,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
   return (
     <div
       className={
-        "group relative z-10 flex size-full h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
+        "group relative z-10 flex h-[230px]  w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
       }
       style={{
         backgroundColor: backgroundColor,

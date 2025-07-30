@@ -50,6 +50,7 @@ const CreateBattleFormItemWPercentage = ({
       [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 2,
       [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 3,
       [EBattlePlayerMode.TWO_V_TWO]: 3,
+      [EBattlePlayerMode.THREE_V_THREE]: 6,
     };
 
     if (selectedVersus) {

@@ -127,12 +127,24 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               {formatName(user.seat, user.id, user.username)}
             </div>
 
-            <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
-              <Checkbox className="size-4" /> Ready
-            </div>
+            {(!isSelf ||
+              !(
+                localClientId === user.id &&
+                isSelf &&
+                playerCount !== slots
+              )) && (
+              <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
+                <Checkbox className="size-4" /> Ready
+              </div>
+            )}
 
             {localClientId === user.id && isSelf && playerCount !== slots && (
-              <Button loading={loading} onClick={handleFillBots} size="hug-sm">
+              <Button
+                loading={loading}
+                onClick={handleFillBots}
+                mobileSize={"sm"}
+                size="hug-sm"
+              >
                 <Bot className="size-[18px]" />
                 Fill Bots
               </Button>
@@ -147,7 +159,8 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             <Button
               onClick={handleJoinBattle}
               size="hug-sm"
-              className={cn(!isSelf && "min-w-24  ")}
+              className={cn(!isSelf && "md:min-w-24")}
+              mobileSize={"sm"}
               loading={loading}
             >
               <span className={cn(loading && "hidden")}>

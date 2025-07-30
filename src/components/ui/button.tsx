@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import * as React from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -52,6 +53,7 @@ export interface ButtonProps
   asChild?: boolean;
   loading?: boolean;
   requiresAuth?: boolean;
+  mobileSize?: VariantProps<typeof buttonVariants>["size"];
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -64,6 +66,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       loading,
       disabled,
       requiresAuth,
+      mobileSize,
       ...props
     },
     ref,
@@ -74,12 +77,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
     const ssoModal = useModal(EModalType.SSO_MODAL);
 
+    const { isMobile } = useDeviceSize();
+
     return (
       <Comp
         className={cn(
           buttonVariants({
             variant,
-            size,
+            size: mobileSize && isMobile ? mobileSize : size,
             className,
           }),
           "",

@@ -1,6 +1,7 @@
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 
+import { getBattleMode } from "@/app/battles/utils/get-battle-mode";
 import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -28,10 +29,12 @@ function BattleFinished({
   const createSameBattle = () => {
     if (!battle) return;
 
+    const mode = getBattleMode(battle);
+
     useBattlesStore.setState({
       selectedCases: battle.cases || [],
       selectedVersus: battle.userMode,
-      selectedMode: battle.battleMode,
+      selectedMode: mode,
       isGoldenSpin: battle.isGoldenSpin,
       isFastSpin: battle.isFastSpin,
       isPrivate: battle.isPrivate,

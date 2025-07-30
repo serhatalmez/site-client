@@ -5,12 +5,14 @@ import React, { useMemo } from "react";
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
 import { BattleStates } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 
 interface DropsProps {
   currentState: BattleStates | null;
   totalRounds: number;
   lastRoundId: number;
   drops: CaseSkinInterface[] | null;
+  playerMode: string;
 }
 
 const Drops: React.FC<DropsProps> = ({
@@ -18,6 +20,7 @@ const Drops: React.FC<DropsProps> = ({
   totalRounds,
   lastRoundId,
   drops,
+  playerMode,
 }) => {
   const computedDrops = useMemo(() => {
     return Array.from({ length: totalRounds }, (_, index) => {
@@ -35,7 +38,12 @@ const Drops: React.FC<DropsProps> = ({
   }, [currentState, drops, lastRoundId, totalRounds]);
 
   return (
-    <div className="relative mt-0 grid h-fit w-full grid-cols-1 justify-between gap-3 overflow-hidden lg:grid-cols-2">
+    <div
+      className={cn(
+        "relative mt-0 grid h-fit w-full grid-cols-1 justify-between gap-3 overflow-hidden ",
+        playerMode !== "THREE_V_THREE" && "lg:grid-cols-2",
+      )}
+    >
       {computedDrops.map((item, index) => (
         <ItemCard key={index} item={item} />
       ))}
