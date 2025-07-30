@@ -224,6 +224,10 @@ export const BATTLE_GAMEMODES = [
         label: "2v2",
         value: EBattlePlayerMode.TWO_V_TWO,
       },
+      {
+        label: "3v3",
+        value: EBattlePlayerMode.THREE_V_THREE,
+      },
     ],
   },
 ];
