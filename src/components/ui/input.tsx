@@ -70,27 +70,45 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {icon}
           </div>
         )}
-        <input
-          type={type}
-          className={cn(
-            inputVariants({
-              variant,
-              inputSize,
-              hasIcon,
-              className,
-            }),
-            ...(props.error ? "border-red-2" : ""),
-          )}
-          ref={ref}
-          placeholder={
-            placeholder
-              ? typeof placeholder === "string"
-                ? placeholder
-                : String(placeholder)
-              : undefined
-          }
-          {...props}
-        />
+        {typeof placeholder === "string" ? (
+          <input
+            type={type}
+            className={cn(
+              inputVariants({
+                variant,
+                inputSize,
+                hasIcon,
+                className,
+              }),
+              ...(props.error ? "border-red-2" : ""),
+            )}
+            ref={ref}
+            placeholder={placeholder}
+            {...props}
+          />
+        ) : (
+          <div className="relative">
+            <input
+              type={type}
+              className={cn(
+                inputVariants({
+                  variant,
+                  inputSize,
+                  hasIcon,
+                  className,
+                }),
+                ...(props.error ? "border-red-2" : ""),
+              )}
+              ref={ref}
+              {...props}
+            />
+            {placeholder && (
+              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-5">
+                {placeholder}
+              </span>
+            )}
+          </div>
+        )}
         {props.error && (
           <span className="absolute left-0 top-full mt-1 text-xs text-red-2">
             {props.error}
