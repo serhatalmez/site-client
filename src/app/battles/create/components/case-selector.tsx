@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -159,7 +160,11 @@ const CaseSelector = () => {
                 variant={"secondary"}
                 id="search"
                 icon={<Search className="size-4" />}
-                placeholder="Search for cases..."
+                placeholder={
+                  <Trans id="case.sel.search.placeholder">
+                    Search for cases...
+                  </Trans>
+                }
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
                 className="input h-10 w-full bg-[#13141B] shadow-none"
@@ -179,7 +184,9 @@ const CaseSelector = () => {
                     size="sm"
                     className="h-10 shadow-none"
                   >
-                    <SelectValue placeholder="Any Risk" />
+                    <SelectValue
+                      placeholder={<Trans id="any.risk">Any Risk</Trans>}
+                    />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
@@ -208,7 +215,9 @@ const CaseSelector = () => {
                     className="h-10 shadow-none"
                     variant="battleSortBy"
                   >
-                    <SelectValue placeholder="Sort By" />
+                    <SelectValue
+                      placeholder={<Trans id="sort.by">Sort By</Trans>}
+                    />
                   </SelectTrigger>
                   <SelectContent>
                     {SORT_OPTIONS.map((option, index) => (

@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import {
@@ -109,12 +110,14 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
       if (!me) return;
       tipModal.openModal();
     };
-
+    const placeHolderText = me ? (
+      <Trans id="chat.type.message">Type message</Trans>
+    ) : null;
     return (
       <div className="-mt-4 flex w-full flex-col gap-2">
         <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
           <textarea
-            placeholder="Type message"
+            placeholder={placeHolderText ? placeHolderText.toString() : ""}
             className={cn(
               "relative flex size-full resize-none text-wrap bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3",
               !me && "placeholder:text-light-5 text-light-5",

@@ -33,16 +33,26 @@ const inputVariants = cva(
 );
 
 export interface InputProps
-  extends React.InputHTMLAttributes<HTMLInputElement>,
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "placeholder">,
     VariantProps<typeof inputVariants> {
   icon?: React.ReactNode;
   error?: string;
   iconClassName?: string;
+  placeholder?: string | React.ReactNode;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
-    { className, variant, inputSize, type, icon, iconClassName, ...props },
+    {
+      className,
+      variant,
+      inputSize,
+      type,
+      icon,
+      iconClassName,
+      placeholder,
+      ...props
+    },
     ref,
   ) => {
     // Determine if we have an icon
@@ -72,6 +82,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ...(props.error ? "border-red-2" : ""),
           )}
           ref={ref}
+          placeholder={
+            placeholder
+              ? typeof placeholder === "string"
+                ? placeholder
+                : String(placeholder)
+              : undefined
+          }
           {...props}
         />
         {props.error && (

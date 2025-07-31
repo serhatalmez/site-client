@@ -53,7 +53,7 @@ interface IStatisticsResponse {
 }
 
 interface CashierTransactionsTabInterface {
-  type: string;
+  type: string | React.ReactNode;
   icon?: FunctionComponent<SVGProps<SVGSVGElement>>;
   trueType: string[];
 }
@@ -61,7 +61,7 @@ interface CashierTransactionsTabInterface {
 type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
 
 interface ProfileStatsConfigInterface {
-  label: string;
+  label: string | React.ReactNode;
   key: keyof IStatisticsResponse;
   icon: FunctionComponent<SVGProps<SVGSVGElement>>;
 }

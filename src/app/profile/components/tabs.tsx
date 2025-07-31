@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
@@ -16,11 +17,11 @@ const ProfileTabs = () => {
   const tabParam = searchParams.get("tab")?.toLowerCase();
 
   const tabs = [
-    { name: "Overview" },
-    { name: "Transactions" },
-    { name: "Plays" },
-    { name: "User Safety" },
-    { name: "Verification" },
+    { name: <Trans id="tab.overview">Overview</Trans> },
+    { name: <Trans id="tab.transactions">Transactions</Trans> },
+    { name: <Trans id="tab.plays">Plays</Trans> },
+    { name: <Trans id="tab.user_safety">User Safety</Trans> },
+    { name: <Trans id="tab.verification">Verification</Trans> },
   ];
 
   const tabContents = [
@@ -35,7 +36,7 @@ const ProfileTabs = () => {
     if (!tabParam) return 0;
     const normalized = tabParam === "kyc" ? "verification" : tabParam;
     const foundIndex = tabs.findIndex(
-      (t) => t.name.toLowerCase().replace(/\s+/g, "-") === normalized,
+      (t) => t.name.props.id.toLowerCase().replace(/\s+/g, "-") === normalized,
     );
     return foundIndex !== -1 ? foundIndex : 0;
   }, [tabParam]);

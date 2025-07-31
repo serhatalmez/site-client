@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -12,6 +13,7 @@ import TipIcon from "@/icons/tip-rain.svg";
 
 import { Modal } from "../modal";
 import { Button } from "../ui/button";
+import { Input } from "../ui/input";
 const RainTip = () => {
   const { isOpen, closeModal } = useModal(EModalType.RAIN_TIP);
   const [tipAmount, setTipAmount] = useState<string>("");
@@ -59,13 +61,13 @@ const RainTip = () => {
           <div className="relative flex w-full items-center justify-between gap-2">
             <div className="flex size-full items-center rounded bg-dark-4 px-4">
               <Coin />
-              <input
+              <Input
                 type="text"
                 id="tipAmount"
                 value={tipAmount}
                 onChange={handleInputChange}
                 inputMode="decimal"
-                placeholder="Enter tip amount"
+                placeholder={<Trans id="tip.amount" />}
                 className="h-[44px] w-full rounded-md bg-transparent px-2 text-sm font-semibold placeholder:text-light-5"
               />
             </div>

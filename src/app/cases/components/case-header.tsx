@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { Search } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
@@ -82,13 +83,15 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
 
     return () => clearTimeout(delayDebounce);
   }, [searchTerm, filter, setFilter]);
-
+  const placeHolderText = (
+    <Trans id="case.search.placeholder">Search for cases...</Trans>
+  );
   return (
     <div className="flex w-full flex-col items-center gap-2 lg:flex-row">
       <div className="relative w-full">
         <Input
           type="text"
-          placeholder="Search Cases"
+          placeholder={placeHolderText.toString()}
           onChange={(e) => handleSearchChange(e.target.value)}
           className="h-10 pl-9"
           icon={<Search className="size-4 text-light-4" />}
@@ -108,7 +111,10 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
               className="h-10 truncate shadow-none"
               variant="battleSortBy"
             >
-              <SelectValue placeholder="All" className="truncate" />
+              <SelectValue
+                placeholder={<Trans id="any.price">All</Trans>}
+                className="truncate"
+              />
             </SelectTrigger>
             <SelectContent>
               {PRICE_RANGES.map((range) => (
@@ -129,7 +135,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
               className="h-10 shadow-none"
               variant="battleSortBy"
             >
-              <SelectValue placeholder="Sort By" />
+              <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
             </SelectTrigger>
             <SelectContent>
               {SORT_OPTIONS.map((option, index) => (
@@ -157,7 +163,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             size="sm"
             className="h-10 shadow-none md:w-1/3"
           >
-            <SelectValue placeholder="Any Risk" />
+            <SelectValue placeholder={<Trans id="any.risk">Any Risk</Trans>} />
           </SelectTrigger>
           <SelectContent>
             {Object.entries(TAG_OPTIONS).map(([key, tag]) => (

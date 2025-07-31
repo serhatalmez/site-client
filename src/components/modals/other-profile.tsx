@@ -1,6 +1,7 @@
 "use client";
 
 import { Checkbox } from "@headlessui/react";
+import { Trans } from "@lingui/react";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -165,7 +166,7 @@ const OtherProfile = () => {
                   <Input
                     type="number"
                     variant={"default"}
-                    placeholder="Tip amount"
+                    placeholder={<Trans id="tip.amount" />}
                     className="h-12"
                     value={tipAmount || ""}
                     onChange={(e) => setTipAmount(Number(e.target.value))}
