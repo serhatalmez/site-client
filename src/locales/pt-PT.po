@@ -104,9 +104,98 @@ msgid "any.price"
 msgstr "Todos"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
 #: src/app/battles/create/components/case-selector.tsx
 msgid "any.risk"
+msgstr "Qualquer Risco"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options"
+msgstr "Opções de Batalha"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.cursed.mode"
+msgstr "Modo Amaldiçoado"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.cursed.mode.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.discount.description"
+msgstr "Melhores prémios, custo menor"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.discount.title"
+msgstr "Desconto"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.fast.spin.1"
+msgstr "Ativar para acelerar a batalha."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.fast.spin.2"
+msgstr "Giro Rápido"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.golden.spin"
+msgstr "Giro Dourado"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.jackpot.mode"
+msgstr "Compete pelo prêmio acumulado."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.jackpot.mode.title"
+msgstr "Modo Jackpot"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.premium.highlight"
+msgstr "Ativar para destacar itens premium durante a abertura de caixas."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.private.mode"
+msgstr "Apenas pessoas com a batalha poderão participar."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.private.mode.title"
+msgstr "Modo Privado"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.sponsored.description"
+msgstr "Patrocinar parcial ou totalmente a batalha para outros jogadores."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.sponsored.title"
+msgstr "Modo Patrocinado"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.terminal.mode"
+msgstr "Quem ganhar a última rodada ganha toda a batalha."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.terminal.mode.title"
+msgstr "Modo Terminal"
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/case-header.tsx
+msgid "case.header.any.risk"
 msgstr "Qualquer Risco"
 
 #. js-lingui-explicit-id
@@ -118,6 +207,11 @@ msgstr "Procurar caixas..."
 #: src/app/battles/create/components/case-selector.tsx
 msgid "case.sel.search.placeholder"
 msgstr "Procurar caixas..."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
+msgid "case.selector.risk"
+msgstr "Risco"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/transactions.tsx
@@ -1060,6 +1154,11 @@ msgid "market.search.items"
 msgstr "Procurar itens..."
 
 #. js-lingui-explicit-id
+#: src/app/mines/game/bet-input/mines-amount-input.tsx
+msgid "mines.number_of_mines"
+msgstr "Número de Minas"
+
+#. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-multiplier-input.tsx
 msgid "multiplier"
 msgstr "Multiplicador"
@@ -1105,6 +1204,7 @@ msgid "navbar.redeem_code"
 msgstr "Resgatar Código"
 
 #. js-lingui-explicit-id
+#: src/components/navbar/navbar.tsx
 #: src/components/navbar/navbar.tsx
 msgid "navbar.rewards"
 msgstr "Recompensas"
@@ -1232,6 +1332,7 @@ msgstr "Selecionar dias"
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
 #: src/app/battles/create/components/case-selector.tsx
+#: src/app/battles/create/components/case-selector.tsx
 msgid "sort.by"
 msgstr "Ordenar Por"
 
@@ -1250,6 +1351,16 @@ msgstr "JOGAR "
 #: src/app/spin/components/header/header-buttons.tsx
 msgid "spin.header.button.fairness"
 msgstr "Justiça"
+
+#. js-lingui-explicit-id
+#: src/app/spin/components/header/header-buttons.tsx
+msgid "spin.header.button.soundOff"
+msgstr "Som Desligado"
+
+#. js-lingui-explicit-id
+#: src/app/spin/components/header/header-buttons.tsx
+msgid "spin.header.button.soundOn"
+msgstr "Som Ligado"
 
 #. js-lingui-explicit-id
 #: src/app/spin/components/header/last-100.tsx

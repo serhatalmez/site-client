@@ -62,7 +62,11 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
             <VolumeOff className="size-4 text-light-2" onClick={handleUnmute} />
           )}
           <div className="text-sm font-semibold text-light-2">
-            {soundOn ? "Sound On" : "Sound Off"}
+            {soundOn ? (
+              <Trans id="spin.header.button.soundOn">Sound On</Trans>
+            ) : (
+              <Trans id="spin.header.button.soundOff">Sound Off</Trans>
+            )}
           </div>
         </div>
       </div>

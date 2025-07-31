@@ -91,7 +91,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
       <div className="relative w-full">
         <Input
           type="text"
-          placeholder={placeHolderText.toString()}
+          placeholder={placeHolderText}
           onChange={(e) => handleSearchChange(e.target.value)}
           className="h-10 pl-9"
           icon={<Search className="size-4 text-light-4" />}
@@ -163,7 +163,9 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             size="sm"
             className="h-10 shadow-none md:w-1/3"
           >
-            <SelectValue placeholder={<Trans id="any.risk">Any Risk</Trans>} />
+            <SelectValue
+              placeholder={<Trans id="case.header.any.risk">Any Risk</Trans>}
+            />
           </SelectTrigger>
           <SelectContent>
             {Object.entries(TAG_OPTIONS).map(([key, tag]) => (

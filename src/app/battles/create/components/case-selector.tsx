@@ -174,7 +174,10 @@ const CaseSelector = () => {
 
             <div className="flex w-full items-center gap-2">
               <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="price-range">Risk</Label>
+                <Label htmlFor="price-range">
+                  {" "}
+                  <Trans id="case.selector.risk">Risk</Trans>
+                </Label>
                 <Select
                   onValueChange={handleTagFilterChange}
                   value={filters.tagFilter || "ALL_TAGS"}
@@ -205,7 +208,10 @@ const CaseSelector = () => {
               </div>
 
               <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="sort-order">Sort By</Label>
+                <Label htmlFor="sort-order">
+                  {" "}
+                  <Trans id="sort.by">Sort By</Trans>
+                </Label>
                 <Select
                   onValueChange={handleSortOrderChange}
                   value={filters.sortOrder.toString()}

@@ -8,8 +8,8 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 interface CreateBattleFormItemWPercentageProps {
-  title: string;
-  description: string;
+  title: string | React.ReactNode;
+  description: string | React.ReactNode;
   state: boolean;
   glowColor: string;
   textColor: string;

@@ -339,7 +339,10 @@ export function AppSidebar() {
                   <GiftIcon className="flex text-green-2 " />
 
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex text-green-2">Rewards</span>
+                    <span className="flex text-green-2">
+                      {" "}
+                      <Trans id="navbar.rewards">Rewards</Trans>
+                    </span>
                   </div>
                   <div className="ml-auto flex items-center justify-end">
                     {me && (

@@ -104,9 +104,98 @@ msgid "any.price"
 msgstr "All"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
 #: src/app/battles/create/components/case-selector.tsx
 msgid "any.risk"
+msgstr "Any Risk"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options"
+msgstr "Battle Options"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.cursed.mode"
+msgstr "Whoever has the least coins dropped will win the battle."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.cursed.mode.title"
+msgstr "Cursed Mode"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.discount.description"
+msgstr "Higher prizes, less cost"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.discount.title"
+msgstr "Discount"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.fast.spin.1"
+msgstr "Toggle to speed up the battle."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.fast.spin.2"
+msgstr "Fast Spin"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.golden.spin"
+msgstr "Golden Spin"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.jackpot.mode"
+msgstr "Compete for the jackpot prize pool."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.jackpot.mode.title"
+msgstr "Jackpot Mode"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.premium.highlight"
+msgstr "Toggle to highlight premium items during case openings."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.private.mode"
+msgstr "Only people with the battle will be able to join."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.private.mode.title"
+msgstr "Private Battle"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.sponsored.description"
+msgstr "Sponsor partially or fully the battle for other players"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.sponsored.title"
+msgstr "Sponsored"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.terminal.mode"
+msgstr "Whoever wins the last round wins the entire battle."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/create-battle-form.tsx
+msgid "battle.options.terminal.mode.title"
+msgstr "Terminal Mode"
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/case-header.tsx
+msgid "case.header.any.risk"
 msgstr "Any Risk"
 
 #. js-lingui-explicit-id
@@ -118,6 +207,11 @@ msgstr "Search for cases..."
 #: src/app/battles/create/components/case-selector.tsx
 msgid "case.sel.search.placeholder"
 msgstr "Search for cases..."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
+msgid "case.selector.risk"
+msgstr "Risk"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/transactions.tsx
@@ -1060,6 +1154,11 @@ msgid "market.search.items"
 msgstr "Search for items..."
 
 #. js-lingui-explicit-id
+#: src/app/mines/game/bet-input/mines-amount-input.tsx
+msgid "mines.number_of_mines"
+msgstr "Number of Mines"
+
+#. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-multiplier-input.tsx
 msgid "multiplier"
 msgstr "Multiplier"
@@ -1105,6 +1204,7 @@ msgid "navbar.redeem_code"
 msgstr "Redeem Code"
 
 #. js-lingui-explicit-id
+#: src/components/navbar/navbar.tsx
 #: src/components/navbar/navbar.tsx
 msgid "navbar.rewards"
 msgstr "Rewards"
@@ -1232,6 +1332,7 @@ msgstr "Select days"
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
 #: src/app/battles/create/components/case-selector.tsx
+#: src/app/battles/create/components/case-selector.tsx
 msgid "sort.by"
 msgstr "Sort By"
 
@@ -1250,6 +1351,16 @@ msgstr "PLAY "
 #: src/app/spin/components/header/header-buttons.tsx
 msgid "spin.header.button.fairness"
 msgstr "Fairness"
+
+#. js-lingui-explicit-id
+#: src/app/spin/components/header/header-buttons.tsx
+msgid "spin.header.button.soundOff"
+msgstr "Sound Off"
+
+#. js-lingui-explicit-id
+#: src/app/spin/components/header/header-buttons.tsx
+msgid "spin.header.button.soundOn"
+msgstr "Sound On"
 
 #. js-lingui-explicit-id
 #: src/app/spin/components/header/last-100.tsx

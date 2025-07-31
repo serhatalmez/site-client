@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 interface CreateBattleFormItemProps {
-  title: string;
-  description: string;
+  title: string | React.ReactNode;
+  description: string | React.ReactNode;
   state: boolean;
   hoverBg: string;
   hoverBorder: string;
