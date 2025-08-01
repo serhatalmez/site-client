@@ -14,6 +14,21 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "24/7 Moderation"
+msgstr "24/7 Moderation"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "No-Spam Policy"
+msgstr "No-Spam Policy"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "Safe Environment"
+msgstr "Safe Environment"
+
+#. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
 msgid "account.settings"
 msgstr "Account Settings"
@@ -260,6 +275,66 @@ msgstr "Vault"
 
 #. js-lingui-explicit-id
 #: src/components/chat/chat-input.tsx
+msgid "chat.footer.rules"
+msgstr "Chat Rules"
+
+#. js-lingui-explicit-id
+#: src/components/chat/chat-input.tsx
+msgid "chat.footer.tip"
+msgstr "Send Tip"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-rain-popup.tsx
+msgid "chat.rain.join"
+msgstr "Join"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-rain-popup.tsx
+msgid "chat.rain.joined"
+msgstr "Joined"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-rain-popup.tsx
+msgid "chat.rain.tip"
+msgstr "Tip Rain"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.1"
+msgstr "1. Use appropriate language and maintain respectful communication at all times."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.2"
+msgstr "2. Do not share personal information or request private details from others."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.3"
+msgstr "3. Avoid spamming, excessive caps, or flooding the chat with repeated messages."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.4"
+msgstr "4. Report any suspicious behavior or rule violations to moderators."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.5"
+msgstr "5. No harassment, spam, or offensive content."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.6"
+msgstr "6. Do not make trades outside the platform related to tips to avoid potential scams."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.title"
+msgstr "Chat Rules"
+
+#. js-lingui-explicit-id
+#: src/components/chat/chat-input.tsx
 msgid "chat.type.message"
 msgstr "Type message"
 
@@ -287,6 +362,26 @@ msgstr "Search..."
 #: src/components/bet-input.tsx
 msgid "enter.play.amount"
 msgstr "Enter play amount"
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_leaderboard"
+msgstr "Weekly Leaderboard"
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_leaderboard_description"
+msgstr "Bet and win to climb the leaderboard"
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_raffle"
+msgstr "Weekly Raffle"
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_raffle_description"
+msgstr "Bet and win tickets to the raffle"
 
 #. js-lingui-explicit-id
 #: src/app/faq/constants/questions.tsx
@@ -1035,8 +1130,18 @@ msgstr "Classic Spin"
 
 #. js-lingui-explicit-id
 #: src/components/header/header.tsx
+msgid "header.button.deposit"
+msgstr "Deposit"
+
+#. js-lingui-explicit-id
+#: src/components/header/header.tsx
 msgid "header.button.signIn"
 msgstr "Sign In"
+
+#. js-lingui-explicit-id
+#: src/components/header/header.tsx
+msgid "header.button.withdraw"
+msgstr "Withdraw"
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -1174,6 +1279,11 @@ msgid "navbar.battles"
 msgstr "Battles"
 
 #. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "navbar.button.rewards"
+msgstr "Rewards"
+
+#. js-lingui-explicit-id
 #: src/features/navbar/constants.tsx
 msgid "navbar.cases"
 msgstr "Cases"
@@ -1199,6 +1309,11 @@ msgid "navbar.mines"
 msgstr "Mines"
 
 #. js-lingui-explicit-id
+#: src/components/header/notification-dropdown.tsx
+msgid "navbar.notifications"
+msgstr "Notifications"
+
+#. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
 msgid "navbar.redeem_code"
 msgstr "Redeem Code"
@@ -1218,6 +1333,16 @@ msgstr "Spin"
 #: src/components/navbar/navbar.tsx
 msgid "navbar.vault"
 msgstr "Vault"
+
+#. js-lingui-explicit-id
+#: src/components/header/notification-dropdown.tsx
+msgid "notification.no_notifications_yet"
+msgstr "No Notifications Yet"
+
+#. js-lingui-explicit-id
+#: src/components/header/notification-dropdown.tsx
+msgid "notification.site_activity_visible_here"
+msgstr "Your site activity will be visible here"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
@@ -1253,6 +1378,97 @@ msgstr "Deposited"
 #: src/app/profile/components/overview-statistics.tsx
 msgid "profile.stats.total_play"
 msgstr "Total Play"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.claim"
+msgstr "Claim"
+
+#. js-lingui-explicit-id
+#. placeholder {0}: rank.name
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.exclusive"
+msgstr "Exclusive {0} Case"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.inspect"
+msgstr "Inspect"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.rakeback"
+msgstr "Rakeback"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.title"
+msgstr "Rank Cases"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.to_unlock"
+msgstr "to Unlock"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.unlocked"
+msgstr "Unlocked"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.after_deposit"
+msgstr "or after one deposit."
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.change_affiliate_code"
+msgstr "Click the button below to change your affiliate code."
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.change_date"
+msgstr "You can change your affiliate code again on "
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.claim_rewards"
+msgstr "Click the button below to claim the rewards."
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.claimed"
+msgstr "Claimed"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.claiming"
+msgstr "Claiming..."
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.code"
+msgstr "Code"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.current_code"
+msgstr "You are currently using code "
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.referred_by"
+msgstr "You were referred to by "
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rewards-banner.tsx
+msgid "rewards.banner.title"
+msgstr "Rewards"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rewards-banner.tsx
+msgid "rewards.banner.welcome"
+msgstr "Welcome back,"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out-banner.tsx

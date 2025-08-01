@@ -227,7 +227,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleDepositPress}
               >
-                Deposit
+                <Trans id="header.button.deposit">Deposit</Trans>
               </Button>
               <Button
                 variant="ghost"
@@ -235,7 +235,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleWithdrawPress}
               >
-                Withdraw
+                <Trans id="header.button.withdraw">Withdraw</Trans>
               </Button>
             </div>
           )}

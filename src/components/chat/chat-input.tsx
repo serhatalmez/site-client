@@ -1,3 +1,4 @@
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import type { RefObject } from "react";
@@ -110,14 +111,13 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
       if (!me) return;
       tipModal.openModal();
     };
-    const placeHolderText = me ? (
-      <Trans id="chat.type.message">Type message</Trans>
-    ) : null;
+    const placeHolderText = i18n._("chat.type.message");
+
     return (
       <div className="-mt-4 flex w-full flex-col gap-2">
         <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
           <textarea
-            placeholder={placeHolderText ? placeHolderText.toString() : ""}
+            placeholder={placeHolderText}
             className={cn(
               "relative flex size-full resize-none text-wrap bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3",
               !me && "placeholder:text-light-5 text-light-5",
@@ -166,7 +166,10 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             onClick={handleSendTipButtonClick}
           >
             <Tip className="size-4" />
-            <div className="text-sm font-medium">Send Tip</div>
+            <div className="text-sm font-medium">
+              {" "}
+              <Trans id="chat.footer.tip">Send Tip</Trans>
+            </div>
           </div>
 
           <div
@@ -174,7 +177,9 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
           >
             <ChatRules className="size-4" />
-            <div className="text-sm font-medium">Chat Rules</div>
+            <div className="text-sm font-medium">
+              <Trans id="chat.footer.rules">Chat Rules</Trans>
+            </div>
           </div>
         </div>
       </div>

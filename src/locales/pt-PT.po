@@ -14,6 +14,21 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "24/7 Moderation"
+msgstr "Atendimento 24/7"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "No-Spam Policy"
+msgstr "Política Anti-Spam"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "Safe Environment"
+msgstr "Ambiente Seguro"
+
+#. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
 msgid "account.settings"
 msgstr "Definições da Conta"
@@ -116,12 +131,12 @@ msgstr "Opções de Batalha"
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
 msgid "battle.options.cursed.mode"
-msgstr "Modo Amaldiçoado"
+msgstr "Quem tiver a menor quantidade de coins ganha a batalha."
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
 msgid "battle.options.cursed.mode.title"
-msgstr ""
+msgstr "Modo Amaldiçoado"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
@@ -260,6 +275,66 @@ msgstr "Cofre"
 
 #. js-lingui-explicit-id
 #: src/components/chat/chat-input.tsx
+msgid "chat.footer.rules"
+msgstr "Regras do Chat"
+
+#. js-lingui-explicit-id
+#: src/components/chat/chat-input.tsx
+msgid "chat.footer.tip"
+msgstr "Enviar Gorjeta"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-rain-popup.tsx
+msgid "chat.rain.join"
+msgstr "Participar"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-rain-popup.tsx
+msgid "chat.rain.joined"
+msgstr "Participando"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-rain-popup.tsx
+msgid "chat.rain.tip"
+msgstr "Ajudar a Rain"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.1"
+msgstr "1. Utilize linguagem apropriada e mantenha uma comunicação respeitosa o tempo todo."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.2"
+msgstr "2. Não compartilhe informações pessoais nem solicite detalhes privados de terceiros."
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.3"
+msgstr "3. Evite spam, uso excessivo de letras maiúsculas ou encher o chat com mensagens repetidas"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.4"
+msgstr "4. Denuncie qualquer comportamento suspeito ou violação de regras aos moderadores"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.5"
+msgstr "5. Sem assédio, spam ou conteúdo ofensivo"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.6"
+msgstr "6. Não faça trocas fora da plataforma em troca de coins para evitar possíveis golpes"
+
+#. js-lingui-explicit-id
+#: src/constants/rules-cards.tsx
+msgid "chat.rules.title"
+msgstr "Regras do Chat"
+
+#. js-lingui-explicit-id
+#: src/components/chat/chat-input.tsx
 msgid "chat.type.message"
 msgstr "Escrever mensagem"
 
@@ -287,6 +362,26 @@ msgstr "Procurar..."
 #: src/components/bet-input.tsx
 msgid "enter.play.amount"
 msgstr "Introduza o valor a jogar"
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_leaderboard"
+msgstr "Tabela Semanal"
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_leaderboard_description"
+msgstr "Aposte e ganhe para subir na classificação."
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_raffle"
+msgstr "Sorteio Semanal"
+
+#. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "event_card.weekly_raffle_description"
+msgstr "Aposte e ganhe bilhetes para o sorteio."
 
 #. js-lingui-explicit-id
 #: src/app/faq/constants/questions.tsx
@@ -1035,8 +1130,18 @@ msgstr "Giro Clássico"
 
 #. js-lingui-explicit-id
 #: src/components/header/header.tsx
+msgid "header.button.deposit"
+msgstr "Depositar"
+
+#. js-lingui-explicit-id
+#: src/components/header/header.tsx
 msgid "header.button.signIn"
 msgstr "Iniciar Sessão"
+
+#. js-lingui-explicit-id
+#: src/components/header/header.tsx
+msgid "header.button.withdraw"
+msgstr "Retirar"
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -1174,6 +1279,11 @@ msgid "navbar.battles"
 msgstr "Batalhas"
 
 #. js-lingui-explicit-id
+#: src/components/mobile-navbar/navbar-browse.tsx
+msgid "navbar.button.rewards"
+msgstr "Recompensas"
+
+#. js-lingui-explicit-id
 #: src/features/navbar/constants.tsx
 msgid "navbar.cases"
 msgstr "Caixas"
@@ -1199,6 +1309,11 @@ msgid "navbar.mines"
 msgstr "Minas"
 
 #. js-lingui-explicit-id
+#: src/components/header/notification-dropdown.tsx
+msgid "navbar.notifications"
+msgstr "Notificações"
+
+#. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
 msgid "navbar.redeem_code"
 msgstr "Resgatar Código"
@@ -1218,6 +1333,16 @@ msgstr "Roda"
 #: src/components/navbar/navbar.tsx
 msgid "navbar.vault"
 msgstr "Cofre"
+
+#. js-lingui-explicit-id
+#: src/components/header/notification-dropdown.tsx
+msgid "notification.no_notifications_yet"
+msgstr "Sem Notificações Por Agora"
+
+#. js-lingui-explicit-id
+#: src/components/header/notification-dropdown.tsx
+msgid "notification.site_activity_visible_here"
+msgstr "A atividade do site será visível aqui."
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
@@ -1253,6 +1378,97 @@ msgstr "Depositado"
 #: src/app/profile/components/overview-statistics.tsx
 msgid "profile.stats.total_play"
 msgstr "Total Jogado"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.claim"
+msgstr "Reclamar"
+
+#. js-lingui-explicit-id
+#. placeholder {0}: rank.name
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.exclusive"
+msgstr "Caixas Exclusivas {0}"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.inspect"
+msgstr "Inspecionar"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.rakeback"
+msgstr "Retorno de Comissão"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.title"
+msgstr "Rank das Caixas"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.to_unlock"
+msgstr "Para Desbloquear"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.unlocked"
+msgstr "Desbloqueado"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.after_deposit"
+msgstr "ou após um depósito"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.change_affiliate_code"
+msgstr "Clique no botão abaixo para alterar seu código de afiliado."
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.change_date"
+msgstr "Podes alterar o teu código de afiliado novamente em"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.claim_rewards"
+msgstr "Clique no botão abaixo para reclamar as recompensas."
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.claimed"
+msgstr "Reclamado"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.claiming"
+msgstr "A Reclamar..."
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.code"
+msgstr "Código"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.current_code"
+msgstr "Estás atualmente a usar o código"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.referred_by"
+msgstr "Fostes indicado pelo"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rewards-banner.tsx
+msgid "rewards.banner.title"
+msgstr "Recompensas"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rewards-banner.tsx
+msgid "rewards.banner.welcome"
+msgstr "Bem-Vindo de volta,"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out-banner.tsx

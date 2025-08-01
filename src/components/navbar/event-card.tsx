@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 import { calculateTimeLeft } from "@/utils/time-formatter";
 
 interface EventCardProps {
-  title: string;
-  description: string;
+  title: string | React.ReactNode;
+  description: string | React.ReactNode;
   endDate: string;
   icon: string;
   route: string;
@@ -110,7 +110,7 @@ const EventCard = (eventData: EventCardProps) => {
         <div className="absolute bottom-[-50px] right-[-30px] scale-[.55]">
           <Image
             src={icon}
-            alt={title}
+            alt={"Event Icon"}
             width={130}
             height={130}
             className="object-cover"

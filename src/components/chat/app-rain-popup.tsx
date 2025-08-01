@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -221,14 +222,18 @@ const RainPopup = () => {
                     }
                   }}
                 >
-                  Tip Rain
+                  <Trans id="chat.rain.tip">Tip Rain</Trans>
                 </Button>
                 <Button
                   className="w-full font-semibold"
                   onClick={handleJoinRain}
                   disabled={!me || playerJoined}
                 >
-                  {playerJoined ? "Joined" : "Join"}
+                  {playerJoined ? (
+                    <Trans id="chat.rain.joined">Joined</Trans>
+                  ) : (
+                    <Trans id="chat.rain.join">Join</Trans>
+                  )}
                 </Button>
               </div>
             )}
