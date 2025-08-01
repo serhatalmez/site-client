@@ -1,49 +1,31 @@
 import DisplayUser from "@/components/display-user";
 import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
 import Coin from "@/icons/coin.svg";
-import { commafy } from "@/utils/commafy";
-import { getPrizeForPosition } from "@/utils/get-prize-for-position";
+import PointsIcon from "@/icons/points.svg";
 
 interface ParticipantEntryProps {
   index: number;
   item: IParticipant;
+  prize: number;
 }
 
-const ParticipantEntry = ({ index, item }: ParticipantEntryProps) => {
-  const numSuffix = (number: number) => {
-    // Convert the number to a string to easily check the last digits
-    const numStr = number.toString();
-    const lastDigit = numStr.slice(-1);
-    const lastTwoDigits = numStr.slice(-2);
-
-    if (
-      lastTwoDigits === "11" ||
-      lastTwoDigits === "12" ||
-      lastTwoDigits === "13"
-    ) {
-      return `${number}th`;
-    } else {
-      switch (lastDigit) {
-        case "1":
-          return `${number}st`;
-        case "2":
-          return `${number}nd`;
-        case "3":
-          return `${number}rd`;
-        default:
-          return `${number}th`;
-      }
-    }
+const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
+  // convert totalAmount to a number if it's a string
+  const totalAmount =
+    typeof item.totalAmount === "string"
+      ? parseFloat(item.totalAmount)
+      : item.totalAmount;
+  const formatedRank = () => {
+    const rank = index + 1;
+    if (rank === 1) return `${rank}st`;
+    if (rank === 2) return `${rank}nd`;
+    if (rank === 3) return `${rank}rd`;
+    return `${rank}th`;
   };
+
   return (
-    <div
-      key={index}
-      className="mb-4 flex w-full items-center justify-between gap-6 overflow-hidden rounded-md bg-dark-1 p-4 font-medium text-white shadow-lb-entries max-md:gap-0"
-    >
-      <div className="w-1/4 max-md:w-[10px]">
-        <div className="text-foreground">{numSuffix(index + 1)}</div>
-      </div>
-      <div className="max-md:1/2 flex w-3/4 overflow-x-auto">
+    <div className="z-10 flex w-full justify-between gap-3 rounded-md border border-white/5 bg-dark-1 p-6 transition-transform duration-200 ease-out hover:scale-[1.02] max-md:flex-col lg:[&_div]:self-center">
+      <div className="flex max-w-36 shrink-0 items-center justify-start lg:max-w-full">
         <DisplayUser
           user={{
             username: item.username,
@@ -53,16 +35,43 @@ const ParticipantEntry = ({ index, item }: ParticipantEntryProps) => {
               Tier: "Gladiator",
             },
           }}
+          avatarSize={24}
+          usernameClassName="font-semibold text-light-1 text-base w-full !max-w-full"
+          className="gap-3"
+          nameRankClassName="gap-3"
         />
       </div>
-      <div className="max-md:1/3 flex w-1/4 items-center gap-2">
-        <Coin className="size-4 max-md:hidden" />
-        <div>{commafy(parseInt(item.totalAmount.toString()))}</div>
-      </div>
-      <div className="w-1/4 text-right max-md:hidden">
-        <div className="flex items-center justify-end gap-2 text-sm">
-          <Coin />
-          {getPrizeForPosition(1000, index)}
+      <div className="relative flex items-center gap-3">
+        <div className="relative flex items-center justify-end rounded-lg">
+          <div className="flex items-center gap-2">
+            <PointsIcon className="size-4 text-light-3" />
+            <div className="flex items-center justify-end gap-1">
+              <span className="text-sm font-medium uppercase leading-tight text-light-3">
+                {totalAmount >= 1_000_000
+                  ? (totalAmount / 1_000_000).toFixed(2) + "M"
+                  : totalAmount >= 1_000
+                    ? (totalAmount / 1_000).toFixed(2) + "K"
+                    : totalAmount.toFixed(2)}
+              </span>
+              <span className="text-sm font-medium text-light-3">Points</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex w-full flex-wrap justify-end gap-6">
+          {/* Prize Section */}
+          <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-yellow-2">
+            <Coin className="size-3.5" />
+            <span>
+              {prize >= 1_000_000
+                ? (prize / 1_000_000).toFixed(2) + "M"
+                : prize >= 1_000
+                  ? (prize / 1_000).toFixed(2) + "K"
+                  : prize.toFixed(2)}
+            </span>
+          </div>
+        </div>
+        <div className="text-right text-sm font-semibold text-light-1">
+          {formatedRank()}
         </div>
       </div>
     </div>
