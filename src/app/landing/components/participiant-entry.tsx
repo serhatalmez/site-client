@@ -2,14 +2,18 @@ import DisplayUser from "@/components/display-user";
 import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
-import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 
 interface ParticipantEntryProps {
   index: number;
   item: IParticipant;
+  prizeDistribution: number[];
 }
 
-const ParticipantEntry = ({ index, item }: ParticipantEntryProps) => {
+const ParticipantEntry = ({
+  index,
+  item,
+  prizeDistribution,
+}: ParticipantEntryProps) => {
   const numSuffix = (number: number) => {
     // Convert the number to a string to easily check the last digits
     const numStr = number.toString();
@@ -62,7 +66,7 @@ const ParticipantEntry = ({ index, item }: ParticipantEntryProps) => {
       <div className="w-1/4 text-right max-md:hidden">
         <div className="flex items-center justify-end gap-2 text-sm">
           <Coin />
-          {getPrizeForPosition(1000, index)}
+          {prizeDistribution[index]}
         </div>
       </div>
     </div>

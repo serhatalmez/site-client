@@ -59,7 +59,6 @@ export const CreatorLeaderboard = () => {
         leaderboardEndDate: initialData.data.endDate,
         loading: false,
         isRaffle: false,
-        totalPrize: initialData.data.prize,
       });
     }
   }, [initialData]);
@@ -71,10 +70,10 @@ export const CreatorLeaderboard = () => {
   //   );
   // }, [perticipants]);
 
-  const { leaderboardEndDate, totalPrize } = useLeaderboardStore(
+  const { leaderboardEndDate, prizeDistribution } = useLeaderboardStore(
     useShallow((state) => ({
       leaderboardEndDate: state.leaderboardEndDate,
-      totalPrize: state.totalPrize,
+      prizeDistribution: state.prizeDistribution,
     })),
   );
 
@@ -114,7 +113,7 @@ export const CreatorLeaderboard = () => {
 
             <span className="flex items-center gap-1.5 text-yellow-2 max-md:gap-1">
               <Coin className="size-4 max-md:size-3" />
-              {commafy(totalPrize)}
+              {commafy(prizeDistribution.reduce((acc, curr) => acc + curr, 0))}
             </span>
           </div>
 
@@ -141,7 +140,12 @@ export const CreatorLeaderboard = () => {
             {haveUsedCode &&
               perticipants.length === 0 &&
               perticipants.map((item, index) => (
-                <ParticipantEntry key={index} index={index} item={item} />
+                <ParticipantEntry
+                  key={index}
+                  index={index}
+                  item={item}
+                  prizeDistribution={prizeDistribution}
+                />
               ))}
 
             {!haveUsedCode && (

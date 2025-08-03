@@ -9,7 +9,7 @@ const useLeaderboardStore = create<LeaderboardStore>((set) => ({
   raffleEndDate: "",
   isRaffle: false,
   ticketInfo: null,
-  totalPrize: 0,
+  prizeDistribution: [4000, 2000, 1500, 1000, 800, 600, 450, 300, 250, 200],
 }));
 
 export { useLeaderboardStore };
