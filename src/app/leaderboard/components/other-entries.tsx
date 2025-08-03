@@ -13,7 +13,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import PointsIcon from "@/icons/points.svg";
-import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 
 const LeaderboardEntryComponent = ({
   entry,
@@ -113,7 +112,7 @@ const LeaderboardEntryComponent = ({
 
 // with 1-2-3, using on landing page
 const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
-  const { leaderboard } = useLeaderboardStore();
+  const { leaderboard, prizeDistribution } = useLeaderboardStore();
 
   if (
     !leaderboard ||
@@ -157,7 +156,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
           entry={entry}
           rank={index + 1}
           isRaffle={false}
-          prize={getPrizeForPosition(leaderboard?.prize ?? 3000, index)}
+          prize={prizeDistribution[index]}
         />
       ))}
     </>
@@ -165,7 +164,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
 };
 
 const OtherEntriesNormal = () => {
-  const { leaderboard } = useLeaderboardStore();
+  const { leaderboard, prizeDistribution } = useLeaderboardStore();
   const showingTopThree = false;
 
   const entries: LeaderboardEntry[] = (
@@ -202,10 +201,7 @@ const OtherEntriesNormal = () => {
           entry={entry}
           rank={index + (showingTopThree ? 0 : 3) + 1}
           isRaffle={false}
-          prize={getPrizeForPosition(
-            leaderboard?.prize ?? 3000,
-            index + (showingTopThree ? 0 : 3),
-          )}
+          prize={prizeDistribution[index + (showingTopThree ? 0 : 3)]}
         />
       ))}
     </>

@@ -9,9 +9,9 @@ import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import PointsIcon from "@/icons/points.svg";
 import { cn } from "@/lib/utils";
-import { getPrizeForPosition } from "@/utils/get-prize-for-position";
+
 const TopThreeNormal = () => {
-  const { leaderboard, loading } = useLeaderboardStore();
+  const { leaderboard, loading, prizeDistribution } = useLeaderboardStore();
   const { isMobile } = useDeviceSize();
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -128,10 +128,7 @@ const TopThreeNormal = () => {
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
                   <Coin />
                   <div className="font-bold text-yellow-2 max-md:text-xs">
-                    {getPrizeForPosition(
-                      leaderboard?.prize ?? 3000,
-                      orderIndex,
-                    )}
+                    {prizeDistribution[orderIndex]}
                   </div>
                 </div>
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
@@ -157,7 +154,7 @@ const TopThreeNormal = () => {
 };
 
 const TopThreeMobile = () => {
-  const { leaderboard, loading } = useLeaderboardStore();
+  const { leaderboard, loading, prizeDistribution } = useLeaderboardStore();
   const { isMobile } = useDeviceSize();
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -248,7 +245,7 @@ const TopThreeMobile = () => {
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
               <Coin />
               <div className="font-bold text-yellow-2 max-md:text-xs">
-                {getPrizeForPosition(leaderboard?.prize ?? 3000, 0)}
+                {prizeDistribution[0]}
               </div>
             </div>
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
@@ -301,7 +298,7 @@ const TopThreeMobile = () => {
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
               <Coin />
               <div className="font-bold text-yellow-2 max-md:text-xs">
-                {getPrizeForPosition(leaderboard?.prize ?? 3000, 1)}
+                {prizeDistribution[1]}
               </div>
             </div>
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
@@ -354,7 +351,7 @@ const TopThreeMobile = () => {
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
               <Coin />
               <div className="font-bold text-yellow-2 max-md:text-xs">
-                {getPrizeForPosition(leaderboard?.prize ?? 3000, 2)}
+                {prizeDistribution[2]}
               </div>
             </div>
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">

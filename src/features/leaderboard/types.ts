@@ -7,7 +7,7 @@ interface LeaderboardStore {
   raffleEndDate: string;
   isRaffle: boolean;
   ticketInfo: TicketInfo | null;
-  totalPrize: number;
+  prizeDistribution: number[];
 }
 
 interface Leaderboard {
