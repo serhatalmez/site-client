@@ -65,7 +65,13 @@ const TierCard: React.FC<TierCardProps> = ({
               ) : (
                 <TierUnlocked className="size-3.5" />
               )}
-              <div className="text-sm">{locked ? "Locked" : "Unlocked"}</div>
+              <div className="text-sm">
+                {locked ? (
+                  <Trans id="affiliate.locked">Locked</Trans>
+                ) : (
+                  <Trans id="affiliate.unlocked">Unlocked</Trans>
+                )}
+              </div>
             </div>
           </div>
         </div>

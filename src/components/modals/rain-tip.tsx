@@ -47,7 +47,9 @@ const RainTip = () => {
       title={
         <div className="flex items-center gap-2 text-lg font-bold text-white">
           <TipIcon className="text-light-3" />
-          <span>Rain Tip</span>
+          <span>
+            <Trans id="tip.title" message="Rain Tip" />
+          </span>
         </div>
       }
       className="flex !max-w-[570px] border border-dark-1 bg-dark-2 p-6"
@@ -55,7 +57,10 @@ const RainTip = () => {
       <div className="flex flex-col items-center">
         <div className="flex w-full flex-col gap-6">
           <div className="text-sm font-semibold text-light-4">
-            Tip the rain pool to increase the prize pool for everyone!
+            <Trans
+              id="tip.description"
+              message="Tip the rain pool to increase the prize pool for everyone!"
+            />
           </div>
 
           <div className="relative flex w-full items-center justify-between gap-2">
@@ -77,7 +82,7 @@ const RainTip = () => {
                 onClick={handleTipSubmit}
                 disabled={Number(tipAmount) < 0.01}
               >
-                Confirm Tip
+                <Trans id="confirm.tip" message="Confirm Tip" />
               </Button>
             </div>
           </div>

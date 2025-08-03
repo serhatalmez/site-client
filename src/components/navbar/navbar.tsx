@@ -382,12 +382,7 @@ export function AppSidebar() {
                           }
                           asChild
                           tooltip={
-                            typeof item.title === "string"
-                              ? item.title
-                              : React.isValidElement(item.title) &&
-                                  item.title.props?.id
-                                ? item.title.props.id
-                                : ""
+                            typeof item.title === "string" ? item.title : ""
                           }
                           size="lg"
                           className="text-light-4 hover:text-light-2"
@@ -415,8 +410,16 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <div className="flex flex-col items-center justify-center gap-3 px-4">
                       <EventCard
-                        title="Weekly Leaderboard"
-                        description="Bet and win to climb the leaderboard"
+                        title={
+                          <Trans id="events.weeklyLeaderboard">
+                            Weekly Leaderboard
+                          </Trans>
+                        }
+                        description={
+                          <Trans id="events.weeklyLeaderboardDescription">
+                            Bet and win to climb the leaderboard
+                          </Trans>
+                        }
                         endDate={leaderboardEndDate}
                         icon="/shared/event-coins.svg"
                         color="#71E42A"
@@ -424,8 +427,14 @@ export function AppSidebar() {
                         buttonVariant="green"
                       />
                       <EventCard
-                        title="Weekly Raffle"
-                        description="Bet and win tickets to the raffle"
+                        title={
+                          <Trans id="events.weeklyRaffle">Weekly Raffle</Trans>
+                        }
+                        description={
+                          <Trans id="events.weeklyRaffleDescription">
+                            Bet and win tickets to the raffle
+                          </Trans>
+                        }
                         endDate={raffleEndDate}
                         icon="/shared/event-tickets.svg"
                         color="#FF4D4D"
@@ -441,19 +450,17 @@ export function AppSidebar() {
             <>
               <SidebarSeparator className="m-4" />
               <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                {Other_Items.map((item) =>
+                {Other_Items.map((item, index) =>
                   item.needAuth && !me ? null : (
                     <SidebarMenuItem
-                      key={item.url}
+                      key={index}
                       onClick={() => isMobileMode && setOpen(false)}
                     >
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
                         asChild
                         tooltip={
-                          typeof item.title === "string"
-                            ? item.title
-                            : item.title?.toString() || ""
+                          typeof item.title === "string" ? item.title : ""
                         }
                         size="lg"
                         className="text-light-4 hover:text-light-2"
@@ -493,7 +500,7 @@ export function AppSidebar() {
                     <span>
                       {crispOpen ? <HeadphoneOff /> : <Support />}
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                        Support
+                        <Trans id="navbar.support">Support</Trans>
                         {count > 0 && (
                           <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
                             {count > 0 ? (count > 99 ? "99+" : count) : ""}

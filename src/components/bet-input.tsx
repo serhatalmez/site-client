@@ -112,7 +112,9 @@ const BetInput = ({
               onClick={clear}
               disabled={disabled}
             >
-              <span>CLEAR</span>
+              <span>
+                <Trans id="bet.input.clear">CLEAR</Trans>
+              </span>
             </Button>
           )}
 

@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,7 +60,7 @@ export function BattleHeader({
               mobileSize="sm"
             >
               <ChevronLeft className="size-5" />
-              Back
+              <Trans id="battle.back">Back</Trans>
             </Button>
           </Link>
         </div>
@@ -109,7 +110,9 @@ export function BattleHeader({
           <div className={cn("flex items-center gap-2 text-sm", colorText)}>
             <Icon className={"size-3.5"} />
             <span className="flex items-center gap-2 text-sm font-semibold leading-none text-white">
-              <span>Battle Cost</span>
+              <span>
+                <Trans id="battle.cost">Battle Cost</Trans>
+              </span>
             </span>
           </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import toast from "react-hot-toast";
@@ -149,7 +150,7 @@ const RewardsDropDown = ({
                   size={"sm"}
                   disabled={!case_.keysAmount || case_.keysAmount === 0}
                 >
-                  Claim
+                  <Trans id="rewards.drop.claim">Claim</Trans>
                 </Button>
               </div>
             </div>

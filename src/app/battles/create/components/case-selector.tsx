@@ -275,10 +275,10 @@ const CaseSelector = () => {
               onClick={resetFilters}
               className="hidden sm:block"
             >
-              Clear
+              <Trans id="case.selector.clear">Clear</Trans>
             </Button>
             <Button onClick={closeModal} className=" f h-10 w-full ">
-              Add Cases
+              <Trans id="case.selector.addCases">Add Cases</Trans>
             </Button>
           </div>
         </div>

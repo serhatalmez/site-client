@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import {
   DoubleArrowLeftIcon,
   DoubleArrowRightIcon,
@@ -170,7 +171,11 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center text-white"
                 >
-                  {isLoading ? <Loader /> : "No data found"}
+                  {isLoading ? (
+                    <Loader />
+                  ) : (
+                    <Trans id="table.data.noData">No data found</Trans>
+                  )}
                 </TableCell>
               </TableRow>
             )}
@@ -207,16 +212,19 @@ export function DataTable<TData, TValue>({
             <div className="flex-1 text-xs font-semibold text-light-3">
               {totalItems > 0 ? (
                 <>
-                  Showing{" "}
-                  {paginationState.pageIndex * paginationState.pageSize + 1} to{" "}
-                  {Math.min(
-                    (paginationState.pageIndex + 1) * paginationState.pageSize,
-                    totalItems,
-                  )}{" "}
-                  of {totalItems}
+                  <Trans id="table.showing">
+                    {paginationState.pageIndex * paginationState.pageSize + 1}{" "}
+                    to{" "}
+                    {Math.min(
+                      (paginationState.pageIndex + 1) *
+                        paginationState.pageSize,
+                      totalItems,
+                    )}{" "}
+                    of {totalItems}
+                  </Trans>
                 </>
               ) : (
-                "0 of 0"
+                <Trans id="table.noData">0 of 0</Trans>
               )}
             </div>
           </div>
@@ -225,10 +233,12 @@ export function DataTable<TData, TValue>({
           <div className="flex w-[150px] items-center justify-center text-sm font-medium">
             {totalItems > 0 ? (
               <>
-                Page {paginationState.pageIndex + 1} of {table.getPageCount()}
+                <Trans id="table.pageCount">
+                  Page {paginationState.pageIndex + 1} of {table.getPageCount()}
+                </Trans>
               </>
             ) : (
-              "No pages"
+              <Trans id="table.noPages">No pages</Trans>
             )}
           </div>
           <div className="flex items-center space-x-2">

@@ -175,7 +175,11 @@ const CSGoldDesc = () => {
 
         <div className="relative z-10 flex justify-center px-6">
           <Button onClick={() => setExpanded(!expanded)} variant={"ghost"}>
-            {expanded ? "Show Less" : "Show More"}
+            {expanded ? (
+              <Trans id="info_more.show_less">Show Less</Trans>
+            ) : (
+              <Trans id="info_more.show_more">Show More</Trans>
+            )}
           </Button>
         </div>
       </div>

@@ -33,26 +33,26 @@ const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const annoucementData = [
   {
-    name: "VIP Rewards",
+    name: <Trans id="landing.vip_rewards">VIP Rewards</Trans>,
     icon: <StarFolder />,
     image: "vip-rewards.webp",
-    label: "Exclusive",
+    label: <Trans id="landing.vip_rewards.label">Exclusive</Trans>,
     colors: "bg-yellow-2/20 text-yellow-2",
     link: "/rewards",
   },
   {
-    name: "Leaderboard",
+    name: <Trans id="landing.leaderboard">Leaderboard</Trans>,
     icon: <GiftFilled />,
-    label: "Bonus",
+    label: <Trans id="landing.leaderboard.label">Bonus</Trans>,
     image: "leaderboard.webp",
     colors: "bg-light-blue/20 text-light-blue",
     link: "/leaderboard",
   },
   {
-    name: "Mines",
+    name: <Trans id="landing.mines">Mines</Trans>,
     icon: <Sparkle />,
     image: "mines.webp",
-    label: "New",
+    label: <Trans id="landing.mines.label">New</Trans>,
     colors: "bg-green-1/20 text-green-1",
     link: "/mines",
   },
@@ -150,7 +150,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
               >
                 <Image
                   src={CDN_URL + data.image}
-                  alt={data.name}
+                  alt={index.toString()}
                   width={418}
                   height={195}
                   className="w-full object-contain"

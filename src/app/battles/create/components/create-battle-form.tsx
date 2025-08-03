@@ -77,7 +77,9 @@ export function CreateBattleForm() {
   return (
     <div className="flex h-auto w-full flex-col items-center gap-6">
       <div className="flex w-full flex-col gap-4">
-        <div className="font-medium text-light-2">Gamemode</div>
+        <div className="font-medium text-light-2">
+          <Trans id="battle.create.gamemode">Gamemode</Trans>
+        </div>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
           {BATTLE_GAMEMODES.map((mode) => (
             <CreateBattleGamemodeItem

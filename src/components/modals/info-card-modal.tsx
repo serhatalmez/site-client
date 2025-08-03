@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -260,12 +261,14 @@ const InfoCardModal = () => {
             {data?.data && (data.data.serverSeed || data.data.eosBlockId) && (
               <div className="mt-3 flex flex-col gap-3">
                 <Label className=" text-bold text-lg font-semibold text-white ">
-                  Provably Fair
+                  <Trans id="infoCardModal.provablyFair">Provably Fair</Trans>
                 </Label>
                 <p className="text-sm leading-relaxed text-foreground">
-                  The following information is regarding the current game as of
-                  opening of this menu, please refresh the page to get the
-                  latest information.
+                  <Trans id="infoCardModal.provablyFairText">
+                    The following information is regarding the current game as
+                    of opening of this menu, please refresh the page to get the
+                    latest information.
+                  </Trans>
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="shadow-gray rounded bg-dark-1 p-4">
@@ -276,7 +279,7 @@ const InfoCardModal = () => {
                   </div>
 
                   <div className="shadow-gray rounded bg-dark-1 p-4">
-                    <Label className="text-white">EOS Block ID</Label>
+                    <Label className="text-white"> EOS Block ID</Label>
                     <CopyableField
                       text={
                         data.data.eosBlockId?.toString() ||

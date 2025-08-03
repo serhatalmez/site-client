@@ -265,8 +265,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
         </div>
         <div className="flex flex-col gap-2">
           <ProfileButtonItem
-            title="Overall Volume"
-            description="Adjust the overall volume of the site"
+            title={<Trans id="volume.overall">Overall Volume</Trans>}
+            description={
+              <Trans id="volume.overall.description">
+                Adjust the overall volume of the site
+              </Trans>
+            }
             icon={<Volume className="size-5 text-light-2" />}
             content={
               <>
@@ -280,8 +284,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             isActive={false}
           />
           <ProfileButtonItem
-            title="Anonymous Mode"
-            description="Hide your site activity from other users"
+            title={<Trans id="anonymous.mode">Anonymous Mode</Trans>}
+            description={
+              <Trans id="anonymous.mode.description">
+                Hide your site activity from other users
+              </Trans>
+            }
             icon={<Anonymous className="size-5 text-light-2" />}
             content={
               <Switch
@@ -293,8 +301,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             isActive={me?.isAnon}
           />
           <ProfileButtonItem
-            title="Hidden Numbers Mode"
-            description="Hide your site activity from other users"
+            title={<Trans id="hidden.numbers.mode">Hidden Numbers Mode</Trans>}
+            description={
+              <Trans id="hidden.numbers.mode.description">
+                Hide your site activity from other users
+              </Trans>
+            }
             icon={<Hidden className="size-5 text-light-2" />}
             content={
               <Switch
@@ -306,8 +318,16 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             isActive={me?.isPrivate}
           />
           <ProfileButtonItem
-            title="Two Factor Authentication"
-            description="Increase your accounts security by enabling 2FA"
+            title={
+              <Trans id="two.factor.authentication">
+                Two Factor Authentication
+              </Trans>
+            }
+            description={
+              <Trans id="two.factor.authentication.description">
+                Increase your accounts security by enabling 2FA
+              </Trans>
+            }
             icon={<FaLock className="size-5 text-light-2" />}
             contentClassName="max-md:w-full"
             className="max-md:flex-col max-md:items-start"
@@ -319,7 +339,11 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 onClick={enableTwoFactorModal.openModal}
                 disabled={me?.twoFactorEnabled}
               >
-                {me?.twoFactorEnabled ? "Enabled" : "Enable"}
+                {me?.twoFactorEnabled ? (
+                  <Trans id="enabled">Enabled</Trans>
+                ) : (
+                  <Trans id="enable">Enable</Trans>
+                )}
               </Button>
             }
             isActive={false}

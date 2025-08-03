@@ -157,7 +157,7 @@ interface BattlesStore {
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
 
 export interface SortOptionConfig {
-  name: string;
+  name: string | React.ReactNode;
   sortFunction: (a: CaseBattleInterface, b: CaseBattleInterface) => number;
   icon: React.ElementType;
 }

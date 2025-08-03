@@ -13,7 +13,7 @@ import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import InfoFilled from "@/icons/info_filled.svg";
 interface CreateBattleGamemodeItemProps {
   itemTitle: BattleGamemodeForm;
-  itemGamemode: EBattleMode;
+  itemGamemode: EBattleMode | string;
   itemDescription: string;
   itemIcon: React.FC<React.SVGProps<SVGSVGElement>>;
   selectedMode: EBattleMode;

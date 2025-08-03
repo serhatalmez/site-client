@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -59,10 +60,10 @@ const BattlesHeader = ({
           <Tabs
             tabs={[
               {
-                name: "Battles",
+                name: <Trans id="battle.header.battles">Battles</Trans>,
               },
               {
-                name: "History",
+                name: <Trans id="battle.header.history">History</Trans>,
               },
             ]}
             defaultIndex={BattleTab.ACTIVE}
@@ -78,7 +79,10 @@ const BattlesHeader = ({
         <div className="hidden items-center gap-2 font-medium text-foreground md:flex">
           {currentIndex === BattleTab.ACTIVE && (
             <>
-              <span>Active Battles</span>
+              <span>
+                {" "}
+                <Trans id="battle.header.active">Active Battles</Trans>
+              </span>
               <span className="text-[#F0F2F5]">{totalBattles}</span>
             </>
           )}
@@ -120,7 +124,7 @@ const BattlesHeader = ({
             onClick={() => router.push("/battles/create")}
             className="w-full md:w-36"
           >
-            Create Battle
+            <Trans id="battle.header.create">Create Battle</Trans>
           </Button>
         </div>
       </div>

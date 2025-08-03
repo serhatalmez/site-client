@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -131,9 +132,15 @@ export const CreatorLeaderboard = () => {
           </div>
 
           <div className="flex items-center gap-16 max-md:gap-3">
-            <div className="text-left">Points</div>
-            <div className="text-right max-md:w-full">Prize</div>
-            <div className="text-end">Rank</div>
+            <div className="text-left">
+              <Trans id="create.leaderboard.points">Points</Trans>
+            </div>
+            <div className="text-right max-md:w-full">
+              <Trans id="create.leaderboard.prize">Prize</Trans>
+            </div>
+            <div className="text-end">
+              <Trans id="create.leaderboard.rank">Rank</Trans>
+            </div>
           </div>
         </div>
         {currentTab === "creator" && (
@@ -147,7 +154,9 @@ export const CreatorLeaderboard = () => {
             {!haveUsedCode && (
               <div className="flex w-full items-center justify-center py-4 text-light-5 ">
                 <span>
-                  Use a creator code to support your favorite creator!
+                  <Trans id="create.leaderboard.useCode">
+                    Use a creator code to support your favorite creator!
+                  </Trans>
                 </span>
               </div>
             )}

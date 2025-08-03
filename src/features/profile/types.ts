@@ -22,10 +22,10 @@ interface IGameTransactionResponse {
 
 interface ICashierTransaction {
   id: number;
-  type: string;
+  type: string | React.ReactNode;
   way: "INCOMING" | "OUTGOING";
   amount?: number;
-  status: string;
+  status: string | React.ReactNode;
   createdAt: string;
 }
 
@@ -85,8 +85,8 @@ interface OverviewItemProps {
 }
 
 interface ProfileButtonItemProps {
-  title: string;
-  description: string;
+  title: string | React.ReactNode;
+  description: string | React.ReactNode;
   icon: React.ReactNode;
   content: React.ReactNode;
   isActive: boolean;
