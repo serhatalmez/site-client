@@ -36,7 +36,7 @@ const LeaderboardEntryComponent = ({
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
     : entry.totalWager;
-  const { loading } = useLeaderboardStore();
+  const { loading, prizeDistribution } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
   const formatedRank = () => {
@@ -156,7 +156,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
           entry={entry}
           rank={index + 1}
           isRaffle={false}
-          prize={prizeDistribution[index]}
+          prize={prizeDistribution[index] ?? 0}
         />
       ))}
     </>
@@ -201,7 +201,7 @@ const OtherEntriesNormal = () => {
           entry={entry}
           rank={index + (showingTopThree ? 0 : 3) + 1}
           isRaffle={false}
-          prize={prizeDistribution[index + (showingTopThree ? 0 : 3)]}
+          prize={prizeDistribution[index + (showingTopThree ? 0 : 3)] ?? 0}
         />
       ))}
     </>

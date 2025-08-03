@@ -128,7 +128,7 @@ const TopThreeNormal = () => {
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
                   <Coin />
                   <div className="font-bold text-yellow-2 max-md:text-xs">
-                    {prizeDistribution[orderIndex]}
+                    {prizeDistribution[orderIndex] ?? 0}
                   </div>
                 </div>
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
@@ -245,7 +245,7 @@ const TopThreeMobile = () => {
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
               <Coin />
               <div className="font-bold text-yellow-2 max-md:text-xs">
-                {prizeDistribution[0]}
+                {prizeDistribution[0] ?? 0}
               </div>
             </div>
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
@@ -298,7 +298,7 @@ const TopThreeMobile = () => {
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
               <Coin />
               <div className="font-bold text-yellow-2 max-md:text-xs">
-                {prizeDistribution[1]}
+                {prizeDistribution[1] ?? 0}
               </div>
             </div>
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
@@ -351,7 +351,7 @@ const TopThreeMobile = () => {
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
               <Coin />
               <div className="font-bold text-yellow-2 max-md:text-xs">
-                {prizeDistribution[2]}
+                {prizeDistribution[2] ?? 0}
               </div>
             </div>
             <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
