@@ -66,7 +66,7 @@ const ParticipantEntry = ({
       <div className="w-1/4 text-right max-md:hidden">
         <div className="flex items-center justify-end gap-2 text-sm">
           <Coin />
-          {prizeDistribution[index]}
+          {prizeDistribution[index] ?? 0}
         </div>
       </div>
     </div>
