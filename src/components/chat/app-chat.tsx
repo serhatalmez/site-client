@@ -12,11 +12,11 @@ import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
 import { isBrowser } from "@/utils/is-browser";
 
-import { ChatMessage } from "../app-chat-message";
+import { Sidebar, SidebarContent, SidebarHeader } from "../ui/sidebar";
+import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
 import ChatInput from "./chat-input";
-import { Sidebar, SidebarContent, SidebarHeader } from "./chat-wrapper";
 
 export function AppChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -178,7 +178,7 @@ export function AppChat() {
       className={cn("group/sidebar-wrapper flex min-h-svh")}
     >
       <Sidebar
-        className="overflow-hidden !border-gray-b bg-dark-4 px-4 py-6 pt-0"
+        className="overflow-hidden !border-gray-b bg-dark-4 !px-4 !py-6 !pt-0"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -187,17 +187,15 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            "z-20 flex h-[60px] relative flex-row items-center justify-between gap-2",
+            "z-20 flex h-[60px] relative flex-row items-center justify-between gap-2 !p-0",
           )}
         >
           <div className="relative flex w-full items-center justify-between text-sm">
             <ChatOverlay />
             <RainPopup />
             <span className="text-base font-semibold text-white">Chat</span>
-            <span className="flex items-center gap-2.5">
-              <div className="relative flex size-1.5 items-center justify-center rounded-full">
-                <div className="absolute size-full rounded-full bg-green-1"></div>
-              </div>
+            <span className="flex items-center gap-2">
+              <div className="relative size-1.5 rounded-full bg-green-1" />
               <span className="flex items-center gap-2 text-center text-sm font-medium text-light-3">
                 Online:
                 <span className="font-semibold text-white">{onlines.chat}</span>

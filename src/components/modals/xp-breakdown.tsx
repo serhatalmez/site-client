@@ -151,10 +151,10 @@ const XPBreakdown = () => {
               value={currentPage.toString()}
               onValueChange={(value) => setCurrentPage(Number(value))}
             >
-              <SelectTrigger className="h-full w-32 bg-dark-1 !text-foreground shadow-gray max-md:hidden">
+              <SelectTrigger className="shadow-gray h-full w-32 bg-dark-1 !text-foreground max-md:hidden">
                 <SelectValue>{getPageTitle(currentPage)}</SelectValue>
               </SelectTrigger>
-              <SelectContent className="bg-dark-1 shadow-gray">
+              <SelectContent className="shadow-gray bg-dark-1">
                 {Array.from({ length: totalPages }, (_, i) => i).map((page) => (
                   <SelectItem key={page} value={page.toString()}>
                     {getPageTitle(page)}

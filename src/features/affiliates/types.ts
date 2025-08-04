@@ -31,17 +31,6 @@ interface IAffiliateReferralResponse {
   total: number;
 }
 
-interface IAffiliateHistory {
-  affiliate: string;
-  wagered: number;
-  earned: number;
-  date: string;
-}
-
-interface IAffiliateChangeCodeForm {
-  code: string;
-}
-
 interface UsedAffiliateCode {
   code: string;
   activatedAt: number;
@@ -50,8 +39,6 @@ interface UsedAffiliateCode {
 
 export type {
   IAffiliate,
-  IAffiliateChangeCodeForm,
-  IAffiliateHistory,
   IAffiliateReferral,
   IAffiliateReferralResponse,
   UsedAffiliateCode,

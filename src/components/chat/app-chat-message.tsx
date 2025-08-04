@@ -1,6 +1,6 @@
 import { PopoverTrigger } from "@radix-ui/react-popover";
 import { AtSign } from "lucide-react";
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { ChatRainTipMessage } from "@/components/chat/app-chat-rain-tip";
@@ -14,8 +14,8 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
 
-import { Button } from "./ui/button";
-import { Popover, PopoverClose, PopoverContent } from "./ui/popover";
+import { Button } from "../ui/button";
+import { Popover, PopoverContent } from "../ui/popover";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -25,7 +25,6 @@ interface ChatMessageProps {
 
 const ChatMessage: React.FC<ChatMessageProps> = React.memo(
   ({ message, currentUserId, onMention }) => {
-    const [isExpanded, setIsExpanded] = useState(false);
     const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
     const { me } = useAppStore();
@@ -40,21 +39,8 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
       [message.type, message.user?.id, currentUserId],
     );
 
-    const handleUserClick = useCallback(
-      (e: React.MouseEvent) => {
-        if (isCurrentUser) return;
-        e.stopPropagation();
-        setIsExpanded((prev) => !prev);
-      },
-      [isCurrentUser],
-    );
-
     const messageClassNames = twMerge(
-      `relative flex w-full cursor-pointer transition-all duration-300 ease-in-out ${
-        isExpanded ? "bg-opacity-10" : ""
-      }`,
-      message.type === EMessageType.SYSTEM &&
-        "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement text-sm",
+      `relative flex w-full cursor-pointer transition-all duration-300 ease-in-out`,
       message.type === EMessageType.RAIN && "!p-0",
       message.type === EMessageType.BIG_WIN && "!p-0",
     );
@@ -98,31 +84,29 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 
             {!isCurrentUser && message.type === EMessageType.USER && (
               <PopoverContent
-                className="flex w-fit rounded border border-light-5 bg-dark-1 p-1"
+                className="flex w-fit flex-row rounded border border-light-5 bg-dark-1 p-1"
                 variant="ghost"
               >
-                <PopoverClose className="flex items-center gap-1">
-                  <Button
-                    onClick={() =>
-                      userProfileModal.openModal({
-                        userId: message.user.id,
-                      })
-                    }
-                    variant="secondary"
-                    size={"icon"}
-                    className="text-light-3 hover:text-light-2"
-                  >
-                    <User size={18} />
-                  </Button>
-                  <Button
-                    onClick={handleMessageClick}
-                    variant="secondary"
-                    className="text-light-3 hover:text-light-2"
-                    size={"icon"}
-                  >
-                    <AtSign size={18} />
-                  </Button>
-                </PopoverClose>
+                <Button
+                  onClick={() =>
+                    userProfileModal.openModal({
+                      userId: message.user.id,
+                    })
+                  }
+                  variant="secondary"
+                  size={"icon"}
+                  className="text-light-3 hover:text-light-2"
+                >
+                  <User size={18} />
+                </Button>
+                <Button
+                  onClick={handleMessageClick}
+                  variant="secondary"
+                  className="text-light-3 hover:text-light-2"
+                  size={"icon"}
+                >
+                  <AtSign size={18} />
+                </Button>
               </PopoverContent>
             )}
 

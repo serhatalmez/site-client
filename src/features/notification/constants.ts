@@ -43,19 +43,6 @@ const getTextColorByType = (type: string) => {
   }
 };
 
-const getBgColorByType = (type: string) => {
-  switch (type) {
-    case "SUCCESS":
-      return "bg-green-500/10";
-    case "ERROR":
-      return "bg-red-500/10";
-    case "INFO":
-      return "bg-blue-500/10";
-    default:
-      return "bg-green-500/10";
-  }
-};
-
 const getBgColorByCode = (code: NotificationCodeEnum, type: string): string => {
   switch (code) {
     case "PAYMENT_IN_PROGRESS":
@@ -147,7 +134,6 @@ const getTextColorByCode = (
 };
 export {
   getBgColorByCode,
-  getBgColorByType,
   getIconByCode,
   getTextColorByCode,
   getTextColorByType,

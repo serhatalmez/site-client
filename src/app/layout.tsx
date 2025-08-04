@@ -16,6 +16,7 @@ import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
+import WDYRWrapper from "@/components/wdyr-wrapper";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 
 const bungee = Bungee({
@@ -118,29 +119,31 @@ export default function RootLayout({
         />
 
         <SkinsbackContextProvider>
-          <body
-            className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
-            data-mode="dark"
-          >
-            <BlockedPage />
-            <SiteLoader />
-            {/* <MaintenancePage /> */}
+          <WDYRWrapper>
+            <body
+              className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
+              data-mode="dark"
+            >
+              <BlockedPage />
+              <SiteLoader />
+              {/* <MaintenancePage /> */}
 
-            <div className="max-w-screen relative z-10 flex">
-              <AppSidebar />
-              <CrispWithNoSSR />
-              <Suspense fallback={null}>
-                <ModalsWrapper />
-              </Suspense>
-              <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
-                <PageWrapper>{children}</PageWrapper>
+              <div className="max-w-screen relative z-10 flex">
+                <AppSidebar />
+                <CrispWithNoSSR />
+                <Suspense fallback={null}>
+                  <ModalsWrapper />
+                </Suspense>
+                <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
+                  <PageWrapper>{children}</PageWrapper>
 
-                <Toaster />
-              </main>
-              <AppChat />
-              <AppMobileNavbar />
-            </div>
-          </body>
+                  <Toaster />
+                </main>
+                <AppChat />
+                <AppMobileNavbar />
+              </div>
+            </body>
+          </WDYRWrapper>
         </SkinsbackContextProvider>
       </Providers>
     </html>
