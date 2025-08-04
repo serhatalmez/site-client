@@ -30,7 +30,6 @@ import { isBrowser } from "@/utils/is-browser";
 import AppSidebarUser from "../app-sidebar-user";
 import { RewardsDropDown } from "../rewards-dropdown";
 import { Button } from "../ui/button";
-import { EventCard } from "./event-card";
 import {
   Sidebar,
   SidebarContent,
@@ -42,7 +41,8 @@ import {
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
-} from "./navbar-wrapper";
+} from "../ui/sidebar";
+import { EventCard } from "./event-card";
 
 export function AppSidebar() {
   const { me } = useAppStore(

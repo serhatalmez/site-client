@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { TurnstileComponent } from "@/components/turnstile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { fetchInitialRain, joinRain } from "@/features/rain/domain";
@@ -16,8 +15,11 @@ import { useTurnstile } from "@/hooks/useTurnstile";
 import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import User from "@/icons/user.svg";
+import RainDots from "@/public/assets/chat/rain-dots.png";
+import RainIllustration from "@/public/assets/chat/rain-illustration.png";
 
 import AnimatedNumber from "../animated-number";
+import { TurnstileComponent } from "../turnstile";
 import { Button } from "../ui/button";
 
 const RainPopup = () => {
@@ -151,22 +153,21 @@ const RainPopup = () => {
   return (
     <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">
       <div className="relative h-14 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
-        <div className="absolute size-full overflow-hidden">
+        <div className="absolute size-full overflow-hidden  rounded-t-lg">
           <Image
-            src="https://cdn.csgold.bet/assets/v2/chat/polkadot.png"
+            src={RainDots}
             alt=""
             fill
             className="object-cover"
             draggable={false}
+            loading="lazy"
           />
         </div>
         <div className="absolute bottom-2 left-1 size-full">
           <Image
-            src="https://cdn.csgold.bet/assets/v2/chat/rain-image.png"
+            src={RainIllustration}
             alt=""
-            width={134}
-            height={63}
-            className="object-cover [filter:drop-shadow(0px_0px_10px_rgba(255,210,30,0.4))]"
+            className="w-36 [filter:drop-shadow(0px_0px_10px_rgba(255,210,30,0.4))]"
             draggable={false}
           />
         </div>
@@ -180,10 +181,10 @@ const RainPopup = () => {
           </div>
         </div>
       </div>
-      <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5">
+      <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5 transition-all">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-1 font-medium text-light-3">
-            <Clock className="size-4" />
+            <Clock className="size-3.5" />
             <span className="text-xs font-semibold" ref={timeLeftRef}></span>
           </div>
           <div className="flex items-center gap-1 font-medium text-light-3">
@@ -195,9 +196,34 @@ const RainPopup = () => {
             )}
           </div>
         </div>
+
+        {me && (
+          <div className="flex w-full gap-3">
+            <Button
+              variant="secondary"
+              className="w-full"
+              size={"hug-sm"}
+              onClick={() => {
+                if (rainTipModal) {
+                  rainTipModal.openModal();
+                }
+              }}
+            >
+              Tip Rain
+            </Button>
+            <Button
+              className="w-full"
+              size={"hug-sm"}
+              onClick={handleJoinRain}
+              disabled={!me || playerJoined}
+            >
+              {playerJoined ? "Joined" : "Join"}
+            </Button>
+          </div>
+        )}
         {showCaptcha ? (
           <div className="flex w-full flex-col items-center justify-center">
-            <div className="origin-center scale-[0.77]">
+            <div className="origin-center scale-[0.76]">
               <TurnstileComponent
                 onSuccess={handleCaptchaSuccess}
                 onError={() => {

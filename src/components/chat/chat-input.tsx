@@ -24,9 +24,9 @@ import Tip from "@/icons/tip-rain.svg";
 import { cn } from "@/lib/utils";
 import type { IEmoji } from "@/types/emoji";
 
-import { ChatEmoji } from "../app-chat-emoji";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { ChatEmoji } from "./app-chat-emoji";
 
 interface ChatInputProps {
   ref: RefObject<HTMLTextAreaElement>;

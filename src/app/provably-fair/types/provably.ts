@@ -1,7 +1,7 @@
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
 
-interface IProvablyFair {
+interface ProvablyFair {
   id: string;
   serverSeed: string;
   publicSeed: string;
@@ -23,7 +23,7 @@ interface IBattleResult {
   winningTeamUsers: string[];
 }
 interface GameHistory {
-  rounds: IProvablyFair[];
+  rounds: ProvablyFair[];
   total: number;
 }
 interface ProvFairCase {
@@ -43,10 +43,4 @@ interface SeedPair {
   };
 }
 
-export type {
-  GameHistory,
-  IBattleResult,
-  IProvablyFair,
-  ProvFairCase,
-  SeedPair,
-};
+export type { GameHistory, IBattleResult, ProvFairCase, SeedPair };

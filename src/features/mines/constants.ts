@@ -1,9 +1,3 @@
-enum MinesTileStates {
-  IDLE = "IDLE",
-  SAFE = "SAFE",
-  MINE = "MINE",
-}
-
 enum MinesGameStates {
   PREGAME = "PREGAME",
   STARTING = "STARTING",
@@ -11,4 +5,4 @@ enum MinesGameStates {
   FINISHED = "FINISHED",
 }
 
-export { MinesGameStates, MinesTileStates };
+export { MinesGameStates };

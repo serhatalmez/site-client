@@ -20,7 +20,6 @@ export enum PRICE_COLORS {
   BLUE = "BLUE",
   GRAY = "WHITE",
   LIGHT_GRAY = "LIGHT_GRAY",
-
   GOLD = "GOLD",
   RED = "RED",
   PINK = "PINK",
