@@ -1,4 +1,3 @@
-// app/layout.tsx
 import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
@@ -14,17 +13,18 @@ import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { AppSidebar } from "@/components/navbar/navbar";
 import { PageWrapper } from "@/components/page-wrapper";
+import { LocaleProvider } from "@/components/provider-locale";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
+import { getServerLocale } from "@/utils/locale";
 
 const bungee = Bungee({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-bungee",
 });
-import { getServerLocale } from "@/utils/locale";
 
 const euclid = localFont({
   src: [
@@ -119,24 +119,43 @@ export default async function RootLayout({
         className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
         data-mode="dark"
       >
-        <Providers initialLocale={locale}>
+        <Providers>
           <GoogleTagManager
             gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-56NNL4NG"}
           />
           <SkinsbackContextProvider>
             <BlockedPage />
             <SiteLoader />
+            <CrispWithNoSSR />
+
             <div className="max-w-screen relative z-10 flex">
-              <AppSidebar /> <CrispWithNoSSR />
+              <LocaleProvider initialLocale={locale}>
+                <AppSidebar />
+              </LocaleProvider>
+
               <Suspense fallback={null}>
-                <ModalsWrapper />
+                <LocaleProvider initialLocale={locale}>
+                  <ModalsWrapper />
+                </LocaleProvider>
               </Suspense>
+
               <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
-                <PageWrapper>{children}</PageWrapper>
-                <Toaster />
+                <LocaleProvider initialLocale={locale}>
+                  <PageWrapper>{children}</PageWrapper>
+                </LocaleProvider>
+
+                <LocaleProvider initialLocale={locale}>
+                  <Toaster />
+                </LocaleProvider>
               </main>
-              <AppChat />
-              <AppMobileNavbar />
+
+              <LocaleProvider initialLocale={locale}>
+                <AppChat />
+              </LocaleProvider>
+
+              <LocaleProvider initialLocale={locale}>
+                <AppMobileNavbar />
+              </LocaleProvider>
             </div>
           </SkinsbackContextProvider>
         </Providers>
