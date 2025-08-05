@@ -364,11 +364,18 @@ export default function Spinner({
                 }
 
                 if (activeTileInfo && activeTileImg) {
-                  activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
-                  activeTileInfo.style.opacity = "1";
-                  activeTileInfo.style.marginTop = "100px";
+                  const currentItems = currentItemsRef.current;
+                  const itemAt40 = currentItems[40];
+                  const isGoldDummy = itemAt40 && itemAt40.id === -1;
 
-                  activeTileInfo.style.marginTop = "135px";
+                  if (!isGoldDummy) {
+                    activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
+                    activeTileInfo.style.opacity = "1";
+                    activeTileInfo.style.marginTop = "100px";
+
+                    activeTileInfo.style.marginTop = "135px";
+                  }
+
                   activeTileImg.style.marginTop = "-25px";
 
                   activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
@@ -480,9 +487,6 @@ export default function Spinner({
         const shouldScale = distance < itemSize / 2 - 5; // 10px tolerance
 
         if (shouldScale) {
-          console.log(
-            `Item ${index} distance: ${distance}, should scale: ${shouldScale}`,
-          );
           newScaledIndex = index;
           ref.style.transform = `scale(1.03)`;
           ref.style.transition = "all 0.3s ease";

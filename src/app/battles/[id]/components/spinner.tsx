@@ -394,6 +394,17 @@ export default function Spinner({
   }, [ITEM_HEIGHT, seat]);
 
   useEffect(() => {
+    const info = document.getElementById(
+      `spinner-item-info-${currentRound}-${seat}`,
+    );
+
+    if (info) {
+      info.style.opacity = "0";
+      info.style.marginTop = "95px";
+    }
+  }, [currentRound, seat, generatedItems]);
+
+  useEffect(() => {
     if (!spinnerHolderRef.current || !itemRefs.current.length) return;
 
     findClosestToCenter();

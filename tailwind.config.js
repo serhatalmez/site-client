@@ -205,11 +205,17 @@ module.exports = {
           "reveal-tile-icon .3s cubic-bezier(0.4, 0, 0.2, 1) forwards",
         "mines-tile-icon-pending":
           "mines-tile-icon-pending 1s cubic-bezier(0.4, 0, 0.2, 1) forwards",
+        "wiggle-y": "wiggleY 1s ease-in-out infinite",
       },
       keyframes: {
         "icon-transition": {
           "0%": { transform: "scale(.1)" },
           "100%": { transform: "scale(.9)" },
+        },
+        wiggleY: {
+          "0%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-4px)" },
+          "100%": { transform: "translateY(0px)" },
         },
         "fade-in-up": {
           "0%": {
