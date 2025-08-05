@@ -32,9 +32,8 @@ const Safety: React.FC = () => {
       <span className="text-sm font-semibold text-light-3">Statistics</span>
       <div className="flex w-full flex-col gap-2">
         <ProfileButtonItem
-          title="Take Time Off"
-          description="Restrict your account temporarily if you feel like you need a
-              break"
+          title="Cashier Lock"
+          description="Lock your deposits and withdraws for a limited time"
           icon={<Time className="size-3.5 text-light-2" />}
           contentClassName="max-md:w-full"
           className="max-md:flex-col max-md:items-start"
@@ -50,8 +49,8 @@ const Safety: React.FC = () => {
           isActive={false}
         />
         <ProfileButtonItem
-          title="Cashier Lock"
-          description="Lock your deposits and withdraws for a limited time"
+          title="Take Time Off"
+          description="Restrict your account temporarily if you feel like you need a break"
           icon={<FaLock className="size-3 text-light-2" />}
           contentClassName="max-md:w-full"
           className="max-md:flex-col max-md:items-start"
