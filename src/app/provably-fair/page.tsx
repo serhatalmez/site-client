@@ -20,7 +20,7 @@ import { VerifierDescription } from "./components/VerifierDescription";
 import type {
   GameHistory,
   IBattleResult,
-  IProvablyFair,
+  ProvablyFair,
 } from "./types/provably";
 
 const ProbablyFair: React.FC = () => {
@@ -35,7 +35,7 @@ const ProbablyFair: React.FC = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
-  const [columns, setColumns] = React.useState<ColumnDef<IProvablyFair>[]>([]);
+  const [columns, setColumns] = React.useState<ColumnDef<ProvablyFair>[]>([]);
 
   const handleClickCase = async (caseOpened: string) => {
     const caseData = await getCase(caseOpened);
@@ -45,9 +45,9 @@ const ProbablyFair: React.FC = () => {
   const currentVerifier = verifiers[currentVerifierIndex];
 
   const getVisibleColumns = (
-    data: IProvablyFair[],
-  ): ColumnDef<IProvablyFair>[] => {
-    const visibleColumns: ColumnDef<IProvablyFair>[] = [];
+    data: ProvablyFair[],
+  ): ColumnDef<ProvablyFair>[] => {
+    const visibleColumns: ColumnDef<ProvablyFair>[] = [];
 
     if (data.some((row) => row.createdAt)) {
       visibleColumns.push({
@@ -340,4 +340,4 @@ const ProbablyFair: React.FC = () => {
 };
 
 export default ProbablyFair;
-export type { GameHistory, IProvablyFair };
+export type { GameHistory, ProvablyFair };

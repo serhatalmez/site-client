@@ -1,9 +1,16 @@
 /* eslint-disable no-console */
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
@@ -17,6 +24,7 @@ import type {
 import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
+import { ItemName } from "../../components/item-name";
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
 import SpinItem from "./spin-item";
 import { playGoldSpinner } from "./util/play-gold-anim";
@@ -84,6 +92,11 @@ export default function Spinner({
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const spinTimeRef = useRef<number | null>(null);
   const wasPreviousRoundGoldRef = useRef(false);
+
+  const displayedItem = useMemo(() => {
+    if (currentRound < 0 || !drops[currentRound]) return null;
+    return drops[currentRound];
+  }, [currentRound, drops]);
 
   function getNormalItems({
     currentRound,
@@ -239,11 +252,16 @@ export default function Spinner({
 
   useEffect(() => {
     const activeTileInfo = document.getElementById(
-      `spinner-item-${currentRound}-${seat}-${40}-info`,
+      `spinner-item-info-${currentRound}-${seat}`,
     );
     const activeTileImg = document.getElementById(
       `spinner-item-${currentRound}-${seat}-${40}-img`,
     );
+
+    console.log("Spinner useEffect triggered", {
+      activeTileInfo,
+      activeTileImg,
+    });
 
     if (activeTileInfo && activeTileImg) {
       activeTileInfo.style.transition = "all 0ms";
@@ -382,7 +400,7 @@ export default function Spinner({
 
     const intervalId = setInterval(() => {
       findClosestToCenter();
-    }, 1000 / 8);
+    }, 1000 / 32);
 
     return () => {
       clearInterval(intervalId);
@@ -400,6 +418,29 @@ export default function Spinner({
         className="absolute top-[40%] z-10 h-px w-full -translate-y-1/2 md:top-1/2"
         ref={spinnerMarkerRef}
       />
+      <div
+        id={`spinner-item-info-${currentRound}-${seat}`}
+        className={`absolute top-1/4 z-[999] flex size-full -translate-y-1/2 flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8] md:top-[30%]`}
+      >
+        {displayedItem && (
+          <>
+            <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate  md:mt-0">
+              <ItemName
+                spinItem
+                name={displayedItem.name}
+                displayWearContainer={true}
+              />
+            </div>
+            <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
+              <AnimatedNumber
+                value={displayedItem.price}
+                animate={false}
+                showCoins
+              />
+            </div>
+          </>
+        )}
+      </div>
       <div
         className={cn(
           "relative top-0 flex items-center size-full overflow-hidden",
@@ -420,7 +461,7 @@ export default function Spinner({
                 if (el) itemRefs.current[index] = el;
               }}
               className={cn(
-                "h-[56px] md:h-[150px]  relative opacity-100 scale-[0.87]",
+                "h-[56px] md:h-[150px] relative opacity-100 scale-[0.87] w-full",
               )}
             >
               <SpinItem

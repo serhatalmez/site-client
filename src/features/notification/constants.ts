@@ -68,7 +68,7 @@ const getBgColorByCode = (code: NotificationCodeEnum, type: string): string => {
     case "LEADERBOARD_REWARD":
       return "bg-[#FFC91A]/10";
     default:
-      return getBgColorByType(type);
+      return "bg-[#47A6FF]/10";
   }
 };
 

@@ -43,4 +43,10 @@ interface SeedPair {
   };
 }
 
-export type { GameHistory, IBattleResult, ProvFairCase, SeedPair };
+export type {
+  GameHistory,
+  IBattleResult,
+  ProvablyFair,
+  ProvFairCase,
+  SeedPair,
+};

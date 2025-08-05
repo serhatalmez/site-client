@@ -56,7 +56,7 @@ const getMeBattles = async (
   }
 };
 
-const getBattleWithId = async (id: string) => {
+const getBattleWithId = async ({ id }: { id: string }) => {
   try {
     return (
       await api.get<APIResponse<CaseBattleInterface>>(`/case/battle/${id}`)

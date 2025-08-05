@@ -3,11 +3,11 @@ import React from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 
-import type { IProvablyFair } from "../types/provably";
+import type { ProvablyFair } from "../types/provably";
 
 interface TableSectionProps {
-  data: IProvablyFair[];
-  columns: ColumnDef<IProvablyFair>[];
+  data: ProvablyFair[];
+  columns: ColumnDef<ProvablyFair>[];
   pageSize: number;
   isLoading: boolean;
   totalItems: number;
