@@ -1,10 +1,11 @@
+import { Trans } from "@lingui/react/macro";
 import React, { useEffect, useRef } from "react";
 
 import Clock from "@/icons/clock.svg";
 interface LeaderboardTimerProps {
   endDate: string | undefined;
   variant?: "default" | "boxed";
-  duration?: "MONTHLY" | "WEEKLY" | "DAILY";
+  duration?: React.ReactNode;
 }
 
 const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
@@ -66,7 +67,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={daysRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            Days
+            <Trans id="leaderboard.timer.days">Days</Trans>
           </span>
         </div>
 
@@ -77,7 +78,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={hoursRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            Hours
+            <Trans id="leaderboard.timer.hours">Hours</Trans>
           </span>
         </div>
 
@@ -88,7 +89,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={minutesRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            Mins
+            <Trans id="leaderboard.timer.minutes">Mins</Trans>
           </span>
         </div>
 
@@ -99,7 +100,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={secondsRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            Seconds
+            <Trans id="leaderboard.timer.seconds">Seconds</Trans>
           </span>
         </div>
       </div>

@@ -197,30 +197,6 @@ const RainPopup = () => {
           </div>
         </div>
 
-        {me && (
-          <div className="flex w-full gap-3">
-            <Button
-              variant="secondary"
-              className="w-full"
-              size={"hug-sm"}
-              onClick={() => {
-                if (rainTipModal) {
-                  rainTipModal.openModal();
-                }
-              }}
-            >
-              Tip Rain
-            </Button>
-            <Button
-              className="w-full"
-              size={"hug-sm"}
-              onClick={handleJoinRain}
-              disabled={!me || playerJoined}
-            >
-              {playerJoined ? "Joined" : "Join"}
-            </Button>
-          </div>
-        )}
         {showCaptcha ? (
           <div className="flex w-full flex-col items-center justify-center">
             <div className="origin-center scale-[0.76]">

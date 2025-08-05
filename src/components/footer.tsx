@@ -10,11 +10,17 @@ import { LanguageSelector } from "./language-selector";
 const Providers = ["ltc", "btc", "eth", "usdt", "usdc"];
 
 const Links = [
-  { name: "Affiliates", href: "/affiliates" },
-  { name: "Rewards", href: "/rewards" },
-  { name: "Provably Fair", href: "/provably-fair" },
-  { name: "TOS", href: "/tos" },
-  { name: "FAQ", href: "/faq" },
+  {
+    name: <Trans id="footer.links.affiliate">Affiliates</Trans>,
+    href: "/affiliates",
+  },
+  { name: <Trans id="footer.links.rewards">Rewards</Trans>, href: "/rewards" },
+  {
+    name: <Trans id="footer.links.provablyFair">Provably Fair</Trans>,
+    href: "/provably-fair",
+  },
+  { name: <Trans id="footer.links.tos">TOS</Trans>, href: "/tos" },
+  { name: <Trans id="footer.links.faq">FAQ</Trans>, href: "/faq" },
 ];
 
 const Community = [
@@ -88,9 +94,9 @@ function Footer() {
             <div className="flex w-[120px] flex-col gap-2">
               <div className="font-medium text-white">Links</div>
               <div className="flex flex-col gap-1 text-sm text-foreground">
-                {Links.map((link) => (
+                {Links.map((link, index) => (
                   <a
-                    key={link.name}
+                    key={index}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"

@@ -759,6 +759,16 @@ msgid "chat.game.roulette.while"
 msgstr "while"
 
 #. js-lingui-explicit-id
+#: src/components/chat/app-chat-rain-tip.tsx
+msgid "chat.message.rain.tip.1"
+msgstr "Rain"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-chat-rain-tip.tsx
+msgid "chat.message.rain.tip.2"
+msgstr "tipped"
+
+#. js-lingui-explicit-id
 #: src/components/chat/app-rain-popup.tsx
 msgid "chat.rain.join"
 msgstr "Join"
@@ -840,6 +850,21 @@ msgstr "Confirm Tip"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.creator"
+msgstr "Creator"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.duration.daily"
+msgstr "DAILY"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.duration.weekly"
+msgstr "WEEKLY"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
 msgid "create.leaderboard.points"
 msgstr "Points"
 
@@ -855,8 +880,18 @@ msgstr "Rank"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.totalValue"
+msgstr "Total Value"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
 msgid "create.leaderboard.useCode"
 msgstr "Use a creator code to support your favorite creator!"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.user"
+msgstr "User"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
@@ -1082,6 +1117,31 @@ msgstr "is owned and operated by "
 #: src/components/footer.tsx
 msgid "footer.description.3"
 msgstr "All rights reserved."
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.affiliate"
+msgstr "Affiliates"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.faq"
+msgstr "FAQ"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.provablyFair"
+msgstr "Provably Fair"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.rewards"
+msgstr "Rewards"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.tos"
+msgstr "TOS"
 
 #. js-lingui-explicit-id
 #: src/constants/info-cards.tsx
@@ -1872,6 +1932,26 @@ msgstr "VIP Rewards"
 #: src/app/landing/components/landing-page.tsx
 msgid "landing.vip_rewards.label"
 msgstr "Exclusive"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.days"
+msgstr "Days"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.hours"
+msgstr "Hours"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.minutes"
+msgstr "Mins"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.seconds"
+msgstr "Seconds"
 
 #. js-lingui-explicit-id
 #: src/components/modals/enable-two-factor.tsx

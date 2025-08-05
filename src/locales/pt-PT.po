@@ -759,6 +759,16 @@ msgid "chat.game.roulette.while"
 msgstr "enquanto"
 
 #. js-lingui-explicit-id
+#: src/components/chat/app-chat-rain-tip.tsx
+msgid "chat.message.rain.tip.1"
+msgstr "Chuva"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-chat-rain-tip.tsx
+msgid "chat.message.rain.tip.2"
+msgstr "ajudou."
+
+#. js-lingui-explicit-id
 #: src/components/chat/app-rain-popup.tsx
 msgid "chat.rain.join"
 msgstr "Participar"
@@ -840,6 +850,21 @@ msgstr "Confirmar Dica"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.creator"
+msgstr "Criador"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.duration.daily"
+msgstr "Diário"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.duration.weekly"
+msgstr "Semanal"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
 msgid "create.leaderboard.points"
 msgstr "Pontos"
 
@@ -855,8 +880,18 @@ msgstr "Ranque"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.totalValue"
+msgstr "Valor Total"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
 msgid "create.leaderboard.useCode"
 msgstr "Use um código de criador para apoiar o seu criador favorito!"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "create.leaderboard.user"
+msgstr "Usuário"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
@@ -1082,6 +1117,31 @@ msgstr "é detida e operada por "
 #: src/components/footer.tsx
 msgid "footer.description.3"
 msgstr "Todos os direitos reservados."
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.affiliate"
+msgstr "Afiliados"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.faq"
+msgstr "Perguntas Frequentes"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.provablyFair"
+msgstr "Provavelmente Justo"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.rewards"
+msgstr "Recompensas"
+
+#. js-lingui-explicit-id
+#: src/components/footer.tsx
+msgid "footer.links.tos"
+msgstr "Termos de Serviço"
 
 #. js-lingui-explicit-id
 #: src/constants/info-cards.tsx
@@ -1872,6 +1932,26 @@ msgstr "Recompensas VIP"
 #: src/app/landing/components/landing-page.tsx
 msgid "landing.vip_rewards.label"
 msgstr "Exclusivo"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.days"
+msgstr "Dias"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.hours"
+msgstr "Horas"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.minutes"
+msgstr "Mins"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-timer.tsx
+msgid "leaderboard.timer.seconds"
+msgstr "Segundos"
 
 #. js-lingui-explicit-id
 #: src/components/modals/enable-two-factor.tsx
