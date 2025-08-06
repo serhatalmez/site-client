@@ -2445,7 +2445,7 @@ msgstr "Recompensas"
 #. js-lingui-explicit-id
 #: src/features/navbar/constants.tsx
 msgid "navbar.spin"
-msgstr "Rouleta"
+msgstr "Roleta"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
