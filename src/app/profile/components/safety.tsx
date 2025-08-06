@@ -58,10 +58,10 @@ const Safety: React.FC = () => {
           isActive={false}
         />
         <ProfileButtonItem
-          title={<Trans id="cashier.lock.title">Cashier Lock</Trans>}
+          title={<Trans id="cashier.lock.title">Take Time Off</Trans>}
           description={
             <Trans id="cashier.lock.description">
-              Lock your deposits and withdraws for a limited time
+              Restrict your account temporarily if you feel like you need a break
             </Trans>
           }
           icon={<FaLock className="size-3 text-light-2" />}

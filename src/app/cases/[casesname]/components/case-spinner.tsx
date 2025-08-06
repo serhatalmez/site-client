@@ -1,11 +1,13 @@
 /* eslint-disable no-console */
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import SpinItem from "@/app/battles/[id]/components/spin-item";
 import { playGoldSpinner } from "@/app/battles/[id]/components/util/play-gold-anim";
+import { ItemName } from "@/app/battles/components/item-name";
 import { generateGoldenItems, generateItems } from "@/app/battles/lib/spinner";
+import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type {
@@ -75,6 +77,14 @@ export default function Spinner({
   } | null>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const spinTimeRef = useRef<number | null>(null);
+
+  const displayedItem = useMemo(() => {
+    if (!currentCase || !drops || drops.length === 0) return null;
+    const winningItem = drops[spinnerIndex];
+    if (!winningItem) return null;
+
+    return winningItem;
+  }, [currentCase, drops, spinnerIndex]);
 
   const isFastSpinBattleRef = useRef<boolean>(fastSpin);
 
@@ -263,7 +273,7 @@ export default function Spinner({
       : isInGoldenPhase;
 
     const activeTileInfo = document.getElementById(
-      `spinner-item-${spinnerIndex}-${seat}-${40}-info`,
+      `spinner-item-info-${spinnerIndex}`,
     );
     const activeTileImg = document.getElementById(
       `spinner-item-${spinnerIndex}-${seat}-${40}-img`,
@@ -354,11 +364,18 @@ export default function Spinner({
                 }
 
                 if (activeTileInfo && activeTileImg) {
-                  activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
-                  activeTileInfo.style.opacity = "1";
-                  activeTileInfo.style.marginTop = "100px";
+                  const currentItems = currentItemsRef.current;
+                  const itemAt40 = currentItems[40];
+                  const isGoldDummy = itemAt40 && itemAt40.id === -1;
 
-                  activeTileInfo.style.marginTop = "135px";
+                  if (!isGoldDummy) {
+                    activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
+                    activeTileInfo.style.opacity = "1";
+                    activeTileInfo.style.marginTop = "100px";
+
+                    activeTileInfo.style.marginTop = "135px";
+                  }
+
                   activeTileImg.style.marginTop = "-25px";
 
                   activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
@@ -470,9 +487,6 @@ export default function Spinner({
         const shouldScale = distance < itemSize / 2 - 5; // 10px tolerance
 
         if (shouldScale) {
-          console.log(
-            `Item ${index} distance: ${distance}, should scale: ${shouldScale}`,
-          );
           newScaledIndex = index;
           ref.style.transform = `scale(1.03)`;
           ref.style.transition = "all 0.3s ease";
@@ -501,7 +515,7 @@ export default function Spinner({
     return () => {
       clearInterval(intervalId);
     };
-  }, [generatedItems]);
+  }, [generatedItems, orientation]);
 
   return (
     <div
@@ -526,7 +540,29 @@ export default function Spinner({
               : "top-1/2 h-[2px] w-full",
           )}
         />
-
+        <div
+          id={`spinner-item-info-${spinnerIndex}`}
+          className={`absolute top-1/4 z-[999] flex size-full -translate-y-1/2 flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8] md:top-[30%]`}
+        >
+          {displayedItem && (
+            <>
+              <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate  md:mt-0">
+                <ItemName
+                  spinItem
+                  name={displayedItem.name}
+                  displayWearContainer={true}
+                />
+              </div>
+              <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
+                <AnimatedNumber
+                  value={displayedItem.price}
+                  animate={false}
+                  showCoins
+                />
+              </div>
+            </>
+          )}
+        </div>
         <div
           className={cn(
             "absolute flex h-full w-full",
@@ -549,14 +585,21 @@ export default function Spinner({
               ref={(el) => {
                 if (el) itemRefs.current[index] = el;
               }}
+              className={cn(
+                "h-[56px] md:h-[150px] opacity-100 scale-[0.87] w-full",
+              )}
             >
               <SpinItem
                 index={index}
                 item={item}
                 currentCase={currentCase}
-                className={"animate-fade-in-up"}
                 seat={seat || 0}
                 currentRound={spinnerIndex}
+                className={cn(
+                  orientation === "horizontal"
+                    ? "w-[56px] md:w-[150px]"
+                    : "w-full",
+                )}
               />
             </div>
           ))}

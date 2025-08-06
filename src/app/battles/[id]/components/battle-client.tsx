@@ -1,6 +1,8 @@
 /* eslint-disable no-console */
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+import { useParams } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
@@ -10,7 +12,6 @@ import { CaseSpinner } from "@/components/case-spinner";
 import { socket } from "@/config/socket";
 import { ERoomType } from "@/constants/rooms";
 import { SOUND_KEYS } from "@/constants/sounds";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {
   BattleSlots,
@@ -18,6 +19,7 @@ import {
   EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
+import { getBattleWithId } from "@/features/battles/domain";
 import type {
   CaseBattleInterface,
   CaseSkinInterface,
@@ -43,11 +45,6 @@ import { GameTie } from "./screens/og-post-game";
 import PreparingState from "./screens/preparing-state";
 import Spinner from "./spinner";
 
-interface BattleProps {
-  id: string;
-  initialData: CaseBattleInterface;
-}
-
 const DROP_COLUMNS = {
   [EBattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-3 grid-cols-3",
@@ -56,16 +53,47 @@ const DROP_COLUMNS = {
   [EBattlePlayerMode.THREE_V_THREE]: "md:grid-cols-6 grid-cols-3",
 };
 
-export default function BattleClient({ id, initialData }: BattleProps) {
+export default function BattleClient() {
+  const { id } = useParams<{ id: string }>();
+
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
     })),
   );
 
-  const { isMobile } = useDeviceSize();
+  const [battle, setBattle] = useState<CaseBattleInterface | null>(null);
+
+  const {
+    data: battleData,
+    isFetching,
+    isSuccess: isBattleSuccess,
+    refetch: refetchBattle,
+  } = useQuery({
+    queryKey: ["battle", id],
+    queryFn: ({ queryKey }) => getBattleWithId({ id: queryKey[1] as string }),
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    enabled: false, // Disable automatic fetching
+    refetchOnMount: false,
+    refetchInterval: 10000, // Refetch every 10 seconds
+  });
 
   useEffect(() => {
+    if (id) {
+      refetchBattle();
+    }
+  }, [id, refetchBattle]);
+
+  useEffect(() => {
+    if (isBattleSuccess && battleData) {
+      setBattle(battleData.data);
+    }
+  }, [isBattleSuccess, battleData]);
+
+  useEffect(() => {
+    if (!battle?.id) return;
+
     socket.emit("leave_room", {
       roomType: ERoomType.SERVICE,
       value: "case",
@@ -73,18 +101,16 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
     socket.emit("join_room", {
       roomType: ERoomType.BATTLE,
-      value: id,
+      value: battle.id,
     });
 
     return () => {
       socket.emit("leave_room", {
         roomType: ERoomType.BATTLE,
-        value: id,
+        value: battle.id,
       });
     };
-  }, [id]);
-
-  const [battle, setBattle] = useState<CaseBattleInterface>(initialData);
+  }, [battle?.id]);
 
   const [isTie, setIsTie] = useState<boolean>(false);
 
@@ -93,53 +119,53 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   >([]);
 
   const slots = useMemo(() => {
-    return BattleSlots[battle.userMode || EBattlePlayerMode.ONE_V_ONE];
-  }, [battle.userMode]);
+    return BattleSlots[battle?.userMode || EBattlePlayerMode.ONE_V_ONE];
+  }, [battle?.userMode]);
 
   const totalRounds = useMemo(() => {
-    return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
-  }, [battle.cases]);
+    return battle?.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
+  }, [battle?.cases]);
 
   const flatCases = useMemo(() => {
-    return battle.cases.reduce<CaseWithSkinsInterface[]>((acc, caseItem) => {
+    return battle?.cases.reduce<CaseWithSkinsInterface[]>((acc, caseItem) => {
       return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
     }, []);
-  }, [battle.cases]);
+  }, [battle?.cases]);
 
   const isTwoRows = useMemo(() => {
-    if (battle.userMode === EBattlePlayerMode.THREE_V_THREE) {
+    if (battle?.userMode === EBattlePlayerMode.THREE_V_THREE) {
       return true;
     }
 
     return false;
-  }, [battle.userMode]);
+  }, [battle?.userMode]);
 
   const variant = useMemo(() => {
-    if (battle.battleMode === EBattleMode.GROUP) {
+    if (battle?.battleMode === EBattleMode.GROUP) {
       return "group";
     }
 
     if (
-      battle.userMode === EBattlePlayerMode.TWO_V_TWO ||
-      battle.userMode === EBattlePlayerMode.THREE_V_THREE
+      battle?.userMode === EBattlePlayerMode.TWO_V_TWO ||
+      battle?.userMode === EBattlePlayerMode.THREE_V_THREE
     ) {
       return "team";
     }
 
     return "normal";
-  }, [battle.battleMode, battle.userMode]);
+  }, [battle?.battleMode, battle?.userMode]);
 
   const activeRound = useMemo(() => {
-    if (battle.state !== BattleStates.PLAYING) return -1;
+    if (battle?.state !== BattleStates.PLAYING) return -1;
 
-    if (!battle.activeRound) return 0;
+    if (!battle?.activeRound) return 0;
 
-    return battle.activeRound;
-  }, [battle.activeRound, battle.state]);
+    return battle?.activeRound;
+  }, [battle?.activeRound, battle?.state]);
 
   const currentCase = useMemo(() => {
-    return flatCases[(battle.activeRound || 1) - 1 || 0];
-  }, [battle.activeRound, flatCases]);
+    return flatCases?.[(battle?.activeRound || 1) - 1 || 0];
+  }, [battle?.activeRound, flatCases]);
 
   const filledDrops = useMemo(() => {
     if (!battle || !flatCases) return [];
@@ -176,32 +202,20 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   }, [battle, flatCases]);
 
   const totalWinnings = useMemo(() => {
-    return battle.users.reduce((total, user) => {
-      const userDrops = filledDrops[user.seat];
-      if (!userDrops) return total;
-      return (
-        total +
-        userDrops.reduce((userTotal, drop) => {
-          if (!drop) return userTotal;
-          return userTotal + drop.price;
-        }, 0)
-      );
-    }, 0);
-  }, [battle.users, filledDrops]);
-
-  useEffect(() => {
-    socket.emit("join_room", {
-      roomType: ERoomType.BATTLE,
-      value: id,
-    });
-
-    return () => {
-      socket.emit("leave_room", {
-        roomType: ERoomType.BATTLE,
-        value: id,
-      });
-    };
-  }, [id]);
+    return (
+      battle?.users.reduce((total, user) => {
+        const userDrops = filledDrops[user.seat];
+        if (!userDrops) return total;
+        return (
+          total +
+          userDrops.reduce((userTotal, drop) => {
+            if (!drop) return userTotal;
+            return userTotal + drop.price;
+          }, 0)
+        );
+      }, 0) || 0
+    );
+  }, [battle?.users, filledDrops]);
 
   const calculateWinningPercentage = useCallback(
     (userId: string) => {
@@ -301,7 +315,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     amount: number;
     type: "coins" | "percentage";
   } {
-    if (battle.battleMode === EBattleMode.JACKPOT) {
+    if (battle?.battleMode === EBattleMode.JACKPOT) {
       return {
         amount: calculateWinningPercentage(playerId),
         type: "percentage",
@@ -317,7 +331,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   useSocket({
     event: "game:battles:update",
     handler: (updatedBattle: Partial<CaseBattleInterface>) => {
-      if (updatedBattle.id !== id) return;
+      if (updatedBattle.id !== battle?.id) return;
 
       setBattle((prev) => ({
         ...prev!,
@@ -338,7 +352,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       }[];
       duration: number;
     }) => {
-      if (roundData.id !== id) return;
+      if (roundData.id !== battle?.id) return;
 
       setBattle((prev) => ({
         ...prev!,
@@ -361,7 +375,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   useSocket({
     event: "game:battles:round:end",
     handler: (roundData: { activeRound: number; id: string }) => {
-      if (roundData.id !== id) return;
+      if (roundData.id !== battle?.id) return;
 
       setBattle((prev) => ({
         ...prev!,
@@ -374,7 +388,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   useSocket({
     event: "game:battles:post_game",
     handler: (updatedBattle: CaseBattleInterface) => {
-      if (updatedBattle.id !== id) return;
+      if (updatedBattle.id !== battle?.id) return;
 
       if (updatedBattle.isTie) {
         setIsTie(updatedBattle.isTie);
@@ -398,7 +412,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       user: DetailedBattleUserInterface;
       battleId: string;
     }) => {
-      if (!battle || battleId !== id) return;
+      if (!battle || battleId !== battle?.id) return;
 
       soundManager.play(SOUND_KEYS.PLAYER_JOIN);
 
@@ -414,7 +428,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   useEffect(() => {
     const usersWithSlots = Array.from({ length: slots || 0 }, (_, index) => {
       return (
-        battle.users.find((user) => user.seat === index) || {
+        battle?.users.find((user) => user.seat === index) || {
           id: `empty-${index}`,
           seat: index,
           isEmpty: true,
@@ -423,9 +437,11 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     }) as DetailedBattleUserInterface[];
 
     setUsersWithSlots(usersWithSlots);
-  }, [battle.users, slots]);
+  }, [battle?.users, slots]);
 
-  console.log(activeRound, currentCase, "activeRound");
+  if (!battle) {
+    return null;
+  }
 
   return (
     <div className="relative flex size-full flex-col items-center gap-3 ">
@@ -434,9 +450,9 @@ export default function BattleClient({ id, initialData }: BattleProps) {
         <div className="relative z-10 w-full md:mb-2">
           <BattleHeader
             battle={battle}
-            flatCases={flatCases}
+            flatCases={flatCases as CaseWithSkinsInterface[]}
             currentRound={activeRound - 1}
-            totalRounds={totalRounds}
+            totalRounds={totalRounds || 0}
           />
         </div>
       </div>
@@ -545,7 +561,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                 drops={filledDrops[user.seat]}
                 seat={user.seat}
                 currentRound={activeRound - 1}
-                currentCase={currentCase}
+                currentCase={currentCase as CaseWithSkinsInterface}
                 currentBattleState={battle.state}
                 localClientId={me?.id || ""}
                 isGoldenSpin={battle.isGoldenSpin}
@@ -555,7 +571,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
             {battle.state === BattleStates.PREPARING && (
               <PreparingState
                 key={`preparing-state-${user.id}`}
-                battleId={id}
+                battleId={battle.id}
                 localClientId={me?.id || ""}
                 user={user}
                 users={usersWithSlots}
@@ -602,7 +618,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
               drops={filledDrops[user.seat]}
               currentState={battle.state}
               playerMode={battle.userMode}
-              totalRounds={totalRounds}
+              totalRounds={totalRounds || 0}
               lastRoundId={activeRound - 1}
             />
           </div>
