@@ -61,7 +61,8 @@ const Safety: React.FC = () => {
           title={<Trans id="cashier.lock.title">Take Time Off</Trans>}
           description={
             <Trans id="cashier.lock.description">
-              Restrict your account temporarily if you feel like you need a break
+              Restrict your account temporarily if you feel like you need a
+              break
             </Trans>
           }
           icon={<FaLock className="size-3 text-light-2" />}
