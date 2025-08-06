@@ -26,6 +26,8 @@ export const CreatorLeaderboard = () => {
   const [haveUsedCode, setHaveUsedCode] = useState(false);
   const [currentTab, setCurrentTab] = useState("general");
   const [prizeDistribution, setPrizeDistribution] = useState<number[]>([]);
+  const [creatorName, setCreatorName] = useState("");
+
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -51,6 +53,7 @@ export const CreatorLeaderboard = () => {
       setHaveUsedCode(true);
       setPerticipants(creatorData.data.users);
       setPrizeDistribution(creatorData.data.prizeDistribution);
+      setCreatorName(creatorData.data.affiliate.username);
     }
   }, [usedCodeData, creatorData]);
 
@@ -138,7 +141,7 @@ export const CreatorLeaderboard = () => {
               ...(me && haveUsedCode
                 ? [
                     {
-                      name: "Creator Leaderboard",
+                      name: `${creatorName} Leaderboard`,
                       icon: <GiftFilled />,
                       content: null,
                     },
@@ -193,16 +196,10 @@ export const CreatorLeaderboard = () => {
         {currentTab === "creator" && (
           <div className="w-full min-w-full border-spacing-8">
             {haveUsedCode && (
-              <div className="flex flex-col gap-3 md:px-3">
-                {perticipants.map((item, index) => (
-                  <ParticipantEntry
-                    key={index}
-                    index={index}
-                    item={item}
-                    prize={prizeDistribution[index] || 0}
-                  />
-                ))}
-              </div>
+              <CreatorLeaderboardEntries
+                participants={perticipants}
+                prizeDistribution={prizeDistribution}
+              />
             )}
           </div>
         )}
@@ -231,6 +228,29 @@ export const CreatorLeaderboard = () => {
           </div>
         )}
       </div>
+    </div>
+  );
+};
+
+export const CreatorLeaderboardEntries = ({
+  participants,
+  prizeDistribution,
+  boxClassName = "",
+}: {
+  participants: IParticipant[];
+  prizeDistribution: number[];
+  boxClassName?: string;
+}) => {
+  return (
+    <div className={`flex flex-col gap-3 md:px-3 ${boxClassName}`}>
+      {participants.map((participant, index) => (
+        <ParticipantEntry
+          key={index}
+          index={index}
+          item={participant}
+          prize={prizeDistribution[index] || 0}
+        />
+      ))}
     </div>
   );
 };
