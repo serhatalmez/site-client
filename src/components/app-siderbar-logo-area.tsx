@@ -23,7 +23,7 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
       <Image
         src={
           locale === "pt-PT"
-            ? "/shared/braziu_logo.webp"
+            ? "/shared/brazil-logo.webp"
             : "/shared/logo-summer.webp"
         }
         alt="CSGOLD"
