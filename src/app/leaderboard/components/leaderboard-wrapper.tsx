@@ -1,3 +1,5 @@
+import { Trans as TransNoMacro } from "@lingui/react";
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -89,17 +91,21 @@ const LeaderboardWrapper = () => {
             showContent={false}
             tabs={[
               {
-                name: "Weekly",
+                name: <Trans id="leaderboard.tabs.weekly">"Weekly"</Trans>,
                 content: <></>,
               },
               {
-                name: "Raffle",
+                name: <Trans id="leaderboard.tabs.raffle">"Raffle"</Trans>,
                 content: <></>,
               },
             ]}
           />
           <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-            {activeTab === 0 ? "Leaderboard" : "Raffle"}
+            {activeTab === 0 ? (
+              <TransNoMacro id="leaderboard.tabs.weekly"></TransNoMacro>
+            ) : (
+              <TransNoMacro id="leaderboard.tabs.raffle"></TransNoMacro>
+            )}
           </div>
           <Button
             onClick={() =>

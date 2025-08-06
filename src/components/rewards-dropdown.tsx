@@ -3,6 +3,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
+import React from "react";
 import toast from "react-hot-toast";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
@@ -28,6 +29,12 @@ interface RewardsDropDownProps {
 }
 
 const CASE_TYPES: TPrizePoolType[] = ["daily", "weekly", "monthly"];
+
+const CASE_TYPE_LABELS: Record<TPrizePoolType, React.ReactNode> = {
+  daily: <Trans id="rewards.case.label.daily">Daily Case</Trans>,
+  weekly: <Trans id="rewards.case.label.weekly">Weekly Case</Trans>,
+  monthly: <Trans id="rewards.case.label.monthly">Monthly Case</Trans>,
+};
 
 const RewardsDropDown = ({
   dropDownOpen,
@@ -164,8 +171,7 @@ const RewardsDropDown = ({
           const caseInfo = rewardsInfo.rakeCases[type];
           const isClaimable =
             caseInfo.timer && new Date(caseInfo.timer).getTime() <= Date.now();
-          const caseLabel =
-            type.charAt(0).toUpperCase() + type.slice(1) + " Case";
+          const caseLabel = CASE_TYPE_LABELS[type];
 
           return (
             <div
@@ -193,7 +199,10 @@ const RewardsDropDown = ({
                   if (!poolInfo || !poolInfo.rakeCase) return;
                   if (poolInfo.redeemable <= MINIMUM_RAKEBACK_BALANCE) {
                     return toast.error(
-                      `You need to have at least ${MINIMUM_RAKEBACK_BALANCE} in your rakeback balance to claim this case.`,
+                      <Trans id="rewards.drop.minimumBalance">
+                        You need to have at least {MINIMUM_RAKEBACK_BALANCE} in
+                        your rakeback balance to claim this case.
+                      </Trans>,
                     );
                   }
                   inspectRewardCaseModal.openModal({
@@ -215,7 +224,7 @@ const RewardsDropDown = ({
                 className={cn({ "w-24": !isClaimable })}
               >
                 {isClaimable ? (
-                  "Claim"
+                  <Trans id="rewards.action.drop.claim">Claim</Trans>
                 ) : (
                   <div className="flex w-24 items-center">
                     <Icons.Clock className="mr-1 size-4" />

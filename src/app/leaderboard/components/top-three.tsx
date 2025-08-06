@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react";
+import { Trans as TransMacro } from "@lingui/react/macro";
 import Image from "next/image";
 
 import DisplayUser from "@/components/display-user";
@@ -9,7 +11,6 @@ import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import PointsIcon from "@/icons/points.svg";
 import { cn } from "@/lib/utils";
-
 const TopThreeNormal = () => {
   const { leaderboard, loading, prizeDistribution } = useLeaderboardStore();
   const { isMobile } = useDeviceSize();
@@ -141,7 +142,10 @@ const TopThreeNormal = () => {
                           ? (entry.totalWager / 1_000).toFixed(1) + "K"
                           : entry.totalWager}
                     </div>
-                    <span className="font-semibold text-green-1">Points</span>
+                    <span className="font-semibold text-green-1">
+                      {" "}
+                      <Trans id="top.three_points" />
+                    </span>
                   </div>
                 </div>
               </div>
@@ -258,7 +262,10 @@ const TopThreeMobile = () => {
                       ? (filledEntries[0].totalWager / 1_000).toFixed(1) + "K"
                       : filledEntries[0].totalWager}
                 </div>
-                <span className="font-semibold text-green-1">Points</span>
+                <span className="font-semibold text-green-1">
+                  {" "}
+                  <TransMacro id="top.three_points">Points</TransMacro>
+                </span>
               </div>
             </div>
           </div>
@@ -311,7 +318,10 @@ const TopThreeMobile = () => {
                       ? (filledEntries[1].totalWager / 1_000).toFixed(1) + "K"
                       : filledEntries[1].totalWager}
                 </div>
-                <span className="font-semibold text-green-1">Points</span>
+                <span className="font-semibold text-green-1">
+                  {" "}
+                  <Trans id="top.three_points" />
+                </span>
               </div>
             </div>
           </div>
@@ -364,7 +374,10 @@ const TopThreeMobile = () => {
                       ? (filledEntries[2].totalWager / 1_000).toFixed(1) + "K"
                       : filledEntries[2].totalWager}
                 </div>
-                <span className="font-semibold text-green-1">Points</span>
+                <span className="font-semibold text-green-1">
+                  {" "}
+                  <Trans id="top.three_points" />
+                </span>
               </div>
             </div>
           </div>

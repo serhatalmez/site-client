@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -96,7 +97,7 @@ const EventCard = (eventData: EventCardProps) => {
             size={"sm"}
             className="h-[32px] w-full"
           >
-            View Event
+            <Trans id="navbar.view_event">View Event</Trans>
           </Button>
         </div>
 

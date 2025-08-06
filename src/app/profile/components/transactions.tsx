@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
@@ -56,7 +57,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
   },
   {
     accessorKey: "type",
-    header: "Type",
+    header: t`Type`,
     cell: ({ row }) => {
       const type = row.getValue<string>("type");
       return stringCleaner(type);
@@ -65,13 +66,13 @@ const columns: ColumnDef<ICashierTransaction>[] = [
   },
   {
     accessorKey: "amount",
-    header: "Amount",
+    header: t`Amount`,
     cell: ({ row }) => <TransactionAmount amount={row.getValue("amount")} />,
     enableSorting: true,
   },
   {
     accessorKey: "status",
-    header: "Result",
+    header: t`Result`,
     cell: ({ row }) => (
       <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
     ),
@@ -82,7 +83,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
       <span>{formatTransactionTime(row.original.createdAt)}</span>
     ),
     accessorKey: "createdAt",
-    header: "Time",
+    header: t`Time`,
     enableSorting: true,
   },
 ];

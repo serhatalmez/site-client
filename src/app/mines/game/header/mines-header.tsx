@@ -1,4 +1,6 @@
 "use client";
+import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -14,7 +16,7 @@ export default function MinesHeader() {
 
   const handleOpenModal = () => {
     openModal({
-      game: "Mines",
+      game: t`Mines`,
       callSeedPair: true,
     });
   };
@@ -30,7 +32,9 @@ export default function MinesHeader() {
           <ChevronLeft className="size-4 text-light-2" />
         </Button>
 
-        <p className="font-bold text-white">Mines</p>
+        <p className="font-bold text-white">
+          <Trans id="landing.mines"></Trans>
+        </p>
       </div>
 
       <div className="flex items-center gap-1">

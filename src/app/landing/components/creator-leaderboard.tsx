@@ -89,14 +89,14 @@ export const CreatorLeaderboard = () => {
           <Tabs
             tabs={[
               {
-                name: "Leaderboard",
+                name: <Trans id="landing_leaderboard">Leaderboard</Trans>,
                 icon: <Leaderboard />,
                 content: null,
               },
               ...(me && haveUsedCode
                 ? [
                     {
-                      name: "Creator LB",
+                      name: <Trans id="landing_creator_lb">Creator LB</Trans>,
                       icon: <GiftFilled />,
                       content: null,
                     },

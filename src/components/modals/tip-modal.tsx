@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -105,7 +106,7 @@ export default function TipModal() {
       className="h-[520px] w-[574px] overflow-hidden bg-dark-1 md:min-h-[282px]"
       isOpen={tipUserModal.isOpen}
       onClose={tipUserModal.closeModal}
-      title={"Send Tip"}
+      title={<Trans id="tip.modal.title">Send Tip</Trans>}
       titleIcon={<TipRainIcon className="size-5 !text-light-3" />}
     >
       {!openConfirmation ? (

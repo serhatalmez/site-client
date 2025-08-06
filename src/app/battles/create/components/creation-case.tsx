@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
@@ -153,7 +154,7 @@ const CreationCase = ({
                 updateAmount(amount + 1);
               }}
             >
-              Add
+              <Trans id="case.selector.add">Add</Trans>
             </Button>
           ) : (
             <div

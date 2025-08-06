@@ -1,4 +1,5 @@
 "use client";
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
@@ -92,7 +93,7 @@ const Bets: React.FC = () => {
           </span>
         </div>
       ),
-      header: "Game",
+      header: t`Game`,
     },
     {
       cell: ({ row }) => (
@@ -105,7 +106,7 @@ const Bets: React.FC = () => {
           </span>
         </div>
       ),
-      header: "Amount",
+      header: t`Amount`,
       accessorKey: "betAmount",
       enableSorting: true,
     },
@@ -126,7 +127,7 @@ const Bets: React.FC = () => {
               : "Even"}
         </span>
       ),
-      header: "Result",
+      header: t`Result`,
     },
     {
       cell: ({ row }) => (
@@ -146,7 +147,7 @@ const Bets: React.FC = () => {
           </span>
         </div>
       ),
-      header: "PNL",
+      header: t`PNL`,
       accessorKey: "profit",
       enableSorting: true,
     },
@@ -156,7 +157,7 @@ const Bets: React.FC = () => {
           {formatTransactionTime(row.original.createdAt)}
         </span>
       ),
-      header: () => <span className="flex w-full justify-end">TIME</span>,
+      header: () => <span className="flex w-full justify-end">{t`TIME`}</span>,
       accessorKey: "createdAt",
       enableSorting: true,
     },
@@ -179,7 +180,7 @@ const Bets: React.FC = () => {
         const hasAnyCaseData = table
           .getRowModel()
           .rows.some((row) => row.original.caseOpened);
-        return hasAnyCaseData ? "Case" : null;
+        return hasAnyCaseData ? t`Case` : null;
       },
     },
     {
@@ -199,18 +200,18 @@ const Bets: React.FC = () => {
         const hasAnyResultData = table
           .getRowModel()
           .rows.some((row) => row.original.result?.name);
-        return hasAnyResultData ? "Result" : null;
+        return hasAnyResultData ? t`Result` : null;
       },
     },
   ];
 
   const playsTabs = [
     {
-      name: "All",
+      name: t`All`,
       onClick: () => handleTypeChange(""),
     },
     ...games.map((game) => ({
-      name: stringCleaner(game.name),
+      name: stringCleaner(game.label || game.name),
       value: game.name,
       icon: getGameIcon(game.name),
       onClick: () => handleTypeChange(game.name),

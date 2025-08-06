@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
@@ -94,7 +95,7 @@ export function BattleHeader({
             onClick={() =>
               openModal({
                 id: battle.id,
-                game: "Case Battle",
+                game: t`Case Battle`,
                 eosBlockId: battle.eosBlockId,
                 serverSeed: battle.serverSeed,
                 timestampCreatedAt: battle.createdAt,

@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Search } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -31,20 +32,20 @@ interface CasesHeaderProps {
 
 const SORT_OPTIONS = [
   {
-    label: "Lowest Price",
+    label: <Trans id="cases.header.sort_price_asc">Lowest Price</Trans>,
     icon: <LowestPrice className="size-4" />,
   },
   {
-    label: "Highest Price",
+    label: <Trans id="cases.header.sort_price_desc">Highest Price</Trans>,
     icon: <HighestPrice className="size-4" />,
   },
   {
-    label: "Newest",
+    label: <Trans id="cases.header.sort_newest">Newest</Trans>,
     icon: <Newest className="size-4" />,
     disabled: true,
   },
   {
-    label: "Most Popular",
+    label: <Trans id="cases.header.sort_most_popular">Most Popular</Trans>,
     icon: <MostPopular className="size-4" />,
     disabled: true,
   },
@@ -52,7 +53,7 @@ const SORT_OPTIONS = [
 
 // Constants
 const PRICE_RANGES = [
-  "All",
+  t`All`,
   "500.00+",
   "250.00 - 500.00",
   "100.00 - 250.00",
@@ -140,7 +141,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             <SelectContent>
               {SORT_OPTIONS.map((option, index) => (
                 <SelectItem
-                  key={option.label}
+                  key={index}
                   value={index.toString()}
                   icon={option.icon}
                   disabled={option.disabled}

@@ -35,20 +35,26 @@ import filterCases from "./filter-cases";
 
 const SORT_OPTIONS = [
   {
-    label: "Lowest Price",
+    label: (
+      <Trans id="battles.case.selector.sort.price.asc">Lowest Price</Trans>
+    ),
     icon: <LowestPrice className="size-4" />,
   },
   {
-    label: "Highest Price",
+    label: (
+      <Trans id="battles.case.selector.sort.price.desc">Highest Price</Trans>
+    ),
     icon: <HighestPrice className="size-4" />,
   },
   {
-    label: "Newest",
+    label: <Trans id="battles.case.selector.sort.newest">Newest</Trans>,
     icon: <Newest className="size-4" />,
     disabled: true,
   },
   {
-    label: "Most Popular",
+    label: (
+      <Trans id="battles.case.selector.sort.most_popular">Most Popular</Trans>
+    ),
     icon: <MostPopular className="size-4" />,
     disabled: true,
   },
@@ -228,7 +234,7 @@ const CaseSelector = () => {
                   <SelectContent>
                     {SORT_OPTIONS.map((option, index) => (
                       <SelectItem
-                        key={option.label}
+                        key={index}
                         value={index.toString()}
                         icon={option.icon}
                         disabled={option.disabled}
@@ -256,11 +262,17 @@ const CaseSelector = () => {
           <div className="flex w-full  justify-center gap-8 max-sm:mb-2">
             <div className="flex w-full gap-4  xl:gap-8">
               <div className="flex items-center gap-2.5">
-                <span className="text-sm text-[#707689]">Rounds</span>
+                <span className="text-sm text-[#707689]">
+                  {" "}
+                  <Trans id="case.selector.rounds">Rounds</Trans>
+                </span>
                 <span className="font-bold text-white">{totalRounds}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <span className="text-sm text-[#707689]">Join Cost</span>
+                <span className="text-sm text-[#707689]">
+                  {" "}
+                  <Trans id="case.selector.joinCost">Join Cost</Trans>
+                </span>
                 <span className="flex items-center gap-2 text-white">
                   <Coin className="size-4" />
                   <span className="font-bold">{totalCost.toFixed(2)}</span>

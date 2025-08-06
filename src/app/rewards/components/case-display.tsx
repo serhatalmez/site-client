@@ -29,9 +29,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   rakeCases,
 }) => {
   const titles = {
-    daily: "Daily",
-    weekly: "Weekly",
-    monthly: "Monthly",
+    daily: <Trans id="rewards.case.daily">Daily</Trans>,
+    weekly: <Trans id="rewards.case.weekly">Weekly</Trans>,
+    monthly: <Trans id="rewards.case.monthly">Monthly</Trans>,
   };
 
   const formatTimeRemaining = (timerValue: string): string => {
@@ -96,7 +96,6 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                 <h2 className="text-lg font-semibold text-white">
                   {titles[type]}
                 </h2>
-                <Icons.InfoFilled className="size-4 text-light-2/60" />
               </div>
 
               <div className="flex w-full max-w-[240px] flex-col gap-2">

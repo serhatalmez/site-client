@@ -52,7 +52,10 @@ const OverviewStatistics = () => {
   ];
   return (
     <div className="flex w-full flex-col gap-6 rounded-lg bg-dark-2 p-6">
-      <span className="text-sm font-semibold text-light-3">Statistics</span>
+      <span className="text-sm font-semibold text-light-3">
+        {" "}
+        <Trans id="profile.stats.title">Statistics</Trans>
+      </span>
       <div className="flex min-h-20 w-full items-center justify-center">
         <div className="grid size-full grid-cols-2 gap-4 lg:grid-cols-5">
           {PROFILE_STATS_CONFIG.map((statistic, index) => (

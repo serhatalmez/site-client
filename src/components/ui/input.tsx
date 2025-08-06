@@ -20,7 +20,7 @@ const inputVariants = cva(
         lg: "h-10",
       },
       hasIcon: {
-        true: "pl-10", // Add padding to the left when there's an icon
+        true: "pl-10",
         false: "",
       },
     },
@@ -87,7 +87,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
         ) : (
-          <div className="relative">
+          <div className="group relative">
             <input
               type={type}
               className={cn(
@@ -98,12 +98,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   className,
                 }),
                 ...(props.error ? "border-red-2" : ""),
+                "peer placeholder:opacity-0",
               )}
               ref={ref}
+              placeholder=" "
               {...props}
             />
             {placeholder && (
-              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-5">
+              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-5 transition-opacity peer-focus:opacity-0 peer-[&:not(:placeholder-shown)]:opacity-0">
                 {placeholder}
               </span>
             )}

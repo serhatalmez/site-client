@@ -54,7 +54,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       gradientColor: "#4D3C2B",
       iconUrl: "/assets/archer.webp",
       caseImageUrl: "/assets/rank_cases/archer.webp",
-      requirement: "58,000XP",
+      requirement: "58000",
       unlockXP: 58000,
       rakebackPercentage: 15,
     },
@@ -65,7 +65,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       gradientColor: "#313B2C",
       iconUrl: "/assets/centurion.webp",
       caseImageUrl: "/assets/rank_cases/centurion.webp",
-      requirement: "878,000 XP",
+      requirement: "878000",
       unlockXP: 878000,
       rakebackPercentage: 15,
     },
@@ -76,7 +76,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       gradientColor: "#323759",
       iconUrl: "/assets/senator.webp",
       caseImageUrl: "/assets/rank_cases/senator.webp",
-      requirement: "9,500,000 XP",
+      requirement: "9500000",
       unlockXP: 9500000,
       rakebackPercentage: 15,
     },
@@ -87,7 +87,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       gradientColor: "#483030",
       iconUrl: "/assets/amethyst.webp",
       caseImageUrl: "/assets/rank_cases/amethyst.webp",
-      requirement: "40,000,000 XP",
+      requirement: "40000000",
       unlockXP: 40000000,
       rakebackPercentage: 15,
     },
@@ -98,7 +98,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       gradientColor: "#4D4D4D",
       iconUrl: "/assets/emperor.webp",
       caseImageUrl: "/assets/rank_cases/emperor.webp",
-      requirement: "300,000,000 XP",
+      requirement: "300000000",
       unlockXP: 300000000,
       rakebackPercentage: 15,
     },
@@ -245,7 +245,19 @@ const RankCases: React.FC<RankCasesProps> = ({
                       <>
                         <Icons.TierLocked className="mr-1 size-3 text-light-3" />
                         <span>
-                          {rank.requirement}{" "}
+                          {(() => {
+                            const req = rank.requirement;
+                            const num = parseInt(req, 10);
+                            if (!isNaN(num)) {
+                              if (num >= 1_000_000) {
+                                return `${num / 1_000_000}M `;
+                              } else if (num >= 1_000) {
+                                return `${num / 1_000}k `;
+                              }
+                              return `${num} `;
+                            }
+                            return `${req} `;
+                          })()}
                           <Trans id="rank_cases.to_unlock">to Unlock</Trans>
                         </span>
                       </>
@@ -269,7 +281,9 @@ const RankCases: React.FC<RankCasesProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center justify-between rounded bg-dark-3 px-4 py-3 text-sm font-medium text-light-3">
-                    <span>Keys</span>
+                    <span>
+                      <Trans id="rank_cases.have.keys">Keys</Trans>
+                    </span>
                     <span className="flex items-center gap-2 text-yellow-1">
                       <Key className="mr-1 size-4 " />
                       {rankKeysData[rank.id.toLowerCase()] === -1

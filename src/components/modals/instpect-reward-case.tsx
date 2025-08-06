@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+import { Trans } from "@lingui/react/macro";
 import { Key } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -385,7 +386,7 @@ const InspectRewardCard = () => {
                   (!data?.isDepositCase && !data?.rank && data?.keys === 0)
                 }
               >
-                Open Case
+                <Trans id="case.contains.open">Open Case</Trans>
               </Button>
             </div>
 
@@ -393,7 +394,10 @@ const InspectRewardCard = () => {
               <div className="z-10 flex items-center gap-4">
                 {(data?.rank || data?.isDepositCase) && (
                   <div className="flex items-center gap-3 rounded bg-dark-3 px-4 py-2 text-sm font-medium text-light-3">
-                    <span>Keys</span>
+                    <span>
+                      {" "}
+                      <Trans id="case.contains.keys">Keys</Trans>
+                    </span>
                     <span className="flex items-center gap-1 text-yellow-1">
                       <Key className="size-4" />
                       {data?.keys !== undefined ? data.keys : 0}
@@ -417,7 +421,7 @@ const InspectRewardCard = () => {
           </div>
         )}
         <span className="z-10 flex w-full justify-start text-sm font-medium text-foreground">
-          Items in this case
+          <Trans id="case.rewards.contains.items">Items in this case</Trans>
         </span>
         <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto pb-4 sm:grid-cols-3">
           {getItems()

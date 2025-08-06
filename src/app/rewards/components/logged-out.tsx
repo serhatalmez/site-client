@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import React from "react";
 
 import { Button } from "@/components/ui/button";
 import Advantages from "@/icons/advantages.svg";
@@ -19,7 +20,7 @@ interface RankInfo {
   name: string;
   imageUrl: string;
   xpAmount: number;
-  topics: string[];
+  topics: string[] | React.ReactNode[];
 }
 
 const RANK_DATA: RankInfo[] = [
@@ -28,42 +29,63 @@ const RANK_DATA: RankInfo[] = [
     name: "Gladiator",
     imageUrl: "/assets/gladiator.webp",
     xpAmount: 0,
-    topics: ["Exclusive Gladiator Case", "15% Rakeback Case"],
+    topics: [
+      <Trans id="rewards.ranks.gladiator.case">Exclusive Gladiator Case</Trans>,
+      <Trans id="rewards.ranks.gladiator.rakeback">15% Rakeback Case</Trans>,
+    ],
   },
   {
     id: "archer",
     name: "Archer",
     imageUrl: "/assets/archer.webp",
     xpAmount: 58000,
-    topics: ["Exclusive Archer Case", "15% Rakeback Case"],
+    topics: [
+      <Trans id="rewards.ranks.archer.case">Exclusive Archer Case</Trans>,
+      <Trans id="rewards.ranks.archer.rakeback">15% Rakeback Case</Trans>,
+    ],
   },
   {
     id: "centurion",
     name: "Centurion",
     imageUrl: "/assets/centurion.webp",
     xpAmount: 878000,
-    topics: ["Exclusive Centurion Case", "15% Rakeback Case"],
+    topics: [
+      <Trans id="rewards.ranks.centurion.case">Exclusive Centurion Case</Trans>,
+      <Trans id="rewards.ranks.centurion.rakeback">15% Rakeback Case</Trans>,
+    ],
   },
   {
     id: "senator",
     name: "Senator",
     imageUrl: "/assets/senator.webp",
     xpAmount: 9500000,
-    topics: ["Exclusive Senator Case", "Previous Perks", "Tailored Bonuses"],
+    topics: [
+      <Trans id="rewards.ranks.senator.case">Exclusive Senator Case</Trans>,
+      <Trans id="rewards.ranks.senator.previous">Previous Perks</Trans>,
+      <Trans id="rewards.ranks.senator.bonuses">Tailored Bonuses</Trans>,
+    ],
   },
   {
     id: "amethyst",
     name: "Amethyst",
     imageUrl: "/assets/amethyst.webp",
     xpAmount: 40000000,
-    topics: ["Exclusive Amethyst Case", "Previous Perks", "VIP Perks"],
+    topics: [
+      <Trans id="rewards.ranks.amethyst.case">Exclusive Amethyst Case</Trans>,
+      <Trans id="rewards.ranks.amethyst.previous">Previous Perks</Trans>,
+      <Trans id="rewards.ranks.amethyst.vip">VIP Perks</Trans>,
+    ],
   },
   {
     id: "emperor",
     name: "Emperor",
     imageUrl: "/assets/emperor.webp",
     xpAmount: 300000000,
-    topics: ["Exclusive Emperor Case", "Previous Perks", "VIP Perks"],
+    topics: [
+      <Trans id="rewards.ranks.emperor.case">Exclusive Emperor Case</Trans>,
+      <Trans id="rewards.ranks.emperor.previous">Previous Perks</Trans>,
+      <Trans id="rewards.ranks.emperor.vip">VIP Perks</Trans>,
+    ],
   },
 ];
 
@@ -105,9 +127,17 @@ const RankCard = ({ rank }: RankCardProps) => {
               {(() => {
                 let displayXP;
                 if (rank.xpAmount >= 1000000) {
-                  displayXP = `${(rank.xpAmount / 1000000).toFixed(1)}M`;
+                  const value = rank.xpAmount / 1000000;
+                  displayXP =
+                    value % 1 === 0
+                      ? `${value.toFixed(0)}M`
+                      : `${value.toFixed(1)}M`;
                 } else if (rank.xpAmount >= 1000) {
-                  displayXP = `${(rank.xpAmount / 1000).toFixed(1)}k`;
+                  const value = rank.xpAmount / 1000;
+                  displayXP =
+                    value % 1 === 0
+                      ? `${value.toFixed(0)}k`
+                      : `${value.toFixed(1)}k`;
                 } else {
                   displayXP = rank.xpAmount.toString();
                 }

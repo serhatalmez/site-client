@@ -170,7 +170,7 @@ const Vault = () => {
           onTabChange={setCurrentIndex}
           tabs={[
             {
-              name: "Deposit",
+              name: <Trans id="vault.deposit">Deposit</Trans>,
               icon: <Deposit />,
               content: (
                 <div className="flex w-full flex-col gap-6">
@@ -294,7 +294,7 @@ const Vault = () => {
               ),
             },
             {
-              name: "Withdraw",
+              name: <Trans id="vault.withdraw">Withdraw</Trans>,
               icon: <Withdraw />,
               content: (
                 <div className="flex w-full flex-col gap-6 pb-1">

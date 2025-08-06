@@ -13,10 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import type {
-  BattleGamemodeForm,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
+import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { BATTLE_GAMEMODES, EBattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
@@ -81,10 +78,11 @@ export function CreateBattleForm() {
           <Trans id="battle.create.gamemode">Gamemode</Trans>
         </div>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
-          {BATTLE_GAMEMODES.map((mode) => (
+          {BATTLE_GAMEMODES.map((mode, index) => (
             <CreateBattleGamemodeItem
-              key={mode.title}
-              itemTitle={mode.title as BattleGamemodeForm}
+              key={index}
+              itemType={mode.type}
+              itemTitle={mode.title}
               itemDescription={mode.description}
               itemGamemode={mode.gamemode}
               itemIcon={mode.icon}

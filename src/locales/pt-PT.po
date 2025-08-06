@@ -13,15 +13,91 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/profile/components/transactions.tsx
+msgid "Type"
+msgstr "Tipo"
+
+#: src/constants/games.tsx
+msgid "Spin"
+msgstr "Roleta"
+
 #. js-lingui-explicit-id
 #: src/constants/rules-cards.tsx
 msgid "24/7 Moderation"
 msgstr "Atendimento 24/7"
 
+#: src/app/affiliates/components/referrals-columns.tsx
+msgid "Deactivated At"
+msgstr "Desativado em"
+
+#: src/constants/games.tsx
+msgid "Cases"
+msgstr "Caixas"
+
+#: src/app/affiliates/components/referrals-columns.tsx
+msgid "Deposited"
+msgstr "Depositado"
+
+#: src/app/profile/components/bets.tsx
+msgid "TIME"
+msgstr "Tempo"
+
+#: src/app/affiliates/components/referrals-columns.tsx
+msgid "User"
+msgstr "Usuário"
+
+#: src/app/battles/[id]/components/battle-header.tsx
+msgid "Case Battle"
+msgstr "Batalha de Caixas"
+
+#: src/features/battles/constants.tsx
+#~ msgid "Terminal"
+#~ msgstr "Terminal"
+
+#: src/app/profile/components/bets.tsx
+msgid "Case"
+msgstr "Caixa"
+
+#: src/app/affiliates/components/referrals-columns.tsx
+msgid "Activated At"
+msgstr "Ativado em"
+
+#: src/features/battles/constants.tsx
+#~ msgid "Normal"
+#~ msgstr "Normal"
+
+#: src/features/battles/constants.tsx
+#~ msgid "Team"
+#~ msgstr "Equipe"
+
+#: src/features/battles/constants.tsx
+#~ msgid "Group"
+#~ msgstr "Grupo"
+
+#: src/app/profile/components/bets.tsx
+msgid "Game"
+msgstr "Jogo"
+
+#: src/app/profile/components/transactions.tsx
+msgid "Time"
+msgstr "Tempo"
+
+#: src/app/profile/components/bets.tsx
+#: src/app/cases/components/cases-client.tsx
+#: src/app/cases/components/case-header.tsx
+msgid "All"
+msgstr "Todas"
+
 #. js-lingui-explicit-id
 #: src/constants/rules-cards.tsx
 msgid "No-Spam Policy"
 msgstr "Política Anti-Spam"
+
+#: src/app/profile/components/transactions.tsx
+#: src/app/profile/components/bets.tsx
+#: src/app/profile/components/bets.tsx
+msgid "Result"
+msgstr "Resultado"
 
 #. js-lingui-explicit-id
 #: src/constants/rules-cards.tsx
@@ -52,6 +128,11 @@ msgstr "Por favor, definir código afiliado."
 #: src/app/affiliates/components/overview-main.tsx
 msgid "affiliate.banners.title"
 msgstr "Banner Afiliados"
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/create-affiliate-branding.tsx
+msgid "affiliate.branding.download_all"
+msgstr "Baixar Tudo"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/my-code.tsx
@@ -101,7 +182,7 @@ msgstr "Configurar"
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/my-code.tsx
 msgid "affiliate.set_code"
-msgstr "Código de Configuração"
+msgstr "Código"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/tier-card.tsx
@@ -161,7 +242,7 @@ msgstr "Ganhe e Levante"
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/tier-card.tsx
 msgid "affiliates.tiers.title.2"
-msgstr "Comissão"
+msgstr " Comissão"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/tier-card.tsx
@@ -236,7 +317,7 @@ msgstr "Roda Rápida"
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
 msgid "battle.badge.goldenSpin"
-msgstr "Gold Spin"
+msgstr "Roda Dourada"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
@@ -336,7 +417,7 @@ msgstr "Modo"
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.create.on_win_you_receive"
-msgstr "Na vitória, você recebe"
+msgstr "Na vitória, você recebe "
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
@@ -406,7 +487,7 @@ msgstr "O modo não está disponível."
 #. js-lingui-explicit-id
 #: src/features/battles/constants.tsx
 #~ msgid "battle.mode.sort.group.description"
-#~ msgstr "Abre casos com os teus amigos. Ganha a tua parte dos prémios."
+#~ msgstr "Abre caixas com os teus amigos. Ganha a tua parte dos prémios."
 
 #. js-lingui-explicit-id
 #: src/features/battles/constants.tsx
@@ -416,7 +497,7 @@ msgstr "O modo não está disponível."
 #. js-lingui-explicit-id
 #: src/features/battles/constants.tsx
 #~ msgid "battle.mode.sort.normal.description"
-#~ msgstr "Modo de batalha 1x1 clássico. Abra casos contra oponentes e vença skins."
+#~ msgstr "Modo de batalha 1x1 clássico. Abra caixas contra oponentes e vença skins."
 
 #. js-lingui-explicit-id
 #: src/features/battles/constants.tsx
@@ -426,7 +507,7 @@ msgstr "O modo não está disponível."
 #. js-lingui-explicit-id
 #: src/features/battles/constants.tsx
 #~ msgid "battle.mode.sort.team.description"
-#~ msgstr "Batalhe com um amigo contra outras equipas. Abra casos e ganhe skins."
+#~ msgstr "Batalhe com um amigo contra outras equipas. Abra caixas e ganhe skins."
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
@@ -539,9 +620,184 @@ msgstr "Junte-se"
 #~ msgstr "Preço: Alto a Baixo"
 
 #. js-lingui-explicit-id
+#: src/app/battles/[id]/components/player-stats/player-stats.tsx
+msgid "battle.unknown_user"
+msgstr "\"Bem-vindo ao nosso casino online! Aqui você pode desfrutar de uma ampla variedade de jogos de azar e ter a oportunidade de ganhar prêmios incríveis. Inscreva-se agora e receba um bônus de boas-vindas exclusivo para começar a jogar!\""
+
+#. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
 msgid "battle.view"
 msgstr "Ver Batalha"
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/player-stats/player-stats.tsx
+msgid "battle.waiting_for_player"
+msgstr "Aguardando jogador"
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/preparing-state.tsx
+msgid "battles.awaiting.player"
+msgstr "Aguardando jogador"
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/preparing-state.tsx
+msgid "battles.cancel.battle"
+msgstr "Cancelar Batalha"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
+msgid "battles.case.selector.sort.most_popular"
+msgstr "Mais Popular"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
+msgid "battles.case.selector.sort.newest"
+msgstr "Mais Recente"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
+msgid "battles.case.selector.sort.price.asc"
+msgstr "Preço mais Baixo"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
+msgid "battles.case.selector.sort.price.desc"
+msgstr "Preço Mais Alto"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.case_tags.any_risk"
+msgstr "Qualquer Risco"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.case_tags.high_risk"
+msgstr "Risco Alto"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.case_tags.low_risk"
+msgstr "Risco Baixo"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.case_tags.medium_risk"
+msgstr "Risco Médio"
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/preparing-state.tsx
+msgid "battles.fill.bots"
+msgstr "Chamar Bot"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.gamemode.group.description"
+msgstr "Você deve garantir que a tradução seja precisa, culturalmente apropriada e mantenha o significado original."
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.gamemode.group.title"
+msgstr "Grupo"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.gamemode.normal.description"
+msgstr "A sua próxima grande vitória pode estar à sua espera!"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.gamemode.normal.title"
+msgstr "Normal"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.gamemode.team.description"
+msgstr "Você deve garantir que a tradução seja precisa, culturalmente apropriada e mantenha o significado original."
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.gamemode.team.title"
+msgstr "Equipe"
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/preparing-state.tsx
+msgid "battles.join"
+msgstr "Junte-se"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.mode.group"
+msgstr "Grupo"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.mode.jackpot"
+msgstr "Jackpot."
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.mode.normal"
+msgstr "Normal"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.mode.team"
+msgstr "Equipe"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.mode.terminal"
+msgstr "Terminal"
+
+#. js-lingui-explicit-id
+#: src/app/battles/components/battles-client.tsx
+msgid "battles.no_entries"
+msgstr "Nenhuma entrada encontrada."
+
+#. js-lingui-explicit-id
+#: src/app/battles/components/battles-client.tsx
+msgid "battles.no_history"
+msgstr "Não existem batalhas anteriores para mostrar. Comece criando uma nova."
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/preparing-state.tsx
+msgid "battles.preparing.fill.bots"
+msgstr "Chamar Bots"
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/preparing-state.tsx
+msgid "battles.ready"
+msgstr "Pronto."
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.sort.latest"
+msgstr "Mais Recente"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.sort.oldest"
+msgstr "Mais velho"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.sort.price.asc"
+msgstr "Preço: Baixo a Alto"
+
+#. js-lingui-explicit-id
+#: src/features/battles/constants.tsx
+msgid "battles.sort.price.desc"
+msgstr "Preço: Alto a Baixo"
+
+#. js-lingui-explicit-id
+#: src/app/battles/components/battles-client.tsx
+msgid "battles.total"
+msgstr "Total de Batalhas "
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/countdown.tsx
+msgid "battles.waiting_for_eos"
+msgstr "Aguardando o Bloco EOS"
 
 #. js-lingui-explicit-id
 #: src/components/bet-input.tsx
@@ -561,7 +817,7 @@ msgstr "Carta"
 #. js-lingui-explicit-id
 #: src/app/skinsback/components/cart.tsx
 msgid "cart.withdraw"
-msgstr "Retirar Skins"
+msgstr "Sacar Skins"
 
 #. js-lingui-explicit-id
 #: src/app/cases/[casesname]/case-header.tsx
@@ -569,9 +825,39 @@ msgid "case.back"
 msgstr "Voltar"
 
 #. js-lingui-explicit-id
+#: src/app/cases/[casesname]/page.tsx
+msgid "case.buttons.demo"
+msgstr "Rodar Demo"
+
+#. js-lingui-explicit-id
+#: src/app/cases/[casesname]/page.tsx
+msgid "case.buttons.open"
+msgstr "Abrir Caixa"
+
+#. js-lingui-explicit-id
+#: src/app/cases/[casesname]/case-contain.tsx
+msgid "case.contains.items"
+msgstr "Itens nesta Caixa"
+
+#. js-lingui-explicit-id
+#: src/components/modals/instpect-reward-case.tsx
+msgid "case.contains.keys"
+msgstr "Chaves"
+
+#. js-lingui-explicit-id
+#: src/components/modals/instpect-reward-case.tsx
+msgid "case.contains.open"
+msgstr "Abrir Caixa"
+
+#. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
 msgid "case.header.any.risk"
 msgstr "Qualquer Risco"
+
+#. js-lingui-explicit-id
+#: src/components/modals/instpect-reward-case.tsx
+msgid "case.rewards.contains.items"
+msgstr "Itens nesta Caixa"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
@@ -582,6 +868,11 @@ msgstr "Procurar caixas..."
 #: src/app/battles/create/components/case-selector.tsx
 msgid "case.sel.search.placeholder"
 msgstr "Procurar caixas..."
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/creation-case.tsx
+msgid "case.selector.add"
+msgstr "Adicionar"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/case-selector.tsx
@@ -595,8 +886,53 @@ msgstr "Limpar"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/case-selector.tsx
+msgid "case.selector.joinCost"
+msgstr "Custo de Entrada"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
 msgid "case.selector.risk"
 msgstr "Risco"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/case-selector.tsx
+msgid "case.selector.rounds"
+msgstr "Rondas"
+
+#. js-lingui-explicit-id
+#: src/app/battles/create/components/filter-cases.tsx
+msgid "cases.filter_ALL"
+msgstr "Todos"
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/case-header.tsx
+msgid "cases.header.sort_most_popular"
+msgstr "Mais Popular"
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/case-header.tsx
+msgid "cases.header.sort_newest"
+msgstr "Mais Recente"
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/case-header.tsx
+msgid "cases.header.sort_price_asc"
+msgstr "Preço mais Baixo"
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/case-header.tsx
+msgid "cases.header.sort_price_desc"
+msgstr "Preço mais alto"
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/cases-client.tsx
+msgid "cases.no_cases_found"
+msgstr "Nenhuma caixa encontrada."
+
+#. js-lingui-explicit-id
+#: src/app/cases/components/cases-client.tsx
+msgid "cases.try_adjusting_filters"
+msgstr "Experimente ajustar os seus filtros."
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
@@ -611,7 +947,7 @@ msgstr "5% de Depósito"
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
 msgid "cashier.affiliate.freeCases.1cls"
-msgstr "+ 3 Casos Grátis"
+msgstr "+ 3 Caixas Grátis"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/safety.tsx
@@ -681,7 +1017,7 @@ msgstr "Depósito"
 #. js-lingui-explicit-id
 #: src/components/modals/cashier.tsx
 msgid "cashier.tittle.3"
-msgstr "Retirar"
+msgstr "Sacar"
 
 #. js-lingui-explicit-id
 #: src/components/chat/chat-input.tsx
@@ -696,7 +1032,7 @@ msgstr "Enviar Gorjeta"
 #. js-lingui-explicit-id
 #: src/components/chat/app-chat-user-won.tsx
 msgid "chat.game.casebattles"
-msgstr "Batalhas de Casos"
+msgstr "Batalhas de Caixas"
 
 #. js-lingui-explicit-id
 #: src/components/chat/app-chat-user-won.tsx
@@ -767,6 +1103,11 @@ msgstr "Chuva"
 #: src/components/chat/app-chat-rain-tip.tsx
 msgid "chat.message.rain.tip.2"
 msgstr "ajudou."
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-chat.tsx
+msgid "chat.players_count"
+msgstr "Ativos:"
 
 #. js-lingui-explicit-id
 #: src/components/chat/app-rain-popup.tsx
@@ -896,7 +1237,7 @@ msgstr "Usuário"
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
 msgid "creatorProgram.applyNow"
-msgstr "Aplicar Agora"
+msgstr "Entrar Agora"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
@@ -1741,7 +2082,7 @@ msgstr "Gire a roleta com os números 1-16"
 #. js-lingui-explicit-id
 #: src/constants/info-cards.tsx
 msgid "gameInfoCards.roulette.title"
-msgstr "Giro Clássico"
+msgstr "Roleta Clássica"
 
 #. js-lingui-explicit-id
 #: src/components/header/header.tsx
@@ -1756,7 +2097,12 @@ msgstr "Iniciar Sessão"
 #. js-lingui-explicit-id
 #: src/components/header/header.tsx
 msgid "header.button.withdraw"
-msgstr "Retirar"
+msgstr "Sacar"
+
+#: src/app/profile/components/transactions.tsx
+#: src/app/profile/components/bets.tsx
+msgid "Amount"
+msgstr "Valor"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -1767,6 +2113,11 @@ msgstr "Modo Números Escondidos"
 #: src/app/profile/components/overview-settings.tsx
 msgid "hidden.numbers.mode.description"
 msgstr "Esconde a atividade do teu site aos outros utilizadores."
+
+#. js-lingui-explicit-id
+#: src/components/modals/info-card-modal.tsx
+msgid "info.card.modal.rules"
+msgstr "Regras"
 
 #. js-lingui-explicit-id
 #: src/components/modals/info-card-modal.tsx
@@ -1796,7 +2147,7 @@ msgstr "No CSGold, acreditamos em recompensar os nossos utilizadores pela sua le
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 msgid "infoMore.description.4"
-msgstr "Como novo utilizador, começa na classificação Gladiador com 0 XP, obtendo acesso a uma Caixa Gladiador exclusiva e 15% de rakeback imediatamente. À medida que ganha mais XP, subirá para classificações como Arqueiro, Centurião e Senador, todas oferecendo as suas próprias caixas exclusivas e 15% de rakeback. Alcance Ametista para vantagens adicionais, como um anfitrião VIP 24/7, bónus personalizados e uma percentagem de lossback personalizada, juntamente com uma Caixa Ametista exclusiva. No topo, a classificação Imperador inclui uma Caixa Imperador exclusiva, 20% de rakeback e todos os benefícios VIP."
+msgstr "Como novo utilizador, começa na classificação Gladiator com 0 XP, obtendo acesso a uma Caixa Gladiator exclusiva e 15% de rakeback imediatamente. À medida que ganha mais XP, subirá para classificações como Archer, Centurion e Senator, todas oferecendo as suas próprias caixas exclusivas e 15% de rakeback. Alcance Amethyst para vantagens adicionais, como um anfitrião VIP 24/7, bónus personalizados e uma percentagem de lossback personalizada, juntamente com uma Caixa Amethyst exclusiva. No topo, a classificação Emperor inclui uma Caixa Emperor exclusiva, 20% de rakeback e todos os benefícios VIP."
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -1874,6 +2225,16 @@ msgid "info_more.show_more"
 msgstr "Mostrar Mais"
 
 #. js-lingui-explicit-id
+#: src/app/battles/components/detail-overlay.tsx
+msgid "item.overlay.odds"
+msgstr "Prob.."
+
+#. js-lingui-explicit-id
+#: src/app/battles/components/detail-overlay.tsx
+msgid "item.overlay.ticket_range"
+msgstr "Faixa de Bilhetes"
+
+#. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx
 msgid "landing.auth.login"
 msgstr "Iniciar sessão"
@@ -1891,7 +2252,7 @@ msgstr " e comece a ganhar recompensas"
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
 msgid "landing.leaderboard"
-msgstr "Leaderboard"
+msgstr "Tabela"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
@@ -1899,6 +2260,7 @@ msgid "landing.leaderboard.label"
 msgstr "Bônus"
 
 #. js-lingui-explicit-id
+#: src/app/mines/game/header/mines-header.tsx
 #: src/app/landing/components/landing-page.tsx
 msgid "landing.mines"
 msgstr "Minas"
@@ -1934,6 +2296,28 @@ msgid "landing.vip_rewards.label"
 msgstr "Exclusivo"
 
 #. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "landing_creator_lb"
+msgstr "Tabela de Criadores"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/creator-leaderboard.tsx
+msgid "landing_leaderboard"
+msgstr "Tabela de Classificação"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+msgid "leaderboard.tabs.raffle"
+msgstr "Rifa"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+msgid "leaderboard.tabs.weekly"
+msgstr "Semanal"
+
+#. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
 msgid "leaderboard.timer.days"
 msgstr "Dias"
@@ -1952,6 +2336,20 @@ msgstr "Mins"
 #: src/app/leaderboard/components/leaderboard-timer.tsx
 msgid "leaderboard.timer.seconds"
 msgstr "Segundos"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#~ msgid "leaderboard.tittle.raffle"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#~ msgid "leaderboard.tittle.weekly"
+#~ msgstr ""
+
+#: src/app/profile/components/bets.tsx
+msgid "PNL"
+msgstr "G&P"
 
 #. js-lingui-explicit-id
 #: src/components/modals/enable-two-factor.tsx
@@ -2047,7 +2445,7 @@ msgstr "Recompensas"
 #. js-lingui-explicit-id
 #: src/features/navbar/constants.tsx
 msgid "navbar.spin"
-msgstr "Roda"
+msgstr "Rouleta"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
@@ -2058,6 +2456,11 @@ msgstr "Suporte"
 #: src/components/navbar/navbar.tsx
 msgid "navbar.vault"
 msgstr "Cofre"
+
+#. js-lingui-explicit-id
+#: src/components/navbar/event-card.tsx
+msgid "navbar.view_event"
+msgstr "Ver Evento"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
@@ -2107,7 +2510,7 @@ msgstr "Você recebeu <Coin />{amount} por participar do sorteio."
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
 msgid "notification.site_activity_visible_here"
-msgstr "A atividade do site será visível aqui."
+msgstr "A atividade do site será visível aqui"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
@@ -2123,6 +2526,11 @@ msgstr "Você recebeu um dica de <Coin />{amount} do(a) {username}."
 #: src/lib/parseNotification.tsx
 msgid "notification.tip.sent"
 msgstr "Você enviou <Coin />{amount} como uma gorjeta para o usuário {username}"
+
+#: src/constants/games.tsx
+#: src/app/mines/game/header/mines-header.tsx
+msgid "Mines"
+msgstr "Minas"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
@@ -2142,7 +2550,7 @@ msgstr "Você pode alterar o seu código de afiliado novamente em <0>{canChangeD
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
 msgid "profile.affiliate.claim"
-msgstr "Reclamar"
+msgstr "Revindicar"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
@@ -2222,7 +2630,7 @@ msgstr "Desbloquear Chuva"
 #. js-lingui-explicit-id
 #: src/app/profile/components/verification.tsx
 msgid "profile.kyc.unverified"
-msgstr "Inverificado"
+msgstr "Não Verificado"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/verification.tsx
@@ -2248,6 +2656,81 @@ msgstr "Apoie outros utilizadores e receba apoios."
 #: src/app/profile/components/safety.tsx
 msgid "profile.lock"
 msgstr "Bloqueio"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.block"
+msgstr "Bloquear"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.block_success"
+msgstr "Bloqueou com sucesso o utilizador."
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.hidden"
+msgstr "Escondido"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.joined"
+msgstr "Juntado"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.losses"
+msgstr "Perdas"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.send_tip"
+msgstr "Enviar Dica"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile-stat.tsx
+msgid "profile.modal.stats.hidden"
+msgstr "Escondido"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.tip"
+msgstr "A sua próxima grande vitória pode estar à sua espera! Jogue agora e ganhe o prêmio máximo."
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.tip_acknowledgment"
+msgstr "Eu reconheço os riscos e que as dicas não são reembolsáveis."
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.tip_success"
+msgstr "Usuário indicado com sucesso."
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.total_played"
+msgstr "Total Jogado"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.total_plays"
+msgstr "Total de Jogadas"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.unblock"
+msgstr "Desbloquear"
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.unblock_success"
+msgstr "Usuário desbloqueado com sucesso."
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.wins"
+msgstr "Ganhos"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-profile.tsx
@@ -2286,6 +2769,11 @@ msgstr "Recompensas Reclamadas"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-statistics.tsx
+msgid "profile.stats.title"
+msgstr "Estatísticas"
+
+#. js-lingui-explicit-id
+#: src/app/profile/components/overview-statistics.tsx
 msgid "profile.stats.total_deposited"
 msgstr "Depositado"
 
@@ -2310,15 +2798,30 @@ msgid "profile.verification"
 msgstr "Verificação"
 
 #. js-lingui-explicit-id
+#: src/components/modals/provably-fair-modal.tsx
+msgid "provably-fair-modal.title"
+msgstr "Informação"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/raffle/new-raffle.tsx
+msgid "raffle.placement"
+msgstr "Colocação"
+
+#. js-lingui-explicit-id
 #: src/app/rewards/components/rank-cases.tsx
 msgid "rank_cases.claim"
-msgstr "Reclamar"
+msgstr "Revindicar"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: rank.name
 #: src/app/rewards/components/rank-cases.tsx
 msgid "rank_cases.exclusive"
 msgstr "Caixas {0}"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rank-cases.tsx
+msgid "rank_cases.have.keys"
+msgstr "Chaves"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rank-cases.tsx
@@ -2333,12 +2836,12 @@ msgstr "Retorno"
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rank-cases.tsx
 msgid "rank_cases.title"
-msgstr "Rank das Caixas"
+msgstr "Caixas de Ranque"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rank-cases.tsx
 msgid "rank_cases.to_unlock"
-msgstr "Para Desbloquear"
+msgstr " XP Para Liberar"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rank-cases.tsx
@@ -2368,12 +2871,12 @@ msgstr "Clique no botão abaixo para reclamar as recompensas."
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
 msgid "redeem_code.claimed"
-msgstr "Reclamado"
+msgstr "Reivindicado"
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
 msgid "redeem_code.claiming"
-msgstr "A Reclamar..."
+msgstr "A Reivindicar..."
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
@@ -2388,7 +2891,7 @@ msgstr "Estás atualmente a usar o código"
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
 msgid "redeem_code.referred_by"
-msgstr "Fostes indicado pelo"
+msgstr "Foste indicado pelo "
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview.tsx
@@ -2411,6 +2914,11 @@ msgid "regular.leaderboard.points"
 msgstr "Pontos"
 
 #. js-lingui-explicit-id
+#: src/components/rewards-dropdown.tsx
+msgid "rewards.action.drop.claim"
+msgstr "Revindicar"
+
+#. js-lingui-explicit-id
 #: src/app/rewards/components/rewards-banner.tsx
 msgid "rewards.banner.title"
 msgstr "Recompensas"
@@ -2428,7 +2936,7 @@ msgstr "Disponível em"
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
 msgid "rewards.case.claim"
-msgstr "Reclamar"
+msgstr "Revindicar"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
@@ -2437,13 +2945,48 @@ msgstr "Valor do bônus"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
+msgid "rewards.case.daily"
+msgstr "Diário"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/case-display.tsx
 msgid "rewards.case.inspect"
 msgstr "Inspeccionar"
 
 #. js-lingui-explicit-id
 #: src/components/rewards-dropdown.tsx
+msgid "rewards.case.label.daily"
+msgstr "Caixa Diária"
+
+#. js-lingui-explicit-id
+#: src/components/rewards-dropdown.tsx
+msgid "rewards.case.label.monthly"
+msgstr "Caixa Mensal"
+
+#. js-lingui-explicit-id
+#: src/components/rewards-dropdown.tsx
+msgid "rewards.case.label.weekly"
+msgstr "Caixa Semanal"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/case-display.tsx
+msgid "rewards.case.monthly"
+msgstr "Mensal"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/case-display.tsx
+msgid "rewards.case.weekly"
+msgstr "Semanal"
+
+#. js-lingui-explicit-id
+#: src/components/rewards-dropdown.tsx
 msgid "rewards.drop.claim"
-msgstr "Reclamar"
+msgstr "Revindicar"
+
+#. js-lingui-explicit-id
+#: src/components/rewards-dropdown.tsx
+msgid "rewards.drop.minimumBalance"
+msgstr "Precisa ter pelo menos {MINIMUM_RAKEBACK_BALANCE} na sua conta de rakeback para reclamar este bónus."
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out-banner.tsx
@@ -2459,6 +3002,41 @@ msgstr "Desfrute de Recompensas Premium em "
 #: src/app/rewards/components/logged-out-banner.tsx
 msgid "rewards.loggedOut.tittle.2"
 msgstr "Comece Agora"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.amethyst.case"
+msgstr "Caixa Exclusiva de Amethyst"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.amethyst.previous"
+msgstr "Anteriores Benefícios"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.amethyst.vip"
+msgstr "Benefícios VIP"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.archer.case"
+msgstr "Caixa Exclusiva do Archer"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.archer.rakeback"
+msgstr "15% de Reembolso"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.centurion.case"
+msgstr "Caixa Centurion Exclusivo"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.centurion.rakeback"
+msgstr "15% de Reembolso"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
@@ -2479,6 +3057,46 @@ msgstr "A nossa equipa de especialistas está pronta a qualquer hora, dia ou noi
 #: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.4"
 msgstr "A nossa equipa de especialistas está pronta a qualquer hora, dia ou noite, para fornecer assistência personalizada e garantir que tem tudo o que precisa para uma experiência perfeita."
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.emperor.case"
+msgstr "Caixa do Emperor Exclusivo"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.emperor.previous"
+msgstr "Anteriores Privilégios"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.emperor.vip"
+msgstr "VIP Perks"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.gladiator.case"
+msgstr "Caixa Exclusivo de Gladiator"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.gladiator.rakeback"
+msgstr "15% de Reembolso"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.senator.bonuses"
+msgstr "Bônus Personalizados"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.senator.case"
+msgstr "Caixa Exclusivo do Senator"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.senator.previous"
+msgstr "Anteriores Benefícios"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
@@ -2564,6 +3182,11 @@ msgid "spin.history.previousRolls"
 msgstr "Rodadas Anteriores"
 
 #. js-lingui-explicit-id
+#: src/app/spin/components/bet-list-item.tsx
+msgid "spin.players_count"
+msgstr "Jogadores"
+
+#. js-lingui-explicit-id
 #: src/app/spin/components/header/last-100-skeleton.tsx
 msgid "spin.skeleton.history.last100"
 msgstr "Últimos 100"
@@ -2639,9 +3262,82 @@ msgid "tip.description"
 msgstr "Apoie o total de gorjetas da chuva para aumentar o prêmio para todos!"
 
 #. js-lingui-explicit-id
+#: src/components/modals/tip-modal-confirm.tsx
+msgid "tip.modal.confirmation.back"
+msgstr "Voltar"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-confirm.tsx
+msgid "tip.modal.confirmation.confirm"
+msgstr "Confirmar Dica"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-confirm.tsx
+msgid "tip.modal.confirmation_amount"
+msgstr "Valor da Aposta"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-confirm.tsx
+msgid "tip.modal.confirmation_checkbox"
+msgstr "Eu reconheço os riscos e que as dicas não são reembolsáveis."
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-confirm.tsx
+msgid "tip.modal.confirmation_unknown"
+msgstr "Desconhecido"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-confirm.tsx
+msgid "tip.modal.confirmation_user"
+msgstr "Usuário"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-confirm.tsx
+msgid "tip.modal.confirmation_warning"
+msgstr "\"Você tem {x} moedas. O que deseja fazer?\""
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-input.tsx
+msgid "tip.modal.enter_amount"
+msgstr "Insira o valor da dica"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-input.tsx
+msgid "tip.modal.enter_username"
+msgstr "Introduza o nome de utilizador ou a ID do Steam64"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-input.tsx
+msgid "tip.modal.input_amount"
+msgstr "Valor da Aposta"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-input.tsx
+msgid "tip.modal.send_tip"
+msgstr "Enviar Dica"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal.tsx
+msgid "tip.modal.title"
+msgstr "Enviar Dica"
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-input.tsx
+msgid "tip.modal.to"
+msgstr "Para"
+
+#. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
 msgid "tip.title"
 msgstr "Gorjeta da Chuva"
+
+#. js-lingui-explicit-id
+#: src/app/leaderboard/components/top-three.tsx
+#: src/app/leaderboard/components/top-three.tsx
+#: src/app/leaderboard/components/top-three.tsx
+#: src/app/leaderboard/components/top-three.tsx
+msgid "top.three_points"
+msgstr "Pontos"
 
 #. js-lingui-explicit-id
 #: src/app/tos/tos.tsx
@@ -2683,6 +3379,14 @@ msgstr "Autenticação de Dois Fatores"
 msgid "two.factor.authentication.description"
 msgstr "Aumentar a segurança das suas contas ativando a 2FA"
 
+#: src/constants/games.tsx
+msgid "Case Battles"
+msgstr "Batalhas de Caixas"
+
+#: src/app/affiliates/components/referrals-columns.tsx
+msgid "Status"
+msgstr "Estado"
+
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
 msgid "upgrade.search.items"
@@ -2720,6 +3424,7 @@ msgstr "Saldo do cofre"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
+#: src/components/modals/vault.tsx
 msgid "vault.deposit"
 msgstr "Depósito"
 
@@ -2737,7 +3442,7 @@ msgstr "Bloqueio"
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
 msgid "vault.lockVault"
-msgstr "Caixa Forte"
+msgstr "Cofre"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
@@ -2748,7 +3453,7 @@ msgstr "Bloqueado até"
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
 msgid "vault.myVault"
-msgstr "A minha Caixa Forte."
+msgstr "Cofre"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
@@ -2762,8 +3467,9 @@ msgstr "O seu cofre ficará trancado até que o período de tempo selecionado te
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
+#: src/components/modals/vault.tsx
 msgid "vault.withdraw"
-msgstr "Retirar"
+msgstr "Sacar"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -2774,3 +3480,11 @@ msgstr "Volume Total"
 #: src/app/profile/components/overview-settings.tsx
 msgid "volume.overall.description"
 msgstr "Ajustar o volume geral do site"
+
+#: src/app/affiliates/components/referrals-columns.tsx
+msgid "Wagered"
+msgstr "Apostado"
+
+#: src/features/battles/constants.tsx
+#~ msgid "Jackpot"
+#~ msgstr "Jackpot"

@@ -194,7 +194,7 @@ export function DataTable<TData, TValue>({
                   table.setPageSize(Number(value));
                 }}
               >
-                <SelectTrigger className="h-8 w-[70px]" variant="battleSortBy">
+                <SelectTrigger className="h-8 w-[80px]" variant="battleSortBy">
                   <SelectValue
                     placeholder={paginationState.pageSize}
                     className="text-sm"
