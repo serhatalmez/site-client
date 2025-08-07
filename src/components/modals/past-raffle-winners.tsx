@@ -35,7 +35,7 @@ const PastRaffleWinnersModal = () => {
     >
       <div className="flex w-full flex-col gap-4">
         <span className="text-xs font-medium text-light-3">
-          Check out the latest six winners and its respective placements
+          Check out the previous winners
         </span>
         <div className="flex w-full flex-col gap-1">
           {entries.map((entry, index) => (
@@ -48,9 +48,6 @@ const PastRaffleWinnersModal = () => {
                 <div
                   className={cn(
                     "rounded-full bg-dark-1 p-0.5 px-2 text-[10px] font-semibold text-light-3",
-                    index === 0 && "bg-yellow-4 text-yellow-2",
-                    index === 1 && "bg-light-5 text-light-2",
-                    index === 2 && "bg-[#5B3A1E] text-[#FF8433]",
                   )}
                 >
                   {index + 1}
@@ -66,7 +63,7 @@ const PastRaffleWinnersModal = () => {
                 <div className="flex items-center gap-2">
                   <Coin className="size-[18px] text-light-2" />
                   <span className="text-xs font-medium text-light-3">
-                    {commafy(prize)}
+                    {commafy(prize / entries.length)}
                   </span>
                 </div>
               </div>

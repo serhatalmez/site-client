@@ -73,17 +73,8 @@ export const CreatorLeaderboard = () => {
     }
   }, [initialData]);
 
-  // const totalValue = useMemo(() => {
-  //   return perticipants.reduce(
-  //     (acc, item) => acc + parseInt(item.totalAmount.toString()),
-  //     0,
-  //   );
-  // }, [perticipants]);
-
   useEffect(() => {
     if (currentTab === "creator") {
-      // change total prize to prizeDistribution added
-
       const endDate = creatorData?.data?.end;
       useLeaderboardStore.setState({ leaderboardEndDate: endDate });
     } else if (currentTab === "general") {
@@ -93,7 +84,6 @@ export const CreatorLeaderboard = () => {
         });
       }
     } else if (currentTab === "ownCreatorLeaderboard") {
-
       const endDate = ownCreatorLeaderboard?.data?.end;
       useLeaderboardStore.setState({ leaderboardEndDate: endDate });
     }

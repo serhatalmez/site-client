@@ -43,7 +43,7 @@ const PastRaffle = () => {
           <span className="font-semibold text-light-2">Previous Winners</span>
         </div>
         <span className="text-xs font-medium text-light-3">
-          Check out the latest six winners and its respective placements
+          Check out the previous winners
         </span>
       </div>
       <div className="grid grid-cols-6 gap-3 max-md:grid-cols-2">
@@ -52,7 +52,7 @@ const PastRaffle = () => {
             key={index}
             user={entry.user}
             onClick={handleCardClick}
-            prize={prize}
+            prize={prize / entries.length}
             points={entry.tickets}
           />
         ))}
