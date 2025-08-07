@@ -19,6 +19,19 @@ function DetailOverlay({
   const mainName = nameMatch?.[1] ?? itemData.name;
   const grade = nameMatch?.[2] ?? null;
 
+  const stickersWithAmounts = itemData.additionalData?.stickers?.reduce(
+    (acc, sticker) => {
+      const existingSticker = acc.find((s) => s.name === sticker.name);
+      if (existingSticker) {
+        existingSticker.amount += 1;
+      } else {
+        acc.push({ ...sticker, amount: 1 });
+      }
+      return acc;
+    },
+    [] as { name: string; imageUrl: string; amount: number }[],
+  );
+
   return (
     <div
       className={cn(
@@ -38,6 +51,16 @@ function DetailOverlay({
         >
           {mainName}
         </div>
+
+        {stickersWithAmounts && (
+          <>
+            {stickersWithAmounts.map((sticker, index) => (
+              <p key={index} className="text-[10px] leading-tight text-light-3">
+                {sticker.name} (x{sticker.amount})
+              </p>
+            ))}
+          </>
+        )}
       </div>
 
       {itemData.caseUrl && itemData.caseName && (

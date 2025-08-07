@@ -35,6 +35,7 @@ const Header = () => {
 
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
+  const twoFactorVerifyModal = useModal(EModalType.VERIFY_TWO_FACTOR);
 
   // const kycModal = useModal(EModalType.KYC);
 
@@ -75,6 +76,10 @@ const Header = () => {
   useEffect(() => {
     if (getMeQuery.data) {
       const me = getMeQuery.data.data;
+
+      if (me?.ask2FA) {
+        twoFactorVerifyModal.openModal();
+      }
 
       useAppStore.setState({ me });
     }
