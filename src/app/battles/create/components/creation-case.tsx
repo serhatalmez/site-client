@@ -3,11 +3,11 @@
 
 import { Trans } from "@lingui/react/macro";
 import { Minus, Plus } from "lucide-react";
-import Image from "next/image";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
 import { CASE_TAGS } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
@@ -111,24 +111,13 @@ const CreationCase = ({
           </div>
         )}
 
-        <div
-          onContextMenu={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-          }}
-          className="relative flex size-full items-center justify-center py-6 "
-        >
-          <Image
-            className="z-1 relative scale-110"
-            src={content.imageUrl}
-            alt={content.name}
-            width={302}
-            height={170}
-            draggable={false}
-            unoptimized
-            loading="eager"
-          />
-        </div>
+        <Imgproxy
+          id={`case-${content.id}`}
+          src={content.imageUrl}
+          alt={content.name}
+          className="z-1 relative scale-110"
+          pictureClassName="py-6"
+        />
         <div
           className={twMerge(
             "flex flex-col w-full items-center justify-center px-3 gap-4",

@@ -607,7 +607,7 @@ export default function BattleClient() {
       {/* drops */}
       <div
         className={cn(
-          "grid md:gap-3 w-full  gap-1 overflow-y-auto max-h-[450px]",
+          "grid md:gap-3 w-full  gap-1 overflow-y-auto max-h-[470px]",
           DROP_COLUMNS[battle.userMode],
         )}
       >
