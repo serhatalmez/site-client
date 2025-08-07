@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import React, { useMemo } from "react";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -100,16 +99,11 @@ const RoundsIndicator = ({
     <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-5 px-2 font-medium">
       <Rounds className="size-3.5 text-light-2" />
       {battle.state === BattleStates.PREPARING && (
-        <div className="text-xs text-white">
-          {casesTotal} <Trans id="battle.cases.rounds">Rounds</Trans>
-        </div>
+        <div className="text-xs text-white">{casesTotal} Rounds</div>
       )}
 
       {battle.state === BattleStates.FINISHED && (
-        <div className="text-xs text-white">
-          {" "}
-          <Trans id="battle.cases.finished">Finished</Trans>
-        </div>
+        <div className="text-xs text-white">Finished</div>
       )}
 
       {battle.state === BattleStates.PLAYING && (
@@ -118,10 +112,7 @@ const RoundsIndicator = ({
         </div>
       )}
       {battle.state === BattleStates.COUNTDOWN && (
-        <div className="text-xs text-white">
-          {" "}
-          {<Trans id="battle.cases.starting">Starting</Trans>}
-        </div>
+        <div className="text-xs text-white">Starting</div>
       )}
     </div>
   );

@@ -9,7 +9,7 @@ const NavbarGames = () => {
     <div className="flex w-full flex-col items-center gap-6 p-6">
       <div className="flex w-full items-center gap-2">
         <NavbarGamesIcon className="size-5 text-light-2" />
-        <div className="font-semibold text-white"> Games</div>
+        <div className="font-semibold text-white">Games</div>
       </div>
       <div className="flex w-full flex-col items-start justify-center gap-1">
         {games.map((game, index) => (

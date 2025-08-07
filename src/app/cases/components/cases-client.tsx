@@ -1,7 +1,5 @@
 "use client";
 
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -42,7 +40,7 @@ const applySortOption = (
 const CasesClient = () => {
   const [filter, setFilter] = useState({
     searchTerm: "",
-    priceRange: t`All`,
+    priceRange: "All",
     selectedTag: "ALL_TAGS",
     sortOption: "0", // Default to lowest price
   });
@@ -114,12 +112,10 @@ const CasesClient = () => {
             <div className="flex size-full items-center justify-center py-4">
               <div className="flex flex-col items-center gap-3">
                 <div className="text-xl font-semibold text-light-2">
-                  <Trans id="cases.no_cases_found">No cases found</Trans>
+                  No cases found
                 </div>
                 <div className="font-medium text-light-3">
-                  <Trans id="cases.try_adjusting_filters">
-                    Try adjusting your filters
-                  </Trans>
+                  Try adjusting your filters
                 </div>
               </div>
             </div>

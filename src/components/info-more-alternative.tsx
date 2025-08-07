@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import React, { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils"; // Make sure this import is correct for your project
@@ -144,11 +143,7 @@ const CSGoldDescAlt = () => {
 
         <div className="relative z-10 flex justify-center px-6">
           <Button onClick={() => setExpanded(!expanded)} variant={"ghost"}>
-            {expanded ? (
-              <Trans id="info_more.alt.show_less">Show Less</Trans>
-            ) : (
-              <Trans id="info_more.alt.show_more">Show More</Trans>
-            )}
+            {expanded ? "Show Less" : "Show More"}
           </Button>
         </div>
       </div>

@@ -119,14 +119,14 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
     <div
       className={twMerge(
         "flex flex-col gap-6 p-6 border-l-2 w-full bg-dark-3 rounded transition-colors duration-200 ease-out",
-        BorderColorsForTitleType[itemType],
+        BorderColorsForTitleType[itemTitle],
         !shouldHighlight && "border-transparent",
         !isSelectable && "opacity-50 cursor-not-allowed",
       )}
       style={
         shouldHighlight && isSelectable
           ? {
-              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemType]} 0%, #181A22 50%)`,
+              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemTitle]} 0%, #181A22 50%)`,
             }
           : {}
       }

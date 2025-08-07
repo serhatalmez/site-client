@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React from "react";
 
@@ -29,9 +28,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   rakeCases,
 }) => {
   const titles = {
-    daily: <Trans id="rewards.case.daily">Daily</Trans>,
-    weekly: <Trans id="rewards.case.weekly">Weekly</Trans>,
-    monthly: <Trans id="rewards.case.monthly">Monthly</Trans>,
+    daily: "Daily",
+    weekly: "Weekly",
+    monthly: "Monthly",
   };
 
   const formatTimeRemaining = (timerValue: string): string => {
@@ -96,6 +95,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                 <h2 className="text-lg font-semibold text-white">
                   {titles[type]}
                 </h2>
+                <Icons.InfoFilled className="size-4 text-light-2/60" />
               </div>
 
               <div className="flex w-full max-w-[240px] flex-col gap-2">
@@ -109,7 +109,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                     }
                     className="flex-1"
                   >
-                    <Trans id="rewards.case.claim">Claim</Trans>
+                    Claim
                   </Button>
 
                   <Button
@@ -118,13 +118,13 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                     onClick={() => handleInspectRakeCase(type)}
                     className="z-30 flex-1"
                   >
-                    <Trans id="rewards.case.inspect">Inspect</Trans>
+                    Inspect
                   </Button>
                 </div>
 
                 <div className="flex h-9 w-full items-center justify-center gap-2 rounded bg-[#13141B] px-4">
                   <span className="hidden text-xs font-semibold text-light-3 sm:inline">
-                    <Trans id="rewards.case.claimValue">Claim value</Trans>
+                    Claim value
                   </span>
                   <span className="text-xs font-semibold text-light-2">|</span>
                   <Icons.Coin className="size-4 text-yellow-500" />
@@ -141,7 +141,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
               <div className="absolute left-0 top-0 z-20 flex size-full items-center justify-center rounded-lg bg-dark-2/90">
                 <div className="text-center">
                   <p className="mb-1 text-lg font-bold text-white">
-                    <Trans id="rewards.case.availableIn">Available in</Trans>
+                    Available in
                   </p>
                   <p className="text-2xl font-bold text-yellow-500">
                     {rakeCase?.timer

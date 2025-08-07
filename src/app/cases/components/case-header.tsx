@@ -1,7 +1,5 @@
 "use client";
 
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { Search } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
@@ -32,20 +30,20 @@ interface CasesHeaderProps {
 
 const SORT_OPTIONS = [
   {
-    label: <Trans id="cases.header.sort_price_asc">Lowest Price</Trans>,
+    label: "Lowest Price",
     icon: <LowestPrice className="size-4" />,
   },
   {
-    label: <Trans id="cases.header.sort_price_desc">Highest Price</Trans>,
+    label: "Highest Price",
     icon: <HighestPrice className="size-4" />,
   },
   {
-    label: <Trans id="cases.header.sort_newest">Newest</Trans>,
+    label: "Newest",
     icon: <Newest className="size-4" />,
     disabled: true,
   },
   {
-    label: <Trans id="cases.header.sort_most_popular">Most Popular</Trans>,
+    label: "Most Popular",
     icon: <MostPopular className="size-4" />,
     disabled: true,
   },
@@ -53,7 +51,7 @@ const SORT_OPTIONS = [
 
 // Constants
 const PRICE_RANGES = [
-  t`All`,
+  "All",
   "500.00+",
   "250.00 - 500.00",
   "100.00 - 250.00",
@@ -84,15 +82,13 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
 
     return () => clearTimeout(delayDebounce);
   }, [searchTerm, filter, setFilter]);
-  const placeHolderText = (
-    <Trans id="case.search.placeholder">Search for cases...</Trans>
-  );
+
   return (
     <div className="flex w-full flex-col items-center gap-2 lg:flex-row">
       <div className="relative w-full">
         <Input
           type="text"
-          placeholder={placeHolderText}
+          placeholder="Search Cases"
           onChange={(e) => handleSearchChange(e.target.value)}
           className="h-10 pl-9"
           icon={<Search className="size-4 text-light-4" />}
@@ -112,10 +108,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
               className="h-10 truncate shadow-none"
               variant="battleSortBy"
             >
-              <SelectValue
-                placeholder={<Trans id="any.price">All</Trans>}
-                className="truncate"
-              />
+              <SelectValue placeholder="All" className="truncate" />
             </SelectTrigger>
             <SelectContent>
               {PRICE_RANGES.map((range) => (
@@ -136,12 +129,12 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
               className="h-10 shadow-none"
               variant="battleSortBy"
             >
-              <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
+              <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
               {SORT_OPTIONS.map((option, index) => (
                 <SelectItem
-                  key={index}
+                  key={option.label}
                   value={index.toString()}
                   icon={option.icon}
                   disabled={option.disabled}
@@ -164,9 +157,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             size="sm"
             className="h-10 shadow-none md:w-1/3"
           >
-            <SelectValue
-              placeholder={<Trans id="case.header.any.risk">Any Risk</Trans>}
-            />
+            <SelectValue placeholder="Any Risk" />
           </SelectTrigger>
           <SelectContent>
             {Object.entries(TAG_OPTIONS).map(([key, tag]) => (

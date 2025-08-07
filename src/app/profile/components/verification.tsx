@@ -1,11 +1,12 @@
 /* eslint-disable unused-imports/no-unused-imports */
 "use client";
-import { Trans } from "@lingui/react/macro";
 import SumsubWebSdk from "@sumsub/websdk-react";
 import { useQuery } from "@tanstack/react-query";
+import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { EModalType } from "@/features/modal/types";
 import {
   EKYCLevel,
   EKYCStatus,
@@ -96,44 +97,28 @@ const Verification: React.FC = () => {
   const benefits = [
     {
       icon: <Rewards className="size-8 text-yellow-2" />,
-      title: <Trans id="profile.kyc.unlockRain">Unlock Rain</Trans>,
-      description: (
-        <Trans id="profile.kyc.joinRain">
-          Join the rain and win free coins.
-        </Trans>
-      ),
+      title: "Unlock Rain",
+      description: "Join the rain and win free coins.",
     },
     {
       icon: <TicketYellow className="size-8 text-yellow-2" />,
-      title: (
-        <Trans id="profile.kyc.freeRaffleTickets">Free raffle tickets</Trans>
-      ),
-      description: (
-        <Trans id="profile.kyc.freeRaffleTicketsDescription">
-          Win free raffle tickets. See raffle page for details.
-        </Trans>
-      ),
+      title: "Free raffle tickets",
+      description: "Win free raffle tickets. See raffle page for details.",
     },
     {
       icon: <CoinsDollar className="size-8 text-yellow-2" />,
-      title: <Trans id="profile.kyc.vipRewards">VIP Rewards</Trans>,
-      description: (
-        <Trans id="profile.kyc.vipRewardsDescription">
-          Tip other users and get tipped.
-        </Trans>
-      ),
+      title: "VIP Rewards",
+      description: "Tip other users and get tipped.",
     },
   ];
 
   return (
     <div className="flex flex-col gap-6 rounded-lg bg-dark-2 p-6">
       <div className="flex w-full items-center justify-between">
-        <span className="text-sm font-semibold text-light-3">
-          <Trans id="profile.verification">Verification</Trans>
-        </span>
+        <span className="text-sm font-semibold text-light-3">Verification</span>
         <div className="flex items-center gap-3">
           <span className="text-[10px] font-semibold text-light-4 lg:text-xs">
-            <Trans id="profile.kyc.status">Status:</Trans>
+            Status:
           </span>
           <div
             className={cn(
@@ -145,15 +130,14 @@ const Verification: React.FC = () => {
               <>
                 <Safety className="size-3 text-green-1" />
                 <span className="text-sm font-semibold text-green-1">
-                  {formatLevel(level)}{" "}
-                  <Trans id="profile.kyc.verified">Verified</Trans>
+                  {formatLevel(level)} Verified
                 </span>
               </>
             ) : (
               <>
                 <Warning className="size-3 text-yellow-3" />
                 <span className="text-sm font-semibold text-yellow-3">
-                  <Trans id="profile.kyc.unverified">Unverified</Trans>
+                  Unverified
                 </span>
               </>
             )}
@@ -161,9 +145,9 @@ const Verification: React.FC = () => {
         </div>
       </div>
       <div className="flex w-full gap-6 max-md:flex-col max-md:gap-2">
-        {benefits.map((item, index) => (
+        {benefits.map((item) => (
           <div
-            key={index}
+            key={item.title}
             className="flex size-full items-center gap-6 rounded-xl border-2 border-dashed border-dark-1 bg-dark-3 p-6"
           >
             <span className="size-8">{item.icon}</span>
@@ -185,12 +169,10 @@ const Verification: React.FC = () => {
         </div>
         <div className="flex items-end justify-between max-md:flex-col max-md:gap-4">
           <span className="w-2/3 text-[10px] font-semibold leading-6 text-light-4 max-md:w-full">
-            <Trans id="profile.kyc.verificationChecks">
-              All verification checks and documents are stored and analysed by
-              our verification partner, Sumsub.com. In some, rare cases of
-              troubleshooting, an employee from CSGold will manually check them.
-              CSGold or Sumsub.com will never sell your data.
-            </Trans>
+            All verification checks and documents are stored and analysed by our
+            verification partner, Sumsub.com. In some, rare cases of
+            troubleshooting, an employee from CSGold will manually check them.
+            CSGold or Sumsub.com will never sell your data.
           </span>
           <Button
             variant="green"
@@ -200,7 +182,7 @@ const Verification: React.FC = () => {
             }}
             disabled={loading}
           >
-            <Trans id="profile.kyc.start">Start</Trans>
+            Start
           </Button>
         </div>
         {isStarted && sumsubToken && (

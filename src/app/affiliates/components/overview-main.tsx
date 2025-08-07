@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
@@ -56,12 +55,10 @@ export default function OverviewMain({
             </div>
             <div className="flex flex-col gap-2">
               <div className="text-sm font-semibold text-white">
-                <Trans id="affiliate.banners.title">Affiliate Banners</Trans>
+                Affiliate Banners
               </div>
               <div className="text-sm text-light-3">
-                <Trans id="affiliate.banners.description">
-                  Reach bigger audiences with customised CSGOLD graphics.
-                </Trans>
+                Reach bigger audiences with customised CSGOLD graphics.
               </div>
             </div>
           </div>
@@ -72,13 +69,11 @@ export default function OverviewMain({
               className="h-10 w-full font-semibold md:w-auto"
               onClick={handleCreateBranding}
             >
-              <Trans id="affiliate.banners.create">Create</Trans>
+              Create
             </Button>
             {!affiliate.code && (
               <div className="pointer-events-none absolute inset-x-0 bottom-full mb-2 w-full rounded bg-gray-700 px-2 py-1 text-center text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-                <Trans id="affiliate.banners.set_code">
-                  Please set affiliate code
-                </Trans>
+                Please set affiliate code
               </div>
             )}
           </div>

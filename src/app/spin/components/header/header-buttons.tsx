@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { Volume2, VolumeOff } from "lucide-react";
 import { useState } from "react";
 
@@ -62,11 +61,7 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
             <VolumeOff className="size-4 text-light-2" onClick={handleUnmute} />
           )}
           <div className="text-sm font-semibold text-light-2">
-            {soundOn ? (
-              <Trans id="spin.header.button.soundOn">Sound On</Trans>
-            ) : (
-              <Trans id="spin.header.button.soundOff">Sound Off</Trans>
-            )}
+            {soundOn ? "Sound On" : "Sound Off"}
           </div>
         </div>
       </div>
@@ -77,9 +72,7 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
         onClick={handleOpenModal}
       >
         <Info className="size-5 text-light-2" />
-        <div className="text-sm font-semibold text-light-2">
-          <Trans id="spin.header.button.fairness">Fairness</Trans>
-        </div>
+        <div className="text-sm font-semibold text-light-2">Fairness</div>
       </div>
     </div>
   );

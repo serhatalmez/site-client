@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -198,7 +197,7 @@ export function AppChat() {
             <span className="flex items-center gap-2">
               <div className="relative size-1.5 rounded-full bg-green-1" />
               <span className="flex items-center gap-2 text-center text-sm font-medium text-light-3">
-                <Trans id="chat.players_count">Online: </Trans>
+                Online:
                 <span className="font-semibold text-white">{onlines.chat}</span>
               </span>
             </span>

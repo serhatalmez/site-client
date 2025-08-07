@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -161,7 +160,7 @@ const Vault = () => {
       className="absolute flex size-full md:top-24 md:!max-w-[25rem]"
       isOpen={isOpen}
       onClose={closeModal}
-      title={<Trans id="vault.myVault">My Vault</Trans>}
+      title="My Vault"
       layoutClassName="md:!justify-center"
     >
       <div className="flex size-full flex-col">
@@ -170,16 +169,13 @@ const Vault = () => {
           onTabChange={setCurrentIndex}
           tabs={[
             {
-              name: <Trans id="vault.deposit">Deposit</Trans>,
+              name: "Deposit",
               icon: <Deposit />,
               content: (
                 <div className="flex w-full flex-col gap-6">
                   <div className="flex w-full flex-col gap-3">
                     <div className="flex w-full flex-col gap-1">
-                      <Label>
-                        {" "}
-                        <Trans id="vault.accountBalance">Account balance</Trans>
-                      </Label>
+                      <Label>Account balance</Label>
                       <div className="flex items-center gap-1">
                         <Coin className="size-6" />
                         <span className="text-xl font-semibold text-white">
@@ -190,9 +186,7 @@ const Vault = () => {
                   </div>
 
                   <div className="flex flex-col gap-3">
-                    <Label>
-                      <Trans id="vault.depositAmount">Deposit Amount</Trans>
-                    </Label>
+                    <Label>Deposit Amount</Label>
 
                     <div className="flex flex-row gap-3">
                       <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
@@ -219,15 +213,13 @@ const Vault = () => {
                           Number(amount) > balance
                         }
                       >
-                        <Trans id="vault.deposit">Deposit</Trans>
+                        Deposit
                       </Button>
                     </div>
                   </div>
 
                   <div>
-                    <Label>
-                      <Trans id="vault.lockVault">Lock Vault</Trans>
-                    </Label>
+                    <Label>Lock Vault</Label>
 
                     <div className="mt-2 flex flex-row gap-3">
                       <div className="flex w-full gap-3">
@@ -267,26 +259,20 @@ const Vault = () => {
                         }
                         className="h-10 min-w-24"
                       >
-                        <Lock /> <Trans id="vault.lock">Lock</Trans>
+                        <Lock /> Lock
                       </Button>
                     </div>
                     {isLocked() && (
                       <span className="mt-3 flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
-                        <Lock className="size-3 text-red-500" />{" "}
-                        <Trans id="vault.lockedUntil">Locked until</Trans>{" "}
+                        <Lock className="size-3 text-red-500" /> Locked until{" "}
                         {new Date(lockUntil).toLocaleString()}
                       </span>
                     )}
                     <div className="mt-6 flex flex-col gap-1.5">
-                      <Label>
-                        <Trans id="vault.note">Note</Trans>
-                      </Label>
+                      <Label>Note</Label>
                       <p className="text-xs text-foreground">
-                        <Trans id="vault.noteDescription">
-                          Your vault will be locked until the selected time
-                          period ends. You won&apos;t be able to withdraw your
-                          funds.
-                        </Trans>
+                        Your vault will be locked until the selected time period
+                        ends. You won&apos;t be able to withdraw your funds.
                       </p>
                     </div>
                   </div>
@@ -294,15 +280,13 @@ const Vault = () => {
               ),
             },
             {
-              name: <Trans id="vault.withdraw">Withdraw</Trans>,
+              name: "Withdraw",
               icon: <Withdraw />,
               content: (
                 <div className="flex w-full flex-col gap-6 pb-1">
                   <div className="flex w-full flex-col gap-3">
                     <div className="flex w-full flex-col gap-1">
-                      <Label>
-                        <Trans id="vault.balance">Vault balance</Trans>
-                      </Label>
+                      <Label>Vault balance</Label>
                       <div className="flex items-center gap-1">
                         <Coin className="size-6" />
                         <span className="text-xl font-semibold text-white">
@@ -312,9 +296,7 @@ const Vault = () => {
                     </div>
                   </div>
                   <div className="flex flex-col gap-3">
-                    <Label>
-                      <Trans id="vault.depositAmount">Deposit Amount</Trans>
-                    </Label>
+                    <Label>Deposit Amount</Label>
 
                     <div className="flex flex-row gap-3">
                       <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
@@ -342,13 +324,12 @@ const Vault = () => {
                           isLocked()
                         }
                       >
-                        <Trans id="vault.withdraw">Withdraw</Trans>
+                        Withdraw
                       </Button>
                     </div>
                     {isLocked() && (
                       <span className="flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
-                        <Lock className="size-3 text-red-500" />{" "}
-                        <Trans id="vault.lockedUntil">Locked until</Trans>{" "}
+                        <Lock className="size-3 text-red-500" /> Locked until{" "}
                         {new Date(lockUntil).toLocaleString()}
                       </span>
                     )}

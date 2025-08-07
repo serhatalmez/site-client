@@ -44,6 +44,7 @@ enum EModalType {
   "RULES_MODAL" = "RULES_MODAL",
   "RAIN_TIP" = "RAIN_TIP",
   "SSO_MODAL" = "SSO_MODAL",
+  "PAST_RAFFLE_WINNERS" = "PAST_RAFFLE_WINNERS",
 }
 
 type IModalData = {

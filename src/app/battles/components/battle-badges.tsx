@@ -1,5 +1,3 @@
-import { Trans } from "@lingui/react/macro";
-
 import {
   Tooltip,
   TooltipContent,
@@ -34,10 +32,7 @@ const BattleBadges = ({
                 <Bolt className="size-3.5 fill-yellow-2 text-yellow-2" />
               </div>
             </TooltipTrigger>
-            <TooltipContent>
-              {" "}
-              <Trans id="battle.badge.fastSpin">Fast Spin</Trans>
-            </TooltipContent>
+            <TooltipContent>Fast Spin</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       )}
@@ -50,9 +45,7 @@ const BattleBadges = ({
                 <TierLocked className="size-3.5 text-red-1" />
               </div>
             </TooltipTrigger>
-            <TooltipContent>
-              <Trans id="battle.badge.private">Private Battle</Trans>
-            </TooltipContent>
+            <TooltipContent>Private Battle</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       )}
@@ -64,9 +57,7 @@ const BattleBadges = ({
                 <BattleCursed className="size-3.5 text-purple-2" />
               </div>
             </TooltipTrigger>
-            <TooltipContent>
-              <Trans id="battle.badge.cursed">Cursed Mode</Trans>
-            </TooltipContent>
+            <TooltipContent>Cursed Mode</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       )}
@@ -78,9 +69,7 @@ const BattleBadges = ({
                 <Warning className="size-3.5 text-yellow-2" />
               </div>
             </TooltipTrigger>
-            <TooltipContent>
-              <Trans id="battle.badge.terminal">Terminal Mode</Trans>
-            </TooltipContent>
+            <TooltipContent>Terminal Mode</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       )}
@@ -92,9 +81,7 @@ const BattleBadges = ({
                 <Clover className="size-3.5 text-green-1" />
               </div>
             </TooltipTrigger>
-            <TooltipContent>
-              <Trans id="battle.badge.jackpot">Jackpot Mode</Trans>
-            </TooltipContent>
+            <TooltipContent>Jackpot Mode</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       )}
@@ -106,9 +93,7 @@ const BattleBadges = ({
                 <Logo className="size-3.5 text-yellow-2" />
               </div>
             </TooltipTrigger>
-            <TooltipContent>
-              <Trans id="battle.badge.goldenSpin">Gold Spin</Trans>
-            </TooltipContent>
+            <TooltipContent>Gold Spin</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       )}
@@ -139,33 +124,23 @@ const BattleBadges = ({
               </div>
             </TooltipTrigger>
             <TooltipContent>
-              {battle.isFunded ? (
-                <Trans id="battle.badge.sponsored">
-                  Sponsored Mode, some user paid
-                </Trans>
-              ) : (
-                <Trans id="battle.badge.discount">
-                  Discount Mode, you will receive
-                </Trans>
-              )}
+              {battle.isFunded
+                ? "Sponsored Mode, some user paid"
+                : "Discount Mode, you will receive"}{" "}
               {battle.isFunded ? (
                 <>
                   {battle.percentPaid < 1
-                    ? ` ${(battle.percentPaid * 100).toFixed(0)}%`
+                    ? `${(battle.percentPaid * 100).toFixed(0)}%`
                     : ""}
                 </>
               ) : (
                 <>
                   {battle.percentPaid < 1
-                    ? ` ${(battle.percentPaid * 100).toFixed(0)}%`
+                    ? `${(battle.percentPaid * 100).toFixed(0)}%`
                     : ""}
                 </>
               )}{" "}
-              {battle.isFunded ? (
-                <Trans id="battle.badge.battleCost">of the battle cost.</Trans>
-              ) : (
-                <Trans id="battle.badge.prize">of the prize.</Trans>
-              )}
+              {battle.isFunded ? " of the battle cost." : " of the prize."}
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>

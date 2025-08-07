@@ -18,8 +18,7 @@ type ImgproxyProps = {
 
 // The address of your imgproxy server
 const imgproxyEndpoint =
-  process.env.NEXT_PUBLIC_IMGPROXY_ENDPOINT ||
-  "https://dv58yh1dcgwcc.cloudfront.net";
+  process.env.NEXT_PUBLIC_IMGPROXY_ENDPOINT || "https://imgproxy.csgold.gg";
 
 // This will not work for assets you using locally and not exist on main domain,
 // if you want to use imgproxy for local development, you need to set up a local imgproxy server.

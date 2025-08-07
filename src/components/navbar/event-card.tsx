@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -10,8 +9,8 @@ import { cn } from "@/lib/utils";
 import { calculateTimeLeft } from "@/utils/time-formatter";
 
 interface EventCardProps {
-  title: string | React.ReactNode;
-  description: string | React.ReactNode;
+  title: string;
+  description: string;
   endDate: string;
   icon: string;
   route: string;
@@ -97,7 +96,7 @@ const EventCard = (eventData: EventCardProps) => {
             size={"sm"}
             className="h-[32px] w-full"
           >
-            <Trans id="navbar.view_event">View Event</Trans>
+            View Event
           </Button>
         </div>
 
@@ -111,7 +110,7 @@ const EventCard = (eventData: EventCardProps) => {
         <div className="absolute bottom-[-50px] right-[-30px] scale-[.55]">
           <Image
             src={icon}
-            alt={"Event Icon"}
+            alt={title}
             width={130}
             height={130}
             className="object-cover"

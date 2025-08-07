@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
@@ -82,7 +81,7 @@ const NotificationDropDown = ({
         <div className="flex w-full justify-between">
           <div className="flex items-center gap-2 font-semibold text-white">
             <Notification className="text-light-3" />
-            <Trans id="navbar.notifications">Notifications</Trans>
+            Notifications
           </div>
         </div>
         <div
@@ -103,14 +102,10 @@ const NotificationDropDown = ({
               <Ghost className="size-8 text-light-4" />
               <div className="flex w-full flex-col items-center gap-3">
                 <span className="text-sm font-semibold text-light-1">
-                  <Trans id="notification.no_notifications_yet">
-                    No Notifications Yet
-                  </Trans>
+                  No Notifications Yet
                 </span>
                 <span className="text-sm font-medium text-light-4">
-                  <Trans id="notification.site_activity_visible_here">
-                    Your site activity will be visible here
-                  </Trans>
+                  Your site activity will be visible here
                 </span>
               </div>
             </div>

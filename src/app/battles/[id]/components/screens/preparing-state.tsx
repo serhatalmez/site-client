@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
@@ -107,7 +106,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
                 className="!font-medium"
                 onClick={handleCancelBattle}
               >
-                <Trans id="battles.cancel.battle">Cancel Battle</Trans>
+                Cancel Battle
               </Button>
             )}
 
@@ -135,8 +134,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
                 playerCount !== slots
               )) && (
               <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
-                <Checkbox className="size-4" />{" "}
-                <Trans id="battles.ready">Ready</Trans>
+                <Checkbox className="size-4" /> Ready
               </div>
             )}
 
@@ -148,7 +146,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
                 size="hug-sm"
               >
                 <Bot className="size-[18px]" />
-                <Trans id="battles.preparing.fill.bots">Fill Bots</Trans>
+                Fill Bots
               </Button>
             )}
           </div>
@@ -156,7 +154,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           <div className="flex flex-col items-center justify-center gap-3 md:gap-6">
             <Loader2 className=" size-10 animate-spin text-yellow-2 md:size-[72px]" />
             <div className="text-center text-xs font-medium text-light-3 md:text-base">
-              <Trans id="battles.awaiting.player">Awaiting player</Trans>
+              Awaiting player
             </div>
             <Button
               onClick={handleJoinBattle}
@@ -166,11 +164,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               loading={loading}
             >
               <span className={cn(loading && "hidden")}>
-                {isSelf ? (
-                  <Trans id="battles.fill.bots">Fill Bot</Trans>
-                ) : (
-                  <Trans id="battles.join">Join</Trans>
-                )}
+                {isSelf ? "Fill Bot" : "Join"}
               </span>
             </Button>
 

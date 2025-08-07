@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -12,6 +11,7 @@ import { useAppStore } from "@/features/app/store";
 import {
   getCreatorLeaderboard,
   getLeaderboard,
+  getOwnCreatorLeaderboard,
 } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import Coin from "@/icons/coin.svg";
@@ -25,6 +25,8 @@ export const CreatorLeaderboard = () => {
   const [perticipants, setPerticipants] = useState<IParticipant[]>([]);
   const [haveUsedCode, setHaveUsedCode] = useState(false);
   const [currentTab, setCurrentTab] = useState("general");
+  const [prizeDistribution, setPrizeDistribution] = useState<number[]>([]);
+  const [creatorName, setCreatorName] = useState("");
 
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -41,10 +43,17 @@ export const CreatorLeaderboard = () => {
     queryFn: getCreatorLeaderboard,
   });
 
+  const { data: ownCreatorLeaderboard } = useQuery({
+    queryKey: ["ownCreatorLeaderboard"],
+    queryFn: getOwnCreatorLeaderboard,
+  });
+
   useEffect(() => {
     if (usedCodeData?.data && creatorData?.data) {
       setHaveUsedCode(true);
       setPerticipants(creatorData.data.users);
+      setPrizeDistribution(creatorData.data.prizeDistribution);
+      setCreatorName(creatorData.data.affiliate.username);
     }
   }, [usedCodeData, creatorData]);
 
@@ -64,14 +73,23 @@ export const CreatorLeaderboard = () => {
     }
   }, [initialData]);
 
-  // const totalValue = useMemo(() => {
-  //   return perticipants.reduce(
-  //     (acc, item) => acc + parseInt(item.totalAmount.toString()),
-  //     0,
-  //   );
-  // }, [perticipants]);
+  useEffect(() => {
+    if (currentTab === "creator") {
+      const endDate = creatorData?.data?.end;
+      useLeaderboardStore.setState({ leaderboardEndDate: endDate });
+    } else if (currentTab === "general") {
+      if (initialData && initialData.data) {
+        useLeaderboardStore.setState({
+          leaderboardEndDate: initialData?.data.endDate,
+        });
+      }
+    } else if (currentTab === "ownCreatorLeaderboard") {
+      const endDate = ownCreatorLeaderboard?.data?.end;
+      useLeaderboardStore.setState({ leaderboardEndDate: endDate });
+    }
+  }, [currentTab]);
 
-  const { leaderboardEndDate, prizeDistribution } = useLeaderboardStore(
+  const { leaderboardEndDate } = useLeaderboardStore(
     useShallow((state) => ({
       leaderboardEndDate: state.leaderboardEndDate,
       prizeDistribution: state.prizeDistribution,
@@ -79,40 +97,58 @@ export const CreatorLeaderboard = () => {
   );
 
   const switchTab = (index: number) => {
-    setCurrentTab(index === 1 ? "creator" : "general");
+    setCurrentTab(
+      index === 0
+        ? "general"
+        : index === 1
+          ? "creator"
+          : "ownCreatorLeaderboard",
+    );
   };
 
   return (
     <div className="mt-16 flex w-full flex-col gap-4">
       <div className="flex w-full items-center justify-between gap-4 max-md:flex-wrap">
-        <div className="[&_div]justify-between flex gap-2 [&_div]:flex-nowrap">
+        <div className="[&_div]justify-between flex gap-2 max-md:w-full [&_div]:flex-nowrap">
           <Tabs
             tabs={[
               {
-                name: <Trans id="landing_leaderboard">Leaderboard</Trans>,
+                name: "Leaderboard",
                 icon: <Leaderboard />,
                 content: null,
               },
               ...(me && haveUsedCode
                 ? [
                     {
-                      name: <Trans id="landing_creator_lb">Creator LB</Trans>,
+                      name: `${creatorName} Leaderboard`,
+                      icon: <GiftFilled />,
+                      content: null,
+                    },
+                  ]
+                : []),
+              ...(me && ownCreatorLeaderboard?.data?.users?.length
+                ? [
+                    {
+                      name: "My Leaderboard",
                       icon: <GiftFilled />,
                       content: null,
                     },
                   ]
                 : []),
             ]}
-            currentIndex={currentTab === "creator" ? 1 : 0}
+            currentIndex={
+              currentTab === "general" ? 0 : currentTab === "creator" ? 1 : 2
+            }
+            tabsClassName="max-md:flex-col"
+            containerClassName="max-md:w-full"
+            buttonClassName="max-md:w-full"
             showContent={false}
             onTabChange={switchTab}
           />
         </div>
-        <div className="flex h-9 items-center gap-2 text-light-2 max-md:gap-2">
-          <div className="text-gray-4 flex h-9 items-center gap-4 rounded  bg-dark-1 px-3 py-2 text-xs font-bold max-md:w-full max-md:gap-1 max-md:text-xs">
-            <span className="text-light-2">
-              <Trans id="create.leaderboard.totalValue">Total Value</Trans>
-            </span>
+        <div className="flex h-9 items-center gap-2 text-light-2 max-md:w-full max-md:gap-2">
+          <div className="text-gray-4 flex h-9 items-center gap-4 rounded bg-dark-1 px-3 py-2 text-xs font-bold max-md:w-full max-md:justify-center max-md:gap-1 max-md:text-xs">
+            <span className="text-light-2">Total Value</span>
 
             <span className="flex items-center gap-1.5 text-yellow-2 max-md:gap-1">
               <Coin className="size-4 max-md:size-3" />
@@ -121,69 +157,79 @@ export const CreatorLeaderboard = () => {
           </div>
 
           <LeaderboardTimer
-            duration={
-              currentTab === "general" ? (
-                <Trans id="create.leaderboard.duration.weekly">WEEKLY</Trans>
-              ) : (
-                <Trans id="create.leaderboard.duration.daily">DAILY</Trans>
-              )
-            }
+            duration={currentTab === "general" ? "WEEKLY" : ""}
             endDate={leaderboardEndDate}
           />
         </div>
       </div>
       <div className="w-full flex-col rounded-md bg-sidebar py-3">
         <div className="flex justify-between px-4 pb-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:flex-col max-md:gap-2">
-          <div className="w-full text-left">
-            {currentTab === "general" ? (
-              <Trans id="create.leaderboard.user">User</Trans>
-            ) : (
-              <Trans id="create.leaderboard.creator">Creator</Trans>
-            )}
-          </div>
+          <div className="w-full text-left">User</div>
 
           <div className="flex items-center gap-16 max-md:gap-3">
-            <div className="text-left">
-              <Trans id="create.leaderboard.points">Points</Trans>
-            </div>
-            <div className="text-right max-md:w-full">
-              <Trans id="create.leaderboard.prize">Prize</Trans>
-            </div>
-            <div className="text-end">
-              <Trans id="create.leaderboard.rank">Rank</Trans>
-            </div>
+            <div className="text-left">Points</div>
+            <div className="text-right max-md:w-full">Prize</div>
+            <div className="text-end">Rank</div>
           </div>
         </div>
         {currentTab === "creator" && (
           <div className="w-full min-w-full border-spacing-8">
-            {haveUsedCode &&
-              perticipants.length === 0 &&
-              perticipants.map((item, index) => (
+            {haveUsedCode && (
+              <CreatorLeaderboardEntries
+                participants={perticipants}
+                prizeDistribution={prizeDistribution}
+              />
+            )}
+          </div>
+        )}
+        {currentTab === "ownCreatorLeaderboard" &&
+          ownCreatorLeaderboard?.data?.users &&
+          ownCreatorLeaderboard.data.users.length > 0 && (
+            <div className="flex flex-col gap-3 md:px-3">
+              {ownCreatorLeaderboard.data.users.map((item, index) => (
                 <ParticipantEntry
                   key={index}
                   index={index}
                   item={item}
-                  prizeDistribution={prizeDistribution}
+                  prize={
+                    ownCreatorLeaderboard.data
+                      ? ownCreatorLeaderboard.data.prizeDistribution?.[index] ||
+                        0
+                      : 0
+                  }
                 />
               ))}
-
-            {!haveUsedCode && (
-              <div className="flex w-full items-center justify-center py-4 text-light-5 ">
-                <span>
-                  <Trans id="create.leaderboard.useCode">
-                    Use a creator code to support your favorite creator!
-                  </Trans>
-                </span>
-              </div>
-            )}
-          </div>
-        )}
+            </div>
+          )}
         {currentTab === "general" && (
           <div className="flex flex-col gap-3 md:px-3">
             <LeaderboardEntriesNormal size={10} />
           </div>
         )}
       </div>
+    </div>
+  );
+};
+
+export const CreatorLeaderboardEntries = ({
+  participants,
+  prizeDistribution,
+  boxClassName = "",
+}: {
+  participants: IParticipant[];
+  prizeDistribution: number[];
+  boxClassName?: string;
+}) => {
+  return (
+    <div className={`flex flex-col gap-3 md:px-3 ${boxClassName}`}>
+      {participants.map((participant, index) => (
+        <ParticipantEntry
+          key={index}
+          index={index}
+          item={participant}
+          prize={prizeDistribution[index] || 0}
+        />
+      ))}
     </div>
   );
 };

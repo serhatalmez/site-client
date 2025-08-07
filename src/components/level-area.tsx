@@ -33,7 +33,7 @@ const levelAreaVariants = cva(
       },
       size: {
         default:
-          "gap-1 px-1.5 py-0.5 text-[10px] md:gap-1.5 md:px-3 md:py-0.5 md:text-sm",
+          "gap-1 px-1.5 py-0.5 text-[10px] md:gap-1.5 md:px-2 md:py-1 md:text-sm",
         sm: "gap-1 !border-l px-1 py-0.5  text-[10px] md:gap-1 md:px-2 md:text-[10px]",
         sidebar: "text-md !size-10",
       },

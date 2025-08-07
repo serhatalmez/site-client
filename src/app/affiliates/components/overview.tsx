@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useState } from "react";
 
 import Referrals from "@/app/affiliates/components/referrals";
@@ -23,17 +22,17 @@ const Overview = ({ me, affiliate }: { me: IUser; affiliate: IAffiliate }) => {
 
   const tabs = [
     {
-      name: <Trans id="referrals.overview">Overview</Trans>,
+      name: "Overview",
       icon: <Eye />,
       component: <OverviewMain me={me} affiliate={affiliate} />,
     },
     {
-      name: <Trans id="referrals.tiers">Tiers</Trans>,
+      name: "Tiers",
       icon: <Rank />,
       component: <Tiers affiliate={affiliate} />,
     },
     {
-      name: <Trans id="referrals.referrals">Referrals</Trans>,
+      name: "Referrals",
       icon: <Users />,
       component: <Referrals />,
     },
@@ -45,7 +44,7 @@ const Overview = ({ me, affiliate }: { me: IUser; affiliate: IAffiliate }) => {
         <div className="relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-2 p-1 pb-1.5">
           {tabs.map((tab, index) => (
             <Button
-              key={index}
+              key={tab.name}
               className={cn(
                 "relative z-10 h-9 gap-1.5 px-6 transition-colors duration-100 ease-out flex-grow font-bold",
               )}
