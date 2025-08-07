@@ -5,7 +5,7 @@ const DashedWarningBox = ({
   message,
   type,
 }: {
-  message: string | React.ReactNode;
+  message: string;
   type?: string;
 }) => {
   const isWarning = type === "warning";

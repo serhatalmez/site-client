@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React from "react";
 
@@ -9,14 +8,11 @@ function LoggedOutBanner() {
     <div className="bg-rewards-banner relative flex size-full flex-col gap-6 rounded border border-white/5 p-8 md:h-[275px] md:overflow-hidden">
       <div className="h-[100px] scale-[2.2]  bg-[url(/assets/rewards/rewards-artwork-mobile.webp)] bg-contain bg-center bg-no-repeat md:hidden"></div>
       <div className="z-50 text-2xl font-semibold">
-        <Trans id="rewards.loggedOut.title.1">Enjoy Premier Rewards at </Trans>
-        CSGOLD!
+        Enjoy Premier Rewards at CSGOLD!
       </div>
       <div className="z-50 text-lg leading-8 text-foreground lg:w-2/3">
-        <Trans id="rewards.loggedOut.description">
-          Tailored to suit players of all types, our program allows you to
-          progress through levels and unlock daily, weekly, and monthly cases.
-        </Trans>
+        Tailored to suit players of all types, our program allows you to
+        progress through levels and unlock daily, weekly, and monthly cases.
       </div>
       <Button
         className="w-full md:w-fit"
@@ -30,7 +26,7 @@ function LoggedOutBanner() {
             ?.focus()
         }
       >
-        <Trans id="rewards.loggedOut.tittle.2">Get Started</Trans>
+        Get Started
       </Button>
       <div className="absolute right-[-75px] top-[-20px] hidden rotate-[-8deg] md:block">
         <div className="h-[389px] w-[517px] ">

@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
@@ -65,20 +64,12 @@ const TierCard: React.FC<TierCardProps> = ({
               ) : (
                 <TierUnlocked className="size-3.5" />
               )}
-              <div className="text-sm">
-                {locked ? (
-                  <Trans id="affiliate.locked">Locked</Trans>
-                ) : (
-                  <Trans id="affiliate.unlocked">Unlocked</Trans>
-                )}
-              </div>
+              <div className="text-sm">{locked ? "Locked" : "Unlocked"}</div>
             </div>
           </div>
         </div>
         <div className="flex items-center gap-3 text-sm opacity-80">
-          <div className="font-normal text-[#7E88A3]">
-            <Trans id="affiliates.tiers.tittle.1">Wagered</Trans>
-          </div>
+          <div className="font-normal text-[#7E88A3]">Wagered</div>
           <div className="flex items-center gap-2">
             <Coin className="size-4" />
             <div className="text-sm text-white">{commafy(wagered)}</div>
@@ -93,10 +84,7 @@ const TierCard: React.FC<TierCardProps> = ({
           )}
         >
           <Checkbox className="size-3" />
-          <div className="text-sm text-[#7E88A3]">
-            {commission}
-            <Trans id="affiliates.tiers.title.2">Commission</Trans>
-          </div>
+          <div className="text-sm text-[#7E88A3]">{commission} Commission</div>
         </div>
         <div
           className={twMerge(
@@ -106,10 +94,7 @@ const TierCard: React.FC<TierCardProps> = ({
         >
           <Checkbox className="size-3" />
           <div className="text-sm text-[#7E88A3]">
-            {minimumReferrals}{" "}
-            <Trans id="affiliates.tiers.title.3">
-              Minimum referrals to claim
-            </Trans>
+            {minimumReferrals} Minimum referrals to claim
           </div>
         </div>
       </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
@@ -86,9 +85,7 @@ const LeaderboardEntryComponent = ({
                     ? (wagered / 1_000).toFixed(2) + "K"
                     : wagered.toFixed(2)}
               </span>
-              <span className="text-sm font-medium text-light-3">
-                <Trans id="regular.leaderboard.points">Points</Trans>
-              </span>
+              <span className="text-sm font-medium text-light-3">Points</span>
             </div>
           </div>
         </div>

@@ -56,7 +56,7 @@ const BattleUsers = memo(
                 isHistory && "text-[#5A6071]",
               )}
             >
-              {BattleModeTexts[mode as keyof typeof BattleModeTexts].label}
+              {BattleModeTexts[mode as keyof typeof BattleModeTexts]}
             </span>
           </div>
 

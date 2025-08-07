@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -95,7 +94,7 @@ const BetInput = ({
             inputClassName,
           )}
           onChange={handleInput}
-          placeholder={<Trans id="enter.play.amount">Enter play amount</Trans>}
+          placeholder="Enter play amount"
           value={betAmount > 0 ? betAmount : ""}
           ref={inputRef}
           variant={type === "mines" ? "transparent" : "default"}
@@ -112,9 +111,7 @@ const BetInput = ({
               onClick={clear}
               disabled={disabled}
             >
-              <span>
-                <Trans id="bet.input.clear">CLEAR</Trans>
-              </span>
+              <span>CLEAR</span>
             </Button>
           )}
 

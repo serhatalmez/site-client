@@ -1,10 +1,8 @@
-import { Trans } from "@lingui/react/macro";
-
 import { cn } from "@/lib/utils";
 
 interface CreateBattleFormItemProps {
-  title: string | React.ReactNode;
-  description: string | React.ReactNode;
+  title: string;
+  description: string;
   state: boolean;
   hoverBg: string;
   hoverBorder: string;
@@ -37,10 +35,7 @@ const CreateBattleFormItem = ({
       {disabled && (
         <div className="absolute left-0 top-0 flex size-full items-center justify-center rounded bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
           {/* Cursed mode is not available in group battles. */}
-          {title}{" "}
-          <Trans id="battle.create.item.mode_not_available">
-            is not available in group battles.
-          </Trans>
+          {title} is not available in group battles.
         </div>
       )}
       <div className="flex items-center">

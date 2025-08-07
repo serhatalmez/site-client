@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 
 import type { CaseSkinInterface } from "@/features/battles/types";
@@ -80,16 +79,14 @@ function DetailOverlay({
       <div className="mb-1 mt-auto flex w-full flex-col justify-between text-light-2 md:flex-row md:gap-2">
         <div className="text-xxs flex flex-col">
           <div className="text-light-3 opacity-0 md:opacity-100">
-            <Trans id="item.overlay.ticket_range">Ticket Range</Trans>
+            Ticket Range
           </div>
           <div className="text-[8px]">
             {itemData.ticketStart} - {itemData.ticketEnd}
           </div>
         </div>
         <div className="text-xxs flex flex-row gap-1.5 md:flex-col md:gap-0">
-          <div className="text-xxs -mt-px text-light-3 md:mt-0">
-            <Trans id="item.overlay.odds">Odds</Trans>
-          </div>
+          <div className="text-xxs -mt-px text-light-3 md:mt-0">Odds</div>
           <div className="text-[8px]">{(itemData.odds * 100).toFixed(2)}%</div>
         </div>
       </div>

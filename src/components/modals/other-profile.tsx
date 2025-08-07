@@ -1,8 +1,6 @@
 "use client";
 
 import { Checkbox } from "@headlessui/react";
-import { Trans } from "@lingui/react";
-import { Trans as TransMacro } from "@lingui/react/macro";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -52,15 +50,7 @@ const OtherProfile = () => {
       setIsBlocked(!isBlocked);
 
       toast.success(
-        isBlocked ? (
-          <TransMacro id="profile.modal.unblock_success">
-            Successfully unblocked user
-          </TransMacro>
-        ) : (
-          <TransMacro id="profile.modal.block_success">
-            Successfully blocked user
-          </TransMacro>
-        ),
+        isBlocked ? "Successfully unblocked user" : "Successfully blocked user",
       );
     },
   });
@@ -69,11 +59,7 @@ const OtherProfile = () => {
     mutationFn: tipUser,
     onSuccess: () => {
       setTipAmount(0);
-      toast.success(
-        <TransMacro id="profile.modal.tip_success">
-          Successfully tipped user.
-        </TransMacro>,
-      );
+      toast.success("Successfully tipped user.");
     },
   });
 
@@ -147,13 +133,7 @@ const OtherProfile = () => {
                     size={"sm"}
                   >
                     <BlockIcon className="!size-5" />
-                    {isBlocked ? (
-                      <TransMacro id="profile.modal.unblock">
-                        Unblock
-                      </TransMacro>
-                    ) : (
-                      <TransMacro id="profile.modal.block">Block</TransMacro>
-                    )}
+                    {isBlocked ? "Unblock" : "Block"}
                   </Button>
                   <Button
                     variant={tipOpen ? "secondary" : "ghost"}
@@ -162,7 +142,7 @@ const OtherProfile = () => {
                     size={"sm"}
                   >
                     <TipRainIcon className="!size-5" />
-                    <TransMacro id="profile.modal.tip">Tip</TransMacro>
+                    {"Tip"}
                   </Button>
                 </div>
               )}
@@ -185,7 +165,7 @@ const OtherProfile = () => {
                   <Input
                     type="number"
                     variant={"default"}
-                    placeholder={<Trans id="tip.amount" />}
+                    placeholder="Tip amount"
                     className="h-12"
                     value={tipAmount || ""}
                     onChange={(e) => setTipAmount(Number(e.target.value))}
@@ -214,9 +194,7 @@ const OtherProfile = () => {
                       )}
                       onClick={() => setTipCheckboxChecked(!tipCheckboxChecked)}
                     >
-                      <TransMacro id="profile.modal.tip_acknowledgment">
-                        I acknowledge the risks and that tips are non-reversable
-                      </TransMacro>
+                      I acknowledge the risks and that tips are non-reversable
                     </div>
                   </div>
                   <Button
@@ -231,9 +209,7 @@ const OtherProfile = () => {
                     disabled={!tipCheckboxChecked || tipUserMutation.isPending}
                   >
                     <TipRainIcon className="size-4" />
-                    <TransMacro id="profile.modal.send_tip">
-                      Send Tip
-                    </TransMacro>
+                    Send Tip
                   </Button>
                 </div>
               </>
@@ -241,18 +217,14 @@ const OtherProfile = () => {
 
             <div className="flex w-full justify-between">
               <div className="flex flex-col gap-2">
-                <div className="text-xs font-medium text-light-4">
-                  <TransMacro id="profile.modal.joined">Joined</TransMacro>
-                </div>
+                <div className="text-xs font-medium text-light-4">Joined</div>
                 <div className="text-sm font-semibold text-light-3">
                   {format(new Date(profileData.createdAt), "do MMMM yyyy")}
                 </div>
               </div>
               <div className="flex flex-col items-end gap-2">
                 <div className="text-xs font-medium text-light-3">
-                  <TransMacro id="profile.modal.total_played">
-                    Total Played
-                  </TransMacro>
+                  Total Played
                 </div>
                 {}
                 <div className="flex items-center gap-1.5">
@@ -260,9 +232,7 @@ const OtherProfile = () => {
                     <>
                       <Hidden className="size-5 text-light-2" />
                       <div className="text-lg font-semibold text-light-2">
-                        <TransMacro id="profile.modal.hidden">
-                          Hidden
-                        </TransMacro>
+                        Hidden
                       </div>
                     </>
                   ) : (
@@ -278,23 +248,17 @@ const OtherProfile = () => {
             </div>
             <div className="flex w-full gap-2">
               <OtherProfileStat
-                title={
-                  <TransMacro id="profile.modal.total_plays">
-                    Total Plays
-                  </TransMacro>
-                }
+                title="Total Plays"
                 isHidden={isPrivateStats}
                 value={isPrivateStats ? 0 : profileData.stats?.totalCount}
               />
               <OtherProfileStat
-                title={<TransMacro id="profile.modal.wins">Wins</TransMacro>}
+                title="Wins"
                 isHidden={isPrivateStats}
                 value={isPrivateStats ? 0 : profileData.stats?.wonCount}
               />
               <OtherProfileStat
-                title={
-                  <TransMacro id="profile.modal.losses">Losses</TransMacro>
-                }
+                title="Losses"
                 isHidden={isPrivateStats}
                 value={isPrivateStats ? 0 : profileData.stats?.lossCount}
               />
