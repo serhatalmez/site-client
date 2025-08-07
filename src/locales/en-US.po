@@ -66,6 +66,11 @@ msgstr "Activated At"
 #~ msgid "Normal"
 #~ msgstr "Normal"
 
+#. placeholder {0}: NOTIFICATION_CODE_TEXTS[notification.code]
+#: src/lib/parseNotification.tsx
+msgid "{0}"
+msgstr "{0}"
+
 #: src/features/battles/constants.tsx
 #~ msgid "Team"
 #~ msgstr "Team"
@@ -2464,13 +2469,18 @@ msgstr "View Event"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.leaderboard.reward"
-msgstr "You have received <0/><1>{amount}</1> for placing #{place} in the weekly leaderboard"
+msgid "notification.leaderboard_reward"
+msgstr "You have received "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.level.unlocked"
-msgstr "You've just reached level <0/>"
+msgid "notification.leaderboard_reward_suffix"
+msgstr " for placing #{place} in the weekly leaderboard"
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.level_unlocked"
+msgstr "You've just reached level "
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
@@ -2478,34 +2488,47 @@ msgid "notification.no_notifications_yet"
 msgstr "No Notifications Yet"
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.failed"
-msgstr "Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} has failed."
+msgid "notification.payment_failed"
+msgstr "Your {0}{way}{1} has failed."
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.in.progress"
-msgstr "Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} is in progress."
+msgid "notification.payment_in_progress"
+msgstr "Your {0}{way}{1} is in progress."
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.manual.approval.pending"
-msgstr "Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} is pending manual approval."
+msgid "notification.payment_manual_approval_pending"
+msgstr "Your {0}{way}{1} is pending manual approval."
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.successful"
-msgstr "Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} has been credited."
+msgid "notification.payment_successful"
+msgstr "Your {0}{way}{1} has been credited."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.promocode"
-msgstr "You have received a promo code worth <0/><1>{amount}</1>"
+msgstr "You have received a promo code worth "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.raffle.reward"
-msgstr "You have received <0/><1>{amount}</1> for participating in the raffle"
+msgid "notification.raffle_reward"
+msgstr "You have received "
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.raffle_reward_suffix"
+msgstr " for participating in the raffle"
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
@@ -2514,18 +2537,28 @@ msgstr "Your site activity will be visible here"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.staff.credit"
-msgstr "You have received staff credit worth <0/><1>{amount}</1>"
+msgid "notification.staff_credit"
+msgstr "You have received staff credit worth "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.tip.received"
-msgstr "You have received a <0/><1>{amount}</1> tip from {username}"
+msgid "notification.tip_received"
+msgstr "You have received a "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.tip.sent"
-msgstr "You have sent <0/><1>{amount}</1> as a tip to {username}"
+msgid "notification.tip_received_suffix"
+msgstr " tip from {username}"
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.tip_sent"
+msgstr "You have sent "
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.tip_sent_suffix"
+msgstr " as a tip to {username}"
 
 #: src/constants/games.tsx
 #: src/app/mines/game/header/mines-header.tsx

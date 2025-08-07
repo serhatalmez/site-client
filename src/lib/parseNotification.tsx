@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react";
+import { Trans } from "@lingui/react/macro";
 
 import { LevelArea } from "@/components/level-area";
 import {
@@ -23,19 +23,21 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <Trans
-            id="notification.payment.in.progress"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} is in progress."
-            values={{
-              provider: provider ? provider + " " : "",
-              way,
-              amount,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.payment_in_progress">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} is in progress.
+            </Trans>
+            {amount > 0 && (
+              <>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
+              </>
+            )}
+          </div>
         );
       }
       case NotificationCodeEnum.PAYMENT_SUCCESSFUL: {
@@ -48,19 +50,21 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <Trans
-            id="notification.payment.successful"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} has been credited."
-            values={{
-              provider: provider ? provider + " " : "",
-              way,
-              amount,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.payment_successful">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} has been credited.
+            </Trans>
+            {amount > 0 && (
+              <>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
+              </>
+            )}
+          </div>
         );
       }
       case NotificationCodeEnum.PAYMENT_FAILED: {
@@ -73,19 +77,21 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <Trans
-            id="notification.payment.failed"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} has failed."
-            values={{
-              provider: provider ? provider + " " : "",
-              way,
-              amount,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.payment_failed">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} has failed.
+            </Trans>
+            {amount > 0 && (
+              <>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
+              </>
+            )}
+          </div>
         );
       }
       case NotificationCodeEnum.PAYMENT_MANUAL_APPROVAL_PENDING: {
@@ -98,149 +104,130 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <Trans
-            id="notification.payment.manual.approval.pending"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} is pending manual approval."
-            values={{
-              provider: provider ? provider + " " : "",
-              way,
-              amount,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.payment_manual_approval_pending">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} is pending manual approval.
+            </Trans>
+            {amount > 0 && (
+              <>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
+              </>
+            )}
+          </div>
         );
       }
       case NotificationCodeEnum.LEADERBOARD_REWARD: {
         const amount = notification.additionalData.amount;
         const place = notification.additionalData.place;
         return (
-          <Trans
-            id="notification.leaderboard.reward"
-            message="You have received <0/><1>{amount}</1> for placing #{place} in the weekly leaderboard"
-            values={{
-              amount,
-              place,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.leaderboard_reward">
+              You have received{" "}
+            </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.leaderboard_reward_suffix">
+              {" "}
+              for placing #{place} in the weekly leaderboard
+            </Trans>
+          </div>
         );
       }
       case NotificationCodeEnum.RAFFLE_REWARD: {
         const amount = notification.additionalData.amount;
         return (
-          <Trans
-            id="notification.raffle.reward"
-            message="You have received <0/><1>{amount}</1> for participating in the raffle"
-            values={{
-              amount,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.raffle_reward">You have received </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.raffle_reward_suffix">
+              {" "}
+              for participating in the raffle
+            </Trans>
+          </div>
         );
       }
       case NotificationCodeEnum.PROMOCODE: {
         const amount = notification.additionalData.amount;
         return (
-          <Trans
-            id="notification.promocode"
-            message="You have received a promo code worth <0/><1>{amount}</1>"
-            values={{
-              amount,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.promocode">
+              You have received a promo code worth{" "}
+            </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+          </div>
         );
       }
       case NotificationCodeEnum.STAFF_CREDIT: {
         const amount = notification.additionalData.amount;
         return (
-          <Trans
-            id="notification.staff.credit"
-            message="You have received staff credit worth <0/><1>{amount}</1>"
-            values={{
-              amount,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.staff_credit">
+              You have received staff credit worth{" "}
+            </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+          </div>
         );
       }
       case NotificationCodeEnum.TIP_RECEIVED: {
         const amount = notification.additionalData.amount;
         const username = notification.additionalData.username;
         return (
-          <Trans
-            id="notification.tip.received"
-            message="You have received a <0/><1>{amount}</1> tip from {username}"
-            values={{
-              amount,
-              username,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.tip_received">You have received a </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.tip_received_suffix">
+              {" "}
+              tip from {username}
+            </Trans>
+          </div>
         );
       }
       case NotificationCodeEnum.TIP_SENT: {
         const amount = notification.additionalData.amount;
         const username = notification.additionalData.username;
         return (
-          <Trans
-            id="notification.tip.sent"
-            message="You have sent <0/><1>{amount}</1> as a tip to {username}"
-            values={{
-              amount,
-              username,
-            }}
-            components={[
-              <Coin />,
-              <span className="text-sm font-semibold text-light-1" />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.tip_sent">You have sent </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.tip_sent_suffix">
+              {" "}
+              as a tip to {username}
+            </Trans>
+          </div>
         );
       }
       case NotificationCodeEnum.LEVEL_UNLOCKED: {
         const level = notification.additionalData.level;
         return (
-          <Trans
-            id="notification.level.unlocked"
-            message="You've just reached level <0/>"
-            values={{}}
-            components={[
-              <LevelArea
-                level={level}
-                size="sm"
-                rank={LevelToTier(level)}
-                useRank
-              />,
-            ]}
-          />
+          <div>
+            <Trans id="notification.level_unlocked">
+              You've just reached level{" "}
+            </Trans>
+            <LevelArea
+              level={level}
+              size="sm"
+              rank={LevelToTier(level)}
+              useRank
+            />
+          </div>
         );
       }
     }
   } else {
     return (
-      <Trans
-        id={`notification.${notification.code}`}
-        message={NOTIFICATION_CODE_TEXTS[notification.code]}
-        values={{}}
-      />
+      <Trans id={`notification.${notification.code}`}>
+        {NOTIFICATION_CODE_TEXTS[notification.code]}
+      </Trans>
     );
   }
 };

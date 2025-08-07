@@ -34,6 +34,11 @@ msgstr "Desativado em"
 msgid "Cases"
 msgstr "Caixas"
 
+#. js-lingui-explicit-i
+#: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
+#~ msgid "profile.affiliate.claimed"
+#~ msgstr "Aclamado"
+
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deposited"
 msgstr "Depositado"
@@ -65,6 +70,11 @@ msgstr "Ativado em"
 #: src/features/battles/constants.tsx
 #~ msgid "Normal"
 #~ msgstr "Normal"
+
+#. placeholder {0}: NOTIFICATION_CODE_TEXTS[notification.code]
+#: src/lib/parseNotification.tsx
+msgid "{0}"
+msgstr "{0}"
 
 #: src/features/battles/constants.tsx
 #~ msgid "Team"
@@ -1187,7 +1197,7 @@ msgstr "Guardar"
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
 msgid "confirm.tip"
-msgstr "Confirmar Dica"
+msgstr "Confirmar gorjeta"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
@@ -2464,68 +2474,96 @@ msgstr "Ver Evento"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.leaderboard.reward"
-msgstr "Você recebeu {} para ter ficado em # no quadro de líderes semanal"
+msgid "notification.leaderboard_reward"
+msgstr "Você recebeu "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.level.unlocked"
-msgstr "Você acabou de atingir o nível <LevelArea />"
+msgid "notification.leaderboard_reward_suffix"
+msgstr " no lugar #{place} no ranking semanal."
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.level_unlocked"
+msgstr "Você acabou de atingir o nível"
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
 msgid "notification.no_notifications_yet"
-msgstr "Sem Notificações Por Agora"
+msgstr "Nenhuma Notificação Ainda"
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.failed"
-msgstr "O seu {provider}{way}{amount, select, 0 {} outro { de <0/><1>{amount}</1>}} falhou."
+msgid "notification.payment_failed"
+msgstr "Seu {0}{way}{1} falhou."
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.in.progress"
-msgstr "O seu {provider}{way}{amount, select, 0 {} outro { de <0/><1>{amount}</1>}} está em andamento."
+msgid "notification.payment_in_progress"
+msgstr "Seu {0}{way}{1} está em andamento."
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.manual.approval.pending"
-msgstr "O seu {provider}{way}{amount, select, 0 {} outro {de <0/><1>{amount}</1>}} está pendente de aprovação manual."
+msgid "notification.payment_manual_approval_pending"
+msgstr "Seu {0} {way} {1} está pendente de aprovação manual."
 
 #. js-lingui-explicit-id
+#. placeholder {0}: provider ? provider + " " : ""
+#. placeholder {1}: amount > 0 ? " of " : ""
 #: src/lib/parseNotification.tsx
-msgid "notification.payment.successful"
-msgstr "Seu {provider}{way}{amount, select, 0 {} outro { de <0/><1>{amount}</1>}} foi creditado."
+msgid "notification.payment_successful"
+msgstr "Seu {0} {way} {1} foi creditado."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.promocode"
-msgstr "Você recebeu um código promocional de <0>/<1>{amount}</1>"
+msgstr "Você recebeu um código promocional valendo "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.raffle.reward"
-msgstr "Você recebeu <0/> <1> {amount} </1> por participar do sorteio."
+msgid "notification.raffle_reward"
+msgstr "Você recebeu"
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.raffle_reward_suffix"
+msgstr ""Bem-vindo {userName}! Você tem {0} pendentes e {1} concluídos.""
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
 msgid "notification.site_activity_visible_here"
-msgstr "A sua atividade no site será visível aqui."
+msgstr "Sua atividade no site será visível aqui"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.staff.credit"
-msgstr "Você recebeu créditos de funcionários no valor de 0/1 {amount}."
+msgid "notification.staff_credit"
+msgstr "Você recebeu crédito de staff no valor de "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.tip.received"
-msgstr "Você recebeu um <0>/<1> dica de {amount} de {username}"
+msgid "notification.tip_received"
+msgstr "Você recebeu uma "
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
-msgid "notification.tip.sent"
-msgstr "Você enviou <0/> como uma gorjeta para <1>"
+msgid "notification.tip_received_suffix"
+msgstr "Dica de {username}"
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.tip_sent"
+msgstr "Você enviou "
+
+#. js-lingui-explicit-id
+#: src/lib/parseNotification.tsx
+msgid "notification.tip_sent_suffix"
+msgstr "Como um dica para {username} "
 
 #: src/constants/games.tsx
 #: src/app/mines/game/header/mines-header.tsx
@@ -2555,7 +2593,7 @@ msgstr "Revindicar"
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
 msgid "profile.affiliate.claimed"
-msgstr "Aclamado"
+msgstr "Reivindicado"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
@@ -2685,7 +2723,7 @@ msgstr "Perdas"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.send_tip"
-msgstr "Enviar Dica"
+msgstr "Enviar gorjeta"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile-stat.tsx
@@ -2700,7 +2738,7 @@ msgstr "A sua próxima grande vitória pode estar à sua espera! Jogue agora e g
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.tip_acknowledgment"
-msgstr "Eu reconheço os riscos e que as dicas não são reembolsáveis."
+msgstr "Eu reconheço os riscos e que as gorjetas não são reembolsáveis."
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
