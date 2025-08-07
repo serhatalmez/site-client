@@ -25,20 +25,16 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.payment.in.progress"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} is in progress."
+            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} is in progress."
             values={{
               provider: provider ? provider + " " : "",
               way,
               amount,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -54,20 +50,16 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.payment.successful"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} has been credited."
+            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} has been credited."
             values={{
               provider: provider ? provider + " " : "",
               way,
               amount,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -83,20 +75,16 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.payment.failed"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} has failed."
+            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} has failed."
             values={{
               provider: provider ? provider + " " : "",
               way,
               amount,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -112,20 +100,16 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.payment.manual.approval.pending"
-            message="Your {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} is pending manual approval."
+            message="Your {provider}{way}{amount, select, 0 {} other { of <0/><1>{amount}</1>}} is pending manual approval."
             values={{
               provider: provider ? provider + " " : "",
               way,
               amount,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -135,19 +119,15 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.leaderboard.reward"
-            message="You have received <Coin />{amount} for placing #{place} in the weekly leaderboard"
+            message="You have received <0/><1>{amount}</1> for placing #{place} in the weekly leaderboard"
             values={{
               amount,
               place,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -156,18 +136,14 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.raffle.reward"
-            message="You have received <Coin />{amount} for participating in the raffle"
+            message="You have received <0/><1>{amount}</1> for participating in the raffle"
             values={{
               amount,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -176,18 +152,14 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.promocode"
-            message="You have received a promo code worth <Coin />{amount}"
+            message="You have received a promo code worth <0/><1>{amount}</1>"
             values={{
               amount,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -196,18 +168,14 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.staff.credit"
-            message="You have received staff credit worth <Coin />{amount}"
+            message="You have received staff credit worth <0/><1>{amount}</1>"
             values={{
               amount,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -217,19 +185,15 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.tip.received"
-            message="You have received a <Coin />{amount} tip from {username}"
+            message="You have received a <0/><1>{amount}</1> tip from {username}"
             values={{
               amount,
               username,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -239,19 +203,15 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.tip.sent"
-            message="You have sent <Coin />{amount} as a tip to {username}"
+            message="You have sent <0/><1>{amount}</1> as a tip to {username}"
             values={{
               amount,
               username,
             }}
-            components={{
-              Coin: <Coin />,
-              amount: (
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
-                </span>
-              ),
-            }}
+            components={[
+              <Coin />,
+              <span className="text-sm font-semibold text-light-1" />,
+            ]}
           />
         );
       }
@@ -260,18 +220,16 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <Trans
             id="notification.level.unlocked"
-            message="You've just reached level <LevelArea />"
+            message="You've just reached level <0/>"
             values={{}}
-            components={{
-              LevelArea: (
-                <LevelArea
-                  level={level}
-                  size="sm"
-                  rank={LevelToTier(level)}
-                  useRank
-                />
-              ),
-            }}
+            components={[
+              <LevelArea
+                level={level}
+                size="sm"
+                rank={LevelToTier(level)}
+                useRank
+              />,
+            ]}
           />
         );
       }

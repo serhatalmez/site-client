@@ -2465,12 +2465,12 @@ msgstr "Ver Evento"
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.leaderboard.reward"
-msgstr "Você recebeu <Coin />{amount} por ter ficado em #{place} no ranking semanal."
+msgstr "Você recebeu {} para ter ficado em # no quadro de líderes semanal"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.level.unlocked"
-msgstr "Você acabou de atingir o nível <LevelArea />."
+msgstr "Você acabou de atingir o nível <LevelArea />"
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
@@ -2480,52 +2480,52 @@ msgstr "Sem Notificações Por Agora"
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.payment.failed"
-msgstr "O seu {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} falhou."
+msgstr "O seu {provider}{way}{amount, select, 0 {} outro { de <0/><1>{amount}</1>}} falhou."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.payment.in.progress"
-msgstr "O seu {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} está em andamento."
+msgstr "O seu {provider}{way}{amount, select, 0 {} outro { de <0/><1>{amount}</1>}} está em andamento."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.payment.manual.approval.pending"
-msgstr "O seu {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} está pendente de aprovação manual."
+msgstr "O seu {provider}{way}{amount, select, 0 {} outro {de <0/><1>{amount}</1>}} está pendente de aprovação manual."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.payment.successful"
-msgstr "O seu {provider}{way}{amount, select, 0 {} other { of <Coin />{amount}}} foi creditado."
+msgstr "Seu {provider}{way}{amount, select, 0 {} outro { de <0/><1>{amount}</1>}} foi creditado."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.promocode"
-msgstr "Você recebeu um código promocional de <Coin />{amount}."
+msgstr "Você recebeu um código promocional de <0>/<1>{amount}</1>"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.raffle.reward"
-msgstr "Você recebeu <Coin />{amount} por participar do sorteio."
+msgstr "Você recebeu <0/> <1> {amount} </1> por participar do sorteio."
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
 msgid "notification.site_activity_visible_here"
-msgstr "A atividade do site será visível aqui"
+msgstr "A sua atividade no site será visível aqui."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.staff.credit"
-msgstr "Você recebeu crédito de funcionários no valor de <Coin />{amount}."
+msgstr "Você recebeu créditos de funcionários no valor de 0/1 {amount}."
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.tip.received"
-msgstr "Você recebeu um dica de <Coin />{amount} do(a) {username}."
+msgstr "Você recebeu um <0>/<1> dica de {amount} de {username}"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.tip.sent"
-msgstr "Você enviou <Coin />{amount} como uma gorjeta para o usuário {username}"
+msgstr "Você enviou <0/> como uma gorjeta para <1>"
 
 #: src/constants/games.tsx
 #: src/app/mines/game/header/mines-header.tsx
