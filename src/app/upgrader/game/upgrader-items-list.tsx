@@ -32,6 +32,7 @@ const SORT_OPTIONS = [
   },
 ] as const;
 
+import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
@@ -110,7 +111,9 @@ const UpgraderItemsList = ({
           <SearchIcon className="size-[18px] text-light-4" />
           <Input
             type="text"
-            placeholder="Search items..."
+            placeholder={
+              <Trans id="upgrade.search.items">Search items...</Trans>
+            }
             className="w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
             variant="transparent"
             value={searchQuery}
@@ -120,7 +123,9 @@ const UpgraderItemsList = ({
         <div className="flex items-center gap-3">
           <Select defaultValue="All" onValueChange={setSelectedPriceRange}>
             <SelectTrigger className="h-11 rounded bg-dark-2 text-xs">
-              <SelectValue placeholder="All" />
+              <SelectValue
+                placeholder={<Trans id="price.range.all">All</Trans>}
+              />
             </SelectTrigger>
             <SelectContent>
               {PRICE_RANGES.map((range) => (
@@ -140,7 +145,11 @@ const UpgraderItemsList = ({
             onValueChange={setSelectedSortOption}
           >
             <SelectTrigger className="h-11 truncate rounded bg-dark-2 text-xs">
-              <SelectValue placeholder="Price Descending" />
+              <SelectValue
+                placeholder={
+                  <Trans id="price.sort.descending">Price Descending</Trans>
+                }
+              />
             </SelectTrigger>
             <SelectContent>
               {SORT_OPTIONS.map((option) => (

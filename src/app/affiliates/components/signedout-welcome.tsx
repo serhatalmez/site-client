@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React from "react";
 
@@ -54,14 +55,18 @@ function SignedoutWelcome() {
             </div>
           </div>
           <div className="z-[51] text-xl font-semibold text-white">
-            Invite your friends and earn up to 30% on referrals!
+            <Trans id="affiliates.logged_out.title.1">
+              Invite your friends and earn up to 30% on referrals!
+            </Trans>
           </div>
           <div className="z-[51] font-light text-white/50">
-            Gift your friends a 5% bonus on all their cash deposits and earn
-            with CSGOLD&apos;s Affiliate Program!
+            <Trans id="affiliates.logged_out.description.1">
+              Gift your friends a 5% bonus on all their cash deposits and earn
+              with CSGOLD&apos;s Affiliate Program!
+            </Trans>
           </div>
           <Button className="w-full px-4 font-semibold md:w-fit">
-            Get Started
+            <Trans id="affiliates.logged_out.tittle.2">Get Started</Trans>
           </Button>
         </div>
         <div className="flex w-full flex-col gap-4">
@@ -69,7 +74,9 @@ function SignedoutWelcome() {
             <div className="mt-0.5 flex size-5 items-center justify-center">
               <GetStarted className="size-4" />
             </div>
-            <div className="text-lg font-bold text-white">Getting Started</div>
+            <div className="text-lg font-bold text-white">
+              <Trans id="affiliates.logged_out.tittle.3">Getting Started</Trans>
+            </div>
           </div>
           <div className="flex h-fit items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
@@ -78,13 +85,17 @@ function SignedoutWelcome() {
                   <User className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
-                  Create Account
+                  <Trans id="affiliates.logged_out.tittle.4">
+                    Create Account
+                  </Trans>
                 </div>
               </div>
               <div className="text-sm font-light leading-relaxed text-white/50">
-                Join the CSGOLD community by signing up at CSGOLD.gg Access the
-                CSGOLD Affiliate Dashboard and create your unique referral code
-                to start your journey.
+                <Trans id="affiliates.logged_out.description.2">
+                  Join the CSGOLD community by signing up at CSGOLD.gg Access
+                  the CSGOLD Affiliate Dashboard and create your unique referral
+                  code to start your journey.
+                </Trans>
               </div>
             </div>
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
@@ -93,13 +104,17 @@ function SignedoutWelcome() {
                   <ShareCode className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
-                  Share Your Code
+                  <Trans id="affiliates.logged_out.tittle.5">
+                    Share Your Code
+                  </Trans>
                 </div>
               </div>
               <div className="text-sm font-light leading-relaxed text-white/50">
-                Join the CSGOLD community by signing up at CSGOLD.bet Access the
-                CSGOLD Affiliate Dashboard and create your unique referral code
-                to start your journey.
+                <Trans id="affiliates.logged_out.description.3">
+                  Join the CSGOLD community by signing up at CSGOLD.bet Access
+                  the CSGOLD Affiliate Dashboard and create your unique referral
+                  code to start your journey.
+                </Trans>
               </div>
             </div>
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
@@ -108,12 +123,17 @@ function SignedoutWelcome() {
                   <EarnCashout className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
-                  Earn & Cashout
+                  <Trans id="affiliates.logged_out.tittle.6">
+                    Earn & Cashout
+                  </Trans>
                 </div>
               </div>
               <div className="text-sm font-light leading-relaxed text-white/50">
-                Profit from each friends wager under your code. Earn up to 15%
-                of bet value placed by your referrals and withdraw at any time.
+                <Trans id="affiliates.logged_out.description.4">
+                  Profit from each friends wager under your code. Earn up to 15%
+                  of bet value placed by your referrals and withdraw at any
+                  time.
+                </Trans>
               </div>
             </div>
           </div>

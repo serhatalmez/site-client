@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { SortAscIcon, SortDescIcon } from "lucide-react";
 
 import BattleGroup from "@/icons/battle_group.svg";
@@ -13,7 +14,7 @@ import type { SortOption, SortOptionConfig } from "./types";
 
 export const CASE_TAGS = {
   LOW_RISK: {
-    label: "Low Risk",
+    label: <Trans id="battles.case_tags.low_risk">Low Risk</Trans>,
     icon: LowRiskIcon,
     selectClassName: "focus:bg-[#25392E] !text-green-1",
 
@@ -23,7 +24,7 @@ export const CASE_TAGS = {
     },
   },
   MEDIUM_RISK: {
-    label: "Medium Risk",
+    label: <Trans id="battles.case_tags.medium_risk">Medium Risk</Trans>,
     icon: MediumRiskIcon,
     selectClassName: "focus:bg-[#463124] !text-[#FF9640]",
     colors: {
@@ -32,7 +33,7 @@ export const CASE_TAGS = {
     },
   },
   HIGH_RISK: {
-    label: "High Risk",
+    label: <Trans id="battles.case_tags.high_risk">High Risk</Trans>,
     icon: HighRiskIcon,
     selectClassName: "focus:bg-[#46242B] !text-red-2",
     colors: {
@@ -43,7 +44,11 @@ export const CASE_TAGS = {
 };
 
 export const TAG_OPTIONS = {
-  ALL_TAGS: { label: "Any Risk", value: "", selectClassName: "" },
+  ALL_TAGS: {
+    label: <Trans id="battles.case_tags.any_risk">Any Risk</Trans>,
+    value: "",
+    selectClassName: "",
+  },
   ...CASE_TAGS,
 };
 
@@ -97,11 +102,26 @@ const BattlePlayerModeTexts = {
 };
 
 const BattleModeTexts = {
-  [EBattleMode.NORMAL]: "Normal",
-  [EBattleMode.GROUP]: "Group",
-  [EBattleMode.TERMINAL]: "Terminal",
-  [EBattleMode.JACKPOT]: "Jackpot",
-  [EBattleMode.TEAM]: "Team",
+  [EBattleMode.NORMAL]: {
+    text: "Normal",
+    label: <Trans id="battles.mode.normal">Normal</Trans>,
+  },
+  [EBattleMode.GROUP]: {
+    text: "Group",
+    label: <Trans id="battles.mode.group">Group</Trans>,
+  },
+  [EBattleMode.TERMINAL]: {
+    text: "Terminal",
+    label: <Trans id="battles.mode.terminal">Terminal</Trans>,
+  },
+  [EBattleMode.JACKPOT]: {
+    text: "Jackpot",
+    label: <Trans id="battles.mode.jackpot">Jackpot</Trans>,
+  },
+  [EBattleMode.TEAM]: {
+    text: "Team",
+    label: <Trans id="battles.mode.team">Team</Trans>,
+  },
 };
 
 const BattleModeColors = {
@@ -141,24 +161,24 @@ const BattleTieShadows: {
 
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
   LATEST: {
-    name: "Latest",
+    name: <Trans id="battles.sort.latest">Latest</Trans>,
     sortFunction: (a, b) =>
       new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     icon: SortDescIcon,
   },
   OLDEST: {
-    name: "Oldest",
+    name: <Trans id="battles.sort.oldest">Oldest</Trans>,
     sortFunction: (a, b) =>
       new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
     icon: SortAscIcon,
   },
   PRICE_DESC: {
-    name: "Price: High to Low",
+    name: <Trans id="battles.sort.price.desc">Price: High to Low</Trans>,
     sortFunction: (a, b) => b.joinCost - a.joinCost,
     icon: SortDescIcon,
   },
   PRICE_ASC: {
-    name: "Price: Low to High",
+    name: <Trans id="battles.sort.price.asc">Price: Low to High</Trans>,
     sortFunction: (a, b) => a.joinCost - b.joinCost,
     icon: SortDescIcon,
   },
@@ -172,11 +192,15 @@ enum BattleGamemodeForm {
 
 export const BATTLE_GAMEMODES = [
   {
-    title: "Normal",
+    type: BattleGamemodeForm.Normal,
+    label: <Trans id="battles.gamemode.normal.title">Normal</Trans>,
     icon: CasesIcon,
     gamemode: EBattleMode.NORMAL,
-    description:
-      "Classic 1v1 battle mode. Open cases against opponents and win skins.",
+    description: (
+      <Trans id="battles.gamemode.normal.description">
+        Classic 1v1 battle mode. Open cases against opponents and win skins.
+      </Trans>
+    ),
     data: [
       {
         label: "1v1",
@@ -193,11 +217,15 @@ export const BATTLE_GAMEMODES = [
     ],
   },
   {
-    title: "Group",
+    type: BattleGamemodeForm.Group,
+    title: <Trans id="battles.gamemode.group.title">Group</Trans>,
     icon: BattleGroup,
     gamemode: EBattleMode.GROUP,
-    description:
-      "Open cases together with friends. Earn your share of the winnings.",
+    description: (
+      <Trans id="battles.gamemode.group.description">
+        Open cases together with friends. Earn your share of the winnings.
+      </Trans>
+    ),
     data: [
       {
         label: "2 Way",
@@ -214,11 +242,15 @@ export const BATTLE_GAMEMODES = [
     ],
   },
   {
-    title: "Team",
+    type: BattleGamemodeForm.Team,
+    title: <Trans id="battles.gamemode.team.title">Team</Trans>,
     icon: BattleTeam,
     gamemode: EBattleMode.TEAM,
-    description:
-      "Battle with a friend against other teams. Open cases and win skins.",
+    description: (
+      <Trans id="battles.gamemode.team.description">
+        Battle with a friend against other teams. Open cases and win skins.
+      </Trans>
+    ),
     data: [
       {
         label: "2v2",

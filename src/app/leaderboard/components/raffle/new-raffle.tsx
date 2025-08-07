@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import { useEffect, useRef, useState } from "react";
 
 import Clock from "@/icons/clock.svg";
@@ -83,7 +84,9 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-2">
             <Trophy className="size-4 text-light-2" />
-            <span className="font-semibold text-light-2">Placement</span>
+            <span className="font-semibold text-light-2">
+              <Trans id="raffle.placement">Placement</Trans>
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <Clock className="size-4 text-yellow-2" />

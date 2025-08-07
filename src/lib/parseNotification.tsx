@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+
 import { LevelArea } from "@/components/level-area";
 import {
   NOTIFICATION_CODE_TEXTS,
@@ -11,253 +13,221 @@ import { LevelToTier } from "@/utils/level-to-tier";
 const parseNotification = (notification: NotificationInterface) => {
   if (notification.additionalData) {
     switch (notification.additionalData.type) {
-      case NotificationCodeEnum.PAYMENT_IN_PROGRESS:
+      case NotificationCodeEnum.PAYMENT_IN_PROGRESS: {
+        const provider =
+          notification.additionalData.provider &&
+          ProviderCodeToName[notification.additionalData.provider || ""];
+        const way =
+          notification.additionalData.way === "INCOMING"
+            ? "deposit"
+            : "withdrawal";
+        const amount = notification.additionalData.amount;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>
-              Your{" "}
-              {notification.additionalData.provider && (
-                <>
-                  {
-                    ProviderCodeToName[
-                      notification.additionalData.provider || ""
-                    ]
-                  }{" "}
-                </>
-              )}
-              {notification.additionalData.way === "INCOMING"
-                ? "deposit"
-                : "withdrawal"}{" "}
-            </span>
-            {notification.additionalData.amount > 0 && (
+          <div>
+            <Trans id="notification.payment_in_progress">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} is in progress.
+            </Trans>
+            {amount > 0 && (
               <>
-                <span>of</span>
-                <div className="flex items-center gap-1">
-                  <Coin />
-                  <span className="text-sm font-semibold text-light-1">
-                    {notification.additionalData.amount}
-                  </span>
-                </div>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
               </>
             )}
-            <span>is</span>
-            <span>in</span>
-            <span>progress.</span>
           </div>
         );
-      case NotificationCodeEnum.PAYMENT_SUCCESSFUL:
+      }
+      case NotificationCodeEnum.PAYMENT_SUCCESSFUL: {
+        const provider =
+          notification.additionalData.provider &&
+          ProviderCodeToName[notification.additionalData.provider || ""];
+        const way =
+          notification.additionalData.way === "INCOMING"
+            ? "deposit"
+            : "withdrawal";
+        const amount = notification.additionalData.amount;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>
-              Your{" "}
-              {notification.additionalData.provider && (
-                <>
-                  {
-                    ProviderCodeToName[
-                      notification.additionalData.provider || ""
-                    ]
-                  }{" "}
-                </>
-              )}
-              {notification.additionalData.way === "INCOMING"
-                ? "deposit"
-                : "withdrawal"}{" "}
-            </span>
-            {notification.additionalData.amount > 0 && (
+          <div>
+            <Trans id="notification.payment_successful">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} has been credited.
+            </Trans>
+            {amount > 0 && (
               <>
-                <span>of</span>
-                <div className="flex items-center gap-1">
-                  <Coin />
-                  <span className="text-sm font-semibold text-light-1">
-                    {notification.additionalData.amount}
-                  </span>
-                </div>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
               </>
             )}
-            <span>has</span>
-            <span>been</span>
-            <span>credited.</span>
           </div>
         );
-      case NotificationCodeEnum.PAYMENT_FAILED:
+      }
+      case NotificationCodeEnum.PAYMENT_FAILED: {
+        const provider =
+          notification.additionalData.provider &&
+          ProviderCodeToName[notification.additionalData.provider || ""];
+        const way =
+          notification.additionalData.way === "INCOMING"
+            ? "deposit"
+            : "withdrawal";
+        const amount = notification.additionalData.amount;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>
-              Your{" "}
-              {notification.additionalData.provider && (
-                <>
-                  {
-                    ProviderCodeToName[
-                      notification.additionalData.provider || ""
-                    ]
-                  }{" "}
-                </>
-              )}
-              {notification.additionalData.way === "INCOMING"
-                ? "deposit"
-                : "withdrawal"}{" "}
-            </span>
-            {notification.additionalData.amount > 0 && (
+          <div>
+            <Trans id="notification.payment_failed">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} has failed.
+            </Trans>
+            {amount > 0 && (
               <>
-                <span>of</span>
-                <div className="flex items-center gap-1">
-                  <Coin />
-                  <span className="text-sm font-semibold text-light-1">
-                    {notification.additionalData.amount}
-                  </span>
-                </div>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
               </>
             )}
-            <span>has</span>
-            <span>failed.</span>
           </div>
         );
-      case NotificationCodeEnum.PAYMENT_MANUAL_APPROVAL_PENDING:
+      }
+      case NotificationCodeEnum.PAYMENT_MANUAL_APPROVAL_PENDING: {
+        const provider =
+          notification.additionalData.provider &&
+          ProviderCodeToName[notification.additionalData.provider || ""];
+        const way =
+          notification.additionalData.way === "INCOMING"
+            ? "deposit"
+            : "withdrawal";
+        const amount = notification.additionalData.amount;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>
-              Your{" "}
-              {notification.additionalData.provider && (
-                <>
-                  {
-                    ProviderCodeToName[
-                      notification.additionalData.provider || ""
-                    ]
-                  }{" "}
-                </>
-              )}
-              {notification.additionalData.way === "INCOMING"
-                ? "deposit"
-                : "withdrawal"}{" "}
-            </span>
-            {notification.additionalData.amount > 0 && (
+          <div>
+            <Trans id="notification.payment_manual_approval_pending">
+              Your {provider ? provider + " " : ""}
+              {way}
+              {amount > 0 ? " of " : ""} is pending manual approval.
+            </Trans>
+            {amount > 0 && (
               <>
-                <span>of</span>
-                <div className="flex items-center gap-1">
-                  <Coin />
-                  <span className="text-sm font-semibold text-light-1">
-                    {notification.additionalData.amount}
-                  </span>
-                </div>
+                <Coin className="inline" />
+                <span className="text-sm font-semibold text-light-1">
+                  {amount}
+                </span>
               </>
             )}
-            <span>is</span>
-            <span>pending</span>
-            <span>manual</span>
-            <span>approval.</span>
           </div>
         );
-      case NotificationCodeEnum.LEADERBOARD_REWARD:
+      }
+      case NotificationCodeEnum.LEADERBOARD_REWARD: {
+        const amount = notification.additionalData.amount;
+        const place = notification.additionalData.place;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You have received</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
-            <span>for</span>
-            <span>placing</span>
-            <span>#{notification.additionalData.place}</span>
-            <span>in the</span>
-            <span>weekly</span>
-            <span>leaderboard</span>
+          <div>
+            <Trans id="notification.leaderboard_reward">
+              You have received{" "}
+            </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.leaderboard_reward_suffix">
+              {" "}
+              for placing #{place} in the weekly leaderboard
+            </Trans>
           </div>
         );
-      case NotificationCodeEnum.RAFFLE_REWARD:
+      }
+      case NotificationCodeEnum.RAFFLE_REWARD: {
+        const amount = notification.additionalData.amount;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You have received</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
-            <span>for</span>
-            <span>participating</span>
-            <span>in the</span>
-            <span>raffle</span>
+          <div>
+            <Trans id="notification.raffle_reward">You have received </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.raffle_reward_suffix">
+              {" "}
+              for participating in the raffle
+            </Trans>
           </div>
         );
-      case NotificationCodeEnum.PROMOCODE:
+      }
+      case NotificationCodeEnum.PROMOCODE: {
+        const amount = notification.additionalData.amount;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You have received</span>
-            <span>a promo code</span>
-            <span>worth</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
+          <div>
+            <Trans id="notification.promocode">
+              You have received a promo code worth{" "}
+            </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
           </div>
         );
-      case NotificationCodeEnum.STAFF_CREDIT:
+      }
+      case NotificationCodeEnum.STAFF_CREDIT: {
+        const amount = notification.additionalData.amount;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You have received</span>
-            <span>staff credit</span>
-            <span>worth</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
+          <div>
+            <Trans id="notification.staff_credit">
+              You have received staff credit worth{" "}
+            </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
           </div>
         );
-      case NotificationCodeEnum.TIP_RECEIVED:
+      }
+      case NotificationCodeEnum.TIP_RECEIVED: {
+        const amount = notification.additionalData.amount;
+        const username = notification.additionalData.username;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You have received</span>
-            <span>a</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
-            <span>tip</span>
-            <span>from</span>
-            <span>{notification.additionalData.username}</span>
+          <div>
+            <Trans id="notification.tip_received">You have received a </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.tip_received_suffix">
+              {" "}
+              tip from {username}
+            </Trans>
           </div>
         );
-      case NotificationCodeEnum.TIP_SENT:
+      }
+      case NotificationCodeEnum.TIP_SENT: {
+        const amount = notification.additionalData.amount;
+        const username = notification.additionalData.username;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You have sent</span>
-            <div className="flex items-center gap-1">
-              <Coin />
-              <span className="text-sm font-semibold text-light-1">
-                {notification.additionalData.amount}
-              </span>
-            </div>
-            <span>as a tip</span>
-            <span>to</span>
-            <span>{notification.additionalData.username}</span>
+          <div>
+            <Trans id="notification.tip_sent">You have sent </Trans>
+            <Coin className="inline" />
+            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Trans id="notification.tip_sent_suffix">
+              {" "}
+              as a tip to {username}
+            </Trans>
           </div>
         );
-      case NotificationCodeEnum.LEVEL_UNLOCKED:
+      }
+      case NotificationCodeEnum.LEVEL_UNLOCKED: {
+        const level = notification.additionalData.level;
         return (
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-light-2">
-            <span>You&apos;ve just reached level</span>
+          <div>
+            <Trans id="notification.level_unlocked">
+              You've just reached level{" "}
+            </Trans>
             <LevelArea
-              level={notification.additionalData.level}
+              level={level}
               size="sm"
-              rank={LevelToTier(notification.additionalData.level)}
+              rank={LevelToTier(level)}
               useRank
             />
           </div>
         );
+      }
     }
   } else {
     return (
-      <div className="text-sm font-medium text-light-2">
+      <Trans id={`notification.${notification.code}`}>
         {NOTIFICATION_CODE_TEXTS[notification.code]}
-      </div>
+      </Trans>
     );
   }
 };

@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import { useEffect, useMemo, useRef } from "react";
 
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -236,7 +237,9 @@ const Game = ({
             }
           >
             <p className="z-50 -mt-2 flex items-center justify-center text-xs font-semibold text-light-2">
-              <span>ROLLING IN</span>
+              <span>
+                <Trans id="spin.timer">ROLLING IN</Trans>
+              </span>
             </p>
             <p className="z-50 flex items-center justify-center text-2xl font-bold tabular-nums text-white">
               <span ref={timeLeftRef}></span>

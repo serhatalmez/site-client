@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -88,14 +89,14 @@ export const CreatorLeaderboard = () => {
           <Tabs
             tabs={[
               {
-                name: "Leaderboard",
+                name: <Trans id="landing_leaderboard">Leaderboard</Trans>,
                 icon: <Leaderboard />,
                 content: null,
               },
               ...(me && haveUsedCode
                 ? [
                     {
-                      name: "Creator LB",
+                      name: <Trans id="landing_creator_lb">Creator LB</Trans>,
                       icon: <GiftFilled />,
                       content: null,
                     },
@@ -109,7 +110,9 @@ export const CreatorLeaderboard = () => {
         </div>
         <div className="flex h-9 items-center gap-2 text-light-2 max-md:gap-2">
           <div className="text-gray-4 flex h-9 items-center gap-4 rounded  bg-dark-1 px-3 py-2 text-xs font-bold max-md:w-full max-md:gap-1 max-md:text-xs">
-            <span className="text-light-2">Total Value</span>
+            <span className="text-light-2">
+              <Trans id="create.leaderboard.totalValue">Total Value</Trans>
+            </span>
 
             <span className="flex items-center gap-1.5 text-yellow-2 max-md:gap-1">
               <Coin className="size-4 max-md:size-3" />
@@ -118,7 +121,13 @@ export const CreatorLeaderboard = () => {
           </div>
 
           <LeaderboardTimer
-            duration={currentTab === "general" ? "WEEKLY" : "DAILY"}
+            duration={
+              currentTab === "general" ? (
+                <Trans id="create.leaderboard.duration.weekly">WEEKLY</Trans>
+              ) : (
+                <Trans id="create.leaderboard.duration.daily">DAILY</Trans>
+              )
+            }
             endDate={leaderboardEndDate}
           />
         </div>
@@ -126,13 +135,23 @@ export const CreatorLeaderboard = () => {
       <div className="w-full flex-col rounded-md bg-sidebar py-3">
         <div className="flex justify-between px-4 pb-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:flex-col max-md:gap-2">
           <div className="w-full text-left">
-            {currentTab === "general" ? "User" : "Creator"}
+            {currentTab === "general" ? (
+              <Trans id="create.leaderboard.user">User</Trans>
+            ) : (
+              <Trans id="create.leaderboard.creator">Creator</Trans>
+            )}
           </div>
 
           <div className="flex items-center gap-16 max-md:gap-3">
-            <div className="text-left">Points</div>
-            <div className="text-right max-md:w-full">Prize</div>
-            <div className="text-end">Rank</div>
+            <div className="text-left">
+              <Trans id="create.leaderboard.points">Points</Trans>
+            </div>
+            <div className="text-right max-md:w-full">
+              <Trans id="create.leaderboard.prize">Prize</Trans>
+            </div>
+            <div className="text-end">
+              <Trans id="create.leaderboard.rank">Rank</Trans>
+            </div>
           </div>
         </div>
         {currentTab === "creator" && (
@@ -151,7 +170,9 @@ export const CreatorLeaderboard = () => {
             {!haveUsedCode && (
               <div className="flex w-full items-center justify-center py-4 text-light-5 ">
                 <span>
-                  Use a creator code to support your favorite creator!
+                  <Trans id="create.leaderboard.useCode">
+                    Use a creator code to support your favorite creator!
+                  </Trans>
                 </span>
               </div>
             )}

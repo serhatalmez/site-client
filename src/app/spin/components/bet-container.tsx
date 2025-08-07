@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -240,7 +241,7 @@ const BetContainer = ({
                         </div>
                       ) : (
                         <span className="flex flex-col items-center gap-1 text-white/50 md:flex-row md:items-start">
-                          PLAY{" "}
+                          <Trans id="spin.colors.play">PLAY </Trans>
                           <span>
                             {
                               rouletteColors[

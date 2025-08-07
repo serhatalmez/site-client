@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -115,7 +116,7 @@ const EnableTwoFactor = () => {
           <div className="flex w-full flex-col gap-2">
             <Input
               className="h-12 w-full"
-              placeholder="Loading..."
+              placeholder={<Trans id="loading">Loading...</Trans>}
               value={data?.secret || "Loading..."}
               disabled={!data?.secret}
               readOnly

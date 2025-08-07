@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -45,7 +46,7 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
   return (
     <div className="flex size-full flex-col gap-6 rounded-lg bg-dark-2 p-6">
       <span className="text-sm font-semibold text-light-3">
-        Connect Accounts
+        <Trans id="profile.connectAccounts">Connect Accounts</Trans>
       </span>
       <div className="flex w-full flex-col items-center justify-center gap-4">
         <div className="grid w-full grid-cols-1 gap-4 max-md:grid-cols-1">
@@ -78,7 +79,11 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
                 }}
                 disabled={account.connected || !account.isActive}
               >
-                {account.connected ? "Connected" : "Connect"}
+                {account.connected ? (
+                  <Trans id="profile.connected">Connected</Trans>
+                ) : (
+                  <Trans id="profile.connect">Connect</Trans>
+                )}
               </Button>
             </div>
           ))}

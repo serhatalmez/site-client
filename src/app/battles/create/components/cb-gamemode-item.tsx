@@ -12,9 +12,10 @@ import type { BattleGamemodeForm } from "@/features/battles/constants";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import InfoFilled from "@/icons/info_filled.svg";
 interface CreateBattleGamemodeItemProps {
-  itemTitle: BattleGamemodeForm;
-  itemGamemode: EBattleMode;
-  itemDescription: string;
+  itemType: BattleGamemodeForm;
+  itemTitle: React.ReactNode;
+  itemGamemode: EBattleMode | string;
+  itemDescription: string | React.ReactNode;
   itemIcon: React.FC<React.SVGProps<SVGSVGElement>>;
   selectedMode: EBattleMode;
   selectedVersus: EBattlePlayerMode;
@@ -45,6 +46,7 @@ const GradientColorForTitleType = {
 };
 
 const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
+  itemType,
   itemTitle,
   itemGamemode,
   itemDescription,
@@ -108,14 +110,14 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
     <div
       className={twMerge(
         "flex flex-col gap-6 p-6 border-l-2 w-full bg-dark-3 rounded transition-colors duration-200 ease-out",
-        BorderColorsForTitleType[itemTitle],
+        BorderColorsForTitleType[itemType],
         !shouldHighlight && "border-transparent",
         !isSelectable && "opacity-50 cursor-not-allowed",
       )}
       style={
         shouldHighlight && isSelectable
           ? {
-              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemTitle]} 0%, #181A22 50%)`,
+              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemType]} 0%, #181A22 50%)`,
             }
           : {}
       }
@@ -125,7 +127,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
           <ItemIcon
             className={twMerge(
               "text-[#707689] transition-colors duration-200 ease-out",
-              shouldHighlight && IconColorsForTitleType[itemTitle],
+              shouldHighlight && IconColorsForTitleType[itemType],
               // IconColorsForTitleType[itemTitle],
             )}
           />
@@ -135,7 +137,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
               !isSelectable && "text-gray-500",
             )}
           >
-            {itemTitle}
+            {itemTitle || itemType}
           </div>
         </div>
         <TooltipProvider delayDuration={0}>

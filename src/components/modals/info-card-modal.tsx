@@ -1,9 +1,10 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
-import { GameInfoCards } from "@/constants/info-cards";
+import { getGameInfoCards } from "@/constants/info-cards";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
@@ -12,26 +13,34 @@ import CopyableField from "../copyable-field";
 import { Label } from "../ui/label";
 
 interface IGameInfo {
-  title: string;
+  title: React.ReactNode;
   className?: string;
-  description?: string;
-  features?: { icon: React.ElementType; text: string }[];
-  rules?: string[];
-  modes?: { name: string; description: string; formats: string }[];
-  tips?: { name: string; text: string }[];
-  cards?: { name: string; description: string }[];
-  keyInfo?: { name: string; text: string }[];
-  gameStats?: { icon: React.ElementType; title: string; desc: string }[];
-  multipliers?: { name: string; value: string }[];
-  pointSystem?: { name: string; text: string }[];
+  description?: React.ReactNode;
+  features?: { icon: React.ElementType; text: React.ReactNode }[];
+  rules?: React.ReactNode[];
+  modes?: {
+    name: React.ReactNode;
+    description: React.ReactNode;
+    formats: React.ReactNode;
+  }[];
+  tips?: { name: React.ReactNode; text: React.ReactNode }[];
+  cards?: { name: React.ReactNode; description: React.ReactNode }[];
+  keyInfo?: { name: React.ReactNode; text: React.ReactNode }[];
+  gameStats?: {
+    icon: React.ElementType;
+    title: React.ReactNode;
+    desc: React.ReactNode;
+  }[];
+  multipliers?: { name: React.ReactNode; value: React.ReactNode }[];
+  pointSystem?: { name: React.ReactNode; text: React.ReactNode }[];
   categories?: {
-    name: string;
-    description: string;
-    guidelines: string;
+    name: React.ReactNode;
+    description: React.ReactNode;
+    guidelines: React.ReactNode;
   }[];
   rainsPerHour?: {
-    name: string;
-    description: string;
+    name: React.ReactNode;
+    description: React.ReactNode;
   }[];
 }
 
@@ -42,7 +51,9 @@ const InfoCardModal = () => {
   useEffect(() => {
     if (data) {
       if (data.type) {
-        setGameInfo(GameInfoCards[data.type as keyof typeof GameInfoCards]);
+        // Call the function to get the object
+        const gameInfoCards = getGameInfoCards();
+        setGameInfo(gameInfoCards[data.type as keyof typeof gameInfoCards]);
       }
     }
   }, [data]);
@@ -242,7 +253,7 @@ const InfoCardModal = () => {
             {gameInfo.rules && (
               <div className="shadow-gray flex flex-col gap-3 rounded bg-dark-1 p-6">
                 <Label className=" text-lg leading-none text-white">
-                  Rules
+                  <Trans id="info.card.modal.rules">Rules</Trans>
                 </Label>
 
                 <div className="flex flex-col pl-3">
@@ -258,12 +269,14 @@ const InfoCardModal = () => {
             {data?.data && (data.data.serverSeed || data.data.eosBlockId) && (
               <div className="mt-3 flex flex-col gap-3">
                 <Label className=" text-bold text-lg font-semibold text-white ">
-                  Provably Fair
+                  <Trans id="infoCardModal.provablyFair">Provably Fair</Trans>
                 </Label>
                 <p className="text-sm leading-relaxed text-foreground">
-                  The following information is regarding the current game as of
-                  opening of this menu, please refresh the page to get the
-                  latest information.
+                  <Trans id="infoCardModal.provablyFairText">
+                    The following information is regarding the current game as
+                    of opening of this menu, please refresh the page to get the
+                    latest information.
+                  </Trans>
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="shadow-gray rounded bg-dark-1 p-4">
@@ -274,7 +287,7 @@ const InfoCardModal = () => {
                   </div>
 
                   <div className="shadow-gray rounded bg-dark-1 p-4">
-                    <Label className="text-white">EOS Block ID</Label>
+                    <Label className="text-white"> EOS Block ID</Label>
                     <CopyableField
                       text={
                         data.data.eosBlockId?.toString() ||

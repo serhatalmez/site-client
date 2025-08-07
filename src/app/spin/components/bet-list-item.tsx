@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -47,7 +48,7 @@ function BetListItem({
         )}
       >
         <div className="text-nowrap text-[10px] font-semibold text-light-5 lg:text-xs">
-          {betsWithColor.length} Players
+          {betsWithColor.length} <Trans id="spin.players_count">Players</Trans>
         </div>
         <div className="flex items-center gap-1">
           <span

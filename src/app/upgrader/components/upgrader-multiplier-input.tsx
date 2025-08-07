@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import XIcon from "@/icons/x.svg";
@@ -17,7 +19,7 @@ const UpgradeMultiplierInput = ({
         <Input
           type="number"
           className="flex w-full items-center justify-center rounded-lg bg-dark-1 bg-transparent pl-0 text-white placeholder:text-light-4"
-          placeholder="Multiplier"
+          placeholder={<Trans id="multiplier">Multiplier</Trans>}
           value={multiplier > 0 ? multiplier.toFixed(2) : ""}
           variant={"transparent"}
           disabled={true}
