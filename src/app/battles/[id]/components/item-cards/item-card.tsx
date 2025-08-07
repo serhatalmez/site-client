@@ -3,6 +3,7 @@ import React from "react";
 
 import DetailOverlay from "@/app/battles/components/detail-overlay";
 import { ItemName } from "@/app/battles/components/item-name";
+import { Imgproxy } from "@/components/imgproxy";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import Coin from "@/icons/coin.svg";
@@ -79,12 +80,13 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
             )}
 
             <div className="relative z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px]">
-              <link rel="preload" as="image" href={itemData.imageUrl} />
-
-              <img
+              <Imgproxy
+                id={`item-card-${itemData.id}`}
                 src={itemData.imageUrl}
                 alt="item"
-                className="size-full object-contain drop-shadow-lg"
+                className="absolute inset-0 size-full object-contain"
+                pictureClassName="size-full"
+                fill
               />
             </div>
           </div>

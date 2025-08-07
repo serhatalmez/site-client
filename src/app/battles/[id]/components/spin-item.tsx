@@ -2,6 +2,7 @@
 import React, { useRef } from "react";
 import type { ClassNameValue } from "tailwind-merge";
 
+import { Imgproxy } from "@/components/imgproxy";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
@@ -63,17 +64,11 @@ const SpinItem = ({
           }}
         />
 
-        <link rel="preload" href={item.imageUrl} as="image" />
-        <img
-          src={item.imageUrl}
+        <Imgproxy
           id={itemImgDivId}
+          src={item.imageUrl}
           alt={`${item.name} skin`}
-          className={cn(
-            "absolute z-[5] w-[56px] md:w-[130px]",
-            "invert-(0.02) absolute z-10",
-            "drop-shadow-item-shadow",
-          )}
-          draggable={false}
+          pictureClassName={"absolute z-[5] w-[56px] md:w-[130px]"}
         />
       </div>
     );
