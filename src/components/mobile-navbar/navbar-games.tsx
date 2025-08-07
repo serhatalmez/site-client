@@ -1,4 +1,5 @@
 import { useRouter } from "next/navigation";
+import { i18n } from "@lingui/core";
 
 import { games } from "@/constants/games";
 import NavbarGamesIcon from "@/icons/navbar_games.svg";
@@ -11,9 +12,9 @@ const NavbarGames = () => {
         <div className="font-semibold text-white"> Games</div>
       </div>
       <div className="flex w-full flex-col items-start justify-center gap-1">
-        {games.map((game) => (
+        {games.map((game, index) => (
           <div
-            key={game.name}
+            key={index}
             className="flex w-full cursor-pointer items-center gap-3 rounded bg-dark-3 p-5"
             onClick={() => {
               router.push(game.routes[0]);
@@ -21,7 +22,7 @@ const NavbarGames = () => {
           >
             <game.icon className="size-4 text-light-2" />
             <div className="text-sm font-semibold text-light-3">
-              {game.name}
+              {typeof game.name === "string" ? game.name : i18n._(game.name)}
             </div>
           </div>
         ))}

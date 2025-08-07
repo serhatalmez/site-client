@@ -1,5 +1,6 @@
 "use client";
-import { Trans } from "@lingui/react/macro";
+import { Trans } from "@lingui/react";
+import { Trans as TransMacro } from "@lingui/react/macro";
 import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -13,34 +14,72 @@ import CopyableField from "../copyable-field";
 import { Label } from "../ui/label";
 
 interface IGameInfo {
-  title: React.ReactNode;
+  titleId: string;
+  titleDefault: string;
   className?: string;
-  description?: React.ReactNode;
-  features?: { icon: React.ElementType; text: React.ReactNode }[];
-  rules?: React.ReactNode[];
+  descriptionId?: string;
+  descriptionDefault?: string;
+  features?: { icon: React.ElementType; textId: string; textDefault: string }[];
+  rules?: { id: string; default: string; key: string }[];
   modes?: {
-    name: React.ReactNode;
-    description: React.ReactNode;
-    formats: React.ReactNode;
+    nameId: string;
+    nameDefault: string;
+    descriptionId: string;
+    descriptionDefault: string;
+    formatsId: string;
+    formatsDefault: string;
   }[];
-  tips?: { name: React.ReactNode; text: React.ReactNode }[];
-  cards?: { name: React.ReactNode; description: React.ReactNode }[];
-  keyInfo?: { name: React.ReactNode; text: React.ReactNode }[];
+  tips?: {
+    nameId: string;
+    nameDefault: string;
+    textId: string;
+    textDefault: string;
+  }[];
+  cards?: {
+    nameId: string;
+    nameDefault: string;
+    descriptionId: string;
+    descriptionDefault: string;
+  }[];
+  keyInfo?: {
+    nameId: string;
+    nameDefault: string;
+    textId: string;
+    textDefault: string;
+  }[];
   gameStats?: {
     icon: React.ElementType;
-    title: React.ReactNode;
-    desc: React.ReactNode;
+    titleId: string;
+    titleDefault: string;
+    descId: string;
+    descDefault: string;
   }[];
-  multipliers?: { name: React.ReactNode; value: React.ReactNode }[];
-  pointSystem?: { name: React.ReactNode; text: React.ReactNode }[];
+  multipliers?: {
+    nameId: string;
+    nameDefault: string;
+    valueId: string;
+    valueDefault: string;
+  }[];
+  pointSystem?: {
+    nameId: string;
+    nameDefault: string;
+    textId: string;
+    textDefault: string;
+  }[];
   categories?: {
-    name: React.ReactNode;
-    description: React.ReactNode;
-    guidelines: React.ReactNode;
+    nameId: string;
+    nameDefault: string;
+    descriptionId: string;
+    descriptionDefault: string;
+    guidelinesId: string;
+    guidelinesDefault: string;
   }[];
   rainsPerHour?: {
-    name: React.ReactNode;
-    description: React.ReactNode;
+    nameId: string;
+    nameDefault: string;
+    descriptionId?: string;
+    descriptionDefault?: string;
+    description?: string;
   }[];
 }
 
@@ -62,17 +101,25 @@ const InfoCardModal = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      title={gameInfo?.title}
+      title={
+        gameInfo ? (
+          <Trans id={gameInfo.titleId} message={gameInfo.titleDefault} />
+        ) : undefined
+      }
       className={twMerge("md:max-w-[550px]", gameInfo?.className)}
     >
       {gameInfo && (
         <div className="mx-auto w-full">
           <div className="space-y-6">
             {/* Description */}
-
-            <p className="text-sm leading-relaxed text-foreground">
-              {gameInfo.description}
-            </p>
+            {gameInfo.descriptionId && gameInfo.descriptionDefault && (
+              <p className="text-sm leading-relaxed text-foreground">
+                <Trans
+                  id={gameInfo.descriptionId}
+                  message={gameInfo.descriptionDefault}
+                />
+              </p>
+            )}
 
             <div className="flex flex-col gap-2">
               {gameInfo.features && (
@@ -84,7 +131,10 @@ const InfoCardModal = () => {
                     >
                       <feature.icon className="size-3.5 text-yellow-2" />
                       <span className="text-xs leading-none text-light-2">
-                        {feature.text}
+                        <Trans
+                          id={feature.textId}
+                          message={feature.textDefault}
+                        />
                       </span>
                     </div>
                   ))}
@@ -99,11 +149,18 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray flex flex-col items-start justify-center rounded bg-dark-1 p-6 py-3"
                     >
-                      <p className="mb-1 text-white">{mode.name}</p>
-                      <p className="text-xs text-foreground">
-                        {mode.description}
+                      <p className="mb-1 text-white">
+                        <Trans id={mode.nameId} message={mode.nameDefault} />
                       </p>
-                      {/* <p className="text-sm text-foreground">{mode.formats}</p> */}
+                      <p className="text-xs text-foreground">
+                        <Trans
+                          id={mode.descriptionId}
+                          message={mode.descriptionDefault}
+                        />
+                      </p>
+                      {/* <p className="text-sm text-foreground">
+                        <Trans id={mode.formatsId} message={mode.formatsDefault} />
+                      </p> */}
                     </div>
                   ))}
                 </div>
@@ -118,9 +175,11 @@ const InfoCardModal = () => {
                       className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
                     >
                       <p className="mb-1 text-sm font-bold text-yellow-2">
-                        {info.name}
+                        <Trans id={info.nameId} message={info.nameDefault} />
                       </p>
-                      <p className="text-gray-t mb-2 text-xs">{info.text}</p>
+                      <p className="text-gray-t mb-2 text-xs">
+                        <Trans id={info.textId} message={info.textDefault} />
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -134,8 +193,12 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
                     >
-                      <p className="text-sm text-white">{mult.name}</p>
-                      <p className="text-lg text-foreground">{mult.value}</p>
+                      <p className="text-sm text-white">
+                        <Trans id={mult.nameId} message={mult.nameDefault} />
+                      </p>
+                      <p className="text-lg text-foreground">
+                        <Trans id={mult.valueId} message={mult.valueDefault} />
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -149,9 +212,14 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-6 text-center"
                     >
-                      <p className="mb-1 text-sm text-white">{card.name}</p>
+                      <p className="mb-1 text-sm text-white">
+                        <Trans id={card.nameId} message={card.nameDefault} />
+                      </p>
                       <p className="text-xs text-foreground">
-                        {card.description}
+                        <Trans
+                          id={card.descriptionId}
+                          message={card.descriptionDefault}
+                        />
                       </p>
                     </div>
                   ))}
@@ -159,7 +227,6 @@ const InfoCardModal = () => {
               )}
 
               {/* Categories */}
-
               {gameInfo.categories && (
                 <div className="grid grid-cols-3 gap-3">
                   {gameInfo.categories.map((category, index) => (
@@ -167,12 +234,23 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray rounded bg-dark-1 p-3 text-center"
                     >
-                      <p className="text-sm text-white">{category.name}</p>
+                      <p className="text-sm text-white">
+                        <Trans
+                          id={category.nameId}
+                          message={category.nameDefault}
+                        />
+                      </p>
                       <p className="my-2 text-xs text-foreground">
-                        {category.description}
+                        <Trans
+                          id={category.descriptionId}
+                          message={category.descriptionDefault}
+                        />
                       </p>
                       <p className="text-xs text-foreground">
-                        {category.guidelines}
+                        <Trans
+                          id={category.guidelinesId}
+                          message={category.guidelinesDefault}
+                        />
                       </p>
                     </div>
                   ))}
@@ -188,13 +266,16 @@ const InfoCardModal = () => {
                       className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
                     >
                       <p className="mb-1 text-sm font-bold text-yellow-2">
-                        {info.name}
+                        <Trans id={info.nameId} message={info.nameDefault} />
                       </p>
-                      <p className="text-gray-t mb-2 text-xs">{info.text}</p>
+                      <p className="text-gray-t mb-2 text-xs">
+                        <Trans id={info.textId} message={info.textDefault} />
+                      </p>
                     </div>
                   ))}
                 </div>
               )}
+
               {/* Tips */}
               {gameInfo.rainsPerHour && (
                 <div className="flex flex-col gap-3">
@@ -204,18 +285,27 @@ const InfoCardModal = () => {
                       className="shadow-gray flex items-center justify-between rounded bg-dark-1 p-3"
                     >
                       <span className="text-sm text-white">
-                        {tip.name} deposited
+                        <Trans id={tip.nameId} message={tip.nameDefault} />{" "}
+                        deposited
                       </span>
                       <div className="flex items-center gap-2">
                         <Clock className="size-3.5 text-yellow-2" />
                         <span className="text-xs font-normal text-yellow-2">
-                          {tip.description}
+                          {tip.descriptionId && tip.descriptionDefault ? (
+                            <Trans
+                              id={tip.descriptionId}
+                              message={tip.descriptionDefault}
+                            />
+                          ) : (
+                            tip.description
+                          )}
                         </span>
                       </div>
                     </div>
                   ))}
                 </div>
               )}
+
               {gameInfo.tips && (
                 <div className="grid grid-cols-3 gap-3">
                   {gameInfo.tips.map((tip, index) => (
@@ -223,8 +313,12 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
                     >
-                      <p className="text-sm text-white">{tip.name}</p>
-                      <p className="text-gray-t mb-2 text-xs">{tip.text}</p>
+                      <p className="text-sm text-white">
+                        <Trans id={tip.nameId} message={tip.nameDefault} />
+                      </p>
+                      <p className="text-gray-t mb-2 text-xs">
+                        <Trans id={tip.textId} message={tip.textDefault} />
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -240,9 +334,11 @@ const InfoCardModal = () => {
                     >
                       <stat.icon className="mx-auto mb-2 size-5 text-yellow-2" />
                       <p className="text-sm font-medium text-light-2">
-                        {stat.title}
+                        <Trans id={stat.titleId} message={stat.titleDefault} />
                       </p>
-                      <p className="text-gray-t text-xs">{stat.desc}</p>
+                      <p className="text-gray-t text-xs">
+                        <Trans id={stat.descId} message={stat.descDefault} />
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -253,30 +349,38 @@ const InfoCardModal = () => {
             {gameInfo.rules && (
               <div className="shadow-gray flex flex-col gap-3 rounded bg-dark-1 p-6">
                 <Label className=" text-lg leading-none text-white">
-                  <Trans id="info.card.modal.rules">Rules</Trans>
+                  <TransMacro id="info.card.modal.rules">Rules</TransMacro>
                 </Label>
 
                 <div className="flex flex-col pl-3">
                   {gameInfo.rules.map((rule, index) => (
-                    <div key={index} className="group flex items-center gap-2">
+                    <div
+                      key={rule.key || index}
+                      className="group flex items-center gap-2"
+                    >
                       <div className="size-1 rounded-full bg-foreground" />
-                      <p className="text-sm text-foreground">{rule}</p>
+                      <p className="text-sm text-foreground">
+                        <Trans id={rule.id} message={rule.default} />
+                      </p>
                     </div>
                   ))}
                 </div>
               </div>
             )}
+
             {data?.data && (data.data.serverSeed || data.data.eosBlockId) && (
               <div className="mt-3 flex flex-col gap-3">
                 <Label className=" text-bold text-lg font-semibold text-white ">
-                  <Trans id="infoCardModal.provablyFair">Provably Fair</Trans>
+                  <TransMacro id="infoCardModal.provablyFair">
+                    Provably Fair
+                  </TransMacro>
                 </Label>
                 <p className="text-sm leading-relaxed text-foreground">
-                  <Trans id="infoCardModal.provablyFairText">
+                  <TransMacro id="infoCardModal.provablyFairText">
                     The following information is regarding the current game as
                     of opening of this menu, please refresh the page to get the
                     latest information.
-                  </Trans>
+                  </TransMacro>
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="shadow-gray rounded bg-dark-1 p-4">

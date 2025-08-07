@@ -1,5 +1,6 @@
 "use client";
 import { t } from "@lingui/core/macro";
+import { Trans } from "@lingui/react";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
@@ -22,9 +23,12 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
+import { i18n } from "@lingui/core";
 const getGameIcon = (gameType: string) => {
   const game = games.find(
-    (g) => stringCleaner(g.name) === stringCleaner(gameType),
+    (g) =>
+      typeof g.name === "string" &&
+      stringCleaner(g.name) === stringCleaner(gameType),
   );
   if (game) {
     return <game.icon />;
@@ -207,14 +211,14 @@ const Bets: React.FC = () => {
 
   const playsTabs = [
     {
-      name: t`All`,
+      name: <Trans id="games.all" message="All" />,
       onClick: () => handleTypeChange(""),
     },
     ...games.map((game) => ({
-      name: stringCleaner(game.label || game.name),
-      value: game.name,
-      icon: getGameIcon(game.name),
-      onClick: () => handleTypeChange(game.name),
+      name: typeof game.name === "string" ? game.name : i18n._(game.name),
+      value: game.labelDefault,
+      icon: <game.icon />,
+      onClick: () => handleTypeChange(game.labelDefault),
     })),
   ];
 

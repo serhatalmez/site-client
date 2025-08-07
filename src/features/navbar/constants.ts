@@ -1,5 +1,5 @@
-import { Trans } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
 
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
@@ -7,7 +7,16 @@ import MinesIcon from "@/icons/mines.svg";
 import RouletteIcon from "@/icons/spin.svg";
 
 interface NavbarItem {
-  title: string | ReactNode;
+  title: MessageDescriptor;
+  url?: string;
+  icon?: React.FC<React.SVGProps<SVGSVGElement>>;
+  isGambling?: boolean;
+  onClick?: () => void;
+  needAuth?: boolean;
+}
+
+interface OtherGames {
+  title?: string;
   url?: string;
   icon?: React.FC<React.SVGProps<SVGSVGElement>>;
   isGambling?: boolean;
@@ -17,23 +26,23 @@ interface NavbarItem {
 
 const Game_Items: NavbarItem[] = [
   {
-    title: <Trans id="navbar.spin">Spin</Trans>,
+    title: msg`Spin`,
     url: "/spin",
     icon: RouletteIcon,
     isGambling: true,
   },
   {
-    title: <Trans id="navbar.cases">Cases</Trans>,
+    title: msg`Cases`,
     url: "/cases",
     icon: CasesIcon,
   },
   {
-    title: <Trans id="navbar.battles">Battles</Trans>,
+    title: msg`Battles`,
     url: "/battles",
     icon: BattlesIcon,
   },
   {
-    title: <Trans id="navbar.mines">Mines</Trans>,
+    title: msg`Mines`,
     url: "/mines",
     icon: MinesIcon,
     isGambling: true,
@@ -41,4 +50,4 @@ const Game_Items: NavbarItem[] = [
 ];
 
 export { Game_Items };
-export type { NavbarItem };
+export type { NavbarItem, OtherGames };

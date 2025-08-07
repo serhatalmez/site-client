@@ -90,7 +90,7 @@ const CreationCase = ({
                 color: tag.colors.text,
               }}
             >
-              {tag.label}
+              <Trans id={tag.labelId}>{tag.labelDefault}</Trans>
             </div>
           ))}
       </div>

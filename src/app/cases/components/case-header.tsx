@@ -172,7 +172,9 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
               <SelectItem key={key} value={key} className={tag.selectClassName}>
                 <div className="flex flex-row items-center gap-2 ">
-                  <span className="truncate">{tag.label}</span>
+                  <span className="truncate">
+                    <Trans id={tag.labelId}>{tag.labelDefault}</Trans>
+                  </span>
                 </div>
               </SelectItem>
             ))}

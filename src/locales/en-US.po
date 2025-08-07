@@ -13,26 +13,35 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/app/faq/constants/questions.ts
+msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
+msgstr "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
+
 #: src/app/profile/components/transactions.tsx
 msgid "Type"
 msgstr "Type"
 
-#: src/constants/games.tsx
+#: src/app/faq/constants/questions.ts
+msgid "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
+msgstr "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
+
+#: src/features/navbar/constants.ts
+#: src/constants/games.ts
 msgid "Spin"
 msgstr "Spin"
-
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "24/7 Moderation"
-msgstr "24/7 Moderation"
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deactivated At"
 msgstr "Deactivated At"
 
-#: src/constants/games.tsx
+#: src/features/navbar/constants.ts
+#: src/constants/games.ts
 msgid "Cases"
 msgstr "Cases"
+
+#: src/components/navbar/navbar.tsx
+msgid "Rewards"
+msgstr "Rewards"
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deposited"
@@ -46,13 +55,25 @@ msgstr "TIME"
 msgid "User"
 msgstr "User"
 
+#: src/constants/rules-cards.ts
+msgid ""
+"2. Do not share personal information or request private details from\n"
+"        others."
+msgstr ""
+"2. Do not share personal information or request private details from\n"
+"        others."
+
+#: src/app/faq/constants/questions.ts
+msgid "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
+msgstr "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
+
 #: src/app/battles/[id]/components/battle-header.tsx
 msgid "Case Battle"
 msgstr "Case Battle"
 
-#: src/features/battles/constants.tsx
-#~ msgid "Terminal"
-#~ msgstr "Terminal"
+#: src/constants/rules-cards.ts
+msgid "24/7 Moderation"
+msgstr "24/7 Moderation"
 
 #: src/app/profile/components/bets.tsx
 msgid "Case"
@@ -62,22 +83,66 @@ msgstr "Case"
 msgid "Activated At"
 msgstr "Activated At"
 
-#: src/features/battles/constants.tsx
-#~ msgid "Normal"
-#~ msgstr "Normal"
+#: src/components/navbar/navbar.tsx
+msgid "Affiliates"
+msgstr "Affiliates"
+
+#: src/constants/rules-cards.ts
+msgid "4. Report any suspicious behavior or rule violations to moderators."
+msgstr "4. Report any suspicious behavior or rule violations to moderators."
+
+#: src/app/faq/constants/questions.ts
+msgid "How do I report a bug?"
+msgstr "How do I report a bug?"
+
+#: src/app/faq/constants/questions.ts
+msgid ""
+"Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
+"Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
+msgstr ""
+"Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
+"Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
+
+#: src/app/faq/constants/questions.ts
+msgid "How do we prove our games are fair?"
+msgstr "How do we prove our games are fair?"
+
+#: src/constants/rules-cards.ts
+msgid "5. No harassment, spam, or offensive content."
+msgstr "5. No harassment, spam, or offensive content."
+
+#: src/components/navbar/navbar.tsx
+msgid "Vault"
+msgstr "Vault"
+
+#: src/app/faq/constants/questions.ts
+msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+msgstr "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
 
 #. placeholder {0}: NOTIFICATION_CODE_TEXTS[notification.code]
+#. placeholder {0}: tag.labelDefault
 #: src/lib/parseNotification.tsx
+#: src/app/cases/components/case-header.tsx
+#: src/app/battles/create/components/creation-case.tsx
+#: src/app/battles/create/components/case-selector.tsx
 msgid "{0}"
 msgstr "{0}"
 
-#: src/features/battles/constants.tsx
-#~ msgid "Team"
-#~ msgstr "Team"
+#: src/app/faq/constants/questions.ts
+msgid "Bounties are rewarded based on the severity and impact of the reported bug. Rewards can range from site tokens to monetary compensation. The exact reward will be determined by our team after evaluating the bug."
+msgstr "Bounties are rewarded based on the severity and impact of the reported bug. Rewards can range from site tokens to monetary compensation. The exact reward will be determined by our team after evaluating the bug."
 
-#: src/features/battles/constants.tsx
-#~ msgid "Group"
-#~ msgstr "Group"
+#: src/app/faq/constants/questions.ts
+msgid "How do I mute sounds?"
+msgstr "How do I mute sounds?"
+
+#: src/constants/rules-cards.ts
+msgid "Chat Rules"
+msgstr "Chat Rules"
+
+#: src/app/faq/constants/questions.ts
+msgid "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
+msgstr "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
 
 #: src/app/profile/components/bets.tsx
 msgid "Game"
@@ -87,16 +152,36 @@ msgstr "Game"
 msgid "Time"
 msgstr "Time"
 
-#: src/app/profile/components/bets.tsx
+#: src/app/faq/constants/questions.ts
+msgid "How to contact support?"
+msgstr "How to contact support?"
+
+#: src/app/faq/constants/questions.ts
+msgid ""
+"There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
+"If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
+msgstr ""
+"There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
+"If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
+
 #: src/app/cases/components/cases-client.tsx
 #: src/app/cases/components/case-header.tsx
 msgid "All"
 msgstr "All"
 
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "No-Spam Policy"
-msgstr "No-Spam Policy"
+#: src/app/faq/constants/questions.ts
+msgid "The time to receive a bounty can vary depending on the complexity of the bug and the verification process. Our team will review the report and, if valid, process the reward as quickly as possible."
+msgstr "The time to receive a bounty can vary depending on the complexity of the bug and the verification process. Our team will review the report and, if valid, process the reward as quickly as possible."
+
+#: src/app/faq/constants/questions.ts
+msgid ""
+"CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
+"Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
+"No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
+msgstr ""
+"CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
+"Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
+"No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
 
 #: src/app/profile/components/transactions.tsx
 #: src/app/profile/components/bets.tsx
@@ -104,10 +189,25 @@ msgstr "No-Spam Policy"
 msgid "Result"
 msgstr "Result"
 
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "Safe Environment"
-msgstr "Safe Environment"
+#: src/features/navbar/constants.ts
+msgid "Battles"
+msgstr "Battles"
+
+#: src/components/navbar/navbar.tsx
+msgid "Redeem Code"
+msgstr "Redeem Code"
+
+#: src/app/faq/constants/questions.ts
+msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support"
+msgstr "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support"
+
+#: src/app/faq/constants/questions.ts
+msgid "What kind of bugs are eligible for a bounty?"
+msgstr "What kind of bugs are eligible for a bounty?"
+
+#: src/app/faq/constants/questions.ts
+msgid "Why can't I deposit?"
+msgstr "Why can't I deposit?"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -485,36 +585,6 @@ msgid "battle.item.percentage.create.mode_not_available"
 msgstr "mode is not available."
 
 #. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.mode.sort.group"
-#~ msgstr "Group"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.mode.sort.group.description"
-#~ msgstr "Open cases together with friends. Earn your share of the winnings."
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.mode.sort.normal"
-#~ msgstr "Normal"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.mode.sort.normal.description"
-#~ msgstr "Classic 1v1 battle mode. Open cases against opponents and win skins."
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.mode.sort.team"
-#~ msgstr "Team"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.mode.sort.team.description"
-#~ msgstr "Battle with a friend against other teams. Open cases and win skins."
-
-#. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
 msgid "battle.options"
 msgstr "Battle Options"
@@ -605,26 +675,6 @@ msgid "battle.preparing.join"
 msgstr "Join Battle"
 
 #. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.sort.latest"
-#~ msgstr "Latest"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.sort.oldest"
-#~ msgstr "Oldest"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.sort.price.asc"
-#~ msgstr "Price: Low to High"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-#~ msgid "battle.sort.price.desc"
-#~ msgstr "Price: High to Low"
-
-#. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
 msgid "battle.unknown_user"
 msgstr "\"Unknown User\""
@@ -670,89 +720,14 @@ msgid "battles.case.selector.sort.price.desc"
 msgstr "Highest Price"
 
 #. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.case_tags.any_risk"
-msgstr "Any Risk"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.case_tags.high_risk"
-msgstr "High Risk"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.case_tags.low_risk"
-msgstr "Low Risk"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.case_tags.medium_risk"
-msgstr "Medium Risk"
-
-#. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.fill.bots"
 msgstr "Fill Bot"
 
 #. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.gamemode.group.description"
-msgstr "\"Open cases together with friends. Earn your share of the winnings.\""
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.gamemode.group.title"
-msgstr "Group"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.gamemode.normal.description"
-msgstr "\"Classic 1v1 battle mode. Open cases against opponents and win skins.\""
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.gamemode.normal.title"
-msgstr "Normal"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.gamemode.team.description"
-msgstr "\"Battle with a friend against other teams. Open cases and win skins.\""
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.gamemode.team.title"
-msgstr "Team"
-
-#. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.join"
 msgstr "Join"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.mode.group"
-msgstr "Group"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.mode.jackpot"
-msgstr "Jackpot"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.mode.normal"
-msgstr "Normal"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.mode.team"
-msgstr "Team"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.mode.terminal"
-msgstr "Terminal"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-client.tsx
@@ -773,26 +748,6 @@ msgstr "Fill Bots"
 #: src/app/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.ready"
 msgstr "Ready"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.sort.latest"
-msgstr "Latest"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.sort.oldest"
-msgstr "Oldest"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.sort.price.asc"
-msgstr "Price: Low to High"
-
-#. js-lingui-explicit-id
-#: src/features/battles/constants.tsx
-msgid "battles.sort.price.desc"
-msgstr "Price: High to Low"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-client.tsx
@@ -1130,41 +1085,6 @@ msgid "chat.rain.tip"
 msgstr "Tip Rain"
 
 #. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "chat.rules.1"
-msgstr "1. Use appropriate language and maintain respectful communication at all times."
-
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "chat.rules.2"
-msgstr "2. Do not share personal information or request private details from others."
-
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "chat.rules.3"
-msgstr "3. Avoid spamming, excessive caps, or flooding the chat with repeated messages."
-
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "chat.rules.4"
-msgstr "4. Report any suspicious behavior or rule violations to moderators."
-
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "chat.rules.5"
-msgstr "5. No harassment, spam, or offensive content."
-
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "chat.rules.6"
-msgstr "6. Do not make trades outside the platform related to tips to avoid potential scams."
-
-#. js-lingui-explicit-id
-#: src/constants/rules-cards.tsx
-msgid "chat.rules.title"
-msgstr "Chat Rules"
-
-#. js-lingui-explicit-id
 #: src/components/chat/chat-input.tsx
 msgid "chat.type.message"
 msgstr "Type message"
@@ -1264,6 +1184,10 @@ msgstr "Creator Program"
 msgid "data.search.placeholder"
 msgstr "Search..."
 
+#: src/constants/rules-cards.ts
+msgid "No-Spam Policy"
+msgstr "No-Spam Policy"
+
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
 msgid "enable"
@@ -1320,129 +1244,13 @@ msgid "events.weeklyRaffleDescription"
 msgstr "Bet and win tickets to the raffle"
 
 #. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.1"
-msgstr "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.<0/>Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.<1/>No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.10"
-msgstr "Bounties are rewarded based on the severity and impact of the reported bug. Rewards can range from site tokens to monetary compensation. The exact reward will be determined by our team after evaluating the bug."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.11"
-msgstr "The time to receive a bounty can vary depending on the complexity of the bug and the verification process. Our team will review the report and, if valid, process the reward as quickly as possible."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.12"
-msgstr "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.2"
-msgstr "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away: <0/>Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occured."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.3"
-msgstr "If you have deposited items or currency to obtain site tokens and have not recieved them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowladge, wether this be recipts or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.4"
-msgstr "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.5"
-msgstr "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.6"
-msgstr "There is an option to mute sounds or turn them slightly down in the profile page > settings.<0/>If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.7"
-msgstr "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.8"
-msgstr "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.answer.9"
-msgstr "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.1"
-msgstr "How do we prove our games are fair?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.10"
-msgstr "How are bounties rewarded?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.11"
-msgstr "How long does it take to receive a bounty?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.12"
-msgstr "Can I report bugs anonymously?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.2"
-msgstr "Why can't I deposit?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.3"
-msgstr "I deposited items but I was not credited?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.4"
-msgstr "Why can't I claim faucet or redeem a code?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.5"
-msgstr "How to contact support?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.6"
-msgstr "How do I mute sounds?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.7"
-msgstr "What is a bug bounty?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.8"
-msgstr "How do I report a bug?"
-
-#. js-lingui-explicit-id
-#: src/app/faq/constants/questions.tsx
-msgid "faq.question.9"
-msgstr "What kind of bugs are eligible for a bounty?"
-
-#. js-lingui-explicit-id
 #: src/app/faq/components/faq-client.tsx
 msgid "faq.title.1"
 msgstr "Frequently Asked Questions"
+
+#: src/app/faq/constants/questions.ts
+msgid "How long does it take to receive a bounty?"
+msgstr "How long does it take to receive a bounty?"
 
 #. js-lingui-explicit-id
 #: src/components/footer.tsx
@@ -1490,604 +1298,13 @@ msgid "footer.links.tos"
 msgstr "TOS"
 
 #. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.description"
-msgstr "Compete in thrilling case openings against other players. Choose from multiple battle modes and test your luck in 1v1, 1v1v1, or team battles. Each mode offers a unique twist on the classic case opening experience."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.features.1"
-msgstr "Multiple Modes"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.features.2"
-msgstr "Provably Fair"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.features.3"
-msgstr "Battle your friends"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.cursed.description"
-msgstr "Reverse battles where lowest value wins"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.cursed.formats"
-msgstr "1v1, 1v1v1, 1v1v1v1, 2v2"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.cursed.name"
-msgstr "Cursed"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.group.description"
-msgstr "All drops combined and split between players"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.group.formats"
-msgstr "Free-for-all"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.group.name"
-msgstr "Group"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.normal.description"
-msgstr "Classic head-to-head battles where highest value wins"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.normal.formats"
-msgstr "1v1, 1v1v1, 1v1v1v1, 2v2"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.modes.normal.name"
-msgstr "Normal"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.rules.0"
-msgstr "Select your preferred battle mode and team size"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.rules.1"
-msgstr "Choose your cases to open in the battle"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.rules.2"
-msgstr "All participants must confirm to start the battle"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.rules.3"
-msgstr "Winners are determined based on the battle mode rules"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.battles.title"
-msgstr "Case Battles"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.case.description"
-msgstr "Open a case and win a skin. The skin you win is determined by the case you open. Confirm the drop rates by clicking on a case."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.case.features.1"
-msgstr "Provably Fair"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.case.features.2"
-msgstr "Instant Results"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.case.features.3"
-msgstr "High Quality Skins"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.case.rules.0"
-msgstr "You can open multiple cases at once."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.case.rules.1"
-msgstr "Demo mode is available to test the game using real odds."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.case.title"
-msgstr "Case Opening"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.generalConduct.description"
-msgstr "Basic rules for respectful communication"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.generalConduct.guidelines"
-msgstr "No harassment, spam, or offensive content"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.generalConduct.name"
-msgstr "General Conduct"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.scamPrevention.description"
-msgstr "Tips to avoid scams and protect your account"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.scamPrevention.guidelines"
-msgstr "Do not make trades outside the platform related to tips"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.scamPrevention.name"
-msgstr "Scam Prevention"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.support.description"
-msgstr "Guidelines for seeking assistance"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.support.guidelines"
-msgstr "Clear questions, patient communication"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.categories.support.name"
-msgstr "Support"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.description"
-msgstr "Ensure a positive and respectful environment for all users. Our chat system is designed to foster meaningful interactions while maintaining community standards. Follow these guidelines to keep conversations constructive and enjoyable for everyone."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.features.1"
-msgstr "24/7 Moderation"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.features.2"
-msgstr "Safe Environment"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.features.3"
-msgstr "No-Spam Policy"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.rules.0"
-msgstr "Use appropriate language and maintain respectful communication at all times"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.rules.1"
-msgstr "Do not share personal information or request private details from others"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.rules.2"
-msgstr "Avoid spamming, excessive caps, or flooding the chat with repeated messages"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.rules.3"
-msgstr "Report any suspicious behavior or rule violations to moderators"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.chat.title"
-msgstr "Chat Rules"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.description"
-msgstr "Compete against other players in our weekly leaderboard challenge. Earn points based on your gameplay across different game modes, where higher risk games reward more points. Rise to the top and claim your position as the weekly champion!"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.features.1"
-msgstr "Weekly Resets"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.features.2"
-msgstr "Play Points"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.features.3"
-msgstr "Weekly Rewards"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.pointSystem.duration.name"
-msgstr "Duration"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.pointSystem.duration.text"
-msgstr "7 Days, check timer for reset"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.pointSystem.scoring.name"
-msgstr "Scoring"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.pointSystem.scoring.text"
-msgstr "The more you play, the more points you earn"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.pointSystem.victory.name"
-msgstr "Victory"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.pointSystem.victory.text"
-msgstr "Highest point total wins"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.rules.0"
-msgstr "Competition runs for exactly 7 days"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.rules.1"
-msgstr "Points awarded scale with game mode house edge"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.rules.2"
-msgstr "Higher risk games = more points potential"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.rules.3"
-msgstr "Winner determined by total points accumulated"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.leaderboard.title"
-msgstr "Weekly Leaderboard"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.difficulty.description"
-msgstr "Controls the range of possible multipliers"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.difficulty.name"
-msgstr "Difficulty"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.easy.description"
-msgstr "More consistent returns, lower maximum multipliers"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.easy.name"
-msgstr "Easy"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.hard.description"
-msgstr "Highly volatile, maximum potential returns"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.hard.name"
-msgstr "Hard"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.medium.description"
-msgstr "Balanced risk and reward ratio, fair multiplier range"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.medium.name"
-msgstr "Medium"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.rowCount.description"
-msgstr "Affects the variance of multiplier outcomes"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.rowCount.name"
-msgstr "Row Count"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.socialBalls.description"
-msgstr "Check other users balls dropping in real-time"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.cards.socialBalls.name"
-msgstr "Social Balls"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.description"
-msgstr "Experience Plinko with customizable difficulty levels. Choose between different risk levels, each offering unique multiplier ranges. Adjust the number of rows to fine-tune your gaming experience."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.features.1"
-msgstr "Adjustable Difficulty"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.features.2"
-msgstr "Multiple Risk Levels"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.features.3"
-msgstr "Variable Multipliers"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.rules.0"
-msgstr "Select your preferred difficulty level to determine potential multipliers"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.rules.1"
-msgstr "Choose the number of rows to adjust the multiplier ranges"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.rules.2"
-msgstr "Higher difficulties offer larger maximum multipliers but lower minimum values"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.rules.3"
-msgstr "More rows increase the possible multiplier variations"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.plinko.title"
-msgstr "Plinko"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.description"
-msgstr "Join our weekly raffle system where your gameplay earns you tickets for a chance to win big! The more you play, the more tickets you earn, increasing your chances of winning. Our provably fair system ensures completely random and transparent winner selection."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.features.1"
-msgstr "Weekly Draws"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.features.2"
-msgstr "Provably Fair"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.features.3"
-msgstr "Free KYC Ticket"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.keyInfo.duration.name"
-msgstr "Duration"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.keyInfo.duration.text"
-msgstr "7 Days, check timer for reset"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.keyInfo.tickets.name"
-msgstr "Tickets"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.keyInfo.tickets.text"
-msgstr "Earned through gameplay"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.keyInfo.winners.name"
-msgstr "Winners"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.keyInfo.winners.text"
-msgstr "Random fair selection"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.rules.0"
-msgstr "Competition period runs for 7 days"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.rules.1"
-msgstr "Earn tickets based on game mode house edge"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.rules.2"
-msgstr "Get a free ticket by completing KYC"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.rules.3"
-msgstr "Winners randomly selected through provably fair system"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.rules.4"
-msgstr "Multiple tickets increase winning chances"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.raffle.title"
-msgstr "Raffle Leaderboard"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.0.description"
-msgstr "1 rain per 24 hrs"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.0.name"
-msgstr "0"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.1.description"
-msgstr "2 rains per 24 hrs"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.1.name"
-msgstr "0-30"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.2.description"
-msgstr "3 rains per 24 hrs"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.2.name"
-msgstr "30-100"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.3.description"
-msgstr "min 4 rains per 24 hrs"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.3.name"
-msgstr "Over 100"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.rainsPerHour.4.name"
-msgstr "Each additional 100 deposited = +1 entry"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.rain.title"
-msgstr "Rain Tiers"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.description"
-msgstr "Experience the thrill of our premium online spin, featuring instant results and provably fair technology."
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.features.1"
-msgstr "25 Second Rounds"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.features.2"
-msgstr "Provably Fair"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.features.3"
-msgstr "Transparent History"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.black.name"
-msgstr "Black"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.black.value"
-msgstr "2x"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.gold.name"
-msgstr "Gold"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.gold.value"
-msgstr "14x"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.inferno.name"
-msgstr "Inferno"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.inferno.value"
-msgstr "7x"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.white.name"
-msgstr "White"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.multipliers.white.value"
-msgstr "2x"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.rules.0"
-msgstr "Minimum amount: 0.10 coins. Maximum amount varies by color"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.rules.1"
-msgstr "Spin wheel with numbers 1-16"
-
-#. js-lingui-explicit-id
-#: src/constants/info-cards.tsx
-msgid "gameInfoCards.roulette.title"
-msgstr "Classic Spin"
+#: src/app/profile/components/bets.tsx
+msgid "games.all"
+msgstr "All"
+
+#: src/app/faq/constants/questions.ts
+msgid "Can I report bugs anonymously?"
+msgstr "Can I report bugs anonymously?"
 
 #. js-lingui-explicit-id
 #: src/components/header/header.tsx
@@ -2342,16 +1559,6 @@ msgstr "Mins"
 msgid "leaderboard.timer.seconds"
 msgstr "Seconds"
 
-#. js-lingui-explicit-id
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
-#~ msgid "leaderboard.tittle.raffle"
-#~ msgstr "\"Raffle\""
-
-#. js-lingui-explicit-id
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
-#~ msgid "leaderboard.tittle.weekly"
-#~ msgstr "\"Leaderboard\""
-
 #: src/app/profile/components/bets.tsx
 msgid "PNL"
 msgstr "PNL"
@@ -2365,6 +1572,18 @@ msgstr "Loading..."
 #: src/app/skinsback/components/market.tsx
 msgid "market.search.items"
 msgstr "Search for items..."
+
+#: src/app/faq/constants/questions.ts
+msgid "What is a bug bounty?"
+msgstr "What is a bug bounty?"
+
+#: src/constants/rules-cards.ts
+msgid ""
+"1. Use appropriate language and maintain respectful communication at all\n"
+"        times."
+msgstr ""
+"1. Use appropriate language and maintain respectful communication at all\n"
+"        times."
 
 #. js-lingui-explicit-id
 #: src/app/mines/game/bet-input/mines-amount-input.tsx
@@ -2392,24 +1611,9 @@ msgid "multiplier"
 msgstr "Multiplier"
 
 #. js-lingui-explicit-id
-#: src/components/navbar/navbar.tsx
-msgid "navbar.affiliates"
-msgstr "Affiliates"
-
-#. js-lingui-explicit-id
-#: src/features/navbar/constants.tsx
-msgid "navbar.battles"
-msgstr "Battles"
-
-#. js-lingui-explicit-id
 #: src/components/mobile-navbar/navbar-browse.tsx
 msgid "navbar.button.rewards"
 msgstr "Rewards"
-
-#. js-lingui-explicit-id
-#: src/features/navbar/constants.tsx
-msgid "navbar.cases"
-msgstr "Cases"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
@@ -2422,45 +1626,19 @@ msgid "navbar.games"
 msgstr "Games"
 
 #. js-lingui-explicit-id
-#: src/components/navbar/navbar.tsx
-msgid "navbar.leaderboard"
-msgstr "Leaderboard"
-
-#. js-lingui-explicit-id
-#: src/features/navbar/constants.tsx
-msgid "navbar.mines"
-msgstr "Mines"
-
-#. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
 msgid "navbar.notifications"
 msgstr "Notifications"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
-msgid "navbar.redeem_code"
-msgstr "Redeem Code"
-
-#. js-lingui-explicit-id
-#: src/components/navbar/navbar.tsx
-#: src/components/navbar/navbar.tsx
 msgid "navbar.rewards"
 msgstr "Rewards"
-
-#. js-lingui-explicit-id
-#: src/features/navbar/constants.tsx
-msgid "navbar.spin"
-msgstr "Spin"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
 msgid "navbar.support"
 msgstr "Support"
-
-#. js-lingui-explicit-id
-#: src/components/navbar/navbar.tsx
-msgid "navbar.vault"
-msgstr "Vault"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/event-card.tsx
@@ -2560,10 +1738,31 @@ msgstr "You have sent "
 msgid "notification.tip_sent_suffix"
 msgstr " as a tip to {username}"
 
-#: src/constants/games.tsx
+#: src/app/faq/constants/questions.ts
+msgid "I deposited items but I was not c  redited?"
+msgstr "I deposited items but I was not c  redited?"
+
+#: src/features/navbar/constants.ts
+#: src/constants/games.ts
 #: src/app/mines/game/header/mines-header.tsx
 msgid "Mines"
 msgstr "Mines"
+
+#: src/app/faq/constants/questions.ts
+msgid "How are bounties rewarded?"
+msgstr "How are bounties rewarded?"
+
+#: src/constants/rules-cards.ts
+msgid ""
+"3. Avoid spamming, excessive caps, or flooding the chat with repeated\n"
+"        messages."
+msgstr ""
+"3. Avoid spamming, excessive caps, or flooding the chat with repeated\n"
+"        messages."
+
+#: src/app/faq/constants/questions.ts
+msgid "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
+msgstr "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
@@ -3167,11 +2366,6 @@ msgid "rewards.ranks.unlock"
 msgstr "to unlock"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/battle-header.tsx
-#~ msgid "seeds.info.battle.game"
-#~ msgstr "Case Battle"
-
-#. js-lingui-explicit-id
 #: src/components/modals/self-ban.tsx
 msgid "select.days"
 msgstr "Select days"
@@ -3233,6 +2427,10 @@ msgstr "Last 100"
 #: src/app/spin/components/game.tsx
 msgid "spin.timer"
 msgstr "ROLLING IN"
+
+#: src/components/navbar/navbar.tsx
+msgid "Leaderboard"
+msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/tabs.tsx
@@ -3417,13 +2615,21 @@ msgstr "Two Factor Authentication"
 msgid "two.factor.authentication.description"
 msgstr "Increase your accounts security by enabling 2FA"
 
-#: src/constants/games.tsx
+#: src/constants/games.ts
 msgid "Case Battles"
 msgstr "Case Battles"
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Status"
 msgstr "Status"
+
+#: src/constants/rules-cards.ts
+msgid ""
+"6. Do not make trades outside the platform related to tips to avoid\n"
+"        potential scams."
+msgstr ""
+"6. Do not make trades outside the platform related to tips to avoid\n"
+"        potential scams."
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
@@ -3519,10 +2725,14 @@ msgstr "Overall Volume"
 msgid "volume.overall.description"
 msgstr "Adjust the overall volume of the site"
 
+#: src/app/faq/constants/questions.ts
+msgid "Why can't I claim faucet or redeem a code?"
+msgstr "Why can't I claim faucet or redeem a code?"
+
+#: src/constants/rules-cards.ts
+msgid "Safe Environment"
+msgstr "Safe Environment"
+
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Wagered"
 msgstr "Wagered"
-
-#: src/features/battles/constants.tsx
-#~ msgid "Jackpot"
-#~ msgstr "Jackpot"

@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -11,11 +12,14 @@ import {
 import type { BattleGamemodeForm } from "@/features/battles/constants";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import InfoFilled from "@/icons/info_filled.svg";
+
 interface CreateBattleGamemodeItemProps {
   itemType: BattleGamemodeForm;
-  itemTitle: React.ReactNode;
+  itemTitleId: string;
+  itemTitleDefault: string;
   itemGamemode: EBattleMode | string;
-  itemDescription: string | React.ReactNode;
+  itemDescriptionId: string;
+  itemDescriptionDefault: string;
   itemIcon: React.FC<React.SVGProps<SVGSVGElement>>;
   selectedMode: EBattleMode;
   selectedVersus: EBattlePlayerMode;
@@ -47,9 +51,11 @@ const GradientColorForTitleType = {
 
 const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   itemType,
-  itemTitle,
+  itemTitleId,
+  itemTitleDefault,
   itemGamemode,
-  itemDescription,
+  itemDescriptionId,
+  itemDescriptionDefault,
   itemIcon: ItemIcon,
   selectedMode,
   selectedVersus,
@@ -97,10 +103,13 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
 
   const shouldHighlight =
     selectedMode === itemGamemode ||
-    (isSpecialMode && hasSelectedVersus && itemTitle !== "Group");
+    (isSpecialMode && hasSelectedVersus && itemTitleDefault !== "Group");
 
   const isValidPlayerMode = (playerMode: string) => {
-    if (itemTitle === "Group" && playerMode === EBattlePlayerMode.TWO_V_TWO) {
+    if (
+      itemTitleDefault === "Group" &&
+      playerMode === EBattlePlayerMode.TWO_V_TWO
+    ) {
       return false;
     }
     return true;
@@ -128,7 +137,6 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             className={twMerge(
               "text-[#707689] transition-colors duration-200 ease-out",
               shouldHighlight && IconColorsForTitleType[itemType],
-              // IconColorsForTitleType[itemTitle],
             )}
           />
           <div
@@ -137,7 +145,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
               !isSelectable && "text-gray-500",
             )}
           >
-            {itemTitle || itemType}
+            <Trans id={itemTitleId} message={itemTitleDefault} />
           </div>
         </div>
         <TooltipProvider delayDuration={0}>
@@ -145,7 +153,9 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             <TooltipTrigger>
               <InfoFilled className="size-5 text-light-5" />
             </TooltipTrigger>
-            <TooltipContent>{itemDescription}</TooltipContent>
+            <TooltipContent>
+              <Trans id={itemDescriptionId} message={itemDescriptionDefault} />
+            </TooltipContent>
           </Tooltip>
         </TooltipProvider>
       </div>
@@ -166,7 +176,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
                   selectedVersus === item.value) ||
                 (isSpecialMode &&
                   selectedVersus === item.value &&
-                  itemTitle !== "Group")
+                  itemTitleDefault !== "Group")
                   ? "default"
                   : "ghost"
               }

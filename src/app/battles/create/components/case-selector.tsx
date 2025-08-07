@@ -205,7 +205,9 @@ const CaseSelector = () => {
                         className={tag.selectClassName}
                       >
                         <div className="flex flex-row items-center gap-2 ">
-                          <span className="truncate">{tag.label}</span>
+                          <span className="truncate">
+                            <Trans id={tag.labelId}>{tag.labelDefault}</Trans>
+                          </span>
                         </div>
                       </SelectItem>
                     ))}

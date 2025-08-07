@@ -82,8 +82,10 @@ export function CreateBattleForm() {
             <CreateBattleGamemodeItem
               key={index}
               itemType={mode.type}
-              itemTitle={mode.title}
-              itemDescription={mode.description}
+              itemTitleId={mode.titleId}
+              itemTitleDefault={mode.titleDefault}
+              itemDescriptionId={mode.descriptionId}
+              itemDescriptionDefault={mode.descriptionDefault}
               itemGamemode={mode.gamemode}
               itemIcon={mode.icon}
               selectedMode={selectedMode}

@@ -1,6 +1,7 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
+import { Trans as TransMacro } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, ChevronUp, HeadphoneOff } from "lucide-react";
@@ -14,7 +15,7 @@ import { useAppStore } from "@/features/app/store";
 import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
-import type { NavbarItem } from "@/features/navbar/constants";
+import type { NavbarItem, OtherGames } from "@/features/navbar/constants";
 import { Game_Items } from "@/features/navbar/constants";
 import { useModal } from "@/hooks/useModal";
 import GiftIcon from "@/icons/gift_filled.svg";
@@ -43,6 +44,7 @@ import {
   SidebarTrigger,
 } from "../ui/sidebar";
 import { EventCard } from "./event-card";
+import { i18n } from "@lingui/core";
 
 export function AppSidebar() {
   const { me } = useAppStore(
@@ -222,25 +224,25 @@ export function AppSidebar() {
     };
   }, []);
 
-  const Other_Items: NavbarItem[] = [
+  const Other_Items: OtherGames[] = [
     {
-      title: <Trans id="navbar.affiliates">Affiliates</Trans>,
+      title: t`Affiliates`,
       url: "/affiliates",
       icon: LinkIcon,
     },
     {
-      title: <Trans id="navbar.rewards">Rewards</Trans>,
+      title: t`Rewards`,
       url: "/rewards",
       icon: RewardsIcon,
       needAuth: true,
     },
     {
-      title: <Trans id="navbar.leaderboard">Leaderboard</Trans>,
+      title: t`Leaderboard`,
       url: "/leaderboard",
       icon: LeaderboardIcon,
     },
     {
-      title: <Trans id="navbar.vault">Vault</Trans>,
+      title: t`Vault`,
       icon: Vault,
       onClick: () => {
         if (!me) return ssoModal.openModal();
@@ -250,7 +252,7 @@ export function AppSidebar() {
       needAuth: true,
     },
     {
-      title: <Trans id="navbar.redeem_code">Redeem Code</Trans>,
+      title: t`Redeem Code`,
       icon: RedeemCode,
       onClick: () => {
         if (!me) return ssoModal.openModal();
@@ -291,7 +293,7 @@ export function AppSidebar() {
                 variant={activeView === "games" ? "default" : "ghost"}
                 onClick={() => handleActiveView("games")}
               >
-                <Trans id="navbar.games">Games</Trans>
+                <TransMacro id="navbar.games">Games</TransMacro>
               </Button>
               <Button
                 className={cn(
@@ -301,7 +303,7 @@ export function AppSidebar() {
                 variant={activeView === "events" ? "default" : "ghost"}
                 onClick={() => handleActiveView("events")}
               >
-                <Trans id="navbar.events">Events</Trans>
+                <TransMacro id="navbar.events">Events</TransMacro>
               </Button>
             </div>
           </div>
@@ -341,7 +343,7 @@ export function AppSidebar() {
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex text-green-2">
                       {" "}
-                      <Trans id="navbar.rewards">Rewards</Trans>
+                      <TransMacro id="navbar.rewards">Rewards</TransMacro>
                     </span>
                   </div>
                   <div className="ml-auto flex items-center justify-end">
@@ -382,7 +384,8 @@ export function AppSidebar() {
                           }
                           asChild
                           tooltip={
-                            typeof item.title === "string" ? item.title : ""
+                            item.title ||
+                            (typeof item.title === "string" ? item.title : "")
                           }
                           size="lg"
                           className="text-light-4 hover:text-light-2"
@@ -393,7 +396,7 @@ export function AppSidebar() {
                               className="flex items-center gap-3"
                             >
                               {item.icon && <item.icon className="size-5" />}
-                              <span>{item.title}</span>
+                              <span>{i18n._(item.title)}</span>
                             </Link>
                           )}
                         </SidebarMenuButton>
@@ -411,14 +414,14 @@ export function AppSidebar() {
                     <div className="flex flex-col items-center justify-center gap-3 px-4">
                       <EventCard
                         title={
-                          <Trans id="events.weeklyLeaderboard">
+                          <TransMacro id="events.weeklyLeaderboard">
                             Weekly Leaderboard
-                          </Trans>
+                          </TransMacro>
                         }
                         description={
-                          <Trans id="events.weeklyLeaderboardDescription">
+                          <TransMacro id="events.weeklyLeaderboardDescription">
                             Bet and win to climb the leaderboard
-                          </Trans>
+                          </TransMacro>
                         }
                         endDate={leaderboardEndDate}
                         icon="/shared/event-coins.svg"
@@ -428,12 +431,14 @@ export function AppSidebar() {
                       />
                       <EventCard
                         title={
-                          <Trans id="events.weeklyRaffle">Weekly Raffle</Trans>
+                          <TransMacro id="events.weeklyRaffle">
+                            Weekly Raffle
+                          </TransMacro>
                         }
                         description={
-                          <Trans id="events.weeklyRaffleDescription">
+                          <TransMacro id="events.weeklyRaffleDescription">
                             Bet and win tickets to the raffle
-                          </Trans>
+                          </TransMacro>
                         }
                         endDate={raffleEndDate}
                         icon="/shared/event-tickets.svg"
@@ -459,9 +464,7 @@ export function AppSidebar() {
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
                         asChild
-                        tooltip={
-                          typeof item.title === "string" ? item.title : ""
-                        }
+                        tooltip={item.title}
                         size="lg"
                         className="text-light-4 hover:text-light-2"
                         onClick={item.onClick ? item.onClick : undefined}
@@ -500,7 +503,7 @@ export function AppSidebar() {
                     <span>
                       {crispOpen ? <HeadphoneOff /> : <Support />}
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                        <Trans id="navbar.support">Support</Trans>
+                        <TransMacro id="navbar.support">Support</TransMacro>
                         {count > 0 && (
                           <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
                             {count > 0 ? (count > 99 ? "99+" : count) : ""}

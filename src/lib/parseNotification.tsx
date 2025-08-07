@@ -211,7 +211,7 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <div>
             <Trans id="notification.level_unlocked">
-              You've just reached level{" "}
+              You`&apos;`ve just reached level{" "}
             </Trans>
             <LevelArea
               level={level}
