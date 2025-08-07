@@ -2,17 +2,24 @@ import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
+import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
-import { getTicketInfo } from "@/features/leaderboard/domain";
+import { useAppStore } from "@/features/app/store";
+import {
+  getCreatorLeaderboard,
+  getTicketInfo,
+} from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Info from "@/icons/info_filled.svg";
 import { cn } from "@/lib/utils";
 
+import CreatorLeaderboardPage from "./creator-lb-page";
 import { Leaderboard } from "./leaderboard";
 import LeaderBoardNewRaffle from "./raffle/new-raffle";
 
@@ -40,12 +47,37 @@ const Tickets = () => {
 
 const LeaderboardWrapper = () => {
   const [activeTab, setActiveTab] = useState(0);
+  const [creatorName, setCreatorName] = useState("");
+  const [haveUsedCode, setHaveUsedCode] = useState(false);
 
   const { isMobile } = useDeviceSize();
 
   const searchParams = useSearchParams();
 
   const tab = searchParams.get("tab");
+
+  const { data: usedCodeData } = useQuery({
+    queryKey: ["usedAffiliateCode"],
+    queryFn: getUsedAffiliateCode,
+  });
+
+  const { data: creatorData } = useQuery({
+    queryKey: ["creatorLeaderboard"],
+    queryFn: getCreatorLeaderboard,
+  });
+
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
+  useEffect(() => {
+    if (usedCodeData?.data && creatorData?.data) {
+      setHaveUsedCode(true);
+      setCreatorName(creatorData.data.affiliate.username);
+    }
+  }, [usedCodeData, creatorData]);
 
   useEffect(() => {
     if (tab) {
@@ -64,13 +96,13 @@ const LeaderboardWrapper = () => {
       />
       <Image
         src={
-          activeTab === 0
+          activeTab === 1
             ? !isMobile
-              ? "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_v2.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_mobile.webp"
-            : !isMobile
               ? "https://cdn.csgold.bet/assets/v2/lb/rf_header_image.webp"
               : "https://cdn.csgold.bet/assets/v2/lb/rf_header_image_mobile.webp"
+            : !isMobile
+              ? "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_v2.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_mobile.webp"
         }
         alt={activeTab === 0 ? "Leaderboard Header" : "Raffle Header"}
         fill
@@ -79,13 +111,13 @@ const LeaderboardWrapper = () => {
         }
       />
       <div className="main-padding relative flex w-full flex-col items-center gap-12 max-md:gap-4">
-        <div className="flex size-full items-center justify-between max-md:flex-col">
+        <div className="flex w-full items-center justify-between max-md:flex-col">
           <Tabs
             onTabChange={(index) => setActiveTab(index)}
             currentIndex={activeTab}
             buttonClassName="px-6 py-3 h-full"
             containerClassName="h-full"
-            tabsClassName="h-full max-md:h-12"
+            tabsClassName="h-full max-md:flex-nowrap max-md:h-12"
             showContent={false}
             tabs={[
               {
@@ -96,16 +128,34 @@ const LeaderboardWrapper = () => {
                 name: "Raffle",
                 content: <></>,
               },
+              ...(me && haveUsedCode
+                ? [
+                    {
+                      name: `${creatorName}`,
+                      content: <></>,
+                    },
+                  ]
+                : []),
             ]}
           />
           <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-            {activeTab === 0 ? "Leaderboard" : "Raffle"}
+            {activeTab === 0
+              ? "Weekly Leaderboard"
+              : activeTab === 1
+                ? "Raffle"
+                : activeTab === 2
+                  ? `${creatorName} Leaderboard`
+                  : "My Leaderboard"}
           </div>
           <Button
             onClick={() =>
-              activeTab === 0
-                ? rulesModal.openModal({ type: "LEADERBOARD" })
-                : rulesModal.openModal({ type: "RAFFLE" })
+              activeTab === 1
+                ? rulesModal.openModal({ type: "RAFFLE" })
+                : activeTab === 0
+                  ? rulesModal.openModal({ type: "LEADERBOARD" })
+                  : activeTab === 2
+                    ? rulesModal.openModal({ type: "LEADERBOARD" })
+                    : undefined
             }
             disabled={false}
             variant={"ghost"}
@@ -117,6 +167,9 @@ const LeaderboardWrapper = () => {
 
         {activeTab === 0 && <Leaderboard />}
         {activeTab === 1 && <Tickets />}
+        {activeTab === 2 && creatorData && creatorData.data && (
+          <CreatorLeaderboardPage creatorData={creatorData.data} />
+        )}
       </div>
     </div>
   );

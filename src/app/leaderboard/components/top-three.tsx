@@ -79,6 +79,18 @@ const TopThreeNormal = () => {
     }
   };
 
+  const getPrize = (index: number) => {
+    if (
+      leaderboard &&
+      leaderboard.prizeDistribution &&
+      leaderboard.prizeDistribution.length > index
+    ) {
+      return leaderboard.prizeDistribution[index];
+    }
+
+    return 0; // Default prize if not found
+  };
+
   return (
     <div className="absolute flex w-full justify-center gap-12">
       {displayOrder.map((orderIndex) => {
@@ -128,7 +140,7 @@ const TopThreeNormal = () => {
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
                   <Coin />
                   <div className="font-bold text-yellow-2 max-md:text-xs">
-                    {prizeDistribution[orderIndex] ?? 0}
+                    {getPrize(orderIndex)}
                   </div>
                 </div>
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
