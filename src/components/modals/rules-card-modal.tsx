@@ -9,10 +9,10 @@ import CloseIcon from "@/icons/close.svg";
 import Rules from "@/icons/rules.svg";
 import { cn } from "@/lib/utils";
 interface IGameRules {
-  title: string;
+  title: string | React.ReactNode;
   className?: string;
-  features?: { icon: React.ElementType; text: string }[];
-  rules?: string[];
+  features?: { icon: React.ElementType; text: string | React.ReactNode }[];
+  rules?: Array<string | React.ReactNode>;
 }
 
 const RulesCardModal = () => {

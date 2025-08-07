@@ -30,8 +30,12 @@ const RANK_DATA: RankInfo[] = [
     imageUrl: "/assets/gladiator.webp",
     xpAmount: 0,
     topics: [
-      <Trans id="rewards.ranks.gladiator.case">Exclusive Gladiator Case</Trans>,
-      <Trans id="rewards.ranks.gladiator.rakeback">15% Rakeback Case</Trans>,
+      <Trans key="gladiator-case" id="rewards.ranks.gladiator.case">
+        Exclusive Gladiator Case
+      </Trans>,
+      <Trans key="gladiator-rakeback" id="rewards.ranks.gladiator.rakeback">
+        15% Rakeback Case
+      </Trans>,
     ],
   },
   {
@@ -40,8 +44,12 @@ const RANK_DATA: RankInfo[] = [
     imageUrl: "/assets/archer.webp",
     xpAmount: 58000,
     topics: [
-      <Trans id="rewards.ranks.archer.case">Exclusive Archer Case</Trans>,
-      <Trans id="rewards.ranks.archer.rakeback">15% Rakeback Case</Trans>,
+      <Trans key="archer-case" id="rewards.ranks.archer.case">
+        Exclusive Archer Case
+      </Trans>,
+      <Trans key="archer-rakeback" id="rewards.ranks.archer.rakeback">
+        15% Rakeback Case
+      </Trans>,
     ],
   },
   {
@@ -50,8 +58,12 @@ const RANK_DATA: RankInfo[] = [
     imageUrl: "/assets/centurion.webp",
     xpAmount: 878000,
     topics: [
-      <Trans id="rewards.ranks.centurion.case">Exclusive Centurion Case</Trans>,
-      <Trans id="rewards.ranks.centurion.rakeback">15% Rakeback Case</Trans>,
+      <Trans key="centurion-case" id="rewards.ranks.centurion.case">
+        Exclusive Centurion Case
+      </Trans>,
+      <Trans key="centurion-rakeback" id="rewards.ranks.centurion.rakeback">
+        15% Rakeback Case
+      </Trans>,
     ],
   },
   {
@@ -60,9 +72,15 @@ const RANK_DATA: RankInfo[] = [
     imageUrl: "/assets/senator.webp",
     xpAmount: 9500000,
     topics: [
-      <Trans id="rewards.ranks.senator.case">Exclusive Senator Case</Trans>,
-      <Trans id="rewards.ranks.senator.previous">Previous Perks</Trans>,
-      <Trans id="rewards.ranks.senator.bonuses">Tailored Bonuses</Trans>,
+      <Trans key="senator-case" id="rewards.ranks.senator.case">
+        Exclusive Senator Case
+      </Trans>,
+      <Trans key="senator-previous" id="rewards.ranks.senator.previous">
+        Previous Perks
+      </Trans>,
+      <Trans key="senator-bonuses" id="rewards.ranks.senator.bonuses">
+        Tailored Bonuses
+      </Trans>,
     ],
   },
   {
@@ -71,9 +89,15 @@ const RANK_DATA: RankInfo[] = [
     imageUrl: "/assets/amethyst.webp",
     xpAmount: 40000000,
     topics: [
-      <Trans id="rewards.ranks.amethyst.case">Exclusive Amethyst Case</Trans>,
-      <Trans id="rewards.ranks.amethyst.previous">Previous Perks</Trans>,
-      <Trans id="rewards.ranks.amethyst.vip">VIP Perks</Trans>,
+      <Trans key="amethyst-case" id="rewards.ranks.amethyst.case">
+        Exclusive Amethyst Case
+      </Trans>,
+      <Trans key="amethyst-previous" id="rewards.ranks.amethyst.previous">
+        Previous Perks
+      </Trans>,
+      <Trans key="amethyst-vip" id="rewards.ranks.amethyst.vip">
+        VIP Perks
+      </Trans>,
     ],
   },
   {
@@ -82,9 +106,15 @@ const RANK_DATA: RankInfo[] = [
     imageUrl: "/assets/emperor.webp",
     xpAmount: 300000000,
     topics: [
-      <Trans id="rewards.ranks.emperor.case">Exclusive Emperor Case</Trans>,
-      <Trans id="rewards.ranks.emperor.previous">Previous Perks</Trans>,
-      <Trans id="rewards.ranks.emperor.vip">VIP Perks</Trans>,
+      <Trans key="emperor-case" id="rewards.ranks.emperor.case">
+        Exclusive Emperor Case
+      </Trans>,
+      <Trans key="emperor-previous" id="rewards.ranks.emperor.previous">
+        Previous Perks
+      </Trans>,
+      <Trans key="emperor-vip" id="rewards.ranks.emperor.vip">
+        VIP Perks
+      </Trans>,
     ],
   },
 ];

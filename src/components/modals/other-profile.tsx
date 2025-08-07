@@ -149,10 +149,10 @@ const OtherProfile = () => {
                     <BlockIcon className="!size-5" />
                     {isBlocked ? (
                       <TransMacro id="profile.modal.unblock">
-                        "Unblock"
+                        Unblock
                       </TransMacro>
                     ) : (
-                      <TransMacro id="profile.modal.block">"Block"</TransMacro>
+                      <TransMacro id="profile.modal.block">Block</TransMacro>
                     )}
                   </Button>
                   <Button
@@ -162,7 +162,7 @@ const OtherProfile = () => {
                     size={"sm"}
                   >
                     <TipRainIcon className="!size-5" />
-                    <TransMacro id="profile.modal.tip">"Tip"</TransMacro>
+                    <TransMacro id="profile.modal.tip">Tip</TransMacro>
                   </Button>
                 </div>
               )}

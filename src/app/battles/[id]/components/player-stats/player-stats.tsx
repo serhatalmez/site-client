@@ -100,7 +100,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
                 botToName(seat)
               ) : (
                 user.username || (
-                  <Trans id="battle.unknown_user">"Unknown User"</Trans>
+                  <Trans id="battle.unknown_user">Unknown User</Trans>
                 )
               )}
             </span>

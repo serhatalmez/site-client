@@ -54,7 +54,7 @@ function TipModalConfirm({
           )}
           <span className="font-medium text-light-1">
             {receiverProfile.username ?? (
-              <Trans id="tip.modal.confirmation_unknown">"Unknown"</Trans>
+              <Trans id="tip.modal.confirmation_unknown">Unknown</Trans>
             )}
           </span>
           <LevelArea
@@ -83,7 +83,8 @@ function TipModalConfirm({
         type="warning"
         message={
           <Trans id="tip.modal.confirmation_warning">
-            "Never send a tip to someone you don't know as it could be a scam."
+            Never send a tip to someone you don&rsquo;t know as it could be a
+            scam.
           </Trans>
         }
       />

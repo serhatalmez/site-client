@@ -198,7 +198,7 @@ export const BATTLE_GAMEMODES = [
     gamemode: EBattleMode.NORMAL,
     description: (
       <Trans id="battles.gamemode.normal.description">
-        "Classic 1v1 battle mode. Open cases against opponents and win skins."
+        Classic 1v1 battle mode. Open cases against opponents and win skins.
       </Trans>
     ),
     data: [
@@ -223,7 +223,7 @@ export const BATTLE_GAMEMODES = [
     gamemode: EBattleMode.GROUP,
     description: (
       <Trans id="battles.gamemode.group.description">
-        "Open cases together with friends. Earn your share of the winnings."
+        Open cases together with friends. Earn your share of the winnings.
       </Trans>
     ),
     data: [
@@ -248,7 +248,7 @@ export const BATTLE_GAMEMODES = [
     gamemode: EBattleMode.TEAM,
     description: (
       <Trans id="battles.gamemode.team.description">
-        "Battle with a friend against other teams. Open cases and win skins."
+        Battle with a friend against other teams. Open cases and win skins.
       </Trans>
     ),
     data: [

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -105,11 +105,6 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
     }
     return true;
   };
-  useEffect(() => {
-    console.log(
-      `Gamemode: ${itemTitle}, Selected Mode: ${selectedMode}, Selected Versus: ${selectedVersus}`,
-    );
-  }, [itemTitle, itemGamemode, selectedMode, selectedVersus, isCrazy, data]);
 
   return (
     <div

@@ -91,11 +91,11 @@ const LeaderboardWrapper = () => {
             showContent={false}
             tabs={[
               {
-                name: <Trans id="leaderboard.tabs.weekly">"Weekly"</Trans>,
+                name: <Trans id="leaderboard.tabs.weekly">Weekly</Trans>,
                 content: <></>,
               },
               {
-                name: <Trans id="leaderboard.tabs.raffle">"Raffle"</Trans>,
+                name: <Trans id="leaderboard.tabs.raffle">Raffle</Trans>,
                 content: <></>,
               },
             ]}
