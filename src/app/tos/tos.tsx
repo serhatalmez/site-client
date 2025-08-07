@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -33,9 +32,7 @@ export default function TOSClient() {
   return (
     <div className="main-padding w-full">
       <div className="mb-6 flex items-center gap-3 text-white">
-        <span className="text-2xl font-bold">
-          <Trans id="tos.title.1">Terms of Service</Trans>
-        </span>
+        <span className="text-2xl font-bold">Terms of Service</span>
       </div>
 
       <div className="mb-6 text-sm leading-tight">
@@ -54,7 +51,7 @@ export default function TOSClient() {
             key={`tos-matter-${index}`}
             className={twMerge(
               "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded shadow-dark-2-box bg-dark-2 px-6 py-4",
-              "transition-all duration-200 ease-in-out space-y-2",
+              "transition-all duration-200 ease-in-out",
               selectedSection === index ? "h-auto" : "max-h-14",
             )}
             onClick={() =>
@@ -74,10 +71,8 @@ export default function TOSClient() {
         ))}
       </div>
       <p className="mt-6 text-sm text-foreground">
-        <Trans id="tos.description.1">
-          Using CSGOLD as a trading platform may result in your account being
-          locked.
-        </Trans>
+        Using CSGOLD as a trading platform may result in your account being
+        locked.
       </p>
     </div>
   );

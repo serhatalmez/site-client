@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { Hammer } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -69,9 +68,7 @@ const SelfBan = () => {
               <div className="w-full">
                 <Select onValueChange={(value) => setDuration(Number(value))}>
                   <SelectTrigger className="h-10  bg-dark-2 font-normal text-white shadow-dark-2-box">
-                    <SelectValue
-                      placeholder={<Trans id="select.days">Select days</Trans>}
-                    />
+                    <SelectValue placeholder="Select days" />
                   </SelectTrigger>
                   <SelectContent>
                     {durationOptions.map((days) => (

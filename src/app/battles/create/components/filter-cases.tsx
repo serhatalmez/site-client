@@ -1,5 +1,3 @@
-import { Trans } from "@lingui/react/macro";
-
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 
 export default function filterCases(
@@ -10,7 +8,7 @@ export default function filterCases(
   sortOrder: number,
 ) {
   const PRICE_RANGES = [
-    { label: <Trans id="cases.filter_ALL">All</Trans>, min: null, max: null },
+    { label: "All", min: null, max: null },
     { label: "500.00+", min: 500, max: null },
     { label: "250.00 - 500.00", min: 250, max: 500 },
     { label: "100.00 - 250.00", min: 100, max: 250 },

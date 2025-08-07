@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -13,7 +12,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
+import type {
+  BattleGamemodeForm,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
 import { BATTLE_GAMEMODES, EBattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
@@ -74,15 +76,12 @@ export function CreateBattleForm() {
   return (
     <div className="flex h-auto w-full flex-col items-center gap-6">
       <div className="flex w-full flex-col gap-4">
-        <div className="font-medium text-light-2">
-          <Trans id="battle.create.gamemode">Gamemode</Trans>
-        </div>
+        <div className="font-medium text-light-2">Gamemode</div>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
-          {BATTLE_GAMEMODES.map((mode, index) => (
+          {BATTLE_GAMEMODES.map((mode) => (
             <CreateBattleGamemodeItem
-              key={index}
-              itemType={mode.type}
-              itemTitle={mode.title}
+              key={mode.title}
+              itemTitle={mode.title as BattleGamemodeForm}
               itemDescription={mode.description}
               itemGamemode={mode.gamemode}
               itemIcon={mode.icon}
@@ -108,9 +107,7 @@ export function CreateBattleForm() {
       </div>
       <div className="flex w-full flex-col gap-4">
         <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
-          <div className="font-medium text-light-2">
-            <Trans id="battle.options">Battle Options</Trans>
-          </div>
+          <div className="font-medium text-light-2">Battle Options</div>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
               <TooltipProvider delayDuration={0}>
@@ -120,15 +117,13 @@ export function CreateBattleForm() {
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
-                      <Trans id="battle.options.premium.highlight">
-                        Toggle to highlight premium items during case openings.
-                      </Trans>
+                      Toggle to highlight premium items during case openings.
                     </p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
               <Label className="text-sm font-semibold text-light-2">
-                <Trans id="battle.options.golden.spin">Golden Spin</Trans>
+                Golden Spin
               </Label>
               <Switch
                 checked={isGoldenSpin}
@@ -145,16 +140,12 @@ export function CreateBattleForm() {
                     <InfoFilled className="size-5 text-light-2" />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>
-                      <Trans id="battle.options.fast.spin.1">
-                        Toggle to speed up the battle.
-                      </Trans>
-                    </p>
+                    <p>Toggle to speed up the battle.</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
               <Label className="text-sm font-semibold text-light-2">
-                <Trans id="battle.options.fast.spin.2">Fast Spin</Trans>
+                Fast Spin
               </Label>
               <Switch
                 checked={isFastSpin}
@@ -183,16 +174,8 @@ export function CreateBattleForm() {
 
         <div className="grid h-fit w-full grid-cols-1 items-center gap-3 md:grid-cols-2 2xl:grid-cols-4">
           <CreateBattleFormItem
-            title={
-              <Trans id="battle.options.private.mode.title">
-                Private Battle
-              </Trans>
-            }
-            description={
-              <Trans id="battle.options.private.mode">
-                Only people with the battle will be able to join.
-              </Trans>
-            }
+            title="Private Battle"
+            description="Only people with the battle will be able to join."
             state={isPrivate}
             hoverBg="bg-[#29181D]"
             hoverBorder="border-[#5D292B]"
@@ -201,14 +184,8 @@ export function CreateBattleForm() {
             setState={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
           />
           <CreateBattleFormItem
-            title={
-              <Trans id="battle.options.cursed.mode.title">Cursed Mode</Trans>
-            }
-            description={
-              <Trans id="battle.options.cursed.mode">
-                Whoever has the least coins dropped will win the battle.
-              </Trans>
-            }
+            title="Cursed Mode"
+            description="Whoever has the least coins dropped will win the battle."
             state={isCrazy}
             hoverBg="bg-[#232034]"
             hoverBorder="border-[#473C68]"
@@ -224,16 +201,8 @@ export function CreateBattleForm() {
             }}
           />
           <CreateBattleFormItem
-            title={
-              <Trans id="battle.options.terminal.mode.title">
-                Terminal Mode
-              </Trans>
-            }
-            description={
-              <Trans id="battle.options.terminal.mode">
-                Whoever wins the last round wins the entire battle.
-              </Trans>
-            }
+            title="Terminal Mode"
+            description="Whoever wins the last round wins the entire battle."
             state={selectedMode === EBattleMode.TERMINAL}
             hoverBg="bg-[#292418]"
             hoverBorder="border-[#614A11]"
@@ -253,14 +222,8 @@ export function CreateBattleForm() {
           />
 
           <CreateBattleFormItem
-            title={
-              <Trans id="battle.options.jackpot.mode.title">Jackpot Mode</Trans>
-            }
-            description={
-              <Trans id="battle.options.jackpot.mode">
-                Compete for the jackpot prize pool.
-              </Trans>
-            }
+            title="Jackpot Mode"
+            description="Compete for the jackpot prize pool."
             state={selectedMode === EBattleMode.JACKPOT}
             hoverBg="bg-[#1E302B]"
             hoverBorder="border-[#21482C]"
@@ -279,12 +242,8 @@ export function CreateBattleForm() {
             }}
           />
           <CreateBattleFormItemWPercentage
-            title={<Trans id="battle.options.discount.title">Discount</Trans>}
-            description={
-              <Trans id="battle.options.discount.description">
-                Higher prizes, less cost
-              </Trans>
-            }
+            title="Discount"
+            description="Higher prizes, less cost"
             state={isDiscounted}
             glowColor="bg-[#47A6FF]"
             textColor="text-[#47A6FF]"
@@ -307,14 +266,8 @@ export function CreateBattleForm() {
           />
           {me?.role == EUserRoles.YOUTUBER && (
             <CreateBattleFormItemWPercentage
-              title={
-                <Trans id="battle.options.sponsored.title">Sponsored</Trans>
-              }
-              description={
-                <Trans id="battle.options.sponsored.description">
-                  Sponsor partially or fully the battle for other players
-                </Trans>
-              }
+              title="Sponsored"
+              description="Sponsor partially or fully the battle for other players"
               state={isFunded}
               isFunded={true}
               glowColor="bg-[#FF8433]"

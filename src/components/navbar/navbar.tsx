@@ -1,12 +1,11 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, ChevronUp, HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -224,23 +223,23 @@ export function AppSidebar() {
 
   const Other_Items: NavbarItem[] = [
     {
-      title: <Trans id="navbar.affiliates">Affiliates</Trans>,
+      title: "Affiliates",
       url: "/affiliates",
       icon: LinkIcon,
     },
     {
-      title: <Trans id="navbar.rewards">Rewards</Trans>,
+      title: "Rewards",
       url: "/rewards",
       icon: RewardsIcon,
       needAuth: true,
     },
     {
-      title: <Trans id="navbar.leaderboard">Leaderboard</Trans>,
+      title: "Leaderboard",
       url: "/leaderboard",
       icon: LeaderboardIcon,
     },
     {
-      title: <Trans id="navbar.vault">Vault</Trans>,
+      title: "Vault",
       icon: Vault,
       onClick: () => {
         if (!me) return ssoModal.openModal();
@@ -250,7 +249,7 @@ export function AppSidebar() {
       needAuth: true,
     },
     {
-      title: <Trans id="navbar.redeem_code">Redeem Code</Trans>,
+      title: "Redeem Code",
       icon: RedeemCode,
       onClick: () => {
         if (!me) return ssoModal.openModal();
@@ -291,7 +290,7 @@ export function AppSidebar() {
                 variant={activeView === "games" ? "default" : "ghost"}
                 onClick={() => handleActiveView("games")}
               >
-                <Trans id="navbar.games">Games</Trans>
+                Games
               </Button>
               <Button
                 className={cn(
@@ -301,7 +300,7 @@ export function AppSidebar() {
                 variant={activeView === "events" ? "default" : "ghost"}
                 onClick={() => handleActiveView("events")}
               >
-                <Trans id="navbar.events">Events</Trans>
+                Events
               </Button>
             </div>
           </div>
@@ -339,10 +338,7 @@ export function AppSidebar() {
                   <GiftIcon className="flex text-green-2 " />
 
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex text-green-2">
-                      {" "}
-                      <Trans id="navbar.rewards">Rewards</Trans>
-                    </span>
+                    <span className="flex text-green-2">Rewards</span>
                   </div>
                   <div className="ml-auto flex items-center justify-end">
                     {me && (
@@ -368,12 +364,12 @@ export function AppSidebar() {
             {activeView === "games" && (
               <>
                 <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                  {Game_Items.map((item, idx) =>
+                  {Game_Items.map((item) =>
                     item.isGambling &&
-                    activeURL === "/play" ? null : item.needAuth &&
+                    activeURL === "/play" ? null : item.needAuth && // Skip rendering if the item needAuth is true and user is not authenticated
                       !me ? null : (
                       <SidebarMenuItem
-                        key={item.url ?? idx}
+                        key={item.title} // Ensure unique key
                         onClick={() => isMobileMode && setOpen(false)}
                       >
                         <SidebarMenuButton
@@ -381,9 +377,7 @@ export function AppSidebar() {
                             item.url ? activeURL.startsWith(item.url) : false
                           }
                           asChild
-                          tooltip={
-                            typeof item.title === "string" ? item.title : ""
-                          }
+                          tooltip={item.title}
                           size="lg"
                           className="text-light-4 hover:text-light-2"
                         >
@@ -410,16 +404,8 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <div className="flex flex-col items-center justify-center gap-3 px-4">
                       <EventCard
-                        title={
-                          <Trans id="events.weeklyLeaderboard">
-                            Weekly Leaderboard
-                          </Trans>
-                        }
-                        description={
-                          <Trans id="events.weeklyLeaderboardDescription">
-                            Bet and win to climb the leaderboard
-                          </Trans>
-                        }
+                        title="Weekly Leaderboard"
+                        description="Bet and win to climb the leaderboard"
                         endDate={leaderboardEndDate}
                         icon="/shared/event-coins.svg"
                         color="#71E42A"
@@ -427,14 +413,8 @@ export function AppSidebar() {
                         buttonVariant="green"
                       />
                       <EventCard
-                        title={
-                          <Trans id="events.weeklyRaffle">Weekly Raffle</Trans>
-                        }
-                        description={
-                          <Trans id="events.weeklyRaffleDescription">
-                            Bet and win tickets to the raffle
-                          </Trans>
-                        }
+                        title="Weekly Raffle"
+                        description="Bet and win tickets to the raffle"
                         endDate={raffleEndDate}
                         icon="/shared/event-tickets.svg"
                         color="#FF4D4D"
@@ -450,18 +430,16 @@ export function AppSidebar() {
             <>
               <SidebarSeparator className="m-4" />
               <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                {Other_Items.map((item, index) =>
+                {Other_Items.map((item) =>
                   item.needAuth && !me ? null : (
                     <SidebarMenuItem
-                      key={index}
+                      key={item.title}
                       onClick={() => isMobileMode && setOpen(false)}
                     >
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
                         asChild
-                        tooltip={
-                          typeof item.title === "string" ? item.title : ""
-                        }
+                        tooltip={item.title}
                         size="lg"
                         className="text-light-4 hover:text-light-2"
                         onClick={item.onClick ? item.onClick : undefined}
@@ -500,7 +478,7 @@ export function AppSidebar() {
                     <span>
                       {crispOpen ? <HeadphoneOff /> : <Support />}
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                        <Trans id="navbar.support">Support</Trans>
+                        Support
                         {count > 0 && (
                           <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
                             {count > 0 ? (count > 99 ? "99+" : count) : ""}

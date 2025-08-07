@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import React from "react";
 
 import Hidden from "@/icons/hidden.svg";
@@ -8,7 +7,7 @@ function OtherProfileStat({
   isHidden,
   value = -1,
 }: {
-  title: string | React.ReactNode;
+  title: string;
   isHidden: boolean;
   value?: number;
 }) {
@@ -19,9 +18,7 @@ function OtherProfileStat({
         {isHidden ? (
           <div className="flex items-center gap-1">
             <Hidden className="size-5 text-light-2" />
-            <div className="text-lg font-semibold text-light-3">
-              <Trans id="profile.modal.stats.hidden">Hidden</Trans>
-            </div>
+            <div className="text-lg font-semibold text-light-3">Hidden</div>
           </div>
         ) : (
           <div className="text-lg font-semibold text-light-3">{value}</div>

@@ -22,10 +22,10 @@ interface IGameTransactionResponse {
 
 interface ICashierTransaction {
   id: number;
-  type: string | React.ReactNode;
+  type: string;
   way: "INCOMING" | "OUTGOING";
   amount?: number;
-  status: string | React.ReactNode;
+  status: string;
   createdAt: string;
 }
 
@@ -53,7 +53,7 @@ interface IStatisticsResponse {
 }
 
 interface CashierTransactionsTabInterface {
-  type: string | React.ReactNode;
+  type: string;
   icon?: FunctionComponent<SVGProps<SVGSVGElement>>;
   trueType: string[];
 }
@@ -61,7 +61,7 @@ interface CashierTransactionsTabInterface {
 type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
 
 interface ProfileStatsConfigInterface {
-  label: string | React.ReactNode;
+  label: string;
   key: keyof IStatisticsResponse;
   icon: FunctionComponent<SVGProps<SVGSVGElement>>;
 }
@@ -85,8 +85,8 @@ interface OverviewItemProps {
 }
 
 interface ProfileButtonItemProps {
-  title: string | React.ReactNode;
-  description: string | React.ReactNode;
+  title: string;
+  description: string;
   icon: React.ReactNode;
   content: React.ReactNode;
   isActive: boolean;

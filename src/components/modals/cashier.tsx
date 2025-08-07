@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -250,7 +249,7 @@ const Cashier = () => {
         <div className="flex w-full flex-col gap-6 p-6">
           <div className="flex items-center justify-between">
             <span className="text-lg font-semibold leading-none text-white">
-              <Trans id="cashier.tittle.1">Wallet</Trans>
+              Wallet
             </span>
 
             <div className="flex items-center gap-3">
@@ -302,10 +301,10 @@ const Cashier = () => {
           <Tabs
             tabs={[
               {
-                name: <Trans id="cashier.tittle.2">Deposit</Trans>,
+                name: "Deposit",
               },
               {
-                name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
+                name: "Withdraw",
               },
             ]}
             buttonVariant="green"
