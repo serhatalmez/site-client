@@ -1,21 +1,21 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+
 "use client";
 
-import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react/macro";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { questions } from "../constants/questions";
+import { questions } from "@/app/faq/constants/questions";
 
 function FAQClient() {
-  const [selectedQuestion, setSelectedQuestion] = useState<number | null>(null);
+  const [selectedQuestion, setSelectedQuestion] = useState<
+    (typeof questions)[0] | null
+  >(null);
 
   return (
     <div className="main-padding w-full">
       <div className="mb-6 flex items-center gap-3 text-white">
-        <span className="text-2xl font-bold">
-          <Trans id="faq.title.1">Frequently Asked Questions</Trans>
-        </span>
+        <span className="text-2xl font-bold">Frequently Asked Questions</span>
       </div>
 
       <div className="flex size-full flex-col gap-4">
@@ -25,18 +25,21 @@ function FAQClient() {
             className={twMerge(
               "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded shadow-dark-2-box bg-dark-2 px-6 py-4",
               "transition-all duration-200 ease-in-out",
-              selectedQuestion === index ? "h-auto" : "h-12",
+              selectedQuestion === questions[index] ? "h-auto" : "h-14",
             )}
             onClick={() =>
-              setSelectedQuestion(selectedQuestion === index ? null : index)
+              setSelectedQuestion(
+                selectedQuestion === questions[index] ? null : questions[index],
+              )
             }
           >
             <div className="flex w-full items-center justify-between text-white">
-              <span>{i18n._(question.title)}</span>
+              <span>{question.title}</span>
             </div>
-            <div className="w-full text-sm text-foreground">
-              {i18n._(question.answer)}
-            </div>
+            <div
+              className="w-full text-sm text-foreground"
+              dangerouslySetInnerHTML={{ __html: question.answer }}
+            />
           </div>
         ))}
       </div>

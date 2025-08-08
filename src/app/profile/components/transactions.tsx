@@ -1,34 +1,22 @@
 "use client";
 
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import {
-  CreditCard,
-  Gift,
-  HandCoins,
-  Landmark,
-  Users,
-  VaultIcon,
-} from "lucide-react";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
 import {
   CASHIER_TRANSACTIONS_ALL_TABS,
+  CASHIER_TRANSACTIONS_TABS,
   PROFILE_QUERY_KEYS,
 } from "@/features/profile/constants";
 import type {
-  CashierTransactionsTabInterface,
   ICashierTransaction,
   TransactionStatus,
 } from "@/features/profile/types";
 import { getCashierTransactions } from "@/features/wallet/domain";
-import CasesIcon from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
-import LeaderboardIcon from "@/icons/leaderboard.svg";
 import {
   formatTransactionTime,
   stringCleaner,
@@ -57,7 +45,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
   },
   {
     accessorKey: "type",
-    header: t`Type`,
+    header: "Type",
     cell: ({ row }) => {
       const type = row.getValue<string>("type");
       return stringCleaner(type);
@@ -66,13 +54,13 @@ const columns: ColumnDef<ICashierTransaction>[] = [
   },
   {
     accessorKey: "amount",
-    header: t`Amount`,
+    header: "Amount",
     cell: ({ row }) => <TransactionAmount amount={row.getValue("amount")} />,
     enableSorting: true,
   },
   {
     accessorKey: "status",
-    header: t`Result`,
+    header: "Result",
     cell: ({ row }) => (
       <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
     ),
@@ -83,55 +71,8 @@ const columns: ColumnDef<ICashierTransaction>[] = [
       <span>{formatTransactionTime(row.original.createdAt)}</span>
     ),
     accessorKey: "createdAt",
-    header: t`Time`,
+    header: "Time",
     enableSorting: true,
-  },
-];
-
-const CASHIER_TRANSACTIONS_TABS: CashierTransactionsTabInterface[] = [
-  {
-    type: <Trans id="cashier.tabs.all">All</Trans>,
-    trueType: CASHIER_TRANSACTIONS_ALL_TABS,
-  },
-  {
-    type: <Trans id="cashier.tabs.cashier">Cashier</Trans>,
-    icon: Landmark,
-    trueType: ["CASHIER"],
-  },
-  {
-    type: <Trans id="cashier.tabs.tip">Tip</Trans>,
-    icon: HandCoins,
-    trueType: ["TIP"],
-  },
-  {
-    type: <Trans id="cashier.tabs.vault">Vault</Trans>,
-    icon: VaultIcon,
-    trueType: ["VAULT"],
-  },
-  {
-    type: <Trans id="cashier.tabs.rewards">Rewards</Trans>,
-    icon: CasesIcon,
-    trueType: ["RANKCASES", "RAKECASE"],
-  },
-  {
-    type: <Trans id="cashier.tabs.affiliate">Affiliates</Trans>,
-    icon: Users,
-    trueType: ["AFFILIATE_CLAIM"],
-  },
-  {
-    type: <Trans id="cashier.tabs.leaderboard">Leaderboard</Trans>,
-    icon: LeaderboardIcon,
-    trueType: ["LEADERBOARD", "RAFFLE"],
-  },
-  {
-    type: <Trans id="cashier.tabs.gift_cards">Gift Cards</Trans>,
-    icon: CreditCard,
-    trueType: ["GIFTCARD"],
-  },
-  {
-    type: <Trans id="cashier.tabs.bonus">Bonus</Trans>,
-    icon: Gift,
-    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "PROMOCODE"],
   },
 ];
 

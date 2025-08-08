@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -60,9 +59,7 @@ export function CreateBattleCases() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="font-medium text-light-2">
-        <Trans id="battle.create.cases">Cases</Trans>
-      </div>
+      <div className="font-medium text-light-2">Cases</div>
       <CaseSelector />
       <div className="grid grid-cols-[repeat(auto-fill,_minmax(133px,_1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(141px,_1fr))]">
         <div
@@ -74,10 +71,7 @@ export function CreateBattleCases() {
         >
           <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-light-5">
             <PlusFilled className="size-8" />
-            <div className="text-sm font-medium text-light-2">
-              {" "}
-              <Trans id="battle.create.add_cases">Add Cases</Trans>
-            </div>
+            <div className="text-sm font-medium text-light-2">Add Cases</div>
           </div>
         </div>
 

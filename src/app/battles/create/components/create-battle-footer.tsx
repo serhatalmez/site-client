@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -164,10 +163,7 @@ export function CreateBattleFooter() {
     <div className="flex size-full items-center justify-end rounded">
       <div className="flex gap-4 xl:gap-8">
         <div className="flex items-center gap-2.5">
-          <span className="text-sm text-light-2">
-            {" "}
-            <Trans id="battle.footer.join_cost">Join Cost</Trans>
-          </span>
+          <span className="text-sm text-light-2">Join Cost</span>
           <span className="relative flex items-center gap-1 text-white">
             <Coin className="size-4" />
             {isDiscounted && discountPercentage ? (
@@ -188,9 +184,7 @@ export function CreateBattleFooter() {
           </span>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="text-sm text-light-2">
-            <Trans id="battle.footer.rounds">Rounds</Trans>
-          </span>
+          <span className="text-sm text-light-2">Rounds</span>
           <span className="font-bold text-white">{totalRounds}</span>
         </div>
         <div className="relative flex gap-2">
@@ -201,7 +195,7 @@ export function CreateBattleFooter() {
             requiresAuth
             loading={loading}
           >
-            <Trans id="battle.footer.create">Create Battle</Trans>
+            Create Battle
             {settings.eventMode === "xmas" && (
               <Image
                 src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"

@@ -1,14 +1,11 @@
 "use client";
 
-import { i18n } from "@lingui/core";
-import { t } from "@lingui/core/macro";
-import { Trans as TransMacro } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, ChevronUp, HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -16,7 +13,7 @@ import { useAppStore } from "@/features/app/store";
 import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
-import type { OtherGames } from "@/features/navbar/constants";
+import type { NavbarItem } from "@/features/navbar/constants";
 import { Game_Items } from "@/features/navbar/constants";
 import { useModal } from "@/hooks/useModal";
 import GiftIcon from "@/icons/gift_filled.svg";
@@ -224,25 +221,25 @@ export function AppSidebar() {
     };
   }, []);
 
-  const Other_Items: OtherGames[] = [
+  const Other_Items: NavbarItem[] = [
     {
-      title: t`Affiliates`,
+      title: "Affiliates",
       url: "/affiliates",
       icon: LinkIcon,
     },
     {
-      title: t`Rewards`,
+      title: "Rewards",
       url: "/rewards",
       icon: RewardsIcon,
       needAuth: true,
     },
     {
-      title: t`Leaderboard`,
+      title: "Leaderboard",
       url: "/leaderboard",
       icon: LeaderboardIcon,
     },
     {
-      title: t`Vault`,
+      title: "Vault",
       icon: Vault,
       onClick: () => {
         if (!me) return ssoModal.openModal();
@@ -252,7 +249,7 @@ export function AppSidebar() {
       needAuth: true,
     },
     {
-      title: t`Redeem Code`,
+      title: "Redeem Code",
       icon: RedeemCode,
       onClick: () => {
         if (!me) return ssoModal.openModal();
@@ -293,7 +290,7 @@ export function AppSidebar() {
                 variant={activeView === "games" ? "default" : "ghost"}
                 onClick={() => handleActiveView("games")}
               >
-                <TransMacro id="navbar.games">Games</TransMacro>
+                Games
               </Button>
               <Button
                 className={cn(
@@ -303,7 +300,7 @@ export function AppSidebar() {
                 variant={activeView === "events" ? "default" : "ghost"}
                 onClick={() => handleActiveView("events")}
               >
-                <TransMacro id="navbar.events">Events</TransMacro>
+                Events
               </Button>
             </div>
           </div>
@@ -341,10 +338,7 @@ export function AppSidebar() {
                   <GiftIcon className="flex text-green-2 " />
 
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex text-green-2">
-                      {" "}
-                      <TransMacro id="navbar.rewards">Rewards</TransMacro>
-                    </span>
+                    <span className="flex text-green-2">Rewards</span>
                   </div>
                   <div className="ml-auto flex items-center justify-end">
                     {me && (
@@ -370,12 +364,12 @@ export function AppSidebar() {
             {activeView === "games" && (
               <>
                 <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                  {Game_Items.map((item, idx) =>
+                  {Game_Items.map((item) =>
                     item.isGambling &&
-                    activeURL === "/play" ? null : item.needAuth &&
+                    activeURL === "/play" ? null : item.needAuth && // Skip rendering if the item needAuth is true and user is not authenticated
                       !me ? null : (
                       <SidebarMenuItem
-                        key={item.url ?? idx}
+                        key={item.title} // Ensure unique key
                         onClick={() => isMobileMode && setOpen(false)}
                       >
                         <SidebarMenuButton
@@ -383,10 +377,7 @@ export function AppSidebar() {
                             item.url ? activeURL.startsWith(item.url) : false
                           }
                           asChild
-                          tooltip={
-                            item.title ||
-                            (typeof item.title === "string" ? item.title : "")
-                          }
+                          tooltip={item.title}
                           size="lg"
                           className="text-light-4 hover:text-light-2"
                         >
@@ -396,7 +387,7 @@ export function AppSidebar() {
                               className="flex items-center gap-3"
                             >
                               {item.icon && <item.icon className="size-5" />}
-                              <span>{i18n._(item.title)}</span>
+                              <span>{item.title}</span>
                             </Link>
                           )}
                         </SidebarMenuButton>
@@ -413,16 +404,8 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <div className="flex flex-col items-center justify-center gap-3 px-4">
                       <EventCard
-                        title={
-                          <TransMacro id="events.weeklyLeaderboard">
-                            Weekly Leaderboard
-                          </TransMacro>
-                        }
-                        description={
-                          <TransMacro id="events.weeklyLeaderboardDescription">
-                            Bet and win to climb the leaderboard
-                          </TransMacro>
-                        }
+                        title="Weekly Leaderboard"
+                        description="Bet and win to climb the leaderboard"
                         endDate={leaderboardEndDate}
                         icon="/shared/event-coins.svg"
                         color="#71E42A"
@@ -430,16 +413,8 @@ export function AppSidebar() {
                         buttonVariant="green"
                       />
                       <EventCard
-                        title={
-                          <TransMacro id="events.weeklyRaffle">
-                            Weekly Raffle
-                          </TransMacro>
-                        }
-                        description={
-                          <TransMacro id="events.weeklyRaffleDescription">
-                            Bet and win tickets to the raffle
-                          </TransMacro>
-                        }
+                        title="Weekly Raffle"
+                        description="Bet and win tickets to the raffle"
                         endDate={raffleEndDate}
                         icon="/shared/event-tickets.svg"
                         color="#FF4D4D"
@@ -455,10 +430,10 @@ export function AppSidebar() {
             <>
               <SidebarSeparator className="m-4" />
               <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                {Other_Items.map((item, index) =>
+                {Other_Items.map((item) =>
                   item.needAuth && !me ? null : (
                     <SidebarMenuItem
-                      key={index}
+                      key={item.title}
                       onClick={() => isMobileMode && setOpen(false)}
                     >
                       <SidebarMenuButton
@@ -503,7 +478,7 @@ export function AppSidebar() {
                     <span>
                       {crispOpen ? <HeadphoneOff /> : <Support />}
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                        <TransMacro id="navbar.support">Support</TransMacro>
+                        Support
                         {count > 0 && (
                           <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
                             {count > 0 ? (count > 99 ? "99+" : count) : ""}

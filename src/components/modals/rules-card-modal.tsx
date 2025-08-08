@@ -1,6 +1,4 @@
 "use client";
-import type { MessageDescriptor } from "@lingui/core";
-import { i18n } from "@lingui/core"; // Assuming you're using @lingui/core for i18n
 import React, { useEffect } from "react";
 
 import { Modal } from "@/components/modal";
@@ -10,12 +8,11 @@ import { useModal } from "@/hooks/useModal";
 import CloseIcon from "@/icons/close.svg";
 import Rules from "@/icons/rules.svg";
 import { cn } from "@/lib/utils";
-
 interface IGameRules {
-  title: MessageDescriptor;
+  title: string;
   className?: string;
-  features?: { icon: React.ElementType; text: MessageDescriptor }[];
-  rules?: Array<MessageDescriptor>;
+  features?: { icon: React.ElementType; text: string }[];
+  rules?: string[];
 }
 
 const RulesCardModal = () => {
@@ -44,7 +41,7 @@ const RulesCardModal = () => {
           <div className="flex w-full items-center gap-2">
             <Rules className="-ml-0.5 size-5 text-light-3" />
             <span className="w-full text-base font-semibold text-white">
-              {i18n._(gameInfo.title)}
+              {gameInfo.title}
             </span>
             <div
               className="cursor-pointer text-light-5 transition-colors hover:text-yellow-2"
@@ -60,7 +57,7 @@ const RulesCardModal = () => {
             <div className="flex flex-col gap-5">
               {gameInfo.rules.map((rule, index) => (
                 <div key={index} className="text-sm font-bold text-light-3">
-                  {i18n._(rule)}
+                  {rule}
                 </div>
               ))}
             </div>
@@ -74,7 +71,7 @@ const RulesCardModal = () => {
                 >
                   <feature.icon className="size-3.5 text-yellow-2" />
                   <span className="text-xs font-medium leading-none text-light-1">
-                    {i18n._(feature.text)}
+                    {feature.text}
                   </span>
                 </div>
               ))}

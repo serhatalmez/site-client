@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import React from "react";
 
@@ -18,7 +17,7 @@ function MinesAmountInput({
   return (
     <div className="mt-1 flex w-full flex-col gap-3 md:mt-3">
       <p className="relative flex w-full justify-start text-sm font-medium text-light-2">
-        <Trans id="mines.number_of_mines">Number of Mines</Trans>
+        Number of Mines
       </p>
 
       <div className="relative bottom-0 flex w-full items-center justify-between gap-2  rounded-lg bg-dark-2 px-4 py-1.5 md:py-3">

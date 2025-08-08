@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import { memo } from "react";
 
@@ -84,10 +83,7 @@ const Last100 = ({ counts, isLoading = false }: Last100Props) => {
 
   return (
     <div className="z-50 flex items-center gap-4 rounded-md">
-      <div className="text-sm font-semibold text-light-2">
-        {" "}
-        <Trans id="spin.history.last100">Last 100</Trans>
-      </div>
+      <div className="text-sm font-semibold text-light-2">Last 100</div>
 
       {Object.values(RouletteColorsEnum).map((color) => (
         <ColorCounter

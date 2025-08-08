@@ -1,11 +1,10 @@
-import { Trans } from "@lingui/react/macro";
 import React, { useEffect, useRef } from "react";
 
 import Clock from "@/icons/clock.svg";
 interface LeaderboardTimerProps {
   endDate: string | undefined;
   variant?: "default" | "boxed";
-  duration?: React.ReactNode;
+  duration?: "MONTHLY" | "WEEKLY" | "DAILY" | "";
 }
 
 const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
@@ -67,7 +66,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={daysRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            <Trans id="leaderboard.timer.days">Days</Trans>
+            Days
           </span>
         </div>
 
@@ -78,7 +77,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={hoursRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            <Trans id="leaderboard.timer.hours">Hours</Trans>
+            Hours
           </span>
         </div>
 
@@ -89,7 +88,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={minutesRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            <Trans id="leaderboard.timer.minutes">Mins</Trans>
+            Mins
           </span>
         </div>
 
@@ -100,7 +99,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
             ref={secondsRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
-            <Trans id="leaderboard.timer.seconds">Seconds</Trans>
+            Seconds
           </span>
         </div>
       </div>
@@ -108,7 +107,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   }
 
   return (
-    <div className="shadow-gray flex h-full flex-row items-center gap-2  rounded  bg-dark-1 px-4 py-2.5 max-md:w-full">
+    <div className="shadow-gray flex h-full flex-row items-center gap-2 rounded bg-dark-1 px-4 py-2.5 max-md:w-full max-md:justify-center">
       <span className="text-gray-4 flex items-center gap-1 text-xs font-semibold uppercase">
         <Clock className="size-4" />
         {duration}

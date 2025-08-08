@@ -26,7 +26,7 @@ const CONSTANTS = {
   NUMBER_OF_ITEMS: 50,
   SOUND_THROTTLE: 60,
   INITIAL_VERTICAL_POSITION: 3800,
-  MOBILE_INITIAL_VERTICAL_POSITION: 900,
+  MOBILE_INITIAL_VERTICAL_POSITION: 1500,
   INITIAL_HORIZONTAL_POSITION: 3476,
   MOBILE_INITIAL_HORIZONTAL_POSITION: 900,
 } as const;
@@ -596,9 +596,7 @@ export default function Spinner({
                 seat={seat || 0}
                 currentRound={spinnerIndex}
                 className={cn(
-                  orientation === "horizontal"
-                    ? "w-[56px] md:w-[150px]"
-                    : "w-full",
+                  orientation === "horizontal" ? "w-[56px] md:w-[150px]" : "",
                 )}
               />
             </div>

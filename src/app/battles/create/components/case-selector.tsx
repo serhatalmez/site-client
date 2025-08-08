@@ -1,7 +1,5 @@
 "use client";
 
-import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -36,26 +34,20 @@ import filterCases from "./filter-cases";
 
 const SORT_OPTIONS = [
   {
-    label: (
-      <Trans id="battles.case.selector.sort.price.asc">Lowest Price</Trans>
-    ),
+    label: "Lowest Price",
     icon: <LowestPrice className="size-4" />,
   },
   {
-    label: (
-      <Trans id="battles.case.selector.sort.price.desc">Highest Price</Trans>
-    ),
+    label: "Highest Price",
     icon: <HighestPrice className="size-4" />,
   },
   {
-    label: <Trans id="battles.case.selector.sort.newest">Newest</Trans>,
+    label: "Newest",
     icon: <Newest className="size-4" />,
     disabled: true,
   },
   {
-    label: (
-      <Trans id="battles.case.selector.sort.most_popular">Most Popular</Trans>
-    ),
+    label: "Most Popular",
     icon: <MostPopular className="size-4" />,
     disabled: true,
   },
@@ -167,11 +159,7 @@ const CaseSelector = () => {
                 variant={"secondary"}
                 id="search"
                 icon={<Search className="size-4" />}
-                placeholder={
-                  <Trans id="case.sel.search.placeholder">
-                    Search for cases...
-                  </Trans>
-                }
+                placeholder="Search for cases..."
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
                 className="input h-10 w-full bg-[#13141B] shadow-none"
@@ -181,10 +169,7 @@ const CaseSelector = () => {
 
             <div className="flex w-full items-center gap-2">
               <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="price-range">
-                  {" "}
-                  <Trans id="case.selector.risk">Risk</Trans>
-                </Label>
+                <Label htmlFor="price-range">Risk</Label>
                 <Select
                   onValueChange={handleTagFilterChange}
                   value={filters.tagFilter || "ALL_TAGS"}
@@ -194,9 +179,7 @@ const CaseSelector = () => {
                     size="sm"
                     className="h-10 shadow-none"
                   >
-                    <SelectValue
-                      placeholder={<Trans id="any.risk">Any Risk</Trans>}
-                    />
+                    <SelectValue placeholder="Any Risk" />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
@@ -206,7 +189,7 @@ const CaseSelector = () => {
                         className={tag.selectClassName}
                       >
                         <div className="flex flex-row items-center gap-2 ">
-                          <span className="truncate">{i18n._(tag.label)}</span>
+                          <span className="truncate">{tag.label}</span>
                         </div>
                       </SelectItem>
                     ))}
@@ -215,10 +198,7 @@ const CaseSelector = () => {
               </div>
 
               <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="sort-order">
-                  {" "}
-                  <Trans id="sort.by">Sort By</Trans>
-                </Label>
+                <Label htmlFor="sort-order">Sort By</Label>
                 <Select
                   onValueChange={handleSortOrderChange}
                   value={filters.sortOrder.toString()}
@@ -228,14 +208,12 @@ const CaseSelector = () => {
                     className="h-10 shadow-none"
                     variant="battleSortBy"
                   >
-                    <SelectValue
-                      placeholder={<Trans id="sort.by">Sort By</Trans>}
-                    />
+                    <SelectValue placeholder="Sort By" />
                   </SelectTrigger>
                   <SelectContent>
                     {SORT_OPTIONS.map((option, index) => (
                       <SelectItem
-                        key={index}
+                        key={option.label}
                         value={index.toString()}
                         icon={option.icon}
                         disabled={option.disabled}
@@ -263,17 +241,11 @@ const CaseSelector = () => {
           <div className="flex w-full  justify-center gap-8 max-sm:mb-2">
             <div className="flex w-full gap-4  xl:gap-8">
               <div className="flex items-center gap-2.5">
-                <span className="text-sm text-[#707689]">
-                  {" "}
-                  <Trans id="case.selector.rounds">Rounds</Trans>
-                </span>
+                <span className="text-sm text-[#707689]">Rounds</span>
                 <span className="font-bold text-white">{totalRounds}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <span className="text-sm text-[#707689]">
-                  {" "}
-                  <Trans id="case.selector.joinCost">Join Cost</Trans>
-                </span>
+                <span className="text-sm text-[#707689]">Join Cost</span>
                 <span className="flex items-center gap-2 text-white">
                   <Coin className="size-4" />
                   <span className="font-bold">{totalCost.toFixed(2)}</span>
@@ -288,10 +260,10 @@ const CaseSelector = () => {
               onClick={resetFilters}
               className="hidden sm:block"
             >
-              <Trans id="case.selector.clear">Clear</Trans>
+              Clear
             </Button>
             <Button onClick={closeModal} className=" f h-10 w-full ">
-              <Trans id="case.selector.addCases">Add Cases</Trans>
+              Add Cases
             </Button>
           </div>
         </div>

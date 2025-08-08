@@ -1,5 +1,4 @@
 "use client";
-import { t } from "@lingui/core/macro";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import DisplayUser from "@/components/display-user";
@@ -13,7 +12,7 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
         <DisplayUser user={row.original.user} noLevel />
       </div>
     ),
-    header: t`User`,
+    header: "User",
   },
   {
     cell: ({ row }) => (
@@ -24,7 +23,7 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
         <span>{row.original.totalDeposited}</span>
       </div>
     ),
-    header: t`Deposited`,
+    header: "Deposited",
   },
   {
     cell: ({ row }) => (
@@ -35,13 +34,13 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
         <span>{row.original.totalWagered}</span>
       </div>
     ),
-    header: t`Wagered`,
+    header: "Wagered",
   },
   {
     cell: ({ row }) => (
       <span>{new Date(row.original.activatedAt).toLocaleString()}</span>
     ),
-    header: t`Activated At`,
+    header: "Activated At",
   },
   {
     cell: ({ row }) =>
@@ -50,10 +49,10 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
       ) : (
         <span></span>
       ),
-    header: t`Deactivated At`,
+    header: "Deactivated At",
   },
   {
     cell: ({ row }) => row.original.state,
-    header: t`Status`,
+    header: "Status",
   },
 ];

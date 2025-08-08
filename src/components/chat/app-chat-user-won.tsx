@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 
 import type { GameType } from "@/features/chat/types";
@@ -15,63 +14,28 @@ import { commafy } from "@/utils/commafy";
 import { LevelArea } from "../level-area";
 const chatGameMessages = {
   ROULETTE: {
-    displayName: <Trans id="chat.game.roulette">Roulette</Trans>,
+    displayName: "Roulette",
     icon: RouletteIcon,
     routes: ["/", "/roulette"],
-    message: [
-      <Trans key="while" id="chat.game.roulette.while">
-        while
-      </Trans>,
-      <Trans key="spinning" id="chat.game.roulette.spinning">
-        spinning
-      </Trans>,
-      <Trans key="the" id="chat.game.roulette.the">
-        the
-      </Trans>,
-      "%GAME%",
-    ],
+    message: ["while", "spinning the", "%GAME%"],
   },
   PLINKO: {
-    displayName: <Trans id="chat.game.plinko">Plinko</Trans>,
+    displayName: "Plinko",
     icon: PlinkoIcon,
     routes: ["/plinko"],
-    message: [
-      <Trans key="while" id="chat.game.plinko.while">
-        while
-      </Trans>,
-      <Trans key="dropping" id="chat.game.plinko.dropping">
-        dropping
-      </Trans>,
-      "%GAME%",
-      <Trans key="balls" id="chat.game.plinko.balls">
-        balls
-      </Trans>,
-    ],
+    message: ["while", "dropping", "%GAME%", "balls"],
   },
   CASE_BATTLES: {
-    displayName: <Trans id="chat.game.casebattles">Case Battles</Trans>,
+    displayName: "Case Battles",
     icon: BattlesIcon,
     routes: ["/battles"],
-    message: [
-      <Trans key="during" id="chat.game.casebattles.during">
-        during
-      </Trans>,
-      "%GAME%",
-    ],
+    message: ["during", "%GAME%"],
   },
   CASES: {
-    displayName: <Trans id="chat.game.cases">Cases</Trans>,
+    displayName: "Cases",
     icon: CasesIcon,
     routes: ["/cases"],
-    message: [
-      <Trans key="during" id="chat.game.cases.during">
-        during
-      </Trans>,
-      <Trans key="opening" id="chat.game.cases.opening">
-        opening
-      </Trans>,
-      "%GAME%",
-    ],
+    message: ["during", "opening", "%GAME%"],
   },
 };
 
@@ -163,10 +127,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
             )}
           </div>
         ))}
-        <span>
-          {" "}
-          <Trans id="chat.user.won">won</Trans>
-        </span>
+        <span>won</span>
         <div className="flex items-center gap-1 break-words text-white">
           <Coin />
           <span>{commafy(prize)}</span>

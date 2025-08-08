@@ -3,7 +3,6 @@ import type { LevelInfo } from "@/constants/level";
 
 import type { EUserRoles } from "../user/types";
 import type {
-  BattleGamemodeForm,
   BattleStates,
   CASE_TAGS,
   EBattleMode,
@@ -158,8 +157,7 @@ interface BattlesStore {
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
 
 export interface SortOptionConfig {
-  nameDefault: string;
-  nameId: string;
+  name: string;
   sortFunction: (a: CaseBattleInterface, b: CaseBattleInterface) => number;
   icon: React.ElementType;
 }
@@ -207,23 +205,7 @@ type RakeCaseData = {
   redeemable?: number;
   rakeCase?: { price?: number };
 };
-
-type BattleGamemodeFormType = {
-  titleId: string;
-  titleDefault: string;
-  type: BattleGamemodeForm;
-  icon: React.FC<React.SVGProps<SVGSVGElement>>;
-  gamemode: EBattleMode;
-  descriptionId: string;
-  descriptionDefault: string;
-  data: {
-    label: string;
-    value: EBattlePlayerMode;
-  }[];
-};
-
 export type {
-  BattleGamemodeFormType,
   BattlesStore,
   BattleWinnersInterface,
   CaseBattleInterface,

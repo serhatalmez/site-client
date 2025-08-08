@@ -1,6 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,10 +17,7 @@ export function CreateBattleHeader() {
           </Button>
         </Link>
         <div className="flex items-center gap-2 text-xl font-bold text-foreground">
-          <span className="text-[#F0F2F5]">
-            {" "}
-            <Trans id="battle.create">Create Battle</Trans>
-          </span>
+          <span className="text-[#F0F2F5]">Create Battle</span>
         </div>
 
         {settings.eventMode === "xmas" && (

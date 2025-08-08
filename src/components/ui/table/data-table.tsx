@@ -1,5 +1,4 @@
 "use client";
-import { Trans } from "@lingui/react/macro";
 import {
   DoubleArrowLeftIcon,
   DoubleArrowRightIcon,
@@ -171,11 +170,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center text-white"
                 >
-                  {isLoading ? (
-                    <Loader />
-                  ) : (
-                    <Trans id="table.data.noData">No data found</Trans>
-                  )}
+                  {isLoading ? <Loader /> : "No data found"}
                 </TableCell>
               </TableRow>
             )}
@@ -194,7 +189,7 @@ export function DataTable<TData, TValue>({
                   table.setPageSize(Number(value));
                 }}
               >
-                <SelectTrigger className="h-8 w-[80px]" variant="battleSortBy">
+                <SelectTrigger className="h-8 w-[70px]" variant="battleSortBy">
                   <SelectValue
                     placeholder={paginationState.pageSize}
                     className="text-sm"
@@ -212,19 +207,16 @@ export function DataTable<TData, TValue>({
             <div className="flex-1 text-xs font-semibold text-light-3">
               {totalItems > 0 ? (
                 <>
-                  <Trans id="table.showing">
-                    {paginationState.pageIndex * paginationState.pageSize + 1}{" "}
-                    to{" "}
-                    {Math.min(
-                      (paginationState.pageIndex + 1) *
-                        paginationState.pageSize,
-                      totalItems,
-                    )}{" "}
-                    of {totalItems}
-                  </Trans>
+                  Showing{" "}
+                  {paginationState.pageIndex * paginationState.pageSize + 1} to{" "}
+                  {Math.min(
+                    (paginationState.pageIndex + 1) * paginationState.pageSize,
+                    totalItems,
+                  )}{" "}
+                  of {totalItems}
                 </>
               ) : (
-                <Trans id="table.noData">0 of 0</Trans>
+                "0 of 0"
               )}
             </div>
           </div>
@@ -233,12 +225,10 @@ export function DataTable<TData, TValue>({
           <div className="flex w-[150px] items-center justify-center text-sm font-medium">
             {totalItems > 0 ? (
               <>
-                <Trans id="table.pageCount">
-                  Page {paginationState.pageIndex + 1} of {table.getPageCount()}
-                </Trans>
+                Page {paginationState.pageIndex + 1} of {table.getPageCount()}
               </>
             ) : (
-              <Trans id="table.noPages">No pages</Trans>
+              "No pages"
             )}
           </div>
           <div className="flex items-center space-x-2">
