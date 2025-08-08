@@ -22,6 +22,8 @@ import UpgraderInput from "./components/upgrader-input";
 import UpgraderItemsList from "./game/upgrader-items-list";
 import UpgraderResult from "./game/upgrader-result";
 import UpgraderWheel from "./game/upgrader-wheel";
+import { SOUND_KEYS } from "@/constants/sounds";
+import { soundManager } from "@/features/sound/sound-manager";
 
 export default function Upgrader() {
   const [playAmount, setPlayAmount] = useState(0);
@@ -175,6 +177,9 @@ export default function Upgrader() {
           fastAnimation: fastAnimation,
         });
         setResultType(betResult.won ? "success" : "fail");
+        if (betResult.won) {
+          soundManager.play(SOUND_KEYS.UPGRADER_SPARKLE);
+        }
       },
       // 1000,
       (fastAnimation ? FAST_SPIN_DURATION - 500 : SPIN_DURATION - 500) || 8000,
