@@ -22,6 +22,8 @@ import UpgraderInput from "./components/upgrader-input";
 import UpgraderItemsList from "./game/upgrader-items-list";
 import UpgraderResult from "./game/upgrader-result";
 import UpgraderWheel from "./game/upgrader-wheel";
+import { SOUND_KEYS } from "@/constants/sounds";
+import { soundManager } from "@/features/sound/sound-manager";
 
 export default function Upgrader() {
   const [playAmount, setPlayAmount] = useState(0);
@@ -63,10 +65,12 @@ export default function Upgrader() {
     skinValue: number,
     desiredOddsPercent: number,
   ) => {
-    if (!skinValue) return 0;
+    if (!skinValue || skinValue <= 0 || desiredOddsPercent <= 0) return 0;
 
-    const formula = desiredOddsPercent * 0.9; // 10% house edge
-    const playAmount = skinValue * formula;
+    const chance = desiredOddsPercent / (1 - 0.1); // Reverse the 10% house edge
+    const multiplier = 1 / chance;
+    const playAmount = skinValue / multiplier;
+
     return parseFloat(playAmount.toFixed(2));
   };
 
@@ -143,11 +147,13 @@ export default function Upgrader() {
   }, [gameInfo, selectedSkin, skinValue]);
 
   useEffect(() => {
-    setOdds(calculateOddsFromPlayAmount(skinValue));
-    setPlayMultiplier(
-      skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
-    );
-    setResultType("selected");
+    if (skinValue) {
+      setOdds(calculateOddsFromPlayAmount(skinValue));
+      setPlayMultiplier(
+        skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
+      );
+      setResultType("selected");
+    }
   }, [playAmount, skinValue]);
 
   const handleResults = (
@@ -175,6 +181,9 @@ export default function Upgrader() {
           fastAnimation: fastAnimation,
         });
         setResultType(betResult.won ? "success" : "fail");
+        if (betResult.won) {
+          soundManager.play(SOUND_KEYS.UPGRADER_SPARKLE);
+        }
       },
       // 1000,
       (fastAnimation ? FAST_SPIN_DURATION - 500 : SPIN_DURATION - 500) || 8000,
@@ -229,6 +238,15 @@ export default function Upgrader() {
     }
   }, [skinValue, odds]);
 
+  const handleSetOdds = (newOdds: number) => {
+    if (newOdds < 0 || newOdds > 100) return; // Validate odds
+    let newAmount = calculatePlayAmountFromOdds(skinValue || 0, newOdds / 100);
+
+    newAmount = Math.min(newAmount, maxBet);
+    newAmount = Math.max(newAmount, minBet);
+    setPlayAmount(newAmount);
+  };
+
   return (
     <>
       <div className="sm:main-padding relative z-10 flex size-full items-center justify-center px-2">
@@ -248,6 +266,7 @@ export default function Upgrader() {
               odds={odds}
               skinValue={skinValue}
               handlePlay={handlePlay}
+              setOdds={handleSetOdds}
             />
             <div className="flex items-center gap-6 max-md:flex-col-reverse max-md:gap-2">
               <UpgraderWheel

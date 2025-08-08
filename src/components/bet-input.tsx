@@ -144,7 +144,11 @@ const BetInput = ({
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
             handleButtonPressSound();
-            setAmount(betAmount / 2);
+            if (betAmount / 2 < minAmount) {
+              setAmount(minAmount);
+            } else {
+              setAmount(betAmount / 2);
+            }
           }}
           disabled={disabled}
         >

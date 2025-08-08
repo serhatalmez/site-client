@@ -103,7 +103,11 @@ const UpgraderWheel = ({
         {/* <div className=" "></div> */}
         <AnimatedNumber
           value={odds}
-          className="text-center text-2xl font-bold text-light-2"
+          className={cn("text-center text-2xl font-bold text-light-2",
+            resultType === "selected" && "text-light-1",
+            resultType === "success" && "text-green-1",
+            resultType === "fail" && "text-red-2",
+          )}
           formatter={(value) =>
             isNaN(value) ? "0.00" : value.toFixed(2) + "%"
           }
@@ -114,9 +118,8 @@ const UpgraderWheel = ({
             <Coin className="size-3 text-light-2" />
             <div
               className={cn(
-                "text-xs font-bold text-light-2",
-                resultType === "success" && "text-green-1",
-                resultType === "fail" && "text-red-2",
+                "text-xs font-bold text-green-1",
+                resultType === "fail" && "text-light-4",
               )}
             >
               {skinValue}

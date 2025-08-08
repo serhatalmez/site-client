@@ -33,6 +33,7 @@ const SOUND_KEYS = {
   MINES_POSTGAME_BUST: "MINES_POSTGAME_BUST",
 
   UPGRADER_SPIN: "UPGRADER_SPIN",
+  UPGRADER_SPARKLE: "UPGRADER_SPARKLE",
 } as const;
 
 const SOUND_PATHS = {
@@ -70,6 +71,7 @@ const SOUND_PATHS = {
 
   [SOUND_KEYS.MINES_POSTGAME_BUST]: "/sound/mines/stake-mine.mp3",
   [SOUND_KEYS.UPGRADER_SPIN]: "/sound/upgrader-spin.mp3",
+  [SOUND_KEYS.UPGRADER_SPARKLE]: "/sound/upgrader-sparkle.mp3",
 } as const;
 
 export type SoundKey = keyof typeof SOUND_KEYS;
