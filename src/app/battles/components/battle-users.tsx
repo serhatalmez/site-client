@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
 import { memo, useMemo } from "react";
 
 import {
@@ -60,10 +60,7 @@ const BattleUsers = memo(
                 isHistory && "text-[#5A6071]",
               )}
             >
-              <Trans
-                id={modeTextConfig.labelId}
-                message={modeTextConfig.labelDefault}
-              />
+              {i18n._(modeTextConfig.label)}
             </span>
           </div>
 

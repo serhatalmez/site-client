@@ -97,7 +97,7 @@ msgstr "4. Denuncie qualquer comportamento suspeito ou violação de regras aos 
 
 #: src/features/battles/constants.ts
 msgid "Normal"
-msgstr ""Normal""
+msgstr "Normal"
 
 #: src/app/faq/constants/questions.ts
 msgid "How do I report a bug?"
