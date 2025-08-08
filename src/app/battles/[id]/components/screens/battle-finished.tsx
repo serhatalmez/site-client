@@ -41,6 +41,8 @@ function BattleFinished({
       isPrivate: battle.isPrivate,
       isCrazy: battle.isCrazy,
       isFunded: battle.isFunded,
+      discountPercentage: battle.percentPaid ? 1 - battle.percentPaid : 0,
+      isDiscounted: battle.percentPaid !== 1,
     });
 
     router.push(`/battles/create`);

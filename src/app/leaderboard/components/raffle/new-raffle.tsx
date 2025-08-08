@@ -6,6 +6,7 @@ import Clock from "@/icons/clock.svg";
 import Trophy from "@/icons/trophy.svg";
 
 import { OtherEntries } from "../other-entries";
+import PastRaffle from "./past-raffle";
 
 export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
   const getDaysSinceStart = () => {
@@ -95,6 +96,7 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
         </div>
         <OtherEntries isRaffle={true} />
       </div>
+      <PastRaffle />
     </div>
   );
 }

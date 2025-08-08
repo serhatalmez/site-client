@@ -14,8 +14,9 @@ interface Leaderboard {
   lastUpdated: string;
   entries: LeaderboardEntry[];
   endDate: string;
-  prize: number;
   name: string;
+  prize?: number;
+  prizeDistribution?: number[];
 }
 
 interface LeaderboardEntry {
@@ -33,6 +34,7 @@ interface LeaderboardRaffle {
   publicSeed: string;
   entries: LeaderboardRaffleEntry[];
   prize: number;
+  prizeDistribution?: number[];
 }
 
 interface LeaderboardRaffleEntry {
