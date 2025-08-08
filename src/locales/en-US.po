@@ -1531,13 +1531,13 @@ msgstr "Leaderboard"
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
 msgid "leaderboard.tabs.raffle"
-msgstr "\"Raffle\""
+msgstr "Raffle"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
 msgid "leaderboard.tabs.weekly"
-msgstr "\"Weekly\""
+msgstr "Weekly"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
