@@ -174,7 +174,7 @@ const CasePage = () => {
         <CaseSpinner isSpinning>
           <div
             key={`spinners-container-${caseAmount}`}
-            className={cn("flex w-full h-full flex-row")}
+            className="pointer-events-none relative z-20 flex size-full items-center justify-center"
           >
             {Array.from({ length: caseAmount }).map((_, index) => (
               <Spinner

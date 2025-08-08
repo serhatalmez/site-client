@@ -26,9 +26,9 @@ const CONSTANTS = {
   NUMBER_OF_ITEMS: 50,
   SOUND_THROTTLE: 60,
   INITIAL_VERTICAL_POSITION: 3800,
-  MOBILE_INITIAL_VERTICAL_POSITION: 1500,
+  MOBILE_INITIAL_VERTICAL_POSITION: 1603,
   INITIAL_HORIZONTAL_POSITION: 3476,
-  MOBILE_INITIAL_HORIZONTAL_POSITION: 900,
+  MOBILE_INITIAL_HORIZONTAL_POSITION: 1600,
 } as const;
 
 interface SpinnerProps {
@@ -85,6 +85,16 @@ export default function Spinner({
 
     return winningItem;
   }, [currentCase, drops, spinnerIndex]);
+
+  const globalOffset = useMemo(() => {
+    return isMobile
+      ? orientation === "horizontal"
+        ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION
+        : CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
+      : orientation === "horizontal"
+        ? CONSTANTS.INITIAL_HORIZONTAL_POSITION
+        : CONSTANTS.INITIAL_VERTICAL_POSITION;
+  }, [isMobile, orientation]);
 
   const isFastSpinBattleRef = useRef<boolean>(fastSpin);
 
@@ -248,7 +258,7 @@ export default function Spinner({
         window.triggerSpinnerAnimations[spinnerIndex] = undefined;
       }
     };
-  }, [spinnerIndex]);
+  }, [spinnerIndex, isMobile]);
 
   const triggerSpinnerAnimation = () => {
     // Check if this is a golden spin that should wait
@@ -311,21 +321,14 @@ export default function Spinner({
     }
 
     let itemOffset;
+
     if (isMobile) {
-      itemOffset = 8.5;
+      itemOffset = 11;
     } else if (orientation === "horizontal") {
       itemOffset = 13;
     } else {
       itemOffset = 11;
     }
-
-    const globalOffset = isMobile
-      ? orientation === "horizontal"
-        ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION
-        : CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
-      : orientation === "horizontal"
-        ? CONSTANTS.INITIAL_HORIZONTAL_POSITION
-        : CONSTANTS.INITIAL_VERTICAL_POSITION;
 
     const transform =
       (ITEM_HEIGHT + ITEM_GAP) * (CONSTANTS.NUMBER_OF_ITEMS - itemOffset) -
@@ -520,61 +523,57 @@ export default function Spinner({
   return (
     <div
       className={cn(
-        "flex h-full w-full",
+        "relative grow-1 flex h-full w-full items-center justify-center animate-fade-in-up",
         orientation === "horizontal" ? "flex-row" : "flex-col",
-        "items-center justify-center",
       )}
       ref={spinnerHolderRef}
     >
       <div
+        id="csg-spinner-center-marker"
         className={cn(
-          "relative top-0 flex items-center h-full w-full overflow-hidden justify-center",
+          "absolute",
+          orientation === "horizontal"
+            ? "left-1/2 w-[2px] h-full"
+            : "top-1/2 h-[2px] w-full",
+        )}
+      />
+      <div
+        id={`spinner-item-info-${spinnerIndex}`}
+        className={`absolute top-1/4 z-[999] flex size-full -translate-y-1/2 flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8] md:top-[30%]`}
+      >
+        {displayedItem && (
+          <>
+            <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate  md:mt-0">
+              <ItemName
+                spinItem
+                name={displayedItem.name}
+                displayWearContainer={true}
+              />
+            </div>
+            <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
+              <AnimatedNumber
+                value={displayedItem.price}
+                animate={false}
+                showCoins
+              />
+            </div>
+          </>
+        )}
+      </div>
+      <div
+        className={cn(
+          "relative top-0 flex items-center size-full overflow-hidden",
         )}
       >
-        <div
-          id="csg-spinner-center-marker"
-          className={cn(
-            "absolute",
-            orientation === "horizontal"
-              ? "left-1/2 w-[2px] h-full"
-              : "top-1/2 h-[2px] w-full",
-          )}
-        />
-        <div
-          id={`spinner-item-info-${spinnerIndex}`}
-          className={`absolute top-1/4 z-[999] flex size-full -translate-y-1/2 flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8] md:top-[30%]`}
-        >
-          {displayedItem && (
-            <>
-              <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate  md:mt-0">
-                <ItemName
-                  spinItem
-                  name={displayedItem.name}
-                  displayWearContainer={true}
-                />
-              </div>
-              <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
-                <AnimatedNumber
-                  value={displayedItem.price}
-                  animate={false}
-                  showCoins
-                />
-              </div>
-            </>
-          )}
-        </div>
         <div
           className={cn(
             "absolute flex h-full w-full",
             orientation === "horizontal" ? "flex-row" : "flex-col",
-            "items-center justify-center gap-3",
+            "items-center justify-center gap-3 top-0",
           )}
           style={{
             willChange: "transform",
-            transform:
-              orientation === "horizontal"
-                ? `translate3d(${isMobile ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION : CONSTANTS.INITIAL_HORIZONTAL_POSITION}px, 0, 0)`
-                : `translate3d(0, ${isMobile ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION : CONSTANTS.INITIAL_VERTICAL_POSITION}px, 0)`,
+            transform: `translate3d(0, ${globalOffset}px, 0)`,
           }}
           ref={spinnerRef}
         >
