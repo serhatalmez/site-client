@@ -18,6 +18,7 @@ const UpgraderInput = ({
   odds,
   skinValue,
   handlePlay,
+  setOdds,
 }: UpgraderInputProps) => {
   return (
     <div className="z-50 flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
@@ -49,6 +50,7 @@ const UpgraderInput = ({
             setRollType={setRollType}
             odds={odds}
             disabled={disabled}
+            setOdds={setOdds}
           />
         </div>
       </div>

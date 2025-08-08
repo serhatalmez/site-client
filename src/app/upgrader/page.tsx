@@ -236,6 +236,11 @@ export default function Upgrader() {
     }
   }, [skinValue, odds]);
 
+  const handleSetOdds = (newOdds: number) => {
+    if (newOdds < 0 || newOdds > 100) return; // Validate odds
+    setPlayAmount(calculatePlayAmountFromOdds(skinValue || 0, newOdds / 100));
+  };
+
   return (
     <>
       <div className="sm:main-padding relative z-10 flex size-full items-center justify-center px-2">
@@ -255,6 +260,7 @@ export default function Upgrader() {
               odds={odds}
               skinValue={skinValue}
               handlePlay={handlePlay}
+              setOdds={handleSetOdds}
             />
             <div className="flex items-center gap-6 max-md:flex-col-reverse max-md:gap-2">
               <UpgraderWheel

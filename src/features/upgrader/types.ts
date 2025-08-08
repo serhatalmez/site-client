@@ -28,6 +28,7 @@ interface UpgraderInputProps {
 
   // function to handle play action
   handlePlay?: () => void;
+  setOdds: (odds: number) => void;
 }
 
 interface UpgraderBet {
