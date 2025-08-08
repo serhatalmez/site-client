@@ -5,6 +5,7 @@ import affiliate_banners from "../../public/icons/affiliate_banners.svg";
 import affiliate_redeem from "../../public/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../../public/icons/affiliate_rewards.svg";
 import announcement from "../../public/icons/announcement.svg";
+import anon from "../../public/icons/anon.svg";
 import arrow from "../../public/icons/arrow.svg";
 import arrow_down from "../../public/icons/arrow_down.svg";
 import arrow_down_circle from "../../public/icons/arrow_down_circle.svg";
@@ -125,6 +126,7 @@ import warning from "../../public/icons/warning.svg";
 import win from "../../public/icons/win.svg";
 import withdraw from "../../public/icons/withdraw.svg";
 const Icons = {
+  Anon: anon,
   Chat: chat,
   NavbarBrowse: navbar_browse,
   NavbarGames: navbar_games,

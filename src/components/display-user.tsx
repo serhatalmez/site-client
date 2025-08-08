@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
+import { Icons } from "@/constants/icons";
 import type { LevelTier } from "@/constants/level";
 
 import { LevelArea } from "./level-area";
@@ -60,7 +61,7 @@ const DisplayUser = ({
         className,
       )}
     >
-      {user.avatar && user.username && (
+      {user.avatar && user.username && !user.isAnon && (
         <Image
           src={user.avatar}
           alt={user.username}
@@ -74,6 +75,11 @@ const DisplayUser = ({
           )}
           onClick={onClick}
         />
+      )}
+      {user.isAnon && (
+        <div className="flex size-8 rounded bg-gradient-to-b from-[#41485E] to-[#202430] p-2">
+          <Icons.Anon className="size-4" />
+        </div>
       )}
       {!avatarOnly && (
         <div className="flex min-w-0 flex-col">
@@ -90,10 +96,10 @@ const DisplayUser = ({
               className={twMerge(
                 "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold",
                 "max-w-[120px] max-md:max-w-[50px]",
-                onClick && "cursor-pointer",
+                onClick && !user.isAnon && "cursor-pointer",
                 usernameClassName,
               )}
-              onClick={onClick}
+              onClick={user.isAnon ? undefined : onClick}
             >
               {user.username}
             </span>
