@@ -145,11 +145,13 @@ export default function Upgrader() {
   }, [gameInfo, selectedSkin, skinValue]);
 
   useEffect(() => {
-    setOdds(calculateOddsFromPlayAmount(skinValue));
-    setPlayMultiplier(
-      skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
-    );
-    setResultType("selected");
+    if (skinValue) {
+      setOdds(calculateOddsFromPlayAmount(skinValue));
+      setPlayMultiplier(
+        skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
+      );
+      setResultType("selected");
+    }
   }, [playAmount, skinValue]);
 
   const handleResults = (
