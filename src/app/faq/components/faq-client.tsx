@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { questions } from "../constants/questions";
+import { i18n } from "@lingui/core";
 
 function FAQClient() {
   const [selectedQuestion, setSelectedQuestion] = useState<number | null>(null);
@@ -31,10 +32,10 @@ function FAQClient() {
             }
           >
             <div className="flex w-full items-center justify-between text-white">
-              <span>{question.title}</span>
+              <span>{i18n._(question.title)}</span>
             </div>
             <div className="w-full text-sm text-foreground">
-              {question.answer}
+              {i18n._(question.answer)}
             </div>
           </div>
         ))}
