@@ -59,6 +59,7 @@ const LeaderboardEntryComponent = ({
             currentLevel: isRaffleEntry(entry)
               ? entry.user.currentLevel
               : entry.currentLevel,
+            isAnon: isRaffleEntry(entry) ? entry.user.isAnon : entry.isAnon,
           }}
           // levelSize="sm"
           avatarSize={24}
