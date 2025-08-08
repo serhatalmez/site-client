@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -8,8 +9,8 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 interface CreateBattleFormItemWPercentageProps {
-  title: string;
-  description: string;
+  title: string | React.ReactNode;
+  description: string | React.ReactNode;
   state: boolean;
   glowColor: string;
   textColor: string;
@@ -71,7 +72,10 @@ const CreateBattleFormItemWPercentage = ({
     >
       {disabled && (
         <div className="absolute left-0 top-0 z-50 flex size-full items-center justify-center rounded bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur">
-          {title} mode is not available.
+          {title}{" "}
+          <Trans id="battle.item.percentage.create.mode_not_available">
+            mode is not available.
+          </Trans>
         </div>
       )}
       <div className="relative flex gap-6 overflow-hidden p-6">
@@ -93,7 +97,9 @@ const CreateBattleFormItemWPercentage = ({
         </div>
         <div className="flex w-full items-center justify-between">
           <div className="flex flex-col gap-3">
-            <div className="font-bold text-white">{title} Mode</div>
+            <div className="font-bold text-white">
+              {title} <Trans id="battle.create.mode">Mode</Trans>
+            </div>
             <div
               className={cn(
                 "text-sm text-[#707689] transition-colors font-medium duration-200 ease-out",
@@ -114,7 +120,7 @@ const CreateBattleFormItemWPercentage = ({
         <div className="flex justify-between gap-12 rounded-b border border-dark-1 bg-dark-2 p-4 pl-8 max-md:flex-col max-md:p-6">
           <div className="flex gap-6 max-md:flex-col md:items-center">
             <div className="text-sm font-medium text-light-2">
-              {title} Amount
+              {title} <Trans id="battle.create.amount">Amount</Trans>
             </div>
             <div className="flex items-center gap-4">
               <Slider
@@ -137,7 +143,7 @@ const CreateBattleFormItemWPercentage = ({
               <>
                 <div className="flex items-center gap-3 max-md:w-full max-md:justify-between">
                   <div className="text-xs font-medium text-light-3 max-md:w-full">
-                    Cost for you
+                    <Trans id="battle.create.cost_for_you">Cost for you</Trans>
                   </div>
                   <ChevronRight className="hidden size-[18px] min-w-[18px] text-light-4 max-md:block" />
                   <div className="flex items-center gap-1 max-md:w-full max-md:justify-end">
@@ -150,7 +156,9 @@ const CreateBattleFormItemWPercentage = ({
                 <ChevronRight className="size-[18px] text-light-4 max-md:hidden" />
                 <div className="flex items-center gap-3 max-md:w-full max-md:justify-between">
                   <div className="text-xs font-medium text-light-3 max-md:w-full">
-                    Cost for them
+                    <Trans id="battle.create.cost_for_them">
+                      Cost for them
+                    </Trans>
                   </div>
                   <ChevronRight className="hidden size-[18px] min-w-[18px] text-light-4 max-md:block" />
                   <div className="flex items-center gap-1 max-md:w-full max-md:justify-end">
@@ -167,13 +175,17 @@ const CreateBattleFormItemWPercentage = ({
             ) : (
               <div className="flex w-fit items-start gap-3 max-md:flex-col max-md:gap-1 max-md:text-left">
                 <div className="text-sm font-medium text-light-2 max-md:leading-8">
-                  On win, you receive{" "}
+                  <Trans id="battle.create.on_win_you_receive">
+                    On win, you receive{" "}
+                  </Trans>
                   <span className="font-semibold tabular-nums text-yellow-2">
                     {percentage >= 0 && (
                       <>{((1 - percentage) * 100).toFixed(0)}%</>
                     )}
                   </span>{" "}
-                  total of winnings
+                  <Trans id="battle.create.total_of_winnings">
+                    total of winnings
+                  </Trans>
                 </div>
               </div>
             )}

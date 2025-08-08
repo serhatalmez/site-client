@@ -258,6 +258,11 @@ export default function Spinner({
       `spinner-item-${currentRound}-${seat}-${40}-img`,
     );
 
+    console.log("Spinner useEffect triggered", {
+      activeTileInfo,
+      activeTileImg,
+    });
+
     if (activeTileInfo && activeTileImg) {
       activeTileInfo.style.transition = "all 0ms";
       activeTileInfo.style.opacity = "0";

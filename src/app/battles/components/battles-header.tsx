@@ -1,5 +1,7 @@
 "use client";
 
+import { Trans } from "@lingui/react";
+import { Trans as TransMacro } from "@lingui/react/macro";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -8,9 +10,16 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from "@/components/ui/select";
 import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
 import type { SortOption } from "@/features/battles/types";
+
 enum BattleTab {
   ACTIVE = 0,
   HISTORY = 1,
@@ -59,10 +68,14 @@ const BattlesHeader = ({
           <Tabs
             tabs={[
               {
-                name: "Battles",
+                name: (
+                  <TransMacro id="battle.header.battles">Battles</TransMacro>
+                ),
               },
               {
-                name: "History",
+                name: (
+                  <TransMacro id="battle.header.history">History</TransMacro>
+                ),
               },
             ]}
             defaultIndex={BattleTab.ACTIVE}
@@ -78,7 +91,12 @@ const BattlesHeader = ({
         <div className="hidden items-center gap-2 font-medium text-foreground md:flex">
           {currentIndex === BattleTab.ACTIVE && (
             <>
-              <span>Active Battles</span>
+              <span>
+                {" "}
+                <TransMacro id="battle.header.active">
+                  Active Battles
+                </TransMacro>
+              </span>
               <span className="text-[#F0F2F5]">{totalBattles}</span>
             </>
           )}
@@ -87,7 +105,7 @@ const BattlesHeader = ({
 
       <div className="flex gap-2 max-md:w-full">
         <div className="flex gap-2 max-md:w-full">
-          {/* <Select
+          <Select
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
           >
@@ -97,13 +115,13 @@ const BattlesHeader = ({
             />
 
             <SelectContent>
-              {Object.entries(SORT_OPTIONS).map(([key, { name }]) => (
+              {Object.entries(SORT_OPTIONS).map(([key, option]) => (
                 <SelectItem key={key} value={key}>
-                  {name}
+                  <Trans id={option.nameId} message={option.nameDefault} />
                 </SelectItem>
               ))}
             </SelectContent>
-          </Select> */}
+          </Select>
           <div className="pointer-events-none absolute -top-3 right-12 z-0 hidden -rotate-12 md:block">
             <Image
               src="/assets/summer/Floater.webp"
@@ -120,7 +138,7 @@ const BattlesHeader = ({
             onClick={() => router.push("/battles/create")}
             className="w-full md:w-36"
           >
-            Create Battle
+            <TransMacro id="battle.header.create">Create Battle</TransMacro>
           </Button>
         </div>
       </div>

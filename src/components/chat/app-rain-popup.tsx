@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -196,30 +197,6 @@ const RainPopup = () => {
           </div>
         </div>
 
-        {me && (
-          <div className="flex w-full gap-3">
-            <Button
-              variant="secondary"
-              className="w-full"
-              size={"hug-sm"}
-              onClick={() => {
-                if (rainTipModal) {
-                  rainTipModal.openModal();
-                }
-              }}
-            >
-              Tip Rain
-            </Button>
-            <Button
-              className="w-full"
-              size={"hug-sm"}
-              onClick={handleJoinRain}
-              disabled={!me || playerJoined}
-            >
-              {playerJoined ? "Joined" : "Join"}
-            </Button>
-          </div>
-        )}
         {showCaptcha ? (
           <div className="flex w-full flex-col items-center justify-center">
             <div className="origin-center scale-[0.76]">
@@ -234,7 +211,36 @@ const RainPopup = () => {
               />
             </div>
           </div>
-        ) : null}
+        ) : (
+          <>
+            {me && (
+              <div className="flex w-full gap-3">
+                <Button
+                  variant="secondary"
+                  className="w-full"
+                  onClick={() => {
+                    if (rainTipModal) {
+                      rainTipModal.openModal();
+                    }
+                  }}
+                >
+                  <Trans id="chat.rain.tip">Tip Rain</Trans>
+                </Button>
+                <Button
+                  className="w-full font-semibold"
+                  onClick={handleJoinRain}
+                  disabled={!me || playerJoined}
+                >
+                  {playerJoined ? (
+                    <Trans id="chat.rain.joined">Joined</Trans>
+                  ) : (
+                    <Trans id="chat.rain.join">Join</Trans>
+                  )}
+                </Button>
+              </div>
+            )}
+          </>
+        )}
       </div>
       <span
         className="absolute bottom-0 h-[2px] w-full bg-primary"

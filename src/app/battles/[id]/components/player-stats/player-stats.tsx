@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React, { useMemo } from "react";
 
@@ -93,11 +94,15 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
                 "w-full truncate text-ellipsis text-xs font-medium text-white max-md:px-2 max-md:text-center md:justify-start md:text-sm"
               }
             >
-              {isUserEmpty
-                ? "Waiting for player"
-                : isBot
-                  ? botToName(seat)
-                  : user.username || "Unknown User"}
+              {isUserEmpty ? (
+                <Trans id="battle.waiting_for_player">Waiting for player</Trans>
+              ) : isBot ? (
+                botToName(seat)
+              ) : (
+                user.username || (
+                  <Trans id="battle.unknown_user">Unknown User</Trans>
+                )
+              )}
             </span>
           </div>
         </div>

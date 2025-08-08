@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,7 @@ const CaseHeader = ({ caseData }: CaseHeaderProps) => {
         <Link href="/cases/" className="relative">
           <Button variant="ghost" className="relative">
             <ChevronLeft />
-            Back
+            <Trans id="case.back">Back</Trans>
           </Button>
         </Link>
       </div>

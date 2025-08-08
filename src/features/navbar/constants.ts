@@ -1,10 +1,22 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
 import MinesIcon from "@/icons/mines.svg";
 import RouletteIcon from "@/icons/spin.svg";
 
 interface NavbarItem {
-  title: string;
+  title: MessageDescriptor;
+  url?: string;
+  icon?: React.FC<React.SVGProps<SVGSVGElement>>;
+  isGambling?: boolean;
+  onClick?: () => void;
+  needAuth?: boolean;
+}
+
+interface OtherGames {
+  title?: string;
   url?: string;
   icon?: React.FC<React.SVGProps<SVGSVGElement>>;
   isGambling?: boolean;
@@ -14,23 +26,23 @@ interface NavbarItem {
 
 const Game_Items: NavbarItem[] = [
   {
-    title: "Spin",
+    title: msg`Spin`,
     url: "/spin",
     icon: RouletteIcon,
     isGambling: true,
   },
   {
-    title: "Cases",
+    title: msg`Cases`,
     url: "/cases",
     icon: CasesIcon,
   },
   {
-    title: "Battles",
+    title: msg`Battles`,
     url: "/battles",
     icon: BattlesIcon,
   },
   {
-    title: "Mines",
+    title: msg`Mines`,
     url: "/mines",
     icon: MinesIcon,
     isGambling: true,
@@ -38,4 +50,4 @@ const Game_Items: NavbarItem[] = [
 ];
 
 export { Game_Items };
-export type { NavbarItem };
+export type { NavbarItem, OtherGames };

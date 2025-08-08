@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import React from "react";
 import toast from "react-hot-toast";
 
@@ -186,7 +187,7 @@ export default function CreateAffiliateBranding({
         variant="secondary"
         onClick={handleDownload}
       >
-        Download All
+        <Trans id="affiliate.branding.download_all">Download All</Trans>
       </Button>
     </Modal>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import Link from "next/link";
 import { memo, useMemo } from "react";
 
@@ -24,7 +25,9 @@ import BattleUsers from "./battle-users";
 const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
     <div className="flex flex-col gap-1 md:items-center md:gap-2">
-      <Label className="text-sm font-medium text-light-2">Battle Cost</Label>
+      <Label className="text-sm font-medium text-light-2">
+        <Trans id="battle.component.cost">Battle Cost</Trans>
+      </Label>
       <div className="relative flex items-center gap-1.5 md:gap-2">
         <Coin className="size-4" />
         <span
@@ -60,11 +63,13 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
                 : "default"
         }
       >
-        {battle.state === BattleStates.FINISHED
-          ? "View Battle"
-          : battle.state === BattleStates.PREPARING
-            ? "Join Battle"
-            : "View Battle"}
+        {battle.state === BattleStates.FINISHED ? (
+          <Trans id="battle.finished.view">View Battle</Trans>
+        ) : battle.state === BattleStates.PREPARING ? (
+          <Trans id="battle.preparing.join">Join Battle</Trans>
+        ) : (
+          <Trans id="battle.view">View Battle</Trans>
+        )}
       </Button>
     </Link>
   </div>

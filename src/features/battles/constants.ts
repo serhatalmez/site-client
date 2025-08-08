@@ -1,3 +1,4 @@
+// src/features/battles/constants.ts
 import { SortAscIcon, SortDescIcon } from "lucide-react";
 
 import BattleGroup from "@/icons/battle_group.svg";
@@ -9,21 +10,27 @@ import LowRiskIcon from "@/icons/low_risk.svg";
 import MediumRiskIcon from "@/icons/medium_risk.svg";
 import Warning from "@/icons/warning.svg";
 
-import type { SortOption, SortOptionConfig } from "./types";
+import type {
+  BattleGamemodeFormType,
+  SortOption,
+  SortOptionConfig,
+} from "./types";
 
+// Define message IDs as constants
 export const CASE_TAGS = {
   LOW_RISK: {
-    label: "Low Risk",
+    labelId: "battles.case_tags.low_risk",
+    labelDefault: "Low Risk",
     icon: LowRiskIcon,
     selectClassName: "focus:bg-[#25392E] !text-green-1",
-
     colors: {
       background: "#25392E",
       text: "#58F67B",
     },
   },
   MEDIUM_RISK: {
-    label: "Medium Risk",
+    labelId: "battles.case_tags.medium_risk",
+    labelDefault: "Medium Risk",
     icon: MediumRiskIcon,
     selectClassName: "focus:bg-[#463124] !text-[#FF9640]",
     colors: {
@@ -32,7 +39,8 @@ export const CASE_TAGS = {
     },
   },
   HIGH_RISK: {
-    label: "High Risk",
+    labelId: "battles.case_tags.high_risk",
+    labelDefault: "High Risk",
     icon: HighRiskIcon,
     selectClassName: "focus:bg-[#46242B] !text-red-2",
     colors: {
@@ -43,7 +51,12 @@ export const CASE_TAGS = {
 };
 
 export const TAG_OPTIONS = {
-  ALL_TAGS: { label: "Any Risk", value: "", selectClassName: "" },
+  ALL_TAGS: {
+    labelId: "battles.case_tags.any_risk",
+    labelDefault: "Any Risk",
+    value: "",
+    selectClassName: "",
+  },
   ...CASE_TAGS,
 };
 
@@ -54,7 +67,7 @@ export const BATTLES_QUERY_KEYS = {
   GET_BATTLE_HISTORY: "GET_BATTLE_HISTORY",
 };
 
-enum EBattlePlayerMode {
+export enum EBattlePlayerMode {
   "ONE_V_ONE" = "ONE_V_ONE",
   "ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE",
   "ONE_V_ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE_V_ONE",
@@ -62,7 +75,7 @@ enum EBattlePlayerMode {
   "THREE_V_THREE" = "THREE_V_THREE",
 }
 
-enum BattleStates {
+export enum BattleStates {
   PREPARING = "PREPARING",
   PLAYING = "PLAYING",
   FINISHED = "FINISHED",
@@ -70,7 +83,7 @@ enum BattleStates {
   COUNTDOWN = "COUNTDOWN",
 }
 
-enum EBattleMode {
+export enum EBattleMode {
   NORMAL = "NORMAL",
   GROUP = "GROUP",
   TERMINAL = "TERMINAL",
@@ -80,7 +93,7 @@ enum EBattleMode {
   CRAZY = "CRAZY",
 }
 
-const BattleSlots = {
+export const BattleSlots = {
   [EBattlePlayerMode.ONE_V_ONE]: 2,
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
@@ -88,7 +101,7 @@ const BattleSlots = {
   [EBattlePlayerMode.THREE_V_THREE]: 6,
 };
 
-const BattlePlayerModeTexts = {
+export const BattlePlayerModeTexts = {
   [EBattlePlayerMode.ONE_V_ONE]: "2 Way",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "3 Way",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "4 Way",
@@ -96,15 +109,35 @@ const BattlePlayerModeTexts = {
   [EBattlePlayerMode.THREE_V_THREE]: "3v3",
 };
 
-const BattleModeTexts = {
-  [EBattleMode.NORMAL]: "Normal",
-  [EBattleMode.GROUP]: "Group",
-  [EBattleMode.TERMINAL]: "Terminal",
-  [EBattleMode.JACKPOT]: "Jackpot",
-  [EBattleMode.TEAM]: "Team",
+export const BattleModeTexts = {
+  [EBattleMode.NORMAL]: {
+    text: "Normal",
+    labelId: "battles.mode.normal",
+    labelDefault: "Normal",
+  },
+  [EBattleMode.GROUP]: {
+    text: "Group",
+    labelId: "battles.mode.group",
+    labelDefault: "Group",
+  },
+  [EBattleMode.TERMINAL]: {
+    text: "Terminal",
+    labelId: "battles.mode.terminal",
+    labelDefault: "Terminal",
+  },
+  [EBattleMode.JACKPOT]: {
+    text: "Jackpot",
+    labelId: "battles.mode.jackpot",
+    labelDefault: "Jackpot",
+  },
+  [EBattleMode.TEAM]: {
+    text: "Team",
+    labelId: "battles.mode.team",
+    labelDefault: "Team",
+  },
 };
 
-const BattleModeColors = {
+export const BattleModeColors = {
   [EBattleMode.NORMAL]: "text-[#FFC91A]",
   [EBattleMode.GROUP]: "text-[#58F67B]",
   [EBattleMode.TERMINAL]: "text-[#FF7676]",
@@ -113,7 +146,7 @@ const BattleModeColors = {
   CURSED: "text-[#9C7BFF]",
 };
 
-const BattleModeIcons = {
+export const BattleModeIcons = {
   [EBattleMode.NORMAL]: CasesIcon,
   [EBattleMode.GROUP]: BattleGroup,
   [EBattleMode.TERMINAL]: Warning,
@@ -121,7 +154,7 @@ const BattleModeIcons = {
   [EBattleMode.TEAM]: BattleTeam,
 };
 
-const BattleTeamColors: {
+export const BattleTeamColors: {
   [key: number]: string;
 } = {
   0: "border-green-2",
@@ -130,7 +163,7 @@ const BattleTeamColors: {
   3: "border-red-2",
 };
 
-const BattleTieShadows: {
+export const BattleTieShadows: {
   [key: number]: string;
 } = {
   0: "shadow-[0px_5px_0px_#488B1F]",
@@ -139,43 +172,50 @@ const BattleTieShadows: {
   3: "shadow-[0px_5px_0px_#A94A4B]",
 };
 
-const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
+export const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
   LATEST: {
-    name: "Latest",
+    nameId: "battles.sort.latest",
+    nameDefault: "Latest",
     sortFunction: (a, b) =>
       new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     icon: SortDescIcon,
   },
   OLDEST: {
-    name: "Oldest",
+    nameId: "battles.sort.oldest",
+    nameDefault: "Oldest",
     sortFunction: (a, b) =>
       new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
     icon: SortAscIcon,
   },
   PRICE_DESC: {
-    name: "Price: High to Low",
+    nameId: "battles.sort.price.desc",
+    nameDefault: "Price: High to Low",
     sortFunction: (a, b) => b.joinCost - a.joinCost,
     icon: SortDescIcon,
   },
   PRICE_ASC: {
-    name: "Price: Low to High",
+    nameId: "battles.sort.price.asc",
+    nameDefault: "Price: Low to High",
     sortFunction: (a, b) => a.joinCost - b.joinCost,
     icon: SortDescIcon,
   },
 };
 
-enum BattleGamemodeForm {
+export enum BattleGamemodeForm {
   "Normal" = "Normal",
   "Group" = "Group",
   "Team" = "Team",
 }
 
-export const BATTLE_GAMEMODES = [
+export const BATTLE_GAMEMODES: BattleGamemodeFormType[] = [
   {
-    title: "Normal",
+    type: BattleGamemodeForm.Normal,
+    titleId: "battles.gamemode.normal.title",
+    titleDefault: "Normal",
     icon: CasesIcon,
     gamemode: EBattleMode.NORMAL,
-    description:
+    descriptionId: "battles.gamemode.normal.description",
+    descriptionDefault:
       "Classic 1v1 battle mode. Open cases against opponents and win skins.",
     data: [
       {
@@ -193,10 +233,13 @@ export const BATTLE_GAMEMODES = [
     ],
   },
   {
-    title: "Group",
+    type: BattleGamemodeForm.Group,
+    titleId: "battles.gamemode.group.title",
+    titleDefault: "Group",
     icon: BattleGroup,
     gamemode: EBattleMode.GROUP,
-    description:
+    descriptionId: "battles.gamemode.group.description",
+    descriptionDefault:
       "Open cases together with friends. Earn your share of the winnings.",
     data: [
       {
@@ -214,10 +257,13 @@ export const BATTLE_GAMEMODES = [
     ],
   },
   {
-    title: "Team",
+    type: BattleGamemodeForm.Team,
+    titleId: "battles.gamemode.team.title",
+    titleDefault: "Team",
     icon: BattleTeam,
     gamemode: EBattleMode.TEAM,
-    description:
+    descriptionId: "battles.gamemode.team.description",
+    descriptionDefault:
       "Battle with a friend against other teams. Open cases and win skins.",
     data: [
       {
@@ -232,7 +278,7 @@ export const BATTLE_GAMEMODES = [
   },
 ];
 
-const GRADE_TO_COLORS = {
+export const GRADE_TO_COLORS = {
   WHITE: {
     background: "#191B23",
     stroke: "#242733",
@@ -287,7 +333,6 @@ const GRADE_TO_COLORS = {
     oddContainerBackground: "#332B1F",
     oddContainerText: "#F1AE35",
   },
-
   unknown: {
     background: "#15171E",
     stroke: "#242733",
@@ -306,20 +351,4 @@ const GRADE_TO_COLORS = {
     oddContainerBackground: "#2A1833",
     oddContainerText: "#B12FC1",
   },
-};
-
-export {
-  BattleGamemodeForm,
-  BattleModeColors,
-  BattleModeIcons,
-  BattleModeTexts,
-  BattlePlayerModeTexts,
-  BattleSlots,
-  BattleStates,
-  BattleTeamColors,
-  BattleTieShadows,
-  EBattleMode,
-  EBattlePlayerMode,
-  GRADE_TO_COLORS,
-  SORT_OPTIONS,
 };

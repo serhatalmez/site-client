@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 
 import type { CaseSkinInterface } from "@/features/battles/types";
@@ -19,19 +20,6 @@ function DetailOverlay({
   const mainName = nameMatch?.[1] ?? itemData.name;
   const grade = nameMatch?.[2] ?? null;
 
-  const stickersWithAmounts = itemData.additionalData?.stickers?.reduce(
-    (acc, sticker) => {
-      const existingSticker = acc.find((s) => s.name === sticker.name);
-      if (existingSticker) {
-        existingSticker.amount += 1;
-      } else {
-        acc.push({ ...sticker, amount: 1 });
-      }
-      return acc;
-    },
-    [] as { name: string; imageUrl: string; amount: number }[],
-  );
-
   return (
     <div
       className={cn(
@@ -51,16 +39,6 @@ function DetailOverlay({
         >
           {mainName}
         </div>
-
-        {stickersWithAmounts && (
-          <>
-            {stickersWithAmounts.map((sticker, index) => (
-              <p key={index} className="text-[10px] leading-tight text-light-3">
-                {sticker.name} (x{sticker.amount})
-              </p>
-            ))}
-          </>
-        )}
       </div>
 
       {itemData.caseUrl && itemData.caseName && (
@@ -79,14 +57,16 @@ function DetailOverlay({
       <div className="mb-1 mt-auto flex w-full flex-col justify-between text-light-2 md:flex-row md:gap-2">
         <div className="text-xxs flex flex-col">
           <div className="text-light-3 opacity-0 md:opacity-100">
-            Ticket Range
+            <Trans id="item.overlay.ticket_range">Ticket Range</Trans>
           </div>
           <div className="text-[8px]">
             {itemData.ticketStart} - {itemData.ticketEnd}
           </div>
         </div>
         <div className="text-xxs flex flex-row gap-1.5 md:flex-col md:gap-0">
-          <div className="text-xxs -mt-px text-light-3 md:mt-0">Odds</div>
+          <div className="text-xxs -mt-px text-light-3 md:mt-0">
+            <Trans id="item.overlay.odds">Odds</Trans>
+          </div>
           <div className="text-[8px]">{(itemData.odds * 100).toFixed(2)}%</div>
         </div>
       </div>

@@ -58,7 +58,7 @@ const VerifyTwoFactor = () => {
     <Modal
       isOpen={verifyTwoFactorModal.isOpen}
       onClose={verifyTwoFactorModal.closeModal}
-      className="rounded-lg border-none bg-dark-1 md:max-w-[350px]"
+      className="max-w-[350px] rounded-lg border-none bg-dark-1"
       showHeader={false}
     >
       <div className="flex flex-col gap-6">

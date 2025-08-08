@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 
@@ -48,9 +49,6 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
             <span className="text-lg font-semibold text-light-1">
               {me.username}
             </span>
-            <span className="text-xs font-semibold text-light-2">
-              Joined April 17, 2025
-            </span>
           </div>
         </div>
 
@@ -63,11 +61,16 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
             size="sm"
           >
             <Logout />
-            <span className="text-sm font-semibold">Log Out</span>
+            <span className="text-sm font-semibold">
+              {" "}
+              <Trans id="profile.overview.logout">Log Out</Trans>
+            </span>
           </Button>
         </div>
         <div className="col-span-1 flex h-14 flex-col justify-between lg:flex lg:h-14 lg:flex-col lg:justify-between">
-          <div className="text-xs font-semibold text-light-3">Level</div>
+          <div className="text-xs font-semibold text-light-3">
+            <Trans id="profile.overview.level">Level</Trans>
+          </div>
           <LevelArea
             level={me.currentLevel.Level}
             rank={me.currentLevel.Tier}
@@ -76,7 +79,10 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
           />
         </div>
         <div className="col-span-1 flex h-14 flex-col justify-between lg:flex lg:h-14 lg:flex-col lg:justify-between">
-          <div className="text-xs font-semibold text-light-3">Rank</div>
+          <div className="text-xs font-semibold text-light-3">
+            {" "}
+            <Trans id="profile.overview.rank">Rank</Trans>
+          </div>
           <div className="flex items-center gap-2">
             <Image
               src={`https://cdn.csgold.bet/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}

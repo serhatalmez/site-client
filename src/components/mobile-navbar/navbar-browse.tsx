@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, GiftIcon } from "lucide-react";
 import Image from "next/image";
@@ -164,8 +165,16 @@ const NavbarBrowse = () => {
         {eventsOpen ? (
           <>
             <EventCard
-              title="Weekly Leaderboard"
-              description="Bet and win to climb the leaderboard"
+              title={
+                <Trans id="event_card.weekly_leaderboard">
+                  Weekly Leaderboard
+                </Trans>
+              }
+              description={
+                <Trans id="event_card.weekly_leaderboard_description">
+                  Bet and win to climb the leaderboard
+                </Trans>
+              }
               endDate={leaderboardEndDate}
               icon="/shared/event-coins.svg"
               color="#71E42A"
@@ -173,8 +182,12 @@ const NavbarBrowse = () => {
               buttonVariant="green"
             />
             <EventCard
-              title="Weekly Raffle"
-              description="Bet and win tickets to the raffle"
+              title={<Trans id="event_card.weekly_raffle">Weekly Raffle</Trans>}
+              description={
+                <Trans id="event_card.weekly_raffle_description">
+                  Bet and win tickets to the raffle
+                </Trans>
+              }
               endDate={raffleEndDate}
               icon="/shared/event-tickets.svg"
               color="#FF4D4D"
@@ -192,7 +205,7 @@ const NavbarBrowse = () => {
               >
                 <GiftIcon className="text-green-2" />
                 <span className="font-semibold text-green-2 group-data-[collapsible=icon]:hidden">
-                  Rewards
+                  <Trans id="navbar.button.rewards">Rewards</Trans>
                 </span>
                 <span className="flex-1" />
                 <ChevronDown />
