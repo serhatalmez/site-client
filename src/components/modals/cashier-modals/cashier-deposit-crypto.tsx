@@ -55,7 +55,7 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
   }, [cryptoAddressQuery.data]);
 
   return (
-    <div className="flex h-auto animate-slide-in-right flex-col justify-between gap-6 bg-dark-3 p-6 md:w-96">
+    <div className="flex h-auto animate-slide-in-right flex-col justify-between gap-6 bg-dark-3 p-6 max-md:order-1 md:w-96">
       <div className="flex aspect-square items-center justify-center rounded-3xl border border-dark-1 bg-dark-4 p-6">
         <div className="flex aspect-square size-[192px] items-center justify-center">
           {cryptoAddressQuery.isLoading ? (
