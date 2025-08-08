@@ -1,5 +1,6 @@
 "use client";
 
+import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { Trans as TransMacro } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
@@ -15,7 +16,7 @@ import { useAppStore } from "@/features/app/store";
 import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
-import type { NavbarItem, OtherGames } from "@/features/navbar/constants";
+import type { OtherGames } from "@/features/navbar/constants";
 import { Game_Items } from "@/features/navbar/constants";
 import { useModal } from "@/hooks/useModal";
 import GiftIcon from "@/icons/gift_filled.svg";
@@ -44,7 +45,6 @@ import {
   SidebarTrigger,
 } from "../ui/sidebar";
 import { EventCard } from "./event-card";
-import { i18n } from "@lingui/core";
 
 export function AppSidebar() {
   const { me } = useAppStore(

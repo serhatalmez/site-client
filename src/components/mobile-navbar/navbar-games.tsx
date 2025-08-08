@@ -1,5 +1,5 @@
-import { useRouter } from "next/navigation";
 import { i18n } from "@lingui/core";
+import { useRouter } from "next/navigation";
 
 import { games } from "@/constants/games";
 import NavbarGamesIcon from "@/icons/navbar_games.svg";

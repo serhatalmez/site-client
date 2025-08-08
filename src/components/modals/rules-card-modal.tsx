@@ -1,4 +1,6 @@
 "use client";
+import type { MessageDescriptor } from "@lingui/core";
+import { i18n } from "@lingui/core"; // Assuming you're using @lingui/core for i18n
 import React, { useEffect } from "react";
 
 import { Modal } from "@/components/modal";
@@ -8,7 +10,6 @@ import { useModal } from "@/hooks/useModal";
 import CloseIcon from "@/icons/close.svg";
 import Rules from "@/icons/rules.svg";
 import { cn } from "@/lib/utils";
-import { i18n, MessageDescriptor } from "@lingui/core"; // Assuming you're using @lingui/core for i18n
 
 interface IGameRules {
   title: MessageDescriptor;
