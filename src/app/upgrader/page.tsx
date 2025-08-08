@@ -65,10 +65,12 @@ export default function Upgrader() {
     skinValue: number,
     desiredOddsPercent: number,
   ) => {
-    if (!skinValue) return 0;
+    if (!skinValue || skinValue <= 0 || desiredOddsPercent <= 0) return 0;
 
-    const formula = desiredOddsPercent * 0.9; // 10% house edge
-    const playAmount = skinValue * formula;
+    const chance = desiredOddsPercent / (1 - 0.1); // Reverse the 10% house edge
+    const multiplier = 1 / chance;
+    const playAmount = skinValue / multiplier;
+
     return parseFloat(playAmount.toFixed(2));
   };
 
@@ -238,7 +240,11 @@ export default function Upgrader() {
 
   const handleSetOdds = (newOdds: number) => {
     if (newOdds < 0 || newOdds > 100) return; // Validate odds
-    setPlayAmount(calculatePlayAmountFromOdds(skinValue || 0, newOdds / 100));
+    let newAmount = calculatePlayAmountFromOdds(skinValue || 0, newOdds / 100);
+
+    newAmount = Math.min(newAmount, maxBet);
+    newAmount = Math.max(newAmount, minBet);
+    setPlayAmount(newAmount);
   };
 
   return (
