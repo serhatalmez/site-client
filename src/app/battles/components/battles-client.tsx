@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useCallback, useState } from "react";
@@ -266,13 +267,13 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
                   <div className="flex-1 text-sm text-muted-foreground">
                     {historyData?.data?.battles.length > 0 ? (
                       <>
-                        Total Battles{" "}
+                        <Trans id="battles.total"> Total Battles </Trans>
                         <span className="text-white">
                           {historyData?.data?.battles.length}{" "}
                         </span>{" "}
                       </>
                     ) : (
-                      "No entries found"
+                      <Trans id="battles.no_entries">No entries found</Trans>
                     )}
                   </div>
                 </div>
@@ -323,8 +324,10 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           ) : (
             <div className="flex h-40 w-full items-center justify-center rounded bg-dark-2">
               <div className="text-center text-foreground">
-                There are no previous battles to show. Start by creating a new
-                one.
+                <Trans id="battles.no_history">
+                  There are no previous battles to show. Start by creating a new
+                  one.
+                </Trans>
               </div>
             </div>
           )}

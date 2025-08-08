@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React from "react";
 
@@ -36,7 +37,10 @@ const RewardsBanner = ({
     >
       <div className="z-10 flex flex-col items-center">
         <div className="mb-6  flex items-center gap-2">
-          <span className=" text-xs text-light-2">Welcome back,</span>
+          <span className=" text-xs text-light-2">
+            {" "}
+            <Trans id="rewards.banner.welcome">Welcome back,</Trans>
+          </span>
           <div className="size-6">
             <Image
               src={userAvatarUrl}
@@ -52,7 +56,9 @@ const RewardsBanner = ({
           <div className="size-6 text-yellow-2">
             <GiftFilled className="size-full" />
           </div>
-          <h1 className="text-3xl font-bold text-white">Rewards</h1>
+          <h1 className="text-3xl font-bold text-white">
+            <Trans id="rewards.banner.title">Rewards</Trans>
+          </h1>
         </div>
         <div className="flex flex-col">
           {/* Top row with images and progress bar */}

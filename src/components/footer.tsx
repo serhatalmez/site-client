@@ -1,18 +1,26 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React from "react";
 import toast from "react-hot-toast";
 
 import { LogoArea } from "./app-siderbar-logo-area";
+import { LanguageSelector } from "./language-selector";
 
 const Providers = ["ltc", "btc", "eth", "usdt", "usdc"];
 
 const Links = [
-  { name: "Affiliates", href: "/affiliates" },
-  { name: "Rewards", href: "/rewards" },
-  { name: "Provably Fair", href: "/provably-fair" },
-  { name: "TOS", href: "/tos" },
-  { name: "FAQ", href: "/faq" },
+  {
+    name: <Trans id="footer.links.affiliate">Affiliates</Trans>,
+    href: "/affiliates",
+  },
+  { name: <Trans id="footer.links.rewards">Rewards</Trans>, href: "/rewards" },
+  {
+    name: <Trans id="footer.links.provablyFair">Provably Fair</Trans>,
+    href: "/provably-fair",
+  },
+  { name: <Trans id="footer.links.tos">TOS</Trans>, href: "/tos" },
+  { name: <Trans id="footer.links.faq">FAQ</Trans>, href: "/faq" },
 ];
 
 const Community = [
@@ -46,11 +54,16 @@ function Footer() {
                 <LogoArea footer />
               </div>
               <div className="text-sm">
-                The Most Innovative And Rewarding Online Skins Platform
+                <Trans id="footer.description.1">
+                  The Most Innovative And Rewarding Online Skins Platform
+                </Trans>
               </div>
               <div className="text-sm">
-                CSGOLD is owned and operated by Opuline LTD located at Kalymnou
-                1, 6037, Larnaca, Cyprus.
+                CSGOLD{" "}
+                <Trans id="footer.description.2">
+                  is owned and operated by{" "}
+                </Trans>
+                Opuline LTD located at Kalymnou 1, 6037, Larnaca, Cyprus.
               </div>
               <div className="flex items-center justify-between gap-6 lg:justify-normal">
                 {Providers.map((provider) => (
@@ -64,6 +77,7 @@ function Footer() {
                     className="size-6"
                   />
                 ))}
+                <LanguageSelector />
               </div>
             </div>
             <div className="text-sm text-foreground">
@@ -72,7 +86,7 @@ function Footer() {
                 <span className="font-bold" onDoubleClick={handleLogoClick}>
                   CSGOLD
                 </span>{" "}
-                | All rights reserved.
+                | <Trans id="footer.description.3">All rights reserved.</Trans>
               </span>
             </div>
           </div>
@@ -80,9 +94,9 @@ function Footer() {
             <div className="flex w-[120px] flex-col gap-2">
               <div className="font-medium text-white">Links</div>
               <div className="flex flex-col gap-1 text-sm text-foreground">
-                {Links.map((link) => (
+                {Links.map((link, index) => (
                   <a
-                    key={link.name}
+                    key={index}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -94,7 +108,9 @@ function Footer() {
               </div>
             </div>
             <div className="flex w-[120px] flex-col gap-2">
-              <div className="font-medium text-white">Community</div>
+              <div className="font-medium text-white">
+                <Trans id="footer.community.title">Community</Trans>
+              </div>
               <div className="flex flex-col gap-1 text-sm text-foreground">
                 {Community.map((link) => (
                   <a

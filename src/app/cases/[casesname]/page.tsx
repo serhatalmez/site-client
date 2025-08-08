@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -193,25 +194,6 @@ const CasePage = () => {
           </div>
         </CaseSpinner>
         <div className="relative flex items-center justify-between gap-3 max-md:flex-col">
-          {/* <div className="flex flex-row items-center">
-            {Array.from({ length: maxSpinnerCount }, (_, i) => i + 1).map(
-              (amount) => (
-                <Button
-                  key={amount}
-                  size="sm"
-                  variant={caseAmount === amount ? "default" : "ghost"}
-                  className="w-full"
-                  onClick={() => {
-                    setCaseAmount(amount);
-                    setDrops([]);
-                  }}
-                  disabled={isSpinning}
-                >
-                  {amount}
-                </Button>
-              ),
-            )}
-          </div> */}
           <div className="flex items-center gap-2 max-md:w-full">
             <Tabs
               tabs={Array.from({ length: maxSpinnerCount }, (_, i) => ({
@@ -265,7 +247,10 @@ const CasePage = () => {
             loading={isPending}
           >
             <div className="flex items-center gap-3">
-              <span>Open Case</span>
+              <span>
+                {" "}
+                <Trans id="case.buttons.open">Open Case</Trans>
+              </span>
               <div className="flex items-center gap-1.5">
                 <Coin className="size-3.5" />
                 <span>{commafy(caseAmount * (caseData?.price ?? 0))}</span>
@@ -280,7 +265,7 @@ const CasePage = () => {
             requiresAuth
           >
             <Demo className="size-4" />
-            Demo Spin
+            <Trans id="case.buttons.demo">Demo Spin</Trans>
           </Button>
         </div>
       </div>

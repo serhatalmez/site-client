@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import React, { useEffect } from "react";
 
@@ -37,7 +38,12 @@ const ProvablyFairModal = () => {
       isOpen={isOpen}
       onClose={closeModal}
       // titleIcon={<Info className="size-5 text-dark-4" />}
-      title={`${data?.game || "Game"} Information`}
+      title={
+        <>
+          {data?.game || "Game"}{" "}
+          <Trans id="provably-fair-modal.title">Information</Trans>
+        </>
+      }
       className="!w-[400px]"
     >
       <div className="space-y-4">

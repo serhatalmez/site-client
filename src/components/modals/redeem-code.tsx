@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 
@@ -56,30 +57,47 @@ const RedeemCodeModal = () => {
           <p className="text-sm text-light-3">
             {affiliateData?.data?.code ? (
               <>
-                You are currently using code{" "}
+                <Trans id="redeem_code.current_code">
+                  You are currently using code{" "}
+                </Trans>
                 <span className="font-bold">{currentCode}</span>
                 {isInCooldown ? (
                   <p>
-                    You can change your affiliate code again on{" "}
-                    <span className="text-yellow-3">{canChangeDate}</span> or
-                    after one deposit.
+                    <Trans id="redeem_code.change_date">
+                      You can change your affiliate code again on{" "}
+                    </Trans>
+                    <span className="text-yellow-3">{canChangeDate}</span>{" "}
+                    <Trans id="redeem_code.after_deposit">
+                      or after one deposit.
+                    </Trans>
                   </p>
                 ) : (
-                  <p>Click the button below to change your affiliate code.</p>
+                  <p>
+                    <Trans id="redeem_code.change_affiliate_code">
+                      Click the button below to change your affiliate code.
+                    </Trans>
+                  </p>
                 )}
               </>
             ) : (
               <>
-                You were referred to by{" "}
-                <span className="font-bold">{currentCode}</span>. Click the
-                button below to claim the rewards.
+                <Trans id="redeem_code.referred_by">
+                  You were referred to by{" "}
+                </Trans>
+                <span className="font-bold">{currentCode}</span>.
+                <Trans id="redeem_code.claim_rewards">
+                  Click the button below to claim the rewards.
+                </Trans>
               </>
             )}
           </p>
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex w-full items-center">
-            <span className="text-sm text-light-3">Code</span>
+            <span className="text-sm text-light-3">
+              {" "}
+              <Trans id="redeem_code.code">Code</Trans>
+            </span>
           </div>
           <div className="flex w-full items-center gap-2">
             <Input
@@ -108,10 +126,10 @@ const RedeemCodeModal = () => {
               {redeemCodeMutation.isSuccess ? (
                 <div className="flex items-center gap-2">
                   <Icons.Check className="size-4" />
-                  Claimed
+                  <Trans id="redeem_code.claimed">Claimed</Trans>
                 </div>
               ) : redeemCodeMutation.isPending ? (
-                "Claiming..."
+                <Trans id="redeem_code.claiming">Claiming...</Trans>
               ) : isInCooldown ? (
                 "Cooldown"
               ) : (

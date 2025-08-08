@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -91,7 +92,7 @@ function MinesBetContainer({
   return (
     <div className="relative flex h-[340px] w-full flex-col items-start justify-start gap-2 bg-transparent md:gap-3">
       <p className="relative -mt-2 flex w-full justify-start text-sm font-medium text-light-2 md:mt-0">
-        Play Amount
+        <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
       </p>
 
       <BetInput
@@ -129,7 +130,11 @@ function MinesBetContainer({
               !minesAmount
         }
       >
-        {isActiveGame ? "Cashout" : "Place Bet"}
+        {isActiveGame ? (
+          <Trans id="minesBetContainer.cashout">Cashout</Trans>
+        ) : (
+          <Trans id="minesBetContainer.placeBet">Place Bet</Trans>
+        )}
       </Button>
       {isActiveGame && round.currentMultiplier > 0 && round.betAmount > 0 && (
         <div className=" flex w-full items-center justify-center gap-2.5">
