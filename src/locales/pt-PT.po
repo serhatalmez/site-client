@@ -25,10 +25,18 @@ msgstr "Tipo"
 msgid "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
 msgstr "Bugs que afetam a segurança, estabilidade ou funcionalidade da nossa plataforma são elegíveis para uma recompensa. Isso inclui, mas não se limita a vulnerabilidades de segurança, exploração e problemas críticos de funcionalidade."
 
+#: src/features/battles/constants.ts
+msgid "Medium Risk"
+msgstr "Risco médio"
+
 #: src/features/navbar/constants.ts
 #: src/constants/games.ts
 msgid "Spin"
 msgstr "Roleta"
+
+#: src/features/battles/constants.ts
+msgid "High Risk"
+msgstr "Alto Risco"
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deactivated At"
@@ -63,9 +71,13 @@ msgstr "Para entrar em contato com a equipe de suporte da CSGold, por favor, ent
 msgid "Case Battle"
 msgstr "Batalha de Caixas"
 
+#: src/features/battles/constants.ts
+msgid "Terminal"
+msgstr "Terminal"
+
 #: src/constants/rules-cards.ts
 msgid "24/7 Moderation"
-msgstr "24/7 Moderação"
+msgstr "Moderação 24/7"
 
 #: src/app/profile/components/bets.tsx
 msgid "Case"
@@ -81,7 +93,11 @@ msgstr "Afiliados"
 
 #: src/constants/rules-cards.ts
 msgid "4. Report any suspicious behavior or rule violations to moderators."
-msgstr "Relate qualquer comportamento suspeito ou violação das regras aos moderadores."
+msgstr "4. Denuncie qualquer comportamento suspeito ou violação de regras aos moderadores."
+
+#: src/features/battles/constants.ts
+msgid "Normal"
+msgstr ""Normal""
 
 #: src/app/faq/constants/questions.ts
 msgid "How do I report a bug?"
@@ -99,7 +115,7 @@ msgstr "Como provamos que nossos jogos são justos?"
 
 #: src/constants/rules-cards.ts
 msgid "5. No harassment, spam, or offensive content."
-msgstr "Não assédio, spam ou conteúdo ofensivo."
+msgstr "5. Não é permitido assédio, spam ou conteúdo ofensivo."
 
 #: src/components/navbar/navbar.tsx
 msgid "Vault"
@@ -110,17 +126,17 @@ msgid "If you have deposited items or currency to obtain site tokens and have no
 msgstr "Se você depositou itens ou moeda para obter tokens do site e não os recebeu, crie um bilhete de suporte no Discord do CSGold em #support, descreva a situação no bilhete e forneça todas as provas e conhecimentos, seja receitas ou trocas recentes. Certifique-se de incluir seu ID Steam 64 ou link de perfil Steam para que a equipe saiba qual conta está tendo problemas e possa financiar os tokens ausentes para você."
 
 #. placeholder {0}: NOTIFICATION_CODE_TEXTS[notification.code]
-#. placeholder {0}: tag.labelDefault
 #: src/lib/parseNotification.tsx
-#: src/app/cases/components/case-header.tsx
-#: src/app/battles/create/components/creation-case.tsx
-#: src/app/battles/create/components/case-selector.tsx
 msgid "{0}"
 msgstr "{0}"
 
 #: src/app/faq/constants/questions.ts
 msgid "Bounties are rewarded based on the severity and impact of the reported bug. Rewards can range from site tokens to monetary compensation. The exact reward will be determined by our team after evaluating the bug."
 msgstr "As recompensas de bounty são baseadas na gravidade e no impacto do bug relatado. As recompensas podem variar de tokens do site a compensação monetária. A recompensa exata será determinada pela nossa equipe após avaliar o bug."
+
+#: src/features/battles/constants.ts
+msgid "Team"
+msgstr "Equipe"
 
 #: src/app/faq/constants/questions.ts
 msgid "How do I mute sounds?"
@@ -133,6 +149,10 @@ msgstr "Regras do Chat"
 #: src/app/faq/constants/questions.ts
 msgid "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
 msgstr "Sim, você pode relatar bugs anonimamente. No entanto, fornecer informações de contato pode ajudar a seguir com você para obter mais detalhes e garantir que você receba a recompensa apropriada."
+
+#: src/features/battles/constants.ts
+msgid "Group"
+msgstr "Grupo"
 
 #: src/app/profile/components/bets.tsx
 msgid "Game"
@@ -182,9 +202,25 @@ msgstr "Batalhas"
 msgid "Redeem Code"
 msgstr "Código de Resgate"
 
+#: src/features/battles/constants.ts
+msgid "Any Risk"
+msgstr "Risco Qualquer"
+
+#: src/constants/rules-cards.ts
+msgid "3. Avoid spamming, excessive caps, or flooding the chat with repeated messages."
+msgstr "3. Evite spam, uso excessivo de letras maiúsculas ou inundar o chat com mensagens repetidas."
+
 #: src/app/faq/constants/questions.ts
-msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support"
-msgstr "Isso pode ser devido a ter um perfil de Steam privado ou não possuir Rust, também pode ser que você não tenha #CSGold no seu nome de Steam. Depois de atualizar o seu nome de Steam, certifique-se de sair do site (encontrado na aba perfil) e entrar novamente. Se o problema persistir, por favor, crie um ticket no Discord do CSGold em #support"
+#~ msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support"
+#~ msgstr "Isso pode ser devido a ter um perfil de Steam privado ou não possuir Rust, também pode ser que você não tenha #CSGold no seu nome de Steam. Depois de atualizar o seu nome de Steam, certifique-se de sair do site (encontrado na aba perfil) e entrar novamente. Se o problema persistir, por favor, crie um ticket no Discord do CSGold em #support"
+
+#: src/constants/rules-cards.ts
+msgid "1. Use appropriate language and maintain respectful communication at all times."
+msgstr "1. Use linguagem apropriada e mantenha uma comunicação respeitosa em todos os momentos."
+
+#: src/app/faq/constants/questions.ts
+msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
+msgstr "Isso pode ser devido a ter um perfil de Steam privado ou não possuir Rust, também pode ser que você não tenha #CSGold no seu nome de Steam. Depois de atualizar o seu nome de Steam, certifique-se de sair do site (encontrado na guia perfil) e fazer login novamente. Se o problema persistir, por favor, crie um bilhete no Discord do CSGold em #suppormsg"
 
 #: src/app/faq/constants/questions.ts
 msgid "What kind of bugs are eligible for a bounty?"
@@ -1441,6 +1477,10 @@ msgstr "Prob.."
 msgid "item.overlay.ticket_range"
 msgstr "Faixa de Bilhetes"
 
+#: src/features/battles/constants.ts
+msgid "Low Risk"
+msgstr "Baixo Risco"
+
 #. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx
 msgid "landing.auth.login"
@@ -1562,6 +1602,9 @@ msgstr "Procurar itens..."
 msgid "What is a bug bounty?"
 msgstr "O que é uma recompensa por bugs?"
 
+#: src/constants/rules-cards.ts
+msgid "2. Do not share personal information or request private details from others."
+msgstr "2. Não compartilhe informações pessoais nem solicite dados privados de outros usuários."
 
 #. js-lingui-explicit-id
 #: src/app/mines/game/bet-input/mines-amount-input.tsx
@@ -1730,10 +1773,13 @@ msgstr "Minas"
 msgid "How are bounties rewarded?"
 msgstr "Como são recompensados os bônus?"
 
-
 #: src/app/faq/constants/questions.ts
 msgid "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
 msgstr "A recompensa por bugs é uma recompensa oferecida a indivíduos por relatarem bugs, especialmente aqueles relacionados a vulnerabilidades de segurança, em nosso sistema. Isso nos ajuda a melhorar a segurança e a confiabilidade de nossa plataforma."
+
+#: src/constants/rules-cards.ts
+msgid "6. Do not make trades outside the platform related to tips to avoid potential scams."
+msgstr "6. Não faça trocas relacionadas a gorjetas fora da plataforma para evitar possíveis golpes."
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
@@ -2594,7 +2640,6 @@ msgstr "Batalhas de Caixas"
 msgid "Status"
 msgstr "Estado"
 
-
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
 msgid "upgrade.search.items"
@@ -2701,42 +2746,6 @@ msgstr "Ambiente Seguro"
 msgid "Wagered"
 msgstr "Apostado"
 
-#: src/constants/rules-cards.ts
-msgid "Chat Rules"
-msgstr "Regras do Chat"
-
-#: src/constants/rules-cards.ts
-msgid "Safe Environment"
-msgstr "Ambiente Seguro"
-
-#: src/constants/rules-cards.ts
-msgid "24/7 Moderation"
-msgstr "Moderação 24/7"
-
-#: src/constants/rules-cards.ts
-msgid "No-Spam Policy"
-msgstr "Política Anti-Spam"
-
-#: src/constants/rules-cards.ts
-msgid "1. Use appropriate language and maintain respectful communication at all times."
-msgstr "1. Use linguagem apropriada e mantenha uma comunicação respeitosa em todos os momentos."
-
-#: src/constants/rules-cards.ts
-msgid "2. Do not share personal information or request private details from others."
-msgstr "2. Não compartilhe informações pessoais nem solicite dados privados de outros usuários."
-
-#: src/constants/rules-cards.ts
-msgid "3. Avoid spamming, excessive caps, or flooding the chat with repeated messages."
-msgstr "3. Evite spam, uso excessivo de letras maiúsculas ou inundar o chat com mensagens repetidas."
-
-#: src/constants/rules-cards.ts
-msgid "4. Report any suspicious behavior or rule violations to moderators."
-msgstr "4. Denuncie qualquer comportamento suspeito ou violação de regras aos moderadores."
-
-#: src/constants/rules-cards.ts
-msgid "5. No harassment, spam, or offensive content."
-msgstr "5. Não é permitido assédio, spam ou conteúdo ofensivo."
-
-#: src/constants/rules-cards.ts
-msgid "6. Do not make trades outside the platform related to tips to avoid potential scams."
-msgstr "6. Não faça trocas relacionadas a gorjetas fora da plataforma para evitar possíveis golpes."
+#: src/features/battles/constants.ts
+msgid "Jackpot"
+msgstr "Jackpot"

@@ -1,5 +1,6 @@
 "use client";
 
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -205,9 +206,7 @@ const CaseSelector = () => {
                         className={tag.selectClassName}
                       >
                         <div className="flex flex-row items-center gap-2 ">
-                          <span className="truncate">
-                            <Trans id={tag.labelId}>{tag.labelDefault}</Trans>
-                          </span>
+                          <span className="truncate">{i18n._(tag.label)}</span>
                         </div>
                       </SelectItem>
                     ))}

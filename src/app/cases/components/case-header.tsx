@@ -1,5 +1,6 @@
 "use client";
 
+import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Search } from "lucide-react";
@@ -172,9 +173,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
               <SelectItem key={key} value={key} className={tag.selectClassName}>
                 <div className="flex flex-row items-center gap-2 ">
-                  <span className="truncate">
-                    <Trans id={tag.labelId}>{tag.labelDefault}</Trans>
-                  </span>
+                  <span className="truncate">{i18n._(tag.label)}</span>
                 </div>
               </SelectItem>
             ))}

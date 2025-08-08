@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { Minus, Plus } from "lucide-react";
 import { useMemo } from "react";
@@ -90,7 +91,7 @@ const CreationCase = ({
                 color: tag.colors.text,
               }}
             >
-              <Trans id={tag.labelId}>{tag.labelDefault}</Trans>
+              {i18n._(tag.label)}
             </div>
           ))}
       </div>

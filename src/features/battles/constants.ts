@@ -1,4 +1,5 @@
 // src/features/battles/constants.ts
+import { msg } from "@lingui/core/macro";
 import { SortAscIcon, SortDescIcon } from "lucide-react";
 
 import BattleGroup from "@/icons/battle_group.svg";
@@ -19,8 +20,7 @@ import type {
 // Define message IDs as constants
 export const CASE_TAGS = {
   LOW_RISK: {
-    labelId: "battles.case_tags.low_risk",
-    labelDefault: "Low Risk",
+    label: msg`Low Risk`,
     icon: LowRiskIcon,
     selectClassName: "focus:bg-[#25392E] !text-green-1",
     colors: {
@@ -29,8 +29,7 @@ export const CASE_TAGS = {
     },
   },
   MEDIUM_RISK: {
-    labelId: "battles.case_tags.medium_risk",
-    labelDefault: "Medium Risk",
+    label: msg`Medium Risk`,
     icon: MediumRiskIcon,
     selectClassName: "focus:bg-[#463124] !text-[#FF9640]",
     colors: {
@@ -39,8 +38,7 @@ export const CASE_TAGS = {
     },
   },
   HIGH_RISK: {
-    labelId: "battles.case_tags.high_risk",
-    labelDefault: "High Risk",
+    label: msg`High Risk`,
     icon: HighRiskIcon,
     selectClassName: "focus:bg-[#46242B] !text-red-2",
     colors: {
@@ -52,8 +50,7 @@ export const CASE_TAGS = {
 
 export const TAG_OPTIONS = {
   ALL_TAGS: {
-    labelId: "battles.case_tags.any_risk",
-    labelDefault: "Any Risk",
+    label: msg`Any Risk`,
     value: "",
     selectClassName: "",
   },
@@ -112,28 +109,23 @@ export const BattlePlayerModeTexts = {
 export const BattleModeTexts = {
   [EBattleMode.NORMAL]: {
     text: "Normal",
-    labelId: "battles.mode.normal",
-    labelDefault: "Normal",
+    label: msg`Normal`,
   },
   [EBattleMode.GROUP]: {
     text: "Group",
-    labelId: "battles.mode.group",
-    labelDefault: "Group",
+    label: msg`Group`,
   },
   [EBattleMode.TERMINAL]: {
     text: "Terminal",
-    labelId: "battles.mode.terminal",
-    labelDefault: "Terminal",
+    label: msg`Terminal`,
   },
   [EBattleMode.JACKPOT]: {
     text: "Jackpot",
-    labelId: "battles.mode.jackpot",
-    labelDefault: "Jackpot",
+    label: msg`Jackpot`,
   },
   [EBattleMode.TEAM]: {
     text: "Team",
-    labelId: "battles.mode.team",
-    labelDefault: "Team",
+    label: msg`Team`,
   },
 };
 
@@ -212,7 +204,7 @@ export const BATTLE_GAMEMODES: BattleGamemodeFormType[] = [
     type: BattleGamemodeForm.Normal,
     titleId: "battles.gamemode.normal.title",
     titleDefault: "Normal",
-    icon: CasesIcon,
+    icon: CasesIcon as React.FC<React.SVGProps<SVGSVGElement>>,
     gamemode: EBattleMode.NORMAL,
     descriptionId: "battles.gamemode.normal.description",
     descriptionDefault:
@@ -236,7 +228,7 @@ export const BATTLE_GAMEMODES: BattleGamemodeFormType[] = [
     type: BattleGamemodeForm.Group,
     titleId: "battles.gamemode.group.title",
     titleDefault: "Group",
-    icon: BattleGroup,
+    icon: BattleGroup as React.FC<React.SVGProps<SVGSVGElement>>,
     gamemode: EBattleMode.GROUP,
     descriptionId: "battles.gamemode.group.description",
     descriptionDefault:
@@ -260,7 +252,7 @@ export const BATTLE_GAMEMODES: BattleGamemodeFormType[] = [
     type: BattleGamemodeForm.Team,
     titleId: "battles.gamemode.team.title",
     titleDefault: "Team",
-    icon: BattleTeam,
+    icon: BattleTeam as React.FC<React.SVGProps<SVGSVGElement>>,
     gamemode: EBattleMode.TEAM,
     descriptionId: "battles.gamemode.team.description",
     descriptionDefault:
