@@ -47,7 +47,7 @@ const PastRaffle = () => {
         </span>
       </div>
       <div className="grid grid-cols-6 gap-3 max-md:grid-cols-2">
-        {entries.map((entry, index) => (
+        {entries.slice(0, 6).map((entry, index) => (
           <PastWinnerCard
             key={index}
             user={entry.user}
