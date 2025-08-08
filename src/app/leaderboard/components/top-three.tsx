@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react";
+import { Trans as TransMacro } from "@lingui/react/macro";
 import Image from "next/image";
 
 import DisplayUser from "@/components/display-user";
@@ -9,7 +11,6 @@ import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import PointsIcon from "@/icons/points.svg";
 import { cn } from "@/lib/utils";
-
 const TopThreeNormal = () => {
   const { leaderboard, loading, prizeDistribution } = useLeaderboardStore();
   const { isMobile } = useDeviceSize();
@@ -79,18 +80,6 @@ const TopThreeNormal = () => {
     }
   };
 
-  const getPrize = (index: number) => {
-    if (
-      leaderboard &&
-      leaderboard.prizeDistribution &&
-      leaderboard.prizeDistribution.length > index
-    ) {
-      return leaderboard.prizeDistribution[index];
-    }
-
-    return 0; // Default prize if not found
-  };
-
   return (
     <div className="absolute flex w-full justify-center gap-12">
       {displayOrder.map((orderIndex) => {
@@ -140,7 +129,7 @@ const TopThreeNormal = () => {
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
                   <Coin />
                   <div className="font-bold text-yellow-2 max-md:text-xs">
-                    {getPrize(orderIndex)}
+                    {prizeDistribution[orderIndex] ?? 0}
                   </div>
                 </div>
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
@@ -153,7 +142,10 @@ const TopThreeNormal = () => {
                           ? (entry.totalWager / 1_000).toFixed(1) + "K"
                           : entry.totalWager}
                     </div>
-                    <span className="font-semibold text-green-1">Points</span>
+                    <span className="font-semibold text-green-1">
+                      {" "}
+                      <Trans id="top.three_points" />
+                    </span>
                   </div>
                 </div>
               </div>
@@ -270,7 +262,10 @@ const TopThreeMobile = () => {
                       ? (filledEntries[0].totalWager / 1_000).toFixed(1) + "K"
                       : filledEntries[0].totalWager}
                 </div>
-                <span className="font-semibold text-green-1">Points</span>
+                <span className="font-semibold text-green-1">
+                  {" "}
+                  <TransMacro id="top.three_points">Points</TransMacro>
+                </span>
               </div>
             </div>
           </div>
@@ -323,7 +318,10 @@ const TopThreeMobile = () => {
                       ? (filledEntries[1].totalWager / 1_000).toFixed(1) + "K"
                       : filledEntries[1].totalWager}
                 </div>
-                <span className="font-semibold text-green-1">Points</span>
+                <span className="font-semibold text-green-1">
+                  {" "}
+                  <Trans id="top.three_points" />
+                </span>
               </div>
             </div>
           </div>
@@ -376,7 +374,10 @@ const TopThreeMobile = () => {
                       ? (filledEntries[2].totalWager / 1_000).toFixed(1) + "K"
                       : filledEntries[2].totalWager}
                 </div>
-                <span className="font-semibold text-green-1">Points</span>
+                <span className="font-semibold text-green-1">
+                  {" "}
+                  <Trans id="top.three_points" />
+                </span>
               </div>
             </div>
           </div>

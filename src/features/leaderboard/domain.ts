@@ -29,18 +29,9 @@ const getCreatorLeaderboard = async () => {
   ).data;
 };
 
-const getOwnCreatorLeaderboard = async () => {
-  return (
-    await api.get<APIResponse<CreatorLeaderboard>>(
-      "/affiliate/leaderboard/referrals/own",
-    )
-  ).data;
-};
-
 export {
   getCreatorLeaderboard,
   getLastRaffleBoard,
   getLeaderboard,
-  getOwnCreatorLeaderboard,
   getTicketInfo,
 };

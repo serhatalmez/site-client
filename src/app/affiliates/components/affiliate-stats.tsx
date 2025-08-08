@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+
 import type { IAffiliate } from "@/features/affiliates/types";
 import CoinIcon from "@/icons/coin.svg";
 import DepositIcon from "@/icons/deposit.svg";
@@ -12,7 +14,9 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           <LinkIcon className="size-6 text-yellow-2" />
         </div>
         <div className="flex flex-col justify-between gap-1">
-          <div className="text-xs text-light-3">AFFILIATES</div>
+          <div className="text-xs text-light-3">
+            <Trans id="affiliates.tittle.1">AFFILIATES</Trans>
+          </div>
           <div className="font-semibold text-white">{affiliate.usersCount}</div>
         </div>
       </div>
@@ -21,7 +25,9 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           <WageredIcon className="size-6 text-yellow-2" />
         </div>
         <div className="flex flex-col justify-between gap-1">
-          <div className="text-xs text-light-3">TOTAL PLAYED</div>
+          <div className="text-xs text-light-3">
+            <Trans id="affiliates.tittle.2">TOTAL PLAYED</Trans>
+          </div>
           <div className="flex items-center gap-1.5">
             <CoinIcon className="size-3.5 text-yellow-2" />
             <div className="font-semibold text-white">
@@ -35,7 +41,9 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           <DepositIcon className="size-6 text-yellow-2" />
         </div>
         <div className="flex flex-col justify-between gap-1">
-          <div className="text-xs text-light-3">TOTAL DEPOSITED</div>
+          <div className="text-xs text-light-3">
+            <Trans id="affiliates.tittle.3">TOTAL DEPOSITED</Trans>
+          </div>
           <div className="flex items-center gap-1.5">
             <CoinIcon className="size-3.5 text-yellow-2" />
             <div className="font-semibold text-white">

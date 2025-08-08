@@ -44,7 +44,7 @@ interface IUser {
   isAnon: boolean;
   isPrivate: boolean;
   twoFactorEnabled: boolean;
-  ask2FA?: boolean;
+  twoFactorNeeded?: boolean;
   discordId: string | null;
   twitterId: string | null;
   totalDeposit: number;

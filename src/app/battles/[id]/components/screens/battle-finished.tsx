@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 
@@ -40,8 +41,6 @@ function BattleFinished({
       isPrivate: battle.isPrivate,
       isCrazy: battle.isCrazy,
       isFunded: battle.isFunded,
-      discountPercentage: battle.percentPaid ? 1 - battle.percentPaid : 0,
-      isDiscounted: battle.percentPaid !== 1,
     });
 
     router.push(`/battles/create`);
@@ -69,7 +68,9 @@ function BattleFinished({
       className={`absolute z-20 flex size-full  flex-col items-center justify-center gap-4 overflow-hidden`}
     >
       <div className="flex animate-fade-in-up flex-col items-center gap-4 opacity-0">
-        <div className="text-xs font-semibold text-yellow-2">WINNERS</div>
+        <div className="text-xs font-semibold text-yellow-2">
+          <Trans id="battle.finished.winners">WINNERS</Trans>
+        </div>
 
         {battle.winners && (
           <Winners users={battle.users} winners={battle.winners} />
@@ -91,7 +92,7 @@ function BattleFinished({
         className="animate-fade-in-up opacity-0 delay-300"
       >
         <Cases />
-        Recreate Battle
+        <Trans id="battle.finished.recreate">Recreate Battle</Trans>
       </Button>
       <div className="absolute -z-10 size-[160px] animate-fade-in rounded-full bg-green-1/60 blur-[80px]" />
     </div>

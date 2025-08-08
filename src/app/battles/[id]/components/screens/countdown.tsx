@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import React, { useEffect, useState } from "react";
 
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -68,7 +69,8 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
 
       <div className="flex flex-col gap-2">
         <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs font-medium">
-          <Eos className="size-[18px] text-light-3" /> Waiting for EOS Block
+          <Eos className="size-[18px] text-light-3" />{" "}
+          <Trans id="battles.waiting_for_eos">Waiting for EOS Block</Trans>
         </div>
         <div className="relative flex w-full flex-col items-center text-xs font-bold text-white">
           {"#" + eosBlockId}

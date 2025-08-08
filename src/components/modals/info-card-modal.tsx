@@ -5,7 +5,7 @@ import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
-import { GameInfoCards } from "@/constants/info-cards";
+import { getGameInfoCards } from "@/constants/info-cards";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
@@ -90,7 +90,9 @@ const InfoCardModal = () => {
   useEffect(() => {
     if (data) {
       if (data.type) {
-        setGameInfo(GameInfoCards[data.type as keyof typeof GameInfoCards]);
+        // Call the function to get the object
+        const gameInfoCards = getGameInfoCards();
+        setGameInfo(gameInfoCards[data.type as keyof typeof gameInfoCards]);
       }
     }
   }, [data]);
@@ -389,7 +391,7 @@ const InfoCardModal = () => {
                   </div>
 
                   <div className="shadow-gray rounded bg-dark-1 p-4">
-                    <Label className="text-white">EOS Block ID</Label>
+                    <Label className="text-white"> EOS Block ID</Label>
                     <CopyableField
                       text={
                         data.data.eosBlockId?.toString() ||

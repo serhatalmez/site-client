@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -35,7 +36,6 @@ const Header = () => {
 
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
-  const twoFactorVerifyModal = useModal(EModalType.VERIFY_TWO_FACTOR);
 
   // const kycModal = useModal(EModalType.KYC);
 
@@ -76,10 +76,6 @@ const Header = () => {
   useEffect(() => {
     if (getMeQuery.data) {
       const me = getMeQuery.data.data;
-
-      if (me?.ask2FA) {
-        twoFactorVerifyModal.openModal();
-      }
 
       useAppStore.setState({ me });
     }
@@ -231,7 +227,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleDepositPress}
               >
-                Deposit
+                <Trans id="header.button.deposit">Deposit</Trans>
               </Button>
               <Button
                 variant="ghost"
@@ -239,7 +235,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleWithdrawPress}
               >
-                Withdraw
+                <Trans id="header.button.withdraw">Withdraw</Trans>
               </Button>
             </div>
           )}
@@ -288,7 +284,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleSignInClick}
               >
-                Sign In
+                <Trans id="header.button.signIn">Sign In</Trans>
               </Button>
             </div>
           )}

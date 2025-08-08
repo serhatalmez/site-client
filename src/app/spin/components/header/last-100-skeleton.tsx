@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { memo } from "react";
 
 const ColorCounterSkeleton = memo(() => (
@@ -14,7 +15,9 @@ ColorCounterSkeleton.displayName = "ColorCounterSkeleton";
 export const Last100Skeleton = memo(() => {
   return (
     <div className="z-50 flex items-center gap-4 rounded-md">
-      <div className="text-sm font-semibold text-light-2">Last 100</div>
+      <div className="text-sm font-semibold text-light-2">
+        <Trans id="spin.skeleton.history.last100">Last 100</Trans>
+      </div>
 
       {Array.from({ length: 4 }, (_, index) => (
         <ColorCounterSkeleton key={`counter-skeleton-${index}`} />

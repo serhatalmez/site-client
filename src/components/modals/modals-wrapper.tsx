@@ -24,7 +24,6 @@ import { isBrowser } from "@/utils/is-browser";
 
 import { Cashier } from "./cashier";
 import ChangeUsernameReminderModal from "./change-username-reminder-modal";
-import { PastRaffleWinnersModal } from "./past-raffle-winners";
 import RedeemCodeModal from "./redeem-code";
 import RulesCardModal from "./rules-card-modal";
 import TipModal from "./tip-modal";
@@ -129,7 +128,6 @@ export default function ModalsWrapper() {
       <VerifyTwoFactor />
       <InfoCardModal />
       <RulesCardModal />
-      <PastRaffleWinnersModal />
       <Vault />
       <RainTip />
       <ProvablyFairModal />

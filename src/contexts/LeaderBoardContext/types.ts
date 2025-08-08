@@ -45,13 +45,12 @@ interface IParticipant extends IMinUser {
 
 interface CreatorLeaderboard {
   users: IParticipant[];
-  start: string;
-  end: string;
+  prize: number;
+  startDate: Date;
+  endDate: Date;
   size: number;
-  description: string;
-  prizeDistribution: number[];
   totalSize: number;
-  affiliate: IMinUser;
+  type: "DEPOSIT" | "WAGER";
 }
 
 interface TicketInfo {

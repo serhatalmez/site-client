@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import React from "react";
 import toast from "react-hot-toast";
 import { FaLock } from "react-icons/fa";
@@ -29,11 +30,19 @@ const Safety: React.FC = () => {
 
   return (
     <div className="flex w-full flex-col gap-6 rounded-lg bg-dark-2 p-6">
-      <span className="text-sm font-semibold text-light-3">Statistics</span>
+      <span className="text-sm font-semibold text-light-3">
+        {" "}
+        <Trans id="profile.statistics">Statistics</Trans>
+      </span>
       <div className="flex w-full flex-col gap-2">
         <ProfileButtonItem
-          title="Cashier Lock"
-          description="Lock your deposits and withdraws for a limited time"
+          title={<Trans id="profile.takeTimeOff">Take Time Off</Trans>}
+          description={
+            <Trans id="profile.takeTimeOffDescription">
+              Restrict your account temporarily if you feel like you need a
+              break
+            </Trans>
+          }
           icon={<Time className="size-3.5 text-light-2" />}
           contentClassName="max-md:w-full"
           className="max-md:flex-col max-md:items-start"
@@ -43,14 +52,19 @@ const Safety: React.FC = () => {
               size="lg"
               className="px-6 max-md:w-full"
             >
-              Coming soon
+              <Trans id="profile.comingSoon">Coming soon</Trans>
             </Button>
           }
           isActive={false}
         />
         <ProfileButtonItem
-          title="Take Time Off"
-          description="Restrict your account temporarily if you feel like you need a break"
+          title={<Trans id="cashier.lock.title">Take Time Off</Trans>}
+          description={
+            <Trans id="cashier.lock.description">
+              Restrict your account temporarily if you feel like you need a
+              break
+            </Trans>
+          }
           icon={<FaLock className="size-3 text-light-2" />}
           contentClassName="max-md:w-full"
           className="max-md:flex-col max-md:items-start"
@@ -73,7 +87,7 @@ const Safety: React.FC = () => {
                 className="px-6 max-md:w-full"
                 onClick={handleConfirm}
               >
-                Lock
+                <Trans id="profile.lock">Lock</Trans>
               </Button>
             </div>
           }

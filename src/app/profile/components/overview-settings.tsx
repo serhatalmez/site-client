@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { FaLock } from "react-icons/fa";
@@ -118,20 +119,26 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   return (
     <div className="flex size-full flex-col gap-8 rounded-lg bg-dark-2 p-6 pb-12">
       <span className="text-sm font-semibold text-light-3">
-        Account Settings
+        <Trans id="account.settings">Account Settings</Trans>
       </span>
       <div className="flex w-full flex-col gap-8">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
             <User className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">Username</span>
+            <span className="text-sm font-semibold text-light-2">
+              <Trans id="username">Username</Trans>
+            </span>
             <TooltipProvider delayDuration={0}>
               <Tooltip>
                 <TooltipTrigger>
                   <InfoFilled className="size-5 text-light-4" />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>You can change your username only once every 14 days.</p>
+                  <p>
+                    <Trans id="username.change.info">
+                      You can change your username only once every 14 days.
+                    </Trans>
+                  </p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -166,7 +173,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                   className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                   onChange={(e) => setUsernameToSet(e.target.value)}
                   value={usernameToSet}
-                  placeholder="Enter your username"
+                  placeholder={
+                    <Trans id="username.placeholder">Enter your username</Trans>
+                  }
                   error={
                     usernameToSet.length < 6 || usernameToSet.length > 20
                       ? "Username must be between 6 and 20 characters"
@@ -180,7 +189,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                   onClick={updateUsername}
                   // TODO IMPLEMENT CHANGE USERNAME
                 >
-                  Change Username
+                  <Trans id="username.change">Change Username</Trans>
                 </Button>
               </div>
             </div>
@@ -191,14 +200,14 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             <div className="flex items-center gap-2">
               <Link className="size-5 text-light-2" />
               <span className="text-sm font-semibold text-light-2">
-                Trade URL
+                <Trans id="trade.url">Trade URL</Trans>
               </span>
             </div>
             <span
               className="cursor-pointer text-xs font-semibold text-light-5 underline transition-colors hover:text-light-4"
               onClick={findMyTradeUrl}
             >
-              FIND YOUR TRADE LINK HERE
+              <Trans id="trade.link.find">FIND YOUR TRADE LINK HERE</Trans>
             </span>
           </div>
           <div className="flex w-full items-center gap-4">
@@ -207,7 +216,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                 onChange={(e) => setTradeLink(e.target.value)}
                 value={tradeLink}
-                placeholder="Enter your trade URL"
+                placeholder={
+                  <Trans id="trade.url.placeholder">Enter your trade URL</Trans>
+                }
               />
               <Button
                 variant="secondary"
@@ -215,7 +226,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 className="h-full px-6 py-3"
                 onClick={updateTradeUrl}
               >
-                Save
+                <Trans id="trade.link.save">Save</Trans>
               </Button>
             </div>
           </div>
@@ -224,7 +235,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
           <div className="flex items-center gap-2">
             <Link className="size-5 text-light-2" />
             <span className="text-sm font-semibold text-light-2">
-              Client Seed
+              <Trans id="client.seed">Client Seed</Trans>
             </span>
           </div>
           <div className="flex w-full items-center gap-4">
@@ -233,7 +244,11 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                 onChange={(e) => setClientSeed(e.target.value)}
                 value={clientSeed}
-                placeholder="Enter your client seed"
+                placeholder={
+                  <Trans id="client.seed.placeholder">
+                    Enter your client seed
+                  </Trans>
+                }
               />
               <Button
                 variant="secondary"
@@ -243,15 +258,19 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                   changeClientSeed.mutate(clientSeed);
                 }}
               >
-                Save
+                <Trans id="client.seed.save">Save</Trans>
               </Button>
             </div>
           </div>
         </div>
         <div className="flex flex-col gap-2">
           <ProfileButtonItem
-            title="Overall Volume"
-            description="Adjust the overall volume of the site"
+            title={<Trans id="volume.overall">Overall Volume</Trans>}
+            description={
+              <Trans id="volume.overall.description">
+                Adjust the overall volume of the site
+              </Trans>
+            }
             icon={<Volume className="size-5 text-light-2" />}
             content={
               <>
@@ -265,8 +284,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             isActive={false}
           />
           <ProfileButtonItem
-            title="Anonymous Mode"
-            description="Hide your site activity from other users"
+            title={<Trans id="anonymous.mode">Anonymous Mode</Trans>}
+            description={
+              <Trans id="anonymous.mode.description">
+                Hide your site activity from other users
+              </Trans>
+            }
             icon={<Anonymous className="size-5 text-light-2" />}
             content={
               <Switch
@@ -278,8 +301,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             isActive={me?.isAnon}
           />
           <ProfileButtonItem
-            title="Hidden Numbers Mode"
-            description="Hide your site activity from other users"
+            title={<Trans id="hidden.numbers.mode">Hidden Numbers Mode</Trans>}
+            description={
+              <Trans id="hidden.numbers.mode.description">
+                Hide your site activity from other users
+              </Trans>
+            }
             icon={<Hidden className="size-5 text-light-2" />}
             content={
               <Switch
@@ -291,8 +318,16 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             isActive={me?.isPrivate}
           />
           <ProfileButtonItem
-            title="Two Factor Authentication"
-            description="Increase your accounts security by enabling 2FA"
+            title={
+              <Trans id="two.factor.authentication">
+                Two Factor Authentication
+              </Trans>
+            }
+            description={
+              <Trans id="two.factor.authentication.description">
+                Increase your accounts security by enabling 2FA
+              </Trans>
+            }
             icon={<FaLock className="size-5 text-light-2" />}
             contentClassName="max-md:w-full"
             className="max-md:flex-col max-md:items-start"
@@ -304,7 +339,11 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 onClick={enableTwoFactorModal.openModal}
                 disabled={me?.twoFactorEnabled}
               >
-                {me?.twoFactorEnabled ? "Enabled" : "Enable"}
+                {me?.twoFactorEnabled ? (
+                  <Trans id="enabled">Enabled</Trans>
+                ) : (
+                  <Trans id="enable">Enable</Trans>
+                )}
               </Button>
             }
             isActive={false}

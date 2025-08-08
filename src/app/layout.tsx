@@ -1,11 +1,11 @@
-import "@/app/globals.css";
+import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Bungee } from "next/font/google";
 import localFont from "next/font/local";
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
@@ -13,11 +13,13 @@ import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { AppSidebar } from "@/components/navbar/navbar";
 import { PageWrapper } from "@/components/page-wrapper";
+import { LocaleProvider } from "@/components/provider-locale";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import WDYRWrapper from "@/components/wdyr-wrapper";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
+import { getServerLocale } from "@/utils/locale";
 
 const bungee = Bungee({
   subsets: ["latin"],
@@ -104,48 +106,63 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
+  const locale = await getServerLocale();
 
   return (
-    <html lang="en">
-      <Providers>
-        <GoogleTagManager
-          gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-56NNL4NG"}
-        />
-
-        <SkinsbackContextProvider>
-          <WDYRWrapper>
-            <body
-              className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
-              data-mode="dark"
-            >
+    <html lang={locale}>
+      <body
+        className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
+        data-mode="dark"
+      >
+        <Providers>
+          <GoogleTagManager
+            gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-56NNL4NG"}
+          />
+          <SkinsbackContextProvider>
+            <WDYRWrapper>
               <BlockedPage />
               <SiteLoader />
-              {/* <MaintenancePage /> */}
+              <CrispWithNoSSR />
 
               <div className="max-w-screen relative z-10 flex">
-                <AppSidebar />
-                <CrispWithNoSSR />
-                <Suspense fallback={null}>
-                  <ModalsWrapper />
-                </Suspense>
-                <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
-                  <PageWrapper>{children}</PageWrapper>
+                <LocaleProvider initialLocale={locale}>
+                  <AppSidebar />
+                </LocaleProvider>
 
-                  <Toaster />
+                <Suspense fallback={null}>
+                  <LocaleProvider initialLocale={locale}>
+                    <ModalsWrapper />
+                  </LocaleProvider>
+                </Suspense>
+
+                <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
+                  <LocaleProvider initialLocale={locale}>
+                    <PageWrapper>{children}</PageWrapper>
+                  </LocaleProvider>
+
+                  <LocaleProvider initialLocale={locale}>
+                    <Toaster />
+                  </LocaleProvider>
                 </main>
-                <AppChat />
-                <AppMobileNavbar />
+
+                <LocaleProvider initialLocale={locale}>
+                  <AppChat />
+                </LocaleProvider>
+
+                <LocaleProvider initialLocale={locale}>
+                  <AppMobileNavbar />
+                </LocaleProvider>
               </div>
-            </body>
-          </WDYRWrapper>
-        </SkinsbackContextProvider>
-      </Providers>
+            </WDYRWrapper>
+          </SkinsbackContextProvider>
+        </Providers>
+      </body>
     </html>
   );
 }

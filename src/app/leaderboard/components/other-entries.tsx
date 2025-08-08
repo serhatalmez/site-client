@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
@@ -85,26 +86,24 @@ const LeaderboardEntryComponent = ({
                     ? (wagered / 1_000).toFixed(2) + "K"
                     : wagered.toFixed(2)}
               </span>
-              <span className="text-sm font-medium text-light-3">Points</span>
+              <span className="text-sm font-medium text-light-3">
+                <Trans id="regular.leaderboard.points">Points</Trans>
+              </span>
             </div>
           </div>
         </div>
         <div className="flex w-full flex-wrap justify-end gap-6">
           {/* Prize Section */}
-          {prize > 0 && (
-            <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-yellow-2">
-              <>
-                <Coin className="size-3.5" />
-                <span>
-                  {prize >= 1_000_000
-                    ? (prize / 1_000_000).toFixed(2) + "M"
-                    : prize >= 1_000
-                      ? (prize / 1_000).toFixed(2) + "K"
-                      : prize.toFixed(2)}
-                </span>
-              </>
-            </div>
-          )}
+          <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-yellow-2">
+            <Coin className="size-3.5" />
+            <span>
+              {prize >= 1_000_000
+                ? (prize / 1_000_000).toFixed(2) + "M"
+                : prize >= 1_000
+                  ? (prize / 1_000).toFixed(2) + "K"
+                  : prize.toFixed(2)}
+            </span>
+          </div>
         </div>
         <div className="text-right text-sm font-semibold text-light-1">
           {formatedRank()}
@@ -170,6 +169,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
 const OtherEntriesNormal = () => {
   const { leaderboard, prizeDistribution } = useLeaderboardStore();
   const showingTopThree = false;
+
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
       ? [...leaderboard.entries].splice(showingTopThree ? 0 : 3)
@@ -196,18 +196,6 @@ const OtherEntriesNormal = () => {
 
   const filledEntries = [...entries, ...placeholders];
 
-  const getPrize = (index: number) => {
-    if (
-      leaderboard &&
-      leaderboard.prizeDistribution &&
-      leaderboard.prizeDistribution.length > index
-    ) {
-      return leaderboard.prizeDistribution[index];
-    }
-
-    return 0; // Default prize if not found
-  };
-
   return (
     <>
       {filledEntries.map((entry, index) => (
@@ -216,7 +204,7 @@ const OtherEntriesNormal = () => {
           entry={entry}
           rank={index + (showingTopThree ? 0 : 3) + 1}
           isRaffle={false}
-          prize={getPrize(index + (showingTopThree ? 0 : 3))}
+          prize={prizeDistribution[index + (showingTopThree ? 0 : 3)] ?? 0}
         />
       ))}
     </>

@@ -97,7 +97,7 @@ const Bets: React.FC = () => {
           </span>
         </div>
       ),
-      header: "Game",
+      header: t`Game`,
     },
     {
       cell: ({ row }) => (
@@ -110,7 +110,7 @@ const Bets: React.FC = () => {
           </span>
         </div>
       ),
-      header: "Amount",
+      header: t`Amount`,
       accessorKey: "betAmount",
       enableSorting: true,
     },
@@ -131,7 +131,7 @@ const Bets: React.FC = () => {
               : "Even"}
         </span>
       ),
-      header: "Result",
+      header: t`Result`,
     },
     {
       cell: ({ row }) => (
@@ -151,7 +151,7 @@ const Bets: React.FC = () => {
           </span>
         </div>
       ),
-      header: "PNL",
+      header: t`PNL`,
       accessorKey: "profit",
       enableSorting: true,
     },
@@ -161,7 +161,7 @@ const Bets: React.FC = () => {
           {formatTransactionTime(row.original.createdAt)}
         </span>
       ),
-      header: () => <span className="flex w-full justify-end">TIME</span>,
+      header: () => <span className="flex w-full justify-end">{t`TIME`}</span>,
       accessorKey: "createdAt",
       enableSorting: true,
     },
@@ -184,7 +184,7 @@ const Bets: React.FC = () => {
         const hasAnyCaseData = table
           .getRowModel()
           .rows.some((row) => row.original.caseOpened);
-        return hasAnyCaseData ? "Case" : null;
+        return hasAnyCaseData ? t`Case` : null;
       },
     },
     {
@@ -204,7 +204,7 @@ const Bets: React.FC = () => {
         const hasAnyResultData = table
           .getRowModel()
           .rows.some((row) => row.original.result?.name);
-        return hasAnyResultData ? "Result" : null;
+        return hasAnyResultData ? t`Result` : null;
       },
     },
   ];

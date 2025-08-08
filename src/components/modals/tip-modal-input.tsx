@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import React, { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -22,23 +23,35 @@ function TipModalInput({
   return (
     <div className="flex flex-col  gap-8">
       <div className="flex flex-col  gap-4">
-        <span className="text-sm font-medium text-light-3">To</span>
+        <span className="text-sm font-medium text-light-3">
+          {" "}
+          <Trans id="tip.modal.to">To</Trans>
+        </span>
 
         <Input
           className="h-[42px] bg-dark-4"
-          placeholder="Enter username or Steam64 ID"
+          placeholder={
+            <Trans id="tip.modal.enter_username">
+              Enter username or Steam64 ID
+            </Trans>
+          }
           value={playerIdentifer}
           onChange={(e) => setPlayerIdentifer(e.target.value)}
         />
       </div>
 
       <div className="flex flex-col  gap-4">
-        <span className="text-sm font-medium text-light-3">Tip Amount</span>
+        <span className="text-sm font-medium text-light-3">
+          {" "}
+          <Trans id="tip.modal.input_amount">Tip Amount</Trans>
+        </span>
 
         <div className="mb-1 flex h-[42px] w-full items-center gap-1">
           <Input
             className="h-[42px] bg-dark-4"
-            placeholder={`Enter tip amount`}
+            placeholder={
+              <Trans id="tip.modal.enter_amount">Enter tip amount</Trans>
+            }
             value={tipAmount}
             onChange={(e) => setTipAmount(e.target.value)}
             icon={<CoinIcon className="size-4" />}
@@ -52,7 +65,7 @@ function TipModalInput({
             onClick={() => handleTip(playerIdentifer)}
             loading={loading}
           >
-            Send Tip
+            <Trans id="tip.modal.send_tip">Send Tip</Trans>
           </Button>
         </div>
       </div>

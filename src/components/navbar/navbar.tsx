@@ -7,7 +7,7 @@ import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, ChevronUp, HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -370,12 +370,12 @@ export function AppSidebar() {
             {activeView === "games" && (
               <>
                 <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                  {Game_Items.map((item) =>
+                  {Game_Items.map((item, idx) =>
                     item.isGambling &&
-                    activeURL === "/play" ? null : item.needAuth && // Skip rendering if the item needAuth is true and user is not authenticated
+                    activeURL === "/play" ? null : item.needAuth &&
                       !me ? null : (
                       <SidebarMenuItem
-                        key={item.title} // Ensure unique key
+                        key={item.url ?? idx}
                         onClick={() => isMobileMode && setOpen(false)}
                       >
                         <SidebarMenuButton
@@ -455,16 +455,15 @@ export function AppSidebar() {
             <>
               <SidebarSeparator className="m-4" />
               <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                {Other_Items.map((item) =>
+                {Other_Items.map((item, index) =>
                   item.needAuth && !me ? null : (
                     <SidebarMenuItem
-                      key={item.title}
+                      key={index}
                       onClick={() => isMobileMode && setOpen(false)}
                     >
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
                         asChild
-                        tooltip={item.title}
                         tooltip={item.title}
                         size="lg"
                         className="text-light-4 hover:text-light-2"
