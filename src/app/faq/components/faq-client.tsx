@@ -1,11 +1,11 @@
 "use client";
 
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { questions } from "../constants/questions";
-import { i18n } from "@lingui/core";
 
 function FAQClient() {
   const [selectedQuestion, setSelectedQuestion] = useState<number | null>(null);
