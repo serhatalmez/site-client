@@ -1,23 +1,5 @@
+import type { IMinUser } from "@/features/user/types";
 import type { LevelInfo } from "@/types/level";
-
-interface LeaderboardStore {
-  leaderboard: Leaderboard | LeaderboardRaffle | null;
-  loading: boolean;
-  leaderboardEndDate: string;
-  raffleEndDate: string;
-  isRaffle: boolean;
-  ticketInfo: TicketInfo | null;
-  prizeDistribution: number[];
-}
-
-interface Leaderboard {
-  lastUpdated: string;
-  entries: LeaderboardEntry[];
-  endDate: string;
-  name: string;
-  prize?: number;
-  prizeDistribution?: number[];
-}
 
 interface LeaderboardEntry {
   userId: string;
@@ -25,16 +7,9 @@ interface LeaderboardEntry {
   avatar: string;
   xp: number | null;
   totalWager: number;
+  totalWageredCoins: number;
   currentLevel: LevelInfo;
   isAnon: boolean;
-}
-
-interface LeaderboardRaffle {
-  serverSeed: string;
-  publicSeed: string;
-  entries: LeaderboardRaffleEntry[];
-  prize: number;
-  prizeDistribution?: number[];
 }
 
 interface LeaderboardRaffleEntry {
@@ -50,6 +25,37 @@ interface LeaderboardRaffleEntry {
   };
 }
 
+interface Leaderboard {
+  lastUpdated: string;
+  entries: LeaderboardEntry[];
+  endDate: string;
+  prize: number;
+  name: string;
+}
+
+interface LeaderboardRaffle {
+  serverSeed: string;
+  publicSeed: string;
+  entries: LeaderboardRaffleEntry[];
+  prize: number;
+}
+
+interface IParticipant extends IMinUser {
+  totalAmount: number;
+  totalWageredCoins: number;
+}
+
+interface CreatorLeaderboard {
+  users: IParticipant[];
+  start: string;
+  end: string;
+  size: number;
+  description: string;
+  prizeDistribution: number[];
+  totalSize: number;
+  affiliate: IMinUser;
+}
+
 interface TicketInfo {
   tickets: number;
   amountWagered: number;
@@ -59,4 +65,12 @@ interface TicketInfo {
   prize: number;
 }
 
-export type { LeaderboardRaffle, LeaderboardStore };
+export type {
+  CreatorLeaderboard,
+  IParticipant,
+  Leaderboard,
+  LeaderboardEntry,
+  LeaderboardRaffle,
+  LeaderboardRaffleEntry,
+  TicketInfo,
+};

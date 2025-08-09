@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import type { LeaderboardRaffleEntry } from "@/contexts/LeaderBoardContext/types";
+import type { LeaderboardRaffleEntry } from "@/features/leaderboard/types";
 import { getLastRaffleBoard } from "@/features/leaderboard/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";

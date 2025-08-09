@@ -1,14 +1,20 @@
 import DisplayUser from "@/components/display-user";
-import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
+import type { IParticipant } from "@/features/leaderboard/types";
 import Coin from "@/icons/coin.svg";
 import PointsIcon from "@/icons/points.svg";
+
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface ParticipantEntryProps {
   index: number;
   item: IParticipant;
   prize: number;
 }
-
 const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
   // convert totalAmount to a number if it's a string
   const totalAmount =
@@ -42,21 +48,57 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
         />
       </div>
       <div className="relative flex items-center gap-3">
-        <div className="relative flex items-center justify-end rounded-lg">
-          <div className="flex items-center gap-2">
-            <PointsIcon className="size-4 text-light-3" />
-            <div className="flex items-center justify-end gap-1">
-              <span className="text-sm font-medium uppercase leading-tight text-light-3">
-                {totalAmount >= 1_000_000
-                  ? (totalAmount / 1_000_000).toFixed(2) + "M"
-                  : totalAmount >= 1_000
-                    ? (totalAmount / 1_000).toFixed(2) + "K"
-                    : totalAmount.toFixed(2)}
-              </span>
-              <span className="text-sm font-medium text-light-3">Points</span>
-            </div>
-          </div>
-        </div>
+        <TooltipProvider delayDuration={0}>
+          <Tooltip>
+            <TooltipTrigger>
+              <div className="relative flex items-center justify-end rounded-lg">
+                <div className="flex items-center gap-2">
+                  <PointsIcon className="size-4 text-light-3" />
+                  <div className="flex items-center justify-end gap-1">
+                    <span className="text-sm font-medium uppercase leading-tight text-light-3">
+                      {totalAmount >= 1_000_000
+                        ? (totalAmount / 1_000_000).toFixed(2) + "M"
+                        : totalAmount >= 1_000
+                          ? (totalAmount / 1_000).toFixed(2) + "K"
+                          : totalAmount.toFixed(2)}
+                    </span>
+                    <span className="text-sm font-medium text-light-3">
+                      Points
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <div className="flex flex-col gap-2 py-1">
+                <div className="flex items-center gap-2">
+                  <PointsIcon className="size-4 text-light-3" />
+                  <div className="flex items-center justify-end gap-1">
+                    <span className="text-sm font-medium uppercase leading-tight text-light-3">
+                      {totalAmount >= 1_000_000
+                        ? (totalAmount / 1_000_000).toFixed(2) + "M"
+                        : totalAmount >= 1_000
+                          ? (totalAmount / 1_000).toFixed(2) + "K"
+                          : totalAmount.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Coin className="size-4" />
+                  <div className="flex items-center justify-end gap-1">
+                    <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
+                      {totalAmount >= 1_000_000
+                        ? (totalAmount / 1_000_000).toFixed(2) + "M"
+                        : totalAmount >= 1_000
+                          ? (totalAmount / 1_000).toFixed(2) + "K"
+                          : totalAmount.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
         <div className="flex w-full flex-wrap justify-end gap-6">
           {/* Prize Section */}
           <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-yellow-2">
