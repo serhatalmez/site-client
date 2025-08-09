@@ -103,7 +103,9 @@ const TopThreeNormal = () => {
       {displayOrder.map((orderIndex) => {
         const entry = filledEntries[orderIndex];
         const position = orderIndex + 1;
-
+        const totalWageredCoins = entry.totalWageredCoins
+          ? entry.totalWageredCoins
+          : 0;
         return (
           <div
             key={entry.userId}
@@ -188,12 +190,12 @@ const TopThreeNormal = () => {
                           <Coin className="size-4" />
                           <div className="flex items-center justify-end gap-1">
                             <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
-                              {entry.totalWager >= 1_000_000
-                                ? (entry.totalWager / 1_000_000).toFixed(1) +
+                              {totalWageredCoins >= 1_000_000
+                                ? (totalWageredCoins / 1_000_000).toFixed(1) +
                                   "M"
-                                : entry.totalWager >= 1_000
-                                  ? (entry.totalWager / 1_000).toFixed(1) + "K"
-                                  : entry.totalWager}
+                                : totalWageredCoins >= 1_000
+                                  ? (totalWageredCoins / 1_000).toFixed(1) + "K"
+                                  : totalWageredCoins}
                             </span>
                           </div>
                         </div>

@@ -42,6 +42,13 @@ const LeaderboardEntryComponent = ({
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
     : entry.totalWager;
+  const totalWageredCoins = isRaffleEntry(entry)
+    ? entry.totalWageredCoins
+      ? entry.totalWageredCoins
+      : 0
+    : entry.totalWageredCoins
+      ? entry.totalWageredCoins
+      : 0;
   const { loading, prizeDistribution } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
@@ -119,11 +126,11 @@ const LeaderboardEntryComponent = ({
                   <Coin className="size-4" />
                   <div className="flex items-center justify-end gap-1">
                     <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
-                      {wagered >= 1_000_000
-                        ? (wagered / 1_000_000).toFixed(2) + "M"
-                        : wagered >= 1_000
-                          ? (wagered / 1_000).toFixed(2) + "K"
-                          : wagered.toFixed(2)}
+                      {totalWageredCoins >= 1_000_000
+                        ? (totalWageredCoins / 1_000_000).toFixed(2) + "M"
+                        : totalWageredCoins >= 1_000
+                          ? (totalWageredCoins / 1_000).toFixed(2) + "K"
+                          : totalWageredCoins.toFixed(2)}
                     </span>
                   </div>
                 </div>
@@ -282,6 +289,7 @@ const OtherEntriesRaffle = () => {
     .map(() => ({
       tickets: 1,
       totalWageredDuring: 1,
+      totalWageredCoins: 1,
       user: {
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {

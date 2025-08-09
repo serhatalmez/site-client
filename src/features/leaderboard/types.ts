@@ -16,6 +16,7 @@ interface LeaderboardRaffleEntry {
   userId: string;
   tickets: number;
   totalWageredDuring: number;
+  totalWageredCoins: number;
   user: {
     username: string;
     avatar: string;

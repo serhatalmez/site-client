@@ -29,6 +29,7 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
     return `${rank}th`;
   };
 
+  const totalWageredCoins = item.totalWageredCoins ? item.totalWageredCoins : 0;
   return (
     <div className="z-10 flex w-full justify-between gap-3 rounded-md border border-white/5 bg-dark-1 p-6 transition-transform duration-200 ease-out hover:scale-[1.02] max-md:flex-col lg:[&_div]:self-center">
       <div className="flex max-w-36 shrink-0 items-center justify-start lg:max-w-full">
@@ -87,11 +88,11 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
                   <Coin className="size-4" />
                   <div className="flex items-center justify-end gap-1">
                     <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
-                      {totalAmount >= 1_000_000
-                        ? (totalAmount / 1_000_000).toFixed(2) + "M"
-                        : totalAmount >= 1_000
-                          ? (totalAmount / 1_000).toFixed(2) + "K"
-                          : totalAmount.toFixed(2)}
+                      {totalWageredCoins >= 1_000_000
+                        ? (totalWageredCoins / 1_000_000).toFixed(2) + "M"
+                        : totalWageredCoins >= 1_000
+                          ? (totalWageredCoins / 1_000).toFixed(2) + "K"
+                          : totalWageredCoins.toFixed(2)}
                     </span>
                   </div>
                 </div>
