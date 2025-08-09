@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
+import { t } from "@lingui/core/macro";
 import Image from "next/image";
 
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
-import { t } from "@lingui/core/macro";
 
 function DetailOverlay({
   itemData,

@@ -54,6 +54,20 @@ const SpinItem = ({
           className,
         )}
       >
+        <div className="absolute top-1/2 z-[100] mt-2 flex w-full items-center justify-center gap-1.5">
+          {item.additionalData?.stickers?.map((sticker, index) => (
+            <Imgproxy
+              src={sticker.imageUrl}
+              alt={sticker.name}
+              key={index}
+              className="size-6"
+              crop={{
+                width: 100,
+                height: 100,
+              }}
+            />
+          ))}
+        </div>
         <div
           className="size-[80px] -scale-100 rounded-full opacity-75 md:size-[135px]"
           style={{

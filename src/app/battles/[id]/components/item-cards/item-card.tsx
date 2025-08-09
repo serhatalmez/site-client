@@ -88,21 +88,22 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
               />
             </div>
           </div>
-          <div className="absolute bottom-24 z-[100] flex w-full items-center justify-center gap-1.5">
-            {itemData.additionalData?.stickers?.map((sticker, index) => (
-              <Imgproxy
-                src={sticker.imageUrl}
-                alt={sticker.name}
-                key={index}
-                className="size-6"
-                crop={{
-                  width: 100,
-                  height: 100,
-                }}
-              />
-            ))}
-          </div>
-          <div className="flex w-full flex-col items-center justify-center gap-1">
+
+          <div className="relative flex w-full flex-col items-center justify-center gap-1">
+            <div className="absolute -top-1/2 z-[100] flex w-full items-center justify-center gap-1.5">
+              {itemData.additionalData?.stickers?.map((sticker, index) => (
+                <Imgproxy
+                  src={sticker.imageUrl}
+                  alt={sticker.name}
+                  key={index}
+                  className="size-6"
+                  crop={{
+                    width: 100,
+                    height: 100,
+                  }}
+                />
+              ))}
+            </div>
             <ItemName
               breakLine
               name={itemData.name}

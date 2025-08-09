@@ -80,7 +80,7 @@ const TopThreeNormal = () => {
     }
   };
 
-    const getPrize = (index: number) => {
+  const getPrize = (index: number) => {
     if (
       leaderboard &&
       leaderboard.prizeDistribution &&
@@ -91,7 +91,6 @@ const TopThreeNormal = () => {
 
     return 0; // Default prize if not found
   };
-
 
   return (
     <div className="absolute flex w-full justify-center gap-12">

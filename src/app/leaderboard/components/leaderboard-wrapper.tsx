@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -22,7 +23,6 @@ import { cn } from "@/lib/utils";
 import CreatorLeaderboardPage from "./creator-lb-page";
 import { Leaderboard } from "./leaderboard";
 import LeaderBoardNewRaffle from "./raffle/new-raffle";
-import { t } from "@lingui/core/macro";
 
 const Tickets = () => {
   const { raffleEndDate, ticketInfo } = useLeaderboardStore();

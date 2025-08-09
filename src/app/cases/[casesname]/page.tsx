@@ -23,7 +23,6 @@ import Bolt from "@/icons/bolt.svg";
 import Coin from "@/icons/coin.svg";
 import Demo from "@/icons/demo.svg";
 import DiceNoBorder from "@/icons/dice_no_border.svg";
-import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { PRICE_COLORS } from "@/utils/price-to-color";
@@ -258,7 +257,7 @@ const CasePage = () => {
             </div>
           </Button>
           <Button
-            variant={"ghost"}
+            variant={"ghostLight"}
             className="max-md:w-full"
             onClick={handleOpenDemoCase}
             disabled={isSpinning}

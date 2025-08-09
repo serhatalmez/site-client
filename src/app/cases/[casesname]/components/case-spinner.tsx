@@ -28,7 +28,7 @@ const CONSTANTS = {
   INITIAL_VERTICAL_POSITION: 3800,
   MOBILE_INITIAL_VERTICAL_POSITION: 1603,
   INITIAL_HORIZONTAL_POSITION: 3476,
-  MOBILE_INITIAL_HORIZONTAL_POSITION: 1600,
+  MOBILE_INITIAL_HORIZONTAL_POSITION: 1603,
 } as const;
 
 interface SpinnerProps {
@@ -86,15 +86,13 @@ export default function Spinner({
     return winningItem;
   }, [currentCase, drops, spinnerIndex]);
 
-  const globalOffset = useMemo(() => {
-    return isMobile
-      ? orientation === "horizontal"
-        ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION
-        : CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
-      : orientation === "horizontal"
-        ? CONSTANTS.INITIAL_HORIZONTAL_POSITION
-        : CONSTANTS.INITIAL_VERTICAL_POSITION;
-  }, [isMobile, orientation]);
+  const globalOffset = isMobile
+    ? orientation === "horizontal"
+      ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION
+      : CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
+    : orientation === "horizontal"
+      ? CONSTANTS.INITIAL_HORIZONTAL_POSITION
+      : CONSTANTS.INITIAL_VERTICAL_POSITION;
 
   const isFastSpinBattleRef = useRef<boolean>(fastSpin);
 
@@ -573,7 +571,7 @@ export default function Spinner({
           )}
           style={{
             willChange: "transform",
-            transform: `translate3d(0, ${globalOffset}px, 0)`,
+            transform: `translate3d(${orientation === "horizontal" ? `${globalOffset}px, 0` : `0, ${globalOffset}px`}, 0)`,
           }}
           ref={spinnerRef}
         >
