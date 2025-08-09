@@ -1,7 +1,8 @@
+import { useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Rounds from "@/icons/rounds.svg";
-import { useEffect, useState } from "react";
 
 const UpgraderRollChanger = ({
   rollType,
@@ -28,7 +29,7 @@ const UpgraderRollChanger = ({
         <div className="min-w-12 text-xs font-semibold text-light-2">
           {rollType}
         </div>
-        <div className="w-14 relative">
+        <div className="relative w-14">
           <Input
             type="number"
             value={tempOdds}
@@ -37,9 +38,9 @@ const UpgraderRollChanger = ({
             onBlur={() => {
               setOdds(tempOdds);
             }}
-            className="w-14 text-sm font-semibold text-light-3 px-2"
+            className="w-14 px-2 text-sm font-semibold text-light-3"
           />
-          <div className="absolute right-0 top-0 h-full flex items-center justify-end px-2">
+          <div className="absolute right-0 top-0 flex h-full items-center justify-end px-2">
             <span className="text-xs font-semibold text-light-2">%</span>
           </div>
         </div>
