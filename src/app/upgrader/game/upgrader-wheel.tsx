@@ -16,6 +16,7 @@ import type {
 } from "@/features/upgrader/types";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
+
 const UpgraderWheel = ({
   odds,
   rollType,
@@ -103,7 +104,8 @@ const UpgraderWheel = ({
         {/* <div className=" "></div> */}
         <AnimatedNumber
           value={odds}
-          className={cn("text-center text-2xl font-bold text-light-2",
+          className={cn(
+            "text-center text-2xl font-bold text-light-2",
             resultType === "selected" && "text-light-1",
             resultType === "success" && "text-green-1",
             resultType === "fail" && "text-red-2",

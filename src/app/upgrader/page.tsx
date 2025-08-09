@@ -1,8 +1,11 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { SOUND_KEYS } from "@/constants/sounds";
 import { useAppStore } from "@/features/app/store";
+import { soundManager } from "@/features/sound/sound-manager";
 import {
   FAST_SPIN_DURATION,
   SPIN_DURATION,
@@ -22,8 +25,6 @@ import UpgraderInput from "./components/upgrader-input";
 import UpgraderItemsList from "./game/upgrader-items-list";
 import UpgraderResult from "./game/upgrader-result";
 import UpgraderWheel from "./game/upgrader-wheel";
-import { SOUND_KEYS } from "@/constants/sounds";
-import { soundManager } from "@/features/sound/sound-manager";
 
 export default function Upgrader() {
   const [playAmount, setPlayAmount] = useState(0);
