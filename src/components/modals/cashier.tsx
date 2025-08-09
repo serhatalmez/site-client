@@ -227,7 +227,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-16"
+      className="absolute flex !max-w-[1000px] bg-dark-2 p-0 md:top-16 lg:w-full"
       layoutClassName="md:!justfiy-start"
       isOpen={cashierModal.isOpen}
       onClose={() => {
@@ -242,12 +242,12 @@ const Cashier = () => {
     >
       <div
         className={cn(
-          "relative flex size-full h-full",
+          "relative flex size-full h-full max-md:flex-col",
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col gap-6 p-6">
-          <div className="flex items-center justify-between">
+        <div className="flex w-full flex-col gap-6 p-6 pt-0">
+          <div className="sticky top-0 z-[100] -mb-6 flex items-center justify-between bg-dark-2/90 py-6 backdrop-blur-sm">
             <span className="text-lg font-semibold leading-none text-white">
               Wallet
             </span>

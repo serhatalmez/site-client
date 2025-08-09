@@ -17,27 +17,30 @@ const CaseInspector = () => {
   );
 
   return (
-    <Modal isOpen={isOpen} onClose={closeModal} title={data?.content?.name}>
-      {isOpen && data && (
-        <div className="flex  w-fit flex-col items-center justify-center sm:w-[600px] md:w-[700px]">
-          <div className="grid size-full max-h-[500px] grid-cols-2 gap-3 overflow-y-auto pr-2 md:grid-cols-4">
-            {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
-              item.color = getPriceColorKey(item.price, data.content?.price);
-              // i remove caseUrl here so we dont leak the round result in battles.
-              // it doesnt effect anything else
-              item.caseUrl = undefined;
+    <Modal
+      isOpen={isOpen}
+      onClose={closeModal}
+      title={data?.content?.name}
+      className="pb-0"
+    >
+      {data && (
+        <div className="grid size-full grid-cols-2 gap-3 overflow-y-auto pb-6 pr-2 md:max-h-[520px] md:grid-cols-4">
+          {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
+            item.color = getPriceColorKey(item.price, data.content?.price);
+            // i remove caseUrl here so we dont leak the round result in battles.
+            // it doesnt effect anything else
+            item.caseUrl = undefined;
 
-              return (
-                <ItemCard
-                  key={index}
-                  item={{
-                    ...item,
-                    color: item.color,
-                  }}
-                />
-              );
-            })}
-          </div>
+            return (
+              <ItemCard
+                key={index}
+                item={{
+                  ...item,
+                  color: item.color,
+                }}
+              />
+            );
+          })}
         </div>
       )}
     </Modal>
