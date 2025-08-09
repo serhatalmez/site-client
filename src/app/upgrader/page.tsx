@@ -114,7 +114,7 @@ export default function Upgrader() {
     }
     setPlayMultiplier(multiplier);
     const newPlayAmount = parseFloat(
-      (skinValue ? skinValue / multiplier : 0).toFixed(2),
+      (skinValue ? (skinValue * 1.1) / multiplier : 0).toFixed(2),
     );
 
     // it cant be less than serverInfo.minBet.UPGRADER and more than serverInfo.maxBet.UPGRADER
@@ -187,7 +187,7 @@ export default function Upgrader() {
         }
       },
       // 1000,
-      (fastAnimation ? FAST_SPIN_DURATION - 500 : SPIN_DURATION - 500) || 8000,
+      (fastAnimation ? FAST_SPIN_DURATION - 400 : SPIN_DURATION - 400) || 8000,
     );
   };
 
