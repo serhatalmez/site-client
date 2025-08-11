@@ -134,7 +134,7 @@ export default function Upgrader() {
     }
   };
 
-  const roundToPrecision = (num, precision = 2) => {
+  const roundToPrecision = (num: number | string, precision = 2) => {
     if (typeof num === "string") {
       num = parseFloat(num);
     }

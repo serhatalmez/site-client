@@ -1,14 +1,13 @@
 import DisplayUser from "@/components/display-user";
-import type { IParticipant } from "@/features/leaderboard/types";
-import Coin from "@/icons/coin.svg";
-import PointsIcon from "@/icons/points.svg";
-
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import type { IParticipant } from "@/features/leaderboard/types";
+import Coin from "@/icons/coin.svg";
+import PointsIcon from "@/icons/points.svg";
 
 interface ParticipantEntryProps {
   index: number;

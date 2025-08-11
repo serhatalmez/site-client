@@ -66,7 +66,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 
                 {message.type === EMessageType.USER && (
                   <DisplayUser
-                    user={message.user}
+                    user={{ ...message.user, isAnon: false }}
                     avatarSize={24}
                     truncateAt={176}
                     levelSize="sm"

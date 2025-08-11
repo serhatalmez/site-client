@@ -3,22 +3,22 @@
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
-import type {
-  LeaderboardEntry,
-  LeaderboardRaffleEntry,
-} from "@/features/leaderboard/types";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
-import Coin from "@/icons/coin.svg";
-import PointsIcon from "@/icons/points.svg";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
+import type {
+  LeaderboardEntry,
+  LeaderboardRaffleEntry,
+} from "@/features/leaderboard/types";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import PointsIcon from "@/icons/points.svg";
 
 const LeaderboardEntryComponent = ({
   entry,
@@ -71,6 +71,13 @@ const LeaderboardEntryComponent = ({
             currentLevel: isRaffleEntry(entry)
               ? entry.user.currentLevel
               : entry.currentLevel,
+            ...(username !== "User"
+              ? {
+                  isAnon: isRaffleEntry(entry)
+                    ? entry.user.isAnon
+                    : entry.isAnon,
+                }
+              : {}),
           }}
           // levelSize="sm"
           avatarSize={24}
@@ -249,12 +256,8 @@ const OtherEntriesNormal = () => {
   const filledEntries = [...entries, ...placeholders];
 
   const getPrize = (index: number) => {
-    if (
-      leaderboard &&
-      leaderboard.prizeDistribution &&
-      leaderboard.prizeDistribution.length > index
-    ) {
-      return leaderboard.prizeDistribution[index];
+    if (leaderboard && prizeDistribution && prizeDistribution.length > index) {
+      return prizeDistribution[index];
     }
 
     return 0; // Default prize if not found

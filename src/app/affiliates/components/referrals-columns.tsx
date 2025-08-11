@@ -10,7 +10,7 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
   {
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <DisplayUser user={row.original.user} noLevel />
+        <DisplayUser user={{ ...row.original.user, isAnon: false }} noLevel />
       </div>
     ),
     header: t`User`,
