@@ -30,12 +30,11 @@ function BattleFinished({
   const createSameBattle = () => {
     if (!battle) return;
 
-    const mode = getBattleMode(battle);
 
     useBattlesStore.setState({
       selectedCases: battle.cases || [],
       selectedVersus: battle.userMode,
-      selectedMode: mode,
+      selectedMode: battle.battleMode,
       isGoldenSpin: battle.isGoldenSpin,
       isFastSpin: battle.isFastSpin,
       isPrivate: battle.isPrivate,
