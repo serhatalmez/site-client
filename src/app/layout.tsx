@@ -17,7 +17,6 @@ import { LocaleProvider } from "@/components/provider-locale";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
-import WDYRWrapper from "@/components/wdyr-wrapper";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getServerLocale } from "@/utils/locale";
 
@@ -125,41 +124,41 @@ export default async function RootLayout({
             gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-56NNL4NG"}
           />
           <SkinsbackContextProvider>
-            <WDYRWrapper>
-              <BlockedPage />
-              <SiteLoader />
-              <CrispWithNoSSR />
+            {/* <WDYRWrapper> */}
+            <BlockedPage />
+            <SiteLoader />
+            <CrispWithNoSSR />
 
-              <div className="max-w-screen relative z-10 flex">
+            <div className="max-w-screen relative z-10 flex">
+              <LocaleProvider initialLocale={locale}>
+                <AppSidebar />
+              </LocaleProvider>
+
+              <Suspense fallback={null}>
                 <LocaleProvider initialLocale={locale}>
-                  <AppSidebar />
+                  <ModalsWrapper />
                 </LocaleProvider>
+              </Suspense>
 
-                <Suspense fallback={null}>
-                  <LocaleProvider initialLocale={locale}>
-                    <ModalsWrapper />
-                  </LocaleProvider>
-                </Suspense>
-
-                <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
-                  <LocaleProvider initialLocale={locale}>
-                    <PageWrapper>{children}</PageWrapper>
-                  </LocaleProvider>
-
-                  <LocaleProvider initialLocale={locale}>
-                    <Toaster />
-                  </LocaleProvider>
-                </main>
-
+              <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
                 <LocaleProvider initialLocale={locale}>
-                  <AppChat />
+                  <PageWrapper>{children}</PageWrapper>
                 </LocaleProvider>
 
                 <LocaleProvider initialLocale={locale}>
-                  <AppMobileNavbar />
+                  <Toaster />
                 </LocaleProvider>
-              </div>
-            </WDYRWrapper>
+              </main>
+
+              <LocaleProvider initialLocale={locale}>
+                <AppChat />
+              </LocaleProvider>
+
+              <LocaleProvider initialLocale={locale}>
+                <AppMobileNavbar />
+              </LocaleProvider>
+            </div>
+            {/* </WDYRWrapper> */}
           </SkinsbackContextProvider>
         </Providers>
       </body>

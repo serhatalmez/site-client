@@ -36,8 +36,8 @@ const RewardsBanner = ({
      items-center justify-center  overflow-hidden py-8 lg:-mt-8`)}
     >
       <div className="z-10 flex flex-col items-center">
-        <div className="mb-6  flex items-center gap-2">
-          <span className=" text-xs text-light-2">
+        <div className="mb-6 flex items-center gap-2">
+          <span className=" text-xs text-light-3">
             {" "}
             <Trans id="rewards.banner.welcome">Welcome back,</Trans>
           </span>
@@ -50,12 +50,11 @@ const RewardsBanner = ({
               className="size-full rounded "
             />
           </div>
-          <span className=" text-xs font-bold text-light-2">{username}</span>
+          <span className=" text-xs font-bold text-light-3">{username}</span>
         </div>
         <div className="mb-6 flex items-center gap-2">
-          <div className="size-6 text-yellow-2">
-            <GiftFilled className="size-full" />
-          </div>
+          <GiftFilled className="size-8 text-yellow-2" />
+
           <h1 className="text-3xl font-bold text-white">
             <Trans id="rewards.banner.title">Rewards</Trans>
           </h1>
@@ -93,15 +92,12 @@ const RewardsBanner = ({
 
           {/* Bottom row with text labels */}
           <div className="flex justify-center">
-            {/* XP Text */}
-            <div className="flex">
-              <span className="text-xs font-semibold uppercase text-gold-light-1">
-                {Math.round(currentXP).toLocaleString()} /&nbsp;
-              </span>
-              <span className="text-xs font-bold uppercase text-light-2">
-                {Math.round(targetXP).toLocaleString()} XP
-              </span>
-            </div>
+            <span className="text-sm font-semibold uppercase text-gold-light-1">
+              {Math.round(currentXP).toLocaleString()}&nbsp;
+            </span>
+            <span className="text-sm font-bold uppercase text-light-3">
+              / {Math.round(targetXP).toLocaleString()} XP
+            </span>
           </div>
         </div>
       </div>

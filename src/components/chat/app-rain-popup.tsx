@@ -151,7 +151,7 @@ const RainPopup = () => {
   }, [rain]);
 
   return (
-    <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">
+    <div className="boder-light-2 absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-3">
       <div className="relative h-14 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
         <div className="absolute size-full overflow-hidden  rounded-t-lg">
           <Image
@@ -245,7 +245,7 @@ const RainPopup = () => {
       <span
         className="absolute bottom-0 h-[2px] w-full bg-primary"
         ref={progressBarRef}
-      ></span>
+      />
     </div>
   );
 };

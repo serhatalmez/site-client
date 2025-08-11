@@ -114,7 +114,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const placeHolderText = i18n._("chat.type.message");
 
     return (
-      <div className="-mt-4 flex w-full flex-col gap-2">
+      <div className="flex w-full flex-col gap-2">
         <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
           <textarea
             placeholder={placeHolderText}

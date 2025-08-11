@@ -179,7 +179,7 @@ export function AppChat() {
       className={cn("group/sidebar-wrapper flex min-h-svh")}
     >
       <Sidebar
-        className="overflow-hidden !border-gray-b bg-dark-4 !px-4 !py-6 !pt-0"
+        className="overflow-hidden !border-gray-b bg-dark-3 !px-4 !py-6 !pt-0"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -205,10 +205,10 @@ export function AppChat() {
           </div>
         </SidebarHeader>
         <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden">
-          <div className="relative flex w-full flex-col items-center px-0">
+          <div className="relative flex w-full flex-col items-center gap-3 px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-4 overflow-y-auto overflow-x-hidden pb-8"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-4 overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
                 <div

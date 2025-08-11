@@ -16,10 +16,9 @@ const CreatorProgramBanner = () => {
                 <h2 className="text-lg font-bold text-white">
                   <Trans id="creatorProgram.title">Creator Program</Trans>
                 </h2>
-                <Icons.InfoFilled className="size-5 text-light-2" />
               </div>
 
-              <p className="w-full  text-base text-light-2">
+              <p className="w-full  text-base text-light-3">
                 <Trans id="creatorProgram.description">
                   Turn your best casino moments into rewards. Share your wins,
                   reactions, and unforgettable experiences.
@@ -36,7 +35,7 @@ const CreatorProgramBanner = () => {
                 <Icons.Discord className="size-4" />
                 <Trans id="creatorProgram.applyNow">Apply Now</Trans>
               </Button>
-              <span className="text-xs text-light-3">
+              <span className="text-xs text-light-4">
                 <Trans id="creatorProgram.discordInfo">
                   Join our Discord for more info
                 </Trans>
