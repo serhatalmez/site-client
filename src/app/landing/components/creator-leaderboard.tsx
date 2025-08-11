@@ -5,7 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 import LeaderboardTimer from "@/app/leaderboard/components/leaderboard-timer";
 import { LeaderboardEntriesNormal } from "@/app/leaderboard/components/other-entries";
 import { Tabs } from "@/components/tabs";
-import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
+import type { IParticipant } from "@/features/leaderboard/types";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
 import {

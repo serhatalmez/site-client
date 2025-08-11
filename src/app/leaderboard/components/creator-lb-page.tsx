@@ -6,7 +6,7 @@ import { CreatorLeaderboardEntries } from "@/app/landing/components/creator-lead
 import type {
   CreatorLeaderboard,
   IParticipant,
-} from "@/contexts/LeaderBoardContext/types";
+} from "@/features/leaderboard/types";
 import { useAppStore } from "@/features/app/store";
 import Coin from "@/icons/coin.svg";
 import Points from "@/icons/points.svg";

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 import { Modal } from "@/components/modal";
-import type { LeaderboardRaffleEntry } from "@/contexts/LeaderBoardContext/types";
+import type { LeaderboardRaffleEntry } from "@/features/leaderboard/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
