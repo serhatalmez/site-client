@@ -15,7 +15,8 @@ import {
   languageConfigs,
   type ValidLocale,
 } from "@/utils/locale/valid-locales";
-
+import {  FLAG_IMAGES } from "@/utils/locale/flag-constants";
+import Image from "next/image";
 interface LanguageSelectorProps {
   className?: string;
   showNativeName?: boolean;
@@ -70,7 +71,13 @@ export function LanguageSelector({
         <SelectTrigger className="h-8 basis-auto bg-inherit hover:bg-dark-2">
           <SelectValue asChild>
             <span className="text-sm font-semibold">
-              <span className="mr-2">{currentLanguage?.flag}</span>
+                <Image
+                src={FLAG_IMAGES[currentLanguage?.flag]?.dataUrl || ""}
+                alt={`${currentLanguage?.name} flag`}
+                width={FLAG_IMAGES[currentLanguage?.flag]?.width || 16}
+                height={FLAG_IMAGES[currentLanguage?.flag]?.height || 12}
+                className="inline-block mr-2"
+                />
               {showNativeName
                 ? currentLanguage?.nativeName
                 : currentLanguage?.name}
@@ -78,12 +85,18 @@ export function LanguageSelector({
           </SelectValue>
         </SelectTrigger>
 
-        <SelectContent className="!w-[200px]">
+        <SelectContent className="!w-[175px] items-center">
           {LANGUAGES.map((language) => (
             <SelectItem
               key={language.code}
               value={language.code}
-              icon={<span>{language.flag}</span>}
+              icon={<Image
+                src={FLAG_IMAGES[language.flag]?.dataUrl || ""}
+                alt={`${language.name} flag`}
+                width={FLAG_IMAGES[language?.flag]?.width || 16}
+                height={FLAG_IMAGES[language?.flag]?.height || 12}
+                className="inline-block mr-2"
+                />}
             >
               {showNativeName ? language.nativeName : language.name}
             </SelectItem>

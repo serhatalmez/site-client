@@ -20,14 +20,14 @@ const languageConfigs: Record<ValidLocale, LanguageConfig> = {
     code: "en-US",
     name: "English",
     nativeName: "English",
-    flag: "🇺🇸",
+    flag: "US",
     dir: "ltr",
   },
   "pt-PT": {
     code: "pt-PT",
     name: "Portuguese",
     nativeName: "Português",
-    flag: "🇵🇹",
+    flag: "BR",
     dir: "ltr",
   },
 };

@@ -42,10 +42,18 @@ msgstr "Alto Risco"
 msgid "Deactivated At"
 msgstr "Desativado em"
 
+#: src/app/battles/components/detail-overlay.tsx
+msgid "Odds"
+msgstr "Probabilidades"
+
 #: src/features/navbar/constants.ts
 #: src/constants/games.ts
 msgid "Cases"
 msgstr "Caixas"
+
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+msgid "Weekly"
+msgstr "Semanal"
 
 #: src/components/navbar/navbar.tsx
 msgid "Rewards"
@@ -90,6 +98,11 @@ msgstr "Ativado em"
 #: src/components/navbar/navbar.tsx
 msgid "Affiliates"
 msgstr "Afiliados"
+
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+msgid "Raffle"
+msgstr "Raffle"
 
 #: src/constants/rules-cards.ts
 msgid "4. Report any suspicious behavior or rule violations to moderators."
@@ -199,8 +212,9 @@ msgid "Battles"
 msgstr "Batalhas"
 
 #: src/components/navbar/navbar.tsx
+#: src/components/modals/redeem-code.tsx
 msgid "Redeem Code"
-msgstr "Código de Resgate"
+msgstr "Resgatar Código"
 
 #: src/features/battles/constants.ts
 msgid "Any Risk"
@@ -229,6 +243,10 @@ msgstr "Que tipo de bugs são elegíveis para uma recompensa?"
 #: src/app/faq/constants/questions.ts
 msgid "Why can't I deposit?"
 msgstr "Por que não posso depositar?"
+
+#: src/app/battles/components/detail-overlay.tsx
+msgid "Ticket Range"
+msgstr "Faixa de Ingressos"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -414,6 +432,10 @@ msgstr "Todos"
 #: src/app/battles/create/components/case-selector.tsx
 msgid "any.risk"
 msgstr "Qualquer Risco"
+
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+msgid "My Leaderboard"
+msgstr "Meu Ranking"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/battle-header.tsx
@@ -1137,48 +1159,48 @@ msgstr "Confirmar gorjeta"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.creator"
-msgstr "Criador"
+#~ msgid "create.leaderboard.creator"
+#~ msgstr "Criador"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.duration.daily"
-msgstr "Diário"
+#~ msgid "create.leaderboard.duration.daily"
+#~ msgstr "Diário"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.duration.weekly"
-msgstr "Semanal"
+#~ msgid "create.leaderboard.duration.weekly"
+#~ msgstr "Semanal"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.points"
-msgstr "Pontos"
+#~ msgid "create.leaderboard.points"
+#~ msgstr "Pontos"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.prize"
-msgstr "Prêmio"
+#~ msgid "create.leaderboard.prize"
+#~ msgstr "Prêmio"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.rank"
-msgstr "Ranque"
+#~ msgid "create.leaderboard.rank"
+#~ msgstr "Ranque"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.totalValue"
-msgstr "Valor Total"
+#~ msgid "create.leaderboard.totalValue"
+#~ msgstr "Valor Total"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.useCode"
-msgstr "Use um código de criador para apoiar o seu criador favorito!"
+#~ msgid "create.leaderboard.useCode"
+#~ msgstr "Use um código de criador para apoiar o seu criador favorito!"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "create.leaderboard.user"
-msgstr "Usuário"
+#~ msgid "create.leaderboard.user"
+#~ msgstr "Usuário"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
@@ -1208,6 +1230,10 @@ msgstr "Procurar..."
 #: src/constants/rules-cards.ts
 msgid "No-Spam Policy"
 msgstr "Política Anti-Spam"
+
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+msgid "{creatorName} Leaderboard"
+msgstr "{creatorName} Classificação"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -1322,6 +1348,10 @@ msgstr "Termos de Serviço"
 #: src/app/profile/components/bets.tsx
 msgid "games.all"
 msgstr "Tudo"
+
+#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+msgid "Weekly Leaderboard"
+msgstr "Leaderboard Semanal"
 
 #: src/app/faq/constants/questions.ts
 msgid "Can I report bugs anonymously?"
@@ -1469,13 +1499,13 @@ msgstr "Mostrar Mais"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/detail-overlay.tsx
-msgid "item.overlay.odds"
-msgstr "Prob.."
+#~ msgid "item.overlay.odds"
+#~ msgstr "Prob.."
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/detail-overlay.tsx
-msgid "item.overlay.ticket_range"
-msgstr "Faixa de Bilhetes"
+#~ msgid "item.overlay.ticket_range"
+#~ msgstr "Faixa de Bilhetes"
 
 #: src/features/battles/constants.ts
 msgid "Low Risk"
@@ -1544,25 +1574,25 @@ msgstr "Exclusivo"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "landing_creator_lb"
-msgstr "Tabela de Criadores"
+#~ msgid "landing_creator_lb"
+#~ msgstr "Tabela de Criadores"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/creator-leaderboard.tsx
-msgid "landing_leaderboard"
-msgstr "Tabela de Classificação"
+#~ msgid "landing_leaderboard"
+#~ msgstr "Tabela de Classificação"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
-msgid "leaderboard.tabs.raffle"
-msgstr "Rifa"
+#~ msgid "leaderboard.tabs.raffle"
+#~ msgstr "Rifa"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
-msgid "leaderboard.tabs.weekly"
-msgstr "Semanal"
+#~ msgid "leaderboard.tabs.weekly"
+#~ msgstr "Semanal"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
@@ -2114,15 +2144,23 @@ msgstr "Podes alterar o teu código de afiliado novamente em"
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.claim"
+msgstr "Resgatar"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
 msgid "redeem_code.claim_rewards"
 msgstr "Clique no botão abaixo para reclamar as recompensas."
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
+#: src/components/modals/redeem-code.tsx
 msgid "redeem_code.claimed"
 msgstr "Reivindicado"
 
 #. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
 #: src/components/modals/redeem-code.tsx
 msgid "redeem_code.claiming"
 msgstr "A Reivindicar..."
@@ -2134,8 +2172,23 @@ msgstr "Código"
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
+msgid "redeem_code.cooldown"
+msgstr "Tempo de Recarga"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
 msgid "redeem_code.current_code"
 msgstr "Estás atualmente a usar o código"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.promocode"
+msgstr "Promocão"
+
+#. js-lingui-explicit-id
+#: src/components/modals/redeem-code.tsx
+msgid "redeem_code.promocode_description"
+msgstr "Insira um código promocional para resgatar recompensas. <0/> Não compartilhe seu código promocional com outras pessoas."
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
@@ -2159,8 +2212,8 @@ msgstr "Níveis"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/other-entries.tsx
-msgid "regular.leaderboard.points"
-msgstr "Pontos"
+#~ msgid "regular.leaderboard.points"
+#~ msgstr "Pontos"
 
 #. js-lingui-explicit-id
 #: src/components/rewards-dropdown.tsx
