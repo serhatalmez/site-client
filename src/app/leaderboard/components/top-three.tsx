@@ -89,12 +89,8 @@ const TopThreeNormal = () => {
   };
 
   const getPrize = (index: number) => {
-    if (
-      leaderboard &&
-      leaderboard.prizeDistribution &&
-      leaderboard.prizeDistribution.length > index
-    ) {
-      return leaderboard.prizeDistribution[index];
+    if (leaderboard && prizeDistribution && prizeDistribution.length > index) {
+      return prizeDistribution[index];
     }
 
     return 0; // Default prize if not found

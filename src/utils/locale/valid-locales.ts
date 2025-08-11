@@ -27,7 +27,7 @@ const languageConfigs: Record<ValidLocale, LanguageConfig> = {
     code: "pt-PT",
     name: "Portuguese",
     nativeName: "Português",
-    flag: "🇵🇹",
+    flag: "🇧🇷",
     dir: "ltr",
   },
 };
