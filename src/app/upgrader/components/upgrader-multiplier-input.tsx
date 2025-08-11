@@ -3,6 +3,13 @@ import { Trans } from "@lingui/react/macro";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import XIcon from "@/icons/x.svg";
+
+const amountToString = {
+  2: "50%",
+  5: "20%",
+  10: "10%",
+};
+
 const UpgradeMultiplierInput = ({
   multiplier,
   setMultiplier,
@@ -38,7 +45,9 @@ const UpgradeMultiplierInput = ({
                 setMultiplier(amount);
               }}
             >
-              <span>{amount}X</span>
+              <span>
+                {amountToString[amount as keyof typeof amountToString]}
+              </span>
             </Button>
           ))}
         </div>

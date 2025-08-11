@@ -11,14 +11,14 @@ import HighestPrice from "@/icons/highest_price.svg";
 import LowestPrice from "@/icons/lowest_price.svg";
 
 const PRICE_RANGES = [
-  "All",
-  "Play Amount+",
-  "Play Amount - 500.00",
-  "Play Amount - 250.00",
-  "Play Amount - 100.00",
-  "Play Amount - 25.00",
-  "Play Amount - 10.00",
-  "Play Amount - 5.00",
+  { label: "All", min: null, max: null },
+  { label: "500.00+", min: 500, max: null },
+  { label: "250.00 - 500.00", min: 250, max: 500 },
+  { label: "100.00 - 250.00", min: 100, max: 250 },
+  { label: "25.00 - 100.00", min: 25, max: 100 },
+  { label: "10.00 - 25.00", min: 10, max: 25 },
+  { label: "5.00 - 10.00", min: 5, max: 10 },
+  { label: "0.50 - 5.00", min: 0.5, max: 5 },
 ] as const;
 
 const SORT_OPTIONS = [
@@ -49,49 +49,33 @@ const UpgraderItemsList = ({
   initialData: UpgraderSkinInterface[];
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedPriceRange, setSelectedPriceRange] = useState("All");
-  const [selectedSortOption, setSelectedSortOption] =
-    useState("Price Descending");
+  const [filters, setFilters] = useState({
+    priceRange: 0,
+    sortOption: "Price Descending",
+  });
 
   useEffect(() => {
     setSearchQuery("");
-    setSelectedPriceRange("All");
-    setSelectedSortOption("Price Descending");
+    setFilters({
+      priceRange: 0,
+      sortOption: "Price Descending",
+    });
   }, [initialData]);
 
   const filterData = (data: UpgraderSkinInterface[]) => {
     return data.filter((item) => {
+      const { min, max } = PRICE_RANGES[filters.priceRange];
       const matchesPriceRange =
-        (selectedPriceRange === "All" && item.price >= currentPlayAmount) ||
-        (selectedPriceRange === "Play Amount+" &&
-          item.price >= currentPlayAmount) ||
-        (selectedPriceRange === "Play Amount - 500.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 500) ||
-        (selectedPriceRange === "Play Amount - 250.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 250) ||
-        (selectedPriceRange === "Play Amount - 100.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 100) ||
-        (selectedPriceRange === "Play Amount - 25.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 25) ||
-        (selectedPriceRange === "Play Amount - 10.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 10) ||
-        (selectedPriceRange === "Play Amount - 5.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 5);
-
+        (min === null || item.price >= min) &&
+        (max === null || item.price < max);
       return matchesPriceRange;
     });
   };
 
   const sortData = (data: UpgraderSkinInterface[]) => {
-    if (selectedSortOption === "Price Ascending") {
+    if (filters.sortOption === "Price Ascending") {
       return data.sort((a, b) => a.price - b.price);
-    } else if (selectedSortOption === "Price Descending") {
+    } else if (filters.sortOption === "Price Descending") {
       return data.sort((a, b) => b.price - a.price);
     }
     return data;
@@ -121,28 +105,35 @@ const UpgraderItemsList = ({
           />
         </div>
         <div className="flex items-center gap-3">
-          <Select defaultValue="All" onValueChange={setSelectedPriceRange}>
+          <Select
+            value={filters.priceRange.toString() || "All"}
+            onValueChange={(value) => {
+              setFilters((prev) => ({ ...prev, priceRange: Number(value) }));
+            }}
+          >
             <SelectTrigger className="h-11 rounded bg-dark-2 text-xs">
               <SelectValue
                 placeholder={<Trans id="price.range.all">All</Trans>}
               />
             </SelectTrigger>
             <SelectContent>
-              {PRICE_RANGES.map((range) => (
+              {PRICE_RANGES.map((range, index) => (
                 <SelectItem
-                  key={range}
-                  value={range}
+                  key={range.label}
+                  value={index.toString()}
                   className="text-xs"
                   icon={<Coin className="size-[14px]" />}
                 >
-                  {range}
+                  {range.label}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Select
             defaultValue="Price Descending"
-            onValueChange={setSelectedSortOption}
+            onValueChange={(value) =>
+              setFilters((prev) => ({ ...prev, sortOption: value }))
+            }
           >
             <SelectTrigger className="h-11 truncate rounded bg-dark-2 text-xs">
               <SelectValue

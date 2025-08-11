@@ -68,21 +68,21 @@ export default function Upgrader() {
   ) => {
     if (!skinValue || skinValue <= 0 || desiredOddsPercent <= 0) return 0;
 
-    const chance = desiredOddsPercent / (1 - 0.1); // Reverse the 10% house edge
-    const multiplier = 1 / chance;
-    const playAmount = skinValue / multiplier;
+    const chance = roundToPrecision(desiredOddsPercent / (1 - 0.1), 4); // Reverse the 10% house edge
+    const multiplier = roundToPrecision(1 / chance, 4);
+    const playAmount = roundToPrecision(skinValue / multiplier, 4);
 
-    return parseFloat(playAmount.toFixed(2));
+    return playAmount;
   };
 
   const calculateOddsFromPlayAmount = (skinValue: number | null) => {
     if (!skinValue || skinValue <= 0) return 0; //
 
-    const multiplier = skinValue / playAmount;
-    const chance = 1 / multiplier;
-    const chanceWithHouseEdge = chance * (1 - 0.1) * 100; // 10% house edge
+    const multiplier = roundToPrecision(skinValue / playAmount, 4);
+    const chance = roundToPrecision(1 / multiplier, 4);
+    const chanceWithHouseEdge = roundToPrecision(chance * (1 - 0.1) * 100, 4); // 10% house edge
 
-    return parseFloat(chanceWithHouseEdge.toFixed(2));
+    return chanceWithHouseEdge;
   };
 
   const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
@@ -103,6 +103,9 @@ export default function Upgrader() {
     }
     setSelectedSkin(skin);
     setSkinValue(value);
+    setPlayAmount(
+      roundToPrecision(calculatePlayAmountFromOdds(value, 0.01), 4),
+    );
     setResultType("selected");
     setDisabled(false);
   };
@@ -114,7 +117,7 @@ export default function Upgrader() {
     }
     setPlayMultiplier(multiplier);
     const newPlayAmount = parseFloat(
-      (skinValue ? skinValue / multiplier : 0).toFixed(2),
+      (skinValue ? (skinValue * 1.1) / multiplier : 0).toFixed(2),
     );
 
     // it cant be less than serverInfo.minBet.UPGRADER and more than serverInfo.maxBet.UPGRADER
@@ -129,6 +132,15 @@ export default function Upgrader() {
     } else {
       setPlayAmount(newPlayAmount);
     }
+  };
+
+  const roundToPrecision = (num, precision = 2) => {
+    if (typeof num === "string") {
+      num = parseFloat(num);
+    }
+
+    const factor = Math.pow(10, precision);
+    return Math.floor(num * factor) / factor;
   };
 
   useEffect(() => {
@@ -187,7 +199,7 @@ export default function Upgrader() {
         }
       },
       // 1000,
-      (fastAnimation ? FAST_SPIN_DURATION - 500 : SPIN_DURATION - 500) || 8000,
+      (fastAnimation ? FAST_SPIN_DURATION - 400 : SPIN_DURATION - 400) || 8000,
     );
   };
 
