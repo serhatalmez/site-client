@@ -67,10 +67,13 @@ export default function Upgrader() {
     desiredOddsPercent: number,
   ) => {
     if (!skinValue || skinValue <= 0 || desiredOddsPercent <= 0) return 0;
-
-    const chance = roundToPrecision(desiredOddsPercent / (1 - 0.1), 4); // Reverse the 10% house edge
-    const multiplier = roundToPrecision(1 / chance, 4);
-    const playAmount = roundToPrecision(skinValue / multiplier, 4);
+    const playAmount = roundToPrecision(
+      (skinValue * desiredOddsPercent) / 0.9,
+      2,
+    );
+    console.log(
+      `Wager: ${playAmount}, Skin Value: ${skinValue}, Desired Odds: ${desiredOddsPercent}`,
+    );
 
     return playAmount;
   };
@@ -103,35 +106,9 @@ export default function Upgrader() {
     }
     setSelectedSkin(skin);
     setSkinValue(value);
-    setPlayAmount(
-      roundToPrecision(calculatePlayAmountFromOdds(value, 0.01), 4),
-    );
+    setPlayAmount(calculatePlayAmountFromOdds(value, 0.01));
     setResultType("selected");
     setDisabled(false);
-  };
-
-  const handleMultiplierChange = async (multiplier: number) => {
-    if (multiplier <= 0) return;
-    if (multiplier > 100) {
-      multiplier = 100; // Cap the multiplier at 100
-    }
-    setPlayMultiplier(multiplier);
-    const newPlayAmount = parseFloat(
-      (skinValue ? (skinValue * 1.1) / multiplier : 0).toFixed(2),
-    );
-
-    // it cant be less than serverInfo.minBet.UPGRADER and more than serverInfo.maxBet.UPGRADER
-
-    const minBet = serverInfo?.minBet.UPGRADER || 0.01;
-    const maxBet = serverInfo?.maxBet.UPGRADER || 1000;
-
-    if (newPlayAmount < minBet) {
-      setPlayAmount(minBet);
-    } else if (newPlayAmount > maxBet) {
-      setPlayAmount(maxBet);
-    } else {
-      setPlayAmount(newPlayAmount);
-    }
   };
 
   const roundToPrecision = (num: number | string, precision = 2) => {
@@ -253,7 +230,9 @@ export default function Upgrader() {
 
   const handleSetOdds = (newOdds: number) => {
     if (newOdds < 0 || newOdds > 100) return; // Validate odds
-    let newAmount = calculatePlayAmountFromOdds(skinValue || 0, newOdds / 100);
+    const odds = roundToPrecision(newOdds / 100);
+    console.log(`Setting odds: ${odds}`);
+    let newAmount = calculatePlayAmountFromOdds(skinValue || 0, odds);
 
     newAmount = Math.min(newAmount, maxBet);
     newAmount = Math.max(newAmount, minBet);
@@ -273,7 +252,6 @@ export default function Upgrader() {
               maxBet={maxBet}
               disabled={disabled}
               multiplier={playMultiplier}
-              setMultiplier={handleMultiplierChange}
               rollType={rollType}
               setRollType={setRollType}
               odds={odds}

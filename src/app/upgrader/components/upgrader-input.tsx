@@ -11,7 +11,6 @@ const UpgraderInput = ({
   amount,
   setAmount,
   multiplier,
-  setMultiplier,
   disabled,
   rollType,
   setRollType,
@@ -42,7 +41,7 @@ const UpgraderInput = ({
         <div className="flex items-center gap-2 max-md:flex-col">
           <UpgradeMultiplierInput
             multiplier={multiplier}
-            setMultiplier={setMultiplier}
+            setOdds={setOdds}
             disabled={disabled}
           />
           <UpgraderRollChanger

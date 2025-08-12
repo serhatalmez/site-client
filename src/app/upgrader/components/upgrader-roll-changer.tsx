@@ -24,23 +24,24 @@ const UpgraderRollChanger = ({
   }, [odds]);
 
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-solid border-dark-1 bg-dark-2 p-2 pl-4 max-md:w-full max-md:justify-between">
-      <div className="flex items-center gap-2">
-        <div className="min-w-12 text-xs font-semibold text-light-2">
+    <div className="flex items-center justify-between gap-2 rounded-xl border border-solid border-dark-1 bg-dark-2 p-2 pl-4 max-md:w-full max-md:justify-between">
+      <div className="flex items-center gap-4">
+        <div className="w-fit text-xs font-semibold text-light-2">
           {rollType}
         </div>
-        <div className="relative w-14">
+        <div className="relative w-[72px]">
           <Input
             type="number"
             value={tempOdds}
             onChange={(e) => setTempOdds(Number(e.target.value))}
+            variant={"transparent"}
             // only use setOdds when pressed enter
             onBlur={() => {
               setOdds(tempOdds);
             }}
-            className="w-14 px-2 text-sm font-semibold text-light-3"
+            className="w-full px-2 text-sm font-semibold text-light-3"
           />
-          <div className="absolute right-0 top-0 flex h-full items-center justify-end px-2">
+          <div className="absolute -right-0.5 top-0 flex h-full items-center justify-end px-2">
             <span className="text-xs font-semibold text-light-2">%</span>
           </div>
         </div>

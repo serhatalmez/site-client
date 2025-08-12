@@ -16,8 +16,6 @@ interface UpgraderInputProps {
   disabled: boolean;
   // multiplier related props
   multiplier: number;
-  setMultiplier: (value: number) => void;
-
   // roll related props
   rollType: RollType;
   setRollType: (type: RollType) => void;

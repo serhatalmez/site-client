@@ -4,19 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import XIcon from "@/icons/x.svg";
 
-const amountToString = {
-  2: "50%",
-  5: "20%",
-  10: "10%",
-};
-
 const UpgradeMultiplierInput = ({
   multiplier,
-  setMultiplier,
+  setOdds,
   disabled = false,
 }: {
   multiplier: number;
-  setMultiplier: (value: number) => void;
+  setOdds: (value: number) => void;
   disabled?: boolean;
 }) => {
   return (
@@ -35,19 +29,17 @@ const UpgradeMultiplierInput = ({
 
       <div className="flex items-center gap-2 max-md:pr-px">
         <div className="flex gap-2 max-md:hidden">
-          {[2, 5, 10].map((amount) => (
+          {[50, 20, 10].map((amount) => (
             <Button
               className="h-9 w-12"
               key={amount.toString()}
               variant="ghost"
               disabled={disabled}
               onClick={() => {
-                setMultiplier(amount);
+                setOdds(amount);
               }}
             >
-              <span>
-                {amountToString[amount as keyof typeof amountToString]}
-              </span>
+              <span>{amount}%</span>
             </Button>
           ))}
         </div>
