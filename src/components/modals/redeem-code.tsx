@@ -1,9 +1,12 @@
 "use client";
 
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import { Tabs } from "../tabs";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,12 +17,10 @@ import {
   getUsedAffiliateCode,
 } from "@/features/affiliates/domain";
 import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
-import { useEffect, useState } from "react";
-import RedeemCode from "./cashier-modals/cashier-redeem-code";
 import { redeemPromoCode } from "@/features/wallet/domain";
-import toast from "react-hot-toast";
-import { t } from "@lingui/core/macro";
+import { useModal } from "@/hooks/useModal";
+
+import { Tabs } from "../tabs";
 
 const RedeemCodeModal = () => {
   const redeemModal = useModal(EModalType.REDEEM_AFFILIATE);
@@ -59,7 +60,7 @@ const RedeemCodeModal = () => {
     }
   }, [isSuccess, affiliateData]);
 
-  let displayCode = affiliateData?.data?.code || "CSGOLD";
+  const displayCode = affiliateData?.data?.code || "CSGOLD";
   const activatedAt = affiliateData?.data?.activatedAt;
 
   const canChangeDate =
@@ -98,7 +99,7 @@ const RedeemCodeModal = () => {
                         </Trans>
                         <span className="font-bold">{displayCode}</span>
                         {isInCooldown ? (
-                          <span className="block mt-1">
+                          <span className="mt-1 block">
                             <Trans id="redeem_code.change_date">
                               You can change your affiliate code again on{" "}
                             </Trans>
@@ -110,7 +111,7 @@ const RedeemCodeModal = () => {
                             </Trans>
                           </span>
                         ) : (
-                          <span className="block mt-1">
+                          <span className="mt-1 block">
                             <Trans id="redeem_code.change_affiliate_code">
                               Click the button below to change your affiliate
                               code.
@@ -124,7 +125,7 @@ const RedeemCodeModal = () => {
                           You were referred to by{" "}
                         </Trans>
                         <span className="font-bold">{displayCode}</span>.
-                        <span className="block mt-1">
+                        <span className="mt-1 block">
                           <Trans id="redeem_code.claim_rewards">
                             Click the button below to claim the rewards.
                           </Trans>

@@ -5,11 +5,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
+import ChatIcon from "@/icons/chat.svg";
 import NavbarBrowseIcon from "@/icons/navbar_browse.svg";
 import NavbarGamesIcon from "@/icons/navbar_games.svg";
 import NavbarGiftIcon from "@/icons/navbar_gift.svg";
 import NavbarNotificationIcon from "@/icons/navbar_notification.svg";
-import UserIcon from "@/icons/user.svg";
 
 import type { TabsItem } from "./mobile-navbar-item";
 import { MobileNavbarItem } from "./mobile-navbar-item";
@@ -42,10 +42,12 @@ const Tabs: Array<TabsItem> = [
     page: <NavbarNotificationCenter />,
   },
   {
-    name: "Profile",
-    icon: UserIcon,
-    type: "href",
-    href: "/profile",
+    name: "Chat",
+    icon: ChatIcon,
+    type: "action",
+    action: () => {
+      window.toggleAppChatState?.();
+    },
   },
 ];
 
@@ -70,6 +72,8 @@ const AppMobileNavbar = () => {
       router.push(item.href);
     } else if (item.type === "popup") {
       setCurrentTab((prev) => (prev === item.name ? "" : item.name));
+    } else if (item.type === "action") {
+      item.action?.();
     }
   };
 
@@ -107,7 +111,7 @@ const AppMobileNavbar = () => {
         })}
       </div>
 
-      <div className="relative z-50 flex h-16 w-full items-center justify-center gap-2 bg-dark-1 lg:hidden">
+      <div className="relative z-50 flex h-16 w-full items-center justify-center gap-2 bg-dark-3 lg:hidden">
         {Tabs.map((item, index) => {
           return (
             <MobileNavbarItem

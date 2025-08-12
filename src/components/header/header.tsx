@@ -252,7 +252,7 @@ const Header = () => {
               <Button
                 onClick={handleChatBarChange}
                 variant="ghost"
-                className="size-8 cursor-pointer items-center justify-center max-lg:fixed max-lg:right-4 xl:size-9"
+                className="size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
               >
                 <Chat />
               </Button>
@@ -267,7 +267,7 @@ const Header = () => {
                   alt="avatar"
                   width={48}
                   height={48}
-                  className="size-8 rounded max-lg:opacity-0 xl:size-9"
+                  className="size-8 rounded xl:size-9"
                 />
               </div>
             </div>

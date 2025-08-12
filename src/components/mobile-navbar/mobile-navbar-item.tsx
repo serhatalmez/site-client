@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 interface MobileNavbarItemProps {
   item: TabsItem;
@@ -10,7 +9,8 @@ interface MobileNavbarItemProps {
 interface TabsItem {
   name: string;
   icon: React.FC<React.SVGProps<SVGSVGElement>>;
-  type: "href" | "popup";
+  type: "href" | "popup" | "action";
+  action?: () => void;
   href?: string;
   page?: React.ReactNode;
 }
@@ -26,31 +26,19 @@ const MobileNavbarItem: React.FC<MobileNavbarItemProps> = ({
   return (
     <div
       onClick={onClick}
-      className="relative flex size-16 cursor-pointer flex-col items-center justify-center gap-1 p-2"
+      className="relative flex size-16 cursor-pointer flex-col items-center justify-center p-2"
     >
       {isActive && <div className="absolute top-0 h-0.5 w-full bg-yellow-2" />}
       <div className="flex size-6 items-center justify-center">
-        {item.name === "Profile" && avatar ? (
-          <div className="flex items-center justify-center rounded bg-light-2/10">
-            <Image
-              src={avatar}
-              alt="avatar"
-              width={24}
-              height={24}
-              className="rounded"
-            />
-          </div>
-        ) : (
-          <Icon
-            className={twMerge(
-              "transition-all duration-200 ease-in-out size-6",
-              isActive ? "text-yellow-2" : "text-light-2",
-              item.name === "Rewards" && "text-green-1",
-            )}
-          />
-        )}
+        <Icon
+          className={twMerge(
+            "transition-all duration-200 ease-in-out size-6",
+            isActive ? "text-yellow-2" : "text-light-3",
+            item.name === "Rewards" && "text-green-1",
+          )}
+        />
       </div>
-      <span
+      {/* <span
         className={twMerge(
           "text-[10px] font-medium transition-all duration-200 ease-in-out",
           isActive ? "text-yellow-2" : "text-light-2",
@@ -58,7 +46,7 @@ const MobileNavbarItem: React.FC<MobileNavbarItemProps> = ({
         )}
       >
         {item.name}
-      </span>
+      </span> */}
     </div>
   );
 };

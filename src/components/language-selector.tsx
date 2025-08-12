@@ -1,6 +1,7 @@
 "use client";
 
 import { useLingui } from "@lingui/react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import {
@@ -11,12 +12,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { changeLocale, getClientLocale } from "@/utils/locale";
+import { FLAG_IMAGES } from "@/utils/locale/flag-constants";
 import {
   languageConfigs,
   type ValidLocale,
 } from "@/utils/locale/valid-locales";
-import {  FLAG_IMAGES } from "@/utils/locale/flag-constants";
-import Image from "next/image";
 interface LanguageSelectorProps {
   className?: string;
   showNativeName?: boolean;
@@ -71,13 +71,13 @@ export function LanguageSelector({
         <SelectTrigger className="h-8 basis-auto bg-inherit hover:bg-dark-2">
           <SelectValue asChild>
             <span className="text-sm font-semibold">
-                <Image
+              <Image
                 src={FLAG_IMAGES[currentLanguage?.flag]?.dataUrl || ""}
                 alt={`${currentLanguage?.name} flag`}
                 width={FLAG_IMAGES[currentLanguage?.flag]?.width || 16}
                 height={FLAG_IMAGES[currentLanguage?.flag]?.height || 12}
-                className="inline-block mr-2"
-                />
+                className="mr-2 inline-block"
+              />
               {showNativeName
                 ? currentLanguage?.nativeName
                 : currentLanguage?.name}
@@ -90,13 +90,15 @@ export function LanguageSelector({
             <SelectItem
               key={language.code}
               value={language.code}
-              icon={<Image
-                src={FLAG_IMAGES[language.flag]?.dataUrl || ""}
-                alt={`${language.name} flag`}
-                width={FLAG_IMAGES[language?.flag]?.width || 16}
-                height={FLAG_IMAGES[language?.flag]?.height || 12}
-                className="inline-block mr-2"
-                />}
+              icon={
+                <Image
+                  src={FLAG_IMAGES[language.flag]?.dataUrl || ""}
+                  alt={`${language.name} flag`}
+                  width={FLAG_IMAGES[language?.flag]?.width || 16}
+                  height={FLAG_IMAGES[language?.flag]?.height || 12}
+                  className="mr-2 inline-block"
+                />
+              }
             >
               {showNativeName ? language.nativeName : language.name}
             </SelectItem>

@@ -2,7 +2,6 @@ import { Trans } from "@lingui/react/macro";
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 
-import { getBattleMode } from "@/app/battles/utils/get-battle-mode";
 import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -29,7 +28,6 @@ function BattleFinished({
 
   const createSameBattle = () => {
     if (!battle) return;
-
 
     useBattlesStore.setState({
       selectedCases: battle.cases || [],

@@ -16,11 +16,13 @@ interface NotificationDropDownProps {
   dropDownOpen: boolean;
   setPage: Dispatch<SetStateAction<number>>;
   className?: string;
+  navbar?: boolean;
 }
 
 const NotificationDropDown = ({
   notifications,
   dropDownOpen,
+  navbar,
   setPage,
   className,
 }: NotificationDropDownProps) => {
@@ -77,6 +79,7 @@ const NotificationDropDown = ({
           className &&
             className === "popup-notification-center" &&
             "!w-full right-0 !max-w-full top-0 p-6 max-h-80",
+          navbar && "!border-none",
         )}
       >
         <div className="flex w-full justify-between">

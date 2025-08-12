@@ -322,108 +322,95 @@ const InspectRewardCard = () => {
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={true}
-      className={
-        "size-full rounded border border-light-5 bg-dark-1 md:max-h-[850px] md:max-w-[1000px]"
-      }
+      className={"size-full  md:max-h-[850px] md:max-w-[1000px]"}
       title={
-        data?.rank ? (
-          <div className="flex items-center gap-2">
-            <Image src={getCaseImage()} alt="case" width={100} height={78} />
-            {getCaseTitle()}{" "}
-            <span className="text-light-3">
-              <Icons.InfoFilled />{" "}
-            </span>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
-            <Image
-              src={getCaseImage()}
-              alt="case"
-              width={100}
-              height={78}
-              className="mr-2"
-            />
-            {getCaseTitle()}
-          </div>
-        )
+        <div className="flex items-center gap-2">
+          <Image
+            src={getCaseImage()}
+            alt="case"
+            width={67}
+            height={48}
+            className="mr-2"
+          />
+          <span className="text-base">{getCaseTitle()}</span>
+        </div>
       }
     >
-      <div className="relative flex size-full flex-col gap-4 ">
-        <div
-          className="relative rounded-lg p-[2px]"
-          style={{
-            background:
-              "linear-gradient(to right, #E4A50C 0%, transparent 5%, transparent 95%, #E4A50C 100%)",
-          }}
-        >
-          <div className="relative rounded-[calc(0.5rem-1px)] bg-dark-1 p-2">
-            <div className="relative rounded-lg bg-dark-2 p-px">
-              <div className=" relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
-                <CaseSpinner
-                  drops={drops}
-                  currentCase={formatCaseData()}
-                  seat={1}
-                  publicSeed=""
-                  serverInfo={serverInfo}
-                  orientation={"horizontal"}
-                  spinnerIndex={0}
-                />
-              </div>
+      <div
+        className="relative rounded-2xl p-[2px]"
+        style={{
+          background:
+            "linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)",
+        }}
+      >
+        <div className="relative rounded-2xl bg-dark-4 p-2">
+          <div className="relative rounded-lg bg-dark-2 p-px">
+            <div className=" relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
+              <CaseSpinner
+                drops={drops}
+                currentCase={formatCaseData()}
+                seat={1}
+                publicSeed=""
+                serverInfo={serverInfo}
+                orientation={"horizontal"}
+                spinnerIndex={0}
+              />
             </div>
           </div>
         </div>
+      </div>
 
-        {!data?.inspecting && (
-          <div className="flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
-            <div className="mb-4 w-full sm:absolute sm:left-1/2 sm:top-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2">
-              <Button
-                onClick={handleRedeem}
-                className="w-full sm:w-auto"
-                disabled={
-                  isRedeeming ||
-                  timeRemaining > 0 ||
-                  (data?.isDepositCase && (!data?.keys || data?.keys === 0)) ||
-                  (!data?.isDepositCase && !data?.rank && data?.keys === 0)
-                }
-              >
-                <Trans id="case.contains.open">Open Case</Trans>
-              </Button>
-            </div>
+      {!data?.inspecting && (
+        <div className="mt-4 flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
+          <Button
+            onClick={handleRedeem}
+            className="w-full sm:absolute sm:left-1/2 sm:top-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2"
+            size={"sm"}
+            disabled={
+              isRedeeming ||
+              timeRemaining > 0 ||
+              (data?.isDepositCase && (!data?.keys || data?.keys === 0)) ||
+              (!data?.isDepositCase && !data?.rank && data?.keys === 0)
+            }
+          >
+            <Trans id="case.contains.open">Open Case</Trans>
+          </Button>
 
-            <div className="mt-2 flex w-full items-center justify-between sm:mt-0">
-              <div className="z-10 flex items-center gap-4">
-                {(data?.rank || data?.isDepositCase) && (
-                  <div className="flex items-center gap-3 rounded bg-dark-3 px-4 py-2 text-sm font-medium text-light-3">
-                    <span>
-                      {" "}
-                      <Trans id="case.contains.keys">Keys</Trans>
-                    </span>
-                    <span className="flex items-center gap-1 text-yellow-1">
-                      <Key className="size-4" />
-                      {data?.keys !== undefined ? data.keys : 0}
-                    </span>
-                  </div>
-                )}
-
-                {(timeRemaining > 0 || data?.initialTimer) && (
-                  <span className="flex items-center gap-1 text-sm text-light-2">
-                    <Icons.Clock className="size-4" />
-
-                    {timeRemaining > 0
-                      ? timeRemaining >= 3600
-                        ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m`
-                        : `${Math.floor(timeRemaining / 60)}m ${timeRemaining % 60}s`
-                      : "Available"}
+          <div className="mt-2 flex w-full items-center justify-between sm:mt-0">
+            <div className="z-10 flex items-center gap-4">
+              {(data?.rank || data?.isDepositCase) && (
+                <div className="flex items-center gap-3 rounded bg-dark-3 px-4 py-2 text-sm font-medium text-light-3">
+                  <span>
+                    {" "}
+                    <Trans id="case.contains.keys">Keys</Trans>
                   </span>
-                )}
-              </div>
+                  <span className="flex items-center gap-1 text-yellow-1">
+                    <Key className="size-4" />
+                    {data?.keys !== undefined ? data.keys : 0}
+                  </span>
+                </div>
+              )}
+
+              {(timeRemaining > 0 || data?.initialTimer) && (
+                <span className="flex items-center gap-1.5 text-sm font-medium text-light-3">
+                  <Icons.Clock className="size-4" />
+
+                  {timeRemaining > 0
+                    ? timeRemaining >= 3600
+                      ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m`
+                      : `${Math.floor(timeRemaining / 60)}m ${timeRemaining % 60}s`
+                    : "Available"}
+                </span>
+              )}
             </div>
           </div>
-        )}
-        <span className="z-10 flex w-full justify-start text-sm font-medium text-foreground">
+        </div>
+      )}
+      <div className="mt-4 flex w-full flex-col gap-3">
+        <span className="text-sm font-semibold text-light-3">
           <Trans id="case.rewards.contains.items">Items in this case</Trans>
         </span>
-        <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto pb-4 sm:grid-cols-3">
+        <div className="hide-scrollbar z-10 grid grid-cols-2 gap-3 overflow-auto sm:grid-cols-4 md:max-h-72 lg:grid-cols-5">
           {getItems()
             ?.sort(
               (a: { price: number }, b: { price: number }) => b.price - a.price,
