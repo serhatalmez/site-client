@@ -43,6 +43,7 @@ export default function Upgrader() {
     fastAnimation: false,
   });
   const [disabled, setDisabled] = useState(false);
+  const [inputDisabled, setInputDisabled] = useState(false);
   const [fastMode, setFastMode] = useState(false);
   const [minBet, setMinBet] = useState(0.01);
   const [maxBet, setMaxBet] = useState(1000);
@@ -62,7 +63,7 @@ export default function Upgrader() {
     fetchData();
   }, []);
 
-  const roundToPrecision = (num: number | string, precision = 2) => {
+  const roundToPrecision = (num: number, precision: number) => {
     if (typeof num === "string") {
       num = parseFloat(num);
     }
@@ -71,35 +72,46 @@ export default function Upgrader() {
     return Math.floor(num * factor) / factor;
   };
 
-  const calculatePlayAmountFromOdds = (
-    skinValue: number,
-    desiredOddsPercent: number,
-  ) => {
-    if (!skinValue || skinValue <= 0 || desiredOddsPercent <= 0) return 0;
-    const playAmount = roundToPrecision(
-      (skinValue * desiredOddsPercent) / 0.9,
-      2,
-    );
-
-    return playAmount;
-  };
-
-  const calculateOddsFromPlayAmount = (skinValue: number | null) => {
-    if (!skinValue || skinValue <= 0) return 0; //
-
-    const multiplier = roundToPrecision(skinValue / playAmount, 4);
+  const calculateOdds = (price: number, wager: number) => {
+    const multiplier = roundToPrecision(price / wager, 4);
     const chance = roundToPrecision(1 / multiplier, 4);
-    const chanceWithHouseEdge = roundToPrecision(chance * (1 - 0.1) * 100, 4); // 10% house edge
+    const chanceWithHouseEdge = roundToPrecision(chance * (1 - 0.1), 4);
 
     return chanceWithHouseEdge;
+  };
+
+  const calculateWager = (price: number, desiredOdds: number) => {
+    const chance = roundToPrecision(desiredOdds / 0.9, 4);
+    const multiplier = roundToPrecision(1 / chance, 4);
+    const wager = roundToPrecision(price / multiplier, 2);
+
+    const maxAdjustment = Math.max(price * 0.01, 1);
+    const stepSize = Math.max(price * 0.0001, 0.001);
+
+    for (
+      let adjustment = 0;
+      adjustment <= maxAdjustment;
+      adjustment += stepSize
+    ) {
+      const testWager = roundToPrecision(wager + adjustment, 2);
+      const testOdds = calculateOdds(price, testWager);
+
+      if (testOdds >= desiredOdds) {
+        return testWager;
+      }
+    }
+
+    return roundToPrecision(wager, 2);
   };
 
   useEffect(() => {
     if (gameInfo.rolling) {
       setDisabled(true);
+      setInputDisabled(true);
     }
     if (gameInfo.finished) {
       setDisabled(false);
+      setInputDisabled(false);
     }
 
     if (!selectedSkin) {
@@ -112,7 +124,7 @@ export default function Upgrader() {
 
   useEffect(() => {
     if (skinValue) {
-      setOdds(calculateOddsFromPlayAmount(skinValue));
+      setOdds(calculateOdds(skinValue, playAmount));
       setPlayMultiplier(
         skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
       );
@@ -122,8 +134,7 @@ export default function Upgrader() {
 
   const handleSetOdds = (newOdds: number) => {
     if (newOdds < 0 || newOdds > 100) return; // Validate odds
-    const odds = newOdds / 100;
-    let newAmount = calculatePlayAmountFromOdds(skinValue || 0, odds);
+    let newAmount = calculateWager(skinValue || 0, newOdds);
 
     newAmount = Math.min(newAmount, maxBet);
     newAmount = Math.max(newAmount, minBet);
@@ -180,7 +191,7 @@ export default function Upgrader() {
     }
     setSelectedSkin(skin);
     setSkinValue(value);
-    setPlayAmount(calculatePlayAmountFromOdds(value, 0.01));
+    setPlayAmount(calculateWager(value, 0.01));
     setResultType("selected");
     setDisabled(false);
   };
@@ -203,6 +214,7 @@ export default function Upgrader() {
       fastAnimation: isFastAnim,
     };
     setDisabled(true);
+    setInputDisabled(true);
 
     try {
       const response = await placeUpgraderBet(bet);
@@ -210,9 +222,11 @@ export default function Upgrader() {
         handleResults(response.data, isFastAnim);
       } else {
         setDisabled(false);
+        setInputDisabled(false);
       }
     } catch {
       setDisabled(false);
+      setInputDisabled(false);
     }
 
     // DEBUG: Simulate a bet result for testing purposes
@@ -233,8 +247,8 @@ export default function Upgrader() {
 
   useEffect(() => {
     if (skinValue) {
-      const newMinBet = calculatePlayAmountFromOdds(skinValue || 0, 0.01);
-      const newMaxBet = calculatePlayAmountFromOdds(skinValue || 0, 0.8);
+      const newMinBet = calculateWager(skinValue || 0, 0.01);
+      const newMaxBet = calculateWager(skinValue || 0, 0.8);
       setMinBet(Math.max(newMinBet, serverInfo?.minBet.UPGRADER || 0.1));
       setMaxBet(Math.min(newMaxBet, serverInfo?.maxBet.UPGRADER || 5000));
     }
@@ -260,6 +274,7 @@ export default function Upgrader() {
               handlePlay={handlePlay}
               setOdds={handleSetOdds}
               fastMode={fastMode}
+              inputDisabled={inputDisabled}
               setFastMode={setFastMode}
             />
             <div className="flex items-center gap-6 max-md:flex-col-reverse max-md:gap-2">

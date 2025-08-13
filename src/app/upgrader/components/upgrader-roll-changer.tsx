@@ -32,8 +32,8 @@ const UpgraderRollChanger = ({
         <div className="relative w-[72px]">
           <Input
             type="number"
-            value={tempOdds}
-            onChange={(e) => setTempOdds(Number(e.target.value))}
+            value={tempOdds * 100}
+            onChange={(e) => setTempOdds(Number(e.target.value) / 100)}
             variant={"transparent"}
             // only use setOdds when pressed enter
             onBlur={() => {

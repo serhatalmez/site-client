@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -30,12 +30,22 @@ const UpgraderWheel = ({
   resultType: UpgraderResultType;
   skinValue?: number | null;
 }) => {
+  const [oddsShown, setOddsShown] = useState(0);
   const wheelRef = useRef<HTMLDivElement>(null);
   const isRolling = gameInfo.rolling;
   const isWinning = gameInfo.winningGame;
   const spinDuration = gameInfo.fastAnimation
     ? FAST_SPIN_DURATION
     : SPIN_DURATION;
+
+  useEffect(() => {
+    setOddsShown(odds * 100);
+    if (oddsShown < 0) {
+      setOddsShown(0);
+    } else if (oddsShown > 100) {
+      setOddsShown(100);
+    }
+  }, [odds]);
 
   useEffect(() => {
     if (wheelRef.current) {
@@ -45,7 +55,7 @@ const UpgraderWheel = ({
         let angle = 0;
         wheel.style.transition = "none";
         wheel.style.transform = "rotate(0deg)";
-        const maxWinningAngleForOver = 360 * (odds / 100); // Calculate the winning angle based on odds
+        const maxWinningAngleForOver = 360 * (oddsShown / 100); // Calculate the winning angle based on odds
         if (rollType === "OVER") {
           if (isWinning) {
             angle = 360 - Math.random() * maxWinningAngleForOver;
@@ -68,7 +78,7 @@ const UpgraderWheel = ({
         }, 50);
       }
     }
-  }, [isRolling, isWinning, odds, rollType, spinDuration]);
+  }, [isRolling, isWinning, oddsShown, rollType, spinDuration]);
 
   useEffect(() => {
     if (wheelRef.current) {
@@ -77,7 +87,7 @@ const UpgraderWheel = ({
       wheel.style.transition = "none";
       wheel.style.transform = "rotate(0deg)";
     }
-  }, [odds, rollType]);
+  }, [oddsShown, rollType]);
 
   return (
     <div className="relative z-40 flex size-[309px] min-h-[309px] min-w-[309px] items-center justify-center rounded-full max-md:-mt-6">
@@ -103,7 +113,7 @@ const UpgraderWheel = ({
       >
         {/* <div className=" "></div> */}
         <AnimatedNumber
-          value={odds}
+          value={oddsShown}
           className={cn(
             "text-center text-2xl font-bold text-light-2",
             resultType === "selected" && "text-light-1",
@@ -124,7 +134,7 @@ const UpgraderWheel = ({
                 resultType === "fail" && "text-light-4",
               )}
             >
-              {skinValue}
+              <AnimatedNumber value={skinValue} className="text-xs font-bold" />
             </div>
           </div>
         )}
@@ -162,7 +172,7 @@ const UpgraderWheel = ({
               stroke={WheelColorset[resultType][1]}
               strokeWidth="12"
               strokeDasharray="854"
-              strokeDashoffset={854 - (854 * odds) / 100}
+              strokeDashoffset={854 - (854 * oddsShown) / 100}
               style={{
                 transition: "stroke-dashoffset 0.5s ease-in-out",
                 transform:
@@ -187,7 +197,7 @@ const UpgraderWheel = ({
               stroke={WheelColorset[resultType][2]}
               strokeWidth="2"
               strokeDasharray="780"
-              strokeDashoffset={780 - (780 * odds) / 100}
+              strokeDashoffset={780 - (780 * oddsShown) / 100}
               style={{
                 transition: "stroke-dashoffset 0.5s ease-in-out",
                 transform:
@@ -213,7 +223,7 @@ const UpgraderWheel = ({
               strokeOpacity="0.1"
               strokeWidth="4"
               strokeDasharray="530"
-              strokeDashoffset={530 - (530 * odds) / 100}
+              strokeDashoffset={530 - (530 * oddsShown) / 100}
               style={{
                 transition: "stroke-dashoffset 0.5s ease-in-out",
                 transform:

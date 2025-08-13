@@ -22,6 +22,7 @@ const UpgraderInput = ({
   setOdds,
   fastMode,
   setFastMode,
+  inputDisabled,
 }: UpgraderInputProps) => {
   return (
     <div className="z-50 flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
@@ -37,7 +38,7 @@ const UpgraderInput = ({
           onBetAmountChange={setAmount}
           buttonPressSound={true}
           inputClassName="w-full bg-dark-1 flex items-center justify-center rounded-lg"
-          disabled={disabled}
+          disabled={inputDisabled}
           useBlur={true}
         />
       </div>
