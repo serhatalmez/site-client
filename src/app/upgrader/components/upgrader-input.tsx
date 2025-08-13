@@ -81,6 +81,7 @@ const UpgraderInput = ({
             "relative group hover:bg-dark-1",
             fastMode && "bg-yellow-4 hover:bg-yellow-4",
           )}
+          disabled={disabled}
         >
           <Bolt
             className={`!size-3 text-light-3 transition-all duration-300 ease-in-out group-hover:text-yellow-1 ${

@@ -165,6 +165,7 @@ export default function Upgrader() {
   };
 
   const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
+    if (gameInfo.rolling) return; // Prevent selecting skin while rolling
     if (!skin || value <= 0) {
       setSelectedSkin(null);
       setSkinValue(null);
