@@ -235,8 +235,8 @@ export default function Upgrader() {
     if (skinValue) {
       const newMinBet = calculatePlayAmountFromOdds(skinValue || 0, 0.01);
       const newMaxBet = calculatePlayAmountFromOdds(skinValue || 0, 0.8);
-      setMinBet(newMinBet);
-      setMaxBet(newMaxBet);
+      setMinBet(Math.max(newMinBet, serverInfo?.minBet.UPGRADER || 0.1));
+      setMaxBet(Math.min(newMaxBet, serverInfo?.maxBet.UPGRADER || 5000));
     }
   }, [skinValue, odds]);
 
