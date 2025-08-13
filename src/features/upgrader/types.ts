@@ -5,6 +5,7 @@ interface UpgraderResultComponentProps {
   type: UpgraderResultType;
   skinValue?: number | null;
   selectedSkin?: UpgraderSkinInterface | null;
+  clearSkin: () => void;
 }
 
 interface UpgraderInputProps {
@@ -20,7 +21,8 @@ interface UpgraderInputProps {
   rollType: RollType;
   setRollType: (type: RollType) => void;
   odds?: number;
-
+  fastMode: boolean;
+  setFastMode: (value: boolean) => void;
   // skin related props
   skinValue?: number | null;
 
