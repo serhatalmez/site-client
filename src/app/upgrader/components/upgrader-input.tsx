@@ -68,7 +68,7 @@ const UpgraderInput = ({
           <div className="flex items-center gap-2">
             Upgrade
             <div className="flex items-center gap-1">
-              <Coin className="size-[18px]" />
+              <Coin className="size-4" />
               <span className="text-sm font-bold">{amount.toFixed(2)}</span>
             </div>
           </div>

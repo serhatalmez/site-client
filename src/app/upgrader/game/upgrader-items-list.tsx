@@ -91,27 +91,27 @@ const UpgraderItemsList = ({
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex w-full justify-between gap-3 max-md:flex-col">
-        <div className="flex h-11 w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
-          <SearchIcon className="size-[18px] text-light-4" />
+        <div className="flex w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
+          <SearchIcon className="size-4 text-light-4" />
           <Input
             type="text"
             placeholder={
               <Trans id="upgrade.search.items">Search items...</Trans>
             }
-            className="w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
+            className="h-fit w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
             variant="transparent"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex w-2/4 items-center gap-3">
           <Select
             value={filters.priceRange.toString() || "All"}
             onValueChange={(value) => {
               setFilters((prev) => ({ ...prev, priceRange: Number(value) }));
             }}
           >
-            <SelectTrigger className="h-11 rounded bg-dark-2 text-xs">
+            <SelectTrigger className="size-full rounded bg-dark-2 text-xs">
               <SelectValue
                 placeholder={<Trans id="price.range.all">All</Trans>}
               />
@@ -122,7 +122,7 @@ const UpgraderItemsList = ({
                   key={range.label}
                   value={index.toString()}
                   className="text-xs"
-                  icon={<Coin className="size-[14px]" />}
+                  icon={<Coin className="size-4" />}
                 >
                   {range.label}
                 </SelectItem>
@@ -135,7 +135,7 @@ const UpgraderItemsList = ({
               setFilters((prev) => ({ ...prev, sortOption: value }))
             }
           >
-            <SelectTrigger className="h-11 truncate rounded bg-dark-2 text-xs">
+            <SelectTrigger className="size-full truncate rounded bg-dark-2 text-xs">
               <SelectValue
                 placeholder={
                   <Trans id="price.sort.descending">Price Descending</Trans>

@@ -4,6 +4,7 @@ import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
 import MinesIcon from "@/icons/mines.svg";
 import RouletteIcon from "@/icons/spin.svg";
+import UpgraderIcon from "@/icons/upgrader.svg";
 import type { GameType } from "@/types/games";
 
 const games: GameType[] = [
@@ -24,6 +25,12 @@ const games: GameType[] = [
     labelDefault: "Cases",
     icon: CasesIcon,
     routes: ["/cases"],
+  },
+  {
+    name: msg`Upgrader`,
+    labelDefault: "Upgrader",
+    icon: UpgraderIcon,
+    routes: ["/upgrader"],
   },
   {
     name: msg`Mines`,

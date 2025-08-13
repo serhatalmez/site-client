@@ -53,7 +53,7 @@ const UpgraderRollChanger = ({
         className="rounded-lg"
         disabled={disabled}
       >
-        <Rounds className="size-[18px] text-light-3" />
+        <Rounds className="size-4 text-light-3" />
       </Button>
     </div>
   );

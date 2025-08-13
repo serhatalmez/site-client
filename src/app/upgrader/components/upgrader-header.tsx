@@ -24,7 +24,7 @@ export default function UpgraderHeader() {
         </Button>
 
         <div className="flex items-center gap-2.5">
-          <Upgrader className="size-[18px] text-light-2" />
+          <Upgrader className="size-4 text-light-2" />
           <p className="font-bold text-white">Upgrader</p>
         </div>
       </div>
