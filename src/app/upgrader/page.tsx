@@ -77,7 +77,7 @@ export default function Upgrader() {
     const chance = roundToPrecision(1 / multiplier, 4);
     const chanceWithHouseEdge = roundToPrecision(chance * (1 - 0.1), 4);
 
-    return chanceWithHouseEdge;
+    return chanceWithHouseEdge.toFixed(4);
   };
 
   const calculateWager = (price: number, desiredOdds: number) => {
@@ -256,8 +256,8 @@ export default function Upgrader() {
 
   return (
     <>
-      <div className="sm:main-padding relative z-10 flex size-full items-center justify-center px-2">
-        <div className="relative flex w-full max-w-[1000px] flex-col gap-4 xl:max-w-[1200px]">
+      <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
+        <div className="relative flex w-full flex-col gap-4">
           <UpgraderHeader />
           <div className="flex size-full items-center gap-6 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse xl:flex-row">
             <UpgraderInput
