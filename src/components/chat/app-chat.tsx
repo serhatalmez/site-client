@@ -17,7 +17,7 @@ import { Sidebar, SidebarContent, SidebarHeader } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
-import ChatInput from "./chat-input";
+import { ChatInput } from "./chat-input";
 
 export function AppChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -66,6 +66,11 @@ export function AppChat() {
 
   useSocket({
     event: "chat:new_message",
+    handler: handleNewMessage,
+  });
+
+  useSocket({
+    event: "chat:new_embedded",
     handler: handleNewMessage,
   });
 

@@ -13,7 +13,11 @@ const sendChatMessage = async ({
   room: EChatRoom;
   message: string;
 }) => {
-  return api.post<APIResponse<IChatMessage>>(`/chat`, { room, message });
+  return api.post<APIResponse<IChatMessage>>(`/chat`, {
+    type: "message",
+    room,
+    message,
+  });
 };
 
 export { getChatMessages, sendChatMessage };
