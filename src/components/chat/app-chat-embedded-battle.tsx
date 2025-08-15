@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useRouter } from "next/navigation";
 import React from "react";
 
@@ -29,7 +30,9 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
       >
         <div className="flex items-center gap-2">
           <Icon className={"size-3.5"} />
-          <span className="text-sm font-semibold text-light-2">Battle</span>
+          <span className="text-sm font-semibold text-light-2">
+            <Trans id="chat.embedded.battle">Battle</Trans>
+          </span>
         </div>
         <div className="flex items-center gap-2">
           <Icons.Coin className="size-4" />
