@@ -199,6 +199,7 @@ export default function Upgrader() {
   };
 
   const handleClearSkin = () => {
+    if (gameInfo.rolling) return; // Prevent clearing skin while rolling
     setSelectedSkin(null);
     setSkinValue(null);
     setOdds(0);
