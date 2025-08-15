@@ -54,7 +54,13 @@ const BetInput = ({
 
   useEffect(() => {
     if (useBlur) {
-      setTempValue(betAmount);
+      if (betAmount < minAmount) {
+        setTempValue(minAmount);
+      } else if (betAmount > maxAmount) {
+        setTempValue(maxAmount);
+      } else {
+        setTempValue(betAmount);
+      }
     }
   }, [betAmount, useBlur]);
 

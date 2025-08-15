@@ -20,7 +20,8 @@ const UpgraderRollChanger = ({
   const [tempOdds, setTempOdds] = useState(odds);
 
   useEffect(() => {
-    setTempOdds(odds);
+    const rounded = Math.round(odds * 10000) / 100;
+    setTempOdds(rounded);
   }, [odds]);
 
   return (
@@ -32,12 +33,14 @@ const UpgraderRollChanger = ({
         <div className="relative w-[72px]">
           <Input
             type="number"
-            value={tempOdds * 100}
-            onChange={(e) => setTempOdds(Number(e.target.value) / 100)}
+            value={tempOdds}
+            onChange={(e) => {
+              setTempOdds(Number(e.target.value));
+            }}
             variant={"transparent"}
             // only use setOdds when pressed enter
             onBlur={() => {
-              setOdds(tempOdds);
+              setOdds(tempOdds / 100);
             }}
             className="w-full px-2 text-sm font-semibold text-light-3"
           />
