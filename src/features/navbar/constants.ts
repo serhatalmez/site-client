@@ -5,7 +5,6 @@ import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
 import MinesIcon from "@/icons/mines.svg";
 import RouletteIcon from "@/icons/spin.svg";
-import UpgraderIcon from "@/icons/upgrader.svg";
 
 interface NavbarItem {
   title: MessageDescriptor;
@@ -42,12 +41,12 @@ const Game_Items: NavbarItem[] = [
     url: "/battles",
     icon: BattlesIcon,
   },
-  {
-    title: msg`Upgrader`,
-    url: "/upgrader",
-    icon: UpgraderIcon,
-    isGambling: true,
-  },
+  // {
+  //   title: msg`Upgrader`,
+  //   url: "/upgrader",
+  //   icon: UpgraderIcon,
+  //   isGambling: true,
+  // },
   {
     title: msg`Mines`,
     url: "/mines",

@@ -74,11 +74,11 @@ const gameLinks = [
     imagePath: "/assets/house_games/battles.webp",
     path: "/battles",
   },
-  {
-    name: "Upgrader",
-    imagePath: "/assets/house_games/upgrader.webp",
-    path: "/upgrader",
-  },
+  // {
+  //   name: "Upgrader",
+  //   imagePath: "/assets/house_games/upgrader.webp",
+  //   path: "/upgrader",
+  // },
   {
     name: "Mines",
     imagePath: "/assets/house_games/mines.webp",
