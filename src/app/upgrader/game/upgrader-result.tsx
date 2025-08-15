@@ -13,6 +13,7 @@ const UpgraderResult = ({
   type,
   skinValue,
   selectedSkin,
+  clearSkin,
 }: UpgraderResultComponentProps) => {
   const styles = resultCircleStyles(type || "selected");
   const middleCircleBackground = styles.middleCircleBackground;
@@ -28,8 +29,9 @@ const UpgraderResult = ({
     colorSet?.background || GRADE_TO_COLORS.unknown.background;
   return (
     <div
-      className="h-[309px] min-h-[309px] w-[318px] min-w-[318px] rounded-2xl p-px pt-[0.5px]"
+      className="h-[309px] min-h-[309px] w-[318px] min-w-[318px] cursor-pointer rounded-2xl p-px pt-[0.5px]"
       style={{ background: mainBackground }}
+      onClick={clearSkin}
     >
       <div
         className="relative flex size-full items-center justify-center rounded-2xl"
@@ -57,7 +59,7 @@ const UpgraderResult = ({
         </div>
         <div
           className={twMerge(
-            "flex size-[207px] items-center justify-center rounded-full",
+            "flex size-[207px] items-center justify-center rounded-full ",
             !selectedSkin && "border border-solid border-dark-1",
           )}
         >

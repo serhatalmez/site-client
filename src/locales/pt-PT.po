@@ -38,6 +38,10 @@ msgstr "Roleta"
 msgid "High Risk"
 msgstr "Alto Risco"
 
+#: src/components/chat/chat-input-battle-badge.tsx
+msgid "Battle not found"
+msgstr "Batalha não encontrada"
+
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deactivated At"
 msgstr "Desativado em"
@@ -178,6 +182,10 @@ msgstr "Tempo"
 #: src/app/faq/constants/questions.ts
 msgid "How to contact support?"
 msgstr "Como entrar em contato com o suporte?"
+
+#: src/components/chat/chat-input-battle-badge.tsx
+msgid "Battle Share"
+msgstr "Partilhar Batalha"
 
 #: src/app/faq/constants/questions.ts
 msgid ""
@@ -1021,6 +1029,11 @@ msgstr "Depósito"
 #: src/components/modals/cashier.tsx
 msgid "cashier.tittle.3"
 msgstr "Sacar"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-chat-embedded-battle.tsx
+msgid "chat.embedded.battle"
+msgstr "Batalha"
 
 #. js-lingui-explicit-id
 #: src/components/chat/chat-input.tsx

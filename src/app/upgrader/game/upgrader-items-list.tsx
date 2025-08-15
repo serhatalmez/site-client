@@ -91,27 +91,27 @@ const UpgraderItemsList = ({
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex w-full justify-between gap-3 max-md:flex-col">
-        <div className="flex h-11 w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
-          <SearchIcon className="size-[18px] text-light-4" />
+        <div className="flex w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
+          <SearchIcon className="size-4 text-light-4" />
           <Input
             type="text"
             placeholder={
               <Trans id="upgrade.search.items">Search items...</Trans>
             }
-            className="w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
+            className="h-fit w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
             variant="transparent"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex w-2/4 items-center gap-3 max-md:w-full">
           <Select
             value={filters.priceRange.toString() || "All"}
             onValueChange={(value) => {
               setFilters((prev) => ({ ...prev, priceRange: Number(value) }));
             }}
           >
-            <SelectTrigger className="h-11 rounded bg-dark-2 text-xs">
+            <SelectTrigger className="size-full rounded bg-dark-2 text-xs max-md:h-10 max-md:w-full">
               <SelectValue
                 placeholder={<Trans id="price.range.all">All</Trans>}
               />
@@ -122,7 +122,7 @@ const UpgraderItemsList = ({
                   key={range.label}
                   value={index.toString()}
                   className="text-xs"
-                  icon={<Coin className="size-[14px]" />}
+                  icon={<Coin className="size-4" />}
                 >
                   {range.label}
                 </SelectItem>
@@ -135,7 +135,7 @@ const UpgraderItemsList = ({
               setFilters((prev) => ({ ...prev, sortOption: value }))
             }
           >
-            <SelectTrigger className="h-11 truncate rounded bg-dark-2 text-xs">
+            <SelectTrigger className="size-full truncate rounded bg-dark-2 text-xs max-md:h-10 max-md:w-full">
               <SelectValue
                 placeholder={
                   <Trans id="price.sort.descending">Price Descending</Trans>
@@ -157,7 +157,7 @@ const UpgraderItemsList = ({
           </Select>
         </div>
       </div>
-      <div className="relative mt-0 grid h-fit w-full grid-cols-2 justify-between gap-3 overflow-hidden md:grid-cols-4 lg:grid-cols-7">
+      <div className="hide-scrollbar relative mt-0 grid h-[calc(238px*3)] w-full grid-cols-2 justify-between gap-3 overflow-scroll md:grid-cols-4 lg:grid-cols-7">
         {displayData.length === 0 ? (
           <div className="col-span-7 flex items-center justify-center pt-12 text-light-3">
             No items found

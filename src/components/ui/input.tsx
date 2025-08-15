@@ -105,7 +105,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               {...props}
             />
             {placeholder && (
-              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-light-5 transition-opacity peer-focus:opacity-0 peer-[&:not(:placeholder-shown)]:opacity-0">
+              <span className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-sm font-medium text-light-4 transition-opacity peer-focus:opacity-0 peer-[&:not(:placeholder-shown)]:opacity-0">
                 {placeholder}
               </span>
             )}

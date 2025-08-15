@@ -35,7 +35,7 @@ export default function Upgrader() {
   const [skinValue, setSkinValue] = useState<number | null>(null);
   const [resultType, setResultType] = useState<UpgraderResultType>("empty");
   const [initialData, setInitialData] = useState<UpgraderSkinInterface[]>([]);
-  const [odds, setOdds] = useState(25.5);
+  const [odds, setOdds] = useState(0);
   const [gameInfo, setGameInfo] = useState<UpgraderGameInfo>({
     rolling: false,
     finished: false,
@@ -43,6 +43,7 @@ export default function Upgrader() {
     fastAnimation: false,
   });
   const [disabled, setDisabled] = useState(false);
+  const [inputDisabled, setInputDisabled] = useState(false);
   const [fastMode, setFastMode] = useState(false);
   const [minBet, setMinBet] = useState(0.01);
   const [maxBet, setMaxBet] = useState(1000);
@@ -62,79 +63,7 @@ export default function Upgrader() {
     fetchData();
   }, []);
 
-  const calculatePlayAmountFromOdds = (
-    skinValue: number,
-    desiredOddsPercent: number,
-  ) => {
-    if (!skinValue || skinValue <= 0 || desiredOddsPercent <= 0) return 0;
-
-    const chance = roundToPrecision(desiredOddsPercent / (1 - 0.1), 4); // Reverse the 10% house edge
-    const multiplier = roundToPrecision(1 / chance, 4);
-    const playAmount = roundToPrecision(skinValue / multiplier, 4);
-
-    return playAmount;
-  };
-
-  const calculateOddsFromPlayAmount = (skinValue: number | null) => {
-    if (!skinValue || skinValue <= 0) return 0; //
-
-    const multiplier = roundToPrecision(skinValue / playAmount, 4);
-    const chance = roundToPrecision(1 / multiplier, 4);
-    const chanceWithHouseEdge = roundToPrecision(chance * (1 - 0.1) * 100, 4); // 10% house edge
-
-    return chanceWithHouseEdge;
-  };
-
-  const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
-    if (!skin || value <= 0) {
-      setSelectedSkin(null);
-      setSkinValue(null);
-      setOdds(0);
-      setResultType("empty");
-      return;
-    }
-    if (selectedSkin?.id === skin.id && skinValue === value) {
-      // If the same skin is selected, reset the selection
-      setSelectedSkin(null);
-      setSkinValue(null);
-      setOdds(0);
-      setResultType("empty");
-      return;
-    }
-    setSelectedSkin(skin);
-    setSkinValue(value);
-    setPlayAmount(
-      roundToPrecision(calculatePlayAmountFromOdds(value, 0.01), 4),
-    );
-    setResultType("selected");
-    setDisabled(false);
-  };
-
-  const handleMultiplierChange = async (multiplier: number) => {
-    if (multiplier <= 0) return;
-    if (multiplier > 100) {
-      multiplier = 100; // Cap the multiplier at 100
-    }
-    setPlayMultiplier(multiplier);
-    const newPlayAmount = parseFloat(
-      (skinValue ? (skinValue * 1.1) / multiplier : 0).toFixed(2),
-    );
-
-    // it cant be less than serverInfo.minBet.UPGRADER and more than serverInfo.maxBet.UPGRADER
-
-    const minBet = serverInfo?.minBet.UPGRADER || 0.01;
-    const maxBet = serverInfo?.maxBet.UPGRADER || 1000;
-
-    if (newPlayAmount < minBet) {
-      setPlayAmount(minBet);
-    } else if (newPlayAmount > maxBet) {
-      setPlayAmount(maxBet);
-    } else {
-      setPlayAmount(newPlayAmount);
-    }
-  };
-
-  const roundToPrecision = (num: number | string, precision = 2) => {
+  const roundToPrecision = (num: number, precision: number) => {
     if (typeof num === "string") {
       num = parseFloat(num);
     }
@@ -143,12 +72,46 @@ export default function Upgrader() {
     return Math.floor(num * factor) / factor;
   };
 
+  const calculateOdds = (price: number, wager: number) => {
+    const multiplier = roundToPrecision(price / wager, 4);
+    const chance = roundToPrecision(1 / multiplier, 4);
+    const chanceWithHouseEdge = roundToPrecision(chance * (1 - 0.1), 4);
+
+    return chanceWithHouseEdge;
+  };
+
+  const calculateWager = (price: number, desiredOdds: number) => {
+    const chance = roundToPrecision(desiredOdds / 0.9, 4);
+    const multiplier = roundToPrecision(1 / chance, 4);
+    const wager = roundToPrecision(price / multiplier, 2);
+
+    const maxAdjustment = Math.max(price * 0.01, 1);
+    const stepSize = Math.max(price * 0.0001, 0.001);
+
+    for (
+      let adjustment = 0;
+      adjustment <= maxAdjustment;
+      adjustment += stepSize
+    ) {
+      const testWager = roundToPrecision(wager + adjustment, 2);
+      const testOdds = calculateOdds(price, testWager);
+
+      if (testOdds >= desiredOdds) {
+        return testWager;
+      }
+    }
+
+    return roundToPrecision(wager, 2);
+  };
+
   useEffect(() => {
     if (gameInfo.rolling) {
       setDisabled(true);
+      setInputDisabled(true);
     }
     if (gameInfo.finished) {
       setDisabled(false);
+      setInputDisabled(false);
     }
 
     if (!selectedSkin) {
@@ -161,13 +124,24 @@ export default function Upgrader() {
 
   useEffect(() => {
     if (skinValue) {
-      setOdds(calculateOddsFromPlayAmount(skinValue));
+      setOdds(calculateOdds(skinValue, playAmount));
       setPlayMultiplier(
         skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
       );
       setResultType("selected");
+    } else {
+      setOdds(0);
     }
   }, [playAmount, skinValue]);
+
+  const handleSetOdds = (newOdds: number) => {
+    if (newOdds < 0 || newOdds > 100) return; // Validate odds
+    let newAmount = calculateWager(skinValue || 0, newOdds);
+
+    newAmount = Math.min(newAmount, maxBet);
+    newAmount = Math.max(newAmount, minBet);
+    setPlayAmount(newAmount);
+  };
 
   const handleResults = (
     betResult: UpgraderBetResponseInterface | null,
@@ -203,6 +177,43 @@ export default function Upgrader() {
     );
   };
 
+  const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
+    if (gameInfo.rolling) return; // Prevent selecting skin while rolling
+    if (!skin || value <= 0) {
+      setSelectedSkin(null);
+      setSkinValue(null);
+      setOdds(0);
+      setResultType("empty");
+      return;
+    }
+    if (selectedSkin?.id === skin.id && skinValue === value) {
+      // If the same skin is selected, reset the selection
+      handleClearSkin();
+      return;
+    }
+    setSelectedSkin(skin);
+    setSkinValue(value);
+    setPlayAmount(calculateWager(value, 0.01));
+    setResultType("selected");
+    setDisabled(false);
+  };
+
+  const handleClearSkin = () => {
+    if (gameInfo.rolling) return; // Prevent clearing skin while rolling
+    setSelectedSkin(null);
+    setSkinValue(null);
+    setOdds(0);
+    setResultType("empty");
+  };
+
+  const resetUpgraderWheel = () => {
+    if (selectedSkin) {
+      setResultType("selected");
+    } else {
+      setResultType("empty");
+    }
+  };
+
   const handlePlay = async () => {
     if (!selectedSkin || skinValue === null || playAmount <= 0) return;
     setResultType("selected");
@@ -214,6 +225,7 @@ export default function Upgrader() {
       fastAnimation: isFastAnim,
     };
     setDisabled(true);
+    setInputDisabled(true);
 
     try {
       const response = await placeUpgraderBet(bet);
@@ -221,9 +233,11 @@ export default function Upgrader() {
         handleResults(response.data, isFastAnim);
       } else {
         setDisabled(false);
+        setInputDisabled(false);
       }
     } catch {
       setDisabled(false);
+      setInputDisabled(false);
     }
 
     // DEBUG: Simulate a bet result for testing purposes
@@ -244,28 +258,19 @@ export default function Upgrader() {
 
   useEffect(() => {
     if (skinValue) {
-      const newMinBet = calculatePlayAmountFromOdds(skinValue || 0, 0.01);
-      const newMaxBet = calculatePlayAmountFromOdds(skinValue || 0, 0.8);
-      setMinBet(newMinBet);
-      setMaxBet(newMaxBet);
+      const newMinBet = calculateWager(skinValue || 0, 0.01);
+      const newMaxBet = calculateWager(skinValue || 0, 0.8);
+      setMinBet(Math.max(newMinBet, serverInfo?.minBet.UPGRADER || 0.1));
+      setMaxBet(Math.min(newMaxBet, serverInfo?.maxBet.UPGRADER || 5000));
     }
   }, [skinValue, odds]);
 
-  const handleSetOdds = (newOdds: number) => {
-    if (newOdds < 0 || newOdds > 100) return; // Validate odds
-    let newAmount = calculatePlayAmountFromOdds(skinValue || 0, newOdds / 100);
-
-    newAmount = Math.min(newAmount, maxBet);
-    newAmount = Math.max(newAmount, minBet);
-    setPlayAmount(newAmount);
-  };
-
   return (
     <>
-      <div className="sm:main-padding relative z-10 flex size-full items-center justify-center px-2">
-        <div className="relative flex w-full max-w-[1000px] flex-col gap-4 xl:max-w-[1200px]">
-          <UpgraderHeader fastMode={fastMode} setFastMode={setFastMode} />
-          <div className="flex size-full items-center gap-6 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse lg:flex-row">
+      <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
+        <div className="relative flex w-full flex-col gap-4">
+          <UpgraderHeader />
+          <div className="flex size-full items-center gap-6 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse xl:flex-row">
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}
@@ -273,13 +278,15 @@ export default function Upgrader() {
               maxBet={maxBet}
               disabled={disabled}
               multiplier={playMultiplier}
-              setMultiplier={handleMultiplierChange}
               rollType={rollType}
               setRollType={setRollType}
               odds={odds}
               skinValue={skinValue}
               handlePlay={handlePlay}
               setOdds={handleSetOdds}
+              fastMode={fastMode}
+              inputDisabled={inputDisabled}
+              setFastMode={setFastMode}
             />
             <div className="flex items-center gap-6 max-md:flex-col-reverse max-md:gap-2">
               <UpgraderWheel
@@ -288,11 +295,13 @@ export default function Upgrader() {
                 gameInfo={gameInfo}
                 resultType={resultType}
                 skinValue={skinValue}
+                resetUpgraderWheel={resetUpgraderWheel}
               />
               <UpgraderResult
                 type={resultType}
                 selectedSkin={selectedSkin}
                 skinValue={skinValue}
+                clearSkin={handleClearSkin}
               />
             </div>
           </div>
