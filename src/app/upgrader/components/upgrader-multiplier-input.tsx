@@ -36,7 +36,7 @@ const UpgradeMultiplierInput = ({
               variant="ghost"
               disabled={disabled}
               onClick={() => {
-                setOdds(amount);
+                setOdds(amount / 100);
               }}
             >
               <span>{amount}%</span>

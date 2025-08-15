@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -23,20 +23,89 @@ const UpgraderWheel = ({
   gameInfo,
   resultType,
   skinValue,
+  resetUpgraderWheel,
 }: {
   odds: number;
   rollType: RollType;
   gameInfo: UpgraderGameInfo;
   resultType: UpgraderResultType;
   skinValue?: number | null;
+  resetUpgraderWheel: () => void;
 }) => {
   const [oddsShown, setOddsShown] = useState(0);
+  const [currentRotation, setCurrentRotation] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [lastAngle, setLastAngle] = useState(0);
   const wheelRef = useRef<HTMLDivElement>(null);
   const isRolling = gameInfo.rolling;
   const isWinning = gameInfo.winningGame;
   const spinDuration = gameInfo.fastAnimation
     ? FAST_SPIN_DURATION
     : SPIN_DURATION;
+
+  const getAngleFromCenter = useCallback((clientX: number, clientY: number) => {
+    const rect = wheelRef.current?.getBoundingClientRect();
+    if (!rect) return 0;
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const deltaX = clientX - centerX;
+    const deltaY = clientY - centerY;
+
+    return Math.atan2(deltaY, deltaX) * (180 / Math.PI);
+  }, []);
+
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent) => {
+      if (isRolling) return;
+
+      e.preventDefault();
+      setIsDragging(true);
+      setLastAngle(getAngleFromCenter(e.clientX, e.clientY));
+
+      if (wheelRef.current) {
+        wheelRef.current.setPointerCapture(e.pointerId);
+      }
+    },
+    [isRolling, getAngleFromCenter],
+  );
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent) => {
+      if (!isDragging || isRolling) return;
+      if (resultType !== "selected") {
+        setCurrentRotation(0);
+        resetUpgraderWheel();
+      }
+      e.preventDefault();
+      const newAngle = getAngleFromCenter(e.clientX, e.clientY);
+      const deltaAngle = newAngle - lastAngle;
+      const newRotation = currentRotation + deltaAngle;
+
+      setCurrentRotation(newRotation);
+      setLastAngle(newAngle);
+
+      if (wheelRef.current) {
+        wheelRef.current.style.transition = "none";
+        wheelRef.current.style.transform = `rotate(${newRotation}deg)`;
+      }
+    },
+    [isDragging, isRolling, lastAngle, currentRotation, getAngleFromCenter],
+  );
+
+  const handlePointerUp = useCallback(
+    (e: React.PointerEvent) => {
+      if (!isDragging) return;
+
+      setIsDragging(false);
+
+      if (wheelRef.current) {
+        wheelRef.current.releasePointerCapture(e.pointerId);
+      }
+    },
+    [isDragging],
+  );
 
   useEffect(() => {
     setOddsShown(odds * 100);
@@ -54,7 +123,7 @@ const UpgraderWheel = ({
       if (isRolling) {
         let angle = 0;
         wheel.style.transition = "none";
-        wheel.style.transform = "rotate(0deg)";
+        wheel.style.transform = `rotate(${currentRotation}deg)`;
         const maxWinningAngleForOver = 360 * (oddsShown / 100); // Calculate the winning angle based on odds
         if (rollType === "OVER") {
           if (isWinning) {
@@ -78,7 +147,14 @@ const UpgraderWheel = ({
         }, 50);
       }
     }
-  }, [isRolling, isWinning, oddsShown, rollType, spinDuration]);
+  }, [
+    isRolling,
+    isWinning,
+    oddsShown,
+    rollType,
+    spinDuration,
+    currentRotation,
+  ]);
 
   useEffect(() => {
     if (wheelRef.current) {
@@ -92,9 +168,6 @@ const UpgraderWheel = ({
   return (
     <div className="relative z-40 flex size-[309px] min-h-[309px] min-w-[309px] items-center justify-center rounded-full max-md:-mt-6">
       <Image
-        // This image is the background for the upgrader wheel
-        // There is no fucking way to both add a inner box shadow and a inner border in each elements for the outer wheel without using a monkey code
-        // So we are using a background image instead
         src="/assets/upgrader/upgrader_wheel.png"
         alt="Upgrader Wheel"
         className="pointer-events-none absolute size-full rounded-full object-cover"
@@ -141,8 +214,22 @@ const UpgraderWheel = ({
       </div>
       <div className="absolute left-1/2 top-0 z-50 h-20 w-0.5 -translate-x-1/2 bg-white" />
       <div
-        className="absolute inset-0 flex items-center justify-center"
+        className={`absolute inset-0 flex items-center justify-center ${
+          isRolling
+            ? "cursor-not-allowed"
+            : isDragging
+              ? "cursor-grabbing"
+              : "cursor-grab"
+        }`}
         ref={wheelRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        style={{
+          touchAction: "none", // Prevent scrolling on touch devices
+          userSelect: "none", // Prevent text selection
+        }}
       >
         <div className="absolute rounded-full">
           <svg

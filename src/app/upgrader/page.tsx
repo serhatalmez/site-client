@@ -35,7 +35,7 @@ export default function Upgrader() {
   const [skinValue, setSkinValue] = useState<number | null>(null);
   const [resultType, setResultType] = useState<UpgraderResultType>("empty");
   const [initialData, setInitialData] = useState<UpgraderSkinInterface[]>([]);
-  const [odds, setOdds] = useState(25.5);
+  const [odds, setOdds] = useState(0);
   const [gameInfo, setGameInfo] = useState<UpgraderGameInfo>({
     rolling: false,
     finished: false,
@@ -129,6 +129,8 @@ export default function Upgrader() {
         skinValue ? parseFloat((skinValue / playAmount).toFixed(2)) : 1,
       );
       setResultType("selected");
+    } else {
+      setOdds(0);
     }
   }, [playAmount, skinValue]);
 
@@ -201,6 +203,14 @@ export default function Upgrader() {
     setSkinValue(null);
     setOdds(0);
     setResultType("empty");
+  };
+
+  const resetUpgraderWheel = () => {
+    if (selectedSkin) {
+      setResultType("selected");
+    } else {
+      setResultType("empty");
+    }
   };
 
   const handlePlay = async () => {
@@ -284,6 +294,7 @@ export default function Upgrader() {
                 gameInfo={gameInfo}
                 resultType={resultType}
                 skinValue={skinValue}
+                resetUpgraderWheel={resetUpgraderWheel}
               />
               <UpgraderResult
                 type={resultType}
