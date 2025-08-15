@@ -38,6 +38,10 @@ msgstr "Spin"
 msgid "High Risk"
 msgstr "High Risk"
 
+#: src/components/chat/chat-input-battle-badge.tsx
+msgid "Battle not found"
+msgstr "Battle not found"
+
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deactivated At"
 msgstr "Deactivated At"
@@ -188,6 +192,10 @@ msgstr "Time"
 #: src/app/faq/constants/questions.ts
 msgid "How to contact support?"
 msgstr "How to contact support?"
+
+#: src/components/chat/chat-input-battle-badge.tsx
+msgid "Battle Share"
+msgstr "Battle Share"
 
 #: src/app/faq/constants/questions.ts
 msgid ""
@@ -1036,6 +1044,11 @@ msgstr "Deposit"
 #: src/components/modals/cashier.tsx
 msgid "cashier.tittle.3"
 msgstr "Withdraw"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-chat-embedded-battle.tsx
+msgid "chat.embedded.battle"
+msgstr "Battle"
 
 #. js-lingui-explicit-id
 #: src/components/chat/chat-input.tsx

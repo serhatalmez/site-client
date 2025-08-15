@@ -1,3 +1,7 @@
+import type {
+  EBattleMode,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
 import type { IMinUser } from "@/features/user/types";
 
 enum EChatRoom {
@@ -14,23 +18,25 @@ enum EMessageType {
   BIG_WIN = "BIG_WIN",
 }
 
-type IChatMessage = {
+type IChatMessageBase = {
   id: string;
   type: EMessageType;
   room: EChatRoom;
   createdAt: string;
   user?: IMinUser;
-} & (
-  | {
+};
+
+type IChatMessage =
+  | (IChatMessageBase & {
       type: EMessageType.USER;
       user: IMinUser;
-      message: string;
-    }
-  | {
+      message?: string;
+      additionalData?: MessageAdditionalData;
+    })
+  | (IChatMessageBase & {
       type: EMessageType.SYSTEM | EMessageType.RAIN | EMessageType.BIG_WIN;
       additionalData: MessageAdditionalData;
-    }
-);
+    });
 
 type GameType = "ROULETTE" | "CASE_BATTLES" | "PLINKO" | "CASES";
 
@@ -51,6 +57,15 @@ type MessageAdditionalData =
         }
     ))
   | {
+      type: "EMBEDDED_BATTLE";
+      battleData: {
+        battleID: string;
+        userMode: EBattlePlayerMode;
+        gameMode: EBattleMode;
+        joinCost: number;
+      };
+    }
+  | {
       type: "BIG_WIN";
       game: {
         id?: number | string;
@@ -61,6 +76,23 @@ type MessageAdditionalData =
       prize: number;
     };
 
+type EmbeddedBattleSummary = {
+  userMode: EBattlePlayerMode;
+  gameMode: EBattleMode;
+  joinCost: number;
+};
+
+interface ChatEmbeddedBattleProps {
+  url: string;
+  summary: EmbeddedBattleSummary;
+  message: string | undefined;
+}
+
 export { EChatRoom, EMessageType };
 
-export type { GameType, IChatMessage, MessageAdditionalData };
+export type {
+  ChatEmbeddedBattleProps,
+  GameType,
+  IChatMessage,
+  MessageAdditionalData,
+};
