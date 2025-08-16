@@ -1,7 +1,7 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,8 @@ interface BetInputProps {
   buttonPressSound?: boolean;
   disabled?: boolean;
   useBlur?: boolean;
+  tempValue?: number;
+  setTempValue?: (value: number) => void;
 }
 
 const BetInput = ({
@@ -39,9 +41,10 @@ const BetInput = ({
   buttonPressSound = false,
   disabled = false,
   useBlur = false,
+  tempValue = 0,
+  setTempValue = () => {},
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
-  const [tempValue, setTempValue] = useState<number>(0);
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -51,18 +54,6 @@ const BetInput = ({
   const balance = me?.wallet.balance || 0.0;
 
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (useBlur) {
-      if (betAmount < minAmount) {
-        setTempValue(minAmount);
-      } else if (betAmount > maxAmount) {
-        setTempValue(maxAmount);
-      } else {
-        setTempValue(betAmount);
-      }
-    }
-  }, [betAmount, useBlur]);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;

@@ -47,6 +47,7 @@ export default function Upgrader() {
   const [fastMode, setFastMode] = useState(false);
   const [minBet, setMinBet] = useState(0.01);
   const [maxBet, setMaxBet] = useState(1000);
+  const [tempValue, setTempValue] = useState(0);
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
@@ -117,6 +118,7 @@ export default function Upgrader() {
     if (!selectedSkin) {
       setSkinValue(null);
       setOdds(0);
+      setPlayAmount(0);
       setDisabled(true);
       return;
     }
@@ -260,10 +262,14 @@ export default function Upgrader() {
     if (skinValue) {
       const newMinBet = calculateWager(skinValue || 0, 0.01);
       const newMaxBet = calculateWager(skinValue || 0, 0.8);
-      setMinBet(Math.max(newMinBet, serverInfo?.minBet.UPGRADER || 0.1));
+      setMinBet(Math.max(newMinBet, serverInfo?.minBet.UPGRADER || 0.01));
       setMaxBet(Math.min(newMaxBet, serverInfo?.maxBet.UPGRADER || 5000));
     }
   }, [skinValue, odds]);
+
+  useEffect(() => {
+    setTempValue(playAmount);
+  }, [playAmount]);
 
   return (
     <>
@@ -287,6 +293,8 @@ export default function Upgrader() {
               fastMode={fastMode}
               inputDisabled={inputDisabled}
               setFastMode={setFastMode}
+              tempValue={tempValue}
+              setTempValue={setTempValue}
             />
             <div className="flex items-center gap-6 max-md:flex-col-reverse max-md:gap-2">
               <UpgraderWheel

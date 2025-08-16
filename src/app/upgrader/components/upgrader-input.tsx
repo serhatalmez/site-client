@@ -23,6 +23,8 @@ const UpgraderInput = ({
   fastMode,
   setFastMode,
   inputDisabled,
+  tempValue,
+  setTempValue,
 }: UpgraderInputProps) => {
   return (
     <div className="z-50 flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
@@ -40,6 +42,8 @@ const UpgraderInput = ({
           inputClassName="w-full bg-dark-1 flex items-center justify-center rounded-lg"
           disabled={inputDisabled}
           useBlur={true}
+          tempValue={tempValue}
+          setTempValue={setTempValue}
         />
       </div>
       <div className="flex flex-col gap-2.5">
