@@ -43,15 +43,15 @@ const Game_Items: NavbarItem[] = [
     icon: BattlesIcon,
   },
   {
-    title: msg`Upgrader`,
-    url: "/upgrader",
-    icon: UpgraderIcon,
-    isGambling: true,
-  },
-  {
     title: msg`Mines`,
     url: "/mines",
     icon: MinesIcon,
+    isGambling: true,
+  },
+  {
+    title: msg`Upgrader`,
+    url: "/upgrader",
+    icon: UpgraderIcon,
     isGambling: true,
   },
 ];

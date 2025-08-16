@@ -38,13 +38,6 @@ const games: GameType[] = [
     icon: MinesIcon,
     routes: ["/mines"],
   },
-  // {
-  //   name: "Upgrader",
-  //   labelId: "games.upgrader",
-  //   labelDefault: "Upgrader",
-  //   icon: UpgraderIcon,
-  //   routes: ["/upgrader"],
-  // },
 ];
 
 export { games };
