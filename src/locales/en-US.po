@@ -38,6 +38,10 @@ msgstr "Spin"
 msgid "High Risk"
 msgstr "High Risk"
 
+#: src/app/upgrader/game/upgrader-items-list.tsx
+msgid "Price Ascending"
+msgstr "Price Ascending"
+
 #: src/components/chat/chat-input-battle-badge.tsx
 msgid "Battle not found"
 msgstr "Battle not found"
@@ -106,6 +110,11 @@ msgstr "Case"
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Activated At"
 msgstr "Activated At"
+
+#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/upgrader/game/upgrader-items-list.tsx
+msgid "Price Descending"
+msgstr "Price Descending"
 
 #: src/components/navbar/navbar.tsx
 msgid "Affiliates"
@@ -205,6 +214,7 @@ msgstr ""
 "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
 "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
 
+#: src/app/upgrader/game/upgrader-items-list.tsx
 #: src/app/cases/components/cases-client.tsx
 #: src/app/cases/components/case-header.tsx
 msgid "All"
@@ -830,6 +840,11 @@ msgstr "Waiting for EOS Block"
 msgid "bet.input.clear"
 msgstr "CLEAR"
 
+#: src/features/navbar/constants.ts
+#: src/constants/games.ts
+msgid "Upgrader"
+msgstr "Upgrader"
+
 #. js-lingui-explicit-id
 #: src/app/skinsback/components/cart.tsx
 msgid "cart.clear"
@@ -1372,6 +1387,10 @@ msgstr "Rewards"
 msgid "footer.links.tos"
 msgstr "TOS"
 
+#: src/app/upgrader/components/upgrader-roll-changer.tsx
+#~ msgid "UNDER"
+#~ msgstr "UNDER"
+
 #. js-lingui-explicit-id
 #: src/app/profile/components/bets.tsx
 msgid "games.all"
@@ -1862,8 +1881,8 @@ msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
-msgid "price.sort.descending"
-msgstr "Price Descending"
+#~ msgid "price.sort.descending"
+#~ msgstr "Price Descending"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
@@ -2747,8 +2766,48 @@ msgstr "Status"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
+msgid "upgrade.noItemsFound"
+msgstr "No items found"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/game/upgrader-items-list.tsx
 msgid "upgrade.search.items"
 msgstr "Search items..."
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.multiplier"
+msgstr "Multiplier"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.play"
+msgstr "Upgrade"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.playAmount"
+msgstr "Play Amount"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-roll-changer.tsx
+msgid "upgrader.roll.over"
+msgstr "OVER"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-roll-changer.tsx
+msgid "upgrader.roll.under"
+msgstr "UNDER"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-header.tsx
+msgid "upgrader.title"
+msgstr "Upgrader"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.toggleFastMode"
+msgstr "Toggle Fast Mode"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx

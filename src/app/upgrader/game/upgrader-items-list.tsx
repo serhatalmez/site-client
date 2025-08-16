@@ -11,7 +11,7 @@ import HighestPrice from "@/icons/highest_price.svg";
 import LowestPrice from "@/icons/lowest_price.svg";
 
 const PRICE_RANGES = [
-  { label: "All", min: null, max: null },
+  { label: msg`All`, min: null, max: null },
   { label: "500.00+", min: 500, max: null },
   { label: "250.00 - 500.00", min: 250, max: 500 },
   { label: "100.00 - 250.00", min: 100, max: 250 },
@@ -23,15 +23,19 @@ const PRICE_RANGES = [
 
 const SORT_OPTIONS = [
   {
-    label: "Price Ascending",
+    value: "asc",
+    label: msg`Price Ascending`,
     icon: <LowestPrice className="size-[14px] text-yellow-2" />,
   },
   {
-    label: "Price Descending",
+    value: "desc",
+    label: msg`Price Descending`,
     icon: <HighestPrice className="size-[14px] text-yellow-2" />,
   },
 ] as const;
 
+import { i18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 
@@ -51,14 +55,14 @@ const UpgraderItemsList = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState({
     priceRange: 0,
-    sortOption: "Price Descending",
+    sortOption: "desc" as "asc" | "desc",
   });
 
   useEffect(() => {
     setSearchQuery("");
     setFilters({
       priceRange: 0,
-      sortOption: "Price Descending",
+      sortOption: "desc",
     });
   }, [initialData]);
 
@@ -73,9 +77,9 @@ const UpgraderItemsList = ({
   };
 
   const sortData = (data: UpgraderSkinInterface[]) => {
-    if (filters.sortOption === "Price Ascending") {
+    if (filters.sortOption === "asc") {
       return data.sort((a, b) => a.price - b.price);
-    } else if (filters.sortOption === "Price Descending") {
+    } else if (filters.sortOption === "desc") {
       return data.sort((a, b) => b.price - a.price);
     }
     return data;
@@ -119,38 +123,39 @@ const UpgraderItemsList = ({
             <SelectContent>
               {PRICE_RANGES.map((range, index) => (
                 <SelectItem
-                  key={range.label}
+                  key={index}
                   value={index.toString()}
                   className="text-xs"
                   icon={<Coin className="size-4" />}
                 >
-                  {range.label}
+                  {typeof range.label === "string"
+                    ? range.label
+                    : i18n._(range.label)}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Select
-            defaultValue="Price Descending"
+            value={filters.sortOption}
             onValueChange={(value) =>
-              setFilters((prev) => ({ ...prev, sortOption: value }))
+              setFilters((prev) => ({
+                ...prev,
+                sortOption: value as "asc" | "desc",
+              }))
             }
           >
             <SelectTrigger className="size-full truncate rounded bg-dark-2 text-xs max-md:h-10 max-md:w-full">
-              <SelectValue
-                placeholder={
-                  <Trans id="price.sort.descending">Price Descending</Trans>
-                }
-              />
+              <SelectValue placeholder={i18n._(msg`Price Descending`)} />
             </SelectTrigger>
             <SelectContent>
-              {SORT_OPTIONS.map((option) => (
+              {SORT_OPTIONS.map((option, index) => (
                 <SelectItem
-                  key={option.label}
-                  value={option.label}
+                  key={index}
+                  value={option.value}
                   className="text-xs"
                   icon={option.icon}
                 >
-                  {option.label}
+                  {i18n._(option.label)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -160,7 +165,7 @@ const UpgraderItemsList = ({
       <div className="hide-scrollbar relative mt-0 grid h-[calc(238px*3)] w-full grid-cols-2 justify-between gap-3 overflow-scroll md:grid-cols-4 lg:grid-cols-7">
         {displayData.length === 0 ? (
           <div className="col-span-7 flex items-center justify-center pt-12 text-light-3">
-            No items found
+            <Trans id="upgrade.noItemsFound">No items found</Trans>
           </div>
         ) : (
           <>

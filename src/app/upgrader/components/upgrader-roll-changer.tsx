@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,11 @@ const UpgraderRollChanger = ({
     <div className="flex items-center justify-between gap-2 rounded-xl border border-solid border-dark-1 bg-dark-2 p-2 pl-4 max-md:w-full max-md:justify-between">
       <div className="flex items-center gap-4">
         <div className="w-fit text-xs font-semibold text-light-2">
-          {rollType}
+          {rollType === "UNDER" ? (
+            <Trans id="upgrader.roll.under">UNDER</Trans>
+          ) : (
+            <Trans id="upgrader.roll.over">OVER</Trans>
+          )}
         </div>
         <div className="relative w-[72px]">
           <Input

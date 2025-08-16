@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -25,13 +26,19 @@ export default function UpgraderHeader() {
 
         <div className="flex items-center gap-2.5">
           <Upgrader className="size-4 text-light-2" />
-          <p className="font-bold text-white">Upgrader</p>
+          <p className="font-bold text-white">
+            <Trans id="upgrader.title">Upgrader</Trans>
+          </p>
         </div>
       </div>
 
       <div className="flex items-center gap-1">
         <VolumeSlider className="relative w-max " iconColor="text-light-2" />
-        <Button variant="ghost" size="icon" onClick={openModal}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => openModal({ game: "Upgrader" })}
+        >
           <Safety className="size-4 text-light-2" />
         </Button>
       </div>

@@ -38,6 +38,10 @@ msgstr "Roleta"
 msgid "High Risk"
 msgstr "Alto Risco"
 
+#: src/app/upgrader/game/upgrader-items-list.tsx
+msgid "Price Ascending"
+msgstr "Preço Crescente"
+
 #: src/components/chat/chat-input-battle-badge.tsx
 msgid "Battle not found"
 msgstr "Batalha não encontrada"
@@ -98,6 +102,11 @@ msgstr "Caixa"
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Activated At"
 msgstr "Ativado em"
+
+#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/upgrader/game/upgrader-items-list.tsx
+msgid "Price Descending"
+msgstr "Preço Decrescente"
 
 #: src/components/navbar/navbar.tsx
 msgid "Affiliates"
@@ -193,6 +202,7 @@ msgid ""
 "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
 msgstr ""
 
+#: src/app/upgrader/game/upgrader-items-list.tsx
 #: src/app/cases/components/cases-client.tsx
 #: src/app/cases/components/case-header.tsx
 msgid "All"
@@ -815,6 +825,11 @@ msgstr "Aguardando o Bloco EOS"
 msgid "bet.input.clear"
 msgstr "Limpar"
 
+#: src/features/navbar/constants.ts
+#: src/constants/games.ts
+msgid "Upgrader"
+msgstr "Aprimorador"
+
 #. js-lingui-explicit-id
 #: src/app/skinsback/components/cart.tsx
 msgid "cart.clear"
@@ -1357,6 +1372,10 @@ msgstr "Recompensas"
 msgid "footer.links.tos"
 msgstr "Termos de Serviço"
 
+#: src/app/upgrader/components/upgrader-roll-changer.tsx
+#~ msgid "UNDER"
+#~ msgstr "ABAIXO"
+
 #. js-lingui-explicit-id
 #: src/app/profile/components/bets.tsx
 msgid "games.all"
@@ -1831,8 +1850,8 @@ msgstr "Todos"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
-msgid "price.sort.descending"
-msgstr "Preço Descendente"
+#~ msgid "price.sort.descending"
+#~ msgstr "Preço Descendente"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
@@ -2708,8 +2727,48 @@ msgstr "Estado"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
+msgid "upgrade.noItemsFound"
+msgstr "Nenhum item encontrado"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/game/upgrader-items-list.tsx
 msgid "upgrade.search.items"
 msgstr "Procurar itens..."
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.multiplier"
+msgstr "Multiplicador"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.play"
+msgstr "Aprimorar"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.playAmount"
+msgstr "Valor da Jogada"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-roll-changer.tsx
+msgid "upgrader.roll.over"
+msgstr "Acima"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-roll-changer.tsx
+msgid "upgrader.roll.under"
+msgstr "Abaixo"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-header.tsx
+msgid "upgrader.title"
+msgstr "Aprimorador"
+
+#. js-lingui-explicit-id
+#: src/app/upgrader/components/upgrader-input.tsx
+msgid "upgrader.toggleFastMode"
+msgstr "Ativar Modo Rápido"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx

@@ -1,3 +1,5 @@
+import { Trans } from "@lingui/react/macro";
+
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
 import type { UpgraderInputProps } from "@/features/upgrader/types";
@@ -29,7 +31,9 @@ const UpgraderInput = ({
   return (
     <div className="z-50 flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
       <div className="flex flex-col gap-2.5">
-        <div className="text-sm font-medium text-light-4">Play Amount</div>
+        <div className="text-sm font-medium text-light-4">
+          <Trans id="upgrader.playAmount">Play Amount</Trans>
+        </div>
         <BetInput
           type="mines"
           minAmount={minBet}
@@ -47,7 +51,9 @@ const UpgraderInput = ({
         />
       </div>
       <div className="flex flex-col gap-2.5">
-        <div className="text-sm font-medium text-light-4">Multiplier</div>
+        <div className="text-sm font-medium text-light-4">
+          <Trans id="upgrader.multiplier">Multiplier</Trans>
+        </div>
         <div className="flex items-center gap-2 max-md:flex-col">
           <UpgradeMultiplierInput
             multiplier={multiplier}
@@ -71,7 +77,7 @@ const UpgraderInput = ({
           onClick={handlePlay}
         >
           <div className="flex items-center gap-2">
-            Upgrade
+            <Trans id="upgrader.play">Upgrade</Trans>
             <div className="flex items-center gap-1">
               <Coin className="size-4" />
               <span className="text-sm font-bold">{amount.toFixed(2)}</span>
@@ -93,7 +99,10 @@ const UpgraderInput = ({
               fastMode ? "text-yellow-2" : "text-light-3"
             }`}
           />
-          <span className="sr-only">Toggle Fast Mode</span>
+          <span className="sr-only">
+            {" "}
+            <Trans id="upgrader.toggleFastMode">Toggle Fast Mode</Trans>
+          </span>
         </Button>
       </div>
     </div>
