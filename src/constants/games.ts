@@ -27,16 +27,16 @@ const games: GameType[] = [
     routes: ["/cases"],
   },
   {
-    name: msg`Upgrader`,
-    labelDefault: "Upgrader",
-    icon: UpgraderIcon,
-    routes: ["/upgrader"],
-  },
-  {
     name: msg`Mines`,
     labelDefault: "Mines",
     icon: MinesIcon,
     routes: ["/mines"],
+  },
+  {
+    name: msg`Upgrader`,
+    labelDefault: "Upgrader",
+    icon: UpgraderIcon,
+    routes: ["/upgrader"],
   },
 ];
 
