@@ -325,7 +325,7 @@ export function AppSidebar() {
             >
               <SidebarMenuButton
                 asChild
-                tooltip={"Rewards"}
+                tooltip={i18n._({ id: "navbar.rewards", message: "Rewards" })}
                 size="lg"
                 className="flex h-[50px] w-full justify-between bg-dark-1 text-light-4 transition-all
                        hover:cursor-pointer hover:bg-light-4 hover:text-light-2 group-data-[collapsible=icon]:pl-3 "
@@ -383,10 +383,7 @@ export function AppSidebar() {
                             item.url ? activeURL.startsWith(item.url) : false
                           }
                           asChild
-                          tooltip={
-                            item.title ||
-                            (typeof item.title === "string" ? item.title : "")
-                          }
+                          tooltip={i18n._(item.title)}
                           size="lg"
                           className="text-light-4 hover:text-light-2"
                         >
@@ -496,7 +493,10 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     size="lg"
-                    tooltip={"Support"}
+                    tooltip={i18n._({
+                      id: "navbar.support",
+                      message: "Support",
+                    })}
                     onClick={handleCrispToggle}
                     className="text-light-4 hover:text-light-2"
                   >

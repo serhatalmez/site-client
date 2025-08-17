@@ -1,3 +1,4 @@
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import React, { useState } from "react";
 
@@ -30,11 +31,10 @@ function TipModalInput({
 
         <Input
           className="h-[42px] bg-dark-4"
-          placeholder={
-            <Trans id="tip.modal.enter_username">
-              Enter username or Steam64 ID
-            </Trans>
-          }
+          placeholder={i18n._({
+            id: "tip.modal.enter_username",
+            message: "Enter username or Steam64 ID",
+          })}
           value={playerIdentifer}
           onChange={(e) => setPlayerIdentifer(e.target.value)}
         />
@@ -49,9 +49,10 @@ function TipModalInput({
         <div className="mb-1 flex h-[42px] w-full items-center gap-1">
           <Input
             className="h-[42px] bg-dark-4"
-            placeholder={
-              <Trans id="tip.modal.enter_amount">Enter tip amount</Trans>
-            }
+            placeholder={i18n._({
+              id: "tip.modal.enter_amount",
+              message: "Enter tip amount",
+            })}
             value={tipAmount}
             onChange={(e) => setTipAmount(e.target.value)}
             icon={<CoinIcon className="size-4" />}

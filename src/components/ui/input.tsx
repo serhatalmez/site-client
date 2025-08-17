@@ -33,26 +33,16 @@ const inputVariants = cva(
 );
 
 export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "placeholder">,
+  extends React.InputHTMLAttributes<HTMLInputElement>,
     VariantProps<typeof inputVariants> {
   icon?: React.ReactNode;
   error?: string;
   iconClassName?: string;
-  placeholder?: string | React.ReactNode;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
-    {
-      className,
-      variant,
-      inputSize,
-      type,
-      icon,
-      iconClassName,
-      placeholder,
-      ...props
-    },
+    { className, variant, inputSize, type, icon, iconClassName, ...props },
     ref,
   ) => {
     // Determine if we have an icon
@@ -70,47 +60,20 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {icon}
           </div>
         )}
-        {typeof placeholder === "string" ? (
-          <input
-            type={type}
-            className={cn(
-              inputVariants({
-                variant,
-                inputSize,
-                hasIcon,
-                className,
-              }),
-              ...(props.error ? "border-red-2" : ""),
-            )}
-            ref={ref}
-            placeholder={placeholder}
-            {...props}
-          />
-        ) : (
-          <div className="group relative">
-            <input
-              type={type}
-              className={cn(
-                inputVariants({
-                  variant,
-                  inputSize,
-                  hasIcon,
-                  className,
-                }),
-                ...(props.error ? "border-red-2" : ""),
-                "peer placeholder:opacity-0",
-              )}
-              ref={ref}
-              placeholder=" "
-              {...props}
-            />
-            {placeholder && (
-              <span className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-sm font-medium text-light-4 transition-opacity peer-focus:opacity-0 peer-[&:not(:placeholder-shown)]:opacity-0">
-                {placeholder}
-              </span>
-            )}
-          </div>
-        )}
+        <input
+          type={type}
+          className={cn(
+            inputVariants({
+              variant,
+              inputSize,
+              hasIcon,
+              className,
+            }),
+            ...(props.error ? "border-red-2" : ""),
+          )}
+          ref={ref}
+          {...props}
+        />
         {props.error && (
           <span className="absolute left-0 top-full mt-1 text-xs text-red-2">
             {props.error}

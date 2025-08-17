@@ -1270,6 +1270,11 @@ msgstr "Creator Program"
 msgid "data.search.placeholder"
 msgstr "Search..."
 
+#. js-lingui-explicit-id
+#: src/components/ui/table/data-table-search.tsx
+msgid "data.table.search.placeholder"
+msgstr "Search {key}..."
+
 #: src/constants/rules-cards.ts
 msgid "No-Spam Policy"
 msgstr "No-Spam Policy"
@@ -1738,10 +1743,12 @@ msgstr "Notifications"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
+#: src/components/navbar/navbar.tsx
 msgid "navbar.rewards"
 msgstr "Rewards"
 
 #. js-lingui-explicit-id
+#: src/components/navbar/navbar.tsx
 #: src/components/navbar/navbar.tsx
 msgid "navbar.support"
 msgstr "Support"
@@ -2623,7 +2630,7 @@ msgstr "{0} to {1} of {totalItems}"
 #: src/components/modals/rain-tip.tsx
 #: src/components/modals/other-profile.tsx
 msgid "tip.amount"
-msgstr "tip.amount"
+msgstr "Tip Amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
@@ -2850,6 +2857,17 @@ msgstr "Deposit"
 #: src/components/modals/vault.tsx
 msgid "vault.depositAmount"
 msgstr "Deposit Amount"
+
+#. js-lingui-explicit-id
+#: src/components/modals/cashier-modals/cashier-withdraw-crypto.tsx
+#~ msgid "vault.input.address"
+#~ msgstr "vault.input.address"
+
+#. js-lingui-explicit-id
+#: src/components/modals/vault.tsx
+#: src/components/modals/vault.tsx
+msgid "vault.input.amount"
+msgstr "Type amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx

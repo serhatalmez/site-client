@@ -1,5 +1,6 @@
 "use client";
 
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -72,7 +73,9 @@ const RainTip = () => {
                 value={tipAmount}
                 onChange={handleInputChange}
                 inputMode="decimal"
-                placeholder={<Trans id="tip.amount" />}
+                placeholder={i18n._({
+                  id: "tip.amount",
+                })}
                 className="h-[44px] w-full rounded-md bg-transparent px-2 text-sm font-semibold placeholder:text-light-5"
               />
             </div>

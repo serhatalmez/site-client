@@ -1,5 +1,7 @@
 "use client";
 
+import { i18n } from "@lingui/core";
+
 import { Input } from "@/components/ui/input";
 
 interface DataTableSearchProps {
@@ -22,7 +24,11 @@ export function DataTableSearch({
 
   return (
     <Input
-      placeholder={`Search ${searchKey}...`}
+      placeholder={i18n._({
+        id: "data.table.search.placeholder",
+        message: "Search {key}...",
+        values: { key: searchKey },
+      })}
       value={searchQuery ?? ""}
       onChange={(e) => handleSearch(e.target.value)}
       className={"w-full md:max-w-sm"}

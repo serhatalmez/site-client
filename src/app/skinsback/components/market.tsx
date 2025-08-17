@@ -1,5 +1,6 @@
 /* eslint-disable tailwindcss/classnames-order */
 /* eslint-disable prettier/prettier */
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useCallback,useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
@@ -154,7 +155,7 @@ const Market = () => {
         <div className="flex w-full flex-col">
           <Input
             type="text"
-            placeholder={<Trans id="market.search.items">Search for items...</Trans>}
+            placeholder={i18n._({ id: "market.search.items", message: "Search for items..." })}
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
             variant="secondary"

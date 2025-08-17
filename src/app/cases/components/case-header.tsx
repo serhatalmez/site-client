@@ -85,15 +85,16 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
 
     return () => clearTimeout(delayDebounce);
   }, [searchTerm, filter, setFilter]);
-  const placeHolderText = (
-    <Trans id="case.search.placeholder">Search for cases...</Trans>
-  );
+
   return (
     <div className="flex w-full flex-col items-center gap-2 lg:flex-row">
       <div className="relative w-full">
         <Input
           type="text"
-          placeholder={placeHolderText}
+          placeholder={i18n._({
+            id: "case.search.placeholder",
+            message: "Search for cases...",
+          })}
           onChange={(e) => handleSearchChange(e.target.value)}
           className="h-10 pl-9"
           icon={<Search className="size-4 text-light-4" />}
