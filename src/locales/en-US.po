@@ -753,7 +753,7 @@ msgstr "Join Battle"
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
 msgid "battle.unknown_user"
-msgstr "\"Unknown User\""
+msgstr "Unknown User"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
@@ -943,7 +943,7 @@ msgstr "Rounds"
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/filter-cases.tsx
 msgid "cases.filter_ALL"
-msgstr "\"All\""
+msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
@@ -2009,7 +2009,7 @@ msgstr "Lock"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.block"
-msgstr "\"Block\""
+msgstr "Block"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2044,7 +2044,7 @@ msgstr "Hidden"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.tip"
-msgstr "\"Tip\""
+msgstr "Tip"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2069,7 +2069,7 @@ msgstr "Total Plays"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.unblock"
-msgstr "\"Unblock\""
+msgstr "Unblock"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2660,7 +2660,7 @@ msgstr "I acknowledge the risks and that tips are non-reversable"
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-confirm.tsx
 msgid "tip.modal.confirmation_unknown"
-msgstr "\"Unknown\""
+msgstr "Unknown"
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-confirm.tsx
@@ -2670,7 +2670,7 @@ msgstr "User"
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-confirm.tsx
 msgid "tip.modal.confirmation_warning"
-msgstr "\"Never send a tip to someone you don't know as it could be a scam.\""
+msgstr "Never send a tip to someone you don't know as it could be a scam."
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-input.tsx
