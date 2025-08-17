@@ -1,6 +1,6 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
+import { i18n } from "@lingui/core";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import React, { useEffect, useState } from "react";
 
@@ -90,7 +90,10 @@ export default function DataTable({
           </Label>
           <Input
             id="search"
-            placeholder={<Trans id="data.search.placeholder">Search...</Trans>}
+            placeholder={i18n._({
+              id: "data.search.placeholder",
+              message: "Search...",
+            })}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="max-w-sm"

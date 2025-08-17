@@ -1,4 +1,6 @@
 "use client";
+import { i18n } from "@lingui/core";
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -173,9 +175,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                   className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                   onChange={(e) => setUsernameToSet(e.target.value)}
                   value={usernameToSet}
-                  placeholder={
-                    <Trans id="username.placeholder">Enter your username</Trans>
-                  }
+                  placeholder={i18n._(
+                    t({
+                      id: "username.placeholder",
+                      message: "Enter your username",
+                    }),
+                  )}
                   error={
                     usernameToSet.length < 6 || usernameToSet.length > 20
                       ? "Username must be between 6 and 20 characters"
@@ -216,9 +221,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                 onChange={(e) => setTradeLink(e.target.value)}
                 value={tradeLink}
-                placeholder={
-                  <Trans id="trade.url.placeholder">Enter your trade URL</Trans>
-                }
+                placeholder={i18n._(
+                  t({
+                    id: "trade.url.placeholder",
+                    message: "Enter your trade URL",
+                  }),
+                )}
               />
               <Button
                 variant="secondary"
@@ -244,11 +252,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                 onChange={(e) => setClientSeed(e.target.value)}
                 value={clientSeed}
-                placeholder={
-                  <Trans id="client.seed.placeholder">
-                    Enter your client seed
-                  </Trans>
-                }
+                placeholder={i18n._(
+                  t({
+                    id: "client.seed.placeholder",
+                    message: "Enter your client seed",
+                  }),
+                )}
               />
               <Button
                 variant="secondary"

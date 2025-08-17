@@ -753,7 +753,7 @@ msgstr "Join Battle"
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
 msgid "battle.unknown_user"
-msgstr "\"Unknown User\""
+msgstr "Unknown User"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
@@ -943,7 +943,7 @@ msgstr "Rounds"
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/filter-cases.tsx
 msgid "cases.filter_ALL"
-msgstr "\"All\""
+msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
@@ -1269,6 +1269,11 @@ msgstr "Creator Program"
 #: src/components/ui/datatable.tsx
 msgid "data.search.placeholder"
 msgstr "Search..."
+
+#. js-lingui-explicit-id
+#: src/components/ui/table/data-table-search.tsx
+msgid "data.table.search.placeholder"
+msgstr "Search {key}..."
 
 #: src/constants/rules-cards.ts
 msgid "No-Spam Policy"
@@ -1738,10 +1743,12 @@ msgstr "Notifications"
 
 #. js-lingui-explicit-id
 #: src/components/navbar/navbar.tsx
+#: src/components/navbar/navbar.tsx
 msgid "navbar.rewards"
 msgstr "Rewards"
 
 #. js-lingui-explicit-id
+#: src/components/navbar/navbar.tsx
 #: src/components/navbar/navbar.tsx
 msgid "navbar.support"
 msgstr "Support"
@@ -2002,7 +2009,7 @@ msgstr "Lock"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.block"
-msgstr "\"Block\""
+msgstr "Block"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2037,7 +2044,7 @@ msgstr "Hidden"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.tip"
-msgstr "\"Tip\""
+msgstr "Tip"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2062,7 +2069,7 @@ msgstr "Total Plays"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.unblock"
-msgstr "\"Unblock\""
+msgstr "Unblock"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2623,7 +2630,7 @@ msgstr "{0} to {1} of {totalItems}"
 #: src/components/modals/rain-tip.tsx
 #: src/components/modals/other-profile.tsx
 msgid "tip.amount"
-msgstr "tip.amount"
+msgstr "Tip Amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
@@ -2653,7 +2660,7 @@ msgstr "I acknowledge the risks and that tips are non-reversable"
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-confirm.tsx
 msgid "tip.modal.confirmation_unknown"
-msgstr "\"Unknown\""
+msgstr "Unknown"
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-confirm.tsx
@@ -2663,7 +2670,7 @@ msgstr "User"
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-confirm.tsx
 msgid "tip.modal.confirmation_warning"
-msgstr "\"Never send a tip to someone you don't know as it could be a scam.\""
+msgstr "Never send a tip to someone you don't know as it could be a scam."
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-input.tsx
@@ -2850,6 +2857,17 @@ msgstr "Deposit"
 #: src/components/modals/vault.tsx
 msgid "vault.depositAmount"
 msgstr "Deposit Amount"
+
+#. js-lingui-explicit-id
+#: src/components/modals/cashier-modals/cashier-withdraw-crypto.tsx
+#~ msgid "vault.input.address"
+#~ msgstr "vault.input.address"
+
+#. js-lingui-explicit-id
+#: src/components/modals/vault.tsx
+#: src/components/modals/vault.tsx
+msgid "vault.input.amount"
+msgstr "Type amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx

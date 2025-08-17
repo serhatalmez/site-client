@@ -167,11 +167,10 @@ const CaseSelector = () => {
                 variant={"secondary"}
                 id="search"
                 icon={<Search className="size-4" />}
-                placeholder={
-                  <Trans id="case.sel.search.placeholder">
-                    Search for cases...
-                  </Trans>
-                }
+                placeholder={i18n._({
+                  id: "case.sel.search.placeholder",
+                  message: "Search for cases...",
+                })}
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
                 className="input h-10 w-full bg-[#13141B] shadow-none"

@@ -99,9 +99,10 @@ const UpgraderItemsList = ({
           <SearchIcon className="size-4 text-light-4" />
           <Input
             type="text"
-            placeholder={
-              <Trans id="upgrade.search.items">Search items...</Trans>
-            }
+            placeholder={i18n._({
+              id: "upgrade.search.items",
+              message: "Search items...",
+            })}
             className="h-fit w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
             variant="transparent"
             value={searchQuery}

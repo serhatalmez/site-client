@@ -1,5 +1,6 @@
 "use client";
 
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
@@ -201,7 +202,10 @@ const Vault = () => {
                           value={amount}
                           onChange={(e) => setAmount(e.target.value)}
                           variant="transparent"
-                          placeholder="Type amount"
+                          placeholder={i18n._({
+                            id: "vault.input.amount",
+                            message: "Type amount",
+                          })}
                           type="number"
                           min="0"
                         />
@@ -323,7 +327,10 @@ const Vault = () => {
                           value={amount}
                           onChange={(e) => setAmount(e.target.value)}
                           variant="transparent"
-                          placeholder="Type amount"
+                          placeholder={i18n._({
+                            id: "vault.input.amount",
+                            message: "Type amount",
+                          })}
                           type="number"
                           min="0"
                         />

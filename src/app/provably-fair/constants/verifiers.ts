@@ -5,6 +5,7 @@ import {
   getCaseHistory,
   getMinesHistory,
   getRouletteHistory,
+  getUpgraderHistory,
 } from "@/features/fairness/domains";
 import type { APIResponse } from "@/types/api";
 
@@ -85,6 +86,21 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/MYWYaRy?default-tab=html%2Cresult&theme-id=dark' </iframe>",
     history: getMinesHistory,
+  },
+  {
+    title: "Upgrader",
+    description: `Our Upgrader game ensures fairness by using a combination of server-generated randomness and client seed.<br /><br />
+   We combine our secret server seed with your public seed to generate the Upgrader game.<br /><br />
+  This is used to determine the outcome of the upgrade, which is then used to calculate the payout based on the upgrade's success or failure.<br /><br />
+  In our Upgrader game:<br /> 
+  • The player selects an item to upgrade.<br />
+  • The game reveals the outcome of the upgrade, and if it fails, the balance is lost.<br />
+  • If the upgrade is successful, the player receives the value of the item in coins.<br /><br />
+
+  If you see a red Server Seed in the table below, it's in hashed form. To view the unhashed version, visit your profile and change your client seed.<br /><br />`,
+    iframe:
+      "<iframe src='https://codepen.io/zntj/embed/dPYdOgJ?default-tab=html%2Cresult&theme-id=dark' </iframe>",
+    history: getUpgraderHistory,
   },
 ];
 

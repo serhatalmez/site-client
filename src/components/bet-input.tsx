@@ -1,5 +1,6 @@
 "use client";
 
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -125,7 +126,10 @@ const BetInput = ({
           )}
           onChange={useBlur ? handleInputWithBlur : handleInput}
           onBlur={useBlur ? handleBlur : undefined}
-          placeholder={<Trans id="enter.play.amount">Enter play amount</Trans>}
+          placeholder={i18n._({
+            id: "enter.play.amount",
+            message: "Enter play amount",
+          })}
           value={
             useBlur
               ? tempValue > 0
