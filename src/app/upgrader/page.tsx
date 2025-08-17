@@ -76,13 +76,19 @@ export default function Upgrader() {
   const calculateOdds = (price: number, wager: number) => {
     const multiplier = roundToPrecision(price / wager, 4);
     const chance = roundToPrecision(1 / multiplier, 4);
-    const chanceWithHouseEdge = roundToPrecision(chance * (1 - 0.1), 4);
+    const chanceWithHouseEdge = roundToPrecision(
+      chance * (1 - (price > 15_000 ? 0.13 : 0.1)),
+      4,
+    );
 
     return chanceWithHouseEdge;
   };
 
   const calculateWager = (price: number, desiredOdds: number) => {
-    const chance = roundToPrecision(desiredOdds / 0.9, 4);
+    const chance = roundToPrecision(
+      desiredOdds / (price > 15_000 ? 0.87 : 0.9),
+      4,
+    );
     const multiplier = roundToPrecision(1 / chance, 4);
     const wager = roundToPrecision(price / multiplier, 2);
 
