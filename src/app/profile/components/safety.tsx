@@ -36,9 +36,9 @@ const Safety: React.FC = () => {
       </span>
       <div className="flex w-full flex-col gap-2">
         <ProfileButtonItem
-          title={<Trans id="profile.takeTimeOff">Take Time Off</Trans>}
+          title={<Trans id="cashier.lock.title">Cashier Lock</Trans>}
           description={
-            <Trans id="profile.takeTimeOffDescription">
+            <Trans id="cashier.lock.description">
               Restrict your account temporarily if you feel like you need a
               break
             </Trans>
@@ -57,10 +57,11 @@ const Safety: React.FC = () => {
           }
           isActive={false}
         />
+
         <ProfileButtonItem
-          title={<Trans id="cashier.lock.title">Take Time Off</Trans>}
+          title={<Trans id="profile.takeTimeOff">Take Time Off</Trans>}
           description={
-            <Trans id="cashier.lock.description">
+            <Trans id="profile.takeTimeOffDescription">
               Restrict your account temporarily if you feel like you need a
               break
             </Trans>
