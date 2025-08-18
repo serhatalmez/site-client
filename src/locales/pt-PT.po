@@ -2013,7 +2013,7 @@ msgstr "Escondido"
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.tip"
-msgstr "A sua próxima grande vitória pode estar à sua espera! Jogue agora e ganhe o prêmio máximo."
+msgstr "Gorjeta"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx

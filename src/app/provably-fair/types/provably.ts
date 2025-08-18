@@ -16,6 +16,9 @@ interface ProvablyFair {
   isHashed?: boolean;
   clientSeed?: string;
   gameMode?: string;
+  rolled?: number;
+  roll?: string;
+  multiplier?: number;
 }
 
 interface IBattleResult {

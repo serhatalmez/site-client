@@ -129,6 +129,41 @@ const ProbablyFair: React.FC = () => {
         header: "Result",
       });
     }
+
+    if (data.some((row) => row.rolled !== undefined)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <span className="text-foreground">
+            {row.original.rolled !== undefined
+              ? Number(row.original.rolled).toFixed(4)
+              : "N/A"}
+          </span>
+        ),
+        header: "Rolled",
+      });
+    }
+
+    if (data.some((row) => row.roll)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <span className="text-foreground">{row.original.roll ?? "N/A"}</span>
+        ),
+        header: "Bet Type",
+      });
+    }
+
+    if (data.some((row) => row.multiplier !== undefined)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <span className="text-foreground">
+            {row.original.multiplier !== undefined
+              ? Number(row.original.multiplier).toFixed(2)
+              : "N/A"}
+          </span>
+        ),
+        header: "Multiplier",
+      });
+    }
     if (data.some((row) => row.serverSeed)) {
       visibleColumns.push({
         cell: ({ row }) => (
