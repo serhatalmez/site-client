@@ -10,7 +10,6 @@ import toast from "react-hot-toast";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Icons } from "@/constants/icons";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
 import {
   affiliateUse,
@@ -19,6 +18,8 @@ import {
 import { EModalType } from "@/features/modal/types";
 import { redeemPromoCode } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+import Check from "@/icons/check.svg";
+import GiftFilled from "@/icons/gift_filled.svg";
 
 import { Tabs } from "../tabs";
 
@@ -81,7 +82,7 @@ const RedeemCodeModal = () => {
       isOpen={redeemModal.isOpen}
       onClose={redeemModal.closeModal}
       title={t`Redeem Code`}
-      titleIcon={<Icons.GiftFilled className="size-6 !text-light-2" />}
+      titleIcon={<GiftFilled className="size-6 !text-light-2" />}
       className="max-w-96 !overflow-hidden border-light-5 bg-dark-1 pb-0"
     >
       <Tabs
@@ -167,7 +168,7 @@ const RedeemCodeModal = () => {
                     >
                       {redeemCodeMutation.isSuccess ? (
                         <div className="flex items-center gap-2">
-                          <Icons.Check className="size-4" />
+                          <Check className="size-4" />
                           <Trans id="redeem_code.claimed">Claimed</Trans>
                         </div>
                       ) : redeemCodeMutation.isPending ? (
@@ -228,7 +229,7 @@ const RedeemCodeModal = () => {
                     >
                       {promoCodeMutation.isSuccess ? (
                         <div className="flex items-center gap-2">
-                          <Icons.Check className="size-4" />
+                          <Check className="size-4" />
                           <Trans id="redeem_code.claimed">Claimed</Trans>
                         </div>
                       ) : promoCodeMutation.isPending ? (

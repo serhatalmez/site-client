@@ -13,11 +13,11 @@ import {
 } from "@/app/rewards/api/rewards-api";
 import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
 import { Modal } from "@/components/modal";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Clock from "@/icons/clock.svg";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 import { Button } from "../ui/button";
@@ -393,7 +393,7 @@ const InspectRewardCard = () => {
 
               {(timeRemaining > 0 || data?.initialTimer) && (
                 <span className="flex items-center gap-1.5 text-sm font-medium text-light-3">
-                  <Icons.Clock className="size-4" />
+                  <Clock className="size-4" />
 
                   {timeRemaining > 0
                     ? timeRemaining >= 3600

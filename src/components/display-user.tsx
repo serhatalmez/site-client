@@ -2,8 +2,8 @@
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
 import type { LevelTier } from "@/constants/level";
+import Anon from "@/icons/anon.svg";
 
 import { LevelArea } from "./level-area";
 
@@ -81,7 +81,7 @@ const DisplayUser = ({
       )}
       {user.isAnon && (
         <div className="flex size-8 rounded bg-gradient-to-b from-[#41485E] to-[#202430] p-2">
-          <Icons.Anon className="size-4" />
+          <Anon className="size-4" />
         </div>
       )}
       {!avatarOnly && (

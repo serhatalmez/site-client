@@ -3,9 +3,9 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { PrizePoolInfo, TPrizePoolType } from "@/features/battles/types";
 import { MINIMUM_RAKEBACK_BALANCE } from "@/features/reward/constants";
+import Coin from "@/icons/coin.svg";
 
 interface CaseDisplayProps {
   handleInspectRakeCase: (type: TPrizePoolType) => void;
@@ -127,7 +127,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                     <Trans id="rewards.case.claimValue">Claim value</Trans>
                   </span>
                   <span className="text-xs font-semibold text-light-2">|</span>
-                  <Icons.Coin className="size-4 text-yellow-500" />
+                  <Coin className="size-4 text-yellow-500" />
                   <span className="text-xs font-semibold text-light-2">
                     {rakeCase?.redeemable?.toFixed(2) ||
                       rakeCase?.rakeCase?.price?.toFixed(2) ||

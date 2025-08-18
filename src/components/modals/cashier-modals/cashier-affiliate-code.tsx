@@ -8,13 +8,15 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Icons } from "@/constants/icons";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
 import {
   affiliateUse,
   getUsedAffiliateCode,
 } from "@/features/affiliates/domain";
 import { getDailyBonusCap } from "@/features/wallet/domain";
+import Check from "@/icons/check.svg";
+import Coin from "@/icons/coin.svg";
+import InfoFilled from "@/icons/info_filled.svg";
 
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input";
@@ -65,7 +67,7 @@ const AffiliateCode = () => {
         <TooltipProvider delayDuration={300}>
           <Tooltip>
             <TooltipTrigger className="cursor-pointer">
-              <Icons.InfoFilled className="size-4 text-light-4" />
+              <InfoFilled className="size-4 text-light-4" />
             </TooltipTrigger>
             <TooltipContent
               side="top"
@@ -75,7 +77,7 @@ const AffiliateCode = () => {
               <div className="flex flex-col gap-3 p-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Icons.Coin className="size-4 text-yellow-2" />
+                    <Coin className="size-4 text-yellow-2" />
                     <span className="font-semibold text-white">
                       <Trans id="cashier.affiliate.depositBonus.1">
                         5% Deposit Bonus
@@ -149,7 +151,7 @@ const AffiliateCode = () => {
         >
           {RedeemCodeMutation.isSuccess ? (
             <div className="flex items-center gap-2">
-              <Icons.Check className="size-4" />
+              <Check className="size-4" />
               <Trans id="profile.affiliate.claimed">Claimed</Trans>
             </div>
           ) : RedeemCodeMutation.isPending ? (

@@ -3,8 +3,7 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
-
+import Discord from "@/icons/discord.svg";
 const CreatorProgramBanner = () => {
   return (
     <div className="mx-auto w-full max-w-[1300px]">
@@ -32,7 +31,7 @@ const CreatorProgramBanner = () => {
                 onClick={() => window.open("https://discord.gg/hxbqpVvubT")}
                 className="flex items-center gap-2 bg-purple-2 font-semibold text-dark-4"
               >
-                <Icons.Discord className="size-4" />
+                <Discord className="size-4" />
                 <Trans id="creatorProgram.applyNow">Apply Now</Trans>
               </Button>
               <span className="text-xs text-light-4">

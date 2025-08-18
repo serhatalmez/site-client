@@ -192,7 +192,6 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                   size="sm"
                   className="h-full px-6 py-3 max-md:w-full"
                   onClick={updateUsername}
-                  // TODO IMPLEMENT CHANGE USERNAME
                 >
                   <Trans id="username.change">Change Username</Trans>
                 </Button>

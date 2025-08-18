@@ -152,7 +152,6 @@ const RankCard = ({ rank }: RankCardProps) => {
         </div>
         <div className="flex w-full flex-col gap-4">
           <div className="mb-1 flex items-center gap-1.5">
-            {/* TODO: Add Icons.TierLocked after Affiliates Push  */}
             <div className="font-semibold text-light-3">
               {(() => {
                 let displayXP;

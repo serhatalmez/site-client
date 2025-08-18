@@ -4,8 +4,10 @@ import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
-
+import InfoFilled from "@/icons/info_filled.svg";
+import Rank from "@/icons/rank.svg";
+import TierLocked from "@/icons/tier_locked.svg";
+import TierUnlocked from "@/icons/tier_unlocked.svg";
 interface RankCase {
   id: string;
   name: string;
@@ -153,7 +155,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2 text-lg font-bold text-light-2">
           <span className="text-light-2">
-            <Icons.Rank />
+            <Rank />
           </span>
           <Trans id="rank_cases.title">Rank Cases</Trans>
         </div>
@@ -236,14 +238,14 @@ const RankCases: React.FC<RankCasesProps> = ({
                   <div className="flex items-center justify-start text-sm text-light-2">
                     {userXP >= rank.unlockXP ? (
                       <>
-                        <Icons.TierUnlocked className="mr-1 size-3 text-gold-light" />
+                        <TierUnlocked className="mr-1 size-3 text-gold-light" />
                         <span>
                           <Trans id="rank_cases.unlocked">Unlocked</Trans>
                         </span>
                       </>
                     ) : (
                       <>
-                        <Icons.TierLocked className="mr-1 size-3 text-light-3" />
+                        <TierLocked className="mr-1 size-3 text-light-3" />
                         <span>
                           {(() => {
                             const req = rank.requirement;
@@ -264,7 +266,7 @@ const RankCases: React.FC<RankCasesProps> = ({
                     )}
                   </div>
                   <div className="mt-2 flex items-center justify-start text-sm text-light-3">
-                    <Icons.InfoFilled
+                    <InfoFilled
                       className={`mr-1 size-4 ${userXP >= rank.unlockXP ? "text-green-500" : "text-light-3"}`}
                     />
                     <Trans id="rank_cases.exclusive">
@@ -272,7 +274,7 @@ const RankCases: React.FC<RankCasesProps> = ({
                     </Trans>
                   </div>
                   <div className="flex items-center justify-start text-sm text-light-3">
-                    <Icons.InfoFilled
+                    <InfoFilled
                       className={`mr-1 size-4 ${userXP >= rank.unlockXP ? "text-green-500" : "text-light-3"}`}
                     />
                     <span>

@@ -8,7 +8,6 @@ import toast from "react-hot-toast";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
 import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
-import { Icons } from "@/constants/icons";
 import type { TPrizePoolType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import {
@@ -16,6 +15,7 @@ import {
   REWARDS_QUERY_KEYS,
 } from "@/features/reward/constants";
 import { useModal } from "@/hooks/useModal";
+import Clock from "@/icons/clock.svg";
 import { cn } from "@/lib/utils";
 
 import { RewardsDropdownSkeleton } from "./rewards-dropdown-skeleton";
@@ -227,7 +227,7 @@ const RewardsDropDown = ({
                   <Trans id="rewards.action.drop.claim">Claim</Trans>
                 ) : (
                   <div className="flex w-24 items-center">
-                    <Icons.Clock className="mr-1 size-4" />
+                    <Clock className="mr-1 size-4" />
                     <span className="flex-1 text-center font-semibold tabular-nums">
                       {formatTimeRemaining(caseInfo.timer)}
                     </span>

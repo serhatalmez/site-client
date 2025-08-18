@@ -4,9 +4,9 @@ import { Trans } from "@lingui/react/macro";
 import { useRouter } from "next/navigation";
 import React from "react";
 
-import { Icons } from "@/constants/icons";
 import { BattleModeIcons } from "@/features/battles/constants";
 import type { ChatEmbeddedBattleProps } from "@/features/chat/types";
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
 export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
@@ -35,7 +35,7 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <Icons.Coin className="size-4" />
+          <Coin className="size-4" />
           <span className="text-sm font-semibold text-light-1">
             {commafy(joinCost)}
           </span>
