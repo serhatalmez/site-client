@@ -27,7 +27,12 @@ export const WinsFeed: React.FC = () => {
 
     const newItem: FeedItem =
       data.kind === "COINS"
-        ? { ...base, kind: "COINS", amount: data.amount }
+        ? {
+            ...base,
+            kind: "COINS",
+            amount: data.amount,
+            rouletteColor: data.color,
+          }
         : {
             ...base,
             kind: "SKINS",
@@ -57,7 +62,12 @@ export const WinsFeed: React.FC = () => {
       };
 
       return item.kind === "COINS"
-        ? { ...base, kind: "COINS", amount: item.amount }
+        ? {
+            ...base,
+            kind: "COINS",
+            amount: item.amount,
+            rouletteColor: item.color,
+          }
         : {
             ...base,
             kind: "SKINS",
