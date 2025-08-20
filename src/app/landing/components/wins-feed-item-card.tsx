@@ -1,5 +1,9 @@
 import Image from "next/image";
 
+import {
+  ItemTypeToClass,
+  SkinColorToClass,
+} from "@/features/landing/constants";
 import type { FeedItem } from "@/features/landing/types";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
@@ -8,21 +12,18 @@ interface WinsFeedItemCardProps {
   children: React.ReactNode;
 }
 
-const ItemTypeToClass: Record<string, string> = {
-  COINS: "bg-yellow-4 border-[#E4A50C]/30",
-  SKINS: "bg-[#1A1E3A] border-[#282F65]",
-  MINES: "bg-green-4 border-[#71E42A]/20",
-  BAIT: "bg-red-4 border-[#B14141]/30",
-  BLACK: "bg-dark-1 border-light-5",
-  GOLD: "bg-yellow-4 border-[#E4A50C]/30",
-};
-
 const WinsFeedItemCard = ({ item, children }: WinsFeedItemCardProps) => {
   return (
     <div
       className={cn(
         "flex gap-2.5 h-16 min-w-52 items-center rounded-lg border-2 p-3",
-        ItemTypeToClass[item.kind],
+        item.kind !== "SKINS"
+          ? ItemTypeToClass[
+              item.gameType === "ROULETTE"
+                ? item.rouletteColor || "RED"
+                : item.gameType || "COINS"
+            ]
+          : SkinColorToClass[item.items[0].colorKey || "GRAY"].background,
       )}
     >
       <div className="flex items-center justify-center">{children}</div>

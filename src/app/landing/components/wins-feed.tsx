@@ -3,10 +3,14 @@
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
+import {
+  RouletteColorToImage,
+  SkinColorToClass,
+} from "@/features/landing/constants";
 import { getLastDrops } from "@/features/landing/domain";
 import type { FeedItem, WinsEvent } from "@/features/landing/types";
 import { useSocket } from "@/hooks/useSocket";
-import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
 
 import WinsFeedItemCard from "./wins-feed-item-card";
 const MAX_ITEMS = 20;
@@ -50,9 +54,10 @@ export const WinsFeed: React.FC = () => {
   const populateWinsFeed = async () => {
     const lastItems = await getLastDrops(10);
     if (!lastItems.data) return;
-    const feedItems: FeedItem[] = lastItems.data.map((item) => {
+    const feedItems: FeedItem[] = [];
+    lastItems.data.forEach((item) => {
       const base = {
-        id: `${item.kind}-${Date.now()}`,
+        id: `${item.kind}-${Math.random().toString(36).substring(2, 15)}`,
         user: {
           ...item.user,
           currentTier: item.user.currentTier,
@@ -60,19 +65,25 @@ export const WinsFeed: React.FC = () => {
         gameType: item.gameType ?? "UNKNOWN",
         ts: Date.now(),
       };
-
-      return item.kind === "COINS"
-        ? {
-            ...base,
-            kind: "COINS",
-            amount: item.amount,
-            rouletteColor: item.color,
-          }
-        : {
-            ...base,
+      if (item.kind === "SKINS") {
+        item.items.forEach((skin, index) => {
+          feedItems.push({
+            id: base.id + "-" + index,
+            user: base.user,
             kind: "SKINS",
-            items: item.items,
-          };
+            items: [skin],
+            gameType: base.gameType,
+            ts: base.ts,
+          });
+        });
+      } else {
+        feedItems.push({
+          ...base,
+          kind: "COINS",
+          amount: item.amount,
+          rouletteColor: item.color,
+        });
+      }
     });
 
     setItems((prev) => {
@@ -96,14 +107,47 @@ export const WinsFeed: React.FC = () => {
         {items.map((it) => (
           <WinsFeedItemCard item={it} key={it.id}>
             {it.kind === "COINS" ? (
-              <Coin className="inline size-8" />
+              <div className="flex size-full items-center justify-center">
+                {it.gameType === "MINES" && (
+                  <Image
+                    src={
+                      "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp"
+                    }
+                    alt="Mines Tile"
+                    width={32}
+                    className="z-20"
+                    height={32}
+                  />
+                )}
+
+                {it.gameType === "ROULETTE" && (
+                  <Image
+                    src={RouletteColorToImage[it.rouletteColor || "RED"]}
+                    alt="Mines Tile"
+                    width={32}
+                    className="z-20"
+                    height={32}
+                  />
+                )}
+
+                {/* <Coin className="inline size-8" /> */}
+              </div>
             ) : (
-              <Image
-                src={it.items[0]?.imageUrl}
-                alt="skin"
-                width={56}
-                height={48}
-              />
+              <div className="relative flex size-full items-center justify-center">
+                <Image
+                  src={it.items[0]?.imageUrl}
+                  alt="skin"
+                  width={56}
+                  className="z-20"
+                  height={48}
+                />
+                <div
+                  className={cn(
+                    "absolute size-4 bg-white blur z-10",
+                    SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
+                  )}
+                ></div>
+              </div>
             )}
           </WinsFeedItemCard>
         ))}
