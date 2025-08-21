@@ -4,6 +4,12 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   RouletteColorToImage,
   SkinColorToClass,
 } from "@/features/landing/constants";
@@ -13,9 +19,12 @@ import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
 
 import WinsFeedItemCard from "./wins-feed-item-card";
+
 const MAX_ITEMS = 20;
+import { useRouter } from "next/navigation";
 
 export const WinsFeed: React.FC = () => {
+  const router = useRouter();
   const [items, setItems] = useState<FeedItem[]>([]);
 
   const onWin = (data: WinsEvent) => {
@@ -96,6 +105,26 @@ export const WinsFeed: React.FC = () => {
     populateWinsFeed();
   }, []);
 
+  const handleGameRedirect = (gameType: string) => {
+    switch (gameType) {
+      case "MINES":
+        router.push("/mines");
+        break;
+      case "ROULETTE":
+        router.push("/spin");
+        break;
+      case "UPGRADER":
+        router.push("/upgrader");
+        break;
+      case "CASE_BATTLES":
+        router.push("/battles");
+        break;
+      case "CASES":
+        router.push("/cases");
+        break;
+    }
+  };
+
   if (items.length === 0) return null;
 
   return (
@@ -105,51 +134,60 @@ export const WinsFeed: React.FC = () => {
       </div>
       <div className="hide-scrollbar flex w-full gap-3 overflow-x-auto">
         {items.map((it) => (
-          <WinsFeedItemCard item={it} key={it.id}>
-            {it.kind === "COINS" ? (
-              <div className="flex size-full items-center justify-center">
-                {it.gameType === "MINES" && (
-                  <Image
-                    src={
-                      "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp"
-                    }
-                    alt="Mines Tile"
-                    width={32}
-                    className="z-20"
-                    height={32}
-                  />
-                )}
+          <TooltipProvider delayDuration={0} key={it.id}>
+            <Tooltip>
+              <TooltipTrigger onClick={() => handleGameRedirect(it.gameType)}>
+                <WinsFeedItemCard item={it}>
+                  {it.kind === "COINS" ? (
+                    <div className="flex size-full items-center justify-center">
+                      {it.gameType === "MINES" && (
+                        <Image
+                          src={
+                            "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp"
+                          }
+                          alt="Mines Tile"
+                          width={32}
+                          className="z-20"
+                          height={32}
+                        />
+                      )}
 
-                {it.gameType === "ROULETTE" && (
-                  <Image
-                    src={RouletteColorToImage[it.rouletteColor || "RED"]}
-                    alt="Mines Tile"
-                    width={32}
-                    className="z-20"
-                    height={32}
-                  />
-                )}
+                      {it.gameType === "ROULETTE" && (
+                        <Image
+                          src={RouletteColorToImage[it.rouletteColor || "RED"]}
+                          alt="Mines Tile"
+                          width={32}
+                          className="z-20"
+                          height={32}
+                        />
+                      )}
 
-                {/* <Coin className="inline size-8" /> */}
-              </div>
-            ) : (
-              <div className="relative flex size-full items-center justify-center">
-                <Image
-                  src={it.items[0]?.imageUrl}
-                  alt="skin"
-                  width={56}
-                  className="z-20"
-                  height={48}
-                />
-                <div
-                  className={cn(
-                    "absolute size-4 bg-white blur z-10",
-                    SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
+                      {/* <Coin className="inline size-8" /> */}
+                    </div>
+                  ) : (
+                    <div className="relative flex size-full items-center justify-center">
+                      <Image
+                        src={it.items[0]?.imageUrl}
+                        alt="skin"
+                        width={56}
+                        className="z-20"
+                        height={48}
+                      />
+                      <div
+                        className={cn(
+                          "absolute size-4 bg-white blur z-10",
+                          SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
+                        )}
+                      ></div>
+                    </div>
                   )}
-                ></div>
-              </div>
-            )}
-          </WinsFeedItemCard>
+                </WinsFeedItemCard>
+              </TooltipTrigger>
+              <TooltipContent className="capitalize">
+                {it.gameType.toLowerCase().replace("_", " ")}
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         ))}
       </div>
     </>
