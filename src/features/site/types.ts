@@ -1,3 +1,5 @@
+import type { EBattlePlayerMode } from "../battles/constants";
+
 enum GameType {
   ROULETTE = "ROULETTE",
   CASE_BATTLES = "CASE_BATTLES",
@@ -5,36 +7,38 @@ enum GameType {
   PLINKO = "PLINKO",
 }
 
-interface RoundTimingsInterface {
-  NORMAL_SPIN: number;
-  NORMAL_DELAY: number;
+interface CaseTimingsInterface {
+  normalSpin: number;
+  normalDelay: number;
+  goldenSpin: number;
+  goldenDelay: number;
+  fastSpin: number;
+  fastDelay: number;
+  fastGoldenSpin: number;
+  fastGoldenDelay: number;
+  postGameSpin: number;
+  postGameDelay: number;
+  centerDelay: number;
+  goldenAnimation: number;
+  countdown: number;
+}
 
-  GOLDEN_SPIN: number;
-  GOLDEN_DELAY: number;
+interface SpinTimingsInterface {
+  delay: number;
+  spin: number;
+}
 
-  FAST_SPIN: number;
-  FAST_DELAY: number;
-
-  FAST_GOLDEN_SPIN: number;
-  FAST_GOLDEN_DELAY: number;
-
-  GOLDEN_ANIMATION: number;
-
-  CENTER_DELAY: number;
-
-  COUNTDOWN: number;
-  POST_GAME_SPIN: number;
+interface UpgraderTimingsInterface {
+  fastSpin: number;
+  normalSpin: number;
 }
 
 interface IServerInfo {
-  onlines: {
-    chat: number;
-  };
+  onlineCount: number;
   minBet: {
     ROULETTE: number;
-    COINFLIP: number;
-    PLINKO: number;
     UPGRADER: number;
+    MINES: number;
   };
   maxBet: {
     MINES: number;
@@ -45,32 +49,12 @@ interface IServerInfo {
       BLACK: number;
       BAIT: number;
     };
-    BATTLES: {
-      USER: number;
-      ROUND: number;
-    };
-    PLINKO: {
-      EASY: {
-        "8": number;
-        "10": number;
-        "12": number;
-        "14": number;
-        "16": number;
-      };
-      MEDIUM: {
-        "8": number;
-        "10": number;
-        "12": number;
-        "14": number;
-        "16": number;
-      };
-      HARD: {
-        "8": number;
-        "10": number;
-        "12": number;
-        "14": number;
-        "16": number;
-      };
+    CASES: {
+      [EBattlePlayerMode.ONE_V_ONE]: number;
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: number;
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: number;
+      [EBattlePlayerMode.TWO_V_TWO]: number;
+      [EBattlePlayerMode.THREE_V_THREE]: number;
     };
   };
   maxPayout: {
@@ -79,9 +63,10 @@ interface IServerInfo {
       ROUND: number;
       USER: number;
     };
-    PLINKO: number;
   };
-  spinnerTimings: RoundTimingsInterface;
+  spinTimings: SpinTimingsInterface;
+  caseTimings: CaseTimingsInterface;
+  upgraderTimings: UpgraderTimingsInterface;
   blockedCountry: string | null;
   region: string;
   houseEdge: Record<GameType, number>;

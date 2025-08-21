@@ -201,15 +201,15 @@ export default function Spinner({
             winningItem,
           });
           spinTimeRef.current = isFastSpin
-            ? serverInfo.spinnerTimings.FAST_GOLDEN_SPIN
-            : serverInfo.spinnerTimings.GOLDEN_SPIN;
+            ? serverInfo.caseTimings.fastGoldenSpin
+            : serverInfo.caseTimings.goldenSpin;
 
           setIsGoldenSpinRound(false);
           setGeneratedItems(items);
-        }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
+        }, serverInfo.caseTimings.goldenAnimation);
 
         timeoutIdsRef.current.push(goldTimeout);
-      }, spinTimeRef.current + serverInfo.spinnerTimings.CENTER_DELAY);
+      }, spinTimeRef.current + serverInfo.caseTimings.centerDelay);
 
       timeoutIdsRef.current.push(goldAnimationTimeout);
     }
@@ -241,8 +241,8 @@ export default function Spinner({
     });
 
     spinTimeRef.current = isFastSpin
-      ? serverInfo.spinnerTimings.FAST_SPIN
-      : serverInfo.spinnerTimings.NORMAL_SPIN;
+      ? serverInfo.caseTimings.fastSpin
+      : serverInfo.caseTimings.normalSpin;
 
     setGeneratedItems(items);
   }, [currentRound]);
@@ -310,12 +310,12 @@ export default function Spinner({
               spinnerRef.current.style.transform = `translate3d(0, -${transform}px, 0)`;
 
               if (activeTileInfo && activeTileImg) {
-                activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
+                activeTileInfo.style.transition = `all ${serverInfo.caseTimings.centerDelay}ms`;
                 activeTileInfo.style.opacity = "1";
                 activeTileInfo.style.marginTop = "115px";
 
                 activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
-                activeTileImg.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
+                activeTileImg.style.transition = `all ${serverInfo.caseTimings.centerDelay}ms`;
                 activeTileImg.style.marginTop = "-25px";
                 activeTileImg.style.filter = "brightness(1.2)";
               }
