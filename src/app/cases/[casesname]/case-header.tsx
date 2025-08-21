@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,9 +21,9 @@ const CaseHeader = ({ caseData }: CaseHeaderProps) => {
     <div className="relative flex size-full items-center justify-between">
       <div className="left relative z-10 flex items-center gap-4">
         <Link href="/cases/" className="relative">
-          <Button variant="ghost" className="relative">
+          <Button variant="ghostLight" className="relative" size={"sm"}>
             <ChevronLeft />
-            Back
+            <Trans id="case.back">Back</Trans>
           </Button>
         </Link>
       </div>
@@ -43,7 +44,7 @@ const CaseHeader = ({ caseData }: CaseHeaderProps) => {
       <div className="flex gap-2">
         <VolumeSlider className="relative w-max" buttonSize="sm-icon" left />
         <Button
-          variant="ghost"
+          variant="ghostLight"
           size="sm-icon"
           onClick={() => openInfoModal({ type: "CASE" })}
         >

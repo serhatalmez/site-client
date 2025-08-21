@@ -3,12 +3,18 @@
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
-} from "@/contexts/LeaderBoardContext/types";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
+} from "@/features/leaderboard/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
@@ -36,6 +42,13 @@ const LeaderboardEntryComponent = ({
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
     : entry.totalWager;
+  const totalWageredCoins = isRaffleEntry(entry)
+    ? entry.totalWageredCoins
+      ? entry.totalWageredCoins
+      : 0
+    : entry.totalWageredCoins
+      ? entry.totalWageredCoins
+      : 0;
   const { loading, prizeDistribution } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
@@ -58,6 +71,13 @@ const LeaderboardEntryComponent = ({
             currentLevel: isRaffleEntry(entry)
               ? entry.user.currentLevel
               : entry.currentLevel,
+            ...(username !== "User"
+              ? {
+                  isAnon: isRaffleEntry(entry)
+                    ? entry.user.isAnon
+                    : entry.isAnon,
+                }
+              : {}),
           }}
           // levelSize="sm"
           avatarSize={24}
@@ -74,21 +94,58 @@ const LeaderboardEntryComponent = ({
         />
       </div>
       <div className="relative flex items-center gap-3">
-        <div className="relative flex items-center justify-end rounded-lg">
-          <div className="flex items-center gap-2">
-            <PointsIcon className="size-4 text-light-3" />
-            <div className="flex items-center justify-end gap-1">
-              <span className="text-sm font-medium uppercase leading-tight text-light-3">
-                {wagered >= 1_000_000
-                  ? (wagered / 1_000_000).toFixed(2) + "M"
-                  : wagered >= 1_000
-                    ? (wagered / 1_000).toFixed(2) + "K"
-                    : wagered.toFixed(2)}
-              </span>
-              <span className="text-sm font-medium text-light-3">Points</span>
-            </div>
-          </div>
-        </div>
+        <TooltipProvider delayDuration={0}>
+          <Tooltip>
+            <TooltipTrigger>
+              <div className="relative flex items-center justify-end rounded-lg">
+                <div className="flex items-center gap-2">
+                  <PointsIcon className="size-4 text-light-3" />
+                  <div className="flex items-center justify-end gap-1">
+                    <span className="text-sm font-medium uppercase leading-tight text-light-3">
+                      {wagered >= 1_000_000
+                        ? (wagered / 1_000_000).toFixed(2) + "M"
+                        : wagered >= 1_000
+                          ? (wagered / 1_000).toFixed(2) + "K"
+                          : wagered.toFixed(2)}
+                    </span>
+                    <span className="text-sm font-medium text-light-3">
+                      Points
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <div className="flex flex-col gap-2 py-1">
+                <div className="flex items-center gap-2">
+                  <PointsIcon className="size-4 text-light-3" />
+                  <div className="flex items-center justify-end gap-1">
+                    <span className="text-sm font-medium uppercase leading-tight text-light-3">
+                      {wagered >= 1_000_000
+                        ? (wagered / 1_000_000).toFixed(2) + "M"
+                        : wagered >= 1_000
+                          ? (wagered / 1_000).toFixed(2) + "K"
+                          : wagered.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Coin className="size-4" />
+                  <div className="flex items-center justify-end gap-1">
+                    <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
+                      {totalWageredCoins >= 1_000_000
+                        ? (totalWageredCoins / 1_000_000).toFixed(2) + "M"
+                        : totalWageredCoins >= 1_000
+                          ? (totalWageredCoins / 1_000).toFixed(2) + "K"
+                          : totalWageredCoins.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+
         <div className="flex w-full flex-wrap justify-end gap-6">
           {/* Prize Section */}
           {prize > 0 && (
@@ -146,6 +203,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
       username: "User",
       isAnon: true,
       totalWager: 0,
+      totalWageredCoins: 0,
       userId: Math.random().toString(),
       xp: 0,
     }));
@@ -190,6 +248,7 @@ const OtherEntriesNormal = () => {
       username: "User",
       isAnon: true,
       totalWager: 0,
+      totalWageredCoins: 0,
       userId: Math.random().toString(),
       xp: 0,
     }));
@@ -197,12 +256,8 @@ const OtherEntriesNormal = () => {
   const filledEntries = [...entries, ...placeholders];
 
   const getPrize = (index: number) => {
-    if (
-      leaderboard &&
-      leaderboard.prizeDistribution &&
-      leaderboard.prizeDistribution.length > index
-    ) {
-      return leaderboard.prizeDistribution[index];
+    if (leaderboard && prizeDistribution && prizeDistribution.length > index) {
+      return prizeDistribution[index];
     }
 
     return 0; // Default prize if not found
@@ -237,6 +292,7 @@ const OtherEntriesRaffle = () => {
     .map(() => ({
       tickets: 1,
       totalWageredDuring: 1,
+      totalWageredCoins: 1,
       user: {
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {

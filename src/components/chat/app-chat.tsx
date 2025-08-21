@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -16,7 +17,7 @@ import { Sidebar, SidebarContent, SidebarHeader } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
-import ChatInput from "./chat-input";
+import { ChatInput } from "./chat-input";
 
 export function AppChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -65,6 +66,11 @@ export function AppChat() {
 
   useSocket({
     event: "chat:new_message",
+    handler: handleNewMessage,
+  });
+
+  useSocket({
+    event: "chat:new_embedded",
     handler: handleNewMessage,
   });
 
@@ -178,7 +184,7 @@ export function AppChat() {
       className={cn("group/sidebar-wrapper flex min-h-svh")}
     >
       <Sidebar
-        className="overflow-hidden !border-gray-b bg-dark-4 !px-4 !py-6 !pt-0"
+        className="overflow-hidden !border-gray-b bg-dark-3 !px-4 !py-6 !pt-0"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -197,17 +203,17 @@ export function AppChat() {
             <span className="flex items-center gap-2">
               <div className="relative size-1.5 rounded-full bg-green-1" />
               <span className="flex items-center gap-2 text-center text-sm font-medium text-light-3">
-                Online:
+                <Trans id="chat.players_count">Online: </Trans>
                 <span className="font-semibold text-white">{onlines.chat}</span>
               </span>
             </span>
           </div>
         </SidebarHeader>
         <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden">
-          <div className="relative flex w-full flex-col items-center px-0">
+          <div className="relative flex w-full flex-col items-center gap-3 px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-4 overflow-y-auto overflow-x-hidden pb-8"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-4 overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
                 <div

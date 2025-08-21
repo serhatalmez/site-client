@@ -11,27 +11,32 @@ import HighestPrice from "@/icons/highest_price.svg";
 import LowestPrice from "@/icons/lowest_price.svg";
 
 const PRICE_RANGES = [
-  "All",
-  "Play Amount+",
-  "Play Amount - 500.00",
-  "Play Amount - 250.00",
-  "Play Amount - 100.00",
-  "Play Amount - 25.00",
-  "Play Amount - 10.00",
-  "Play Amount - 5.00",
+  { label: msg`All`, min: null, max: null },
+  { label: "500.00+", min: 500, max: null },
+  { label: "250.00 - 500.00", min: 250, max: 500 },
+  { label: "100.00 - 250.00", min: 100, max: 250 },
+  { label: "25.00 - 100.00", min: 25, max: 100 },
+  { label: "10.00 - 25.00", min: 10, max: 25 },
+  { label: "5.00 - 10.00", min: 5, max: 10 },
+  { label: "0.50 - 5.00", min: 0.5, max: 5 },
 ] as const;
 
 const SORT_OPTIONS = [
   {
-    label: "Price Ascending",
+    value: "asc",
+    label: msg`Price Ascending`,
     icon: <LowestPrice className="size-[14px] text-yellow-2" />,
   },
   {
-    label: "Price Descending",
+    value: "desc",
+    label: msg`Price Descending`,
     icon: <HighestPrice className="size-[14px] text-yellow-2" />,
   },
 ] as const;
 
+import { i18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
@@ -48,49 +53,33 @@ const UpgraderItemsList = ({
   initialData: UpgraderSkinInterface[];
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedPriceRange, setSelectedPriceRange] = useState("All");
-  const [selectedSortOption, setSelectedSortOption] =
-    useState("Price Descending");
+  const [filters, setFilters] = useState({
+    priceRange: 0,
+    sortOption: "desc" as "asc" | "desc",
+  });
 
   useEffect(() => {
     setSearchQuery("");
-    setSelectedPriceRange("All");
-    setSelectedSortOption("Price Descending");
+    setFilters({
+      priceRange: 0,
+      sortOption: "desc",
+    });
   }, [initialData]);
 
   const filterData = (data: UpgraderSkinInterface[]) => {
     return data.filter((item) => {
+      const { min, max } = PRICE_RANGES[filters.priceRange];
       const matchesPriceRange =
-        (selectedPriceRange === "All" && item.price >= currentPlayAmount) ||
-        (selectedPriceRange === "Play Amount+" &&
-          item.price >= currentPlayAmount) ||
-        (selectedPriceRange === "Play Amount - 500.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 500) ||
-        (selectedPriceRange === "Play Amount - 250.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 250) ||
-        (selectedPriceRange === "Play Amount - 100.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 100) ||
-        (selectedPriceRange === "Play Amount - 25.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 25) ||
-        (selectedPriceRange === "Play Amount - 10.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 10) ||
-        (selectedPriceRange === "Play Amount - 5.00" &&
-          item.price >= currentPlayAmount &&
-          item.price < 5);
-
+        (min === null || item.price >= min) &&
+        (max === null || item.price < max);
       return matchesPriceRange;
     });
   };
 
   const sortData = (data: UpgraderSkinInterface[]) => {
-    if (selectedSortOption === "Price Ascending") {
+    if (filters.sortOption === "asc") {
       return data.sort((a, b) => a.price - b.price);
-    } else if (selectedSortOption === "Price Descending") {
+    } else if (filters.sortOption === "desc") {
       return data.sort((a, b) => b.price - a.price);
     }
     return data;
@@ -106,61 +95,78 @@ const UpgraderItemsList = ({
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex w-full justify-between gap-3 max-md:flex-col">
-        <div className="flex h-11 w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
-          <SearchIcon className="size-[18px] text-light-4" />
+        <div className="flex w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
+          <SearchIcon className="size-4 text-light-4" />
           <Input
             type="text"
-            placeholder="Search items..."
-            className="w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
+            placeholder={i18n._({
+              id: "upgrade.search.items",
+              message: "Search items...",
+            })}
+            className="h-fit w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
             variant="transparent"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-        <div className="flex items-center gap-3">
-          <Select defaultValue="All" onValueChange={setSelectedPriceRange}>
-            <SelectTrigger className="h-11 rounded bg-dark-2 text-xs">
-              <SelectValue placeholder="All" />
+        <div className="flex w-2/4 items-center gap-3 max-md:w-full">
+          <Select
+            value={filters.priceRange.toString() || "All"}
+            onValueChange={(value) => {
+              setFilters((prev) => ({ ...prev, priceRange: Number(value) }));
+            }}
+          >
+            <SelectTrigger className="size-full rounded bg-dark-2 text-xs max-md:h-10 max-md:w-full">
+              <SelectValue
+                placeholder={<Trans id="price.range.all">All</Trans>}
+              />
             </SelectTrigger>
             <SelectContent>
-              {PRICE_RANGES.map((range) => (
+              {PRICE_RANGES.map((range, index) => (
                 <SelectItem
-                  key={range}
-                  value={range}
+                  key={index}
+                  value={index.toString()}
                   className="text-xs"
-                  icon={<Coin className="size-[14px]" />}
+                  icon={<Coin className="size-4" />}
                 >
-                  {range}
+                  {typeof range.label === "string"
+                    ? range.label
+                    : i18n._(range.label)}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Select
-            defaultValue="Price Descending"
-            onValueChange={setSelectedSortOption}
+            value={filters.sortOption}
+            onValueChange={(value) =>
+              setFilters((prev) => ({
+                ...prev,
+                sortOption: value as "asc" | "desc",
+              }))
+            }
           >
-            <SelectTrigger className="h-11 truncate rounded bg-dark-2 text-xs">
-              <SelectValue placeholder="Price Descending" />
+            <SelectTrigger className="size-full truncate rounded bg-dark-2 text-xs max-md:h-10 max-md:w-full">
+              <SelectValue placeholder={i18n._(msg`Price Descending`)} />
             </SelectTrigger>
             <SelectContent>
-              {SORT_OPTIONS.map((option) => (
+              {SORT_OPTIONS.map((option, index) => (
                 <SelectItem
-                  key={option.label}
-                  value={option.label}
+                  key={index}
+                  value={option.value}
                   className="text-xs"
                   icon={option.icon}
                 >
-                  {option.label}
+                  {i18n._(option.label)}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
       </div>
-      <div className="relative mt-0 grid h-fit w-full grid-cols-2 justify-between gap-3 overflow-hidden md:grid-cols-4 lg:grid-cols-7">
+      <div className="hide-scrollbar relative mt-0 grid h-[calc(238px*3)] w-full grid-cols-2 justify-between gap-3 overflow-scroll md:grid-cols-4 lg:grid-cols-7">
         {displayData.length === 0 ? (
           <div className="col-span-7 flex items-center justify-center pt-12 text-light-3">
-            No items found
+            <Trans id="upgrade.noItemsFound">No items found</Trans>
           </div>
         ) : (
           <>

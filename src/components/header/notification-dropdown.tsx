@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
@@ -15,11 +16,13 @@ interface NotificationDropDownProps {
   dropDownOpen: boolean;
   setPage: Dispatch<SetStateAction<number>>;
   className?: string;
+  navbar?: boolean;
 }
 
 const NotificationDropDown = ({
   notifications,
   dropDownOpen,
+  navbar,
   setPage,
   className,
 }: NotificationDropDownProps) => {
@@ -76,12 +79,13 @@ const NotificationDropDown = ({
           className &&
             className === "popup-notification-center" &&
             "!w-full right-0 !max-w-full top-0 p-6 max-h-80",
+          navbar && "!border-none",
         )}
       >
         <div className="flex w-full justify-between">
           <div className="flex items-center gap-2 font-semibold text-white">
             <Notification className="text-light-3" />
-            Notifications
+            <Trans id="navbar.notifications">Notifications</Trans>
           </div>
         </div>
         <div
@@ -102,10 +106,14 @@ const NotificationDropDown = ({
               <Ghost className="size-8 text-light-4" />
               <div className="flex w-full flex-col items-center gap-3">
                 <span className="text-sm font-semibold text-light-1">
-                  No Notifications Yet
+                  <Trans id="notification.no_notifications_yet">
+                    No Notifications Yet
+                  </Trans>
                 </span>
                 <span className="text-sm font-medium text-light-4">
-                  Your site activity will be visible here
+                  <Trans id="notification.site_activity_visible_here">
+                    Your site activity will be visible here
+                  </Trans>
                 </span>
               </div>
             </div>

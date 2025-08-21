@@ -5,6 +5,7 @@ interface UpgraderResultComponentProps {
   type: UpgraderResultType;
   skinValue?: number | null;
   selectedSkin?: UpgraderSkinInterface | null;
+  clearSkin: () => void;
 }
 
 interface UpgraderInputProps {
@@ -16,18 +17,21 @@ interface UpgraderInputProps {
   disabled: boolean;
   // multiplier related props
   multiplier: number;
-  setMultiplier: (value: number) => void;
-
   // roll related props
   rollType: RollType;
   setRollType: (type: RollType) => void;
   odds?: number;
-
+  fastMode: boolean;
+  setFastMode: (value: boolean) => void;
   // skin related props
   skinValue?: number | null;
 
   // function to handle play action
   handlePlay?: () => void;
+  setOdds: (odds: number) => void;
+  inputDisabled: boolean;
+  tempValue: number;
+  setTempValue: (value: number) => void;
 }
 
 interface UpgraderBet {

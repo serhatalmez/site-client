@@ -20,7 +20,7 @@ const inputVariants = cva(
         lg: "h-10",
       },
       hasIcon: {
-        true: "pl-10", // Add padding to the left when there's an icon
+        true: "pl-10",
         false: "",
       },
     },

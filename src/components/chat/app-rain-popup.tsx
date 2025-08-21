@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -150,7 +151,7 @@ const RainPopup = () => {
   }, [rain]);
 
   return (
-    <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">
+    <div className="boder-light-2 absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-3">
       <div className="relative h-14 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
         <div className="absolute size-full overflow-hidden  rounded-t-lg">
           <Image
@@ -196,30 +197,6 @@ const RainPopup = () => {
           </div>
         </div>
 
-        {me && (
-          <div className="flex w-full gap-3">
-            <Button
-              variant="secondary"
-              className="w-full"
-              size={"hug-sm"}
-              onClick={() => {
-                if (rainTipModal) {
-                  rainTipModal.openModal();
-                }
-              }}
-            >
-              Tip Rain
-            </Button>
-            <Button
-              className="w-full"
-              size={"hug-sm"}
-              onClick={handleJoinRain}
-              disabled={!me || playerJoined}
-            >
-              {playerJoined ? "Joined" : "Join"}
-            </Button>
-          </div>
-        )}
         {showCaptcha ? (
           <div className="flex w-full flex-col items-center justify-center">
             <div className="origin-center scale-[0.76]">
@@ -234,12 +211,41 @@ const RainPopup = () => {
               />
             </div>
           </div>
-        ) : null}
+        ) : (
+          <>
+            {me && (
+              <div className="flex w-full gap-3">
+                <Button
+                  variant="secondary"
+                  className="w-full"
+                  onClick={() => {
+                    if (rainTipModal) {
+                      rainTipModal.openModal();
+                    }
+                  }}
+                >
+                  <Trans id="chat.rain.tip">Tip Rain</Trans>
+                </Button>
+                <Button
+                  className="w-full font-semibold"
+                  onClick={handleJoinRain}
+                  disabled={!me || playerJoined}
+                >
+                  {playerJoined ? (
+                    <Trans id="chat.rain.joined">Joined</Trans>
+                  ) : (
+                    <Trans id="chat.rain.join">Join</Trans>
+                  )}
+                </Button>
+              </div>
+            )}
+          </>
+        )}
       </div>
       <span
         className="absolute bottom-0 h-[2px] w-full bg-primary"
         ref={progressBarRef}
-      ></span>
+      />
     </div>
   );
 };

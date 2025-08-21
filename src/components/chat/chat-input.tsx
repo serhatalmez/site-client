@@ -1,8 +1,11 @@
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import {
   forwardRef,
   useCallback,
+  useEffect,
   useImperativeHandle,
   useRef,
   useState,
@@ -25,6 +28,7 @@ import type { IEmoji } from "@/types/emoji";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { ChatEmoji } from "./app-chat-emoji";
+import { ChatInputBattleBadge } from "./chat-input-battle-badge";
 
 interface ChatInputProps {
   ref: RefObject<HTMLTextAreaElement>;
@@ -42,19 +46,48 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const tipModal = useModal(EModalType.TIP_USER);
 
     const [inputLength, setInputLength] = useState(0);
+    const [inputValue, setInputValue] = useState("");
+    const [hasUrl, setHasUrl] = useState(false);
+    const [embedUrl, setEmbedUrl] = useState<string | null>(null);
+    const [embedError, setEmbedError] = useState(false);
+
+    const BATTLE_URL_REGEX = /https:\/\/csgold\.gg\/battles\/([A-Za-z0-9-]+)/g;
 
     useImperativeHandle(ref, () => inputRef.current as HTMLTextAreaElement, [
       inputRef,
     ]);
 
+    useEffect(() => {
+      const matches = inputValue.match(BATTLE_URL_REGEX);
+      const has = !!matches && matches.length > 0;
+      setHasUrl(has);
+      setEmbedUrl(has ? matches![0] : null);
+      setEmbedError(false);
+    }, [inputValue]);
+
     const onSendMessage = useMutation({
-      mutationFn: sendChatMessage,
+      mutationFn: async ({
+        room,
+        message,
+      }: {
+        room: EChatRoom;
+        message: string;
+      }) => {
+        await sendChatMessage({ room, message });
+      },
       onSuccess: () => {
         if (inputRef.current) {
-          mentionAddedRef.current = false; // Reset mention added state
           inputRef.current.value = "";
-          inputRef.current.style.height = "auto"; // Reset height after sending
-          setInputLength(0);
+          inputRef.current.style.height = "auto";
+        }
+        setInputLength(0);
+        setInputValue("");
+        mentionAddedRef.current = false;
+        setEmbedError(false);
+      },
+      onError: () => {
+        if (hasUrl) {
+          setEmbedError(true);
         }
       },
     });
@@ -69,6 +102,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           }
 
           inputRef.current.value = newContent;
+          setInputValue(newContent);
           inputRef.current.style.height = "auto";
           inputRef.current.style.height = `${inputRef.current.scrollHeight}px`;
           setInputLength(newContent.length);
@@ -77,17 +111,17 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
       [inputRef],
     );
 
-    const handleEmojiInsert = useCallback((emoji: IEmoji) => {
-      if (inputRef.current) {
-        const currentContent = inputRef.current.value;
-        const newContent = `${currentContent} :${emoji.key}: `;
+    const handleEmojiInsert = useCallback(
+      (emoji: IEmoji) => {
+        if (inputRef.current) {
+          const currentContent = inputRef.current.value;
+          const newContent = `${currentContent} :${emoji.key}: `;
 
-        inputRef.current.value = newContent;
-        inputRef.current.style.height = "auto";
-        inputRef.current.style.height = `${inputRef.current.scrollHeight}px`;
-        setInputLength(newContent.length);
-      }
-    }, []);
+          handleInputChange(newContent);
+        }
+      },
+      [handleInputChange],
+    );
 
     const handleSendMessage = useCallback(() => {
       if (inputRef.current && inputRef.current.value.trim() !== "") {
@@ -109,24 +143,82 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
       if (!me) return;
       tipModal.openModal();
     };
+    const placeHolderText = i18n._("chat.type.message");
+
+    // Render overlay content with blue URL segments
+    const renderFormattedText = () => {
+      const text = inputValue || "";
+      if (!text) return <span>&nbsp;</span>;
+
+      const nodes: React.ReactNode[] = [];
+      let lastIndex = 0;
+
+      for (const match of text.matchAll(BATTLE_URL_REGEX)) {
+        const url = match[0];
+        const start = match.index ?? 0;
+
+        if (start > lastIndex) {
+          nodes.push(
+            <span key={`t-${start}`} className="text-light-3">
+              {text.slice(lastIndex, start)}
+            </span>,
+          );
+        }
+
+        nodes.push(
+          <span
+            key={`u-${start}`}
+            className={cn(embedError ? "text-red-400" : "text-blue-400")}
+          >
+            {url}
+          </span>,
+        );
+
+        lastIndex = start + url.length;
+      }
+
+      if (lastIndex < text.length) {
+        nodes.push(
+          <span key="t-end" className="text-light-3">
+            {text.slice(lastIndex)}
+          </span>,
+        );
+      }
+
+      return nodes;
+    };
 
     return (
-      <div className="-mt-4 flex w-full flex-col gap-2">
+      <div className="flex w-full flex-col gap-2">
         <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
-          <textarea
-            placeholder="Type message"
-            className={cn(
-              "relative flex size-full resize-none text-wrap bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3",
-              !me && "placeholder:text-light-5 text-light-5",
-            )}
-            onChange={(e) => handleInputChange(e.target.value)}
-            onKeyDown={handleKeyDown}
-            ref={inputRef}
-            rows={1}
-            maxLength={160}
-            disabled={!me}
-            style={{ height: "auto", overflow: "auto" }}
-          />
+          <div className="relative flex-1">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-0 overflow-hidden whitespace-pre-wrap break-words text-sm font-medium"
+            >
+              {renderFormattedText()}
+            </div>
+
+            <textarea
+              placeholder={placeHolderText}
+              className={cn(
+                "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3 text-transparent caret-light-2",
+                !me && "placeholder:text-light-5 caret-light-5",
+              )}
+              onChange={(e) => handleInputChange(e.target.value)}
+              onKeyDown={handleKeyDown}
+              ref={inputRef}
+              rows={1}
+              maxLength={160}
+              disabled={!me}
+            />
+          </div>
+
+          {inputLength > 120 && (
+            <div className="absolute bottom-1 right-24 text-xs text-light-5">
+              {inputLength}/160
+            </div>
+          )}
 
           <Popover>
             <PopoverTrigger
@@ -147,13 +239,33 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           </Popover>
           <Button
             variant={"secondary"}
-            className="!h-full min-w-[34px] p-2"
+            className={cn(
+              "!h-full min-w-[34px] p-2",
+              hasUrl &&
+                !embedError &&
+                "bg-blue-500/20 hover:bg-blue-500/30 border-blue-500/40",
+              hasUrl &&
+                embedError &&
+                "bg-red-500/20 hover:bg-red-500/30 border-red-500/40",
+            )}
             onClick={handleSendMessage}
             disabled={!me}
           >
-            <SendIcon className="size-[18px]" />
+            <SendIcon
+              className={cn(
+                "size-[18px]",
+                hasUrl && !embedError && "text-blue-400",
+                hasUrl && embedError && "text-red-400",
+              )}
+            />
           </Button>
         </div>
+
+        <ChatInputBattleBadge
+          visible={hasUrl && !!inputValue}
+          embedError={embedError}
+        />
+
         <div className="flex w-full justify-between px-0.5">
           <div
             className={cn(
@@ -163,7 +275,10 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             onClick={handleSendTipButtonClick}
           >
             <Tip className="size-4" />
-            <div className="text-sm font-medium">Send Tip</div>
+            <div className="text-sm font-medium">
+              {" "}
+              <Trans id="chat.footer.tip">Send Tip</Trans>
+            </div>
           </div>
 
           <div
@@ -171,7 +286,9 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
           >
             <ChatRules className="size-4" />
-            <div className="text-sm font-medium">Chat Rules</div>
+            <div className="text-sm font-medium">
+              <Trans id="chat.footer.rules">Chat Rules</Trans>
+            </div>
           </div>
         </div>
       </div>
@@ -180,4 +297,4 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
 );
 
 ChatInput.displayName = "ChatInput";
-export default ChatInput;
+export { ChatInput };

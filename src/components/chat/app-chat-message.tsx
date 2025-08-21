@@ -16,6 +16,7 @@ import User from "@/icons/user.svg";
 
 import { Button } from "../ui/button";
 import { Popover, PopoverContent } from "../ui/popover";
+import { ChatEmbeddedBattle } from "./app-chat-embedded-battle";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -55,7 +56,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     return (
       <Popover>
         <PopoverTrigger className={messageClassNames}>
-          <div className="w-fulll relative h-full grow">
+          <div className="break-word relative size-full grow whitespace-pre-wrap break-all ">
             {isMessageUserOrSystem && (
               <div className="float-left mr-2 flex items-center gap-2 text-xs">
                 {message.type !== EMessageType.USER && (
@@ -75,12 +76,16 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                 )}
               </div>
             )}
-            {message && message.user?.username && (
-              <MessageContent
-                message={message}
-                readerName={me?.username || ""}
-              />
-            )}
+            {message &&
+              message.user?.username &&
+              message.type === EMessageType.USER &&
+              message.message &&
+              message.additionalData?.type !== "EMBEDDED_BATTLE" && (
+                <MessageContent
+                  message={message}
+                  readerName={me?.username || ""}
+                />
+              )}
 
             {!isCurrentUser && message.type === EMessageType.USER && (
               <PopoverContent
@@ -125,6 +130,19 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   users={message.additionalData.users}
                   game={message.additionalData.game.type}
                   prize={message.additionalData.prize}
+                />
+              )}
+
+            {message.type === EMessageType.USER &&
+              message.additionalData?.type === "EMBEDDED_BATTLE" && (
+                <ChatEmbeddedBattle
+                  url={`https://csgold.gg/battles/${message.additionalData.battleData.battleID}`}
+                  summary={{
+                    userMode: message.additionalData.battleData.userMode,
+                    gameMode: message.additionalData.battleData.gameMode,
+                    joinCost: message.additionalData.battleData.joinCost,
+                  }}
+                  message={message.message}
                 />
               )}
           </div>

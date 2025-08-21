@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 
 import { EModalType } from "@/features/modal/types";
@@ -28,7 +29,10 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
       </div>
       <div className="z-10 flex items-center gap-1">
         <Coin className="size-3.5 text-yellow-2" />
-        <span className="text-xs font-semibold text-light-1">Rain</span>
+        <span className="text-xs font-semibold text-light-1">
+          {" "}
+          <Trans id="chat.message.rain.tip.1">Rain</Trans>
+        </span>
       </div>
       <div className="z-10 flex flex-wrap items-center gap-x-1 break-words text-xs font-semibold text-light-2">
         <div
@@ -55,7 +59,9 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
             useRank
           />
         </div>
-        <span>tipped</span>
+        <span>
+          <Trans id="chat.message.rain.tip.2">tipped</Trans>
+        </span>
         <div className="flex items-center gap-1 break-words text-white">
           <Coin />
           <span>{commafy(prize)}</span>

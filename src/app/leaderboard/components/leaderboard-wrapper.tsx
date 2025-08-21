@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -121,11 +122,11 @@ const LeaderboardWrapper = () => {
             showContent={false}
             tabs={[
               {
-                name: "Weekly",
+                name: t`Weekly`,
                 content: <></>,
               },
               {
-                name: "Raffle",
+                name: t`Raffle`,
                 content: <></>,
               },
               ...(me && haveUsedCode
@@ -140,12 +141,12 @@ const LeaderboardWrapper = () => {
           />
           <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
             {activeTab === 0
-              ? "Weekly Leaderboard"
+              ? t`Weekly Leaderboard`
               : activeTab === 1
-                ? "Raffle"
+                ? t`Raffle`
                 : activeTab === 2
-                  ? `${creatorName} Leaderboard`
-                  : "My Leaderboard"}
+                  ? t`${creatorName} Leaderboard`
+                  : t`My Leaderboard`}
           </div>
           <Button
             onClick={() =>

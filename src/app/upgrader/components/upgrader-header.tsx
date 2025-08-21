@@ -1,4 +1,5 @@
 "use client";
+import { Trans } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -6,16 +7,9 @@ import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Bolt from "@/icons/bolt.svg";
 import Safety from "@/icons/safety.svg";
 import Upgrader from "@/icons/upgrader.svg";
-export default function UpgraderHeader({
-  fastMode,
-  setFastMode,
-}: {
-  fastMode: boolean;
-  setFastMode: (value: boolean) => void;
-}) {
+export default function UpgraderHeader() {
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const router = useRouter();
 
@@ -31,27 +25,20 @@ export default function UpgraderHeader({
         </Button>
 
         <div className="flex items-center gap-2.5">
-          <Upgrader className="size-[18px] text-light-2" />
-          <p className="font-bold text-white">Upgrader</p>
+          <Upgrader className="size-4 text-light-2" />
+          <p className="font-bold text-white">
+            <Trans id="upgrader.title">Upgrader</Trans>
+          </p>
         </div>
       </div>
 
       <div className="flex items-center gap-1">
+        <VolumeSlider className="relative w-max " iconColor="text-light-2" />
         <Button
           variant="ghost"
           size="icon"
-          onClick={() => setFastMode(!fastMode)}
-          className="relative size-8"
+          onClick={() => openModal({ game: "Upgrader" })}
         >
-          <Bolt
-            className={`!size-3 text-light-2 transition-all duration-300 ease-in-out ${
-              fastMode ? "text-yellow-400" : "text-light-2"
-            }`}
-          />
-          <span className="sr-only">Toggle Fast Mode</span>
-        </Button>
-        <VolumeSlider className="relative w-max " iconColor="text-light-2" />
-        <Button variant="ghost" size="icon" onClick={openModal}>
           <Safety className="size-4 text-light-2" />
         </Button>
       </div>

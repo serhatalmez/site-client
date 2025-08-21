@@ -3,11 +3,11 @@ import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { CreatorLeaderboardEntries } from "@/app/landing/components/creator-leaderboard";
+import { useAppStore } from "@/features/app/store";
 import type {
   CreatorLeaderboard,
   IParticipant,
-} from "@/contexts/LeaderBoardContext/types";
-import { useAppStore } from "@/features/app/store";
+} from "@/features/leaderboard/types";
 import Coin from "@/icons/coin.svg";
 import Points from "@/icons/points.svg";
 import Trophy from "@/icons/trophy.svg";

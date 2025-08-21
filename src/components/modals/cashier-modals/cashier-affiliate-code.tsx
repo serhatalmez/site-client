@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -7,13 +8,15 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Icons } from "@/constants/icons";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
 import {
   affiliateUse,
   getUsedAffiliateCode,
 } from "@/features/affiliates/domain";
 import { getDailyBonusCap } from "@/features/wallet/domain";
+import Check from "@/icons/check.svg";
+import Coin from "@/icons/coin.svg";
+import InfoFilled from "@/icons/info_filled.svg";
 
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input";
@@ -57,11 +60,14 @@ const AffiliateCode = () => {
   return (
     <div className="flex w-full animate-fade-in flex-col gap-3">
       <div className="flex w-full items-center gap-1">
-        <span className="text-sm font-medium text-light-3">Referral Code</span>
+        <span className="text-sm font-medium text-light-3">
+          {" "}
+          <Trans id="profile.affiliate.referralCode">Referral Code</Trans>
+        </span>
         <TooltipProvider delayDuration={300}>
           <Tooltip>
             <TooltipTrigger className="cursor-pointer">
-              <Icons.InfoFilled className="size-4 text-light-4" />
+              <InfoFilled className="size-4 text-light-4" />
             </TooltipTrigger>
             <TooltipContent
               side="top"
@@ -71,9 +77,11 @@ const AffiliateCode = () => {
               <div className="flex flex-col gap-3 p-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Icons.Coin className="size-4 text-yellow-2" />
+                    <Coin className="size-4 text-yellow-2" />
                     <span className="font-semibold text-white">
-                      5% Deposit Bonus
+                      <Trans id="cashier.affiliate.depositBonus.1">
+                        5% Deposit Bonus
+                      </Trans>
                     </span>
                   </div>
                   <span className={`text-sm font-medium  text-light-2`}>
@@ -98,9 +106,11 @@ const AffiliateCode = () => {
                 </div>
 
                 <p className="text-sm text-light-3">
-                  Get up to{" "}
-                  <span className="font-medium text-white">100 coins</span>{" "}
-                  extra every 24 hours by depositing using affiliate codes.
+                  <Trans id="profile.affiliate.getCoins">
+                    Get up to{" "}
+                    <span className="font-medium text-white">100 coins</span>{" "}
+                    extra every 24 hours by depositing using affiliate codes.
+                  </Trans>
                 </p>
               </div>
             </TooltipContent>
@@ -108,10 +118,10 @@ const AffiliateCode = () => {
         </TooltipProvider>
         <div className="flex gap-1">
           <div className="rounded-full bg-[#25392E] px-2 py-1 text-xs font-medium text-[#58F67B]">
-            %5 Deposit
+            <Trans id="cashier.affiliate.depositBonus.2"> %5 Deposit</Trans>
           </div>
           <div className="rounded-full bg-[#463D20] px-2 py-1 text-xs font-medium text-yellow-2">
-            + 3 Free Cases
+            <Trans id="cashier.affiliate.freeCases.1cls"> + 3 Free Cases</Trans>
           </div>
         </div>
       </div>
@@ -141,24 +151,26 @@ const AffiliateCode = () => {
         >
           {RedeemCodeMutation.isSuccess ? (
             <div className="flex items-center gap-2">
-              <Icons.Check className="size-4" />
-              Claimed
+              <Check className="size-4" />
+              <Trans id="profile.affiliate.claimed">Claimed</Trans>
             </div>
           ) : RedeemCodeMutation.isPending ? (
-            "Claiming..."
+            <Trans id="profile.affiliate.claiming">Claiming...</Trans>
           ) : isInCooldown ? (
-            "Cooldown"
+            <Trans id="profile.affiliate.cooldown">Cooldown</Trans>
           ) : (
-            "Claim"
+            <Trans id="profile.affiliate.claim">Claim</Trans>
           )}{" "}
         </Button>
       </div>
 
       {isInCooldown && (
         <p className="text-xs text-light-3">
-          You can change your affiliate code again on{" "}
-          <span className="text-yellow-3">{canChangeDate}</span> or after one
-          deposit.
+          <Trans id="profile.affiliate.changeCode">
+            You can change your affiliate code again on{" "}
+            <span className="text-yellow-3">{canChangeDate}</span> or after one
+            deposit.
+          </Trans>
         </p>
       )}
     </div>

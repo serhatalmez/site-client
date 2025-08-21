@@ -1,3 +1,4 @@
+import { i18n } from "@lingui/core";
 import { memo, useMemo } from "react";
 
 import {
@@ -31,6 +32,10 @@ const BattleUsers = memo(
 
     const Icon = BattleModeIcons[mode as keyof typeof BattleModeIcons];
     const colorText = BattleModeColors[mode as keyof typeof BattleModeColors];
+
+    const modeTextConfig =
+      BattleModeTexts[mode as keyof typeof BattleModeTexts];
+
     const formattedUsers = useMemo(() => {
       return Array.from(
         { length: newSlots },
@@ -46,7 +51,6 @@ const BattleUsers = memo(
 
     return (
       <div className="flex flex-col gap-4 md:gap-6">
-        {/* Game mode and tags section */}
         <div className="flex items-center justify-start gap-2 md:gap-4">
           <div className={cn("flex items-center gap-2", colorText)}>
             <Icon className={cn("size-3.5", isHistory && "text-[#5A6071]")} />
@@ -56,7 +60,7 @@ const BattleUsers = memo(
                 isHistory && "text-[#5A6071]",
               )}
             >
-              {BattleModeTexts[mode as keyof typeof BattleModeTexts]}
+              {i18n._(modeTextConfig.label)}
             </span>
           </div>
 

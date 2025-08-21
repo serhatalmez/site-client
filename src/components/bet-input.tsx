@@ -1,5 +1,7 @@
 "use client";
 
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react/macro";
 import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -23,6 +25,9 @@ interface BetInputProps {
   inputClassName?: string;
   buttonPressSound?: boolean;
   disabled?: boolean;
+  useBlur?: boolean;
+  tempValue?: number;
+  setTempValue?: (value: number) => void;
 }
 
 const BetInput = ({
@@ -36,9 +41,11 @@ const BetInput = ({
   inputClassName = "",
   buttonPressSound = false,
   disabled = false,
+  useBlur = false,
+  tempValue = 0,
+  setTempValue = () => {},
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
-
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -64,6 +71,29 @@ const BetInput = ({
     setAmount(amount);
   };
 
+  const handleInputWithBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    if (!useBlur) return;
+    const { value } = e.target;
+    const amount = parseFloat(value);
+    setTempValue(amount);
+  };
+
+  const handleBlur = () => {
+    if (!useBlur) return;
+    const amount = tempValue;
+    if (amount > maxAmount) {
+      setTempValue(maxAmount);
+      setAmount(maxAmount);
+      return;
+    }
+    if (amount < minAmount) {
+      setTempValue(minAmount);
+      setAmount(minAmount);
+      return;
+    }
+    setAmount(amount);
+  };
+
   const setAmount = (amount: number) => {
     const value = parseFloat(amount.toFixed(2));
     onBetAmountChange(value);
@@ -71,6 +101,7 @@ const BetInput = ({
 
   const clear = () => {
     setAmount(0);
+    setTempValue(0);
   };
 
   function handleButtonPressSound() {
@@ -90,12 +121,24 @@ const BetInput = ({
         <Input
           type="number"
           className={cn(
-            " text-white  placeholder:text-light-4 pl-0 bg-transparent",
+            "text-white placeholder:text-light-4 placeholder:pl-0 pl-0 bg-transparent",
             inputClassName,
           )}
-          onChange={handleInput}
-          placeholder="Enter play amount"
-          value={betAmount > 0 ? betAmount : ""}
+          onChange={useBlur ? handleInputWithBlur : handleInput}
+          onBlur={useBlur ? handleBlur : undefined}
+          placeholder={i18n._({
+            id: "enter.play.amount",
+            message: "Enter play amount",
+          })}
+          value={
+            useBlur
+              ? tempValue > 0
+                ? tempValue
+                : ""
+              : betAmount > 0
+                ? betAmount
+                : ""
+          }
           ref={inputRef}
           variant={type === "mines" ? "transparent" : "default"}
           disabled={disabled}
@@ -111,7 +154,9 @@ const BetInput = ({
               onClick={clear}
               disabled={disabled}
             >
-              <span>CLEAR</span>
+              <span>
+                <Trans id="bet.input.clear">CLEAR</Trans>
+              </span>
             </Button>
           )}
 
@@ -144,7 +189,11 @@ const BetInput = ({
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
             handleButtonPressSound();
-            setAmount(betAmount / 2);
+            if (betAmount / 2 < minAmount) {
+              setAmount(minAmount);
+            } else {
+              setAmount(betAmount / 2);
+            }
           }}
           disabled={disabled}
         >

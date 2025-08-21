@@ -15,238 +15,520 @@ import {
   Users,
 } from "lucide-react";
 
-const GameInfoCards = {
+const getGameInfoCards = () => ({
   BATTLES: {
-    title: "Case Battles",
+    titleId: "gameInfoCards.battles.title",
+    titleDefault: "Case Battles",
     className: "md:!max-w-[800px]",
-    description:
+    descriptionId: "gameInfoCards.battles.description",
+    descriptionDefault:
       "Compete in thrilling case openings against other players. Choose from multiple battle modes and test your luck in 1v1, 1v1v1, or team battles. Each mode offers a unique twist on the classic case opening experience.",
     features: [
-      { icon: Users, text: "Multiple Modes" },
-      { icon: Shield, text: "Provably Fair" },
-      { icon: Dice1, text: "Battle your friends" },
+      {
+        icon: Users,
+        textId: "gameInfoCards.battles.features.1",
+        textDefault: "Multiple Modes",
+      },
+      {
+        icon: Shield,
+        textId: "gameInfoCards.battles.features.2",
+        textDefault: "Provably Fair",
+      },
+      {
+        icon: Dice1,
+        textId: "gameInfoCards.battles.features.3",
+        textDefault: "Battle your friends",
+      },
     ],
     modes: [
       {
-        name: "Normal",
-        description: "Classic head-to-head battles where highest value wins",
-        formats: "1v1, 1v1v1, 1v1v1v1, 2v2",
+        nameId: "gameInfoCards.battles.modes.normal.name",
+        nameDefault: "Normal",
+        descriptionId: "gameInfoCards.battles.modes.normal.description",
+        descriptionDefault:
+          "Classic head-to-head battles where highest value wins",
+        formatsId: "gameInfoCards.battles.modes.normal.formats",
+        formatsDefault: "1v1, 1v1v1, 1v1v1v1, 2v2",
       },
       {
-        name: "Cursed",
-        description: "Reverse battles where lowest value wins",
-        formats: "1v1, 1v1v1, 1v1v1v1, 2v2",
+        nameId: "gameInfoCards.battles.modes.cursed.name",
+        nameDefault: "Cursed",
+        descriptionId: "gameInfoCards.battles.modes.cursed.description",
+        descriptionDefault: "Reverse battles where lowest value wins",
+        formatsId: "gameInfoCards.battles.modes.cursed.formats",
+        formatsDefault: "1v1, 1v1v1, 1v1v1v1, 2v2",
       },
       {
-        name: "Group",
-        description: "All drops combined and split between players",
-        formats: "Free-for-all",
+        nameId: "gameInfoCards.battles.modes.group.name",
+        nameDefault: "Group",
+        descriptionId: "gameInfoCards.battles.modes.group.description",
+        descriptionDefault: "All drops combined and split between players",
+        formatsId: "gameInfoCards.battles.modes.group.formats",
+        formatsDefault: "Free-for-all",
       },
     ],
     rules: [
-      "Select your preferred battle mode and team size",
-      "Choose your cases to open in the battle",
-      "All participants must confirm to start the battle",
-      "Winners are determined based on the battle mode rules",
+      {
+        id: "gameInfoCards.battles.rules.0",
+        default: "Select your preferred battle mode and team size",
+        key: "battles-rule-0",
+      },
+      {
+        id: "gameInfoCards.battles.rules.1",
+        default: "Choose your cases to open in the battle",
+        key: "battles-rule-1",
+      },
+      {
+        id: "gameInfoCards.battles.rules.2",
+        default: "All participants must confirm to start the battle",
+        key: "battles-rule-2",
+      },
+      {
+        id: "gameInfoCards.battles.rules.3",
+        default: "Winners are determined based on the battle mode rules",
+        key: "battles-rule-3",
+      },
     ],
   },
   CASE: {
-    title: "Case Opening",
-    description:
+    titleId: "gameInfoCards.case.title",
+    titleDefault: "Case Opening",
+    descriptionId: "gameInfoCards.case.description",
+    descriptionDefault:
       "Open a case and win a skin. The skin you win is determined by the case you open. Confirm the drop rates by clicking on a case.",
     features: [
-      { icon: Shield, text: "Provably Fair" },
-      { icon: Timer, text: "Instant Results" },
-      { icon: Sparkles, text: "High Quality Skins" },
+      {
+        icon: Shield,
+        textId: "gameInfoCards.case.features.1",
+        textDefault: "Provably Fair",
+      },
+      {
+        icon: Timer,
+        textId: "gameInfoCards.case.features.2",
+        textDefault: "Instant Results",
+      },
+      {
+        icon: Sparkles,
+        textId: "gameInfoCards.case.features.3",
+        textDefault: "High Quality Skins",
+      },
     ],
     rules: [
-      "You can open multiple cases at once.",
-      "Demo mode is available to test the game using real odds.",
+      {
+        id: "gameInfoCards.case.rules.0",
+        default: "You can open multiple cases at once.",
+        key: "case-rule-0",
+      },
+      {
+        id: "gameInfoCards.case.rules.1",
+        default: "Demo mode is available to test the game using real odds.",
+        key: "case-rule-1",
+      },
     ],
   },
   PLINKO: {
-    title: "Plinko",
-    description:
+    titleId: "gameInfoCards.plinko.title",
+    titleDefault: "Plinko",
+    descriptionId: "gameInfoCards.plinko.description",
+    descriptionDefault:
       "Experience Plinko with customizable difficulty levels. Choose between different risk levels, each offering unique multiplier ranges. Adjust the number of rows to fine-tune your gaming experience.",
     features: [
-      { icon: Settings, text: "Adjustable Difficulty" },
-      { icon: Target, text: "Multiple Risk Levels" },
-      { icon: Percent, text: "Variable Multipliers" },
+      {
+        icon: Settings,
+        textId: "gameInfoCards.plinko.features.1",
+        textDefault: "Adjustable Difficulty",
+      },
+      {
+        icon: Target,
+        textId: "gameInfoCards.plinko.features.2",
+        textDefault: "Multiple Risk Levels",
+      },
+      {
+        icon: Percent,
+        textId: "gameInfoCards.plinko.features.3",
+        textDefault: "Variable Multipliers",
+      },
     ],
     cards: [
       {
-        name: "Easy",
-        description: "More consistent returns, lower maximum multipliers",
+        nameId: "gameInfoCards.plinko.cards.easy.name",
+        nameDefault: "Easy",
+        descriptionId: "gameInfoCards.plinko.cards.easy.description",
+        descriptionDefault:
+          "More consistent returns, lower maximum multipliers",
       },
       {
-        name: "Medium",
-        description: "Balanced risk and reward ratio, fair multiplier range",
+        nameId: "gameInfoCards.plinko.cards.medium.name",
+        nameDefault: "Medium",
+        descriptionId: "gameInfoCards.plinko.cards.medium.description",
+        descriptionDefault:
+          "Balanced risk and reward ratio, fair multiplier range",
       },
       {
-        name: "Hard",
-        description: "Highly volatile, maximum potential returns",
+        nameId: "gameInfoCards.plinko.cards.hard.name",
+        nameDefault: "Hard",
+        descriptionId: "gameInfoCards.plinko.cards.hard.description",
+        descriptionDefault: "Highly volatile, maximum potential returns",
       },
       {
-        name: "Difficulty",
-        description: "Controls the range of possible multipliers",
+        nameId: "gameInfoCards.plinko.cards.difficulty.name",
+        nameDefault: "Difficulty",
+        descriptionId: "gameInfoCards.plinko.cards.difficulty.description",
+        descriptionDefault: "Controls the range of possible multipliers",
       },
       {
-        name: "Row Count",
-        description: "Affects the variance of multiplier outcomes",
+        nameId: "gameInfoCards.plinko.cards.rowCount.name",
+        nameDefault: "Row Count",
+        descriptionId: "gameInfoCards.plinko.cards.rowCount.description",
+        descriptionDefault: "Affects the variance of multiplier outcomes",
       },
       {
-        name: "Social Balls",
-        description: "Check other users balls dropping in real-time",
+        nameId: "gameInfoCards.plinko.cards.socialBalls.name",
+        nameDefault: "Social Balls",
+        descriptionId: "gameInfoCards.plinko.cards.socialBalls.description",
+        descriptionDefault: "Check other users balls dropping in real-time",
       },
     ],
     rules: [
-      "Select your preferred difficulty level to determine potential multipliers",
-      "Choose the number of rows to adjust the multiplier ranges",
-      "Higher difficulties offer larger maximum multipliers but lower minimum values",
-      "More rows increase the possible multiplier variations",
+      {
+        id: "gameInfoCards.plinko.rules.0",
+        default:
+          "Select your preferred difficulty level to determine potential multipliers",
+        key: "plinko-rule-0",
+      },
+      {
+        id: "gameInfoCards.plinko.rules.1",
+        default: "Choose the number of rows to adjust the multiplier ranges",
+        key: "plinko-rule-1",
+      },
+      {
+        id: "gameInfoCards.plinko.rules.2",
+        default:
+          "Higher difficulties offer larger maximum multipliers but lower minimum values",
+        key: "plinko-rule-2",
+      },
+      {
+        id: "gameInfoCards.plinko.rules.3",
+        default: "More rows increase the possible multiplier variations",
+        key: "plinko-rule-3",
+      },
     ],
   },
   ROULETTE: {
-    title: "Classic Spin",
+    titleId: "gameInfoCards.roulette.title",
+    titleDefault: "Classic Spin",
     className: "md:!max-w-[660px]",
-    description:
+    descriptionId: "gameInfoCards.roulette.description",
+    descriptionDefault:
       "Experience the thrill of our premium online spin, featuring instant results and provably fair technology.",
     features: [
-      { icon: Timer, text: "25 Second Rounds" },
-      { icon: Shield, text: "Provably Fair" },
-      { icon: Sparkles, text: "Transparent History" },
+      {
+        icon: Timer,
+        textId: "gameInfoCards.roulette.features.1",
+        textDefault: "25 Second Rounds",
+      },
+      {
+        icon: Shield,
+        textId: "gameInfoCards.roulette.features.2",
+        textDefault: "Provably Fair",
+      },
+      {
+        icon: Sparkles,
+        textId: "gameInfoCards.roulette.features.3",
+        textDefault: "Transparent History",
+      },
     ],
     rules: [
-      "Minimum amount: 0.10 coins. Maximum amount varies by color",
-      "Spin wheel with numbers 1-16",
+      {
+        id: "gameInfoCards.roulette.rules.0",
+        default: "Minimum amount: 0.10 coins. Maximum amount varies by color",
+        key: "roulette-rule-0",
+      },
+      {
+        id: "gameInfoCards.roulette.rules.1",
+        default: "Spin wheel with numbers 1-16",
+        key: "roulette-rule-1",
+      },
     ],
     multipliers: [
-      { name: "Black", value: "2x" },
-      { name: "Gold", value: "14x" },
-      { name: "White", value: "2x" },
-      { name: "Inferno", value: "7x" },
+      {
+        nameId: "gameInfoCards.roulette.multipliers.black.name",
+        nameDefault: "Black",
+        valueId: "gameInfoCards.roulette.multipliers.black.value",
+        valueDefault: "2x",
+      },
+      {
+        nameId: "gameInfoCards.roulette.multipliers.gold.name",
+        nameDefault: "Gold",
+        valueId: "gameInfoCards.roulette.multipliers.gold.value",
+        valueDefault: "14x",
+      },
+      {
+        nameId: "gameInfoCards.roulette.multipliers.white.name",
+        nameDefault: "White",
+        valueId: "gameInfoCards.roulette.multipliers.white.value",
+        valueDefault: "2x",
+      },
+      {
+        nameId: "gameInfoCards.roulette.multipliers.inferno.name",
+        nameDefault: "Inferno",
+        valueId: "gameInfoCards.roulette.multipliers.inferno.value",
+        valueDefault: "7x",
+      },
     ],
   },
   RAFFLE: {
-    title: "Raffle Leaderboard",
-    description:
+    titleId: "gameInfoCards.raffle.title",
+    titleDefault: "Raffle Leaderboard",
+    descriptionId: "gameInfoCards.raffle.description",
+    descriptionDefault:
       "Join our weekly raffle system where your gameplay earns you tickets for a chance to win big! The more you play, the more tickets you earn, increasing your chances of winning. Our provably fair system ensures completely random and transparent winner selection.",
     features: [
-      { icon: Calendar, text: "Weekly Draws" },
-      { icon: Shield, text: "Provably Fair" },
-      { icon: Gift, text: "Free KYC Ticket" },
+      {
+        icon: Calendar,
+        textId: "gameInfoCards.raffle.features.1",
+        textDefault: "Weekly Draws",
+      },
+      {
+        icon: Shield,
+        textId: "gameInfoCards.raffle.features.2",
+        textDefault: "Provably Fair",
+      },
+      {
+        icon: Gift,
+        textId: "gameInfoCards.raffle.features.3",
+        textDefault: "Free KYC Ticket",
+      },
     ],
     rules: [
-      "Competition period runs for 7 days",
-      "Earn tickets based on game mode house edge",
-      "Get a free ticket by completing KYC",
-      "Winners randomly selected through provably fair system",
-      "Multiple tickets increase winning chances",
+      {
+        id: "gameInfoCards.raffle.rules.0",
+        default: "Competition period runs for 7 days",
+        key: "raffle-rule-0",
+      },
+      {
+        id: "gameInfoCards.raffle.rules.1",
+        default: "Earn tickets based on game mode house edge",
+        key: "raffle-rule-1",
+      },
+      {
+        id: "gameInfoCards.raffle.rules.2",
+        default: "Get a free ticket by completing KYC",
+        key: "raffle-rule-2",
+      },
+      {
+        id: "gameInfoCards.raffle.rules.3",
+        default: "Winners randomly selected through provably fair system",
+        key: "raffle-rule-3",
+      },
+      {
+        id: "gameInfoCards.raffle.rules.4",
+        default: "Multiple tickets increase winning chances",
+        key: "raffle-rule-4",
+      },
     ],
     keyInfo: [
       {
-        name: "Duration",
-        text: "7 Days, check timer for reset",
+        nameId: "gameInfoCards.raffle.keyInfo.duration.name",
+        nameDefault: "Duration",
+        textId: "gameInfoCards.raffle.keyInfo.duration.text",
+        textDefault: "7 Days, check timer for reset",
       },
       {
-        name: "Tickets",
-        text: "Earned through gameplay",
+        nameId: "gameInfoCards.raffle.keyInfo.tickets.name",
+        nameDefault: "Tickets",
+        textId: "gameInfoCards.raffle.keyInfo.tickets.text",
+        textDefault: "Earned through gameplay",
       },
       {
-        name: "Winners",
-        text: "Random fair selection",
+        nameId: "gameInfoCards.raffle.keyInfo.winners.name",
+        nameDefault: "Winners",
+        textId: "gameInfoCards.raffle.keyInfo.winners.text",
+        textDefault: "Random fair selection",
       },
     ],
   },
   LEADERBOARD: {
-    title: "Weekly Leaderboard",
-    description:
+    titleId: "gameInfoCards.leaderboard.title",
+    titleDefault: "Weekly Leaderboard",
+    descriptionId: "gameInfoCards.leaderboard.description",
+    descriptionDefault:
       "Compete against other players in our weekly leaderboard challenge. Earn points based on your gameplay across different game modes, where higher risk games reward more points. Rise to the top and claim your position as the weekly champion!",
     features: [
-      { icon: Calendar, text: "Weekly Resets" },
-      { icon: Calculator, text: "Play Points" },
-      { icon: Crown, text: "Weekly Rewards" },
+      {
+        icon: Calendar,
+        textId: "gameInfoCards.leaderboard.features.1",
+        textDefault: "Weekly Resets",
+      },
+      {
+        icon: Calculator,
+        textId: "gameInfoCards.leaderboard.features.2",
+        textDefault: "Play Points",
+      },
+      {
+        icon: Crown,
+        textId: "gameInfoCards.leaderboard.features.3",
+        textDefault: "Weekly Rewards",
+      },
     ],
     rules: [
-      "Competition runs for exactly 7 days",
-      "Points awarded scale with game mode house edge",
-      "Higher risk games = more points potential",
-      "Winner determined by total points accumulated",
+      {
+        id: "gameInfoCards.leaderboard.rules.0",
+        default: "Competition runs for exactly 7 days",
+        key: "leaderboard-rule-0",
+      },
+      {
+        id: "gameInfoCards.leaderboard.rules.1",
+        default: "Points awarded scale with game mode house edge",
+        key: "leaderboard-rule-1",
+      },
+      {
+        id: "gameInfoCards.leaderboard.rules.2",
+        default: "Higher risk games = more points potential",
+        key: "leaderboard-rule-2",
+      },
+      {
+        id: "gameInfoCards.leaderboard.rules.3",
+        default: "Winner determined by total points accumulated",
+        key: "leaderboard-rule-3",
+      },
     ],
     pointSystem: [
       {
-        name: "Duration",
-        text: "7 Days, check timer for reset",
+        nameId: "gameInfoCards.leaderboard.pointSystem.duration.name",
+        nameDefault: "Duration",
+        textId: "gameInfoCards.leaderboard.pointSystem.duration.text",
+        textDefault: "7 Days, check timer for reset",
       },
       {
-        name: "Scoring",
-        text: "The more you play, the more points you earn",
+        nameId: "gameInfoCards.leaderboard.pointSystem.scoring.name",
+        nameDefault: "Scoring",
+        textId: "gameInfoCards.leaderboard.pointSystem.scoring.text",
+        textDefault: "The more you play, the more points you earn",
       },
       {
-        name: "Victory",
-        text: "Highest point total wins",
+        nameId: "gameInfoCards.leaderboard.pointSystem.victory.name",
+        nameDefault: "Victory",
+        textId: "gameInfoCards.leaderboard.pointSystem.victory.text",
+        textDefault: "Highest point total wins",
       },
     ],
   },
   CHAT: {
-    title: "Chat Rules",
+    titleId: "gameInfoCards.chat.title",
+    titleDefault: "Chat Rules",
     className: "md:!max-w-[800px]",
-    description:
+    descriptionId: "gameInfoCards.chat.description",
+    descriptionDefault:
       "Ensure a positive and respectful environment for all users. Our chat system is designed to foster meaningful interactions while maintaining community standards. Follow these guidelines to keep conversations constructive and enjoyable for everyone.",
     features: [
-      { icon: Shield, text: "24/7 Moderation" },
-      { icon: MessageCircle, text: "Safe Environment" },
-      { icon: Ban, text: "No-Spam Policy" },
+      {
+        icon: Shield,
+        textId: "gameInfoCards.chat.features.1",
+        textDefault: "24/7 Moderation",
+      },
+      {
+        icon: MessageCircle,
+        textId: "gameInfoCards.chat.features.2",
+        textDefault: "Safe Environment",
+      },
+      {
+        icon: Ban,
+        textId: "gameInfoCards.chat.features.3",
+        textDefault: "No-Spam Policy",
+      },
     ],
     categories: [
       {
-        name: "General Conduct",
-        description: "Basic rules for respectful communication",
-        guidelines: "No harassment, spam, or offensive content",
+        nameId: "gameInfoCards.chat.categories.generalConduct.name",
+        nameDefault: "General Conduct",
+        descriptionId:
+          "gameInfoCards.chat.categories.generalConduct.description",
+        descriptionDefault: "Basic rules for respectful communication",
+        guidelinesId: "gameInfoCards.chat.categories.generalConduct.guidelines",
+        guidelinesDefault: "No harassment, spam, or offensive content",
       },
       {
-        name: "Scam Prevention",
-        description: "Tips to avoid scams and protect your account",
-        guidelines: "Do not make trades outside the platform related to tips",
+        nameId: "gameInfoCards.chat.categories.scamPrevention.name",
+        nameDefault: "Scam Prevention",
+        descriptionId:
+          "gameInfoCards.chat.categories.scamPrevention.description",
+        descriptionDefault: "Tips to avoid scams and protect your account",
+        guidelinesId: "gameInfoCards.chat.categories.scamPrevention.guidelines",
+        guidelinesDefault:
+          "Do not make trades outside the platform related to tips",
       },
       {
-        name: "Support",
-        description: "Guidelines for seeking assistance",
-        guidelines: "Clear questions, patient communication",
+        nameId: "gameInfoCards.chat.categories.support.name",
+        nameDefault: "Support",
+        descriptionId: "gameInfoCards.chat.categories.support.description",
+        descriptionDefault: "Guidelines for seeking assistance",
+        guidelinesId: "gameInfoCards.chat.categories.support.guidelines",
+        guidelinesDefault: "Clear questions, patient communication",
       },
     ],
     rules: [
-      "Use appropriate language and maintain respectful communication at all times",
-      "Do not share personal information or request private details from others",
-      "Avoid spamming, excessive caps, or flooding the chat with repeated messages",
-      "Report any suspicious behavior or rule violations to moderators",
+      {
+        id: "gameInfoCards.chat.rules.0",
+        default:
+          "Use appropriate language and maintain respectful communication at all times",
+        key: "chat-rule-0",
+      },
+      {
+        id: "gameInfoCards.chat.rules.1",
+        default:
+          "Do not share personal information or request private details from others",
+        key: "chat-rule-1",
+      },
+      {
+        id: "gameInfoCards.chat.rules.2",
+        default:
+          "Avoid spamming, excessive caps, or flooding the chat with repeated messages",
+        key: "chat-rule-2",
+      },
+      {
+        id: "gameInfoCards.chat.rules.3",
+        default:
+          "Report any suspicious behavior or rule violations to moderators",
+        key: "chat-rule-3",
+      },
     ],
   },
   RAIN: {
-    title: "Rain Tiers",
+    titleId: "gameInfoCards.rain.title",
+    titleDefault: "Rain Tiers",
     rainsPerHour: [
       {
-        name: "0",
-        description: "1 rain per 24 hrs",
+        nameId: "gameInfoCards.rain.rainsPerHour.0.name",
+        nameDefault: "0",
+        descriptionId: "gameInfoCards.rain.rainsPerHour.0.description",
+        descriptionDefault: "1 rain per 24 hrs",
       },
       {
-        name: "0-30",
-        description: "2 rains per 24 hrs",
+        nameId: "gameInfoCards.rain.rainsPerHour.1.name",
+        nameDefault: "0-30",
+        descriptionId: "gameInfoCards.rain.rainsPerHour.1.description",
+        descriptionDefault: "2 rains per 24 hrs",
       },
       {
-        name: "30-100",
-        description: "3 rains per 24 hrs",
+        nameId: "gameInfoCards.rain.rainsPerHour.2.name",
+        nameDefault: "30-100",
+        descriptionId: "gameInfoCards.rain.rainsPerHour.2.description",
+        descriptionDefault: "3 rains per 24 hrs",
       },
       {
-        name: "Over 100",
-        description: "min 4 rains per 24 hrs",
+        nameId: "gameInfoCards.rain.rainsPerHour.3.name",
+        nameDefault: "Over 100",
+        descriptionId: "gameInfoCards.rain.rainsPerHour.3.description",
+        descriptionDefault: "min 4 rains per 24 hrs",
       },
       {
-        name: "Each additional 100 deposited = +1 entry",
+        nameId: "gameInfoCards.rain.rainsPerHour.4.name",
+        nameDefault: "Each additional 100 deposited = +1 entry",
         description: "",
       },
     ],
   },
-};
+});
 
-export { GameInfoCards };
+export { getGameInfoCards };

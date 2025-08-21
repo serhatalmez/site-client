@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -11,10 +12,14 @@ import {
 import type { BattleGamemodeForm } from "@/features/battles/constants";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import InfoFilled from "@/icons/info_filled.svg";
+
 interface CreateBattleGamemodeItemProps {
-  itemTitle: BattleGamemodeForm;
-  itemGamemode: EBattleMode;
-  itemDescription: string;
+  itemType: BattleGamemodeForm;
+  itemTitleId: string;
+  itemTitleDefault: string;
+  itemGamemode: EBattleMode | string;
+  itemDescriptionId: string;
+  itemDescriptionDefault: string;
   itemIcon: React.FC<React.SVGProps<SVGSVGElement>>;
   selectedMode: EBattleMode;
   selectedVersus: EBattlePlayerMode;
@@ -45,9 +50,12 @@ const GradientColorForTitleType = {
 };
 
 const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
-  itemTitle,
+  itemType,
+  itemTitleId,
+  itemTitleDefault,
   itemGamemode,
-  itemDescription,
+  itemDescriptionId,
+  itemDescriptionDefault,
   itemIcon: ItemIcon,
   selectedMode,
   selectedVersus,
@@ -95,10 +103,13 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
 
   const shouldHighlight =
     selectedMode === itemGamemode ||
-    (isSpecialMode && hasSelectedVersus && itemTitle !== "Group");
+    (isSpecialMode && hasSelectedVersus && itemTitleDefault !== "Group");
 
   const isValidPlayerMode = (playerMode: string) => {
-    if (itemTitle === "Group" && playerMode === EBattlePlayerMode.TWO_V_TWO) {
+    if (
+      itemTitleDefault === "Group" &&
+      playerMode === EBattlePlayerMode.TWO_V_TWO
+    ) {
       return false;
     }
     return true;
@@ -108,14 +119,14 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
     <div
       className={twMerge(
         "flex flex-col gap-6 p-6 border-l-2 w-full bg-dark-3 rounded transition-colors duration-200 ease-out",
-        BorderColorsForTitleType[itemTitle],
+        BorderColorsForTitleType[itemType],
         !shouldHighlight && "border-transparent",
         !isSelectable && "opacity-50 cursor-not-allowed",
       )}
       style={
         shouldHighlight && isSelectable
           ? {
-              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemTitle]} 0%, #181A22 50%)`,
+              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemType]} 0%, #181A22 50%)`,
             }
           : {}
       }
@@ -125,8 +136,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
           <ItemIcon
             className={twMerge(
               "text-[#707689] transition-colors duration-200 ease-out",
-              shouldHighlight && IconColorsForTitleType[itemTitle],
-              // IconColorsForTitleType[itemTitle],
+              shouldHighlight && IconColorsForTitleType[itemType],
             )}
           />
           <div
@@ -135,7 +145,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
               !isSelectable && "text-gray-500",
             )}
           >
-            {itemTitle}
+            <Trans id={itemTitleId} message={itemTitleDefault} />
           </div>
         </div>
         <TooltipProvider delayDuration={0}>
@@ -143,7 +153,9 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             <TooltipTrigger>
               <InfoFilled className="size-5 text-light-5" />
             </TooltipTrigger>
-            <TooltipContent>{itemDescription}</TooltipContent>
+            <TooltipContent>
+              <Trans id={itemDescriptionId} message={itemDescriptionDefault} />
+            </TooltipContent>
           </Tooltip>
         </TooltipProvider>
       </div>
@@ -164,7 +176,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
                   selectedVersus === item.value) ||
                 (isSpecialMode &&
                   selectedVersus === item.value &&
-                  itemTitle !== "Group")
+                  itemTitleDefault !== "Group")
                   ? "default"
                   : "ghost"
               }

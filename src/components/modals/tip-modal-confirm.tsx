@@ -1,4 +1,5 @@
 import { Checkbox } from "@headlessui/react";
+import { Trans } from "@lingui/react/macro";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
@@ -33,7 +34,10 @@ function TipModalConfirm({
   return (
     <div className="flex flex-col  gap-8">
       <div className="flex flex-col  gap-4">
-        <span className="text-sm font-medium text-light-3">User</span>
+        <span className="text-sm font-medium text-light-3">
+          {" "}
+          <Trans id="tip.modal.confirmation_user">User</Trans>
+        </span>
         <div className="flex h-6 w-full items-center gap-2">
           {receiverProfile.avatar ? (
             <Image
@@ -49,7 +53,9 @@ function TipModalConfirm({
             </div>
           )}
           <span className="font-medium text-light-1">
-            {receiverProfile.username ?? "Unknown"}
+            {receiverProfile.username ?? (
+              <Trans id="tip.modal.confirmation_unknown">Unknown</Trans>
+            )}
           </span>
           <LevelArea
             level={XpToLevel(receiverProfile.currentLevel?.XP || 0)}
@@ -62,7 +68,10 @@ function TipModalConfirm({
       </div>
 
       <div className="flex flex-col  gap-2">
-        <span className="text-sm font-medium text-light-3">Tip Amount</span>
+        <span className="text-sm font-medium text-light-3">
+          {" "}
+          <Trans id="tip.modal.confirmation_amount">Tip Amount</Trans>
+        </span>
 
         <div className="flex items-center gap-2">
           <CoinIcon className="size-4" />
@@ -73,13 +82,16 @@ function TipModalConfirm({
       <DashedWarningBox
         type="warning"
         message={
-          "Never send a tip to someone you don't know as it could be a scam."
+          <Trans id="tip.modal.confirmation_warning">
+            Never send a tip to someone you don&rsquo;t know as it could be a
+            scam.
+          </Trans>
         }
       />
 
       <div className="flex items-center gap-2">
         <Checkbox
-          id="tip-amount"
+          id="tip.confirmation.checkbox"
           className={cn(
             "size-3 cursor-pointer rounded flex items-center justify-center bg-light-3",
             tipCheckboxChecked && "bg-yellow-2",
@@ -96,7 +108,9 @@ function TipModalConfirm({
           )}
           onClick={() => setTipCheckboxChecked(!tipCheckboxChecked)}
         >
-          I acknowledge the risks and that tips are non-reversable
+          <Trans id="tip.modal.confirmation_checkbox">
+            I acknowledge the risks and that tips are non-reversable
+          </Trans>
         </div>
       </div>
 
@@ -108,7 +122,7 @@ function TipModalConfirm({
           size={"sm"}
         >
           <ChevronLeft />
-          Back
+          <Trans id="tip.modal.confirmation.back">Back</Trans>
         </Button>
 
         <div className="flex h-full items-center sm:mb-2 sm:h-10">
@@ -118,7 +132,7 @@ function TipModalConfirm({
             onClick={onConfirm}
             disabled={!tipCheckboxChecked}
           >
-            Confirm Tip
+            <Trans id="tip.modal.confirmation.confirm">Confirm Tip</Trans>
           </Button>
         </div>
       </div>

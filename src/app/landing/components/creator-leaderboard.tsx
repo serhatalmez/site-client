@@ -5,7 +5,6 @@ import { useShallow } from "zustand/react/shallow";
 import LeaderboardTimer from "@/app/leaderboard/components/leaderboard-timer";
 import { LeaderboardEntriesNormal } from "@/app/leaderboard/components/other-entries";
 import { Tabs } from "@/components/tabs";
-import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
 import {
@@ -14,6 +13,7 @@ import {
   getOwnCreatorLeaderboard,
 } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
+import type { IParticipant } from "@/features/leaderboard/types";
 import Coin from "@/icons/coin.svg";
 import GiftFilled from "@/icons/gift_filled.svg";
 import Leaderboard from "@/icons/leaderboard.svg";

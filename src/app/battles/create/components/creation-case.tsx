@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react/macro";
 import { Minus, Plus } from "lucide-react";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
@@ -89,7 +91,7 @@ const CreationCase = ({
                 color: tag.colors.text,
               }}
             >
-              {tag.label}
+              {i18n._(tag.label)}
             </div>
           ))}
       </div>
@@ -142,7 +144,7 @@ const CreationCase = ({
                 updateAmount(amount + 1);
               }}
             >
-              Add
+              <Trans id="case.selector.add">Add</Trans>
             </Button>
           ) : (
             <div

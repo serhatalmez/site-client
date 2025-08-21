@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -76,11 +77,9 @@ const Header = () => {
   useEffect(() => {
     if (getMeQuery.data) {
       const me = getMeQuery.data.data;
-
       if (me?.ask2FA) {
         twoFactorVerifyModal.openModal();
       }
-
       useAppStore.setState({ me });
     }
   }, [getMeQuery.data]);
@@ -231,7 +230,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleDepositPress}
               >
-                Deposit
+                <Trans id="header.button.deposit">Deposit</Trans>
               </Button>
               <Button
                 variant="ghost"
@@ -239,7 +238,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleWithdrawPress}
               >
-                Withdraw
+                <Trans id="header.button.withdraw">Withdraw</Trans>
               </Button>
             </div>
           )}
@@ -253,7 +252,7 @@ const Header = () => {
               <Button
                 onClick={handleChatBarChange}
                 variant="ghost"
-                className="size-8 cursor-pointer items-center justify-center max-lg:fixed max-lg:right-4 xl:size-9"
+                className="size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
               >
                 <Chat />
               </Button>
@@ -268,7 +267,7 @@ const Header = () => {
                   alt="avatar"
                   width={48}
                   height={48}
-                  className="size-8 rounded max-lg:opacity-0 xl:size-9"
+                  className="size-8 rounded xl:size-9"
                 />
               </div>
             </div>
@@ -277,7 +276,7 @@ const Header = () => {
               <Button
                 onClick={handleChatBarChange}
                 variant="ghost"
-                className="relative right-0 mr-2 size-8 cursor-pointer items-center justify-center xl:size-9"
+                className="relative right-0 mr-2 size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
               >
                 <Chat />
               </Button>
@@ -288,7 +287,7 @@ const Header = () => {
                 size="sm"
                 onClick={handleSignInClick}
               >
-                Sign In
+                <Trans id="header.button.signIn">Sign In</Trans>
               </Button>
             </div>
           )}

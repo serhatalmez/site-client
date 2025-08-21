@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { memo } from "react";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -32,7 +33,7 @@ const HistorySection = memo(
       <>
         <div className="flex w-full items-center justify-center gap-4">
           <div className="text-sm font-semibold text-light-2">
-            Previous Rolls
+            <Trans id="spin.history.previousRolls">Previous Rolls</Trans>
           </div>
           <div className="flex items-center justify-center gap-1">
             {shownHistory.map((entry, index) => (

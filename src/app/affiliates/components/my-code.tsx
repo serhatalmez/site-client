@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import { Copy } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -18,13 +19,17 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
     navigator.clipboard.writeText(
       `https://csgold.gg/r/${(affiliateCode !== affiliate.code && affiliateCode) || affiliate.code}`,
     );
-    toast.success("Copied to clipboard!");
+    toast.success(<Trans id="affiliate.copied">Copied to clipboard!</Trans>);
   };
   const changeAffiliateCode = async (code: string) => {
     const res = await changeAffiliateCodeDomain(code);
 
     if (res.success) {
-      toast.success(`Affiliate code changed to ${code} successfully!`);
+      toast.success(
+        <Trans id="affiliate.code_changed">
+          Affiliate code changed to {code} successfully!
+        </Trans>,
+      );
       setAffiliateCode(code);
     }
   };
@@ -33,7 +38,9 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
     <div className="flex size-full flex-col justify-between gap-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex h-10 w-full items-center gap-4 rounded bg-dark-4 p-4">
-          <div className="text-xs text-light-3">Code</div>
+          <div className="text-xs text-light-3">
+            <Trans id="affiliate.code">Code</Trans>
+          </div>
           <Divider size="one-md" />
           <Input
             type="text"
@@ -49,8 +56,12 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
           className="h-full !w-[100px] min-w-[100px] px-4"
           onClick={() => changeAffiliateCode(affiliateCode)}
         >
-          <span className="hidden md:block">Set Code</span>
-          <span className="md:hidden">Set</span>
+          <span className="hidden md:block">
+            <Trans id="affiliate.set_code">Set Code</Trans>
+          </span>
+          <span className="md:hidden">
+            <Trans id="affiliate.set">Set</Trans>
+          </span>
         </Button>
       </div>
       <div className="flex items-center justify-between gap-3">
@@ -65,7 +76,9 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
           onClick={handleCopy}
         >
           <div className="flex items-center gap-2">
-            <span>Copy</span>
+            <span>
+              <Trans id="affiliate.copy">Copy</Trans>
+            </span>
             <Copy className="hidden size-3.5 text-black md:block" />
           </div>
         </Button>

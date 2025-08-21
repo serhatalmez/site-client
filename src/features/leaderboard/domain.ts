@@ -4,7 +4,7 @@ import type {
   Leaderboard,
   LeaderboardRaffle,
   TicketInfo,
-} from "@/contexts/LeaderBoardContext/types";
+} from "@/features/leaderboard/types";
 import type { APIResponse } from "@/types/api";
 
 const getLeaderboard = async () => {

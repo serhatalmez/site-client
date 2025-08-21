@@ -1,7 +1,7 @@
+import { Trans } from "@lingui/react/macro";
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 
-import { getBattleMode } from "@/app/battles/utils/get-battle-mode";
 import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -29,12 +29,10 @@ function BattleFinished({
   const createSameBattle = () => {
     if (!battle) return;
 
-    const mode = getBattleMode(battle);
-
     useBattlesStore.setState({
       selectedCases: battle.cases || [],
       selectedVersus: battle.userMode,
-      selectedMode: mode,
+      selectedMode: battle.battleMode,
       isGoldenSpin: battle.isGoldenSpin,
       isFastSpin: battle.isFastSpin,
       isPrivate: battle.isPrivate,
@@ -69,7 +67,9 @@ function BattleFinished({
       className={`absolute z-20 flex size-full  flex-col items-center justify-center gap-4 overflow-hidden`}
     >
       <div className="flex animate-fade-in-up flex-col items-center gap-4 opacity-0">
-        <div className="text-xs font-semibold text-yellow-2">WINNERS</div>
+        <div className="text-xs font-semibold text-yellow-2">
+          <Trans id="battle.finished.winners">WINNERS</Trans>
+        </div>
 
         {battle.winners && (
           <Winners users={battle.users} winners={battle.winners} />
@@ -91,7 +91,7 @@ function BattleFinished({
         className="animate-fade-in-up opacity-0 delay-300"
       >
         <Cases />
-        Recreate Battle
+        <Trans id="battle.finished.recreate">Recreate Battle</Trans>
       </Button>
       <div className="absolute -z-10 size-[160px] animate-fade-in rounded-full bg-green-1/60 blur-[80px]" />
     </div>

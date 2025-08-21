@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import type { LeaderboardRaffleEntry } from "@/contexts/LeaderBoardContext/types";
 import { getLastRaffleBoard } from "@/features/leaderboard/domain";
+import type { LeaderboardRaffleEntry } from "@/features/leaderboard/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
@@ -47,7 +47,7 @@ const PastRaffle = () => {
         </span>
       </div>
       <div className="grid grid-cols-6 gap-3 max-md:grid-cols-2">
-        {entries.map((entry, index) => (
+        {entries.slice(0, 6).map((entry, index) => (
           <PastWinnerCard
             key={index}
             user={entry.user}

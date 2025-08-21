@@ -1,9 +1,9 @@
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
-
+import Discord from "@/icons/discord.svg";
 const CreatorProgramBanner = () => {
   return (
     <div className="mx-auto w-full max-w-[1300px]">
@@ -13,14 +13,15 @@ const CreatorProgramBanner = () => {
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-white">
-                  Creator Program
+                  <Trans id="creatorProgram.title">Creator Program</Trans>
                 </h2>
-                <Icons.InfoFilled className="size-5 text-light-2" />
               </div>
 
-              <p className="w-full  text-base text-light-2">
-                Turn your best casino moments into rewards. Share your wins,
-                reactions, and unforgettable experiences.
+              <p className="w-full  text-base text-light-3">
+                <Trans id="creatorProgram.description">
+                  Turn your best casino moments into rewards. Share your wins,
+                  reactions, and unforgettable experiences.
+                </Trans>
               </p>
             </div>
 
@@ -30,11 +31,13 @@ const CreatorProgramBanner = () => {
                 onClick={() => window.open("https://discord.gg/hxbqpVvubT")}
                 className="flex items-center gap-2 bg-purple-2 font-semibold text-dark-4"
               >
-                <Icons.Discord className="size-4" />
-                Apply Now
+                <Discord className="size-4" />
+                <Trans id="creatorProgram.applyNow">Apply Now</Trans>
               </Button>
-              <span className="text-xs text-light-3">
-                Join our Discord for more info
+              <span className="text-xs text-light-4">
+                <Trans id="creatorProgram.discordInfo">
+                  Join our Discord for more info
+                </Trans>
               </span>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 import { Modal } from "@/components/modal";
-import type { LeaderboardRaffleEntry } from "@/contexts/LeaderBoardContext/types";
+import type { LeaderboardRaffleEntry } from "@/features/leaderboard/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
@@ -31,13 +31,13 @@ const PastRaffleWinnersModal = () => {
       onClose={closeModal}
       title={"Previous Winners"}
       titleIcon={<User className="size-[18px] !text-light-3" />}
-      className="border-light-5 bg-dark-1 md:w-[600px]"
+      className="border-light-5 bg-dark-1"
     >
       <div className="flex w-full flex-col gap-4">
         <span className="text-xs font-medium text-light-3">
           Check out the previous winners
         </span>
-        <div className="flex w-full flex-col gap-1">
+        <div className="w-full grid grid-cols-2 gap-1">
           {entries.map((entry, index) => (
             <div
               key={index}

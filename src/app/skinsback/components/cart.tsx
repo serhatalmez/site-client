@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 import { FaCartArrowDown, FaChevronDown, FaChevronUp } from "react-icons/fa";
 
@@ -47,7 +48,10 @@ const Cart = () => {
       >
         <div className="flex items-center justify-between text-white/50">
           <FaCartArrowDown />
-          <span className="ml-1">Cart</span>
+          <span className="ml-1">
+            {" "}
+            <Trans id="cart.title">Cart</Trans>
+          </span>
         </div>
         <div className="flex items-center gap-1 text-center font-bold text-yellow-2">
           <Coin />
@@ -69,7 +73,7 @@ const Cart = () => {
             className="mb-[10px] w-[90%]"
             onClick={removeAllFromCart}
           >
-            Clear Cart
+            <Trans id="cart.clear">Clear Cart</Trans>
           </Button>
 
           <div className="scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-600 max-h-[80%] w-[90%] overflow-y-auto">
@@ -94,7 +98,7 @@ const Cart = () => {
             className="mb-[10px] w-[90%]" // Debug border
             onClick={makeWithdraw}
           >
-            Withdraw Skins
+            <Trans id="cart.withdraw">Withdraw Skins</Trans>
           </Button>
         </>
       )}

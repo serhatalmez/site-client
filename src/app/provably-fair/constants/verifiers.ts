@@ -5,6 +5,7 @@ import {
   getCaseHistory,
   getMinesHistory,
   getRouletteHistory,
+  getUpgraderHistory,
 } from "@/features/fairness/domains";
 import type { APIResponse } from "@/types/api";
 
@@ -85,6 +86,25 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/MYWYaRy?default-tab=html%2Cresult&theme-id=dark' </iframe>",
     history: getMinesHistory,
+  },
+  {
+    title: "Upgrader",
+    description: `Our Upgrader game is provably fair. Each result is derived from your client-controlled seed and our server seed using an HMAC-based RNG. You can independently recompute every result after the server seed is revealed.<br /><br />
+
+<strong>Seed components</strong><br />
+• <strong>Server Seed</strong>: Securely generated and kept secret until rotation (shown as a SHA‑256 hash beforehand).<br />
+• <strong>Client Seed</strong>: Chosen by you (public).<br />
+• <strong>Nonce</strong>: Starts at 1 and increases by 1 for each bet within the same seed pair.<br /><br />
+
+<strong>Payouts</strong><br />
+• On win: payout = playAmount × multiplier.<br />
+• On loss: your playAmount is lost.<br /><br />
+
+<strong>Verification</strong><br />
+If the Server Seed appears in red in the table, it’s shown as a hash; reveal the unhashed Server Seed by rotating your seed pair (change your client seed on your profile).<br />`,
+    iframe:
+      "<iframe src='https://codepen.io/zntj/embed/myeXqgd?default-tab=html%2Cresult&theme-id=dark' </iframe>",
+    history: getUpgraderHistory,
   },
 ];
 
