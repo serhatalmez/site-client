@@ -23,6 +23,8 @@ import WinsFeedItemCard from "./wins-feed-item-card";
 const MAX_ITEMS = 20;
 import { useRouter } from "next/navigation";
 
+import { getGameIcon } from "@/app/profile/components/bets";
+
 export const WinsFeed: React.FC = () => {
   const router = useRouter();
   const [items, setItems] = useState<FeedItem[]>([]);
@@ -183,8 +185,11 @@ export const WinsFeed: React.FC = () => {
                   )}
                 </WinsFeedItemCard>
               </TooltipTrigger>
-              <TooltipContent className="capitalize">
-                {it.gameType.toLowerCase().replace("_", " ")}
+              <TooltipContent className="flex items-center gap-1 ">
+                {getGameIcon(it.gameType)}
+                <span className="capitalize">
+                  {it.gameType.toLowerCase().replace("_", " ")}
+                </span>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>

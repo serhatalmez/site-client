@@ -24,7 +24,8 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
-const getGameIcon = (gameType: string) => {
+
+export const getGameIcon = (gameType: string) => {
   const game = games.find(
     (g) =>
       typeof g.name === "string" &&
