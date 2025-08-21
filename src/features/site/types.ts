@@ -5,6 +5,8 @@ enum GameType {
   CASE_BATTLES = "CASE_BATTLES",
   CASES = "CASES",
   PLINKO = "PLINKO",
+  MINES = "MINES",
+  UPGRADER = "UPGRADER",
 }
 
 interface CaseTimingsInterface {

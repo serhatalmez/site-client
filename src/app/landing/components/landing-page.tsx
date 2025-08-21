@@ -28,6 +28,7 @@ import { CreatorLeaderboard } from "./creator-leaderboard";
 import GameCard from "./gamecard";
 import WelcomeBanner from "./welcome-banner";
 import WelcomeBannerAlternative from "./welcome-banner-alternative";
+import WinsFeed from "./wins-feed";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -256,6 +257,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           </div>
         )}
       </div>
+      <WinsFeed />
       <CreatorLeaderboard />
       {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}
     </div>
