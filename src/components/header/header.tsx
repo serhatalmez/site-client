@@ -68,7 +68,7 @@ const Header = () => {
         serverInfo: response.data,
         region: response.data.region,
         onlines: {
-          chat: response.data.onlines.chat,
+          chat: response.data.onlineCount,
         },
       });
     }

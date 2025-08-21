@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/constants/sounds";
+import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
-import {
-  FAST_SPIN_DURATION,
-  SPIN_DURATION,
-  WheelColorset,
-} from "@/features/upgrader/constants";
+import { WheelColorset } from "@/features/upgrader/constants";
 import type {
   RollType,
   UpgraderGameInfo,
@@ -32,6 +30,11 @@ const UpgraderWheel = ({
   skinValue?: number | null;
   resetUpgraderWheel: () => void;
 }) => {
+  const { serverInfo } = useAppStore(
+    useShallow((state) => ({
+      serverInfo: state.serverInfo,
+    })),
+  );
   const [oddsShown, setOddsShown] = useState(0);
   const [currentRotation, setCurrentRotation] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -40,8 +43,8 @@ const UpgraderWheel = ({
   const isRolling = gameInfo.rolling;
   const isWinning = gameInfo.winningGame;
   const spinDuration = gameInfo.fastAnimation
-    ? FAST_SPIN_DURATION
-    : SPIN_DURATION;
+    ? serverInfo?.upgraderTimings.fastSpin
+    : serverInfo?.upgraderTimings.normalSpin;
 
   const getAngleFromCenter = useCallback((clientX: number, clientY: number) => {
     const rect = wheelRef.current?.getBoundingClientRect();
