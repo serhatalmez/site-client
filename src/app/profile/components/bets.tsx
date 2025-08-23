@@ -17,6 +17,7 @@ import {
   STATUS_COLORS,
 } from "@/features/profile/constants";
 import { type IGameTransaction } from "@/features/profile/types";
+import type { GameType } from "@/features/site/types";
 import { getGameTransactions } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
@@ -25,12 +26,8 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
 
-export const getGameIcon = (gameType: string) => {
-  const game = games.find(
-    (g) =>
-      typeof g.name === "string" &&
-      stringCleaner(g.name) === stringCleaner(gameType),
-  );
+export const getGameIcon = (gameType: GameType) => {
+  const game = games[gameType];
   if (game) {
     return <game.icon />;
   }
@@ -91,7 +88,7 @@ const Bets: React.FC = () => {
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <span className="size-3 text-light-2">
-            {getGameIcon(row.original.gameType)}
+            {getGameIcon(row.original.gameType as GameType)}
           </span>
           <span className="text-sm font-semibold text-light-2">
             {stringCleaner(row.original.gameType)}
@@ -215,7 +212,7 @@ const Bets: React.FC = () => {
       name: <Trans id="games.all" message="All" />,
       onClick: () => handleTypeChange(""),
     },
-    ...games.map((game) => ({
+    ...Object.values(games).map((game) => ({
       name: typeof game.name === "string" ? game.name : i18n._(game.name),
       value: game.labelDefault,
       icon: <game.icon />,

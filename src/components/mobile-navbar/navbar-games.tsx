@@ -12,7 +12,7 @@ const NavbarGames = () => {
         <div className="font-semibold text-white"> Games</div>
       </div>
       <div className="flex w-full flex-col items-start justify-center gap-1">
-        {games.map((game, index) => (
+        {Object.values(games).map((game, index) => (
           <div
             key={index}
             className="flex w-full cursor-pointer items-center gap-3 rounded bg-dark-3 p-5"

@@ -24,6 +24,8 @@ const MAX_ITEMS = 20;
 import { useRouter } from "next/navigation";
 
 import { getGameIcon } from "@/app/profile/components/bets";
+import { games } from "@/constants/games";
+import type { GameType } from "@/features/site/types";
 
 export const WinsFeed: React.FC = () => {
   const router = useRouter();
@@ -107,23 +109,10 @@ export const WinsFeed: React.FC = () => {
     populateWinsFeed();
   }, []);
 
-  const handleGameRedirect = (gameType: string) => {
-    switch (gameType) {
-      case "MINES":
-        router.push("/mines");
-        break;
-      case "ROULETTE":
-        router.push("/spin");
-        break;
-      case "UPGRADER":
-        router.push("/upgrader");
-        break;
-      case "CASE_BATTLES":
-        router.push("/battles");
-        break;
-      case "CASES":
-        router.push("/cases");
-        break;
+  const handleGameRedirect = (gameType: GameType) => {
+    const game = games[gameType];
+    if (game) {
+      router.push(game.routes[0]);
     }
   };
 
@@ -138,7 +127,9 @@ export const WinsFeed: React.FC = () => {
         {items.map((it) => (
           <TooltipProvider delayDuration={0} key={it.id}>
             <Tooltip>
-              <TooltipTrigger onClick={() => handleGameRedirect(it.gameType)}>
+              <TooltipTrigger
+                onClick={() => handleGameRedirect(it.gameType as GameType)}
+              >
                 <WinsFeedItemCard item={it}>
                   {it.kind === "COINS" ? (
                     <div className="flex size-full items-center justify-center">
@@ -186,9 +177,13 @@ export const WinsFeed: React.FC = () => {
                 </WinsFeedItemCard>
               </TooltipTrigger>
               <TooltipContent className="flex items-center gap-1 ">
-                {getGameIcon(it.gameType)}
+                <div className="flex items-center justify-center">
+                  {getGameIcon(it.gameType as GameType)}
+                </div>
                 <span className="capitalize">
-                  {it.gameType.toLowerCase().replace("_", " ")}
+                  {it.gameType === "ROULETTE"
+                    ? "Spin"
+                    : it.gameType.toLowerCase().replace("_", " ")}
                 </span>
               </TooltipContent>
             </Tooltip>
