@@ -5,13 +5,17 @@ import { useRouter } from "next/navigation";
 import React from "react";
 
 import { BattleModeIcons } from "@/features/battles/constants";
-import type { ChatEmbeddedBattleProps } from "@/features/chat/types";
+import type { EmbeddedBattleSummary } from "@/features/chat/types";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
+interface ChatEmbeddedBattleProps {
+  url: string;
+  summary: EmbeddedBattleSummary;
+}
+
 export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
   summary,
-  message,
   url,
 }) => {
   const mode = summary.gameMode;
@@ -20,22 +24,19 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
   const router = useRouter();
 
   return (
-    <div
-      className={`w-full text-left text-sm font-medium leading-6 text-light-3`}
-    >
-      {message && <div>{message}</div>}
+    <div className="pt-2">
       <div
-        className="mt-2 flex w-full cursor-pointer items-center justify-between rounded bg-dark-1 px-4 py-3"
+        className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-transparent bg-dark-1 px-4 py-3 transition-colors hover:border-light-4 hover:bg-light-5"
         onClick={() => router.push(url)}
       >
-        <div className="flex items-center gap-2">
-          <Icon className={"size-3.5"} />
-          <span className="text-sm font-semibold text-light-2">
+        <div className="flex items-center gap-2 text-light-2">
+          <Icon className={"size-4"} />
+          <span className="text-sm font-semibold">
             <Trans id="chat.embedded.battle">Battle</Trans>
           </span>
         </div>
-        <div className="flex items-center gap-2">
-          <Coin className="size-4" />
+        <div className="flex items-center gap-1">
+          <Coin className="size-3.5" />
           <span className="text-sm font-semibold text-light-1">
             {commafy(joinCost)}
           </span>

@@ -74,7 +74,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
           <div
             className={cn(
-              "flex flex-col items-center gap-1.5 truncate max-md:w-full md:flex-row",
+              "flex flex-col items-center gap-2 truncate max-md:w-full md:flex-row",
               playerMode === "THREE_V_THREE" && "justify-between",
             )}
           >
@@ -83,9 +83,6 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
                 level={XpToLevel(user.xp || 0)}
                 rank={isBot ? "Gladiator" : user.currentLevel.Tier}
                 role={isBot ? "BOT" : user.role}
-                useRank
-                size={"sm"}
-                className="w-8"
               />
             )}
 

@@ -1,7 +1,5 @@
-import Image from "next/image";
-
 import AnimatedNumber from "@/components/animated-number";
-import { LevelArea } from "@/components/level-area";
+import DisplayUser from "@/components/display-user";
 import type { RouletteBet, RouletteRound } from "@/features/spin/types";
 import { RouletteStatesEnum } from "@/features/spin/types";
 import Pin from "@/icons/pin.svg";
@@ -56,38 +54,19 @@ const BetItem = ({
           <Pin className={cn("size-4", colorsToOwnBetColor[color]?.pin)} />
         </div>
       )}
-      <div className="flex items-center gap-2">
-        <Image
-          width={24}
-          height={24}
-          src={bet.avatar}
-          className="!h-6 !w-6 rounded"
-          alt="User Avatar"
-        />
-        <span
-          className={cn(
-            "text-xs font-semibold text-light-2 lg:block hidden",
-            isMe && "text-light-1",
-          )}
-        >
-          {bet.username}
-        </span>
-        <LevelArea
-          level={bet.currentLevel.Level}
-          rank={bet.currentLevel.Tier}
-          role={bet.role}
-          useRank={true}
-          size={"sm"}
-        />
-      </div>
-      <span
-        className={cn(
-          "text-xs lg:hidden font-semibold text-light-2 text-ellipsis max-w-14 overflow-hidden text-center",
-          isMe && "text-light-1",
-        )}
-      >
-        {bet.username}
-      </span>
+      <DisplayUser
+        user={{
+          username: bet.username,
+          avatar: bet.avatar,
+          currentLevel: bet.currentLevel,
+          isAnon: bet.isAnon,
+          role: bet.role,
+        }}
+        avatarSize={24}
+        levelSize="sm"
+        usernameClassName="text-xs"
+        mobileBreak
+      />
       <div className="flex items-center gap-1">
         {round.state === RouletteStatesEnum.FINISHED ? (
           isWinning ? (

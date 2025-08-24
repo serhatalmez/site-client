@@ -41,7 +41,7 @@ const AppSidebarUser = () => {
                 rank={me.currentLevel?.Tier}
                 role={me.role}
                 size="sm"
-                useRank
+                showLevel
               />
             </div>
             <div className="mb-0.5 mt-2 h-2 w-full rounded-full bg-dark-1">

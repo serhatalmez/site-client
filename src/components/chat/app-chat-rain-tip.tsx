@@ -56,7 +56,6 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
             rank={user.currentLevel.Tier}
             role={user.role}
             size="sm"
-            useRank
           />
         </div>
         <span>

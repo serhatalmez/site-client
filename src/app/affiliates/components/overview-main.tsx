@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
+import DisplayUser from "@/components/display-user";
 import { Button } from "@/components/ui/button";
 import type { IAffiliate } from "@/features/affiliates/types";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -10,7 +11,6 @@ import AffiliateBanners from "@/icons/affiliate_banners.svg";
 
 import AffiliateEarnings from "./affiliate-earnings";
 import AffiliateStats from "./affiliate-stats";
-import Avatar from "./avatar";
 import CreateAffiliateBranding from "./create-affiliate-branding";
 import LevelTimeline from "./level-timeline";
 import MyCode from "./my-code";
@@ -40,7 +40,12 @@ export default function OverviewMain({
       <div className="grid w-full gap-4 sm:grid-cols-1 md:grid-cols-3">
         <div className="col-span-1 row-span-1 flex w-full flex-col justify-between gap-6 rounded border border-dark-1 bg-dark-2 p-6 md:col-span-2 md:row-span-2 md:flex-row">
           <div className="flex size-full flex-col justify-between gap-6">
-            <Avatar me={me} />
+            <DisplayUser
+              avatarSize={44}
+              user={me}
+              showLevel
+              className="gap-3"
+            />
             <LevelTimeline affiliate={affiliate} />
           </div>
           <MyCode affiliate={affiliate} />

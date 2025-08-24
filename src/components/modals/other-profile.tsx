@@ -129,14 +129,15 @@ const OtherProfile = () => {
                     level={profileData.currentLevel?.Level || 0}
                     rank={profileData.currentLevel?.Tier}
                     role={profileData.role}
-                    useRank
+                    showLevel
+                    size="sm"
                   />
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-1">
               {me && profileData.id !== me?.id && (
-                <div className="-ml-[180px] flex  items-center gap-1 pt-9 sm:mx-0 sm:pt-0">
+                <div className="ml-[-180px] flex  items-center gap-1 pt-9 sm:mx-0 sm:pt-0">
                   <Button
                     variant={isBlocked ? "secondary" : "ghost"}
                     className="w-20"

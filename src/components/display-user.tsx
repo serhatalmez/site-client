@@ -34,11 +34,13 @@ const DisplayUser = ({
   usernameClassName,
   className,
   nameRankClassName,
+  mobileBreak,
+  showLevel,
 }: {
   user: IShortUser;
   avatarOnly?: boolean;
   noLevel?: boolean;
-  levelSize?: "sm" | "sidebar";
+  levelSize?: "sm";
   type?: "vertical" | "horizontal";
   usernameType?: "col" | "row";
   avatarSize?: number;
@@ -50,6 +52,8 @@ const DisplayUser = ({
   usernameClassName?: string;
   className?: string;
   nameRankClassName?: string;
+  mobileBreak?: boolean;
+  showLevel?: boolean;
 }) => {
   if (!user) return null;
 
@@ -58,32 +62,45 @@ const DisplayUser = ({
       className={twMerge(
         "flex items-center gap-2",
         type === "vertical" && "flex-col",
+        mobileBreak && "max-lg:flex-col",
         className,
       )}
     >
-      {user.avatar && user.username && !user.isAnon && (
-        <Image
-          src={
-            user.avatar ??
-            "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
-          }
-          alt={user.username}
-          width={avatarSize || 32}
-          height={avatarSize || 32}
-          className={twMerge(
-            "overflow-hidden",
-            borderColor && `border border-${borderColor}`,
-            avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
-            onClick && "cursor-pointer",
-          )}
-          onClick={onClick}
-        />
-      )}
-      {user.isAnon && (
-        <div className="flex size-8 rounded bg-gradient-to-b from-[#41485E] to-[#202430] p-2">
-          <Anon className="size-4" />
-        </div>
-      )}
+      <div className={twMerge("flex items-center gap-2", className)}>
+        {user.avatar && user.username && !user.isAnon && (
+          <Image
+            src={
+              user.avatar ??
+              "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
+            }
+            alt={user.username}
+            width={avatarSize || 32}
+            height={avatarSize || 32}
+            className={twMerge(
+              "overflow-hidden",
+              borderColor && `border border-${borderColor}`,
+              avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
+              onClick && "cursor-pointer",
+            )}
+            onClick={onClick}
+          />
+        )}
+        {!noLevel && user.currentLevel && !user.isAnon && (
+          <LevelArea
+            level={user.currentLevel.Level}
+            rank={user.currentLevel.Tier}
+            role={user.role}
+            size={levelSize}
+            showLevel={showLevel}
+          />
+        )}
+        {user.isAnon && (
+          <div className="flex size-8 rounded bg-gradient-to-b from-[#41485E] to-[#202430] p-2">
+            <Anon className="size-4" />
+          </div>
+        )}
+      </div>
+
       {!avatarOnly && (
         <div className="flex min-w-0 flex-col">
           <div
@@ -97,7 +114,7 @@ const DisplayUser = ({
           >
             <span
               className={twMerge(
-                "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold",
+                "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold tracking-normal",
                 "max-w-[120px] max-md:max-w-[50px]",
                 onClick && !user.isAnon && "cursor-pointer",
                 usernameClassName,
@@ -106,15 +123,6 @@ const DisplayUser = ({
             >
               {user.username}
             </span>
-            {!noLevel && user.currentLevel && !user.isAnon && (
-              <LevelArea
-                level={user.currentLevel.Level}
-                rank={user.currentLevel.Tier}
-                role={user.role}
-                size={levelSize}
-                useRank
-              />
-            )}
           </div>
           {extra}
         </div>

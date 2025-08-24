@@ -219,7 +219,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
                     ? "BOT"
                     : winningUserRef.current?.role
                 }
-                useRank
                 size={"sm"}
               />
               {winningUserRef.current &&

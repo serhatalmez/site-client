@@ -80,12 +80,12 @@ export default function AnimatedNumber({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 justify-start text-xs font-semibold tabular-nums",
+        "inline-flex items-center gap-1.5 justify-start text-xs font-semibold tabular-nums",
         className,
         showCoins && "mx-1",
       )}
     >
-      {showCoins && <Coin className="!size-3.5" />}
+      {showCoins && <Coin className="!size-3" />}
       {display}
     </div>
   );

@@ -13,6 +13,7 @@ import { EMessageType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
+import { cn } from "@/lib/utils";
 
 import { Button } from "../ui/button";
 import { Popover, PopoverContent } from "../ui/popover";
@@ -29,6 +30,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
     const { me } = useAppStore();
+
     const handleMessageClick = () => {
       onMention(message.user?.username || "");
     };
@@ -53,12 +55,26 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
       );
     }, [message.type]);
 
+    const isThereMessage = useMemo(() => {
+      return (
+        message &&
+        message.user?.username &&
+        message.type === EMessageType.USER &&
+        message.message
+      );
+    }, [message]);
+
     return (
       <Popover>
         <PopoverTrigger className={messageClassNames}>
-          <div className="break-word relative size-full grow whitespace-pre-wrap break-all ">
+          <div className="break-word relative size-full grow whitespace-pre-wrap break-all">
             {isMessageUserOrSystem && (
-              <div className="float-left mr-2 flex items-center gap-2 text-xs">
+              <div
+                className={cn(
+                  "mr-2 flex items-center gap-2 text-xs",
+                  isThereMessage && "float-left",
+                )}
+              >
                 {message.type !== EMessageType.USER && (
                   <span className="text-4xl text-red-500">
                     <i className="fas fa-exclamation-circle" />
@@ -70,22 +86,17 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                     user={message.user}
                     avatarSize={24}
                     truncateAt={176}
-                    levelSize="sm"
-                    usernameClassName="text-xs"
                   />
                 )}
               </div>
             )}
-            {message &&
-              message.user?.username &&
-              message.type === EMessageType.USER &&
-              message.message &&
-              message.additionalData?.type !== "EMBEDDED_BATTLE" && (
-                <MessageContent
-                  message={message}
-                  readerName={me?.username || ""}
-                />
-              )}
+
+            {isThereMessage && (
+              <MessageContent
+                message={message}
+                readerName={me?.username || ""}
+              />
+            )}
 
             {!isCurrentUser && message.type === EMessageType.USER && (
               <PopoverContent
@@ -142,7 +153,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                     gameMode: message.additionalData.battleData.gameMode,
                     joinCost: message.additionalData.battleData.joinCost,
                   }}
-                  message={message.message}
                 />
               )}
           </div>

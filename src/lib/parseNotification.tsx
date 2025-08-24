@@ -217,7 +217,7 @@ const parseNotification = (notification: NotificationInterface) => {
               level={level}
               size="sm"
               rank={LevelToTier(level)}
-              useRank
+              showLevel
             />
           </div>
         );

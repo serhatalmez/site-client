@@ -155,7 +155,6 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
               rank={user.currentLevel.Tier}
               role={user.role}
               size="sm"
-              useRank
             />
 
             {index < (users.length ?? 0) - 1 && (

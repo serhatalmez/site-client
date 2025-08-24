@@ -61,7 +61,6 @@ function TipModalConfirm({
             level={XpToLevel(receiverProfile.currentLevel?.XP || 0)}
             rank={receiverProfile.currentLevel?.Tier}
             role={receiverProfile.role}
-            useRank
             size={"sm"}
           />
         </div>

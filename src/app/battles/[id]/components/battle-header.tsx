@@ -117,7 +117,7 @@ export function BattleHeader({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-sm font-bold text-white">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Image
               src="/icons/coin.svg"
               alt=""

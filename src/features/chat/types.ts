@@ -82,16 +82,10 @@ type EmbeddedBattleSummary = {
   joinCost: number;
 };
 
-interface ChatEmbeddedBattleProps {
-  url: string;
-  summary: EmbeddedBattleSummary;
-  message: string | undefined;
-}
-
 export { EChatRoom, EMessageType };
 
 export type {
-  ChatEmbeddedBattleProps,
+  EmbeddedBattleSummary,
   GameType,
   IChatMessage,
   MessageAdditionalData,

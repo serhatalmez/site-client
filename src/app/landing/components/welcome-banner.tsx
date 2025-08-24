@@ -41,7 +41,6 @@ const WelcomeBanner = () => {
                 rank={me.currentLevel.Tier}
                 role={me.role}
                 size="sm"
-                useRank
               />
             </div>
           </div>

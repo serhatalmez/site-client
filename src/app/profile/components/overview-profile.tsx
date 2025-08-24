@@ -75,7 +75,6 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
             level={me.currentLevel.Level}
             rank={me.currentLevel.Tier}
             role={me.role}
-            useRank={true}
           />
         </div>
         <div className="col-span-1 flex h-14 flex-col justify-between lg:flex lg:h-14 lg:flex-col lg:justify-between">
