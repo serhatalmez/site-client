@@ -364,7 +364,7 @@ const InspectRewardCard = () => {
         <div className="mt-4 flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
           <Button
             onClick={handleRedeem}
-            className="w-full sm:absolute sm:left-1/2 sm:top-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2"
+            className="w-full sm:absolute sm:left-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2 "
             size={"sm"}
             disabled={
               isRedeeming ||
