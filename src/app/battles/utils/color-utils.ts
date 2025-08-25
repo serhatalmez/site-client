@@ -1,6 +1,5 @@
 import {
   BattleTeamColors,
-  BattleTieShadows,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 
@@ -48,17 +47,30 @@ export const getPlayerModeColor = (
   return BattleTeamColors[seat];
 };
 
-export const getPlayerModeTieShadow = (
+export const getPlayerModeTieStyles = (
   playerMode: EBattlePlayerMode,
   seat: number,
 ) => {
+  if (!playerMode) return "";
+
   if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
-    return seat < 2 ? BattleTieShadows[0] : BattleTieShadows[1];
+    return seat < 2 ? "bg-[#33FF61]" : "bg-[#FFC91A]";
   }
 
   if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
-    return seat < 3 ? BattleTieShadows[0] : BattleTieShadows[1];
+    return seat < 3 ? "bg-[#33FF61]" : "bg-[#FFC91A]";
   }
 
-  return BattleTieShadows[seat];
+  switch (seat) {
+    case 0:
+      return "bg-[#33FF61]";
+    case 1:
+      return "bg-[#FFC91A]";
+    case 2:
+      return "bg-[#6B39FF]";
+    case 3:
+      return "bg-[#FF8433]";
+    default:
+      return "";
+  }
 };

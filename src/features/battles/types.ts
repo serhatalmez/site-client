@@ -39,6 +39,11 @@ interface DetailedBattleUserInterface extends BattleUserInterface {
   isEmpty: boolean;
 }
 
+interface TieBreakerUserInterface extends DetailedBattleUserInterface {
+  repeatCount: number;
+  isWinner?: boolean;
+}
+
 interface CaseSkinInterface {
   id: number;
   name: string;
@@ -238,5 +243,6 @@ export type {
   RakeCaseResponse,
   RankCaseResponse,
   RewardsInfoResponse,
+  TieBreakerUserInterface,
   TPrizePoolType,
 };
