@@ -1,6 +1,5 @@
 "use client";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -119,22 +118,6 @@ function MinesClient() {
         </div>
 
         <div className="relative z-10 w-full">
-          <div className="pointer-events-none  absolute -left-12 top-[75px] z-0 hidden -rotate-12 md:block">
-            <Image
-              src="/assets/summer/palm-tree.webp"
-              alt="Palm tree decoration"
-              width={80}
-              height={120}
-            />
-          </div>
-          <div className="pointer-events-none absolute -right-6 -top-6 z-0 hidden md:block">
-            <Image
-              src="/assets/summer/water.webp"
-              alt="water decoration"
-              width={90}
-              height={130}
-            />
-          </div>
           <MinesGameContainer
             tileClickHandler={(index: number) => {
               setRound((prev) => ({

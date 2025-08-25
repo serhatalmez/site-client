@@ -21,7 +21,7 @@ const CaseHeader = ({ caseData }: CaseHeaderProps) => {
     <div className="relative flex size-full items-center justify-between">
       <div className="left relative z-10 flex items-center gap-4">
         <Link href="/cases/" className="relative">
-          <Button variant="ghostLight" className="relative" size={"sm"}>
+          <Button variant="ghost" className="relative" size={"sm"}>
             <ChevronLeft />
             <Trans id="case.back">Back</Trans>
           </Button>
@@ -44,7 +44,7 @@ const CaseHeader = ({ caseData }: CaseHeaderProps) => {
       <div className="flex gap-2">
         <VolumeSlider className="relative w-max" buttonSize="sm-icon" left />
         <Button
-          variant="ghostLight"
+          variant="ghost"
           size="sm-icon"
           onClick={() => openInfoModal({ type: "CASE" })}
         >

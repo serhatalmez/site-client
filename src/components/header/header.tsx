@@ -166,9 +166,8 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="relative top-0  mb-0 flex w-full justify-center bg-dark-2/60 bg-clip-padding backdrop-blur-sm">
-      <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
-        {/* Left Content */}
+    <div className="relative top-0 mb-0 flex w-full justify-center border-b border-dark-1 bg-dark-4 bg-clip-padding">
+      <div className="main-padding flex h-[60px] w-full flex-row items-center justify-between">
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"
@@ -186,26 +185,16 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex h-10 flex-col items-center rounded border border-dark-1 bg-dark-2 px-4 py-2.5">
-                <div className="flex w-full items-center gap-1 text-[14px] font-bold text-white">
-                  <Coin className="!size-4" />
-                  <AnimatedNumber
-                    value={userBalance}
-                    className="text-[14px] font-bold leading-5 text-white"
-                    formatter={commafy}
-                    animate={true}
-                    staticOnInitial={true}
-                    animateOnIncrease={true}
-                  />
-                </div>
-
-                <div
-                  ref={balanceUpdateRef}
-                  className="absolute z-[-1] flex -translate-y-1 items-center justify-between gap-1 rounded bg-green-4 px-2 py-1 ease-in-out"
-                >
-                  {/* <Coin className="!size-3" /> */}
-                  <span className="gap-1 rounded bg-green-4 px-2 py-1 text-xs  font-medium text-green-2" />
-                </div>
+              <div className="flex h-10 flex-row items-center gap-1.5 rounded border border-dark-1 bg-dark-2 px-4">
+                <Coin className="!size-3.5" />
+                <AnimatedNumber
+                  value={userBalance}
+                  className="text-[14px] font-bold tracking-[2%] text-white"
+                  formatter={commafy}
+                  animate={true}
+                  staticOnInitial={true}
+                  animateOnIncrease={true}
+                />
               </div>
 
               <Button
@@ -216,14 +205,6 @@ const Header = () => {
               >
                 <Plus className="!size-3" />
               </Button>
-              <div className="pointer-events-none absolute left-52 top-6 z-[999] hidden -rotate-12 md:block">
-                <Image
-                  src="/assets/summer/crab.webp"
-                  alt="Palm tree decoration"
-                  width={24}
-                  height={24}
-                />
-              </div>
               <Button
                 variant="green"
                 className="hidden px-6 md:flex"

@@ -103,7 +103,6 @@ function MinesBetContainer({
         showClear={false}
         maxAmount={maxBet}
         minAmount={minBet}
-        buttonPressSound={true}
         inputClassName="w-full bg-dark-4 flex items-center justify-center rounded-lg"
         disabled={isActiveGame}
       />

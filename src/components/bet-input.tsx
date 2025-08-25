@@ -39,7 +39,7 @@ const BetInput = ({
   betAmount,
   onBetAmountChange,
   inputClassName = "",
-  buttonPressSound = false,
+  buttonPressSound = true,
   disabled = false,
   useBlur = false,
   tempValue = 0,
@@ -169,6 +169,12 @@ const BetInput = ({
                   variant="ghost"
                   onClick={() => {
                     handleButtonPressSound();
+
+                    if (betAmount + amount > maxAmount) {
+                      setAmount(maxAmount);
+                      return;
+                    }
+
                     setAmount(
                       (parseFloat((betAmount * 100).toFixed(2)) +
                         amount * 100) /

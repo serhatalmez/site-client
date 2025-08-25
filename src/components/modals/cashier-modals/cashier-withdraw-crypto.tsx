@@ -204,6 +204,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
             <Button
               className="h-10 p-2 px-4 font-semibold"
               onClick={() => handleWithdraw()}
+              loading={makeCryptoWithdraw.isPending}
             >
               Request Withdraw
             </Button>

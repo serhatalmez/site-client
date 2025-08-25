@@ -50,37 +50,6 @@ const tileImages = {
   ],
 };
 
-const decorationConfig = {
-  [RouletteColorsEnum.BLACK]: {
-    image: "/assets/summer/fish.webp",
-    alt: "Summer fish icon",
-    position: "-left-3 -top-3",
-    width: 32,
-    height: 24,
-  },
-  [RouletteColorsEnum.BAIT]: {
-    image: "/assets/summer/beach-umbrella.webp",
-    alt: "Beach umbrella icon",
-    position: "right-1 -top-6",
-    width: 32,
-    height: 24,
-  },
-  [RouletteColorsEnum.GOLD]: {
-    image: "/assets/summer/ice-cream.webp",
-    alt: "Ice cream icon",
-    position: "right-1 -top-5",
-    width: 32,
-    height: 24,
-  },
-  [RouletteColorsEnum.RED]: {
-    image: "/assets/summer/shell.webp",
-    alt: "shell icon",
-    position: "-right-4 top-10",
-    width: 32,
-    height: 24,
-  },
-};
-
 const BetContainer = ({
   localBetAmount,
   round,
@@ -169,21 +138,11 @@ const BetContainer = ({
     <div className="mt-3 flex w-full flex-col gap-3 lg:mt-8">
       <div className="grid grid-cols-4 justify-normal gap-2 lg:gap-3">
         {Object.values(RouletteColorsEnum).map((color, index) => {
-          const decoration = decorationConfig[color];
-
           return (
             <div
               key={`bet-container-${color}`}
               className="relative flex flex-col items-center"
             >
-              <Image
-                width={decoration.width}
-                height={decoration.height}
-                src={decoration.image}
-                alt={decoration.alt}
-                className={cn("absolute z-0 opacity-60", decoration.position)}
-              />
-
               <Button
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(

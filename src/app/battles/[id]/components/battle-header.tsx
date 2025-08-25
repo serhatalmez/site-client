@@ -56,7 +56,7 @@ export function BattleHeader({
         <div className="relative z-10 flex items-center justify-between">
           <Link href="/battles/" className="relative">
             <Button
-              variant="ghostLight"
+              variant="ghost"
               className="relative px-0 font-semibold transition-all duration-300 ease-in-out hover:px-3"
               mobileSize="sm"
             >
@@ -72,7 +72,7 @@ export function BattleHeader({
         <div className="right-0 flex w-full items-center justify-end gap-1">
           <div className="relative">
             <Button
-              variant="ghostLight"
+              variant="ghost"
               size="icon"
               onClick={handleCopyLink}
               mobileSize={"sm-icon"}
@@ -83,12 +83,12 @@ export function BattleHeader({
           <VolumeSlider
             className="!relative !w-auto"
             sliderClassName="right-0"
-            variant="ghostLight"
+            variant="ghost"
             mobileSize={"sm-icon"}
             left
           />
           <Button
-            variant="ghostLight"
+            variant="ghost"
             size="icon"
             mobileSize={"sm-icon"}
             className="relative !px-0 duration-300 ease-in-out hover:px-3"

@@ -2,7 +2,6 @@
 
 import { Trans } from "@lingui/react";
 import { Trans as TransMacro } from "@lingui/react/macro";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -122,15 +121,6 @@ const BattlesHeader = ({
               ))}
             </SelectContent>
           </Select>
-          <div className="pointer-events-none absolute -top-3 right-12 z-0 hidden -rotate-12 md:block">
-            <Image
-              src="/assets/summer/Floater.webp"
-              alt="Floater decoration"
-              width={42}
-              height={33}
-              className=""
-            />
-          </div>
 
           <Button
             variant={"default"}

@@ -257,7 +257,7 @@ const CasePage = () => {
             </div>
           </Button>
           <Button
-            variant={"ghostLight"}
+            variant={"ghost"}
             className="max-md:w-full"
             onClick={handleOpenDemoCase}
             disabled={isSpinning}

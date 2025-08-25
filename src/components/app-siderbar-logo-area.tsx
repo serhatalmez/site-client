@@ -22,9 +22,7 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
     >
       <Image
         src={
-          locale === "pt-PT"
-            ? "/shared/brazil-logo.webp"
-            : "/shared/logo-summer.webp"
+          locale === "pt-PT" ? "/shared/brazil-logo.webp" : "/shared/logo.svg"
         }
         alt="CSGOLD"
         width={footer ? 220 : 166}
