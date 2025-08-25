@@ -31,7 +31,7 @@ const UpgradeMultiplierInput = ({
         <div className="flex gap-2 max-md:hidden">
           {[50, 20, 10].map((amount) => (
             <Button
-              className="h-9 w-12"
+              className="h-9 w-12 max-[1728px]:w-8"
               key={amount.toString()}
               variant="ghost"
               disabled={disabled}
