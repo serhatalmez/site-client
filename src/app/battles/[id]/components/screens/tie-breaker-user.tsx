@@ -23,7 +23,7 @@ const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
         getPlayerModeTieStyles(mode, user.seat),
         displayWinner &&
           user.isWinner &&
-          "bg-gradient-to-r from-[#71E42A] to-[#3E7E17] shadow-[0px_0px_72px_10px_rgba(90,234,1,0.5)]",
+          "bg-gradient-to-r from-[#71E42A] to-[#3E7E17] shadow-[0px_0px_72px_10px_rgba(90,234,1,0.5)] !w-full border-b-2 border-green-1",
       )}
       style={{
         width:
@@ -42,7 +42,7 @@ const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
           }}
         ></div>
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-3">
         <Image
           src={
             user.avatar ||
@@ -51,15 +51,10 @@ const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
           alt="Avatar"
           width={32}
           height={32}
-          className={cn(
-            "size-8 transition-all duration-300 rounded-md z-20",
-            displayWinner &&
-              user.isWinner &&
-              "opacity-100 border-b-2 border-green-1",
-          )}
+          className="z-20 size-8 rounded-md transition-all duration-300"
         />
         {displayWinner && user.isWinner && (
-          <div className="z-20 flex items-center gap-1 text-sm font-semibold text-light-1">
+          <div className="z-20 flex items-center gap-3 text-sm font-semibold text-light-1">
             {user && formatName(user.seat, user.id, user.username)}
             <LevelArea
               level={user.currentLevel.Level || 0}

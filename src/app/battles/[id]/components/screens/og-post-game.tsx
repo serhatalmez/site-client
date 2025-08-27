@@ -6,6 +6,7 @@ import seedrandom from "seedrandom";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
 import Arrow from "@/icons/arrow.svg";
+import { cn } from "@/lib/utils";
 
 import TieBreakerUser from "./tie-breaker-user";
 
@@ -154,9 +155,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
 
         setTimeout(() => {
           setDisplayWinner(true);
-          if (!tieRef.current) return;
-          tieRef.current.style.transition = "transform 0.3s ease-in-out";
-          tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * LANDING_TILE + 60}px)`;
         }, 4200);
       }, 300);
     }
@@ -168,24 +166,48 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
 
   return (
     <div className="absolute z-10 mt-4 flex size-full animate-fade-in-up items-center justify-center overflow-hidden rounded px-2">
-      <div className="absolute flex h-full flex-col items-center justify-between gap-2 text-yellow-2">
+      <div className="absolute top-0 flex h-full flex-col items-center justify-center gap-24 text-green-1">
         <Arrow className="size-7 rotate-90" />
         <Arrow className="size-7 -rotate-90" />
       </div>
-      <div className="mask-me relative flex size-full items-center justify-center">
+      <div className="relative flex h-full w-[calc(100%-8px)] items-center justify-center overflow-hidden">
+        <div className="absolute -top-0 z-20 flex h-[calc(100%-16px)] w-full items-center justify-center px-1.5">
+          <div
+            className="size-full rounded-lg border border-[#313643]"
+            style={{
+              background:
+                "linear-gradient(270deg, #191B23 0%, rgba(48, 48, 62, 0) 20%, rgba(25, 27, 35, 0) 80%, #191B23 100%)",
+            }}
+          />
+        </div>
         <div
-          className="absolute left-1/2 z-10 flex translate-x-[-616px] items-center"
+          className={cn(
+            "absolute z-10 flex translate-x-[-616px] items-center justify-center",
+            displayWinner
+              ? "!transform-none !transition-none w-full"
+              : "left-1/2",
+          )}
           ref={tieRef}
         >
-          {tieBreakerUsers.map((user, index) =>
-            user ? (
-              <TieBreakerUser
-                key={`user-${index}-${user.seat}-tiebreaker`}
-                user={user}
-                mode={mode}
-                displayWinner={displayWinner}
-              />
-            ) : null,
+          {displayWinner ? (
+            <TieBreakerUser
+              user={winningUsers[0]}
+              mode={mode}
+              displayWinner={displayWinner}
+            />
+          ) : (
+            <>
+              {tieBreakerUsers.map((user, index) =>
+                user ? (
+                  <TieBreakerUser
+                    key={`user-${index}-${user.seat}-tiebreaker`}
+                    user={user}
+                    mode={mode}
+                    displayWinner={displayWinner}
+                  />
+                ) : null,
+              )}
+            </>
           )}
         </div>
       </div>
