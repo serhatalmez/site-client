@@ -16,7 +16,7 @@ const WinsFeedItemCard = ({ item, children }: WinsFeedItemCardProps) => {
   return (
     <div
       className={cn(
-        "flex gap-2.5 h-16 min-w-52 items-center rounded-lg border-2 p-3",
+        "flex gap-2.5 h-16 min-w-52 items-center rounded-lg border-2 p-3 animate-in slide-in-from-left-5 duration-500",
         item.kind !== "SKINS"
           ? ItemTypeToClass[
               item.gameType === "ROULETTE"
@@ -25,13 +25,20 @@ const WinsFeedItemCard = ({ item, children }: WinsFeedItemCardProps) => {
             ]
           : SkinColorToClass[item.items[0].colorKey || "GRAY"].background,
       )}
+      style={{
+        animation: "scaleIn 0.5s ease-out",
+      }}
     >
       <div className="flex items-center justify-center">{children}</div>
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-1">
           <Image
             className={"h-[9px] min-w-[8px]"}
-            src={`/assets/${item.user.currentTier.toLowerCase()}.webp`}
+            src={
+              item.user.username === "Bot"
+                ? `/assets/gladiator.webp`
+                : `/assets/${item.user.currentTier.toLowerCase()}.webp`
+            }
             alt={item.user.currentTier}
             width={8}
             height={9}
