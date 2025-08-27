@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
@@ -533,7 +532,10 @@ export default function BattleClient() {
                 battle.winners &&
                 battle.state !== BattleStates.FINISHED && (
                   <GameTie
-                    users={battle.users}
+                    users={battle.users.map((user) => ({
+                      ...user,
+                      repeatCount: 1,
+                    }))}
                     mode={battle.userMode}
                     winners={battle.winners.winningTeamUsers}
                     seed={battle.serverSeed + battle.eosBlockId}
