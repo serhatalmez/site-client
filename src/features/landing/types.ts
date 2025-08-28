@@ -1,6 +1,9 @@
 import type { GameType } from "@/features/site/types";
 import type { IMinUser } from "@/features/user/types";
 
+// ColorKey type matching the backend
+type ColorKey = "GOLD" | "RED" | "PINK" | "BLUE" | "LIGHT_BLUE" | "GRAY";
+
 interface FeedItemBase {
   id: string;
   gameType: string;
@@ -16,24 +19,60 @@ interface FeedItemCoins extends FeedItemBase {
 
 interface FeedItemSkins extends FeedItemBase {
   kind: "SKINS";
-  items: { imageUrl: string; price: number; colorKey?: string }[];
+  items: { imageUrl: string; price: number; colorKey?: ColorKey }[];
 }
 
 type FeedItem = FeedItemCoins | FeedItemSkins;
 
+type GameAdditionalInfo =
+  | {
+      gameType: "CASES" | "CASE_BATTLES";
+      items: { imageUrl: string; price: number; colorKey?: string }[];
+      casePrice: number;
+      caseSlug?: string;
+    }
+  | {
+      gameType: "UPGRADER";
+      items: { imageUrl: string; price: number; colorKey?: string }[];
+      betAmount: number;
+    }
+  | {
+      gameType: "ROULETTE";
+      amount: number;
+      color?: "RED" | "BLACK" | "GOLD" | "BAIT";
+    }
+  | {
+      gameType: Exclude<
+        GameType,
+        "CASES" | "CASE_BATTLES" | "UPGRADER" | "ROULETTE"
+      >;
+      amount: number;
+    };
+
 type WinsEvent =
   | {
       kind: "SKINS";
-      gameType: Extract<GameType, "CASE_BATTLES" | "CASES">;
-      user: Pick<IMinUser, "username" | "avatar"> & { currentTier: string };
-      items: { imageUrl: string; price: number; colorKey?: string }[];
+      gameType: GameType;
+      user: Pick<IMinUser, "username" | "avatar" | "id"> & {
+        currentTier: string;
+      };
+      additionalInfo: GameAdditionalInfo;
     }
   | {
       kind: "COINS";
-      gameType: GameType | null;
-      user: Pick<IMinUser, "username" | "avatar"> & { currentTier: string };
+      gameType: GameType;
+      user: Pick<IMinUser, "username" | "avatar" | "id"> & {
+        currentTier: string;
+      };
       amount: number;
-      color?: "RED" | "BLACK" | "GOLD" | "BAIT";
     };
 
-export type { FeedItem, FeedItemBase, FeedItemCoins, FeedItemSkins, WinsEvent };
+export type {
+  ColorKey,
+  FeedItem,
+  FeedItemBase,
+  FeedItemCoins,
+  FeedItemSkins,
+  GameAdditionalInfo,
+  WinsEvent,
+};

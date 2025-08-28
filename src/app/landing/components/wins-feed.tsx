@@ -16,92 +16,76 @@ import { cn } from "@/lib/utils";
 
 import WinsFeedItemCard from "./wins-feed-item-card";
 
+// Constants
 const MAX_ITEMS = 20;
+const MINES_TILE_IMAGE = "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp";
+
+
+const createFeedItems = (event: WinsEvent): FeedItem[] => {
+  const base = {
+    id: `${event.kind}-${Math.random().toString(36).substring(2, 15)}`,
+    user: {
+      ...event.user,
+      currentTier: event.user.currentTier,
+    },
+    gameType: event.gameType ?? "UNKNOWN",
+    ts: Date.now(),
+  };
+
+  if (event.kind === "COINS") {
+    return [{
+      ...base,
+      kind: "COINS",
+      amount: event.amount,
+      rouletteColor: undefined,
+    }];
+  }
+
+  const skinItems = (event.additionalInfo.gameType === "CASES" || event.additionalInfo.gameType === "CASE_BATTLES") ? (event.additionalInfo as {
+    gameType: "CASES" | "CASE_BATTLES";
+    items: { imageUrl: string; price: number; colorKey?: "GOLD" | "RED" | "PINK" | "BLUE" | "LIGHT_BLUE" | "GRAY" }[];
+  }).items : [];
+
+  return skinItems.map((skin, index) => ({
+    id: `${event.kind}-${Math.random().toString(36).substring(2, 15)}`,
+    user: base.user,
+    kind: "SKINS",
+    items: [skin],
+    gameType: base.gameType,
+    ts: base.ts,
+  }));
+};
 
 export const WinsFeed: React.FC = () => {
-  const [items, setItems] = useState<FeedItem[]>([]);
+  const [feedItems, setFeedItems] = useState<FeedItem[]>([]);
 
   const { data, isLoading } = useQuery({
     queryKey: ["LAST_DROPS"],
     queryFn: () => getLastDrops(10),
   });
 
-  const onWin = useCallback((data: WinsEvent) => {
-    const base = {
-      id: `${data.kind}-${Date.now()}`,
-      user: {
-        ...data.user,
-        currentTier: data.user.currentTier,
-      },
-      gameType: data.gameType ?? "UNKNOWN",
-      ts: Date.now(),
-    };
-
-    const newItem: FeedItem =
-      data.kind === "COINS"
-        ? {
-            ...base,
-            kind: "COINS",
-            amount: data.amount,
-            rouletteColor: data.color,
-          }
-        : {
-            ...base,
-            kind: "SKINS",
-            items: data.items,
-          };
-
-    setItems((prev) => {
-      const next = [newItem, ...prev];
-      return next.slice(0, MAX_ITEMS);
+  const handleWinEvent = useCallback((event: WinsEvent) => {
+    setFeedItems((prevItems) => {
+      const newItems = createFeedItems(event);
+      return [...newItems, ...prevItems].slice(0, MAX_ITEMS);
     });
   }, []);
 
-  useSocket<WinsEvent>({ event: "service:live", handler: onWin });
+  useSocket<WinsEvent>({ event: "service:live", handler: handleWinEvent });
 
   useEffect(() => {
-    const feedItems: FeedItem[] = [];
+    if (!data?.data) return;
 
-    data?.data?.forEach((item) => {
-      const base = {
-        id: `${item.kind}-${Math.random().toString(36).substring(2, 15)}`,
-        user: {
-          ...item.user,
-          currentTier: item.user.currentTier,
-        },
-        gameType: item.gameType ?? "UNKNOWN",
-        ts: Date.now(),
-      };
-      if (item.kind === "SKINS") {
-        item.items.forEach((skin, index) => {
-          feedItems.push({
-            id: base.id + "-" + index,
-            user: base.user,
-            kind: "SKINS",
-            items: [skin],
-            gameType: base.gameType,
-            ts: base.ts,
-          });
-        });
-      } else {
-        feedItems.push({
-          ...base,
-          kind: "COINS",
-          amount: item.amount,
-          rouletteColor: item.color,
-        });
-      }
-    });
-
-    setItems((prev) => {
-      const next = [...feedItems, ...prev];
-      return next.slice(0, MAX_ITEMS);
+    const newFeedItems = data.data.flatMap(createFeedItems);
+    setFeedItems((prevItems) => {
+      const combinedItems = [...newFeedItems, ...prevItems];
+      return combinedItems.slice(0, MAX_ITEMS);
     });
   }, [data]);
 
   return (
     <div className="hide-scrollbar flex w-full gap-3 overflow-x-auto">
-      {items.map((it, i) => (
+      {feedItems.map((it, i) => (
         <WinsFeedItemCard item={it} key={it.id} index={i}>
           {it.kind === "COINS" ? (
             <div className="flex size-full items-center justify-center">
