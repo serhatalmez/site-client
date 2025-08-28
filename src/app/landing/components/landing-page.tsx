@@ -18,7 +18,6 @@ import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-import CsgoldVector from "@/icons/csgold_vector.svg";
 import GiftFilled from "@/icons/gift_filled.svg";
 import Sparkle from "@/icons/sparkle.svg";
 import StarFolder from "@/icons/star_folder.svg";
@@ -182,10 +181,10 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <WelcomeBanner />
       )}
 
-      <div className="relative flex h-max flex-col gap-3">
-        <div className="relative z-10 flex items-center gap-1.5 text-lg font-medium text-white">
-          <CsgoldVector className="size-5 text-yellow-2" />
-          <span>
+      <div className="relative flex h-max flex-col gap-6">
+        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
+          {/* <CsgoldVector className="size-[18px] text-yellow-2" /> */}
+          <span className="uppercase">
             <Trans id="landing.title.1">House Games</Trans>
           </span>
         </div>
@@ -228,7 +227,15 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           </div>
         )}
       </div>
-      <WinsFeed />
+      <div className="relative flex h-max flex-col gap-6">
+        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
+          {/* <CircleChecked /> */}
+          <span className="uppercase">
+            <Trans id="landing.live_drops.title">Live Drops</Trans>
+          </span>
+        </div>
+        <WinsFeed />
+      </div>
       <CreatorLeaderboard />
       {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}
     </div>

@@ -1,14 +1,10 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Loader } from "@/components/loader";
 import {
   RouletteColorToImage,
   SkinColorToClass,
@@ -21,17 +17,16 @@ import { cn } from "@/lib/utils";
 import WinsFeedItemCard from "./wins-feed-item-card";
 
 const MAX_ITEMS = 20;
-import { useRouter } from "next/navigation";
-
-import { getGameIcon } from "@/app/profile/components/bets";
-import { games } from "@/constants/games";
-import type { GameType } from "@/features/site/types";
 
 export const WinsFeed: React.FC = () => {
-  const router = useRouter();
   const [items, setItems] = useState<FeedItem[]>([]);
 
-  const onWin = (data: WinsEvent) => {
+  const { data, isLoading } = useQuery({
+    queryKey: ["LAST_DROPS"],
+    queryFn: () => getLastDrops(10),
+  });
+
+  const onWin = useCallback((data: WinsEvent) => {
     const base = {
       id: `${data.kind}-${Date.now()}`,
       user: {
@@ -60,15 +55,14 @@ export const WinsFeed: React.FC = () => {
       const next = [newItem, ...prev];
       return next.slice(0, MAX_ITEMS);
     });
-  };
+  }, []);
 
   useSocket<WinsEvent>({ event: "service:live", handler: onWin });
 
-  const populateWinsFeed = async () => {
-    const lastItems = await getLastDrops(10);
-    if (!lastItems.data) return;
+  useEffect(() => {
     const feedItems: FeedItem[] = [];
-    lastItems.data.forEach((item) => {
+
+    data?.data?.forEach((item) => {
       const base = {
         id: `${item.kind}-${Math.random().toString(36).substring(2, 15)}`,
         user: {
@@ -103,94 +97,60 @@ export const WinsFeed: React.FC = () => {
       const next = [...feedItems, ...prev];
       return next.slice(0, MAX_ITEMS);
     });
-  };
-
-  useEffect(() => {
-    populateWinsFeed();
-  }, []);
-
-  const handleGameRedirect = (gameType: GameType) => {
-    const game = games[gameType];
-    if (game) {
-      router.push(game.routes[0]);
-    }
-  };
-
-  if (items.length === 0) return null;
+  }, [data]);
 
   return (
-    <>
-      <div className=" flex items-center justify-between">
-        <span className="text-white">Live Drops</span>
-      </div>
-      <div className="hide-scrollbar flex w-full gap-3 overflow-x-auto">
-        {items.map((it) => (
-          <TooltipProvider delayDuration={0} key={it.id}>
-            <Tooltip>
-              <TooltipTrigger
-                onClick={() => handleGameRedirect(it.gameType as GameType)}
-              >
-                <WinsFeedItemCard item={it}>
-                  {it.kind === "COINS" ? (
-                    <div className="flex size-full items-center justify-center">
-                      {it.gameType === "MINES" && (
-                        <Image
-                          src={
-                            "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp"
-                          }
-                          alt="Mines Tile"
-                          width={32}
-                          className="z-20"
-                          height={32}
-                        />
-                      )}
+    <div className="hide-scrollbar flex w-full gap-3 overflow-x-auto">
+      {items.map((it, i) => (
+        <WinsFeedItemCard item={it} key={it.id} index={i}>
+          {it.kind === "COINS" ? (
+            <div className="flex size-full items-center justify-center">
+              {it.gameType === "MINES" && (
+                <Image
+                  src={
+                    "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp"
+                  }
+                  alt="Mines Tile"
+                  width={32}
+                  className="z-20"
+                  height={32}
+                />
+              )}
 
-                      {it.gameType === "ROULETTE" && (
-                        <Image
-                          src={RouletteColorToImage[it.rouletteColor || "RED"]}
-                          alt="Mines Tile"
-                          width={32}
-                          className="z-20"
-                          height={32}
-                        />
-                      )}
+              {it.gameType === "ROULETTE" && (
+                <Image
+                  src={RouletteColorToImage[it.rouletteColor || "RED"]}
+                  alt="Mines Tile"
+                  width={32}
+                  className="z-20"
+                  height={32}
+                />
+              )}
 
-                      {/* <Coin className="inline size-8" /> */}
-                    </div>
-                  ) : (
-                    <div className="relative flex size-full items-center justify-center">
-                      <Image
-                        src={it.items[0]?.imageUrl}
-                        alt="skin"
-                        width={56}
-                        className="z-20"
-                        height={48}
-                      />
-                      <div
-                        className={cn(
-                          "absolute size-4 bg-white blur z-10",
-                          SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
-                        )}
-                      ></div>
-                    </div>
-                  )}
-                </WinsFeedItemCard>
-              </TooltipTrigger>
-              <TooltipContent className="flex items-center gap-1 ">
-                <div className="flex items-center justify-center">
-                  {getGameIcon(it.gameType as GameType)}
-                </div>
-                <span className="capitalize">
-                  {it.gameType === "ROULETTE"
-                    ? "Spin"
-                    : it.gameType.toLowerCase().replace("_", " ")}
-                </span>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        ))}
-      </div>
-    </>
+              {/* <Coin className="inline size-8" /> */}
+            </div>
+          ) : (
+            <div className="relative flex size-full items-center justify-center">
+              <Image
+                src={it.items[0]?.imageUrl}
+                alt="skin"
+                width={56}
+                className="z-20"
+                height={48}
+              />
+              <div
+                className={cn(
+                  "absolute size-4 bg-white blur z-10",
+                  SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
+                )}
+              ></div>
+            </div>
+          )}
+        </WinsFeedItemCard>
+      ))}
+
+      {isLoading && <Loader />}
+    </div>
   );
 };
 
