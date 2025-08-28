@@ -18,8 +18,8 @@ import WinsFeedItemCard from "./wins-feed-item-card";
 
 // Constants
 const MAX_ITEMS = 20;
-const MINES_TILE_IMAGE = "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp";
-
+const MINES_TILE_IMAGE =
+  "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp";
 
 const createFeedItems = (event: WinsEvent): FeedItem[] => {
   const base = {
@@ -33,18 +33,36 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
   };
 
   if (event.kind === "COINS") {
-    return [{
-      ...base,
-      kind: "COINS",
-      amount: event.amount,
-      rouletteColor: undefined,
-    }];
+    return [
+      {
+        ...base,
+        kind: "COINS",
+        amount: event.amount,
+        rouletteColor: undefined,
+      },
+    ];
   }
 
-  const skinItems = (event.additionalInfo.gameType === "CASES" || event.additionalInfo.gameType === "CASE_BATTLES") ? (event.additionalInfo as {
-    gameType: "CASES" | "CASE_BATTLES";
-    items: { imageUrl: string; price: number; colorKey?: "GOLD" | "RED" | "PINK" | "BLUE" | "LIGHT_BLUE" | "GRAY" }[];
-  }).items : [];
+  const skinItems =
+    event.additionalInfo.gameType === "CASES" ||
+    event.additionalInfo.gameType === "CASE_BATTLES"
+      ? (
+          event.additionalInfo as {
+            gameType: "CASES" | "CASE_BATTLES";
+            items: {
+              imageUrl: string;
+              price: number;
+              colorKey?:
+                | "GOLD"
+                | "RED"
+                | "PINK"
+                | "BLUE"
+                | "LIGHT_BLUE"
+                | "GRAY";
+            }[];
+          }
+        ).items
+      : [];
 
   return skinItems.map((skin, index) => ({
     id: `${event.kind}-${Math.random().toString(36).substring(2, 15)}`,
