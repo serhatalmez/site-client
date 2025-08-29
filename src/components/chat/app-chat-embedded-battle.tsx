@@ -27,7 +27,10 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
     <div className="pt-2">
       <div
         className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-transparent bg-dark-1 px-4 py-3 transition-colors hover:border-light-4 hover:bg-light-5"
-        onClick={() => router.push(url)}
+        onClick={(e) => {
+          e.stopPropagation();
+          router.push(url);
+        }}
       >
         <div className="flex items-center gap-2 text-light-2">
           <Icon className={"size-4"} />
