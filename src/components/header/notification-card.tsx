@@ -39,17 +39,17 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
             )}
           />
         )}
-        <div className="absolute -bottom-12 -left-6 -rotate-12">
+        <div className="absolute bottom-[-50px] left-[-46px]">
           <Image
             src={"https://cdn.csgold.bet/assets/v2/halftone.webp"}
             alt="Polkadot"
             width={121}
             height={121}
-            className="z-10 opacity-20"
+            className="z-10 min-h-28 min-w-28 rotate-[174deg] opacity-20"
           />
         </div>
       </div>
-      <div className="flex w-full flex-col gap-2 rounded-r bg-dark-2 p-3 px-4">
+      <div className="flex w-full flex-col gap-1.5 rounded-r bg-dark-2 p-3 px-4">
         <div className="text-sm font-bold capitalize text-light-1">
           {notification.additionalData && "way" in notification.additionalData
             ? notification.additionalData.way === "INCOMING"
