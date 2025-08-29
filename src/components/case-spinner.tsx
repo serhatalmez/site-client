@@ -114,7 +114,7 @@ export const CaseSpinner = ({
           "relative flex size-full items-center justify-center overflow-hidden md:w-full !flex-row",
           twoRows && "grid grid-cols-3 gap-3",
           showSeparate && "py-2",
-          "flex-col size-full border-y-2 border-light-5 bg-[linear-gradient(180deg,#191B23_0%,#30303E_50%,#191B23_100%)]",
+          "flex-col size-full bg-[linear-gradient(180deg,#191B23_0%,#30303E_50%,#191B23_100%)]",
         )}
       >
         {children}
