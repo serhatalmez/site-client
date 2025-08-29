@@ -9,6 +9,7 @@ interface FeedItemBase {
   gameType: string;
   user: Pick<IMinUser, "username" | "avatar"> & { currentTier: string };
   ts: number;
+  kind: string;
 }
 
 interface FeedItemCoins extends FeedItemBase {
@@ -65,6 +66,7 @@ type WinsEvent =
         currentTier: string;
       };
       amount: number;
+      additionalInfo: GameAdditionalInfo;
     };
 
 export type {

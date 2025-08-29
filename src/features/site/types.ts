@@ -30,8 +30,8 @@ interface SpinTimingsInterface {
 }
 
 interface UpgraderTimingsInterface {
-  fastSpin: number;
-  normalSpin: number;
+  FAST_SPIN: number;
+  NORMAL_SPIN: number;
 }
 
 interface IServerInfo {

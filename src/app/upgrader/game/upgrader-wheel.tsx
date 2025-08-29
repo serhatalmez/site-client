@@ -43,8 +43,8 @@ const UpgraderWheel = ({
   const isRolling = gameInfo.rolling;
   const isWinning = gameInfo.winningGame;
   const spinDuration = gameInfo.fastAnimation
-    ? serverInfo?.upgraderTimings.fastSpin
-    : serverInfo?.upgraderTimings.normalSpin;
+    ? serverInfo?.upgraderTimings.FAST_SPIN
+    : serverInfo?.upgraderTimings.NORMAL_SPIN;
 
   const getAngleFromCenter = useCallback((clientX: number, clientY: number) => {
     const rect = wheelRef.current?.getBoundingClientRect();

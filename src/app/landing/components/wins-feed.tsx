@@ -11,6 +11,7 @@ import {
 } from "@/features/landing/constants";
 import { getLastDrops } from "@/features/landing/domain";
 import type { FeedItem, WinsEvent } from "@/features/landing/types";
+import { GameType } from "@/features/site/types";
 import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
 
@@ -37,41 +38,48 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
       {
         ...base,
         kind: "COINS",
-        amount: event.amount,
+        amount:
+          event.additionalInfo.gameType === GameType.MINES
+            ? event.additionalInfo.amount
+            : event.amount,
         rouletteColor: undefined,
       },
     ];
   }
 
-  const skinItems =
-    event.additionalInfo.gameType === "CASES" ||
-    event.additionalInfo.gameType === "CASE_BATTLES"
-      ? (
-          event.additionalInfo as {
-            gameType: "CASES" | "CASE_BATTLES";
-            items: {
-              imageUrl: string;
-              price: number;
-              colorKey?:
-                | "GOLD"
-                | "RED"
-                | "PINK"
-                | "BLUE"
-                | "LIGHT_BLUE"
-                | "GRAY";
-            }[];
-          }
-        ).items
-      : [];
+  if (event.additionalInfo) {
+    const skinItems =
+      event.additionalInfo.gameType === "CASES" ||
+      event.additionalInfo.gameType === "CASE_BATTLES"
+        ? (
+            event.additionalInfo as {
+              gameType: "CASES" | "CASE_BATTLES";
+              items: {
+                imageUrl: string;
+                price: number;
+                colorKey?:
+                  | "GOLD"
+                  | "RED"
+                  | "PINK"
+                  | "BLUE"
+                  | "LIGHT_BLUE"
+                  | "GRAY";
+              }[];
+            }
+          ).items
+        : [];
 
-  return skinItems.map((skin, index) => ({
-    id: `${event.kind}-${Math.random().toString(36).substring(2, 15)}`,
-    user: base.user,
-    kind: "SKINS",
-    items: [skin],
-    gameType: base.gameType,
-    ts: base.ts,
-  }));
+    return skinItems.map((skin) => ({
+      id: `${event.kind}-${Math.random().toString(36).substring(2, 15)}`,
+      user: base.user,
+      kind: "SKINS",
+      items: [skin],
+      gameType: base.gameType,
+      ts: base.ts,
+    }));
+  }
+
+  return [];
 };
 
 export const WinsFeed: React.FC = () => {
@@ -82,9 +90,11 @@ export const WinsFeed: React.FC = () => {
     queryFn: () => getLastDrops(10),
   });
 
-  const handleWinEvent = useCallback((event: WinsEvent) => {
+  const handleWinEvent = useCallback((event: WinsEvent | WinsEvent[]) => {
     setFeedItems((prevItems) => {
-      const newItems = createFeedItems(event);
+      const newItems = Array.isArray(event)
+        ? event.flatMap(createFeedItems)
+        : createFeedItems(event);
       return [...newItems, ...prevItems].slice(0, MAX_ITEMS);
     });
   }, []);
@@ -93,12 +103,7 @@ export const WinsFeed: React.FC = () => {
 
   useEffect(() => {
     if (!data?.data) return;
-
-    const newFeedItems = data.data.flatMap(createFeedItems);
-    setFeedItems((prevItems) => {
-      const combinedItems = [...newFeedItems, ...prevItems];
-      return combinedItems.slice(0, MAX_ITEMS);
-    });
+    handleWinEvent(data.data);
   }, [data]);
 
   return (
@@ -109,9 +114,7 @@ export const WinsFeed: React.FC = () => {
             <div className="flex size-full items-center justify-center">
               {it.gameType === "MINES" && (
                 <Image
-                  src={
-                    "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp"
-                  }
+                  src={MINES_TILE_IMAGE}
                   alt="Mines Tile"
                   width={32}
                   className="z-20"
