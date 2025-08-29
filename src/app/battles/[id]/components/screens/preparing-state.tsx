@@ -81,11 +81,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   function handleFillBots() {
     if (!battleId || !user) return;
 
-    users?.forEach((user) => {
-      if (user.isEmpty) {
-        callBotsMutation.mutate({ id: battleId, seat: user.seat });
-      }
-    });
+    callBotsMutation.mutate({ id: battleId });
   }
 
   const loading = joinBattleMutation.isPending || callBotsMutation.isPending;
