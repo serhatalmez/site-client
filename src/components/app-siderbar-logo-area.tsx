@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { getClientLocale } from "@/utils/locale";
+
 const LogoArea = ({ footer }: { footer?: boolean }) => {
   const router = useRouter();
   const locale = getClientLocale();

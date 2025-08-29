@@ -5,14 +5,14 @@ import LogoAreaMobile from "../logo-mobile";
 
 function HeaderLogo() {
   return (
-    <div className="ml-[-7px]">
+    <>
       <span className="hidden lg:block">
         <LogoArea />
       </span>
       <span className="block lg:hidden">
         <LogoAreaMobile />
       </span>
-    </div>
+    </>
   );
 }
 

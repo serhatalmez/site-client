@@ -13,26 +13,48 @@ export interface TieBreakerUserProps {
   user: TieBreakerUserInterface;
   mode: EBattlePlayerMode;
   displayWinner: boolean;
+  index: number;
 }
 
 const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
   return (
     <div
       className={cn(
-        "flex h-[72px] w-[120px] items-center justify-center relative overflow-hidden transition-all duration-300",
+        "flex h-[72px] w-[120px] items-center justify-center relative transition-all duration-300 align-middle",
         getPlayerModeTieStyles(mode, user.seat),
-        displayWinner &&
-          user.isWinner &&
-          "bg-gradient-to-r from-[#71E42A] to-[#3E7E17] shadow-[0px_0px_72px_10px_rgba(90,234,1,0.5)] !w-full border-b-2 border-green-1",
+        // displayWinner &&
+        //   user.isWinner &&
       )}
       style={{
         width:
-          user.repeatCount > 1 ? `${TILE_WIDTH * user.repeatCount}px` : "120px",
+          user.repeatCount > 1
+            ? `${TILE_WIDTH * user.repeatCount}px`
+            : `${TILE_WIDTH}px`,
       }}
     >
-      <div className="absolute z-0 flex size-full items-center justify-center overflow-hidden opacity-20">
+      <div
+        className={cn(
+          "absolute z-20 h-full w-0 border-b-2 transition-all duration-700 border-transparent",
+          user.isWinner &&
+            displayWinner &&
+            "w-[2000px] !shadow-[0_0_72px_10px_rgba(90,234,1,0.5) !border-green-1",
+        )}
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, transparent 0%, #71E42A 20%, #3E7E17 55%, #3E7E17 80%, transparent)",
+          transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
+        }}
+      />
+
+      <div
+        className={cn(
+          "absolute flex size-full items-center justify-center overflow-hidden opacity-20 z-10 transition-all duration-500 ease-in-out",
+          user.isWinner && "z-[25]",
+          user.isWinner && displayWinner && "w-[600px]",
+        )}
+      >
         <div
-          className="relative h-[120px] w-[240px]"
+          className="relative h-[120px] w-full"
           style={{
             background:
               "repeating-linear-gradient(120deg,transparent,transparent 10px,white 10px,white 20px)",
@@ -51,10 +73,18 @@ const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
           alt="Avatar"
           width={32}
           height={32}
-          className="z-20 size-8 rounded-md transition-all duration-300"
+          className={cn(
+            "z-10 size-8 rounded-md transition-all duration-300",
+            user.isWinner && "z-[25]",
+          )}
         />
         {displayWinner && user.isWinner && (
-          <div className="z-20 flex items-center gap-3 text-sm font-semibold text-light-1">
+          <div
+            className={cn(
+              "z-10 flex items-center gap-2 text-sm font-semibold text-light-1",
+              user.isWinner && "z-[25]",
+            )}
+          >
             {user && formatName(user.seat, user.id, user.username)}
             <LevelArea
               level={user.currentLevel.Level || 0}

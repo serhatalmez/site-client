@@ -533,6 +533,7 @@ export default function BattleClient() {
                     users={battle.users.map((user) => ({
                       ...user,
                       repeatCount: 1,
+                      isWinner: false,
                     }))}
                     mode={battle.userMode}
                     winners={battle.winners.winningTeamUsers}

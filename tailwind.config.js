@@ -192,7 +192,7 @@ module.exports = {
       },
       animation: {
         hide: "hide 0.5s forwards",
-        "play-sprite": "play-sprite 2s steps(120) infinite",
+        "play-sprite": "play-sprite 5s infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.3s ease-out",
@@ -246,7 +246,7 @@ module.exports = {
             backgroundPosition: "0 0",
           },
           "100%": {
-            backgroundPosition: "-19200px 0",
+            backgroundPosition: "-300px 0",
           },
         },
         "accordion-down": {

@@ -41,7 +41,7 @@ interface DetailedBattleUserInterface extends BattleUserInterface {
 
 interface TieBreakerUserInterface extends DetailedBattleUserInterface {
   repeatCount: number;
-  isWinner?: boolean;
+  isWinner: boolean;
 }
 
 interface CaseSkinInterface {

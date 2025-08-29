@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import seedrandom from "seedrandom";
+import { useShallow } from "zustand/react/shallow";
 
+import { useAppStore } from "@/features/app/store";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
 import Arrow from "@/icons/arrow.svg";
@@ -32,31 +34,66 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   userChances = [],
   isJackpot = false,
 }) => {
+  const { serverInfo } = useAppStore(
+    useShallow((state) => ({
+      serverInfo: state.serverInfo,
+    })),
+  );
+
   const tieRef = useRef<HTMLDivElement>(null);
+
   const [tieBreakerUsers, setTieBreakerUsers] = useState<
     TieBreakerUserInterface[]
   >([]);
-  const [winningUsers, setWinningUsers] = useState<TieBreakerUserInterface[]>(
-    [],
-  );
+
+  const [winningUser, setWinningUser] = useState<string>();
   const [displayWinner, setDisplayWinner] = useState(false);
 
   useEffect(() => {
     if (winners.length > 0) {
-      const filteredUsers = users.filter((user) => winners.includes(user.id));
-
-      if (filteredUsers.length > 0) {
-        setWinningUsers(filteredUsers);
-      }
+      const winnerId = winners[0];
+      setWinningUser(winnerId);
     }
   }, [winners, users]);
 
-  useEffect(() => {
-    if (!seed || tieBreakerUsers.length > 0 || winningUsers.length <= 0) return;
+  const runAnimation = useCallback(
+    (middlePos: number) => {
+      if (tieRef.current) {
+        tieRef.current.style.transition = "transform 0ms";
+        tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * 11}px)`;
 
-    const tiebreakerPlayers = generateTieBreakerUsers({
+        setTimeout(() => {
+          const rngOffset = seedrandom(seed);
+          const randomOffset = Math.floor(rngOffset() * TILE_WIDTH);
+
+          if (!tieRef.current) return;
+          tieRef.current.style.transition = `transform ${serverInfo?.caseTimings.POST_GAME_SPIN}ms cubic-bezier(0.22, 0.61, 0.36, 1.0)`;
+          tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * LANDING_TILE + randomOffset}px)`;
+
+          setTimeout(
+            () => {
+              tieRef.current!.style.transition = `transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1.0)`;
+
+              tieRef.current!.style.transform = `translateX(-${middlePos}px)`;
+
+              setTimeout(() => {
+                setDisplayWinner(true);
+              }, 500);
+            },
+            (serverInfo?.caseTimings?.POST_GAME_SPIN || 4000) + 250,
+          );
+        }, 300);
+      }
+    },
+    [seed],
+  );
+
+  useEffect(() => {
+    if (!seed || tieBreakerUsers.length > 0 || !winningUser) return;
+
+    const { tiebreakerPlayers, middlePos } = generateTieBreakerUsers({
       seed: seed,
-      finalWinners: winningUsers as TieBreakerUserInterface[],
+      winner: winningUser,
       users: users as TieBreakerUserInterface[],
       userChances: isJackpot
         ? userChances
@@ -67,16 +104,26 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     });
 
     setTieBreakerUsers(tiebreakerPlayers);
-  }, [seed, winningUsers, users, tieBreakerUsers, isJackpot, userChances]);
+
+    runAnimation(middlePos);
+  }, [
+    seed,
+    winningUser,
+    users,
+    tieBreakerUsers,
+    isJackpot,
+    userChances,
+    runAnimation,
+  ]);
 
   const generateTieBreakerUsers = ({
     seed,
-    finalWinners,
+    winner,
     users,
     userChances,
   }: {
     seed: string;
-    finalWinners: TieBreakerUserInterface[];
+    winner: string;
     users: TieBreakerUserInterface[];
     userChances: { id: string; chance: number }[];
   }) => {
@@ -104,14 +151,20 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
       }
     }
 
-    if (finalWinners && finalWinners.length > 0) {
-      const winningUser = finalWinners[0];
-      tieBreakerUsersArray[LANDING_TILE] = winningUser;
+    if (winner) {
+      tieBreakerUsersArray[LANDING_TILE] = users.find(
+        (user) => user.id === winner,
+      )!;
       tieBreakerUsersArray[LANDING_TILE].isWinner = true;
     }
 
     const processedArray: TieBreakerUserInterface[] = [];
+
     let i = 0;
+    let pos = 0;
+    let middlePos = 0;
+
+    const landingPos = (TILE_WIDTH + TILE_GAP) * LANDING_TILE;
 
     while (i < tieBreakerUsersArray.length) {
       const currentUser = { ...tieBreakerUsersArray[i] };
@@ -128,88 +181,52 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         repeatCount++;
       }
 
+      currentUser.isWinner = false;
+
+      if (
+        landingPos >= pos &&
+        landingPos < pos + repeatCount * (TILE_WIDTH + TILE_GAP)
+      ) {
+        middlePos = pos + (repeatCount * (TILE_WIDTH + TILE_GAP)) / 2;
+
+        currentUser.isWinner = true;
+      }
+
       if (repeatCount > 1) {
         currentUser.repeatCount = repeatCount;
       }
+
+      pos += repeatCount * (TILE_WIDTH + TILE_GAP);
 
       processedArray.push(currentUser);
       i += repeatCount;
     }
 
-    return processedArray;
+    return { tiebreakerPlayers: processedArray, middlePos };
   };
-
-  const runAnimation = () => {
-    if (tieRef.current) {
-      tieRef.current.style.transition = "transform 0ms";
-      tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * 11}px)`;
-
-      setTimeout(() => {
-        const rngOffset = seedrandom(seed);
-        const randomOffset = Math.floor(rngOffset() * TILE_WIDTH);
-
-        if (!tieRef.current) return;
-        tieRef.current.style.transition =
-          "transform 4000ms cubic-bezier(0.22, 0.61, 0.36, 1.0)";
-        tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * LANDING_TILE + randomOffset}px)`;
-
-        setTimeout(() => {
-          setDisplayWinner(true);
-        }, 4200);
-      }, 300);
-    }
-  };
-
-  useEffect(() => {
-    runAnimation();
-  }, []);
 
   return (
-    <div className="absolute z-10 mt-4 flex size-full animate-fade-in-up items-center justify-center overflow-hidden rounded px-2">
+    <div className="absolute z-10 flex size-full animate-fade-in-up items-center justify-center overflow-hidden">
       <div className="absolute top-0 flex h-full flex-col items-center justify-center gap-24 text-green-1">
-        <Arrow className="size-7 rotate-90" />
-        <Arrow className="size-7 -rotate-90" />
+        <Arrow className="size-6 rotate-90" />
+        <Arrow className="size-6 -rotate-90" />
       </div>
-      <div className="relative flex h-full w-[calc(100%-8px)] items-center justify-center overflow-hidden">
-        <div className="absolute -top-0 z-20 flex h-[calc(100%-16px)] w-full items-center justify-center px-1.5">
-          <div
-            className="size-full rounded-lg border border-[#313643]"
-            style={{
-              background:
-                "linear-gradient(270deg, #191B23 0%, rgba(48, 48, 62, 0) 20%, rgba(25, 27, 35, 0) 80%, #191B23 100%)",
-            }}
+
+      <div
+        className={cn(
+          "absolute z-10 flex translate-x-[-616px] items-center justify-center left-1/2",
+        )}
+        ref={tieRef}
+      >
+        {tieBreakerUsers.map((user, index) => (
+          <TieBreakerUser
+            key={`user-${index}-${user.seat}-tiebreaker`}
+            user={user}
+            mode={mode}
+            index={index}
+            displayWinner={displayWinner}
           />
-        </div>
-        <div
-          className={cn(
-            "absolute z-10 flex translate-x-[-616px] items-center justify-center",
-            displayWinner
-              ? "!transform-none !transition-none w-full"
-              : "left-1/2",
-          )}
-          ref={tieRef}
-        >
-          {displayWinner ? (
-            <TieBreakerUser
-              user={winningUsers[0]}
-              mode={mode}
-              displayWinner={displayWinner}
-            />
-          ) : (
-            <>
-              {tieBreakerUsers.map((user, index) =>
-                user ? (
-                  <TieBreakerUser
-                    key={`user-${index}-${user.seat}-tiebreaker`}
-                    user={user}
-                    mode={mode}
-                    displayWinner={displayWinner}
-                  />
-                ) : null,
-              )}
-            </>
-          )}
-        </div>
+        ))}
       </div>
     </div>
   );
