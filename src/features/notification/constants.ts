@@ -43,32 +43,32 @@ const getTextColorByType = (type: string) => {
   }
 };
 
-const getBgColorByCode = (code: NotificationCodeEnum, type: string): string => {
+const getBgColorByCode = (code: NotificationCodeEnum): string => {
   switch (code) {
     case "PAYMENT_IN_PROGRESS":
-      return "bg-[#47A6FF]/10";
+      return "bg-gradient-to-t from-[#003C75]/30 to-[#0D2338]/30";
     case "PAYMENT_SUCCESSFUL":
-      return "bg-[#58F67B]/10";
+      return "bg-gradient-to-t from-[#254C3E]/30 to-[#14C46F]/30";
     case "PAYMENT_FAILED":
-      return "bg-[#FF0000]/10";
+      return "bg-gradient-to-t from-[#481111]/30 to-[#C41414]/30";
     case "PAYMENT_MANUAL_APPROVAL_PENDING":
-      return "bg-[#47A6FF]/10";
+      return "bg-gradient-to-t from-[#003C75]/30 to-[#0D2338]/30";
     case "PROMOCODE":
-      return "bg-[#58F67B]/10";
+      return "bg-gradient-to-t from-[#481111]/30 to-[#C41414]/30";
     case "STAFF_CREDIT":
-      return "bg-[#9C7BFF]/10";
+      return "bg-gradient-to-t from-[#32254C]/30 to-[#640BBE]/30";
     case "TIP_RECEIVED":
-      return "bg-[#9C7BFF]/10";
+      return "bg-gradient-to-t from-[#32254C]/30 to-[#640BBE]/30";
     case "TIP_SENT":
-      return "bg-[#9C7BFF]/10";
+      return "bg-gradient-to-t from-[#32254C]/30 to-[#640BBE]/30";
     case "LEVEL_UNLOCKED":
-      return "bg-[#ED8D3C]/10";
+      return "bg-gradient-to-t from-[#482A11]/30 to-[#C45514]/30";
     case "RAFFLE_REWARD":
-      return "bg-[#FFC91A]/10";
+      return "bg-gradient-to-t from-[#543E22]/30 to-[#C49814]/30";
     case "LEADERBOARD_REWARD":
-      return "bg-[#FFC91A]/10";
+      return "bg-gradient-to-t from-[#543E22]/30 to-[#C49814]/30";
     default:
-      return "bg-[#47A6FF]/10";
+      return "bg-gradient-to-t from-[#003C75]/30 to-[#0D2338]/30";
   }
 };
 

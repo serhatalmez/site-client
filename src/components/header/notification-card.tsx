@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import {
@@ -23,25 +24,33 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
   return (
     <div
       className={twMerge(
-        "relative flex w-full items-center gap-3 rounded text-white pl-3",
-        getBgColorByCode(notification.code, notification.type),
+        // idk why but any height set this component to full (dont change it to full since it brokes the icon component weird ahhh)
+        "relative flex h-32 items-center rounded text-light-3 text-xs font-medium bg-dark-2 border border-light-5",
+        getBgColorByCode(notification.code),
       )}
       style={{ direction: "ltr" }}
     >
-      <div className="flex size-16 items-center justify-center rounded-l-md">
-        <div className="flex size-full items-center justify-center">
-          {IconComponent && (
-            <IconComponent
-              className={cn(
-                "size-6",
-                getTextColorByCode(notification.code, notification.type),
-              )}
-            />
-          )}
+      <div className="relative flex h-full w-[66px] min-w-[66px] items-center justify-center overflow-hidden rounded-l-md">
+        {IconComponent && (
+          <IconComponent
+            className={cn(
+              "size-[18px]",
+              getTextColorByCode(notification.code, notification.type),
+            )}
+          />
+        )}
+        <div className="absolute -bottom-12 -left-6 -rotate-12">
+          <Image
+            src={"https://cdn.csgold.bet/assets/v2/halftone.webp"}
+            alt="Polkadot"
+            width={121}
+            height={121}
+            className="z-10 opacity-20"
+          />
         </div>
       </div>
-      <div className="flex w-full flex-col gap-3 rounded-r bg-dark-1 p-3 px-4">
-        <div className="text-sm font-bold capitalize">
+      <div className="flex w-full flex-col gap-2 rounded-r bg-dark-2 p-3 px-4">
+        <div className="text-sm font-bold capitalize text-light-1">
           {notification.additionalData && "way" in notification.additionalData
             ? notification.additionalData.way === "INCOMING"
               ? "Deposit"

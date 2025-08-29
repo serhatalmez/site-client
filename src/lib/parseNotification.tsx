@@ -8,6 +8,7 @@ import {
 import type { NotificationInterface } from "@/features/notification/types";
 import { NotificationCodeEnum } from "@/features/notification/types";
 import Coin from "@/icons/coin.svg";
+import { commafy } from "@/utils/commafy";
 import { LevelToTier } from "@/utils/level-to-tier";
 
 const parseNotification = (notification: NotificationInterface) => {
@@ -31,9 +32,9 @@ const parseNotification = (notification: NotificationInterface) => {
             </Trans>
             {amount > 0 && (
               <>
-                <Coin className="inline" />
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
+                <Coin className="mb-0.5 ml-1 inline size-3" />
+                <span className="mx-1 text-xs font-semibold text-light-1">
+                  {commafy(amount)}
                 </span>
               </>
             )}
@@ -58,9 +59,9 @@ const parseNotification = (notification: NotificationInterface) => {
             </Trans>
             {amount > 0 && (
               <>
-                <Coin className="inline" />
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
+                <Coin className="mb-0.5 ml-1 inline size-3" />
+                <span className="mx-1 text-xs font-semibold text-light-1">
+                  {commafy(amount)}
                 </span>
               </>
             )}
@@ -85,9 +86,9 @@ const parseNotification = (notification: NotificationInterface) => {
             </Trans>
             {amount > 0 && (
               <>
-                <Coin className="inline" />
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
+                <Coin className="mb-0.5 ml-1 inline size-3" />
+                <span className="mx-1 text-xs font-semibold text-light-1">
+                  {commafy(amount)}
                 </span>
               </>
             )}
@@ -112,9 +113,9 @@ const parseNotification = (notification: NotificationInterface) => {
             </Trans>
             {amount > 0 && (
               <>
-                <Coin className="inline" />
-                <span className="text-sm font-semibold text-light-1">
-                  {amount}
+                <Coin className="mb-0.5 ml-1 inline size-3" />
+                <span className="mx-1 text-xs font-semibold text-light-1">
+                  {commafy(amount)}
                 </span>
               </>
             )}
@@ -129,8 +130,10 @@ const parseNotification = (notification: NotificationInterface) => {
             <Trans id="notification.leaderboard_reward">
               You have received{" "}
             </Trans>
-            <Coin className="inline" />
-            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Coin className="mb-0.5 ml-1 inline size-3" />
+            <span className="mx-1 text-xs font-semibold text-light-1">
+              {commafy(amount)}
+            </span>
             <Trans id="notification.leaderboard_reward_suffix">
               {" "}
               for placing #{place} in the weekly leaderboard
@@ -143,8 +146,10 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <div>
             <Trans id="notification.raffle_reward">You have received </Trans>
-            <Coin className="inline" />
-            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Coin className="mb-0.5 ml-1 inline size-3" />
+            <span className="mx-1 text-xs font-semibold text-light-1">
+              {commafy(amount)}
+            </span>
             <Trans id="notification.raffle_reward_suffix">
               {" "}
               for participating in the raffle
@@ -159,8 +164,10 @@ const parseNotification = (notification: NotificationInterface) => {
             <Trans id="notification.promocode">
               You have received a promo code worth{" "}
             </Trans>
-            <Coin className="inline" />
-            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Coin className="mb-0.5 ml-1 inline size-3" />
+            <span className="mx-1 text-xs font-semibold text-light-1">
+              {commafy(amount)}
+            </span>
           </div>
         );
       }
@@ -171,8 +178,10 @@ const parseNotification = (notification: NotificationInterface) => {
             <Trans id="notification.staff_credit">
               You have received staff credit worth{" "}
             </Trans>
-            <Coin className="inline" />
-            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Coin className="mb-0.5 ml-1 inline size-3" />
+            <span className="mx-1 text-xs font-semibold text-light-1">
+              {commafy(amount)}
+            </span>
           </div>
         );
       }
@@ -182,8 +191,10 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <div>
             <Trans id="notification.tip_received">You have received a </Trans>
-            <Coin className="inline" />
-            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Coin className="mb-0.5 ml-1 inline size-3" />
+            <span className="mx-1 text-xs font-semibold text-light-1">
+              {commafy(amount)}
+            </span>
             <Trans id="notification.tip_received_suffix">
               {" "}
               tip from {username}
@@ -197,8 +208,10 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <div>
             <Trans id="notification.tip_sent">You have sent </Trans>
-            <Coin className="inline" />
-            <span className="text-sm font-semibold text-light-1">{amount}</span>
+            <Coin className="mb-0.5 ml-1 inline size-3" />
+            <span className="mx-1 text-xs font-semibold text-light-1">
+              {commafy(amount)}
+            </span>{" "}
             <Trans id="notification.tip_sent_suffix">
               {" "}
               as a tip to {username}
@@ -209,7 +222,7 @@ const parseNotification = (notification: NotificationInterface) => {
       case NotificationCodeEnum.LEVEL_UNLOCKED: {
         const level = notification.additionalData.level;
         return (
-          <div>
+          <div className="flex items-center gap-1 text-xs font-medium text-light-3">
             <Trans id="notification.level_unlocked">
               You`&apos;`ve just reached level{" "}
             </Trans>

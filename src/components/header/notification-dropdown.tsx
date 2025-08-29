@@ -75,7 +75,7 @@ const NotificationDropDown = ({
     <>
       <div
         className={twMerge(
-          "lg:-left-[390px] absolute lg:w-[420px] top-12 mt-1 z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 border border-dark-1 bg-dark-2 p-6 text-white max-[1200px]:w-[90%]",
+          "lg:-left-[390px] absolute lg:w-[420px] top-12 mt-1 z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 border border-dark-1 bg-dark-1 p-6 text-white max-[1200px]:w-[90%]",
           className &&
             className === "popup-notification-center" &&
             "!w-full right-0 !max-w-full top-0 p-6 max-h-80",
@@ -84,13 +84,13 @@ const NotificationDropDown = ({
       >
         <div className="flex w-full justify-between">
           <div className="flex items-center gap-2 font-semibold text-white">
-            <Notification className="text-light-3" />
+            <Notification className="size-4 text-light-3" />
             <Trans id="navbar.notifications">Notifications</Trans>
           </div>
         </div>
         <div
           className={twMerge(
-            "hide-scrollbar flex flex-col gap-3 overflow-x-hidden overflow-y-scroll",
+            "hide-scrollbar flex flex-col gap-2 overflow-x-hidden overflow-y-scroll",
             className && className === "popup-notification-center" && "ml-0",
           )}
           style={{ direction: "rtl" }} // Moves scrollbar to the left
