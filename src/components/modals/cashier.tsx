@@ -174,6 +174,12 @@ const Cashier = () => {
     }
   }, [walletMethods]);
 
+  useEffect(() => {
+    if (cashierModal.isOpen) {
+      setCashierType(cashierModal.data?.type || "DEPOSIT");
+    }
+  }, [cashierModal.isOpen, cashierModal.data]);
+
   const handleCryptoProvider = async (method: WalletMethodType) => {
     if (currentMethod?.id === method.id) {
       setCurrentMethodId("");
