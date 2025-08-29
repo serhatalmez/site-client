@@ -200,6 +200,7 @@ const CashierCardInfo = ({
               className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
               placeholder="0.00"
               icon={<Coin className="ml-1 size-[18px]" />}
+              data-clarity-mask="true"
             />
 
             <div className="text-sm text-light-2">=</div>
@@ -214,6 +215,7 @@ const CashierCardInfo = ({
                   $
                 </span>
               }
+              data-clarity-mask="true"
             />
           </div>
           <div className="flex w-full items-center justify-between text-xs font-medium text-light-4">
@@ -235,6 +237,7 @@ const CashierCardInfo = ({
                 className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
                 placeholder="CPF Number"
                 onChange={(e) => setCpfNumber(e.target.value)}
+                data-clarity-mask="true"
               />
             </div>
           </div>
@@ -250,6 +253,7 @@ const CashierCardInfo = ({
               className="h-12"
               placeholder="John"
               onChange={(e) => setFirstName(e.target.value)}
+              data-clarity-mask="true"
             />
           </div>
           <div className="flex w-full flex-col gap-3">
@@ -261,6 +265,7 @@ const CashierCardInfo = ({
               className="h-12"
               placeholder="Doe"
               onChange={(e) => setLastName(e.target.value)}
+              data-clarity-mask="true"
             />
           </div>
         </div>
@@ -271,6 +276,7 @@ const CashierCardInfo = ({
             className="h-12"
             placeholder="email@example.com"
             onChange={(e) => setEmail(e.target.value)}
+            data-clarity-mask="true"
           />
         </div>
 

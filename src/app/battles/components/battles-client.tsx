@@ -22,11 +22,7 @@ import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
 import { BattlesSkeleton } from "./battles-skeleton";
 
-interface BattlesClientProps {
-  initialData: APIResponse<CaseBattleInterface[]>;
-}
-
-export function BattlesClient({ initialData }: BattlesClientProps) {
+export function BattlesClient() {
   const queryClient = useQueryClient();
 
   const [currentSort, setCurrentSort] = useState<SortOption>("LATEST");
@@ -55,10 +51,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
 
   const sortParams = getSortParams(currentSort);
 
-  const {
-    data: { data: battles },
-    isFetching: loadingActive,
-  } = useQuery({
+  const { data, isFetching: loadingActive } = useQuery({
     queryKey: [
       BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
       sortParams.sortBy,
@@ -67,7 +60,6 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     queryFn: async () => {
       return await getActiveBattles(sortParams.sortBy, sortParams.sortType);
     },
-    initialData: initialData,
   });
 
   const { data: historyData, isFetching: loadingHistory } = useQuery({
@@ -229,7 +221,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
 
   const totalCount =
     activeTab === 0
-      ? battles?.length || 0
+      ? data?.data?.length || 0
       : typeof historyData?.data === "object"
         ? historyData?.data?.battles.length || 0
         : 0;
@@ -247,10 +239,10 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
       </div>
 
       {activeTab === 0 ? (
-        isLoading || battles === null ? (
+        isLoading || !data?.data ? (
           <BattlesSkeleton count={5} isHistory={false} />
         ) : (
-          <BattlesList battles={battles} />
+          <BattlesList battles={data?.data} />
         )
       ) : (
         <>

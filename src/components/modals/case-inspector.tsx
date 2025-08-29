@@ -21,10 +21,10 @@ const CaseInspector = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title={data?.content?.name}
-      className="pb-0"
+      className="pb-0 md:w-[600px] lg:w-[800px]"
     >
       {data && (
-        <div className="grid size-full grid-cols-2 gap-3 overflow-y-auto pb-6 pr-2 md:max-h-[520px] md:grid-cols-4">
+        <div className="grid size-full grid-cols-2 gap-3 overflow-y-auto pb-6 pr-2 md:max-h-[520px] md:grid-cols-3 lg:grid-cols-4">
           {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
             item.color = getPriceColorKey(item.price, data.content?.price);
             // i remove caseUrl here so we dont leak the round result in battles.

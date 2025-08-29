@@ -99,12 +99,12 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     >
       <div className="relative flex size-full items-center justify-center">
         {user.username ? (
-          <div className="flex flex-col items-center gap-3 md:gap-6">
+          <div className="relative flex flex-col items-center gap-3 md:gap-6">
             {localClientId === user.id && isSelf && playerCount === 1 && (
               <Button
                 variant="ghost"
                 size="hug-sm"
-                className="!font-medium"
+                className="absolute -bottom-14 !font-medium"
                 onClick={handleCancelBattle}
               >
                 <Trans id="battles.cancel.battle">Cancel Battle</Trans>
@@ -145,9 +145,10 @@ const PreparingState: React.FC<PreparingStateProps> = ({
                 loading={loading}
                 onClick={handleFillBots}
                 mobileSize={"sm"}
+                className="max-md:!text-xs"
                 size="hug-sm"
               >
-                <Bot className="size-[18px]" />
+                <Bot className="size-[18px] max-md:hidden" />
                 <Trans id="battles.preparing.fill.bots">Fill Bots</Trans>
               </Button>
             )}
@@ -161,7 +162,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             <Button
               onClick={handleJoinBattle}
               size="hug-sm"
-              className={cn(!isSelf && "md:min-w-24")}
+              className={cn(!isSelf && "md:min-w-24", "max-md:!text-xs")}
               mobileSize={"sm"}
               loading={loading}
             >

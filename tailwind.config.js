@@ -199,6 +199,7 @@ module.exports = {
         "fade-out": "fade-out 0.3s ease-out",
         "fade-in-up": "fade-in-up 0.4s ease-out forwards",
         "slide-in-right": "slide-in-right 0.3s ease-out",
+        "slide-in-left": "slide-in-left 0.3s ease-out",
         "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
         "balance-update": "balance-update 2.5s ease-in-out",
         "mines-reveal-tile-icon":
@@ -284,10 +285,24 @@ module.exports = {
           "0%": {
             transform: "translateX(20%)",
             opacity: "0",
+            scale: "0.7",
           },
           "100%": {
             transform: "translateX(0)",
             opacity: "1",
+            scale: "1",
+          },
+        },
+        "slide-in-left": {
+          "0%": {
+            transform: "translateX(-20%)",
+            opacity: "0",
+            scale: "0.7",
+          },
+          "100%": {
+            transform: "translateX(0)",
+            opacity: "1",
+            scale: "1",
           },
         },
         "slide-in-bottom": {

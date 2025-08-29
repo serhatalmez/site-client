@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import React from "react";
 
 import DetailOverlay from "@/app/battles/components/detail-overlay";
@@ -6,7 +7,6 @@ import { ItemName } from "@/app/battles/components/item-name";
 import { Imgproxy } from "@/components/imgproxy";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
-import Coin from "@/icons/coin.svg";
 import DiceNoBorder from "@/icons/dice_no_border.svg";
 import { commafy } from "@/utils/commafy";
 import { formatOdds } from "@/utils/format-odds";
@@ -110,8 +110,14 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
               className="mb-1 w-full text-center"
             />
 
-            <div className="flex flex-row items-center gap-1">
-              <Coin className="size-3.5" />
+            <div className="flex flex-row items-center gap-1.5">
+              <Image
+                src="/icons/coin.svg"
+                alt=""
+                className="size-3.5"
+                width={16}
+                height={16}
+              />
               <span className="text-xs font-bold text-yellow-2">
                 {commafy(itemData.price)}
               </span>

@@ -177,7 +177,7 @@ const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {
   ).data;
 };
 
-const callBot = async ({ id, seat }: { id: string; seat: number }) => {
+const callBot = async ({ id, seat }: { id: string; seat?: number }) => {
   return (
     await api.post<APIResponse<CaseBattleInterface>>(`/case/battle/call-bot`, {
       seatIndex: seat,

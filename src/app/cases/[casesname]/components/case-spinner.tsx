@@ -214,8 +214,8 @@ export default function Spinner({
 
     // Set the correct spin time from serverInfo
     spinTimeRef.current = isFastSpinBattleRef.current
-      ? serverInfo.caseTimings.fastSpin
-      : serverInfo.caseTimings.normalSpin;
+      ? serverInfo.caseTimings.FAST_SPIN
+      : serverInfo.caseTimings.NORMAL_SPIN;
 
     setGeneratedItems(items);
     currentItemsRef.current = items;
@@ -369,7 +369,7 @@ export default function Spinner({
                   const isGoldDummy = itemAt40 && itemAt40.id === -1;
 
                   if (!isGoldDummy) {
-                    activeTileInfo.style.transition = `all ${serverInfo.caseTimings.centerDelay}ms`;
+                    activeTileInfo.style.transition = `all ${serverInfo.caseTimings.CENTER_DELAY}ms`;
                     activeTileInfo.style.opacity = "1";
                     activeTileInfo.style.marginTop = "100px";
 
@@ -379,7 +379,7 @@ export default function Spinner({
                   activeTileImg.style.marginTop = "-25px";
 
                   activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
-                  activeTileImg.style.transition = `all ${serverInfo.caseTimings.centerDelay}ms`;
+                  activeTileImg.style.transition = `all ${serverInfo.caseTimings.CENTER_DELAY}ms`;
                   activeTileImg.style.filter = "brightness(1.2)";
                 }
               }
@@ -418,8 +418,8 @@ export default function Spinner({
                       });
 
                       spinTimeRef.current = isFastSpinBattleRef.current
-                        ? serverInfo.caseTimings.fastGoldenSpin
-                        : serverInfo.caseTimings.goldenSpin;
+                        ? serverInfo.caseTimings.FAST_GOLDEN_SPIN
+                        : serverInfo.caseTimings.GOLDEN_SPIN;
 
                       setGeneratedItems(items);
                       currentItemsRef.current = items;
@@ -432,8 +432,8 @@ export default function Spinner({
                           window.triggerSpinnerAnimations[spinnerIndex]();
                         }
                       }, 50);
-                    }, serverInfo.caseTimings.goldenAnimation);
-                  }, serverInfo.caseTimings.centerDelay);
+                    }, serverInfo.caseTimings.GOLDEN_ANIMATION);
+                  }, serverInfo.caseTimings.CENTER_DELAY);
                 } else {
                   setIsInGoldenPhase(false);
                 }

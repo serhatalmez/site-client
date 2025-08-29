@@ -77,9 +77,15 @@ const Header = () => {
   useEffect(() => {
     if (getMeQuery.data) {
       const me = getMeQuery.data.data;
+
       if (me?.ask2FA) {
         twoFactorVerifyModal.openModal();
       }
+
+      if (me && window.clarity) {
+        window.clarity("identify", me.id);
+      }
+
       useAppStore.setState({ me });
     }
   }, [getMeQuery.data]);

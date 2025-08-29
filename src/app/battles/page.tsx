@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 
-import { getActiveBattles } from "@/features/battles/domain";
-
 import { BattlesClient } from "./components/battles-client";
 
 export const metadata: Metadata = {
@@ -39,12 +37,10 @@ export const metadata: Metadata = {
 };
 
 export default async function BattlesPage() {
-  const initialBattles = await getActiveBattles();
-
   return (
     <div className="main-padding relative w-full">
       <div className="mx-auto w-full">
-        <BattlesClient initialData={initialBattles} />
+        <BattlesClient />
       </div>
     </div>
   );

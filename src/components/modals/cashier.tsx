@@ -93,7 +93,7 @@ const Cashier = () => {
     enabled: !!region && !!me,
   });
 
-  const { data: wagerLock } = useQuery({
+  const { data: wagerLock, isFetching: wagerLockLoading } = useQuery({
     queryKey: ["GET_WAGER_LOCK"],
     queryFn: getRequiredWager,
     enabled: !!me && cashierType === "WITHDRAW" && cashierModal.isOpen,
@@ -106,6 +106,7 @@ const Cashier = () => {
         wagerLock.data.wagerToWithdraw > wagerLock.data.wagered
       );
     }
+
     return false;
   }, [wagerLock?.data, cashierType]);
 
@@ -323,7 +324,8 @@ const Cashier = () => {
             }}
           />
 
-          {(!wagerLockEnabled || cashierType === "DEPOSIT") &&
+          {((!wagerLockEnabled && !wagerLockLoading) ||
+            cashierType === "DEPOSIT") &&
             currentMethod?.category !== "FIAT" && (
               <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
                 {methodsLoading && (
@@ -445,6 +447,12 @@ const Cashier = () => {
                 )}
               </div>
             )}
+
+          {wagerLockLoading && !wagerLock?.data && (
+            <div className="flex h-full items-center justify-center py-12">
+              <Loader2 className="size-12 animate-spin text-light-5" />
+            </div>
+          )}
 
           {wagerLock?.data && wagerLockEnabled && (
             <PlayRequired

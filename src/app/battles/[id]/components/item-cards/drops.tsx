@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
-import { BattleStates } from "@/features/battles/constants";
+import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +12,16 @@ interface DropsProps {
   totalRounds: number;
   lastRoundId: number;
   drops: CaseSkinInterface[] | null;
-  playerMode: string;
+  playerMode: EBattlePlayerMode;
 }
+
+const DROP_COLUMNS = {
+  [EBattlePlayerMode.ONE_V_ONE]: "md:grid-cols-3 grid-cols-2",
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-2 grid-cols-1",
+  [EBattlePlayerMode.TWO_V_TWO]: "md:grid-cols-2 grid-cols-1",
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "md:grid-cols-2 grid-cols-1",
+  [EBattlePlayerMode.THREE_V_THREE]: "md:grid-cols-1 grid-cols-1",
+};
 
 const Drops: React.FC<DropsProps> = ({
   currentState,
@@ -40,8 +48,8 @@ const Drops: React.FC<DropsProps> = ({
   return (
     <div
       className={cn(
-        "relative mt-0 grid h-fit w-full grid-cols-1 justify-between gap-3 overflow-hidden ",
-        playerMode !== "THREE_V_THREE" && "lg:grid-cols-2",
+        "relative mt-0 grid h-fit w-full justify-between gap-3 overflow-hidden ",
+        DROP_COLUMNS[playerMode],
       )}
     >
       {computedDrops.map((item, index) => (

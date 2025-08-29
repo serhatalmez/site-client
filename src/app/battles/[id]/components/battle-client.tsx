@@ -3,7 +3,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import Drops from "@/app/battles/[id]/components/item-cards/drops";
@@ -472,9 +471,8 @@ export default function BattleClient() {
             {battle.state === BattleStates.PLAYING &&
               !isTie &&
               usersWithSlots.slice(0, -1).map((_, index) => {
-                const isSixSlots =
-                  battle.userMode === EBattlePlayerMode.THREE_V_THREE;
                 const isEven = index % 2 === 0;
+                const isThird = index !== 2;
                 const isTeamMode =
                   (isEven && battle.userMode === EBattlePlayerMode.TWO_V_TWO) ||
                   battle.battleMode === EBattleMode.GROUP;
@@ -484,7 +482,7 @@ export default function BattleClient() {
                   ? BattleDividerMobile
                   : VersusMobile;
 
-                if (isSixSlots) {
+                if (isTwoRows) {
                   if (index !== 0) return null;
 
                   DesktopIcon = BattleDividerHorizontal;
@@ -496,23 +494,23 @@ export default function BattleClient() {
                     key={`divider-${index}`}
                     className={cn(
                       "absolute z-30 flex h-full w-[21px] flex-col items-center justify-center",
-                      isSixSlots && "!w-[250px]",
+                      isTwoRows && "!w-[250px]",
                     )}
                     style={{
-                      left: `${isSixSlots ? 50 : ((index + 1) / usersWithSlots.length) * 100}%`,
+                      left: `${isTwoRows ? 50 : ((index + 1) / usersWithSlots.length) * 100}%`,
                       transform: "translateX(-50%)",
                     }}
                   >
                     <DesktopIcon
                       className={cn(
                         "hidden h-full w-[24px] md:block",
-                        isSixSlots && "!w-[250px] !block",
+                        isTwoRows && "!w-[250px] !block",
                       )}
                     />
                     <MobileIcon
-                      className={twMerge(
+                      className={cn(
                         "absolute mt-4 h-[74px] w-[21px] md:hidden",
-                        isSixSlots && "!hidden",
+                        isTwoRows && "!hidden",
                       )}
                     />
                   </div>
@@ -609,7 +607,7 @@ export default function BattleClient() {
       {/* drops */}
       <div
         className={cn(
-          "grid md:gap-3 w-full  gap-1 overflow-y-auto max-h-[470px]",
+          "grid md:gap-3 w-full gap-1 overflow-y-auto max-h-[470px]",
           DROP_COLUMNS[battle.userMode],
         )}
       >

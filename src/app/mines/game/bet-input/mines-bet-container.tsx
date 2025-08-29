@@ -15,9 +15,11 @@ import type {
   RoundStateInterface,
 } from "@/features/mines/types";
 import { EModalType } from "@/features/modal/types";
+import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
+import { trackBet } from "@/utils/google";
 
 import MinesAmountInput from "./mines-amount-input";
 
@@ -30,10 +32,11 @@ function MinesBetContainer({
   onCashout: (data: MinesInterface) => void;
   onPlaceBet: (data: MinesInterface) => void;
 }) {
-  const { serverInfo, me } = useAppStore(
+  const { serverInfo, houseEdge, me } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
       me: state.me,
+      houseEdge: state.houseEdge,
     })),
   );
 
@@ -52,6 +55,13 @@ function MinesBetContainer({
     onSuccess(res) {
       if (res?.success && res.data) {
         onPlaceBet(res.data);
+
+        trackBet(
+          res.data.transactionId,
+          houseEdge.MINES,
+          GameType.MINES,
+          res.data.amount,
+        );
       }
     },
   });

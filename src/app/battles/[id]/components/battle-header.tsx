@@ -6,10 +6,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
-import {
-  BattleModeColors,
-  BattleModeIcons,
-} from "@/features/battles/constants";
+import { BattleModeIcons } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   CaseWithSkinsInterface,
@@ -42,7 +39,6 @@ export function BattleHeader({
   const mode = getBattleMode(battle);
 
   const Icon = BattleModeIcons[mode as keyof typeof BattleModeIcons];
-  const colorText = BattleModeColors[mode as keyof typeof BattleModeColors];
 
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
 
@@ -108,9 +104,9 @@ export function BattleHeader({
       </div>
       <div className="relative mt-5 flex w-full items-center justify-between">
         <div className="flex w-max flex-col justify-center gap-3">
-          <div className={cn("flex items-center gap-2 text-sm", colorText)}>
-            <Icon className={"size-3.5"} />
-            <span className="flex items-center gap-2 text-sm font-semibold leading-none text-white">
+          <div className={"flex items-center gap-2 text-sm"}>
+            <Icon className={"size-3.5 text-light-3"} />
+            <span className="flex items-center gap-2 text-sm font-semibold leading-none text-light-3">
               <span>
                 <Trans id="battle.cost">Battle Cost</Trans>
               </span>

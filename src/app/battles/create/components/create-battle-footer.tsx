@@ -21,8 +21,8 @@ import { settings } from "@/utils/settings";
 
 export function CreateBattleFooter() {
   const router = useRouter();
-  const { serverInfo, houseEdge } = useAppStore(
-    useShallow(({ serverInfo, houseEdge }) => ({ serverInfo, houseEdge })),
+  const { houseEdge } = useAppStore(
+    useShallow(({ houseEdge }) => ({ houseEdge })),
   );
 
   const {

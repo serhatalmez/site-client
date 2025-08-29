@@ -345,7 +345,7 @@ const InspectRewardCard = () => {
       >
         <div className="relative rounded-2xl bg-dark-4 p-2">
           <div className="relative rounded-lg bg-dark-2 p-px">
-            <div className=" relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
+            <div className=" relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26]">
               <CaseSpinner
                 drops={drops}
                 currentCase={formatCaseData()}
@@ -361,7 +361,7 @@ const InspectRewardCard = () => {
       </div>
 
       {!data?.inspecting && (
-        <div className="mt-4 flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
+        <div className="mt-6 flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
           <Button
             onClick={handleRedeem}
             className="w-full sm:absolute sm:left-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2 "

@@ -3,25 +3,25 @@ import type { EBattlePlayerMode } from "../battles/constants";
 enum GameType {
   ROULETTE = "ROULETTE",
   CASE_BATTLES = "CASE_BATTLES",
-  CASES = "CASES",
   MINES = "MINES",
+  CASES = "CASES",
   UPGRADER = "UPGRADER",
 }
 
 interface CaseTimingsInterface {
-  normalSpin: number;
-  normalDelay: number;
-  goldenSpin: number;
-  goldenDelay: number;
-  fastSpin: number;
-  fastDelay: number;
-  fastGoldenSpin: number;
-  fastGoldenDelay: number;
-  postGameSpin: number;
-  postGameDelay: number;
-  centerDelay: number;
-  goldenAnimation: number;
-  countdown: number;
+  NORMAL_SPIN: number;
+  NORMAL_DELAY: number;
+  GOLDEN_SPIN: number;
+  GOLDEN_DELAY: number;
+  FAST_SPIN: number;
+  FAST_DELAY: number;
+  FAST_GOLDEN_SPIN: number;
+  FAST_GOLDEN_DELAY: number;
+  POST_GAME_SPIN: number;
+  POST_GAME_DELAY: number;
+  CENTER_DELAY: number;
+  GOLDEN_ANIMATION: number;
+  COUNTDOWN: number;
 }
 
 interface SpinTimingsInterface {
