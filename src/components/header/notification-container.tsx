@@ -84,6 +84,7 @@ export default function NotificationContainer() {
         notifications={notifications}
         dropDownOpen={dropdownOpen}
         setPage={setPage}
+        onClose={() => setDropdownOpen(false)}
       />
     </div>
   );

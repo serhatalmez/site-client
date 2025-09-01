@@ -13,7 +13,6 @@ import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { AppSidebar } from "@/components/navbar/navbar";
 import { PageWrapper } from "@/components/page-wrapper";
-import { LocaleProvider } from "@/components/provider-locale";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
@@ -119,7 +118,7 @@ export default async function RootLayout({
         className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
         data-mode="dark"
       >
-        <Providers>
+        <Providers locale={locale}>
           <GoogleTagManager
             gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-56NNL4NG"}
           />
@@ -130,33 +129,21 @@ export default async function RootLayout({
             <CrispWithNoSSR />
 
             <div className="max-w-screen relative z-10 flex">
-              <LocaleProvider initialLocale={locale}>
-                <AppSidebar />
-              </LocaleProvider>
+              <AppSidebar />
 
               <Suspense fallback={null}>
-                <LocaleProvider initialLocale={locale}>
-                  <ModalsWrapper />
-                </LocaleProvider>
+                <ModalsWrapper />
               </Suspense>
 
               <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
-                <LocaleProvider initialLocale={locale}>
-                  <PageWrapper>{children}</PageWrapper>
-                </LocaleProvider>
+                <PageWrapper>{children}</PageWrapper>
 
-                <LocaleProvider initialLocale={locale}>
-                  <Toaster />
-                </LocaleProvider>
+                <Toaster />
               </main>
 
-              <LocaleProvider initialLocale={locale}>
-                <AppChat />
-              </LocaleProvider>
+              <AppChat />
 
-              <LocaleProvider initialLocale={locale}>
-                <AppMobileNavbar />
-              </LocaleProvider>
+              <AppMobileNavbar />
             </div>
             {/* </WDYRWrapper> */}
           </SkinsbackContextProvider>

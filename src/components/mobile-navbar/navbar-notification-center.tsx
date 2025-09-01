@@ -53,15 +53,12 @@ const NavbarNotificationCenter = () => {
   });
 
   return (
-    <div className="left-0 flex h-80 w-full items-center justify-center gap-2 bg-dark-2 lg:hidden">
-      <NotificationDropDown
-        notifications={notifications}
-        dropDownOpen={true}
-        navbar
-        setPage={setPage}
-        className="popup-notification-center"
-      />
-    </div>
+    <NotificationDropDown
+      notifications={notifications}
+      dropDownOpen={true}
+      navbar
+      setPage={setPage}
+    />
   );
 };
 

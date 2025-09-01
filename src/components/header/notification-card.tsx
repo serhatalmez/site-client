@@ -25,12 +25,12 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
     <div
       className={twMerge(
         // idk why but any height set this component to full (dont change it to full since it brokes the icon component weird ahhh)
-        "relative flex h-32 items-center rounded text-light-3 text-xs font-medium bg-dark-2 border border-light-5",
+        "relative flex h-full items-center rounded text-light-3 text-xs font-medium overflow-hidden bg-dark-2 border border-light-5",
         getBgColorByCode(notification.code),
       )}
       style={{ direction: "ltr" }}
     >
-      <div className="relative flex h-full w-[66px] min-w-[66px] items-center justify-center overflow-hidden rounded-l-md">
+      <div className="relative flex h-full w-[66px] min-w-[66px] items-center justify-center rounded-l">
         {IconComponent && (
           <IconComponent
             className={cn(
@@ -39,17 +39,19 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
             )}
           />
         )}
-        <div className="absolute bottom-[-50px] left-[-46px]">
-          <Image
-            src={"https://cdn.csgold.bet/assets/v2/halftone.webp"}
-            alt="Polkadot"
-            width={121}
-            height={121}
-            className="z-10 min-h-28 min-w-28 rotate-[174deg] opacity-20"
-          />
-        </div>
+
+        <Image
+          src={"https://cdn.csgold.bet/assets/v2/halftone.webp"}
+          alt="Polkadot"
+          priority
+          loading="eager"
+          width={121}
+          height={121}
+          className="absolute -bottom-24 -left-14 z-10 min-w-32 rotate-[174deg] select-none opacity-30"
+          draggable={false}
+        />
       </div>
-      <div className="flex w-full flex-col gap-1.5 rounded-r bg-dark-2 p-3 px-4">
+      <div className="z-10 flex w-full flex-col gap-1.5 rounded-r bg-dark-2 p-3 px-4">
         <div className="text-sm font-bold capitalize text-light-1">
           {notification.additionalData && "way" in notification.additionalData
             ? notification.additionalData.way === "INCOMING"

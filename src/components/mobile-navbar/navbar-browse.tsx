@@ -99,6 +99,7 @@ const NavbarBrowse = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crispOpen]);
+
   const handleClick = (href: string, type: string) => {
     if (type === "href") {
       router.push(href);

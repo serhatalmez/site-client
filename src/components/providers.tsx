@@ -5,7 +5,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-export default function Providers({ children }: { children: ReactNode }) {
+import { LocaleProvider } from "./provider-locale";
+
+export default function Providers({
+  children,
+  locale,
+}: {
+  children: ReactNode;
+  locale: string;
+}) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -20,6 +28,8 @@ export default function Providers({ children }: { children: ReactNode }) {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <LocaleProvider initialLocale={locale}>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </LocaleProvider>
   );
 }

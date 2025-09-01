@@ -42,6 +42,11 @@ body {
 * {
   box-sizing: border-box;
   outline: none !important;
+}
+
+img {
+  user-drag: none;
+  -webkit-user-drag: none;
   user-select: none;
 }
 

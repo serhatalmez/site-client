@@ -3,16 +3,13 @@
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
-import {
-  getCodeAffiliateInfo,
-  getUsedAffiliateCode,
-} from "@/features/affiliates/domain";
+import { getCodeAffiliateInfo } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 
@@ -66,25 +63,11 @@ const AffiliateCodePage = () => {
     })),
   );
 
-  const { data: affiliateData, status } = useQuery({
-    queryKey: [AFFILIATE_QUERY_KEYS.USED_AFFILIATE],
-    queryFn: () => getUsedAffiliateCode(),
-    enabled: !!me,
-  });
-
   const { data: codeData } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.CODE_AFFILIATE_INFO, affiliateCode],
     queryFn: () => getCodeAffiliateInfo(affiliateCode),
     enabled: !!affiliateCode && affiliateCode !== "csgold",
   });
-
-  useEffect(() => {
-    if (!status) return;
-
-    if (affiliateData?.data) {
-      setAffiliateCode(affiliateData.data.code);
-    }
-  }, [affiliateData, status]);
 
   const handleRedeemCode = async () => {
     if (!affiliateCode) return;
