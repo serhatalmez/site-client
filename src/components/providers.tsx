@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
+import type { ValidLocale } from "@/utils/locale/valid-locales";
+
 import { LocaleProvider } from "./provider-locale";
 
 export default function Providers({
@@ -28,7 +30,7 @@ export default function Providers({
   );
 
   return (
-    <LocaleProvider initialLocale={locale}>
+    <LocaleProvider initialLocale={locale as ValidLocale}>
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </LocaleProvider>
   );
