@@ -9,7 +9,10 @@ import { useShallow } from "zustand/react/shallow";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
-import { getCodeAffiliateInfo } from "@/features/affiliates/domain";
+import {
+  getCodeAffiliateInfo,
+  getUsedAffiliateCode,
+} from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +58,14 @@ const AffiliateCodePage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const router = useRouter();
+  const {
+    data: affiliateData,
+    status,
+    isSuccess,
+  } = useQuery({
+    queryKey: [AFFILIATE_QUERY_KEYS.USED_AFFILIATE],
+    queryFn: () => getUsedAffiliateCode(),
+  });
 
   const { me, affiliate } = useAppStore(
     useShallow((state) => ({
@@ -88,8 +99,23 @@ const AffiliateCodePage = () => {
     }
   };
 
+  const activatedAt = affiliateData?.data?.activatedAt;
+
+  const canChangeDate =
+    activatedAt && !affiliateData?.data?.hasDeposited
+      ? new Date(
+          new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000,
+        ).toLocaleDateString()
+      : null;
+
+  const isInCooldown =
+    activatedAt &&
+    !affiliateData?.data?.hasDeposited &&
+    new Date() <
+      new Date(new Date(activatedAt).getTime() + 5 * 24 * 60 * 60 * 1000);
+
   return (
-    <div className="w-full rounded-lg px-4 sm:px-6 md:px-10 lg:px-14">
+    <div className="main-padding w-full">
       <h1 className="mb-2 text-xl text-white sm:text-2xl">
         <span className="text-light-1">
           {affiliateCode.toLowerCase() === "csgold"
@@ -105,13 +131,27 @@ const AffiliateCodePage = () => {
         Apply code and redeem the benefits
       </p>
 
-      <div className="mb-6 flex w-full flex-col items-start gap-2 sm:max-w-md sm:flex-row sm:items-center sm:gap-4">
+      <div
+        className={cn(
+          "mb-6 flex w-full flex-col items-start gap-2 sm:max-w-md sm:flex-row sm:items-center sm:gap-4",
+          isInCooldown && "mb-12",
+        )}
+      >
         <Input
           className="h-10 w-full"
           variant="secondary"
           value={affiliateCode}
           onChange={(e) => setAffiliateCode(e.target.value)}
           disabled={true}
+          error={
+            isInCooldown ? (
+              <div className="absolute left-0 top-full mt-2 text-xs text-red-2">
+                Code change available on{" "}
+                <span className="font-semibold">{canChangeDate}</span> or after
+                one deposit.
+              </div>
+            ) : null
+          }
         />
         <Button
           onClick={handleRedeemCode}
@@ -125,7 +165,8 @@ const AffiliateCodePage = () => {
       </div>
 
       <h2 className="mb-3 text-base font-medium text-light-1 sm:mb-4 sm:text-lg">
-        Your benefits when applying {codeData?.data?.username}&apos;s code
+        Your benefits when applying{" "}
+        {codeData?.data?.username ? `${codeData.data.username}'s` : "this"} code
       </h2>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
