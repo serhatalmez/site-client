@@ -40,7 +40,7 @@ interface Leaderboard {
   lastUpdated: string;
   entries: LeaderboardEntry[];
   endDate: string;
-  prize: number;
+  prizeDistribution: number[];
   name: string;
 }
 
