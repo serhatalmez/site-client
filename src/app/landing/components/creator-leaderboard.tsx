@@ -52,7 +52,6 @@ export const CreatorLeaderboard = () => {
     if (usedCodeData?.data && creatorData?.data) {
       setHaveUsedCode(true);
       setPerticipants(creatorData.data.users);
-      setPrizeDistribution(creatorData.data.prizeDistribution);
       setCreatorName(creatorData.data.affiliate.username);
     }
   }, [usedCodeData, creatorData]);
@@ -77,12 +76,14 @@ export const CreatorLeaderboard = () => {
     if (currentTab === "creator") {
       const endDate = creatorData?.data?.end;
       useLeaderboardStore.setState({ leaderboardEndDate: endDate });
+      setPrizeDistribution(creatorData?.data?.prizeDistribution || []);
     } else if (currentTab === "general") {
       if (initialData && initialData.data) {
         useLeaderboardStore.setState({
           leaderboardEndDate: initialData?.data.endDate,
         });
       }
+      setPrizeDistribution(initialData?.data?.prizeDistribution || []);
     } else if (currentTab === "ownCreatorLeaderboard") {
       const endDate = ownCreatorLeaderboard?.data?.end;
       useLeaderboardStore.setState({ leaderboardEndDate: endDate });
