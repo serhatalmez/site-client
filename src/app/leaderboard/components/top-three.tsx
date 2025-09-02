@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 const TopThreeNormal = () => {
   const { leaderboard, loading, prizeDistribution } = useLeaderboardStore();
   const { isMobile } = useDeviceSize();
+
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
       ? [...leaderboard.entries].splice(0, 3)
@@ -41,7 +42,7 @@ const TopThreeNormal = () => {
       username: "User",
       isAnon: false,
       totalWager: 0,
-      totalWageredCoins: 0,
+      totalPoints: 0,
       userId: Math.random().toString(),
       xp: 0,
     }));
@@ -101,9 +102,8 @@ const TopThreeNormal = () => {
       {displayOrder.map((orderIndex) => {
         const entry = filledEntries[orderIndex];
         const position = orderIndex + 1;
-        const totalWageredCoins = entry.totalWageredCoins
-          ? entry.totalWageredCoins
-          : 0;
+        const totalWager = entry.totalWager ? entry.totalWager : 0;
+        const totalPoints = entry.totalPoints ? entry.totalPoints : 0;
         return (
           <div
             key={entry.userId}
@@ -157,11 +157,11 @@ const TopThreeNormal = () => {
                         <PointsIcon className="text-green-1" />
                         <div className="flex items-center gap-1 max-md:text-xs">
                           <div className="font-semibold text-green-1 max-md:text-xs">
-                            {entry.totalWager >= 1_000_000
-                              ? (entry.totalWager / 1_000_000).toFixed(1) + "M"
-                              : entry.totalWager >= 1_000
-                                ? (entry.totalWager / 1_000).toFixed(1) + "K"
-                                : entry.totalWager}
+                            {totalPoints >= 1_000_000
+                              ? (totalPoints / 1_000_000).toFixed(1) + "M"
+                              : totalPoints >= 1_000
+                                ? (totalPoints / 1_000).toFixed(1) + "K"
+                                : totalPoints}
                           </div>
                           <span className="font-semibold text-green-1">
                             <Trans id="top.three_points" />
@@ -175,12 +175,11 @@ const TopThreeNormal = () => {
                           <PointsIcon className="size-4 text-light-3" />
                           <div className="flex items-center justify-end gap-1">
                             <span className="text-sm font-medium uppercase leading-tight text-light-3">
-                              {entry.totalWager >= 1_000_000
-                                ? (entry.totalWager / 1_000_000).toFixed(1) +
-                                  "M"
-                                : entry.totalWager >= 1_000
-                                  ? (entry.totalWager / 1_000).toFixed(1) + "K"
-                                  : entry.totalWager}
+                              {totalPoints >= 1_000_000
+                                ? (totalPoints / 1_000_000).toFixed(1) + "M"
+                                : totalPoints >= 1_000
+                                  ? (totalPoints / 1_000).toFixed(1) + "K"
+                                  : totalPoints}
                             </span>
                           </div>
                         </div>
@@ -188,12 +187,11 @@ const TopThreeNormal = () => {
                           <Coin className="size-4" />
                           <div className="flex items-center justify-end gap-1">
                             <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
-                              {totalWageredCoins >= 1_000_000
-                                ? (totalWageredCoins / 1_000_000).toFixed(1) +
-                                  "M"
-                                : totalWageredCoins >= 1_000
-                                  ? (totalWageredCoins / 1_000).toFixed(1) + "K"
-                                  : totalWageredCoins}
+                              {totalWager >= 1_000_000
+                                ? (totalWager / 1_000_000).toFixed(1) + "M"
+                                : totalWager >= 1_000
+                                  ? (totalWager / 1_000).toFixed(1) + "K"
+                                  : totalWager}
                             </span>
                           </div>
                         </div>
@@ -233,7 +231,7 @@ const TopThreeMobile = () => {
       username: "User",
       isAnon: false,
       totalWager: 0,
-      totalWageredCoins: 0,
+      totalPoints: 0,
       userId: Math.random().toString(),
       xp: 0,
     }));

@@ -36,19 +36,10 @@ const LeaderboardEntryComponent = ({
   ): entry is LeaderboardRaffleEntry => {
     return "tickets" in entry;
   };
-
   const username = isRaffleEntry(entry) ? entry.user.username : entry.username;
   const avatar = isRaffleEntry(entry) ? entry.user.avatar : entry.avatar;
-  const wagered = isRaffleEntry(entry)
-    ? entry.totalWageredDuring
-    : entry.totalWager;
-  const totalWageredCoins = isRaffleEntry(entry)
-    ? entry.totalWageredCoins
-      ? entry.totalWageredCoins
-      : 0
-    : entry.totalWageredCoins
-      ? entry.totalWageredCoins
-      : 0;
+  const points = entry.totalPoints ? entry.totalPoints : 0;
+  const totalWagered = entry.totalWager ? entry.totalWager : 0;
   const { loading, prizeDistribution } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
@@ -102,11 +93,11 @@ const LeaderboardEntryComponent = ({
                   <PointsIcon className="size-4 text-light-3" />
                   <div className="flex items-center justify-end gap-1">
                     <span className="text-sm font-medium uppercase leading-tight text-light-3">
-                      {wagered >= 1_000_000
-                        ? (wagered / 1_000_000).toFixed(2) + "M"
-                        : wagered >= 1_000
-                          ? (wagered / 1_000).toFixed(2) + "K"
-                          : wagered.toFixed(2)}
+                      {points >= 1_000_000
+                        ? (points / 1_000_000).toFixed(2) + "M"
+                        : points >= 1_000
+                          ? (points / 1_000).toFixed(2) + "K"
+                          : points.toFixed(2)}
                     </span>
                     <span className="text-sm font-medium text-light-3">
                       Points
@@ -121,11 +112,11 @@ const LeaderboardEntryComponent = ({
                   <PointsIcon className="size-4 text-light-3" />
                   <div className="flex items-center justify-end gap-1">
                     <span className="text-sm font-medium uppercase leading-tight text-light-3">
-                      {wagered >= 1_000_000
-                        ? (wagered / 1_000_000).toFixed(2) + "M"
-                        : wagered >= 1_000
-                          ? (wagered / 1_000).toFixed(2) + "K"
-                          : wagered.toFixed(2)}
+                      {points >= 1_000_000
+                        ? (points / 1_000_000).toFixed(2) + "M"
+                        : points >= 1_000
+                          ? (points / 1_000).toFixed(2) + "K"
+                          : points.toFixed(2)}
                     </span>
                   </div>
                 </div>
@@ -133,11 +124,11 @@ const LeaderboardEntryComponent = ({
                   <Coin className="size-4" />
                   <div className="flex items-center justify-end gap-1">
                     <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
-                      {totalWageredCoins >= 1_000_000
-                        ? (totalWageredCoins / 1_000_000).toFixed(2) + "M"
-                        : totalWageredCoins >= 1_000
-                          ? (totalWageredCoins / 1_000).toFixed(2) + "K"
-                          : totalWageredCoins.toFixed(2)}
+                      {totalWagered >= 1_000_000
+                        ? (totalWagered / 1_000_000).toFixed(2) + "M"
+                        : totalWagered >= 1_000
+                          ? (totalWagered / 1_000).toFixed(2) + "K"
+                          : totalWagered.toFixed(2)}
                     </span>
                   </div>
                 </div>
@@ -203,7 +194,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
       username: "User",
       isAnon: true,
       totalWager: 0,
-      totalWageredCoins: 0,
+      totalPoints: 0,
       userId: Math.random().toString(),
       xp: 0,
     }));
@@ -248,7 +239,7 @@ const OtherEntriesNormal = () => {
       username: "User",
       isAnon: true,
       totalWager: 0,
-      totalWageredCoins: 0,
+      totalPoints: 0,
       userId: Math.random().toString(),
       xp: 0,
     }));
@@ -291,8 +282,8 @@ const OtherEntriesRaffle = () => {
     .fill(null)
     .map(() => ({
       tickets: 1,
-      totalWageredDuring: 1,
-      totalWageredCoins: 1,
+      totalWager: 1,
+      totalPoints: 0,
       user: {
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {

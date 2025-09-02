@@ -7,7 +7,7 @@ interface LeaderboardEntry {
   avatar: string;
   xp: number | null;
   totalWager: number;
-  totalWageredCoins: number;
+  totalPoints: number;
   currentLevel: LevelInfo;
   isAnon: boolean;
 }
@@ -25,8 +25,8 @@ export interface LeaderboardStore {
 interface LeaderboardRaffleEntry {
   userId: string;
   tickets: number;
-  totalWageredDuring: number;
-  totalWageredCoins: number;
+  totalWager: number;
+  totalPoints: number;
   user: {
     username: string;
     avatar: string;
@@ -52,8 +52,8 @@ interface LeaderboardRaffle {
 }
 
 interface IParticipant extends IMinUser {
-  totalAmount: number;
-  totalWageredCoins: number;
+  totalPoints: number;
+  totalWager: number;
 }
 
 interface CreatorLeaderboard {

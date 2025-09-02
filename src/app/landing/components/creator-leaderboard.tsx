@@ -191,6 +191,7 @@ export const CreatorLeaderboard = () => {
                   key={index}
                   index={index}
                   item={item}
+                  type="CREATOR"
                   prize={
                     ownCreatorLeaderboard.data
                       ? ownCreatorLeaderboard.data.prizeDistribution?.[index] ||
@@ -224,6 +225,7 @@ export const CreatorLeaderboardEntries = ({
     <div className={`flex flex-col gap-3 md:px-3 ${boxClassName}`}>
       {participants.map((participant, index) => (
         <ParticipantEntry
+          type="CREATOR"
           key={index}
           index={index}
           item={participant}
