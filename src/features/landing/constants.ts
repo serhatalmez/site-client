@@ -38,6 +38,7 @@ const ItemTypeToClass: Record<string, string> = {
   MINES: "bg-green-4 border-[#71E42A]/20",
   BAIT: "bg-red-4 border-[#B14141]/30",
   BLACK: "bg-dark-1 border-light-5",
+  RED: "bg-light-4 border-light-3",
   GOLD: "bg-yellow-4 border-[#E4A50C]/30",
 };
 
