@@ -24,7 +24,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
     GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
     GRADE_TO_COLORS.unknown;
 
-  const color = itemData?.color?.toLowerCase() || "white";
+  const color = itemData?.color?.toLowerCase() || "gray";
 
   const backgroundImage = `url(/assets/battles/glows/${color}.webp)`;
 
@@ -36,13 +36,20 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
       className={
         "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
       }
-      style={{
-        backgroundColor: backgroundColor,
-      }}
+      style={
+        itemData
+          ? {
+              background: backgroundColor,
+            }
+          : {
+              background: backgroundColor,
+              border: `1px solid #272D3C`,
+            }
+      }
       onClick={onClick}
     >
       {!itemData ? (
-        <DiceNoBorder className="size-11 text-dark-1 md:size-20" />
+        <DiceNoBorder className="size-11 text-dark-2 md:size-20" />
       ) : (
         <>
           {/* glow */}
