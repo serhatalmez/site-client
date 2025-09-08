@@ -34,7 +34,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
   return (
     <div
       className={
-        "group relative z-10 flex h-[230px]  w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
+        "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
       }
       style={{
         backgroundColor: backgroundColor,
@@ -47,7 +47,16 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
         <>
           {/* glow */}
           <div
-            className="mb-[60px] size-full -scale-100 rounded-full blur-[20px] brightness-100 group-hover:brightness-110 md:size-[135px]"
+            className="mb-[60px] size-full -scale-100 rounded-full opacity-75 mix-blend-plus-lighter blur-lg md:size-[135px]"
+            style={{
+              position: "absolute",
+              backgroundImage,
+              backgroundPosition: "50% 50%",
+              backgroundSize: "cover",
+            }}
+          />
+          <div
+            className="mb-[60px] size-full -scale-100 rounded-full opacity-75 mix-blend-plus-lighter blur-sm md:size-[64px]"
             style={{
               position: "absolute",
               backgroundImage,

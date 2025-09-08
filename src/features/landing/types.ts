@@ -15,7 +15,7 @@ interface FeedItemBase {
 interface FeedItemCoins extends FeedItemBase {
   kind: "COINS";
   amount: number;
-  rouletteColor?: "RED" | "BLACK" | "GOLD" | "BAIT";
+  additionalInfo: GameAdditionalInfo;
 }
 
 interface FeedItemSkins extends FeedItemBase {
@@ -40,7 +40,7 @@ type GameAdditionalInfo =
   | {
       gameType: "ROULETTE";
       amount: number;
-      color?: "RED" | "BLACK" | "GOLD" | "BAIT";
+      color: "RED" | "BLACK" | "GOLD" | "BAIT";
     }
   | {
       gameType: Exclude<

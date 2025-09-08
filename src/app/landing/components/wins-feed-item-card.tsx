@@ -46,8 +46,8 @@ const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
               "flex gap-2.5 h-[70px] min-w-52 items-center rounded-lg border-2 p-3 duration-300 ease-in-out animate-slide-in-bottom",
               item.kind !== "SKINS"
                 ? ItemTypeToClass[
-                    item.gameType === "ROULETTE"
-                      ? item.rouletteColor || "RED"
+                    item.additionalInfo.gameType === "ROULETTE"
+                      ? item.additionalInfo.color || "RED"
                       : item.gameType || "COINS"
                   ]
                 : SkinColorToClass[item.items[0].colorKey || "GRAY"].background,
