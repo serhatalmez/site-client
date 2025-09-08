@@ -52,8 +52,7 @@ interface LeaderboardRaffle {
 }
 
 interface IParticipant extends IMinUser {
-  totalPoints: number;
-  totalWager: number;
+  totalAmount: number;
 }
 
 interface CreatorLeaderboard {
