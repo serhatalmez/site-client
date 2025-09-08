@@ -271,6 +271,12 @@ export const BATTLE_GAMEMODES: BattleGamemodeFormType[] = [
 ];
 
 export const GRADE_TO_COLORS = {
+  LIGHT_GRAY: {
+    background: "#191B23",
+    stroke: "#242733",
+    oddContainerBackground: "#282C35",
+    oddContainerText: "#B0C4D8",
+  },
   GRAY: {
     background: "#B0C4D81A",
     stroke: "#1E222F",
