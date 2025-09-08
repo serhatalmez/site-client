@@ -10,12 +10,12 @@ interface FeedItemBase {
   user: Pick<IMinUser, "username" | "avatar"> & { currentTier: string };
   ts: number;
   kind: string;
+  additionalInfo: GameAdditionalInfo;
 }
 
 interface FeedItemCoins extends FeedItemBase {
   kind: "COINS";
   amount: number;
-  additionalInfo: GameAdditionalInfo;
 }
 
 interface FeedItemSkins extends FeedItemBase {
@@ -31,6 +31,8 @@ type GameAdditionalInfo =
       items: { imageUrl: string; price: number; colorKey?: string }[];
       casePrice: number;
       caseSlug?: string;
+      caseName?: string;
+      battleId?: string;
     }
   | {
       gameType: "UPGRADER";
