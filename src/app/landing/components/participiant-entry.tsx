@@ -51,7 +51,7 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
                   ? (totalWager / 1_000_000).toFixed(2) + "M"
                   : totalWager >= 1_000
                     ? (totalWager / 1_000).toFixed(2) + "K"
-                    : totalWager.toFixed(2)}
+                    : Number(totalWager).toFixed(2)}
               </span>
             </div>
           </div>
