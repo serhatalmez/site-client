@@ -3,11 +3,11 @@
 import Script from "next/script";
 import { useEffect, useRef } from "react";
 import root from "react-shadow";
-import { getServerLocale } from "@/utils/locale";
 
 import { getToken } from "@/features/matchbetting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { getServerLocale } from "@/utils/locale";
 
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
