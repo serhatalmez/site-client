@@ -40,7 +40,7 @@ interface Leaderboard {
   lastUpdated: string;
   entries: LeaderboardEntry[];
   endDate: string;
-  prize: number;
+  prizeDistribution: number[];
   name: string;
 }
 
@@ -52,8 +52,7 @@ interface LeaderboardRaffle {
 }
 
 interface IParticipant extends IMinUser {
-  totalPoints: number;
-  totalWager: number;
+  totalAmount: number;
 }
 
 interface CreatorLeaderboard {

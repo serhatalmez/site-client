@@ -271,12 +271,6 @@ export const BATTLE_GAMEMODES: BattleGamemodeFormType[] = [
 ];
 
 export const GRADE_TO_COLORS = {
-  WHITE: {
-    background: "#191B23",
-    stroke: "#242733",
-    oddContainerBackground: "#282C35",
-    oddContainerText: "#B0C4D8",
-  },
   LIGHT_GRAY: {
     background: "#191B23",
     stroke: "#242733",
@@ -284,34 +278,40 @@ export const GRADE_TO_COLORS = {
     oddContainerText: "#B0C4D8",
   },
   GRAY: {
-    background: "#161923",
+    background: "#B0C4D81A",
     stroke: "#1E222F",
-    oddContainerBackground: "#1B2939",
-    oddContainerText: "#4BBCFE",
+    oddContainerBackground: "#B0C4D82A",
+    oddContainerText: "#FFFFFFAF",
+  },
+  LIGHT_BLUE: {
+    background: "#14232C",
+    stroke: "#202337",
+    oddContainerBackground: "#1E285C",
+    oddContainerText: "#4B69FE",
   },
   BLUE: {
-    background: "#161826",
+    background: "#14192C",
     stroke: "#202337",
     oddContainerBackground: "#1B203C",
     oddContainerText: "#4B69FE",
   },
-  RESTRICTED: {
-    background: "#191626",
-    stroke: "#242037",
-    oddContainerBackground: "#241B3C",
-    oddContainerText: "#8845FF",
-  },
-  PURPLE: {
-    background: "#1B1523",
+  PINK: {
+    background: "#2C142A",
     stroke: "#251D30",
-    oddContainerBackground: "#2A1833",
+    oddContainerBackground: "#3E1643",
     oddContainerText: "#B12FC1",
   },
   RED: {
-    background: "#1E171D",
+    background: "#2C1414",
     stroke: "#2B212A",
     oddContainerBackground: "#331C22",
     oddContainerText: "#EB4C4B",
+  },
+  GOLD: {
+    background: "#2C2314",
+    stroke: "#282525",
+    oddContainerBackground: "#CAAC053C",
+    oddContainerText: "#CAAC05",
   },
   ORANGE: {
     background: "#1C1C1A",
@@ -319,28 +319,11 @@ export const GRADE_TO_COLORS = {
     oddContainerBackground: "#2D2A18",
     oddContainerText: "#CAAC05",
   },
-  GOLD: {
-    background: "#1E1C1C",
-    stroke: "#282525",
-    oddContainerBackground: "#332B1F",
-    oddContainerText: "#F1AE35",
-  },
   unknown: {
-    background: "#15171E",
-    stroke: "#242733",
-    oddContainerBackground: "#282C35",
-    oddContainerText: "#15171E",
-  },
-  LIGHT_BLUE: {
-    background: "#161826",
-    stroke: "#202337",
-    oddContainerBackground: "#1B203C",
-    oddContainerText: "#4B69FE",
-  },
-  PINK: {
-    background: "#1B1523",
-    stroke: "#251D30",
-    oddContainerBackground: "#2A1833",
-    oddContainerText: "#B12FC1",
+    background:
+      "radial-gradient(101.58% 101.58% at 50% 0%, #24293B 0%, #15171E 100%)",
+    stroke: "#1E222F",
+    oddContainerBackground: "#B0C4D82A",
+    oddContainerText: "#FFFFFFAF",
   },
 };

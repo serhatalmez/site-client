@@ -590,7 +590,7 @@ export default function BattleClient() {
       {/* player stats */}
       <div
         className={cn(
-          "grid md:gap-3 w-full gap-3",
+          "grid md:gap-2 w-full gap-2",
           DROP_COLUMNS[battle.userMode],
         )}
       >
@@ -608,7 +608,7 @@ export default function BattleClient() {
       {/* drops */}
       <div
         className={cn(
-          "grid md:gap-3 w-full gap-1 overflow-y-auto max-h-[470px]",
+          "grid md:gap-2 w-full gap-2 overflow-y-auto max-h-[470px]",
           DROP_COLUMNS[battle.userMode],
         )}
       >

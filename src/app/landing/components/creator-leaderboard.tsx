@@ -52,7 +52,6 @@ export const CreatorLeaderboard = () => {
     if (usedCodeData?.data && creatorData?.data) {
       setHaveUsedCode(true);
       setPerticipants(creatorData.data.users);
-      setPrizeDistribution(creatorData.data.prizeDistribution);
       setCreatorName(creatorData.data.affiliate.username);
     }
   }, [usedCodeData, creatorData]);
@@ -77,12 +76,14 @@ export const CreatorLeaderboard = () => {
     if (currentTab === "creator") {
       const endDate = creatorData?.data?.end;
       useLeaderboardStore.setState({ leaderboardEndDate: endDate });
+      setPrizeDistribution(creatorData?.data?.prizeDistribution || []);
     } else if (currentTab === "general") {
       if (initialData && initialData.data) {
         useLeaderboardStore.setState({
           leaderboardEndDate: initialData?.data.endDate,
         });
       }
+      setPrizeDistribution(initialData?.data?.prizeDistribution || []);
     } else if (currentTab === "ownCreatorLeaderboard") {
       const endDate = ownCreatorLeaderboard?.data?.end;
       useLeaderboardStore.setState({ leaderboardEndDate: endDate });
@@ -191,7 +192,6 @@ export const CreatorLeaderboard = () => {
                   key={index}
                   index={index}
                   item={item}
-                  type="CREATOR"
                   prize={
                     ownCreatorLeaderboard.data
                       ? ownCreatorLeaderboard.data.prizeDistribution?.[index] ||
@@ -225,7 +225,6 @@ export const CreatorLeaderboardEntries = ({
     <div className={`flex flex-col gap-3 md:px-3 ${boxClassName}`}>
       {participants.map((participant, index) => (
         <ParticipantEntry
-          type="CREATOR"
           key={index}
           index={index}
           item={participant}

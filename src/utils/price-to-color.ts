@@ -15,13 +15,12 @@ export const getPriceColorKey = (
 };
 
 export enum PRICE_COLORS {
-  ORANGE = "ORANGE",
-  PURPLE = "PURPLE",
-  BLUE = "BLUE",
-  GRAY = "WHITE",
   LIGHT_GRAY = "LIGHT_GRAY",
-  GOLD = "GOLD",
-  RED = "RED",
-  PINK = "PINK",
+  GRAY = "GRAY",
   LIGHT_BLUE = "LIGHT_BLUE",
+  BLUE = "BLUE",
+  PINK = "PINK",
+  RED = "RED",
+  GOLD = "GOLD",
+  ORANGE = "ORANGE",
 }

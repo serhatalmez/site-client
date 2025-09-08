@@ -58,56 +58,40 @@ const NotificationDropDown = ({
     };
   }, [notifications, setPage]);
 
-  // const debugNotification: NotificationInterface = {
-  //   id: "debug-notification",
-  //   userId: "debug-user",
-  //   type: "SUCCESS",
-  //   code: NotificationCodeEnum.PAYMENT_IN_PROGRESS,
-  //   additionalData: {
-  //     type: "PAYMENT_IN_PROGRESS",
-  //     amount: 0,
-  //     provider: "SKINSBACK",
-  //     way: "INCOMING",
-  //   },
-  //   isRead: false,
-  //   isHidden: false,
-  //   createdAt: new Date().toISOString(),
-  // };
-
   if (!dropDownOpen) return null;
+
   return (
     <>
       <div
         className={twMerge(
-          "lg:-left-[390px] absolute lg:w-[420px] top-12 mt-1 z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 shadow-xl border border-dark-1 bg-dark-1 p-6 text-white max-[1200px]:w-[90%]",
-          className &&
-            className === "popup-notification-center" &&
-            "!w-full right-0 !max-w-full top-0 p-6 max-h-80",
-          navbar && "!border-none",
+          "lg:-left-[370px] absolute lg:w-[400px] top-12 mt-1 z-[1000] flex max-h-[20rem] w-full max-w-[420px] flex-col rounded-md gap-6 border border-light-5 bg-dark-1 pl-6 pt-6 pr-3 text-white max-[1200px]:w-[90%]",
+          navbar &&
+            "!w-full !max-w-full top-0 max-h-80 relative bg-dark-2 border-none",
+          className,
         )}
       >
-        <div className="flex w-full justify-between">
+        <div className="relative flex w-full justify-between pr-3">
           <div className="flex items-center gap-2 font-semibold text-white">
-            <Notification className="size-4 text-light-3" />
+            <Notification className="size-3.5 text-light-3" />
             <Trans id="navbar.notifications">Notifications</Trans>
           </div>
           {onClose && (
-            <Button variant="ghost" size={"xs-icon"} onClick={onClose}>
-              <CloseIcon className="!size-3" />
+            <Button
+              className="absolute -top-2 right-0"
+              variant="ghost"
+              size={"sm-icon"}
+              onClick={onClose}
+            >
+              <CloseIcon className="!size-3.5" />
             </Button>
           )}
         </div>
-        <div
-          className={twMerge(
-            "hide-scrollbar flex flex-col gap-2 overflow-x-hidden overflow-y-scroll",
-            className && className === "popup-notification-center" && "ml-0",
-          )}
-          style={{ direction: "rtl" }} // Moves scrollbar to the left
-        >
+        <div className="flex flex-col gap-2 overflow-x-hidden overflow-y-scroll pb-4 pr-3">
           {notifications.map((notification) => (
             <NotificationCard
               key={notification.id}
               notification={notification}
+              navbar={navbar}
             />
           ))}
           {notifications.length === 0 && (
@@ -128,7 +112,7 @@ const NotificationDropDown = ({
             </div>
           )}
           {/* Observer div to trigger loading more notifications */}
-          <div ref={observerRef} className="observer-div" />
+          <div ref={observerRef} className="observer-div -mt-2" />
         </div>
       </div>
     </>

@@ -24,7 +24,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
     GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
     GRADE_TO_COLORS.unknown;
 
-  const color = itemData?.color?.toLowerCase() || "white";
+  const color = itemData?.color?.toLowerCase() || "gray";
 
   const backgroundImage = `url(/assets/battles/glows/${color}.webp)`;
 
@@ -34,20 +34,36 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
   return (
     <div
       className={
-        "group relative z-10 flex h-[230px]  w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
+        "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
       }
-      style={{
-        backgroundColor: backgroundColor,
-      }}
+      style={
+        itemData
+          ? {
+              background: backgroundColor,
+            }
+          : {
+              background: backgroundColor,
+              border: `1px solid #272D3C`,
+            }
+      }
       onClick={onClick}
     >
       {!itemData ? (
-        <DiceNoBorder className="size-11 text-dark-1 md:size-20" />
+        <DiceNoBorder className="size-11 text-dark-2 md:size-20" />
       ) : (
         <>
           {/* glow */}
           <div
-            className="mb-[60px] size-full -scale-100 rounded-full blur-[20px] brightness-100 group-hover:brightness-110 md:size-[135px]"
+            className="mb-[60px] size-full -scale-100 rounded-full opacity-75 mix-blend-plus-lighter blur-lg md:size-[135px]"
+            style={{
+              position: "absolute",
+              backgroundImage,
+              backgroundPosition: "50% 50%",
+              backgroundSize: "cover",
+            }}
+          />
+          <div
+            className="mb-[60px] size-full -scale-100 rounded-full opacity-75 mix-blend-plus-lighter blur-sm md:size-[64px]"
             style={{
               position: "absolute",
               backgroundImage,

@@ -42,7 +42,7 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
           event.additionalInfo.gameType === GameType.MINES
             ? event.additionalInfo.amount
             : event.amount,
-        rouletteColor: undefined,
+        additionalInfo: event.additionalInfo,
       },
     ];
   }
@@ -82,7 +82,7 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
   return [];
 };
 
-export const WinsFeed: React.FC = () => {
+const WinsFeed: React.FC = () => {
   const [feedItems, setFeedItems] = useState<FeedItem[]>([]);
 
   const { data, isLoading } = useQuery({
@@ -124,7 +124,13 @@ export const WinsFeed: React.FC = () => {
 
               {it.gameType === "ROULETTE" && (
                 <Image
-                  src={RouletteColorToImage[it.rouletteColor || "RED"]}
+                  src={
+                    RouletteColorToImage[
+                      it.additionalInfo.gameType === "ROULETTE"
+                        ? it.additionalInfo.color
+                        : "RED"
+                    ]
+                  }
                   alt="Mines Tile"
                   width={32}
                   className="z-20"
