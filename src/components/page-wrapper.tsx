@@ -8,12 +8,19 @@ import { Header } from "./header/header";
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [fadeClass, setFadeClass] = useState("opacity-0 translate-y-5");
+  const isMatchBetting = pathname?.startsWith("/match-betting");
+  const [fadeClass, setFadeClass] = useState(
+    isMatchBetting ? "opacity-0" : "opacity-0 translate-y-5",
+  );
 
   useEffect(() => {
-    setFadeClass("opacity-0 translate-y-5");
+    setFadeClass(isMatchBetting ? "opacity-0" : "opacity-0 translate-y-5");
     const timeout = setTimeout(() => {
-      setFadeClass("opacity-100 translate-y-0 transition-all duration-300");
+      setFadeClass(
+        isMatchBetting
+          ? "opacity-100 transition-opacity duration-300"
+          : "opacity-100 translate-y-0 transition-all duration-300",
+      );
     }, 10);
 
     if (containerRef.current) {

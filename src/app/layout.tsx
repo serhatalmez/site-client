@@ -135,7 +135,7 @@ export default async function RootLayout({
                 <ModalsWrapper />
               </Suspense>
 
-              <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
+              <main className="relative flex size-full h-screen flex-col overflow-hidden">
                 <PageWrapper>{children}</PageWrapper>
 
                 <Toaster />
