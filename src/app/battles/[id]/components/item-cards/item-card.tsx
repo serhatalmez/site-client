@@ -102,7 +102,7 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
                 id={`item-card-${itemData.id}`}
                 src={itemData.imageUrl}
                 alt="item"
-                className="absolute inset-0 size-full object-contain"
+                className="absolute inset-0 size-full object-contain saturate-[150%]"
               />
             </div>
           </div>

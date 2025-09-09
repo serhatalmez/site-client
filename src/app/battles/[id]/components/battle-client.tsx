@@ -34,6 +34,7 @@ import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
+import getRoundTiming from "../../utils/get-round-timing";
 import { BattleHeader } from "./battle-header";
 import PlayerStats from "./player-stats/player-stats";
 import BattleFinished from "./screens/battle-finished";
@@ -315,27 +316,27 @@ export default function BattleClient() {
 
     const usersBeforeReplay = battle.users as DetailedBattleUserInterface[];
 
-    let duration = 0;
-    let delay = 0;
-    if (battle.isGoldenSpin) {
-      if (battle.isFastSpin) {
-        const battleDuration = serverInfo?.caseTimings.FAST_GOLDEN_SPIN;
-        duration = battleDuration || 6000;
-        delay = serverInfo?.caseTimings.FAST_GOLDEN_DELAY || 2000;
-      } else {
-        const battleDuration = serverInfo?.caseTimings.GOLDEN_SPIN;
-        duration = battleDuration || 6000;
-        delay = serverInfo?.caseTimings.GOLDEN_DELAY || 4000;
-      }
-    } else if (battle.isFastSpin) {
-      const battleDuration = serverInfo?.caseTimings.FAST_SPIN;
-      duration = battleDuration || 6000;
-      delay = serverInfo?.caseTimings.FAST_DELAY || 2000;
-    }
-
     const roundDropsFromUserIndex = (userIndex: number, round: number) => {
       return usersBeforeReplay[userIndex]?.drops.slice(0, round) || [];
     };
+
+    if (serverInfo?.caseTimings === undefined) return;
+    if (totalRounds === undefined) return;
+
+    // filledDrops user indexe gore rounda bakiyor, burada rounda gore droplari birlestiriyorum
+    const roundDrops = Array.from(
+      { length: totalRounds || 0 },
+      (_, roundIndex) => filledDrops.map((userDrops) => userDrops[roundIndex]),
+    );
+
+    const roundTimings = getRoundTiming(
+      battle.isGoldenSpin || false,
+      battle.isFastSpin || false,
+      roundDrops,
+      totalRounds || 0,
+      serverInfo?.caseTimings,
+      battle.cases,
+    );
 
     setBattle((prev) => ({
       ...prev!,
@@ -347,40 +348,44 @@ export default function BattleClient() {
       })),
     }));
 
-    const interval = setInterval(
-      () => {
-        setBattle((prev) => {
-          if (!prev) return prev;
-          if ((prev.activeRound || 0) >= (totalRounds || 0)) {
-            clearInterval(interval);
+    let currentRound = 1;
+
+    const scheduleNextRound = () => {
+      setTimeout(
+        () => {
+          setBattle((prev) => {
+            if (!prev) return prev;
+            if ((prev.activeRound || 0) >= (totalRounds || 0)) {
+              return {
+                ...prev,
+                state: BattleStates.FINISHED,
+                activeRound: -1,
+                users: usersBeforeReplay,
+              };
+            }
+
             return {
               ...prev,
-              state: BattleStates.FINISHED,
-              activeRound: -1,
-              users: usersBeforeReplay,
+              activeRound: (prev.activeRound || 0) + 1,
+              users: prev.users.map((user) => ({
+                ...user,
+                drops: roundDropsFromUserIndex(
+                  user.seat,
+                  (prev.activeRound || 0) + 1,
+                ),
+              })),
             };
-          }
+          });
 
-          return {
-            ...prev,
-            activeRound: (prev.activeRound || 0) + 1,
-            users: prev.users.map((user) => ({
-              ...user,
-              drops: roundDropsFromUserIndex(
-                user.seat,
-                (prev.activeRound || 0) + 1,
-              ),
-            })),
-          };
-        });
-      },
-      duration + delay + 2000,
-    );
-
-    return () => {
-      clearInterval(interval);
+          currentRound++;
+          scheduleNextRound();
+        },
+        roundTimings[currentRound - 1].duration,
+      );
     };
-  }, [battle, totalRounds, serverInfo?.caseTimings]);
+
+    scheduleNextRound();
+  }, [battle, totalRounds, filledDrops, serverInfo?.caseTimings]);
 
   function getPlayerAmountWon(playerId: string): {
     amount: number;
