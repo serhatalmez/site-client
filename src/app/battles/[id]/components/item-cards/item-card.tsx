@@ -40,6 +40,8 @@ const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
         itemData
           ? {
               background: backgroundColor,
+              border: "none",
+              borderColor: "transparent",
             }
           : {
               background: backgroundColor,

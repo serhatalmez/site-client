@@ -376,16 +376,11 @@ export default function BattleClient() {
       },
       duration + delay + 2000,
     );
-  }, [
-    battle,
-    totalRounds,
-    serverInfo?.caseTimings.FAST_GOLDEN_SPIN,
-    serverInfo?.caseTimings.GOLDEN_SPIN,
-    serverInfo?.caseTimings.FAST_SPIN,
-    serverInfo?.caseTimings.FAST_GOLDEN_DELAY,
-    serverInfo?.caseTimings.GOLDEN_DELAY,
-    serverInfo?.caseTimings.FAST_DELAY,
-  ]);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, [battle, totalRounds, serverInfo?.caseTimings]);
 
   function getPlayerAmountWon(playerId: string): {
     amount: number;
