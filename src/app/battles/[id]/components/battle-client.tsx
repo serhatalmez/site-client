@@ -54,9 +54,10 @@ const DROP_COLUMNS = {
 export default function BattleClient() {
   const { id } = useParams<{ id: string }>();
 
-  const { me } = useAppStore(
+  const { me, serverInfo } = useAppStore(
     useShallow((state) => ({
       me: state.me,
+      serverInfo: state.serverInfo,
     })),
   );
 
@@ -309,6 +310,46 @@ export default function BattleClient() {
     [battle, filledDrops],
   );
 
+  const handleReplayBattle = () => {
+    if (!battle) return;
+    let duration = 0;
+    if (battle.isGoldenSpin) {
+      if (battle.isFastSpin) {
+        const battleDuration = serverInfo?.caseTimings.FAST_GOLDEN_SPIN;
+        duration = battleDuration || 0;
+      } else {
+        const battleDuration = serverInfo?.caseTimings.GOLDEN_SPIN;
+        duration = battleDuration || 0;
+      }
+    } else if (battle.isFastSpin) {
+      const battleDuration = serverInfo?.caseTimings.FAST_SPIN;
+      duration = battleDuration || 0;
+    }
+    setBattle((prev) => ({
+      ...prev!,
+      state: BattleStates.PLAYING,
+      activeRound: 1,
+    }));
+
+    const interval = setInterval(() => {
+      setBattle((prev) => {
+        if (!prev) return prev;
+        if ((prev.activeRound || 0) >= (totalRounds || 0)) {
+          clearInterval(interval);
+          return {
+            ...prev,
+            state: BattleStates.FINISHED,
+            activeRound: -1,
+          };
+        }
+        return {
+          ...prev,
+          activeRound: (prev.activeRound || 0) + 1,
+        };
+      });
+    }, duration + 4000);
+  };
+
   function getPlayerAmountWon(playerId: string): {
     amount: number;
     type: "coins" | "percentage";
@@ -466,7 +507,11 @@ export default function BattleClient() {
         isSpinning={battle.state === BattleStates.PLAYING && !isTie}
         overlay={
           <>
-            <BattleFinished battle={battle} currentState={battle.state} />
+            <BattleFinished
+              battle={battle}
+              currentState={battle.state}
+              handleReplayBattle={handleReplayBattle}
+            />
 
             {battle.state === BattleStates.PLAYING &&
               !isTie &&
