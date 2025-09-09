@@ -109,4 +109,4 @@ const SelfBan = () => {
   );
 };
 
-export { SelfBan };
+export default SelfBan;

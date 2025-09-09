@@ -1,143 +1,104 @@
 "use client";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useShallow } from "zustand/react/shallow";
 
-import { BigWin } from "@/components/modals/big-win";
-import { CaseInspector } from "@/components/modals/case-inspector";
-import { EnableTwoFactor } from "@/components/modals/enable-two-factor";
-import { Event } from "@/components/modals/event";
-import InfoCardModal from "@/components/modals/info-card-modal";
-import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
-import { OtherProfile } from "@/components/modals/other-profile";
-import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
-import RainTip from "@/components/modals/rain-tip";
-import { SelfBan } from "@/components/modals/self-ban";
-import { SSOModal } from "@/components/modals/sso-modal";
-import { Vault } from "@/components/modals/vault";
-import { XPBreakdown } from "@/components/modals/xp-breakdown";
-import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
-import { isBrowser } from "@/utils/is-browser";
 
-import { Cashier } from "./cashier";
-import ChangeUsernameReminderModal from "./change-username-reminder-modal";
-import { PastRaffleWinnersModal } from "./past-raffle-winners";
-import RedeemCodeModal from "./redeem-code";
-import RulesCardModal from "./rules-card-modal";
-import TipModal from "./tip-modal";
-import { VerifyTwoFactor } from "./verify-two-factor";
-
-// the order matters for modal priority
-const modalPriority = [
-  EModalType.CHANGE_USERNAME_REMINDER,
-  EModalType.TIP_USER,
-];
+// Modal registry: map modal type to component (use dynamic import for heavy/rare modals)
+const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
+  {
+    [EModalType.CHANGE_USERNAME_REMINDER]: dynamic(() =>
+      import("./change-username-reminder-modal").then((m) => m.default),
+    ),
+    [EModalType.TIP_USER]: dynamic(() =>
+      import("./tip-modal").then((m) => m.default),
+    ),
+    [EModalType.BIG_WIN]: dynamic(() =>
+      import("@/components/modals/big-win").then((m) => m.default),
+    ),
+    [EModalType.CASE_INSPECTOR]: dynamic(() =>
+      import("@/components/modals/case-inspector").then((m) => m.default),
+    ),
+    [EModalType.ENABLE_TWO_FACTOR]: dynamic(() =>
+      import("@/components/modals/enable-two-factor").then((m) => m.default),
+    ),
+    [EModalType.EVENT]: dynamic(() =>
+      import("@/components/modals/event").then((m) => m.default),
+    ),
+    [EModalType.INFO_MODAL]: dynamic(() =>
+      import("@/components/modals/info-card-modal").then((m) => m.default),
+    ), // Not in enum
+    [EModalType.INSPECT_REWARD_CASE]: dynamic(() =>
+      import("@/components/modals/instpect-reward-case").then((m) => m.default),
+    ),
+    [EModalType.OTHER_PROFILE]: dynamic(() =>
+      import("@/components/modals/other-profile").then((m) => m.default),
+    ),
+    [EModalType.PROVABLY_FAIR]: dynamic(() =>
+      import("@/components/modals/provably-fair-modal").then((m) => m.default),
+    ),
+    [EModalType.RAIN_TIP]: dynamic(() =>
+      import("@/components/modals/rain-tip").then((m) => m.default),
+    ),
+    [EModalType.SELFBAN]: dynamic(() =>
+      import("@/components/modals/self-ban").then((m) => m.default),
+    ),
+    [EModalType.SSO_MODAL]: dynamic(() =>
+      import("@/components/modals/sso-modal").then((m) => m.default),
+    ),
+    [EModalType.VAULT]: dynamic(() =>
+      import("@/components/modals/vault").then((m) => m.default),
+    ),
+    [EModalType.XP_BREAKDOWN]: dynamic(() =>
+      import("@/components/modals/xp-breakdown").then((m) => m.default),
+    ),
+    [EModalType.CASHIER]: dynamic(() =>
+      import("./cashier").then((m) => m.default),
+    ),
+    [EModalType.PAST_RAFFLE_WINNERS]: dynamic(() =>
+      import("./past-raffle-winners").then((m) => m.default),
+    ),
+    [EModalType.REDEEM_AFFILIATE]: dynamic(() =>
+      import("./redeem-code").then((m) => m.default),
+    ),
+    [EModalType.RULES_MODAL]: dynamic(() =>
+      import("./rules-card-modal").then((m) => m.default),
+    ),
+    [EModalType.VERIFY_TWO_FACTOR]: dynamic(() =>
+      import("./verify-two-factor").then((m) => m.default),
+    ),
+  };
 
 export default function ModalsWrapper() {
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
-  const router = useRouter();
-
   const [mounted, setMounted] = useState(false);
-
-  const [opened, setOpened] = useState(false);
-  const searchParams = useSearchParams();
-
-  const changeUsernameModal = useModal(EModalType.CHANGE_USERNAME_REMINDER);
-  const tipUserModal = useModal(EModalType.TIP_USER);
-
-  const modalOpenFns = useMemo(
-    () => ({
-      [EModalType.CHANGE_USERNAME_REMINDER]: changeUsernameModal.openModal,
-      [EModalType.TIP_USER]: tipUserModal.openModal,
-    }),
-    [changeUsernameModal, tipUserModal],
-  );
-
-  useEffect(() => {
-    if (opened || !me || !isBrowser()) return;
-
-    const tipParam = searchParams.get("tip");
-
-    for (let i = 0; i < modalPriority.length; i++) {
-      const type = modalPriority[i];
-      let shouldOpen = false;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      let data: any = undefined;
-
-      switch (type) {
-        case EModalType.TIP_USER: {
-          if (tipParam) {
-            shouldOpen = true;
-            data = { userIdentifier: tipParam };
-          }
-          break;
-        }
-        case EModalType.CHANGE_USERNAME_REMINDER: {
-          const item = localStorage.getItem("ask_for_username_change");
-          if (item === undefined || item === null) {
-            localStorage.setItem("ask_for_username_change", "true");
-          }
-          shouldOpen = me.lastUsernameChange === null && item !== "false";
-          break;
-        }
-      }
-
-      if (shouldOpen && type in modalOpenFns) {
-        const modalOpenFn = modalOpenFns[type as keyof typeof modalOpenFns];
-        if (modalOpenFn) {
-          modalOpenFn(data);
-          setOpened(true);
-
-          // remove param without reload
-          const newParams = new URLSearchParams(searchParams.toString());
-          newParams.delete("tip");
-          const newUrl =
-            window.location.pathname +
-            (newParams.toString() ? `?${newParams.toString()}` : "");
-          router.replace(newUrl, { scroll: false });
-
-          break;
-        }
-      }
-    }
-  }, [me, opened, modalOpenFns, searchParams]);
+  // Get modal open state and data from store
+  const modals = useModalStore((state) => state.modals);
+  const datas = useModalStore((state) => state.datas);
 
   useEffect(() => {
     setMounted(true);
     return () => setMounted(false);
   }, []);
 
-  if (!mounted) return null; // stops hydration errors
+  if (!mounted) return null;
 
   return createPortal(
     <>
-      <ChangeUsernameReminderModal />
-      <XPBreakdown />
-      <SelfBan />
-      <BigWin />
-      <OtherProfile />
-      <TipModal />
-      <CaseInspector />
-      <EnableTwoFactor />
-      <VerifyTwoFactor />
-      <InfoCardModal />
-      <RulesCardModal />
-      <PastRaffleWinnersModal />
-      <Vault />
-      <RainTip />
-      <ProvablyFairModal />
-      <Cashier />
-      <SSOModal />
-      <Event />
-      <InspectRewardCard />
-      <RedeemCodeModal />
+      {Object.entries(modals)
+        .filter(([_, isOpen]) => isOpen)
+        .map(([type, _], idx) => {
+          const modalType = type as EModalType;
+          const ModalComponent = modalRegistry[modalType];
+          if (!ModalComponent) return null;
+          const props = datas[modalType] || {};
+          return (
+            <Suspense fallback={null} key={modalType + idx}>
+              <ModalComponent {...props} />
+            </Suspense>
+          );
+        })}
     </>,
     document.body,
   );

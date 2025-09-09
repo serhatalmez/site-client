@@ -195,4 +195,4 @@ const Event = () => {
   );
 };
 
-export { Event };
+export default Event;

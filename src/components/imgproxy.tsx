@@ -69,8 +69,8 @@ export const Imgproxy = ({
 
   return (
     <picture className={pictureClassName}>
-      {/* <source srcSet={srcSet("avif")} type="image/avif" /> */}
-      {/* <source srcSet={srcSet("webp")} type="image/webp" /> */}
+      <source srcSet={srcSet("avif")} type="image/avif" />
+      <source srcSet={srcSet("webp")} type="image/webp" />
       <img
         id={id}
         src={imagproxyUrl("webp", 2)}

@@ -65,7 +65,6 @@ const levelData: LevelInfo[] = [
   { Level: 38, Tier: "Archer", XP: 537000, Reward: 10 },
   { Level: 39, Tier: "Archer", XP: 629000, Reward: 15 },
   { Level: 40, Tier: "Archer", XP: 740000, Reward: 10 },
-
   { Level: 41, Tier: "Centurion", XP: 878000, Reward: 1 },
   { Level: 42, Tier: "Centurion", XP: 1036000, Reward: 2 },
   { Level: 43, Tier: "Centurion", XP: 1214000, Reward: 2 },
@@ -86,7 +85,6 @@ const levelData: LevelInfo[] = [
   { Level: 58, Tier: "Centurion", XP: 7253000, Reward: 5 },
   { Level: 59, Tier: "Centurion", XP: 7956000, Reward: 10 },
   { Level: 60, Tier: "Centurion", XP: 8700000, Reward: 5 },
-
   { Level: 61, Tier: "Senator", XP: 9500000, Reward: 2 },
   { Level: 62, Tier: "Senator", XP: 10350000, Reward: 3 },
   { Level: 63, Tier: "Senator", XP: 11260000, Reward: 3 },
@@ -107,7 +105,6 @@ const levelData: LevelInfo[] = [
   { Level: 78, Tier: "Senator", XP: 32680000, Reward: 8 },
   { Level: 79, Tier: "Senator", XP: 34730000, Reward: 5 },
   { Level: 80, Tier: "Senator", XP: 37000000, Reward: 10 },
-
   { Level: 81, Tier: "Amethyst", XP: 40000000, Reward: 1 },
   { Level: 82, Tier: "Amethyst", XP: 43000000, Reward: 2 },
   { Level: 83, Tier: "Amethyst", XP: 47000000, Reward: 2 },
@@ -127,7 +124,6 @@ const levelData: LevelInfo[] = [
   { Level: 97, Tier: "Amethyst", XP: 195000000, Reward: 10 },
   { Level: 98, Tier: "Amethyst", XP: 225000000, Reward: 15 },
   { Level: 99, Tier: "Amethyst", XP: 260000000, Reward: 15 },
-
   { Level: 100, Tier: "Emperor", XP: 300000000, Reward: 20 },
 ];
 

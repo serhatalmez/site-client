@@ -211,4 +211,4 @@ const Login: React.FC = () => {
   );
 };
 
-export { SSOModal };
+export default SSOModal;
