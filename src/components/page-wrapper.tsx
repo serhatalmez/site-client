@@ -36,7 +36,6 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
   return (
     <div
       ref={containerRef}
-      
       className="hide-scrollbar relative flex size-full flex-col overflow-x-hidden"
     >
       <div className="sticky top-0 z-[99] flex w-full justify-center  bg-transparent">
