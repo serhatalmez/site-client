@@ -65,6 +65,10 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
                   | "LIGHT_BLUE"
                   | "GRAY";
               }[];
+              casePrice: number;
+              caseSlug?: string;
+              caseName?: string;
+              battleId?: string;
             }
           ).items
         : [];
@@ -75,6 +79,7 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
       kind: "SKINS",
       items: [skin],
       gameType: base.gameType,
+      additionalInfo: event.additionalInfo,
       ts: base.ts,
     }));
   }

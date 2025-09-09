@@ -1589,6 +1589,11 @@ msgid "landing.leaderboard.label"
 msgstr "Bonus"
 
 #. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+msgid "landing.live_drops.title"
+msgstr "Live Drops"
+
+#. js-lingui-explicit-id
 #: src/app/mines/game/header/mines-header.tsx
 #: src/app/landing/components/landing-page.tsx
 msgid "landing.mines"

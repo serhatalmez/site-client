@@ -16,7 +16,7 @@ const SkinColorToClass: Record<string, { background: string; glow: string }> = {
     glow: "bg-[#B12FC1]",
   },
   RED: {
-    background: "bg-[#321317] border-[#321317]",
+    background: "bg-[#321317] border-[#4E2228]",
     glow: "bg-[#EB4C4B]",
   },
   GOLD: {
