@@ -310,45 +310,82 @@ export default function BattleClient() {
     [battle, filledDrops],
   );
 
-  const handleReplayBattle = () => {
+  const handleReplayBattle = useCallback(() => {
     if (!battle) return;
+
+    const usersBeforeReplay = battle.users as DetailedBattleUserInterface[];
+
     let duration = 0;
+    let delay = 0;
     if (battle.isGoldenSpin) {
       if (battle.isFastSpin) {
         const battleDuration = serverInfo?.caseTimings.FAST_GOLDEN_SPIN;
-        duration = battleDuration || 0;
+        duration = battleDuration || 6000;
+        delay = serverInfo?.caseTimings.FAST_GOLDEN_DELAY || 2000;
       } else {
         const battleDuration = serverInfo?.caseTimings.GOLDEN_SPIN;
-        duration = battleDuration || 0;
+        duration = battleDuration || 6000;
+        delay = serverInfo?.caseTimings.GOLDEN_DELAY || 4000;
       }
     } else if (battle.isFastSpin) {
       const battleDuration = serverInfo?.caseTimings.FAST_SPIN;
-      duration = battleDuration || 0;
+      duration = battleDuration || 6000;
+      delay = serverInfo?.caseTimings.FAST_DELAY || 2000;
     }
+
+    const roundDropsFromUserIndex = (userIndex: number, round: number) => {
+      return usersBeforeReplay[userIndex]?.drops.slice(0, round) || [];
+    };
+
     setBattle((prev) => ({
       ...prev!,
       state: BattleStates.PLAYING,
       activeRound: 1,
+      users: prev!.users.map((user) => ({
+        ...user,
+        drops: roundDropsFromUserIndex(user.seat, 1),
+      })),
     }));
 
-    const interval = setInterval(() => {
-      setBattle((prev) => {
-        if (!prev) return prev;
-        if ((prev.activeRound || 0) >= (totalRounds || 0)) {
-          clearInterval(interval);
+    const interval = setInterval(
+      () => {
+        setBattle((prev) => {
+          if (!prev) return prev;
+          if ((prev.activeRound || 0) >= (totalRounds || 0)) {
+            clearInterval(interval);
+            return {
+              ...prev,
+              state: BattleStates.FINISHED,
+              activeRound: -1,
+              users: usersBeforeReplay,
+            };
+          }
+
           return {
             ...prev,
-            state: BattleStates.FINISHED,
-            activeRound: -1,
+            activeRound: (prev.activeRound || 0) + 1,
+            users: prev.users.map((user) => ({
+              ...user,
+              drops: roundDropsFromUserIndex(
+                user.seat,
+                (prev.activeRound || 0) + 1,
+              ),
+            })),
           };
-        }
-        return {
-          ...prev,
-          activeRound: (prev.activeRound || 0) + 1,
-        };
-      });
-    }, duration + 4000);
-  };
+        });
+      },
+      duration + delay + 2000,
+    );
+  }, [
+    battle,
+    totalRounds,
+    serverInfo?.caseTimings.FAST_GOLDEN_SPIN,
+    serverInfo?.caseTimings.GOLDEN_SPIN,
+    serverInfo?.caseTimings.FAST_SPIN,
+    serverInfo?.caseTimings.FAST_GOLDEN_DELAY,
+    serverInfo?.caseTimings.GOLDEN_DELAY,
+    serverInfo?.caseTimings.FAST_DELAY,
+  ]);
 
   function getPlayerAmountWon(playerId: string): {
     amount: number;
