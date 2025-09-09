@@ -329,13 +329,40 @@ export default function BattleClient() {
       (_, roundIndex) => filledDrops.map((userDrops) => userDrops[roundIndex]),
     );
 
+    // cases have .amount, need to expand to each round
+    const roundCases = battle?.cases.reduce<CaseWithSkinsInterface[][]>(
+      (acc, caseItem) => {
+        return acc.concat(
+          Array(caseItem.amount || 1).fill(
+            caseItem.skins.length > 0
+              ? caseItem
+              : {
+                  ...caseItem,
+                  skins: [
+                    {
+                      id: -1,
+                      imageUrl: caseItem.imageUrl,
+                      price: caseItem.price || 0,
+                      color: getPriceColorKey(
+                        caseItem.price || 0,
+                        caseItem.price,
+                      ),
+                    },
+                  ],
+                },
+          ),
+        );
+      },
+      [],
+    );
+
     const roundTimings = getRoundTiming(
       battle.isGoldenSpin || false,
       battle.isFastSpin || false,
       roundDrops,
       totalRounds || 0,
       serverInfo?.caseTimings,
-      battle.cases,
+      roundCases.flat(),
     );
 
     setBattle((prev) => ({
