@@ -34,14 +34,20 @@ interface SpinnerProps {
   isSpinning?: boolean;
   showSeparate?: boolean;
   variant?: "default" | "group" | "team" | "normal";
+  overlay?: React.ReactNode;
   children?: React.ReactNode;
+  isLoading?: boolean;
+  twoRows?: boolean;
 }
 
 export const CaseSpinner = ({
   isSpinning,
-
+  showSeparate = false,
+  overlay,
   children,
+  twoRows = false,
   variant = "default",
+  isLoading = false,
 }: SpinnerProps) => {
   const colors = useMemo(() => {
     return HUD_COLORS[variant];
@@ -49,38 +55,72 @@ export const CaseSpinner = ({
 
   return (
     <div
-      className={
-        "relative flex h-[290px] w-full items-center justify-center md:h-[350px]"
-      }
+      className={cn(
+        "flex w-full md:h-[370px] h-[290px] items-center justify-center relative",
+        twoRows && "!h-[500px] md:!h-[600px]",
+      )}
     >
       {isSpinning && (
         <>
-          <Arrow
-            className={cn(
-              "absolute -left-3 z-[12] h-auto w-6",
-              colors.selector,
-            )}
-          />
-          <Arrow
-            className={cn(
-              "absolute -right-3 z-[12] h-auto w-6 rotate-180",
-              colors.selector,
-            )}
-          />
+          {(showSeparate && twoRows && (
+            <>
+              <Arrow
+                className={cn(
+                  "absolute -left-3 z-[12] h-auto w-6 top-3/4 -translate-y-3/4",
+                  colors.selector,
+                )}
+              />
+              <Arrow
+                className={cn(
+                  "absolute -right-3 z-[12] h-auto w-6 rotate-180 top-3/4 -translate-y-3/4",
+                  colors.selector,
+                )}
+              />
+
+              <Arrow
+                className={cn(
+                  "absolute -left-3 z-[12] top-1/4 h-auto w-6 -mt-2  -translate-y-1/4",
+                  colors.selector,
+                )}
+              />
+              <Arrow
+                className={cn(
+                  "absolute -right-3 z-[12] top-1/4 h-auto w-6 -mt-2  rotate-180 -translate-y-1/4",
+                  colors.selector,
+                )}
+              />
+            </>
+          )) || (
+            <>
+              <Arrow
+                className={cn(
+                  "absolute -left-3 z-[12] h-auto w-6",
+                  colors.selector,
+                )}
+              />
+              <Arrow
+                className={cn(
+                  "absolute -right-3 z-[12] h-auto w-6 rotate-180",
+                  colors.selector,
+                )}
+              />
+            </>
+          )}
         </>
       )}
 
       <div
-        className={
-          "relative flex size-full flex-row items-center justify-center overflow-hidden rounded-lg border-2 border-light-5 md:w-full"
-        }
-        style={{
-          background:
-            "linear-gradient(180deg, #181A22 0%, #1E2231 50%, #181A22 100%)",
-        }}
+        className={cn(
+          "relative flex size-full items-center justify-center overflow-hidden md:w-full !flex-row",
+          twoRows && "grid grid-cols-3 gap-3",
+          showSeparate && "py-2",
+          "flex-col size-full bg-[linear-gradient(180deg,#191B23_0%,#30303E_50%,#191B23_100%)]",
+        )}
       >
         {children}
       </div>
+
+      {overlay}
     </div>
   );
 };
