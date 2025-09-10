@@ -88,6 +88,12 @@ const redeemPromoCode = async ({ code }: { code: string }) => {
   return (await api.post<APIResponse<null>>(`promocode/redeem`, { code })).data;
 };
 
+const redeemVersoliteGiftcard = async (code: string) => {
+  return (
+    await api.post<APIResponse<null>>(`versolite/giftcard/redeem`, { code })
+  ).data;
+};
+
 const makeNicheclearDeposit = async ({
   paymentMethod,
   region,
@@ -189,5 +195,6 @@ export {
   makeCryptoWithdraw,
   makeNicheclearDeposit,
   redeemPromoCode,
+  redeemVersoliteGiftcard,
   tipUser,
 };
