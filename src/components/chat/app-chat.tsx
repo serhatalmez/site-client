@@ -8,7 +8,6 @@ declare global {
 
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
-import { usePathname } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -27,7 +26,6 @@ import { RainPopup } from "./app-rain-popup";
 import { ChatInput } from "./chat-input";
 
 export function AppChat() {
-  const pathname = usePathname();
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [messages, setMessages] = useState<IChatMessage[]>([]);
 
@@ -162,49 +160,6 @@ export function AppChat() {
       setOpen(false);
     }
   }, [isMobileMode]);
-
-  useEffect(() => {
-    if (!pathname?.startsWith("/match-betting")) return;
-
-    const bt = window?.bt;
-    if (!bt?.updateOptions) return;
-
-    const target = open ? 280 : 0;
-    const current = bt.__currentOffset ?? (open ? 0 : 280);
-    if (target === current) return;
-
-    if (bt.__animation) cancelAnimationFrame(bt.__animation);
-
-    const startTime = performance.now();
-    const duration = 300;
-
-    const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      const easedProgress =
-        progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-      const offset = current + (target - current) * easedProgress;
-
-      bt.updateOptions({ betSlipOffsetRight: offset });
-      bt.__currentOffset = offset;
-
-      if (progress < 1) {
-        bt.__animation = requestAnimationFrame(animate);
-      } else {
-        if (offset !== target) {
-          bt.updateOptions({ betSlipOffsetRight: target });
-          bt.__currentOffset = target;
-        }
-        bt.__animation = null;
-      }
-    };
-
-    requestAnimationFrame(animate);
-  }, [open, pathname]);
 
   const handleMention = (username: string) => {
     if (inputRef.current) {
