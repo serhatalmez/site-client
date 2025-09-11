@@ -401,7 +401,7 @@ export default function BattleClient() {
                     }));
                   },
                   (serverInfo?.caseTimings?.POST_GAME_SPIN || 5000) +
-                    (serverInfo?.caseTimings?.POST_GAME_SPIN || 3500),
+                    (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
                 );
               } else {
                 return {
