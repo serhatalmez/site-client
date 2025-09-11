@@ -313,7 +313,12 @@ export default function BattleClient() {
 
   const handleReplayBattle = useCallback(() => {
     if (!battle) return;
+    let replayIsTie = false;
 
+    if (isTie || battle.battleMode === EBattleMode.JACKPOT) {
+      replayIsTie = true;
+      setIsTie(false);
+    }
     const usersBeforeReplay = battle.users as DetailedBattleUserInterface[];
 
     const roundDropsFromUserIndex = (userIndex: number, round: number) => {
@@ -383,12 +388,29 @@ export default function BattleClient() {
           setBattle((prev) => {
             if (!prev) return prev;
             if ((prev.activeRound || 0) >= (totalRounds || 0)) {
-              return {
-                ...prev,
-                state: BattleStates.FINISHED,
-                activeRound: -1,
-                users: usersBeforeReplay,
-              };
+              if (replayIsTie) {
+                setIsTie(true);
+                setTimeout(
+                  () => {
+                    setIsTie(false);
+                    setBattle((prev) => ({
+                      ...prev!,
+                      state: BattleStates.FINISHED,
+                      activeRound: -1,
+                      users: usersBeforeReplay,
+                    }));
+                  },
+                  (serverInfo?.caseTimings?.POST_GAME_SPIN || 5000) +
+                    (serverInfo?.caseTimings?.POST_GAME_SPIN || 3500),
+                );
+              } else {
+                return {
+                  ...prev,
+                  state: BattleStates.FINISHED,
+                  activeRound: -1,
+                  users: usersBeforeReplay,
+                };
+              }
             }
 
             return {
@@ -412,7 +434,7 @@ export default function BattleClient() {
     };
 
     scheduleNextRound();
-  }, [battle, totalRounds, filledDrops, serverInfo?.caseTimings]);
+  }, [battle, totalRounds, filledDrops, serverInfo?.caseTimings, isTie]);
 
   function getPlayerAmountWon(playerId: string): {
     amount: number;

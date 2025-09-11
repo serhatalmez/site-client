@@ -207,7 +207,12 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
 
   return (
     <div className="absolute z-10 flex size-full animate-fade-in-up items-center justify-center overflow-hidden">
-      <div className="absolute top-0 flex h-full flex-col items-center justify-center gap-24 text-green-1">
+      <div
+        className={cn(
+          "absolute top-0 flex h-full flex-col items-center justify-center gap-24",
+          displayWinner ? "text-green-1" : "text-yellow-3",
+        )}
+      >
         <Arrow className="size-6 rotate-90" />
         <Arrow className="size-6 -rotate-90" />
       </div>

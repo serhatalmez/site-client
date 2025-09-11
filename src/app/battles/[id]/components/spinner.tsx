@@ -369,7 +369,7 @@ export default function Spinner({
         ref.style.opacity = "1";
       } else {
         ref.style.transform = `scale(0.87)`;
-        ref.style.opacity = "0.45";
+        ref.style.opacity = "0.30";
         ref.style.transition = "all 0.2s ease";
       }
     });

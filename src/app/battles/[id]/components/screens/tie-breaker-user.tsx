@@ -35,13 +35,10 @@ const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
       <div
         className={cn(
           "absolute z-20 h-full w-0 border-b-2 transition-all duration-700 border-transparent",
-          user.isWinner &&
-            displayWinner &&
-            "w-[2000px] !shadow-[0_0_72px_10px_rgba(90,234,1,0.5) !border-green-1",
+          user.isWinner && displayWinner && "w-[2000px]",
+          getPlayerModeTieStyles(mode, user.seat),
         )}
         style={{
-          backgroundImage:
-            "linear-gradient(90deg, transparent 0%, #71E42A 20%, #3E7E17 55%, #3E7E17 80%, transparent)",
           transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
         }}
       />
