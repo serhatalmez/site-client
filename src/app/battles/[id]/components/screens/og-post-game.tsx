@@ -129,25 +129,14 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         const shouldScale = distance < TILE_WIDTH / 2;
 
         if (shouldScale) {
-          // DEBUG SCALE
-          // ref.style.transform = "scale(1.2)";
-          // ref.style.zIndex = "10";
-
           const user = tieBreakerUsers[index];
-          if (user.seat) {
+          if (user) {
             const color = getPlayerModeTileColor(mode, user.seat);
             if (arrowRef.current) {
-              if (lastClosestIndex !== index) {
-                arrowRef.current.style.color = color;
-              }
+              arrowRef.current.style.color = color;
             }
           }
         }
-        // else {
-        //   ref.style.transform = "scale(1)";
-        //   ref.style.zIndex = "1";
-        // }
-        // DEBUG SCALE
       });
     };
 
