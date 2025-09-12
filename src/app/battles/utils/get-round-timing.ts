@@ -47,9 +47,7 @@ function calculateTiming(
 ): { duration: number } {
   const {
     FAST_GOLDEN_SPIN,
-    FAST_GOLDEN_DELAY,
     GOLDEN_SPIN,
-    GOLDEN_DELAY,
     FAST_SPIN,
     FAST_DELAY,
     NORMAL_SPIN,
