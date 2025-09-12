@@ -62,13 +62,7 @@ function calculateTiming(
   let delay = 0;
   let extraDelay = CENTER_DELAY || 0;
 
-  if (isGoldenSpin && isFastSpin) {
-    duration = FAST_GOLDEN_SPIN || 6000;
-    delay = FAST_GOLDEN_DELAY || 2000;
-  } else if (isGoldenSpin) {
-    duration = GOLDEN_SPIN || 6000;
-    delay = GOLDEN_DELAY || 4000;
-  } else if (isFastSpin) {
+  if (isFastSpin) {
     duration = FAST_SPIN || 2000;
     delay = FAST_DELAY || 1500;
   } else {
@@ -77,7 +71,8 @@ function calculateTiming(
   }
 
   if (isGoldenSpin && isGold) {
-    extraDelay = GOLDEN_ANIMATION + 2000;
+    extraDelay =
+      GOLDEN_ANIMATION + (isFastSpin ? FAST_GOLDEN_SPIN : GOLDEN_SPIN) || 0;
   }
 
   return { duration: duration + delay + extraDelay };
