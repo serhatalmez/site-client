@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import seedrandom from "seedrandom";
 import { useShallow } from "zustand/react/shallow";
 
+import { getPlayerModeTileColor } from "@/app/battles/utils/color-utils";
 import { useAppStore } from "@/features/app/store";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
@@ -41,6 +42,9 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   );
 
   const tieRef = useRef<HTMLDivElement>(null);
+  const tieHolderRef = useRef<HTMLDivElement>(null);
+  const arrowRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [tieBreakerUsers, setTieBreakerUsers] = useState<
     TieBreakerUserInterface[]
@@ -85,7 +89,7 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         }, 300);
       }
     },
-    [seed],
+    [seed, serverInfo?.caseTimings.POST_GAME_SPIN],
   );
 
   useEffect(() => {
@@ -106,6 +110,48 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     setTieBreakerUsers(tiebreakerPlayers);
 
     runAnimation(middlePos);
+
+    // Start monitoring after a delay to ensure state is updated
+    if (!tieRef.current) return;
+
+    const monitorClosest = (tieBreakerUsers: TieBreakerUserInterface[]) => {
+      if (!tieHolderRef.current || tieBreakerUsers.length === 0) return;
+
+      const marker = tieHolderRef.current;
+      const markerRect = marker.getBoundingClientRect();
+      const markerCenter = markerRect.left + markerRect.width / 2;
+
+      itemRefs.current.forEach((ref, index) => {
+        if (!ref || !tieBreakerUsers[index]) return;
+        const rect = ref.getBoundingClientRect();
+        const itemCenter = rect.left + rect.width / 2;
+        const distance = Math.abs(itemCenter - markerCenter);
+        const shouldScale = distance < TILE_WIDTH / 2;
+
+        if (shouldScale) {
+          const user = tieBreakerUsers[index];
+          if (user.seat) {
+            const color = getPlayerModeTileColor(mode, user.seat);
+            if (arrowRef.current) {
+              arrowRef.current.style.color = color;
+            }
+          }
+        }
+      });
+    };
+
+    monitorClosest(tiebreakerPlayers);
+
+    const intervalId = setInterval(() => {
+      monitorClosest(tiebreakerPlayers);
+    }, 1000 / 16);
+
+    setTimeout(
+      () => {
+        clearInterval(intervalId);
+      },
+      (serverInfo?.caseTimings?.POST_GAME_SPIN || 4000) + 1000,
+    );
   }, [
     seed,
     winningUser,
@@ -114,6 +160,8 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     isJackpot,
     userChances,
     runAnimation,
+    mode,
+    serverInfo?.caseTimings?.POST_GAME_SPIN,
   ]);
 
   const generateTieBreakerUsers = ({
@@ -206,12 +254,15 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   };
 
   return (
-    <div className="absolute z-10 flex size-full animate-fade-in-up items-center justify-center overflow-hidden">
+    <div
+      className="absolute z-10 flex size-full animate-fade-in-up items-center justify-center overflow-hidden"
+      ref={tieHolderRef}
+    >
       <div
-        className={cn(
-          "absolute top-0 flex h-full flex-col items-center justify-center gap-24",
-          displayWinner ? "text-green-1" : "text-yellow-3",
-        )}
+        className={
+          "absolute top-0 flex h-full flex-col items-center justify-center gap-24"
+        }
+        ref={arrowRef}
       >
         <Arrow className="size-6 rotate-90" />
         <Arrow className="size-6 -rotate-90" />
@@ -225,10 +276,12 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
       >
         {tieBreakerUsers.map((user, index) => (
           <TieBreakerUser
-            key={`user-${index}-${user.seat}-tiebreaker`}
+            key={`user-${index}-${user.seat}-tie-breaker`}
+            ref={(el) => {
+              if (el) itemRefs.current[index] = el;
+            }}
             user={user}
             mode={mode}
-            index={index}
             displayWinner={displayWinner}
           />
         ))}

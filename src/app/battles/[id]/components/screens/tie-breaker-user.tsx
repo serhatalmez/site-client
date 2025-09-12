@@ -13,12 +13,18 @@ export interface TieBreakerUserProps {
   user: TieBreakerUserInterface;
   mode: EBattlePlayerMode;
   displayWinner: boolean;
-  index: number;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
-const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
+const TieBreakerUser = ({
+  user,
+  mode,
+  displayWinner,
+  ref,
+}: TieBreakerUserProps) => {
   return (
     <div
+      ref={ref}
       className={cn(
         "flex h-[72px] w-[120px] items-center justify-center relative transition-all duration-300 align-middle",
         getPlayerModeTieStyles(mode, user.seat),

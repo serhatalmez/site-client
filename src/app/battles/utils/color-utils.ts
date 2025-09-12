@@ -82,23 +82,23 @@ export const getPlayerModeTileColor = (
   if (!playerMode) return "";
 
   if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
-    return seat < 2 ? "text-[#33FF61]" : "text-[#FFC91A]";
+    return seat < 2 ? "#33FF61" : "#FFC91A";
   }
 
   if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
-    return seat < 3 ? "text-[#33FF61]" : "text-[#FFC91A]";
+    return seat < 3 ? "#33FF61" : "#FFC91A";
   }
 
   switch (seat) {
     case 0:
-      return "text-[#33FF61]";
+      return "#33FF61";
     case 1:
-      return "text-[#FFC91A]";
+      return "#FFC91A";
     case 2:
-      return "text-[#6B39FF]";
+      return "#6B39FF";
     case 3:
-      return "text-[#FF8433]";
+      return "#FF8433";
     default:
-      return "text-[#FFC91A]";
+      return "#FFC91A";
   }
 };
