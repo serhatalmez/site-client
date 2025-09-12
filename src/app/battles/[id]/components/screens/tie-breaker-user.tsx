@@ -1,6 +1,9 @@
 import Image from "next/image";
 
-import { getPlayerModeTieStyles } from "@/app/battles/utils/color-utils";
+import {
+  getPlayerModeTieStyles,
+  getPlayerModeTileColor,
+} from "@/app/battles/utils/color-utils";
 import { LevelArea } from "@/components/level-area";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
@@ -44,9 +47,17 @@ const TieBreakerUser = ({
           user.isWinner && displayWinner && "w-[2000px]",
           getPlayerModeTieStyles(mode, user.seat),
         )}
-        style={{
-          transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
-        }}
+        style={
+          user.isWinner && displayWinner
+            ? {
+                transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
+                boxShadow: `0px 0px 32px 10px ${getPlayerModeTileColor(mode, user.seat)}80`,
+              }
+            : {
+                transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
+                boxShadow: "none",
+              }
+        }
       />
 
       <div

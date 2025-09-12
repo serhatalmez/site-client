@@ -268,6 +268,15 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         <Arrow className="size-6 -rotate-90" />
       </div>
 
+      {displayWinner && (
+        <div
+          className="absolute left-1/2 top-[750px] z-0 h-[900px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-[256px]"
+          style={{
+            background: `${arrowRef.current?.style.color || "white"}`,
+          }}
+        />
+      )}
+
       <div
         className={cn(
           "absolute z-10 flex translate-x-[-616px] items-center justify-center left-1/2",

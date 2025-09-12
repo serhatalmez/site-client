@@ -429,7 +429,9 @@ export default function BattleClient() {
           currentRound++;
           scheduleNextRound();
         },
-        roundTimings[currentRound - 1].duration,
+        roundTimings[currentRound - 1] === undefined
+          ? 8000
+          : roundTimings[currentRound - 1].duration,
       );
     };
 
