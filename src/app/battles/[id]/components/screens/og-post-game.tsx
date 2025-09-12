@@ -116,7 +116,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
 
     const monitorClosest = (tieBreakerUsers: TieBreakerUserInterface[]) => {
       if (!tieHolderRef.current || tieBreakerUsers.length === 0) return;
-      const lastClosestIndex = -1;
       const marker = tieHolderRef.current;
       const markerRect = marker.getBoundingClientRect();
       const markerCenter = markerRect.left + markerRect.width / 2;
@@ -124,12 +123,13 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
       itemRefs.current.forEach((ref, index) => {
         if (!ref || !tieBreakerUsers[index]) return;
         const rect = ref.getBoundingClientRect();
+        const user = tieBreakerUsers[index];
+
         const itemCenter = rect.left + rect.width / 2;
         const distance = Math.abs(itemCenter - markerCenter);
-        const shouldScale = distance < TILE_WIDTH / 2;
+        const shouldScale = distance < (TILE_WIDTH * user.repeatCount!) / 2;
 
         if (shouldScale) {
-          const user = tieBreakerUsers[index];
           if (user) {
             const color = getPlayerModeTileColor(mode, user.seat);
             if (arrowRef.current) {
