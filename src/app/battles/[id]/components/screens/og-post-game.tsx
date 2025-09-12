@@ -116,7 +116,7 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
 
     const monitorClosest = (tieBreakerUsers: TieBreakerUserInterface[]) => {
       if (!tieHolderRef.current || tieBreakerUsers.length === 0) return;
-
+      const lastClosestIndex = -1;
       const marker = tieHolderRef.current;
       const markerRect = marker.getBoundingClientRect();
       const markerCenter = markerRect.left + markerRect.width / 2;
@@ -129,14 +129,25 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         const shouldScale = distance < TILE_WIDTH / 2;
 
         if (shouldScale) {
+          // DEBUG SCALE
+          // ref.style.transform = "scale(1.2)";
+          // ref.style.zIndex = "10";
+
           const user = tieBreakerUsers[index];
           if (user.seat) {
             const color = getPlayerModeTileColor(mode, user.seat);
             if (arrowRef.current) {
-              arrowRef.current.style.color = color;
+              if (lastClosestIndex !== index) {
+                arrowRef.current.style.color = color;
+              }
             }
           }
         }
+        // else {
+        //   ref.style.transform = "scale(1)";
+        //   ref.style.zIndex = "1";
+        // }
+        // DEBUG SCALE
       });
     };
 
@@ -144,7 +155,7 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
 
     const intervalId = setInterval(() => {
       monitorClosest(tiebreakerPlayers);
-    }, 1000 / 16);
+    }, 1000 / 32);
 
     setTimeout(
       () => {
