@@ -13,7 +13,7 @@ import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-import { BattleStates } from "@/features/battles/constants";
+import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   CaseSkinInterface,
@@ -183,32 +183,35 @@ export default function Spinner({
     const winningItem = drops[currentRound];
 
     if (isGoldenSpinRound) {
-      const goldAnimationTimeout = setTimeout(() => {
-        soundManager.play(SOUND_KEYS.GOLD_SPIN);
+      const goldAnimationTimeout = setTimeout(
+        () => {
+          soundManager.play(SOUND_KEYS.GOLD_SPIN);
 
-        void playGoldSpinner(
-          document,
-          `csg-special-spinner-item-${currentRound}-${seat}-${40}-gold`,
-        );
+          void playGoldSpinner(
+            document,
+            `csg-special-spinner-item-${currentRound}-${seat}-${40}-gold`,
+          );
 
-        const goldTimeout = setTimeout(() => {
-          const items = generatedGoldenItems({
-            currentRound,
-            currentCase,
-            battle,
-            seat,
-            winningItem,
-          });
-          spinTimeRef.current = isFastSpin
-            ? serverInfo.caseTimings.FAST_GOLDEN_SPIN
-            : serverInfo.caseTimings.GOLDEN_SPIN;
+          const goldTimeout = setTimeout(() => {
+            const items = generatedGoldenItems({
+              currentRound,
+              currentCase,
+              battle,
+              seat,
+              winningItem,
+            });
+            spinTimeRef.current = isFastSpin
+              ? serverInfo.caseTimings.FAST_GOLDEN_SPIN
+              : serverInfo.caseTimings.GOLDEN_SPIN;
 
-          setIsGoldenSpinRound(false);
-          setGeneratedItems(items);
-        }, serverInfo.caseTimings.GOLDEN_ANIMATION);
+            setGeneratedItems(items);
+            setIsGoldenSpinRound(false);
+          }, serverInfo.caseTimings.GOLDEN_ANIMATION + 500); // <== add 450ms here
 
-        timeoutIdsRef.current.push(goldTimeout);
-      }, spinTimeRef.current + serverInfo.caseTimings.CENTER_DELAY);
+          timeoutIdsRef.current.push(goldTimeout);
+        },
+        spinTimeRef.current + serverInfo.caseTimings.CENTER_DELAY + 450,
+      );
 
       timeoutIdsRef.current.push(goldAnimationTimeout);
     }
@@ -423,6 +426,17 @@ export default function Spinner({
         className="absolute top-[40%] z-10 h-px w-full -translate-y-1/2 md:top-1/2"
         ref={spinnerMarkerRef}
       />
+
+      {battle?.userMode === EBattlePlayerMode.THREE_V_THREE && (
+        <div
+          className="pointer-events-none absolute inset-0 z-20"
+          style={{
+            background:
+              "linear-gradient(180deg,rgba(21, 23, 30, 1) 0%, rgba(21, 23, 30, 0.75) 20%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 60%, rgba(21, 23, 30, 0.75) 80%, rgba(21, 23, 30, 1) 100%)",
+          }}
+        />
+      )}
+
       <div
         id={`spinner-item-info-${currentRound}-${seat}`}
         className={`absolute top-1/4 z-[999] flex size-full -translate-y-1/2 flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8] md:top-[30%]`}

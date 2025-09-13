@@ -70,7 +70,8 @@ function calculateTiming(
 
   if (isGoldenSpin && isGold) {
     extraDelay =
-      GOLDEN_ANIMATION + (isFastSpin ? FAST_GOLDEN_SPIN : GOLDEN_SPIN) || 0;
+      GOLDEN_ANIMATION + 950 + (isFastSpin ? FAST_GOLDEN_SPIN : GOLDEN_SPIN) ||
+      0;
   }
 
   return { duration: duration + delay + extraDelay };
