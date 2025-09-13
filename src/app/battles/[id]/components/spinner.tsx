@@ -331,7 +331,7 @@ export default function Spinner({
 
         timeoutIdsRef.current.push(correctingTimeoutId);
       }
-    }, 250);
+    }, 600);
     timeoutIdsRef.current.push(timeoutId);
 
     return () => {

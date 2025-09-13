@@ -72,6 +72,20 @@ img {
     transform-origin: left;
   }
 }
+
+@keyframes scaleAndFadeInReverse {
+  from {
+    opacity: 0;
+    transform: scale(2);
+    transform-origin: center;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: center;
+  }
+}
+
 .blur-pulse {
   animation: blurPulse 50ms linear;
 }

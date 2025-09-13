@@ -50,7 +50,7 @@ const SpinItem = ({
     return (
       <div
         className={cn(
-          "flex items-center justify-center h-[56px] md:h-[150px] w-full",
+          "flex items-center justify-center h-[56px] md:h-[150px] w-full animate-[scaleAndFadeInReverse_0.25s_ease-in-out]",
           className,
         )}
       >
