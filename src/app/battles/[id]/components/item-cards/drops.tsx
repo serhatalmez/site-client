@@ -20,7 +20,7 @@ const DROP_COLUMNS = {
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-2 grid-cols-1",
   [EBattlePlayerMode.TWO_V_TWO]: "md:grid-cols-2 grid-cols-1",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "md:grid-cols-2 grid-cols-1",
-  [EBattlePlayerMode.THREE_V_THREE]: "md:grid-cols-1 grid-cols-1",
+  [EBattlePlayerMode.THREE_V_THREE]: "md:grid-cols-2 grid-cols-2 !gap-1",
 };
 
 const Drops: React.FC<DropsProps> = ({
@@ -48,7 +48,7 @@ const Drops: React.FC<DropsProps> = ({
   return (
     <div
       className={cn(
-        "relative mt-0 grid h-fit w-full justify-between gap-3 overflow-hidden ",
+        "relative mt-0 grid h-fit w-full justify-between gap-3 overflow-hidden",
         DROP_COLUMNS[playerMode],
       )}
     >

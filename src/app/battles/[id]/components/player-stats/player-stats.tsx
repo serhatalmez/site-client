@@ -47,7 +47,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
         cn(
           "flex size-full flex-col items-center gap-3 rounded bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:justify-start md:px-3 py-2",
           isUserEmpty && "max-md:justify-start",
-          playerMode === "THREE_V_THREE" && "md:flex-col",
+          playerMode === "THREE_V_THREE" && "md:flex-col !py-0 !px-0",
         ),
       )}
     >
@@ -55,7 +55,8 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
         <div
           className={cn(
             "flex w-full gap-3 flex-col items-center md:flex-row",
-            playerMode === "THREE_V_THREE" && "max-md:justify-between",
+            playerMode === "THREE_V_THREE" &&
+              "justify-center items-center px-3 pt-3 pb-1",
           )}
         >
           <Image
@@ -107,7 +108,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
         <div
           className={cn(
             "inline-flex items-center gap-1.5 leading-none px-1.5 py-1 md:rounded max-md:w-[100%] max-md:py-2 justify-center rounded-b",
-            playerMode === "THREE_V_THREE" && "w-full",
+            playerMode === "THREE_V_THREE" && "w-full h-8",
 
             priceColor,
           )}

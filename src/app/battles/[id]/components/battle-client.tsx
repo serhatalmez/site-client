@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -26,12 +27,14 @@ import type {
 } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { useSocket } from "@/hooks/useSocket";
+import ChevronUp from "@/icons/arrow_up.svg";
 import BattleDivider from "@/icons/battle_divider.svg";
 import BattleDividerHorizontal from "@/icons/battle_divider_horizontal.svg";
 import BattleDividerMobile from "@/icons/battle_divider_mobile.svg";
 import Versus from "@/icons/versus.svg";
 import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
+import botToName from "@/utils/bot-to-name";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 import getRoundTiming from "../../utils/get-round-timing";
@@ -49,7 +52,7 @@ const DROP_COLUMNS = {
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-3 grid-cols-3",
   [EBattlePlayerMode.TWO_V_TWO]: "md:grid-cols-4 grid-cols-4",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "md:grid-cols-4 grid-cols-4",
-  [EBattlePlayerMode.THREE_V_THREE]: "md:grid-cols-6 grid-cols-3",
+  [EBattlePlayerMode.THREE_V_THREE]: "grid-cols-3",
 };
 
 export default function BattleClient() {
@@ -63,6 +66,7 @@ export default function BattleClient() {
   );
 
   const [battle, setBattle] = useState<CaseBattleInterface | null>(null);
+  const [collapsed, setCollapsed] = useState<boolean[]>([false, false]);
 
   const {
     data: battleData,
@@ -571,7 +575,7 @@ export default function BattleClient() {
   }
 
   return (
-    <div className="relative flex size-full flex-col items-center gap-3 ">
+    <div className="relative flex size-full flex-col items-center gap-3">
       {/* header */}
       <div className="relative flex w-full flex-col items-center gap-3">
         <div className="relative z-10 w-full md:mb-2">
@@ -721,43 +725,154 @@ export default function BattleClient() {
       </CaseSpinner>
 
       {/* player stats */}
-      <div
-        className={cn(
-          "grid md:gap-2 w-full gap-2",
-          DROP_COLUMNS[battle.userMode],
-        )}
-      >
-        {usersWithSlots.map((user) => (
-          <PlayerStats
-            key={`player-stats-${user.id}`}
-            user={user}
-            playerMode={battle.userMode}
-            seat={user.seat}
-            amount={getPlayerAmountWon(user.id)}
-          />
-        ))}
-      </div>
-
-      {/* drops */}
-      <div
-        className={cn(
-          "grid md:gap-2 w-full gap-2 overflow-y-auto max-h-[470px]",
-          DROP_COLUMNS[battle.userMode],
-        )}
-      >
-        {usersWithSlots.map((user) => (
-          <div key={`drops-${user.id}`} className="w-full">
-            <Drops
-              key={`player-${user.seat}}-${user.id}`}
-              drops={filledDrops[user.seat]}
-              currentState={battle.state}
-              playerMode={battle.userMode}
-              totalRounds={totalRounds || 0}
-              lastRoundId={activeRound - 1}
-            />
+      {battle.userMode !== EBattlePlayerMode.THREE_V_THREE ? (
+        <>
+          <div
+            className={cn(
+              "grid md:gap-2 w-full gap-2",
+              DROP_COLUMNS[battle.userMode],
+            )}
+          >
+            {usersWithSlots.map((user) => (
+              <PlayerStats
+                key={`player-stats-${user.id}`}
+                user={user}
+                playerMode={battle.userMode}
+                seat={user.seat}
+                amount={getPlayerAmountWon(user.id)}
+              />
+            ))}
           </div>
-        ))}
-      </div>
+
+          {/* drops */}
+          <div
+            className={cn(
+              "grid md:gap-2 w-full gap-2 overflow-y-auto max-h-[470px]",
+              DROP_COLUMNS[battle.userMode],
+            )}
+          >
+            {usersWithSlots.map((user) => (
+              <div key={`drops-${user.id}`} className="w-full">
+                <Drops
+                  key={`player-${user.seat}}-${user.id}`}
+                  drops={filledDrops[user.seat]}
+                  currentState={battle.state}
+                  playerMode={battle.userMode}
+                  totalRounds={totalRounds || 0}
+                  lastRoundId={activeRound - 1}
+                />
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          {[0, 1].map((teamIndex) => (
+            <div
+              key={`team-${teamIndex}`}
+              className="flex w-full flex-col gap-1"
+            >
+              <div
+                className="-mt-1 flex w-full cursor-pointer items-center justify-between gap-3 rounded bg-dark-1 p-3"
+                onClick={() =>
+                  setCollapsed((prev) =>
+                    prev.map((val, idx) => (idx === teamIndex ? !val : val)),
+                  )
+                }
+              >
+                <div className="flex items-center gap-3">
+                  {collapsed[teamIndex] ? (
+                    <ChevronUp className="size-3 text-light-3" />
+                  ) : (
+                    <ChevronUp className="size-3 rotate-180 text-light-3" />
+                  )}
+
+                  {/* pfps */}
+                  <div className="flex -space-x-1.5">
+                    {usersWithSlots
+                      .filter((u) => u.team === teamIndex)
+                      .map((user) => (
+                        <Image
+                          key={`pfp-${user.id}`}
+                          src={
+                            user.avatar ||
+                            `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
+                          }
+                          alt={user.username || "User"}
+                          width={24}
+                          height={24}
+                          className="size-6 rounded border border-light-4 object-cover"
+                        />
+                      ))}
+                  </div>
+
+                  {/* usernames */}
+                  <div className="text-[10px] font-semibold text-light-1">
+                    {usersWithSlots
+                      .filter((u) => u.team === teamIndex)
+                      .map((u) =>
+                        u.username === me?.username
+                          ? "You"
+                          : u.username !== "Bot"
+                            ? u.username
+                            : botToName(u.seat),
+                      )
+                      .join(", ")}{" "}
+                  </div>
+                </div>
+                <div className=""></div>
+              </div>
+
+              {!collapsed[teamIndex] && (
+                <>
+                  {/* team stats */}
+                  <div
+                    className={cn(
+                      "grid md:gap-1 w-full gap-1",
+                      DROP_COLUMNS[battle.userMode],
+                    )}
+                  >
+                    {usersWithSlots
+                      .filter((user) => user.team === teamIndex)
+                      .map((user) => (
+                        <PlayerStats
+                          key={`player-stats-${user.id}`}
+                          user={user}
+                          playerMode={battle.userMode}
+                          seat={user.seat}
+                          amount={getPlayerAmountWon(user.id)}
+                        />
+                      ))}
+                  </div>
+
+                  {/* team drops */}
+                  <div
+                    className={cn(
+                      "grid md:gap-1 w-full gap-1 overflow-y-auto max-h-[470px]",
+                      DROP_COLUMNS[battle.userMode],
+                    )}
+                  >
+                    {usersWithSlots
+                      .filter((user) => user.team === teamIndex)
+                      .map((user) => (
+                        <div key={`drops-${user.id}`} className="w-full">
+                          <Drops
+                            key={`player-${user.seat}}-${user.id}`}
+                            drops={filledDrops[user.seat]}
+                            currentState={battle.state}
+                            playerMode={battle.userMode}
+                            totalRounds={totalRounds || 0}
+                            lastRoundId={activeRound - 1}
+                          />
+                        </div>
+                      ))}
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </>
+      )}
     </div>
   );
 }
