@@ -54,6 +54,7 @@ interface SpinnerProps {
   localClientId: string;
   isGoldenSpin: boolean;
   isFastSpin: boolean;
+  isRoundGolden: boolean;
 }
 
 // Separate utility functions
@@ -74,6 +75,7 @@ export default function Spinner({
   currentBattleState,
   isGoldenSpin,
   isFastSpin,
+  isRoundGolden,
 }: SpinnerProps) {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -221,6 +223,29 @@ export default function Spinner({
     };
   }, [isGoldenSpinRound, currentRound]);
 
+  const handleExitAnimation = useCallback(() => {
+    if (!spinnerRef.current) return;
+    const activeTileImg = document.getElementById(
+      `spinner-item-${currentRound}-${seat}-${40}-img`,
+    );
+
+    if (!activeTileImg) return;
+    if (!serverInfo) return;
+    const time = isRoundGolden
+      ? isFastSpin
+        ? serverInfo.caseTimings.FAST_GOLDEN_SPIN
+        : serverInfo.caseTimings.GOLDEN_SPIN +
+          serverInfo.caseTimings.GOLDEN_ANIMATION
+      : 0;
+    setTimeout(() => {
+      activeTileImg.style.marginTop = "0px";
+      activeTileImg.style.animation = "none";
+      activeTileImg.style.transition = "transform 1s ease, opacity 1s ease";
+      activeTileImg.style.opacity = "0";
+      activeTileImg.style.transform = "scale(1.5)";
+    }, time + 500);
+  }, [isRoundGolden, currentRound, seat, serverInfo, isFastSpin]);
+
   useEffect(() => {
     if (
       currentRound < 0 ||
@@ -315,11 +340,11 @@ export default function Spinner({
                 activeTileInfo.style.transition = `all ${serverInfo.caseTimings.CENTER_DELAY}ms`;
                 activeTileInfo.style.opacity = "1";
                 activeTileInfo.style.marginTop = "115px";
-
                 activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
                 activeTileImg.style.transition = `all ${serverInfo.caseTimings.CENTER_DELAY}ms`;
                 activeTileImg.style.marginTop = "-25px";
                 activeTileImg.style.filter = "brightness(1.2)";
+                handleExitAnimation();
               }
             }
 
@@ -341,7 +366,7 @@ export default function Spinner({
     };
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [generatedItems]);
+  }, [generatedItems, handleExitAnimation]);
 
   const lastScaledIndexRef = useRef<number | null>(null);
 

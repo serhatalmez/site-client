@@ -38,6 +38,7 @@ import botToName from "@/utils/bot-to-name";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 import getRoundTiming from "../../utils/get-round-timing";
+import isGoldenRound from "../../utils/is-golden-round";
 import { BattleHeader } from "./battle-header";
 import PlayerStats from "./player-stats/player-stats";
 import BattleFinished from "./screens/battle-finished";
@@ -314,6 +315,51 @@ export default function BattleClient() {
     },
     [battle, filledDrops],
   );
+
+  const isRoundGolden = useCallback(() => {
+    // filledDrops user indexe gore rounda bakiyor, burada rounda gore droplari birlestiriyorum
+    const roundDrops = Array.from(
+      { length: totalRounds || 0 },
+      (_, roundIndex) => filledDrops.map((userDrops) => userDrops[roundIndex]),
+    );
+
+    // cases have .amount, need to expand to each round
+    const roundCases = battle?.cases
+      .reduce<CaseWithSkinsInterface[][]>((acc, caseItem) => {
+        return acc.concat(
+          Array(caseItem.amount || 1).fill(
+            caseItem.skins.length > 0
+              ? caseItem
+              : {
+                  ...caseItem,
+                  skins: [
+                    {
+                      id: -1,
+                      imageUrl: caseItem.imageUrl,
+                      price: caseItem.price || 0,
+                      color: getPriceColorKey(
+                        caseItem.price || 0,
+                        caseItem.price,
+                      ),
+                    },
+                  ],
+                },
+          ),
+        );
+      }, [])
+      .flat();
+
+    if (!battle || !roundDrops || !roundCases) return false;
+
+    const currentRoundIndex = (battle.activeRound || 1) - 1;
+    if (currentRoundIndex < 0) return false;
+
+    const currentRoundDrops = roundDrops[currentRoundIndex];
+    const currentRoundCase = roundCases[currentRoundIndex];
+    if (!currentRoundCase) return false;
+    const isRg = isGoldenRound(currentRoundDrops, currentRoundCase);
+    return isRg;
+  }, [filledDrops, totalRounds, battle]);
 
   const handleReplayBattle = useCallback(() => {
     if (!battle) return;
@@ -704,6 +750,7 @@ export default function BattleClient() {
                 localClientId={me?.id || ""}
                 isGoldenSpin={battle.isGoldenSpin}
                 isFastSpin={battle.isFastSpin}
+                isRoundGolden={isRoundGolden()}
               />
             )}
             {battle.state === BattleStates.PREPARING && (

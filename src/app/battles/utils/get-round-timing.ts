@@ -4,16 +4,7 @@ import type {
 } from "@/features/battles/types";
 import type { CaseTimingsInterface } from "@/features/site/types";
 
-const isGoldenRound = (
-  round: number,
-  roundDrops: CaseSkinInterface[],
-  currentCase: CaseWithSkinsInterface,
-): boolean => {
-  const isGold = roundDrops.some(
-    (item) => item.price >= (currentCase.price || 0) * 3,
-  );
-  return isGold;
-};
+import isGoldenRound from "./is-golden-round";
 
 const getRoundTiming = (
   isGoldenSpin: boolean,
@@ -26,7 +17,7 @@ const getRoundTiming = (
   const timings = [];
 
   for (let round = 0; round < totalRounds; round++) {
-    const isGold = isGoldenRound(round, drops[round], allCases[round]);
+    const isGold = isGoldenRound(drops[round], allCases[round]);
     const timing = calculateTiming(
       isGoldenSpin,
       isGold,
