@@ -39,7 +39,7 @@ export default function MatchBettingCatchAll() {
         const newTokenRes = await getToken();
         return newTokenRes?.data?.token || data.token;
       },
-      themeName: "csgoldtest",
+      themeName: "csgold2",
       lang: await getServerLocale(),
       target: mountNode,
       betSlipOffsetTop: 0,
@@ -85,7 +85,7 @@ export default function MatchBettingCatchAll() {
   }, []);
 
   return (
-    <div className=" main-padding w-full bg-white">
+    <div className=" main-padding -mt-64 w-full">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>
