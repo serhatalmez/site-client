@@ -16,10 +16,7 @@ import React from "react";
 
 import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
-import {
-  CASHIER_TRANSACTIONS_ALL_TABS,
-  PROFILE_QUERY_KEYS,
-} from "@/features/profile/constants";
+import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import type {
   CashierTransactionsTabInterface,
   ICashierTransaction,
@@ -91,7 +88,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
 const CASHIER_TRANSACTIONS_TABS: CashierTransactionsTabInterface[] = [
   {
     type: <Trans id="cashier.tabs.all">All</Trans>,
-    trueType: CASHIER_TRANSACTIONS_ALL_TABS,
+    trueType: [],
   },
   {
     type: <Trans id="cashier.tabs.cashier">Cashier</Trans>,
@@ -139,9 +136,7 @@ const Transactions = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
-  const [trueType, setTrueType] = React.useState<string[]>(
-    CASHIER_TRANSACTIONS_ALL_TABS,
-  );
+  const [trueType, setTrueType] = React.useState<string[]>([]);
 
   const { data, isFetching } = useQuery({
     queryKey: [

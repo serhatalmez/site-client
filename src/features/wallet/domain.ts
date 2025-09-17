@@ -175,7 +175,9 @@ const getCashierTransactions = async (
     }),
   });
 
-  types.forEach((type) => searchParams.append("type", type));
+  if (types.length > 0) {
+    types.forEach((type) => searchParams.append("type", type));
+  }
 
   return (
     await api.get<APIResponse<ICashierTransactionResponse>>(
