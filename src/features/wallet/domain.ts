@@ -176,7 +176,7 @@ const getCashierTransactions = async (
   });
 
   if (types.length > 0) {
-    types.forEach((type) => searchParams.append("type", type));
+    searchParams.append("type", types.join(","));
   }
 
   return (

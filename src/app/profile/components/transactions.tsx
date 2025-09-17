@@ -4,14 +4,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import {
-  CreditCard,
-  Gift,
-  HandCoins,
-  Landmark,
-  Users,
-  VaultIcon,
-} from "lucide-react";
+import { Gift, HandCoins, Landmark, Users, VaultIcon } from "lucide-react";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
@@ -121,14 +114,9 @@ const CASHIER_TRANSACTIONS_TABS: CashierTransactionsTabInterface[] = [
     trueType: ["LEADERBOARD", "RAFFLE"],
   },
   {
-    type: <Trans id="cashier.tabs.gift_cards">Gift Cards</Trans>,
-    icon: CreditCard,
-    trueType: ["GIFTCARD"],
-  },
-  {
     type: <Trans id="cashier.tabs.bonus">Bonus</Trans>,
     icon: Gift,
-    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "PROMOCODE"],
+    trueType: ["RAIN", "STAFF_CREDIT", "PROMOCODE"],
   },
 ];
 
