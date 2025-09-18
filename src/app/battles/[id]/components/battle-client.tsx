@@ -369,6 +369,8 @@ export default function BattleClient() {
       replayIsTie = true;
       setIsTie(false);
     }
+
+    const battleBeforeReplay = battle;
     const usersBeforeReplay = battle.users as DetailedBattleUserInterface[];
 
     const roundDropsFromUserIndex = (userIndex: number, round: number) => {
@@ -433,6 +435,8 @@ export default function BattleClient() {
     let currentRound = 1;
 
     const scheduleNextRound = () => {
+      if (currentRound > totalRounds) return;
+
       setTimeout(
         () => {
           setBattle((prev) => {
@@ -454,13 +458,9 @@ export default function BattleClient() {
                     (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
                 );
               } else {
-                return {
-                  ...prev,
-                  state: BattleStates.FINISHED,
-                  activeRound: -1,
-                  users: usersBeforeReplay,
-                };
+                return battleBeforeReplay;
               }
+              return prev;
             }
 
             return {
@@ -477,7 +477,9 @@ export default function BattleClient() {
           });
 
           currentRound++;
-          scheduleNextRound();
+          if (currentRound <= totalRounds) {
+            scheduleNextRound();
+          }
         },
         roundTimings[currentRound - 1] === undefined
           ? 8000

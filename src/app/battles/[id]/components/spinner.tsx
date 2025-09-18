@@ -228,9 +228,13 @@ export default function Spinner({
     const activeTileImg = document.getElementById(
       `spinner-item-${currentRound}-${seat}-${40}-img`,
     );
+    const activeTileInfo = document.getElementById(
+      `spinner-item-info-${currentRound}-${seat}`,
+    );
 
     if (!activeTileImg) return;
     if (!serverInfo) return;
+    if (!activeTileInfo) return;
     const time = isRoundGolden
       ? isFastSpin
         ? serverInfo.caseTimings.FAST_GOLDEN_SPIN
@@ -239,11 +243,9 @@ export default function Spinner({
       : 0;
     setTimeout(() => {
       activeTileImg.style.marginTop = "0px";
-      activeTileImg.style.animation = "none";
-      activeTileImg.style.transition = "transform 1s ease, opacity 1s ease";
-      activeTileImg.style.opacity = "0";
-      activeTileImg.style.transform = "scale(1.5)";
-    }, time + 500);
+      activeTileImg.style.animation = "scaleUpAndFadeOut 1s ease-in-out";
+      activeTileInfo.style.opacity = "0";
+    }, time + 1000);
   }, [isRoundGolden, currentRound, seat, serverInfo, isFastSpin]);
 
   useEffect(() => {
@@ -339,7 +341,7 @@ export default function Spinner({
               if (activeTileInfo && activeTileImg) {
                 activeTileInfo.style.transition = `all ${serverInfo.caseTimings.CENTER_DELAY}ms`;
                 activeTileInfo.style.opacity = "1";
-                activeTileInfo.style.marginTop = "115px";
+                activeTileInfo.style.marginTop = "135px";
                 activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
                 activeTileImg.style.transition = `all ${serverInfo.caseTimings.CENTER_DELAY}ms`;
                 activeTileImg.style.marginTop = "-25px";

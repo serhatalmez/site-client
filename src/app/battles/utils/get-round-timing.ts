@@ -49,7 +49,7 @@ function calculateTiming(
 
   let duration = 0;
   let delay = 0;
-  let extraDelay = CENTER_DELAY || 0 + 350;
+  let extraDelay = (CENTER_DELAY || 0) + 500;
 
   if (isFastSpin) {
     duration = FAST_SPIN || 2000;

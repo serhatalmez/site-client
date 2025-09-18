@@ -42,6 +42,15 @@ const SpinItem = ({
   const itemImgDivId = isSeededRound
     ? `spinner-item-${isSeededRound}-${index}-img`
     : `spinner-item-${currentRound}-${seat}-${index}-img`;
+
+  const itemDivId = isSeededRound
+    ? `spinner-item-${isSeededRound}-${index}-div`
+    : `spinner-item-${currentRound}-${seat}-${index}-div`;
+
+  const itemGlowDivId = isSeededRound
+    ? `spinner-item-${isSeededRound}-${index}-glow`
+    : `spinner-item-${currentRound}-${seat}-${index}-glow`;
+
   const goldItemDivId = isSeededRound
     ? `csg-special-spinner-item-${isSeededRound}-${index}-gold`
     : `csg-special-spinner-item-${currentRound}-${seat}-${index}-gold`;
@@ -49,8 +58,9 @@ const SpinItem = ({
   if (!isGold || (isGold && !isGoldWinningItem))
     return (
       <div
+        id={itemDivId}
         className={cn(
-          "flex items-center justify-center h-[56px] md:h-[150px] w-full animate-[scaleAndFadeInReverse_0.25s_ease-in-out]",
+          "flex items-center justify-center h-[56px] md:h-[150px] w-full animate-[scaleDownAndFadeIn_0.25s_ease-in-out]",
           className,
         )}
       >
@@ -69,6 +79,7 @@ const SpinItem = ({
           ))}
         </div>
         <div
+          id={itemGlowDivId}
           className="size-[80px] -scale-100 rounded-full opacity-75 md:size-[135px]"
           style={{
             position: "absolute",
