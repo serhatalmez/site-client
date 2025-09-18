@@ -54,7 +54,6 @@ interface SpinnerProps {
   localClientId: string;
   isGoldenSpin: boolean;
   isFastSpin: boolean;
-  isRoundGolden: boolean;
 }
 
 // Separate utility functions
@@ -75,7 +74,6 @@ export default function Spinner({
   currentBattleState,
   isGoldenSpin,
   isFastSpin,
-  isRoundGolden,
 }: SpinnerProps) {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -223,31 +221,6 @@ export default function Spinner({
     };
   }, [isGoldenSpinRound, currentRound]);
 
-  const handleExitAnimation = useCallback(() => {
-    if (!spinnerRef.current) return;
-    const activeTileImg = document.getElementById(
-      `spinner-item-${currentRound}-${seat}-${40}-img`,
-    );
-    const activeTileInfo = document.getElementById(
-      `spinner-item-info-${currentRound}-${seat}`,
-    );
-
-    if (!activeTileImg) return;
-    if (!serverInfo) return;
-    if (!activeTileInfo) return;
-    const time = isRoundGolden
-      ? isFastSpin
-        ? serverInfo.caseTimings.FAST_GOLDEN_SPIN
-        : serverInfo.caseTimings.GOLDEN_SPIN +
-          serverInfo.caseTimings.GOLDEN_ANIMATION
-      : 0;
-    setTimeout(() => {
-      activeTileImg.style.marginTop = "0px";
-      activeTileImg.style.animation = "scaleUpAndFadeOut 1s ease-in-out";
-      activeTileInfo.style.opacity = "0";
-    }, time + 1000);
-  }, [isRoundGolden, currentRound, seat, serverInfo, isFastSpin]);
-
   useEffect(() => {
     if (
       currentRound < 0 ||
@@ -346,7 +319,6 @@ export default function Spinner({
                 activeTileImg.style.transition = `all ${serverInfo.caseTimings.CENTER_DELAY}ms`;
                 activeTileImg.style.marginTop = "-25px";
                 activeTileImg.style.filter = "brightness(1.2)";
-                handleExitAnimation();
               }
             }
 
@@ -368,7 +340,7 @@ export default function Spinner({
     };
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [generatedItems, handleExitAnimation]);
+  }, [generatedItems]);
 
   const lastScaledIndexRef = useRef<number | null>(null);
 
