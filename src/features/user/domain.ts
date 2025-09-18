@@ -10,6 +10,31 @@ const getMe = async () => {
   return (await api.get<APIResponse<IUser>>("user")).data;
 };
 
+const csgoldRegister = async (
+  username: string,
+  password: string,
+  email: string,
+  isSubscribed: boolean,
+) => {
+  return (
+    await api.post<APIResponse<null>>("auth/csgold/register", {
+      username,
+      password,
+      email,
+      isSubscribed,
+    })
+  ).data;
+};
+
+const csgoldLogin = async (email: string, password: string) => {
+  return (
+    await api.post<APIResponse<null>>("auth/csgold/login", {
+      email,
+      password,
+    })
+  ).data;
+};
+
 const logout = async () => {
   return (await api.post<APIResponse<null>>("auth/logout")).data;
 };
@@ -42,6 +67,8 @@ const selfBan = async (duration: number) => {
 };
 
 export {
+  csgoldLogin,
+  csgoldRegister,
   enableTwoFactor,
   fetchUserByUserId,
   getMe,

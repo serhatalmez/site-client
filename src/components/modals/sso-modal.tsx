@@ -7,6 +7,7 @@ import { FaGoogle, FaSteam } from "react-icons/fa";
 
 import { Modal } from "@/components/modal";
 import { EModalType } from "@/features/modal/types";
+import { csgoldLogin, csgoldRegister } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 
 import { Button } from "../ui/button";
@@ -24,6 +25,13 @@ const SSOModal: React.FC = () => {
   const { isOpen, closeModal } = useModal(EModalType.SSO_MODAL);
   const [isLogin, setIsLogin] = useState<boolean>(true);
 
+  const [inputs, setInputs] = useState<SSOInputs>({
+    email: "",
+    password: "",
+    username: "",
+    passwordR: "",
+  });
+
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {
       window.open(url, "_blank");
@@ -32,7 +40,15 @@ const SSOModal: React.FC = () => {
     }
   };
 
-  const toggleMode = () => setIsLogin(!isLogin);
+  const toggleMode = () => {
+    setIsLogin(!isLogin);
+    setInputs({
+      email: "",
+      password: "",
+      username: "",
+      passwordR: "",
+    });
+  };
 
   return (
     <Modal
@@ -46,7 +62,11 @@ const SSOModal: React.FC = () => {
             {isLogin ? "Login" : "Register"}
           </h1>
 
-          {isLogin ? <Login /> : <Register />}
+          {isLogin ? (
+            <Login inputs={inputs} setInputs={setInputs} />
+          ) : (
+            <Register inputs={inputs} setInputs={setInputs} />
+          )}
           <p className="text-xs font-medium text-light-4">
             By accessing the site you confirm that you are at least 18 years old
             and accept the
@@ -56,7 +76,30 @@ const SSOModal: React.FC = () => {
             </Link>
             .
           </p>
-          <Button className="w-full" disabled>
+          <Button
+            className="w-full"
+            onClick={async () => {
+              let success = false;
+
+              if (isLogin) {
+                success = (await csgoldLogin(inputs.email, inputs.password))
+                  .success;
+              } else {
+                success = (
+                  await csgoldRegister(
+                    inputs.username!,
+                    inputs.password!,
+                    inputs.email!,
+                    false,
+                  )
+                ).success;
+              }
+
+              if (success) {
+                window.location.reload();
+              }
+            }}
+          >
             {isLogin ? "Login" : "Register"}
           </Button>
           <div className="my-2 flex h-px w-full items-center justify-center bg-light-5">
@@ -113,14 +156,13 @@ const SSOModal: React.FC = () => {
   );
 };
 
-const Register: React.FC = () => {
-  const [inputs, setInputs] = useState<SSOInputs>({
-    email: "",
-    username: "",
-    password: "",
-    passwordR: "",
-  });
-
+const Register = ({
+  inputs,
+  setInputs,
+}: {
+  inputs: SSOInputs;
+  setInputs: React.Dispatch<React.SetStateAction<SSOInputs>>;
+}) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setInputs((prev) => ({ ...prev, [name]: value }));
@@ -168,12 +210,13 @@ const Register: React.FC = () => {
   );
 };
 
-const Login: React.FC = () => {
-  const [inputs, setInputs] = useState<Pick<SSOInputs, "email" | "password">>({
-    email: "",
-    password: "",
-  });
-
+const Login = ({
+  inputs,
+  setInputs,
+}: {
+  inputs: SSOInputs;
+  setInputs: React.Dispatch<React.SetStateAction<SSOInputs>>;
+}) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setInputs((prev) => ({ ...prev, [name]: value }));
