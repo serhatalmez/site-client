@@ -86,7 +86,7 @@ const NotificationDropDown = ({
             </Button>
           )}
         </div>
-        <div className="flex flex-col gap-2 overflow-x-hidden overflow-y-scroll pb-4 pr-3">
+        <div className="flex flex-col gap-2 overflow-x-hidden overflow-y-scroll pb-6 pr-3">
           {notifications.map((notification) => (
             <NotificationCard
               key={notification.id}

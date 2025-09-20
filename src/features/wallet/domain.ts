@@ -88,6 +88,12 @@ const redeemPromoCode = async ({ code }: { code: string }) => {
   return (await api.post<APIResponse<null>>(`promocode/redeem`, { code })).data;
 };
 
+const redeemVersoliteGiftcard = async (code: string) => {
+  return (
+    await api.post<APIResponse<null>>(`versolite/giftcard/redeem`, { code })
+  ).data;
+};
+
 const makeNicheclearDeposit = async ({
   paymentMethod,
   region,
@@ -169,7 +175,9 @@ const getCashierTransactions = async (
     }),
   });
 
-  types.forEach((type) => searchParams.append("type", type));
+  if (types.length > 0) {
+    searchParams.append("type", types.join(","));
+  }
 
   return (
     await api.get<APIResponse<ICashierTransactionResponse>>(
@@ -189,5 +197,6 @@ export {
   makeCryptoWithdraw,
   makeNicheclearDeposit,
   redeemPromoCode,
+  redeemVersoliteGiftcard,
   tipUser,
 };

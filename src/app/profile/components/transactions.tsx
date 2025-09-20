@@ -4,22 +4,12 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import {
-  CreditCard,
-  Gift,
-  HandCoins,
-  Landmark,
-  Users,
-  VaultIcon,
-} from "lucide-react";
+import { Gift, HandCoins, Landmark, Users, VaultIcon } from "lucide-react";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
-import {
-  CASHIER_TRANSACTIONS_ALL_TABS,
-  PROFILE_QUERY_KEYS,
-} from "@/features/profile/constants";
+import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import type {
   CashierTransactionsTabInterface,
   ICashierTransaction,
@@ -91,7 +81,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
 const CASHIER_TRANSACTIONS_TABS: CashierTransactionsTabInterface[] = [
   {
     type: <Trans id="cashier.tabs.all">All</Trans>,
-    trueType: CASHIER_TRANSACTIONS_ALL_TABS,
+    trueType: [],
   },
   {
     type: <Trans id="cashier.tabs.cashier">Cashier</Trans>,
@@ -124,14 +114,9 @@ const CASHIER_TRANSACTIONS_TABS: CashierTransactionsTabInterface[] = [
     trueType: ["LEADERBOARD", "RAFFLE"],
   },
   {
-    type: <Trans id="cashier.tabs.gift_cards">Gift Cards</Trans>,
-    icon: CreditCard,
-    trueType: ["GIFTCARD"],
-  },
-  {
     type: <Trans id="cashier.tabs.bonus">Bonus</Trans>,
     icon: Gift,
-    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "PROMOCODE"],
+    trueType: ["RAIN", "STAFF_CREDIT", "PROMOCODE"],
   },
 ];
 
@@ -139,9 +124,7 @@ const Transactions = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
-  const [trueType, setTrueType] = React.useState<string[]>(
-    CASHIER_TRANSACTIONS_ALL_TABS,
-  );
+  const [trueType, setTrueType] = React.useState<string[]>([]);
 
   const { data, isFetching } = useQuery({
     queryKey: [

@@ -1,7 +1,10 @@
 import { ChevronLeft } from "lucide-react";
 
 import PulseIframe from "@/components/pulse-iframe";
-import { KinguinGiftcardVariants } from "@/features/wallet/constants";
+import {
+  KinguinGiftcardVariants,
+  VersoliteGiftcardVariants,
+} from "@/features/wallet/constants";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 
@@ -46,12 +49,24 @@ const GIFCARD_PROVIDERS = [
   {
     name: "VERSOLITE",
     content: (
-      <iframe
-        src="https://e2b470f7.vkeys.pages.dev/product/app-credit-id-6"
-        referrerPolicy="no-referrer"
-        width="full"
-        height="450"
-      ></iframe>
+      <div className="grid grid-cols-4 gap-4">
+        {VersoliteGiftcardVariants.map((variant) => (
+          <ProviderCard
+            key={variant.name + variant.link}
+            logo={"https://cdn.csgold.bet" + variant.logo}
+            name={variant.name}
+            giftcard
+            onClick={() => {
+              trackButtonClick({
+                button_type: ButtonTypes.DEPOSIT,
+                button_context: ButtonContexts.MODAL,
+                mode: variant.name,
+              });
+              window.open(variant.link, "_blank");
+            }}
+          />
+        ))}
+      </div>
     ),
   },
 ];

@@ -31,6 +31,18 @@ const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
     const game = games[gameType];
 
     if (game) {
+      if (item.kind === "SKINS" && item.additionalInfo.gameType === "CASES") {
+        router.push(`/cases/${item.additionalInfo.caseName}`);
+        return;
+      }
+      if (
+        item.kind === "SKINS" &&
+        item.additionalInfo.gameType === "CASE_BATTLES"
+      ) {
+        router.push(`/battles/${item.additionalInfo.battleId}`);
+        return;
+      }
+
       router.push(game.routes[0]);
     }
   };

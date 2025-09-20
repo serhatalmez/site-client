@@ -1,5 +1,11 @@
 "use client";
 
+declare global {
+  interface Window {
+    toggleAppChatState?: (() => void) | null;
+  }
+}
+
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname } from "next/navigation";
