@@ -792,7 +792,7 @@ export default function BattleClient() {
                   {/* pfps */}
                   <div className="flex -space-x-1.5">
                     {usersWithSlots
-                      .filter((u) => u.team === teamIndex)
+                      .filter((u) => u.seat < 3 === (teamIndex === 0))
                       .map((user) => (
                         <Image
                           key={`pfp-${user.id}`}
@@ -811,7 +811,7 @@ export default function BattleClient() {
                   {/* usernames */}
                   <div className="text-[10px] font-semibold text-light-1">
                     {usersWithSlots
-                      .filter((u) => u.team === teamIndex)
+                      .filter((u) => u.seat < 3 === (teamIndex === 0))
                       .map((u) =>
                         u.username === me?.username
                           ? "You"
@@ -835,7 +835,7 @@ export default function BattleClient() {
                     )}
                   >
                     {usersWithSlots
-                      .filter((user) => user.team === teamIndex)
+                      .filter((u) => u.seat < 3 === (teamIndex === 0))
                       .map((user) => (
                         <PlayerStats
                           key={`player-stats-${user.id}`}
@@ -855,7 +855,7 @@ export default function BattleClient() {
                     )}
                   >
                     {usersWithSlots
-                      .filter((user) => user.team === teamIndex)
+                      .filter((u) => u.seat < 3 === (teamIndex === 0))
                       .map((user) => (
                         <div key={`drops-${user.id}`} className="w-full">
                           <Drops
