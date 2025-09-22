@@ -66,7 +66,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
             }
             alt="Avatar"
             className={cn(
-              "size-full h-8 w-8 rounded-lg border",
+              "size-full h-8 w-8 rounded border",
               user && playerModeToColor,
             )}
             width={32}

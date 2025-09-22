@@ -63,21 +63,42 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant,
       size,
       asChild = false,
-      loading,
-      disabled,
-      requiresAuth,
+      loading = false,
+      disabled = false,
+      requiresAuth = false,
       mobileSize,
+      onClick,
       ...props
     },
     ref,
   ) => {
     const Comp = asChild ? Slot : "button";
-    disabled = loading || disabled;
+    const isDisabled = loading || disabled;
     const isIcon = size === "icon" || size === "sm-icon" || size === "xs-icon";
     const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
     const ssoModal = useModal(EModalType.SSO_MODAL);
-
     const { isMobile } = useDeviceSize();
+
+    // Memoize onClick handler to avoid unnecessary re-renders
+    const handleClick = React.useCallback(
+      (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+        if (isDisabled) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        if (requiresAuth && !me) {
+          e.preventDefault();
+          e.stopPropagation();
+          ssoModal.openModal();
+          return;
+        }
+        if (onClick) {
+          onClick(e);
+        }
+      },
+      [isDisabled, requiresAuth, me, ssoModal, onClick],
+    );
 
     return (
       <Comp
@@ -87,28 +108,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             size: mobileSize && isMobile ? mobileSize : size,
             className,
           }),
-          "",
         )}
         ref={ref}
         {...props}
-        disabled={disabled}
-        {...(props.onClick && {
-          onClick: (e) => {
-            if (disabled) {
-              e.preventDefault();
-              e.stopPropagation();
-            }
-            if (props.onClick) {
-              if (requiresAuth && !me) {
-                e.preventDefault();
-                e.stopPropagation();
-                ssoModal.openModal();
-              } else {
-                props.onClick(e);
-              }
-            }
-          },
-        })}
+        disabled={isDisabled}
+        onClick={onClick ? handleClick : undefined}
       >
         {loading && <Loader2 className="mr-1 size-3 animate-spin" />}
         {loading && isIcon ? null : props.children}

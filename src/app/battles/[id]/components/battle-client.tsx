@@ -784,9 +784,9 @@ export default function BattleClient() {
               >
                 <div className="flex items-center gap-3">
                   {collapsed[teamIndex] ? (
-                    <ChevronUp className="size-3 text-light-3" />
+                    <ChevronUp className="size-3.5 text-light-3" />
                   ) : (
-                    <ChevronUp className="size-3 rotate-180 text-light-3" />
+                    <ChevronUp className="size-3.5 rotate-180 text-light-3" />
                   )}
 
                   {/* pfps */}
@@ -803,21 +803,23 @@ export default function BattleClient() {
                           alt={user.username || "User"}
                           width={24}
                           height={24}
-                          className="size-6 rounded border border-light-4 object-cover"
+                          className="size-7 rounded border border-light-4 object-cover"
                         />
                       ))}
                   </div>
 
                   {/* usernames */}
-                  <div className="text-[10px] font-semibold text-light-1">
+                  <div className="text-sm font-semibold text-light-1">
                     {usersWithSlots
                       .filter((u) => u.seat < 3 === (teamIndex === 0))
                       .map((u) =>
-                        u.username === me?.username
-                          ? "You"
-                          : u.username !== "Bot"
-                            ? u.username
-                            : botToName(u.seat),
+                        !u.username
+                          ? "Empty"
+                          : u.username === me?.username
+                            ? "You"
+                            : u.username !== "Bot"
+                              ? u.username
+                              : botToName(u.seat),
                       )
                       .join(", ")}{" "}
                   </div>

@@ -108,7 +108,7 @@ export const CreatorLeaderboard = () => {
   };
 
   return (
-    <div className="mt-16 flex w-full flex-col gap-4">
+    <div className="flex w-full flex-col gap-4">
       <div className="flex w-full items-center justify-between gap-4 max-md:flex-wrap">
         <div className="[&_div]justify-between flex gap-2 max-md:w-full [&_div]:flex-nowrap">
           <Tabs

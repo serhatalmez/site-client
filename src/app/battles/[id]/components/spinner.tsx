@@ -204,6 +204,8 @@ export default function Spinner({
               ? serverInfo.caseTimings.FAST_GOLDEN_SPIN
               : serverInfo.caseTimings.GOLDEN_SPIN;
 
+            spinTimeRef.current -= 950;
+
             setGeneratedItems(items);
             setIsGoldenSpinRound(false);
           }, serverInfo.caseTimings.GOLDEN_ANIMATION + 500); // <== add 450ms here
