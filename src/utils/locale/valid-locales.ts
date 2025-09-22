@@ -1,4 +1,4 @@
-const validLocales = ["en-US", "pt-PT"] as const;
+const validLocales = ["en-US", "pt"] as const;
 
 type ValidLocale = (typeof validLocales)[number];
 
@@ -23,8 +23,8 @@ const languageConfigs: Record<ValidLocale, LanguageConfig> = {
     flag: "US",
     dir: "ltr",
   },
-  "pt-PT": {
-    code: "pt-PT",
+  pt: {
+    code: "pt",
     name: "Portuguese",
     nativeName: "Português",
     flag: "BR",

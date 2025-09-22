@@ -22,9 +22,7 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
       className="flex cursor-pointer flex-row items-center justify-center transition-all duration-200 ease-in-out hover:scale-[1.02] active:scale-[0.98]"
     >
       <Image
-        src={
-          locale === "pt-PT" ? "/shared/brazil-logo.webp" : "/shared/logo.svg"
-        }
+        src={locale === "pt" ? "/shared/brazil-logo.webp" : "/shared/logo.svg"}
         alt="CSGOLD"
         width={footer ? 220 : 166}
         height={footer ? 60 : 45}

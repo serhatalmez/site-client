@@ -8,6 +8,7 @@ import { getToken } from "@/features/matchbetting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getServerLocale } from "@/utils/locale";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
@@ -15,6 +16,7 @@ export default function MatchBettingCatchAll() {
   const shadowContainerRef = useRef(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
+  const { isMobile, isTablet } = useDeviceSize();
 
   const init = async () => {
     if (isInitializedRef.current) return;
@@ -23,6 +25,9 @@ export default function MatchBettingCatchAll() {
     const data = res?.data;
     const mountNode = mountRef.current;
     if (!data || !mountNode || !(window as Window).BTRenderer) return;
+
+
+    const betSlipOffsetBottom = isMobile ? (document.getElementById('mobile-navbar')?.offsetHeight || 64) : 0;
 
     let initialBetSlipOffsetRight = 0;
     try {
@@ -42,10 +47,11 @@ export default function MatchBettingCatchAll() {
       themeName: "csgold2",
       lang: await getServerLocale(),
       target: mountNode,
-      betSlipOffsetTop: 0,
+      betSlipOffsetTop: 60,
       betSlipOffsetRight: initialBetSlipOffsetRight,
+      betSlipOffsetBottom,
       betslipZIndex: 20,
-      stickyTop: 0,
+      stickyTop: 60,
       onLogin: () => {
         loginModal.openModal();
       },
@@ -85,7 +91,7 @@ export default function MatchBettingCatchAll() {
   }, []);
 
   return (
-    <div className=" main-padding -mt-64 w-full">
+    <div className={`${isMobile ? '' : 'main-padding'} -mt-64 w-full`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

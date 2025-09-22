@@ -15,7 +15,7 @@ const linguiConfig: LinguiConfig = {
   formatOptions: {
     lineNumbers: false,
   },
-  locales: ["en-US", "pt-PT"],
+  locales: ["en-US", "pt"],
   orderBy: "messageId",
   rootDir: ".",
   runtimeConfigModule: ["@lingui/core", "i18n"],

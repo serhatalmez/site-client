@@ -62,8 +62,9 @@ const Rewards = () => {
   const { data: userInfo, isLoading } = useQuery({
     queryKey: ["userInfo"],
     queryFn: fetchInfoUser,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
   });
+
 
   useEffect(() => {
     if (userInfo?.success && userInfo.data) {
@@ -86,6 +87,20 @@ const Rewards = () => {
       }
     }
   }, [userInfo, me]);
+
+  useEffect(() => {
+    const handleWindowBlur = () => {
+      if (inspectRewardCaseModal.isOpen) {
+        inspectRewardCaseModal.closeModal();
+      }
+    };
+
+    window.addEventListener('blur', handleWindowBlur);
+    
+    return () => {
+      window.removeEventListener('blur', handleWindowBlur);
+    };
+  }, [inspectRewardCaseModal]);
 
   const getRankKeysMap = useCallback(() => {
     if (rankCases.length > 0) {
@@ -149,10 +164,12 @@ const Rewards = () => {
       return;
     }
 
-    const response = await fetchRankcaseForUser(caseId);
 
     inspectRewardCaseModal.openModal({
-      response,
+      response: {
+        success: true,
+        data: rankCase,
+      },
       rank: rankToUse,
       keys: rankCase.keysAmount || 0,
       initialTimer: rankCase.timer,
@@ -170,10 +187,12 @@ const Rewards = () => {
     if (!caseId) {
       return;
     }
-    const response = await fetchRankcaseForUser(caseId);
 
     inspectRewardCaseModal.openModal({
-      response,
+      response: {
+        success: true,
+        data: rankCase,
+      },
       rank: rankToUse,
       keys: rankCase.keysAmount || 0,
       initialTimer: rankCase.timer,

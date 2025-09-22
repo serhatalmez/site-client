@@ -32,7 +32,7 @@ class I18nManager {
     if (!this.isInitialized) {
       i18n.load({
         "en-US": enMessages.messages || enMessages,
-        "pt-PT": ptMessages.messages || ptMessages,
+        pt: ptMessages.messages || ptMessages,
       });
       this.isInitialized = true;
     }
