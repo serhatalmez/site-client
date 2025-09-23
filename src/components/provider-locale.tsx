@@ -31,7 +31,7 @@ class I18nManager {
   initialize(locale: ValidLocale) {
     if (!this.isInitialized) {
       i18n.load({
-        "en-US": enMessages.messages || enMessages,
+        en: enMessages.messages || enMessages,
         pt: ptMessages.messages || ptMessages,
       });
       this.isInitialized = true;
