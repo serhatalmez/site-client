@@ -62,7 +62,7 @@ const GIFCARD_PROVIDERS = [
                 button_context: ButtonContexts.MODAL,
                 mode: variant.name,
               });
-              window.open(variant.link, "_blank");
+              window.open(variant.link, "_blank", "noreferrer");
             }}
           />
         ))}

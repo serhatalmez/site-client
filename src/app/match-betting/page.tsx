@@ -4,11 +4,11 @@ import Script from "next/script";
 import { useEffect, useRef } from "react";
 import root from "react-shadow";
 
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { getToken } from "@/features/matchbetting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getServerLocale } from "@/utils/locale";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
@@ -26,8 +26,9 @@ export default function MatchBettingCatchAll() {
     const mountNode = mountRef.current;
     if (!data || !mountNode || !(window as Window).BTRenderer) return;
 
-
-    const betSlipOffsetBottom = isMobile ? (document.getElementById('mobile-navbar')?.offsetHeight || 64) : 0;
+    const betSlipOffsetBottom = isMobile
+      ? document.getElementById("mobile-navbar")?.offsetHeight || 64
+      : 0;
 
     let initialBetSlipOffsetRight = 0;
     try {
@@ -91,7 +92,7 @@ export default function MatchBettingCatchAll() {
   }, []);
 
   return (
-    <div className={`${isMobile ? '' : 'main-padding'} -mt-64 w-full`}>
+    <div className={`${isMobile ? "" : "main-padding"} -mt-64 w-full`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

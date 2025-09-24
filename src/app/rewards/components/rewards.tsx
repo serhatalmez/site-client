@@ -22,7 +22,7 @@ import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import { cn } from "@/lib/utils";
 
-import { fetchInfoUser, fetchRankcaseForUser } from "../api/rewards-api";
+import { fetchInfoUser } from "../api/rewards-api";
 import CaseDisplay from "./case-display";
 import CreatorProgramBanner from "./footer";
 import RankCases from "./rank-cases";
@@ -65,7 +65,6 @@ const Rewards = () => {
     refetchOnWindowFocus: true,
   });
 
-
   useEffect(() => {
     if (userInfo?.success && userInfo.data) {
       setRankCases(userInfo.data.rankCases);
@@ -95,10 +94,10 @@ const Rewards = () => {
       }
     };
 
-    window.addEventListener('blur', handleWindowBlur);
-    
+    window.addEventListener("blur", handleWindowBlur);
+
     return () => {
-      window.removeEventListener('blur', handleWindowBlur);
+      window.removeEventListener("blur", handleWindowBlur);
     };
   }, [inspectRewardCaseModal]);
 
@@ -163,7 +162,6 @@ const Rewards = () => {
     if (!caseId) {
       return;
     }
-
 
     inspectRewardCaseModal.openModal({
       response: {

@@ -59,10 +59,10 @@ const RewardsDropDown = ({
       }
     };
 
-    window.addEventListener('blur', handleWindowBlur);
-    
+    window.addEventListener("blur", handleWindowBlur);
+
     return () => {
-      window.removeEventListener('blur', handleWindowBlur);
+      window.removeEventListener("blur", handleWindowBlur);
     };
   }, [inspectRewardCaseModal]);
 
