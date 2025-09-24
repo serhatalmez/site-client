@@ -1,8 +1,8 @@
-const validLocales = ["en-US", "pt"] as const;
+const validLocales = ["en", "pt"] as const;
 
 type ValidLocale = (typeof validLocales)[number];
 
-const defaultLocale: ValidLocale = "en-US";
+const defaultLocale: ValidLocale = "en";
 
 const LOCALE_COOKIE_NAME = "csgold-locale";
 const LOCALE_QUERY_PARAM = "lang";
@@ -16,8 +16,8 @@ interface LanguageConfig {
 }
 
 const languageConfigs: Record<ValidLocale, LanguageConfig> = {
-  "en-US": {
-    code: "en-US",
+  en: {
+    code: "en",
     name: "English",
     nativeName: "English",
     flag: "US",
