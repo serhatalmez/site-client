@@ -344,6 +344,8 @@ module.exports = {
         },
       },
       gridTemplateColumns: {
+        leaderboard:
+          "minmax(48px, 0fr) minmax(120px, 4fr) minmax(140px, 1fr) minmax(120px, 1fr)",
         drops: "repeat(auto-fill, minmax(calc(9rem), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",

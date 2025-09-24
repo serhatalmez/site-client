@@ -23,7 +23,7 @@ import Sparkle from "@/icons/sparkle.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
-import { CreatorLeaderboard } from "./creator-leaderboard";
+import { CreatorLeaderboard } from "./landing-leaderboard";
 import GameCard from "./gamecard";
 import WelcomeBanner from "./welcome-banner";
 import WelcomeBannerAlternative from "./welcome-banner-alternative";

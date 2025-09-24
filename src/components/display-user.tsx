@@ -16,6 +16,7 @@ type IShortUser = {
   };
   isAnon?: boolean;
   role?: string;
+  placeholder?: boolean;
 };
 
 const DisplayUser = ({
@@ -85,7 +86,7 @@ const DisplayUser = ({
             onClick={onClick}
           />
         )}
-        {!noLevel && user.currentLevel && !user.isAnon && (
+        {!noLevel && user.currentLevel && !user.isAnon && !user.placeholder && (
           <LevelArea
             level={user.currentLevel.Level}
             rank={user.currentLevel.Tier}
@@ -115,7 +116,7 @@ const DisplayUser = ({
             <span
               className={twMerge(
                 "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold tracking-normal",
-                "max-w-[120px] max-md:max-w-[50px]",
+                "max-w-[120px]",
                 onClick && !user.isAnon && "cursor-pointer",
                 usernameClassName,
               )}

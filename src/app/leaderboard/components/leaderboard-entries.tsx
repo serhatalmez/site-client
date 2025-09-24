@@ -1,0 +1,124 @@
+"use client";
+
+import React from "react";
+
+import DisplayUser from "@/components/display-user";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import { formatNumberToReadable } from "@/utils/format-number-to-readable";
+
+import PointDisplayer from "./point-displayer";
+
+const LeaderboardEntryComponent = ({
+  entry,
+}: {
+  entry: LeaderboardEntryForTable;
+}) => {
+  const { isMobile } = useDeviceSize();
+
+  const userProfileModal = useModal(EModalType.OTHER_PROFILE);
+
+  if (isMobile) {
+    return (
+      <div className="z-10 flex flex-col overflow-hidden rounded-lg bg-dark-2  transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
+        <div className="flex size-full items-center justify-between p-3">
+          <DisplayUser
+            user={entry.user}
+            avatarSize={32}
+            usernameClassName="font-medium text-base text-light-1"
+            onClick={() => {
+              if (!entry.user.isAnon && !entry.user.placeholder) {
+                userProfileModal.openModal({ userId: entry.user.id });
+              }
+            }}
+            className="gap-3"
+            nameRankClassName="gap-3"
+          />
+          <div className="font-semibold text-light-1">{entry.rank}</div>
+        </div>
+        <div className="flex size-full items-center justify-between bg-dark-1 p-3">
+          <PointDisplayer
+            points={entry.totalPoints ?? 0}
+            wagered={entry.totalWager ?? 0}
+          />
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-light-1">
+            <>
+              <span className="font-medium text-light-3">Prize:</span>
+              <Coin className="size-3.5" />
+              <span>{formatNumberToReadable(entry.totalWager ?? 0)}</span>
+            </>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard gap-x-6 rounded-lg bg-dark-2 p-3 px-6 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
+      <div className="justify-center font-semibold text-light-1">
+        {entry.rank}
+      </div>
+      <div>
+        <DisplayUser
+          user={entry.user}
+          levelSize="sm"
+          avatarSize={24}
+          usernameClassName="font-medium text-light-1"
+          onClick={() => {
+            if (!entry.user.isAnon && !entry.user.placeholder) {
+              userProfileModal.openModal({ userId: entry.user.id });
+            }
+          }}
+          className="gap-3"
+          nameRankClassName="gap-3"
+        />
+      </div>
+      <div>
+        <PointDisplayer
+          points={entry.totalPoints ?? 0}
+          wagered={entry.totalWager ?? 0}
+        />
+      </div>
+      <div className="flex items-center justify-end gap-1.5 text-sm font-semibold text-light-1">
+        <>
+          <Coin className="size-3.5" />
+          <span>{formatNumberToReadable(entry.totalWager ?? 0)}</span>
+        </>
+      </div>
+    </div>
+  );
+};
+
+const LeaderboardEntriesTable = ({
+  entries,
+  isRaffle,
+}: {
+  entries: LeaderboardEntryForTable[];
+  isRaffle: boolean;
+}) => {
+  return (
+    <>
+      <div className="z-10 flex w-full flex-col gap-1.5">
+        <div className="auto-cols-[1fr] grid-cols-leaderboard flex-row-reverse justify-between gap-x-6 rounded-lg px-3 py-2 text-left text-sm font-semibold text-light-3 max-md:flex md:grid md:px-6">
+          <div className="flex items-center justify-center">
+            {/* <Trophy className="size-3" /> */}#
+          </div>
+
+          <div>User</div>
+          <div className="max-md:hidden">Points</div>
+          <div className="text-right max-md:hidden">Prize</div>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          {entries.map((entry) => (
+            <LeaderboardEntryComponent key={entry.user.id} entry={entry} />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export { LeaderboardEntriesTable };

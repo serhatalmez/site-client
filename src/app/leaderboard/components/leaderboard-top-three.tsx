@@ -3,51 +3,30 @@ import { Trans as TransMacro } from "@lingui/react/macro";
 import Image from "next/image";
 
 import DisplayUser from "@/components/display-user";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
-import type { LeaderboardEntry } from "@/features/leaderboard/types";
+import type {
+  LeaderboardEntry,
+  LeaderboardEntryForTable,
+} from "@/features/leaderboard/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import PointsIcon from "@/icons/points.svg";
 import { cn } from "@/lib/utils";
+import { formatNumberToReadable } from "@/utils/format-number-to-readable";
 
-const TopThreeNormal = () => {
-  const { leaderboard, loading, prizeDistribution } = useLeaderboardStore();
+import PointDisplayer from "./point-displayer";
+
+const TopThreeNormal = ({
+  entries,
+}: {
+  entries: LeaderboardEntryForTable[];
+}) => {
   const { isMobile } = useDeviceSize();
-
-  const entries: LeaderboardEntry[] = (
-    leaderboard && leaderboard.entries.length > 0
-      ? [...leaderboard.entries].splice(0, 3)
-      : []
-  ) as LeaderboardEntry[];
 
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
-  const placeholders: LeaderboardEntry[] = new Array(3 - entries.length)
-    .fill(null)
-    .map(() => ({
-      avatar: "/assets/img/avatars/anonymous.jpg",
-      currentLevel: {
-        Level: 0,
-        Tier: "Gladiator",
-        XP: 0,
-      },
-      username: "User",
-      isAnon: false,
-      totalWager: 0,
-      totalPoints: 0,
-      userId: Math.random().toString(),
-      xp: 0,
-    }));
-
-  const filledEntries = [...entries, ...placeholders];
   const displayOrder = [1, 0, 2];
 
   const returnImageWidthAndHeight = (orderIndex: number) => {
@@ -89,24 +68,15 @@ const TopThreeNormal = () => {
     }
   };
 
-  const getPrize = (index: number) => {
-    if (leaderboard && prizeDistribution && prizeDistribution.length > index) {
-      return prizeDistribution[index];
-    }
-
-    return 0; // Default prize if not found
-  };
-
   return (
     <div className="absolute flex w-full justify-center gap-12">
       {displayOrder.map((orderIndex) => {
-        const entry = filledEntries[orderIndex];
+        const entry = entries[orderIndex];
         const position = orderIndex + 1;
-        const totalWager = entry.totalWager ? entry.totalWager : 0;
-        const totalPoints = entry.totalPoints ? entry.totalPoints : 0;
+
         return (
           <div
-            key={entry.userId}
+            key={entry.user.id}
             className={cn(
               "relative flex flex-col lg:px-12 items-center justify-center",
               orderIndex === 0 && "-mt-8",
@@ -129,12 +99,12 @@ const TopThreeNormal = () => {
                 )}
               >
                 <DisplayUser
-                  user={entry}
+                  user={entry.user}
                   avatarSize={isMobile ? 18 : 32}
                   onClick={() => {
-                    if (!entry.isAnon) {
+                    if (!entry.user.isAnon) {
                       userProfileModal.openModal({
-                        userId: entry.userId,
+                        userId: entry.user.id,
                       });
                     }
                   }}
@@ -147,58 +117,26 @@ const TopThreeNormal = () => {
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
                   <Coin />
                   <div className="font-bold text-yellow-2 max-md:text-xs">
-                    {getPrize(orderIndex)}
+                    {entry.prize}
                   </div>
                 </div>
-                <TooltipProvider delayDuration={0}>
-                  <Tooltip>
-                    <TooltipTrigger>
-                      <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
-                        <PointsIcon className="text-green-1" />
-                        <div className="flex items-center gap-1 max-md:text-xs">
-                          <div className="font-semibold text-green-1 max-md:text-xs">
-                            {totalPoints >= 1_000_000
-                              ? (totalPoints / 1_000_000).toFixed(1) + "M"
-                              : totalPoints >= 1_000
-                                ? (totalPoints / 1_000).toFixed(1) + "K"
-                                : totalPoints}
-                          </div>
-                          <span className="font-semibold text-green-1">
-                            <Trans id="top.three_points" />
-                          </span>
+                <PointDisplayer
+                  points={entry.totalPoints}
+                  wagered={entry.totalWager}
+                  trigger={
+                    <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2">
+                      <PointsIcon className="text-green-1" />
+                      <div className="flex items-center gap-1 max-md:text-xs">
+                        <div className="font-semibold text-green-1 max-md:text-xs">
+                          {formatNumberToReadable(entry.totalPoints)}
                         </div>
+                        <span className="font-semibold text-green-1">
+                          <Trans id="top.three_points" />
+                        </span>
                       </div>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <div className="flex flex-col gap-2 py-1">
-                        <div className="flex items-center gap-2">
-                          <PointsIcon className="size-4 text-light-3" />
-                          <div className="flex items-center justify-end gap-1">
-                            <span className="text-sm font-medium uppercase leading-tight text-light-3">
-                              {totalPoints >= 1_000_000
-                                ? (totalPoints / 1_000_000).toFixed(1) + "M"
-                                : totalPoints >= 1_000
-                                  ? (totalPoints / 1_000).toFixed(1) + "K"
-                                  : totalPoints}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Coin className="size-4" />
-                          <div className="flex items-center justify-end gap-1">
-                            <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
-                              {totalWager >= 1_000_000
-                                ? (totalWager / 1_000_000).toFixed(1) + "M"
-                                : totalWager >= 1_000
-                                  ? (totalWager / 1_000).toFixed(1) + "K"
-                                  : totalWager}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
+                    </div>
+                  }
+                />
               </div>
             </div>
           </div>
@@ -439,10 +377,19 @@ const TopThreeMobile = () => {
   );
 };
 
-const TopThreeWrapper = () => {
+const TopThreeWrapper = ({
+  entries,
+}: {
+  entries: LeaderboardEntryForTable[];
+}) => {
   const { isMobile } = useDeviceSize();
 
-  return isMobile ? <TopThreeMobile /> : <TopThreeNormal />;
+  return isMobile ? (
+    // <TopThreeMobile entries={entries} />
+    <></>
+  ) : (
+    <TopThreeNormal entries={entries} />
+  );
 };
 
 export { TopThreeWrapper };

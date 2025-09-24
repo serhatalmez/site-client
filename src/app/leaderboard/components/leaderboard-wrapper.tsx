@@ -1,6 +1,5 @@
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -8,7 +7,6 @@ import { useShallow } from "zustand/react/shallow";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {
   getCreatorLeaderboard,
@@ -50,8 +48,6 @@ const LeaderboardWrapper = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [creatorName, setCreatorName] = useState("");
   const [haveUsedCode, setHaveUsedCode] = useState(false);
-
-  const { isMobile } = useDeviceSize();
 
   const searchParams = useSearchParams();
 
@@ -95,30 +91,15 @@ const LeaderboardWrapper = () => {
           `fixed top-0 z-[-1] h-96 w-full overflow-hidden max-md:hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]`,
         )}
       />
-      <Image
-        src={
-          activeTab === 1
-            ? !isMobile
-              ? "https://cdn.csgold.bet/assets/v2/lb/rf_header_image.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/rf_header_image_mobile.webp"
-            : !isMobile
-              ? "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_v2.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_mobile.webp"
-        }
-        alt={activeTab === 0 ? "Leaderboard Header" : "Raffle Header"}
-        fill
-        className={
-          "absolute !-top-40 right-0 !h-[71vh] w-full max-md:!-top-32 max-md:!h-[82vh] lg:max-w-[80vw]"
-        }
-      />
+
       <div className="main-padding relative flex w-full flex-col items-center gap-12 max-md:gap-4">
         <div className="flex w-full items-center justify-between max-md:flex-col">
           <Tabs
             onTabChange={(index) => setActiveTab(index)}
             currentIndex={activeTab}
-            buttonClassName="px-6 py-3 h-full"
+            buttonClassName="h-full"
             containerClassName="h-full"
-            tabsClassName="h-full max-md:flex-nowrap max-md:h-12"
+            tabsClassName="h-full max-md:flex-nowrap"
             showContent={false}
             tabs={[
               {
@@ -149,20 +130,30 @@ const LeaderboardWrapper = () => {
                   : t`My Leaderboard`}
           </div>
           <Button
-            onClick={() =>
-              activeTab === 1
-                ? rulesModal.openModal({ type: "RAFFLE" })
-                : activeTab === 0
-                  ? rulesModal.openModal({ type: "LEADERBOARD" })
-                  : activeTab === 2
-                    ? rulesModal.openModal({ type: "LEADERBOARD" })
-                    : undefined
-            }
+            onClick={() => {
+              let type: string;
+
+              switch (activeTab) {
+                case 0:
+                  type = "LEADERBOARD";
+                  break;
+                case 1:
+                  type = "RAFFLE";
+                  break;
+                case 2:
+                  type = "LEADERBOARD";
+                  break;
+                default:
+                  type = "LEADERBOARD";
+              }
+
+              rulesModal.openModal({ type });
+            }}
             disabled={false}
             variant={"ghost"}
             size={"icon"}
           >
-            <Info className="size-4 text-light-3" />
+            <Info className="size-4" />
           </Button>
         </div>
 

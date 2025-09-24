@@ -1,14 +1,50 @@
 "use client";
-import { Trans } from "@lingui/react/macro";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-import Clock from "@/icons/clock.svg";
-import Trophy from "@/icons/trophy.svg";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
+import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 
-import { OtherEntries } from "../other-entries";
+import { LeaderboardEntriesTable } from "../leaderboard-entries";
 import PastRaffle from "./past-raffle";
 
 export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
+  const { leaderboard, prizeDistribution } = useLeaderboardStore();
+
+  const getPrize = (index: number) =>
+    leaderboard && prizeDistribution ? prizeDistribution[index] : 0;
+
+  let entries = leaderboard?.entries.map((entry, index) => ({
+    ...entry,
+    rank: index + 1,
+    prize: getPrize(index),
+  })) as LeaderboardEntryForTable[];
+
+  const placeholders = new Array(Math.max(20 - (entries?.length || 0), 0))
+    .fill(null)
+    .map((_, i) => ({
+      isAnon: true,
+      totalWager: 0,
+      totalPoints: 0,
+      tickets: 0,
+      rank: i + (entries?.length || 0) + 1,
+      prize: getPrize(i + (entries?.length || 0)),
+      user: {
+        placeholder: true,
+        id: Math.random().toString(),
+        username: "User",
+        avatar: "/assets/img/avatars/anonymous.jpg",
+        currentLevel: {
+          Level: 0,
+          Tier: "Gladiator",
+          XP: 0,
+        },
+        isAnon: false,
+        xp: 0,
+      },
+    })) as LeaderboardEntryForTable[];
+
+  entries = [...(entries || []), ...placeholders];
+
   const getDaysSinceStart = () => {
     const now = new Date();
     const end = new Date(endDate);
@@ -24,7 +60,7 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const frameRef = useRef(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const [timeRemaining, setTimeRemaining] = useState<string>("");
+
   useEffect(() => {
     intervalRef.current = setInterval(() => {
       if (frameRef.current < maxFrame) {
@@ -44,28 +80,6 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
     };
   }, [maxFrame]);
 
-  const getTimeRemaining = () => {
-    const now = new Date();
-    const end = new Date(endDate);
-    const total = end.getTime() - now.getTime();
-    const seconds = Math.floor((total / 1000) % 60);
-    const minutes = Math.floor((total / 1000 / 60) % 60);
-    const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
-    const days = Math.floor(total / (1000 * 60 * 60 * 24));
-    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
-  };
-
-  useEffect(() => {
-    const updateTimeRemaining = () => {
-      setTimeRemaining(getTimeRemaining());
-    };
-
-    updateTimeRemaining();
-    const timer = setInterval(updateTimeRemaining, 1000);
-
-    return () => clearInterval(timer);
-  }, [endDate]);
-
   return (
     <div className="flex size-full flex-col items-center justify-center gap-12 text-white">
       <div className="relative mb-12 flex size-[400px] items-center justify-center max-md:mb-8 max-md:size-[250px]">
@@ -82,19 +96,7 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
       </div>
 
       <div className="relative flex size-full flex-col items-center justify-center gap-2.5">
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Trophy className="size-4 text-light-2" />
-            <span className="font-semibold text-light-2">
-              <Trans id="raffle.placement">Placement</Trans>
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Clock className="size-4 text-yellow-2" />
-            <span className="font-medium text-yellow-2">{timeRemaining}</span>
-          </div>
-        </div>
-        <OtherEntries isRaffle={true} />
+        <LeaderboardEntriesTable isRaffle={true} entries={entries} />
       </div>
       <PastRaffle />
     </div>
