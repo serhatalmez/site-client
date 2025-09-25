@@ -18,8 +18,33 @@ interface IUser {
   id: string;
   avatar: string;
   username: string;
-  role: EUserRoles;
+  email: string | null;
+  emailVerified: boolean;
+  hasPassword: boolean;
+  steamId: string | null;
+  discordId: string | null;
+  twitterId: string | null;
+  googleId: string | null;
+  tradeUrl: string | null;
+  isAnon: boolean;
+  isPrivate: boolean;
+  twoFactorEnabled: boolean;
+  role: "USER" | "MODERATOR" | "ADMINISTRATOR" | "OWNER" | "YOUTUBER";
+  totalDeposit: number;
+  totalWager: number;
   xp: number;
+  language:
+    | "EN"
+    | "ZH"
+    | "HI"
+    | "ES"
+    | "AR"
+    | "BN"
+    | "PT"
+    | "RU"
+    | "UR"
+    | "ID"
+    | "FIL";
   wallet: {
     id: string;
     balance: number;
@@ -35,26 +60,17 @@ interface IUser {
     expiresAt?: string;
     description: string;
   };
-  steamId: string;
-  tradeUrl: string;
   currentLevel: LevelInfo;
   nextLevel: LevelInfo;
   nextTier: LevelInfo;
   levelProgress: number;
-  isAnon: boolean;
-  isPrivate: boolean;
-  twoFactorEnabled: boolean;
-  ask2FA?: boolean;
-  discordId: string | null;
-  twitterId: string | null;
-  totalDeposit: number;
-  totalWager: number;
-  lastUsernameChange: string | null;
+  primaryAuthMethod: "CSGOLD" | "STEAM" | "GOOGLE";
 }
 
 interface IRedeemCodeForm {
   code: string;
 }
+
 interface IProfileUser {
   avatar: string;
   username: string;
@@ -74,10 +90,6 @@ interface IProfileUser {
   };
   totalWager?: number;
   createdAt: string;
-}
-interface IEnableTwoFactor {
-  qrCode: string;
-  secret: string;
 }
 
 type IMinUser = Pick<
@@ -109,7 +121,6 @@ interface IKYCInfo {
 export { EUserRoles };
 
 export type {
-  IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
   IProfileUser,

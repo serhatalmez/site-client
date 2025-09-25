@@ -6,19 +6,21 @@ import React, { useState } from "react";
 import { FaGoogle, FaSteam } from "react-icons/fa";
 
 import { Modal } from "@/components/modal";
+import { csgoldLogin, csgoldRegister } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
-import { csgoldLogin, csgoldRegister } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import { Switch } from "../ui/switch";
 
 type SSOInputs = {
   email: string;
   password: string;
   username?: string;
   passwordR?: string;
+  isSubscribed?: boolean;
 };
 
 const SSOModal: React.FC = () => {
@@ -30,6 +32,7 @@ const SSOModal: React.FC = () => {
     password: "",
     username: "",
     passwordR: "",
+    isSubscribed: true,
   });
 
   const navigateTo = (url: string, newTab = true) => {
@@ -47,6 +50,7 @@ const SSOModal: React.FC = () => {
       password: "",
       username: "",
       passwordR: "",
+      isSubscribed: true,
     });
   };
 
@@ -90,7 +94,7 @@ const SSOModal: React.FC = () => {
                     inputs.username!,
                     inputs.password!,
                     inputs.email!,
-                    false,
+                    inputs.isSubscribed!,
                   )
                 ).success;
               }
@@ -164,8 +168,11 @@ const Register = ({
   setInputs: React.Dispatch<React.SetStateAction<SSOInputs>>;
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setInputs((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setInputs((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? (checked ? "true" : "false") : value,
+    }));
   };
 
   return (
@@ -206,6 +213,19 @@ const Register = ({
           />
         </div>
       ))}
+      <div className="flex w-full items-center justify-between">
+        <Label>Do you want to receive our newsletter?</Label>
+        <Switch
+          checked={inputs.isSubscribed}
+          onCheckedChange={(checked) =>
+            setInputs((prev) => ({
+              ...prev,
+              isSubscribed: checked,
+            }))
+          }
+          size={"sm"}
+        />
+      </div>
     </>
   );
 };

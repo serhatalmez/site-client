@@ -6,8 +6,8 @@ import { twMerge } from "tailwind-merge";
 import { Button } from "@/components/ui/button";
 import type { OverviewItemProps } from "@/features/profile/types";
 import DiscordIcon from "@/icons/discord.svg";
+import GoogleIcon from "@/icons/google.svg";
 import SteamIcon from "@/icons/steam.svg";
-import TwitterIcon from "@/icons/twitter.svg";
 
 const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
   const accounts = [
@@ -16,28 +16,28 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       icon: DiscordIcon,
       color: "#2B253B",
       secondaryColor: "#9C7BFF",
-      buttonTextColor: "#000000",
+      buttonTextColor: "#13141B",
       connected: Boolean(me.discordId),
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=DISCORD`,
     },
     {
-      type: "Twitter",
-      icon: TwitterIcon,
-      color: "#252B3B",
-      secondaryColor: "#47A6FF",
+      type: "Google",
+      icon: GoogleIcon,
+      color: "#3b2525",
+      secondaryColor: "#ff7b7b",
       buttonTextColor: "#000000",
-      connected: Boolean(me.twitterId),
-      isActive: false,
-      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=TWITTER`,
+      connected: Boolean(me.googleId),
+      isActive: true,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=GOOGLE`,
     },
     {
       type: "Steam",
       icon: SteamIcon,
       color: "#13141B",
       secondaryColor: "#202430",
-      buttonTextColor: "#FFFFFF",
-      connected: true,
+      buttonTextColor: "#5A6071",
+      connected: Boolean(me.steamId),
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
     },
@@ -60,11 +60,9 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
                 background: account.color,
               }}
             >
-              <div className="flex items-center gap-3">
-                <account.icon className="size-4 text-light-2" />
-                <span className="text-sm font-semibold text-light-2">
-                  {account.type}
-                </span>
+              <div className="flex items-center gap-3 text-light-2">
+                <account.icon className="size-4" />
+                <span className="text-sm font-semibold">{account.type}</span>
               </div>
               <Button
                 variant="secondary"
