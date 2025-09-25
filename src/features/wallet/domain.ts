@@ -94,6 +94,11 @@ const redeemVersoliteGiftcard = async (code: string) => {
   ).data;
 };
 
+const getSwappedWidgetUrl = async () => {
+  return (await api.get<APIResponse<{ url: string }>>(`/swapped/widget-url`))
+    .data;
+};
+
 const makeNicheclearDeposit = async ({
   paymentMethod,
   region,
@@ -194,6 +199,7 @@ export {
   getGameTransactions,
   getMethods,
   getRequiredWager,
+  getSwappedWidgetUrl,
   makeCryptoWithdraw,
   makeNicheclearDeposit,
   redeemPromoCode,
