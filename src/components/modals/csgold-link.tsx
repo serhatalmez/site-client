@@ -76,7 +76,7 @@ const CSGoldLink = () => {
             className="w-full"
             onClick={async () => {
               const success = await csgoldLink(
-                isLinkingWithEmail ? email : (me?.email ?? ""),
+                !isLinkingWithEmail ? email : (me?.email ?? ""),
                 newPassword,
               );
 
