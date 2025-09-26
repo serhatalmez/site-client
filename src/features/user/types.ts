@@ -65,6 +65,7 @@ interface IUser {
   nextTier: LevelInfo;
   levelProgress: number;
   primaryAuthMethod: "CSGOLD" | "STEAM" | "GOOGLE";
+  lastUsernameChange: string | null;
 }
 
 interface IRedeemCodeForm {

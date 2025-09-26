@@ -70,14 +70,36 @@ interface SetSettingsPayloadInterface {
   tradeUrl?: string;
   isAnon?: boolean;
   isPrivate?: boolean;
-  language?: string;
+  language?:
+    | "EN"
+    | "ZH"
+    | "HI"
+    | "ES"
+    | "AR"
+    | "BN"
+    | "PT"
+    | "RU"
+    | "UR"
+    | "ID"
+    | "FIL";
 }
 
 interface SetSettingsResponseInterface {
   tradeUrl: string;
   isAnon: boolean;
   isPrivate: boolean;
-  language: string;
+  language:
+    | "EN"
+    | "ZH"
+    | "HI"
+    | "ES"
+    | "AR"
+    | "BN"
+    | "PT"
+    | "RU"
+    | "UR"
+    | "ID"
+    | "FIL";
 }
 
 interface OverviewItemProps {

@@ -24,6 +24,8 @@ import { isBrowser } from "@/utils/is-browser";
 
 import { Cashier } from "./cashier";
 import ChangeUsernameReminderModal from "./change-username-reminder-modal";
+import { CSGoldLink } from "./csgold-link";
+import { PasswordReset } from "./password-reset";
 import { PastRaffleWinnersModal } from "./past-raffle-winners";
 import RedeemCodeModal from "./redeem-code";
 import RulesCardModal from "./rules-card-modal";
@@ -34,6 +36,7 @@ import { VerifyTwoFactor } from "./verify-two-factor";
 const modalPriority = [
   EModalType.CHANGE_USERNAME_REMINDER,
   EModalType.TIP_USER,
+  EModalType.PASSWORD_RESET,
 ];
 
 export default function ModalsWrapper() {
@@ -51,19 +54,23 @@ export default function ModalsWrapper() {
 
   const changeUsernameModal = useModal(EModalType.CHANGE_USERNAME_REMINDER);
   const tipUserModal = useModal(EModalType.TIP_USER);
+  const passwordResetModal = useModal(EModalType.PASSWORD_RESET);
 
   const modalOpenFns = useMemo(
     () => ({
       [EModalType.CHANGE_USERNAME_REMINDER]: changeUsernameModal.openModal,
       [EModalType.TIP_USER]: tipUserModal.openModal,
+      [EModalType.PASSWORD_RESET]: passwordResetModal.openModal,
     }),
-    [changeUsernameModal, tipUserModal],
+    [changeUsernameModal, tipUserModal, passwordResetModal],
   );
 
   useEffect(() => {
     if (opened || !me || !isBrowser()) return;
 
     const tipParam = searchParams.get("tip");
+
+    const signatureParam = searchParams.get("signature");
 
     for (let i = 0; i < modalPriority.length; i++) {
       const type = modalPriority[i];
@@ -87,6 +94,13 @@ export default function ModalsWrapper() {
           shouldOpen = me.lastUsernameChange === null && item !== "false";
           break;
         }
+        case EModalType.PASSWORD_RESET: {
+          if (signatureParam) {
+            shouldOpen = true;
+            data = { signature: signatureParam };
+          }
+          break;
+        }
       }
 
       if (shouldOpen && type in modalOpenFns) {
@@ -98,6 +112,7 @@ export default function ModalsWrapper() {
           // remove param without reload
           const newParams = new URLSearchParams(searchParams.toString());
           newParams.delete("tip");
+          newParams.delete("signature");
           const newUrl =
             window.location.pathname +
             (newParams.toString() ? `?${newParams.toString()}` : "");
@@ -138,6 +153,8 @@ export default function ModalsWrapper() {
       <Event />
       <InspectRewardCard />
       <RedeemCodeModal />
+      <PasswordReset />
+      <CSGoldLink />
     </>,
     document.body,
   );

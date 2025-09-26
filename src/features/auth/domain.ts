@@ -28,6 +28,15 @@ const csgoldLogin = async (email: string, password: string) => {
   ).data;
 };
 
+const csgoldLink = async (email: string, password: string) => {
+  return (
+    await api.post<APIResponse<null>>("auth/csgold/link", {
+      email,
+      password,
+    })
+  ).data;
+};
+
 const logout = async () => {
   return (await api.post<APIResponse<null>>("auth/logout")).data;
 };
@@ -91,6 +100,7 @@ export {
   changePassword,
   changePasswordBySignature,
   checkEmail,
+  csgoldLink,
   csgoldLogin,
   csgoldRegister,
   enableTwoFactor,

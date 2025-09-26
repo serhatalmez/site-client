@@ -4,12 +4,17 @@ import { Trans } from "@lingui/react/macro";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
+import { EModalType } from "@/features/modal/types";
 import type { OverviewItemProps } from "@/features/profile/types";
+import { useModal } from "@/hooks/useModal";
 import DiscordIcon from "@/icons/discord.svg";
 import GoogleIcon from "@/icons/google.svg";
+import CSGoldIcon from "@/icons/logo-simple.svg";
 import SteamIcon from "@/icons/steam.svg";
 
 const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
+  const csgoldLinkModal = useModal(EModalType.CSGOLD_LINK);
+
   const accounts = [
     {
       type: "Discord",
@@ -40,6 +45,16 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       connected: Boolean(me.steamId),
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
+    },
+    {
+      type: "CSGold",
+      icon: CSGoldIcon,
+      color: "#4A3D13",
+      secondaryColor: "#FFC91A",
+      buttonTextColor: "#000000",
+      connected: Boolean(me.email && me.hasPassword),
+      isActive: true,
+      url: "",
     },
   ];
 
@@ -73,7 +88,13 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
                   color: `${account.buttonTextColor}`,
                 }}
                 onClick={() => {
-                  window.open(account.url, "_self")?.focus();
+                  if (account.type !== "CSGold") {
+                    window.open(account.url, "_self")?.focus();
+                  }
+
+                  csgoldLinkModal.openModal({
+                    isLinkingWithEmail: Boolean(me.email),
+                  });
                 }}
                 disabled={account.connected || !account.isActive}
               >
