@@ -19,6 +19,7 @@ interface IUser {
   avatar: string;
   username: string;
   email: string | null;
+  ask2FA: boolean;
   emailVerified: boolean;
   hasPassword: boolean;
   steamId: string | null;

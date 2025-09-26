@@ -34,7 +34,7 @@ const CSGoldLink = () => {
     >
       <div className="relative h-full max-md:flex max-md:flex-col">
         <div className="flex h-full flex-col justify-between gap-3 p-8 max-md:order-2">
-          {isLinkingWithEmail && (
+          {!isLinkingWithEmail && (
             <div className="flex flex-col gap-3">
               <Label>Email</Label>
               <Input
