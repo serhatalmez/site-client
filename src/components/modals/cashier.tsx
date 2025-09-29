@@ -491,6 +491,8 @@ const Cashier = () => {
             onBack={() => {
               setCurrentMethodId("");
             }}
+            method={currentMethod?.key}
+            countryCode={region}
           />
         </div>
 

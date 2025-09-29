@@ -94,9 +94,15 @@ const redeemVersoliteGiftcard = async (code: string) => {
   ).data;
 };
 
-const getSwappedWidgetUrl = async () => {
-  return (await api.get<APIResponse<{ url: string }>>(`/swapped/widget-url`))
-    .data;
+const getSwappedWidgetUrl = async (method?: string, countryCode?: string) => {
+  return (
+    await api.get<APIResponse<{ url: string }>>(`/swapped/widget-url`, {
+      params: {
+        method,
+        countryCode,
+      },
+    })
+  ).data;
 };
 
 const makeNicheclearDeposit = async ({

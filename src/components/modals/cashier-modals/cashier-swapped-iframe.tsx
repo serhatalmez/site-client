@@ -9,21 +9,26 @@ import { Button } from "../../ui/button";
 interface SwappedIframeProps {
   toggled: boolean;
   onBack: () => void;
+  method?: string;
+  countryCode?: string;
 }
 
-const SwappedIframe = ({ toggled, onBack }: SwappedIframeProps) => {
-  const { data:widget, isFetching, isError } = useQuery({
+const SwappedIframe = ({ toggled, onBack, method, countryCode }: SwappedIframeProps) => {
+  const {
+    data: widget,
+    isFetching,
+    isError,
+  } = useQuery({
     queryKey: ["GET_SWAPPED_WIDGET_URL"],
-    queryFn: getSwappedWidgetUrl,
+    queryFn: () => getSwappedWidgetUrl(method, countryCode),
     enabled: toggled,
     refetchOnWindowFocus: false,
   });
 
   if (!toggled) return null;
 
-
   return (
-    <div className="flex flex-col gap-4 w-full">
+    <div className="flex w-full flex-col gap-4">
       <div className="flex w-full">
         <Button variant="secondary" className="w-fit px-3" onClick={onBack}>
           Back
@@ -32,7 +37,7 @@ const SwappedIframe = ({ toggled, onBack }: SwappedIframeProps) => {
       {!isFetching && !isError && widget?.data?.url && (
         <iframe
           src={widget?.data?.url}
-          className="w-full h-[600px] rounded border-0"
+          className="h-[660px] w-full rounded border-0"
           referrerPolicy="no-referrer"
           allow="payment *; clipboard-write"
         />
@@ -42,4 +47,3 @@ const SwappedIframe = ({ toggled, onBack }: SwappedIframeProps) => {
 };
 
 export default SwappedIframe;
-
