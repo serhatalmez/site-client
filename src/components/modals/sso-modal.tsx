@@ -82,6 +82,7 @@ const SSOModal: React.FC = () => {
           </p>
           <Button
             className="w-full"
+            disabled={true}
             onClick={async () => {
               let success = false;
 
