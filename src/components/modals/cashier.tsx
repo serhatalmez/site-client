@@ -376,6 +376,13 @@ const Cashier = () => {
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                       {methods
                         .filter((method) => method.category === "FIAT")
+                        .filter(
+                          (method) =>
+                            !(
+                              method.provider === "VERSOLITE" &&
+                              (!me || me.totalDeposit === 0)
+                            ),
+                        )
                         .flatMap((method) => {
                           const isGiftCard = method.subCategory === "GIFTCARD";
 
