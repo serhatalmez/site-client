@@ -6,7 +6,7 @@ import { getLeaderboard } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 
-import { TopThreeWrapper } from "./leaderboard-top-three";
+import { TopThree } from "./leaderboard-top-three";
 
 const Leaderboard = () => {
   const { data: leaderboardResponse } = useQuery({
@@ -76,9 +76,9 @@ const Leaderboard = () => {
   return (
     <div className="flex w-full flex-col">
       <div className="relative">
-        <TopThreeWrapper entries={entries.slice(0, 3) || []} />
+        <TopThree entries={entries.slice(0, 3) || []} />
 
-        <div className="flex flex-col gap-2.5 max-md:mt-96 lg:mt-96">
+        <div className="flex flex-col gap-2.5 mt-96">
           <LeaderboardEntriesTable
             entries={entries.slice(3)}
             isRaffle={false}

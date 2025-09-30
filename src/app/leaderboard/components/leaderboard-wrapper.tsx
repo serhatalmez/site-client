@@ -97,24 +97,20 @@ const LeaderboardWrapper = () => {
           <Tabs
             onTabChange={(index) => setActiveTab(index)}
             currentIndex={activeTab}
-            buttonClassName="h-full"
             containerClassName="h-full"
             tabsClassName="h-full max-md:flex-nowrap"
             showContent={false}
             tabs={[
               {
                 name: t`Weekly`,
-                content: <></>,
               },
               {
                 name: t`Raffle`,
-                content: <></>,
               },
               ...(me && haveUsedCode
                 ? [
                     {
                       name: `${creatorName}`,
-                      content: <></>,
                     },
                   ]
                 : []),
@@ -153,7 +149,7 @@ const LeaderboardWrapper = () => {
             variant={"ghost"}
             size={"icon"}
           >
-            <Info className="size-4" />
+            <Info className="!size-5" />
           </Button>
         </div>
 
