@@ -180,7 +180,24 @@ export default function BattleClient() {
             (item: CaseSkinInterface) => item.id === dropId,
           );
 
-          if (!foundItem) return currentCase.skins[0];
+          if (!foundItem) {
+            console.log(
+              "[REFETCH Battle] Item not found for dropId:",
+              dropId,
+              "in case:",
+              currentCase,
+            );
+            refetchBattle();
+            const lowestValueItem = currentCase.skins.reduce((prev, curr) => {
+              if (!prev) return curr;
+              return curr.price < prev.price ? curr : prev;
+            }, currentCase.skins[0]);
+            console.log(
+              "[REFETCH Battle] Assigning lowest value item to prevent crash:",
+              lowestValueItem.name,
+            );
+            return lowestValueItem;
+          }
 
           foundItem.color = getPriceColorKey(
             foundItem.price,

@@ -307,4 +307,4 @@ const OtherProfile = () => {
   );
 };
 
-export { OtherProfile };
+export default OtherProfile;

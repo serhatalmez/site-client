@@ -100,31 +100,29 @@ const CasesClient = () => {
 
   return (
     <div className="main-padding relative w-full">
-      <div className="mx-auto w-full">
-        <CasesHeader filter={filter} setFilter={setFilter} />
+      <CasesHeader filter={filter} setFilter={setFilter} />
 
-        <div className="mt-6 w-full">
-          {isLoading ? (
-            <Loader />
-          ) : filteredAndSortedCases.length > 0 ? (
-            <div className="grid w-full grid-cols-2 gap-3  sm:grid-cols-cases-page">
-              {cases}
-            </div>
-          ) : (
-            <div className="flex size-full items-center justify-center py-4">
-              <div className="flex flex-col items-center gap-3">
-                <div className="text-xl font-semibold text-light-2">
-                  <Trans id="cases.no_cases_found">No cases found</Trans>
-                </div>
-                <div className="font-medium text-light-3">
-                  <Trans id="cases.try_adjusting_filters">
-                    Try adjusting your filters
-                  </Trans>
-                </div>
+      <div className="mt-6 w-full">
+        {isLoading ? (
+          <Loader />
+        ) : filteredAndSortedCases.length > 0 ? (
+          <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-cases-page">
+            {cases}
+          </div>
+        ) : (
+          <div className="flex size-full items-center justify-center py-4">
+            <div className="flex flex-col items-center gap-3">
+              <div className="text-xl font-semibold text-light-2">
+                <Trans id="cases.no_cases_found">No cases found</Trans>
+              </div>
+              <div className="font-medium text-light-3">
+                <Trans id="cases.try_adjusting_filters">
+                  Try adjusting your filters
+                </Trans>
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

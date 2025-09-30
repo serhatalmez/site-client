@@ -1,4 +1,5 @@
 "use client";
+"use client";
 import type { MessageDescriptor } from "@lingui/core";
 import { i18n } from "@lingui/core"; // Assuming you're using @lingui/core for i18n
 import React, { useEffect } from "react";

@@ -275,4 +275,4 @@ const Login = ({
   );
 };
 
-export { SSOModal };
+export default SSOModal;

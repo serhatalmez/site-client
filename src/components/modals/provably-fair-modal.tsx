@@ -12,7 +12,7 @@ import { useModal } from "@/hooks/useModal";
 import CopyableField from "../copyable-field";
 import { Label } from "../ui/label";
 
-const ProvablyFairModal = () => {
+function ProvablyFairModal() {
   const { isOpen, closeModal, data } = useModal(EModalType.PROVABLY_FAIR);
 
   const formatDate = (date: string) => {
@@ -144,6 +144,6 @@ const ProvablyFairModal = () => {
       </div>
     </Modal>
   );
-};
+}
 
-export { ProvablyFairModal };
+export default ProvablyFairModal;

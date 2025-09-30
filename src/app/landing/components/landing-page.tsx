@@ -2,7 +2,6 @@
 
 import { Trans } from "@lingui/react/macro";
 import Autoplay from "embla-carousel-autoplay";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -14,6 +13,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/carousel";
+import { Imgproxy } from "@/components/imgproxy";
 import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -134,7 +134,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                 className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
                 onClick={() => router.push(data.link)}
               >
-                <Image
+                <Imgproxy
                   src={CDN_URL + data.image}
                   alt={index.toString()}
                   width={418}

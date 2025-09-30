@@ -505,4 +505,4 @@ const Cashier = () => {
   );
 };
 
-export { Cashier };
+export default Cashier;

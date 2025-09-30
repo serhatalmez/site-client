@@ -424,4 +424,4 @@ const InspectRewardCard = () => {
   );
 };
 
-export { InspectRewardCard };
+export default InspectRewardCard;

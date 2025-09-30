@@ -18,7 +18,7 @@ import TipRainIcon from "@/icons/tip-rain.svg";
 import TipModalConfirm from "./tip-modal-confirm";
 import TipModalInput from "./tip-modal-input";
 
-export default function TipModal() {
+function TipModal() {
   const tipUserModal = useModal(EModalType.TIP_USER);
 
   const [tipAmount, setTipAmount] = useState("");
@@ -127,3 +127,5 @@ export default function TipModal() {
     </Modal>
   );
 }
+
+export default TipModal;

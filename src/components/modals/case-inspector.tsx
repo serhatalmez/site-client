@@ -47,4 +47,4 @@ const CaseInspector = () => {
   );
 };
 
-export { CaseInspector };
+export default CaseInspector;

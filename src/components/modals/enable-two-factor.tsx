@@ -158,5 +158,5 @@ const EnableTwoFactor = () => {
     </Modal>
   );
 };
-
+export default EnableTwoFactor;
 export { EnableTwoFactor };
