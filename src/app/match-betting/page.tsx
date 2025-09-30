@@ -97,7 +97,7 @@ export default function MatchBettingCatchAll() {
         <div ref={mountRef} />
       </root.div>
       <Script
-        src="https://ui.invisiblesport.com/bt-renderer.min.js"
+        src="https://csgold.sptpub.com/bt-renderer.min.js"
         strategy="afterInteractive"
         onLoad={() => {
           if (!isInitializedRef.current) void init();
