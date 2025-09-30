@@ -6,10 +6,6 @@ import { useShallow } from "zustand/react/shallow";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
-import {
-  FAST_SPIN_DURATION,
-  SPIN_DURATION,
-} from "@/features/upgrader/constants";
 import { getUpgraderSkins, placeUpgraderBet } from "@/features/upgrader/domain";
 import type {
   RollType,
@@ -42,6 +38,8 @@ export default function Upgrader() {
     winningGame: false,
     fastAnimation: false,
   });
+  const [pendingResult, setPendingResult] =
+    useState<UpgraderBetResponseInterface | null>(null);
   const [disabled, setDisabled] = useState(false);
   const [inputDisabled, setInputDisabled] = useState(false);
   const [fastMode, setFastMode] = useState(false);
@@ -160,29 +158,30 @@ export default function Upgrader() {
       return;
     }
 
+    setPendingResult(betResult);
     setGameInfo({
       rolling: true,
       finished: false,
       winningGame: betResult.won,
-      fastAnimation: fastAnimation,
+      fastAnimation,
     });
+  };
 
-    setTimeout(
-      () => {
-        setGameInfo({
-          rolling: false,
-          finished: true,
-          winningGame: betResult.won,
-          fastAnimation: fastAnimation,
-        });
-        setResultType(betResult.won ? "success" : "fail");
-        if (betResult.won) {
-          soundManager.play(SOUND_KEYS.UPGRADER_SPARKLE);
-        }
-      },
-      // 1000,
-      (fastAnimation ? FAST_SPIN_DURATION - 400 : SPIN_DURATION - 400) || 8000,
-    );
+  const handleSpinEnd = () => {
+    if (!pendingResult) return;
+    setGameInfo((prev) => ({
+      rolling: false,
+      finished: true,
+      winningGame: pendingResult.won,
+      fastAnimation: prev.fastAnimation,
+    }));
+    setResultType(pendingResult.won ? "success" : "fail");
+    if (pendingResult.won) {
+      soundManager.play(SOUND_KEYS.UPGRADER_SPARKLE);
+    }
+    setDisabled(false);
+    setInputDisabled(false);
+    setPendingResult(null);
   };
 
   const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
@@ -310,6 +309,7 @@ export default function Upgrader() {
                 resultType={resultType}
                 skinValue={skinValue}
                 resetUpgraderWheel={resetUpgraderWheel}
+                onSpinEnd={handleSpinEnd}
               />
               <UpgraderResult
                 type={resultType}

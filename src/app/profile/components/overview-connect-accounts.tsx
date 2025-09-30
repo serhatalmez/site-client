@@ -4,42 +4,57 @@ import { Trans } from "@lingui/react/macro";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
+import { EModalType } from "@/features/modal/types";
 import type { OverviewItemProps } from "@/features/profile/types";
+import { useModal } from "@/hooks/useModal";
 import DiscordIcon from "@/icons/discord.svg";
+import GoogleIcon from "@/icons/google.svg";
+import CSGoldIcon from "@/icons/logo-simple.svg";
 import SteamIcon from "@/icons/steam.svg";
-import TwitterIcon from "@/icons/twitter.svg";
 
 const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
+  const csgoldLinkModal = useModal(EModalType.CSGOLD_LINK);
+
   const accounts = [
     {
       type: "Discord",
       icon: DiscordIcon,
       color: "#2B253B",
       secondaryColor: "#9C7BFF",
-      buttonTextColor: "#000000",
+      buttonTextColor: "#13141B",
       connected: Boolean(me.discordId),
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=DISCORD`,
     },
     {
-      type: "Twitter",
-      icon: TwitterIcon,
-      color: "#252B3B",
-      secondaryColor: "#47A6FF",
+      type: "Google",
+      icon: GoogleIcon,
+      color: "#3b2525",
+      secondaryColor: "#ff7b7b",
       buttonTextColor: "#000000",
-      connected: Boolean(me.twitterId),
-      isActive: false,
-      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=TWITTER`,
+      connected: Boolean(me.googleId),
+      isActive: true,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=GOOGLE`,
     },
     {
       type: "Steam",
       icon: SteamIcon,
       color: "#13141B",
       secondaryColor: "#202430",
-      buttonTextColor: "#FFFFFF",
-      connected: true,
+      buttonTextColor: "#5A6071",
+      connected: Boolean(me.steamId),
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
+    },
+    {
+      type: "CSGold",
+      icon: CSGoldIcon,
+      color: "#4A3D13",
+      secondaryColor: "#FFC91A",
+      buttonTextColor: "#000000",
+      connected: Boolean(me.email && me.hasPassword),
+      isActive: true,
+      url: "",
     },
   ];
 
@@ -60,11 +75,9 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
                 background: account.color,
               }}
             >
-              <div className="flex items-center gap-3">
-                <account.icon className="size-4 text-light-2" />
-                <span className="text-sm font-semibold text-light-2">
-                  {account.type}
-                </span>
+              <div className="flex items-center gap-3 text-light-2">
+                <account.icon className="size-4" />
+                <span className="text-sm font-semibold">{account.type}</span>
               </div>
               <Button
                 variant="secondary"
@@ -75,7 +88,13 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
                   color: `${account.buttonTextColor}`,
                 }}
                 onClick={() => {
-                  window.open(account.url, "_self")?.focus();
+                  if (account.type !== "CSGold") {
+                    window.open(account.url, "_self")?.focus();
+                  }
+
+                  csgoldLinkModal.openModal({
+                    isLinkingWithEmail: Boolean(me.email),
+                  });
                 }}
                 disabled={account.connected || !account.isActive}
               >

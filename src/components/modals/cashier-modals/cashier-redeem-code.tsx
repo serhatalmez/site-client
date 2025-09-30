@@ -3,7 +3,11 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { EModalType } from "@/features/modal/types";
-import { redeemPromoCode } from "@/features/wallet/domain";
+import { VersoliteGiftcardRegex } from "@/features/wallet/constants";
+import {
+  redeemPromoCode,
+  redeemVersoliteGiftcard,
+} from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 
 import { Button } from "../../ui/button";
@@ -13,8 +17,30 @@ const RedeemCode = () => {
   const [code, setCode] = useState<string>("");
   const cashierModal = useModal(EModalType.CASHIER);
 
+  const verifyVersoliteCode = (code: string) => {
+    if (!VersoliteGiftcardRegex.test(code)) {
+      return false;
+    }
+
+    const providedChecksum = code.at(-1);
+
+    const codeWithoutChecksum = code.slice(0, -1);
+
+    const expectedChecksum = (
+      [...codeWithoutChecksum].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 10
+    ).toString();
+
+    return providedChecksum === expectedChecksum;
+  };
+
   const { mutate } = useMutation({
-    mutationFn: redeemPromoCode,
+    mutationFn: async (code: string) => {
+      if (verifyVersoliteCode(code)) {
+        return redeemVersoliteGiftcard(code);
+      }
+
+      return redeemPromoCode({ code });
+    },
     onSuccess: (response) => {
       if (response.success) {
         toast.success("Promo code redeemed successfully");
@@ -53,7 +79,7 @@ const RedeemCode = () => {
         <Button
           variant="secondary"
           onClick={() => {
-            mutate({ code });
+            mutate(code);
           }}
           className="-z-0 h-12"
         >

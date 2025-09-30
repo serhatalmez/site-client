@@ -22,6 +22,7 @@ const UpgraderWheel = ({
   resultType,
   skinValue,
   resetUpgraderWheel,
+  onSpinEnd,
 }: {
   odds: number;
   rollType: RollType;
@@ -29,6 +30,7 @@ const UpgraderWheel = ({
   resultType: UpgraderResultType;
   skinValue?: number | null;
   resetUpgraderWheel: () => void;
+  onSpinEnd?: () => void;
 }) => {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -145,6 +147,14 @@ const UpgraderWheel = ({
 
         angle += 360 * 5; // Spin the wheel multiple times for effect
         setTimeout(() => {
+          const handleTransitionEnd = (event: TransitionEvent) => {
+            if (event.propertyName === "transform" && event.target === wheel) {
+              if (onSpinEnd) onSpinEnd();
+            }
+          };
+          wheel.addEventListener("transitionend", handleTransitionEnd, {
+            once: true,
+          });
           wheel.style.transform = `rotate(${angle}deg)`;
           wheel.style.transition = `transform ${spinDuration}ms cubic-bezier(0.12, 0.8, 0.38, 1)`;
         }, 50);
@@ -157,6 +167,7 @@ const UpgraderWheel = ({
     rollType,
     spinDuration,
     currentRotation,
+    onSpinEnd,
   ]);
 
   useEffect(() => {

@@ -12,6 +12,7 @@ import { AppChat } from "@/components/chat/app-chat";
 import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { AppSidebar } from "@/components/navbar/navbar";
+import { NotVerified } from "@/components/not-verified";
 import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
@@ -125,6 +126,7 @@ export default async function RootLayout({
           <SkinsbackContextProvider>
             {/* <WDYRWrapper> */}
             <BlockedPage />
+            <NotVerified />
             <SiteLoader />
             <CrispWithNoSSR />
 

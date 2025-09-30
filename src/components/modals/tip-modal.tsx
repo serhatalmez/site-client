@@ -9,7 +9,7 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
-import { fetchUserByUserId } from "@/features/user/domain";
+import { getUserById } from "@/features/user/domain";
 import type { IProfileUser } from "@/features/user/types";
 import { tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
@@ -43,7 +43,7 @@ export default function TipModal() {
 
   const { mutate: fetchUserMutation, isPending: fetchUserLoading } =
     useMutation({
-      mutationFn: fetchUserByUserId,
+      mutationFn: getUserById,
       onSuccess: (data) => {
         if (!data.data) return;
         setReceiverProfile(data.data);

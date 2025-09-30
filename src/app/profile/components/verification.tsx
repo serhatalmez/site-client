@@ -13,11 +13,11 @@ import {
 } from "@/features/profile/constants";
 import { getKYCStatus, getSumsubToken } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
-import CoinsDollar from "@/icons/coinsdollar.svg";
 import Rewards from "@/icons/rewards.svg";
 import Rules from "@/icons/rules.svg";
 import Safety from "@/icons/safety.svg";
 import TicketYellow from "@/icons/ticketYellow.svg";
+import TipRain from "@/icons/tip-rain.svg";
 import Warning from "@/icons/warning.svg";
 import { cn } from "@/lib/utils";
 
@@ -115,7 +115,7 @@ const Verification: React.FC = () => {
       ),
     },
     {
-      icon: <CoinsDollar className="size-8 text-yellow-2" />,
+      icon: <TipRain className="size-8 text-yellow-2" />,
       title: <Trans id="profile.kyc.vipRewards">VIP Rewards</Trans>,
       description: (
         <Trans id="profile.kyc.vipRewardsDescription">

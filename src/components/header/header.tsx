@@ -94,23 +94,19 @@ const Header = () => {
     trackButtonClick({
       button_type: ButtonTypes.DEPOSIT,
       button_context: ButtonContexts.HEADER,
-      isKYCNeeded: me && me.role === "UNVERIFIED_USER" ? true : false,
+      isKYCNeeded: false,
     });
 
-    if (me && me.role === "UNVERIFIED_USER") {
-      // kycModal.openModal();
-    } else {
-      cashierModal.openModal({
-        type: "DEPOSIT",
-      });
-    }
+    cashierModal.openModal({
+      type: "DEPOSIT",
+    });
   }
 
   function handleWithdrawPress() {
     trackButtonClick({
       button_type: ButtonTypes.WITHDRAW,
       button_context: ButtonContexts.HEADER,
-      isKYCNeeded: me && me.role === "UNVERIFIED_USER" ? true : false,
+      isKYCNeeded: false,
     });
 
     cashierModal.openModal({

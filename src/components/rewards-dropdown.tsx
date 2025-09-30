@@ -3,7 +3,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect } from "react";
 import toast from "react-hot-toast";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
@@ -49,8 +49,22 @@ const RewardsDropDown = ({
     queryFn: fetchInfoUser,
     enabled: dropDownOpen,
     staleTime: 1000 * 60 * 2,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
   });
+
+  useEffect(() => {
+    const handleWindowBlur = () => {
+      if (inspectRewardCaseModal.isOpen) {
+        inspectRewardCaseModal.closeModal();
+      }
+    };
+
+    window.addEventListener("blur", handleWindowBlur);
+
+    return () => {
+      window.removeEventListener("blur", handleWindowBlur);
+    };
+  }, [inspectRewardCaseModal]);
 
   const rewardsInfo = rewardsResponse?.data || null;
 

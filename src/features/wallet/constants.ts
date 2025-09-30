@@ -57,9 +57,39 @@ const KinguinGiftcardVariants = [
   },
 ];
 
+const nonZeroDigits = "123456789";
+const charset = `ABCDEFGHIJKLMNPQRSTUVWXYZ${nonZeroDigits}`;
+const VersoliteGiftcardRegex = new RegExp(
+  `^VSL[${nonZeroDigits}]-[${charset}]{4}-[${charset}]{4}-[${charset}]{3}\\d$`,
+);
+const VersoliteGiftcardVariants = [
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-10.webp",
+    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjI=",
+    name: "$10 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-25.webp",
+    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjM=",
+    name: "$25 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-50.webp",
+    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjQ=",
+    name: "$50 Giftcard",
+  },
+  {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-100.webp",
+    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjU=",
+    name: "$100 Giftcard",
+  },
+];
+
 export {
   KinguinGiftcardVariants,
   NetworkColorClasses,
   ProviderColorClasses,
+  VersoliteGiftcardRegex,
+  VersoliteGiftcardVariants,
   WithdrawFeeLevelLabels,
 };

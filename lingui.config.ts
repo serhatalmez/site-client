@@ -9,17 +9,17 @@ const linguiConfig: LinguiConfig = {
   ],
   compileNamespace: "cjs",
   fallbackLocales: {
-    default: "en-US",
+    default: "en",
   },
   format: "po",
   formatOptions: {
     lineNumbers: false,
   },
-  locales: ["en-US", "pt-PT"],
+  locales: ["en", "pt"],
   orderBy: "messageId",
   rootDir: ".",
   runtimeConfigModule: ["@lingui/core", "i18n"],
-  sourceLocale: "en-US",
+  sourceLocale: "en",
 };
 
 export default linguiConfig;

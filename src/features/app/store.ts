@@ -3,11 +3,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { affiliateUse } from "@/features/affiliates/domain";
-import {
-  enableTwoFactor as enable2FA,
-  selfBan,
-  verifyTwoFactor as verify2FA,
-} from "@/features/user/domain";
+import { enableTwoFactor, verifyTwoFactor } from "@/features/auth/domain";
+import { selfBan } from "@/features/user/domain";
 
 import type { AppStore } from "./types";
 
@@ -21,6 +18,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
   persist(
     (set, get) => ({
       me: null,
+      emailData: null,
       isSiteLoading: true,
       fontFamily: montserrat.style.fontFamily,
       isTwoFactorEnabled: false,
@@ -46,11 +44,11 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         set({ onlines: { chat } });
       },
       enableTwoFactor: async () => {
-        const response = await enable2FA();
+        const response = await enableTwoFactor();
         return response.data;
       },
       verifyTwoFactor: async (code: string) => {
-        const response = await verify2FA(code);
+        const response = await verifyTwoFactor(code);
         if (response.success) {
           set({ isTwoFactorEnabled: true });
         }
