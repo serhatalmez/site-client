@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -88,9 +89,25 @@ const LeaderboardWrapper = () => {
     <div className="relative flex w-full justify-center">
       <div
         className={cn(
-          `fixed top-0 z-[-1] h-96 w-full overflow-hidden max-md:hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]`,
+          `fixed top-0 z-[-1] h-96 w-full overflow-hidden max-md:hidden `,
+          activeTab === 0
+            ? "[background-image:radial-gradient(50%_100%_at_50%_0%,_#493519_0%,_#13141B_75%,_transparent_100%)]"
+            : "[background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]",
         )}
       />
+      <div className="absolute left-0 top-0 h-[60vh] w-full">
+        <Image
+          src={
+            activeTab === 0
+              ? "https://cdn.csgold.bet/assets/v2/lb/lb_newheader.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/rf_new_header.webp"
+          }
+          alt="Leaderboard Background"
+          fill
+          className={cn("object-cover", activeTab !== 0 && "object-cover")}
+          priority
+        />
+      </div>
 
       <div className="main-padding relative flex w-full flex-col items-center gap-12 max-md:gap-4">
         <div className="flex w-full items-center justify-between max-md:flex-col">
@@ -116,15 +133,15 @@ const LeaderboardWrapper = () => {
                 : []),
             ]}
           />
-          <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-            {activeTab === 0
-              ? t`Weekly Leaderboard`
-              : activeTab === 1
+          {activeTab !== 0 && (
+            <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+              {activeTab === 1
                 ? t`Raffle`
                 : activeTab === 2
                   ? t`${creatorName} Leaderboard`
                   : t`My Leaderboard`}
-          </div>
+            </div>
+          )}
           <Button
             onClick={() => {
               let type: string;

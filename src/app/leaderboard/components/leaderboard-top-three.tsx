@@ -1,16 +1,9 @@
 import { Trans } from "@lingui/react";
-import { Trans as TransMacro } from "@lingui/react/macro";
 import Image from "next/image";
 
 import DisplayUser from "@/components/display-user";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
-import type {
-  LeaderboardEntry,
-  LeaderboardEntryForTable,
-} from "@/features/leaderboard/types";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
+import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 import Coin from "@/icons/coin.svg";
 import PointsIcon from "@/icons/points.svg";
 import { cn } from "@/lib/utils";
@@ -27,7 +20,6 @@ const TopThree = ({
 }) => {
   const { isMobile } = useDeviceSize();
   const displayOrder = [1, 0, 2];
-
 
   const returnImageWidthAndHeight = (orderIndex: number) => {
     if (isMobile) {
@@ -80,10 +72,12 @@ const TopThree = ({
   };
 
   return (
-    <div className={cn(
-      "absolute flex w-full justify-center",
-      isMobile ? "gap-0" : "gap-12"
-    )}>
+    <div
+      className={cn(
+        "absolute flex w-full justify-center",
+        isMobile ? "gap-0" : "gap-12",
+      )}
+    >
       {displayOrder.map((orderIndex, idx) => {
         const entry = entries[orderIndex];
         const position = orderIndex + 1;
@@ -99,7 +93,7 @@ const TopThree = ({
               !isMobile && orderIndex === 2 && "lg:mt-24",
               isMobile && orderIndex === 0 && "-mt-6 px-6",
               isMobile && orderIndex === 1 && "left-4 top-44 px-6 absolute",
-              isMobile && orderIndex === 2 && "right-4 top-52 px-6 absolute"
+              isMobile && orderIndex === 2 && "right-4 top-52 px-6 absolute",
             )}
             style={{
               zIndex: position - idx,
@@ -118,7 +112,7 @@ const TopThree = ({
                   ? position === 1
                     ? "absolute left-0 top-28 flex w-full flex-col items-center gap-2"
                     : "absolute left-0 top-[70px] flex w-full flex-col items-center gap-3"
-                  : "absolute flex w-full flex-col items-center gap-3"
+                  : "absolute flex w-full flex-col items-center gap-3",
               )}
             >
               <div
@@ -127,47 +121,50 @@ const TopThree = ({
                   isMobile
                     ? "border border-white/5 rounded-lg p-2"
                     : returnContainerStyle(orderIndex),
-                  isMobile && returnContainerStyle(orderIndex)
+                  isMobile && returnContainerStyle(orderIndex),
                 )}
               >
                 <DisplayUser
                   user={entry.user || entry}
                   className="gap-3"
-                  usernameClassName={isMobile ? "!max-w-[40px] text-sm" : "!max-w-[70px]"}
+                  usernameClassName={
+                    isMobile ? "!max-w-[40px] text-sm" : "!max-w-[70px]"
+                  }
                   nameRankClassName="gap-3"
                 />
               </div>
-              <div className={cn(
-                "flex items-center",
-                isMobile ? "h-11 gap-1 max-md:h-6" : "h-11 gap-3 max-md:h-6"
-              )}>
+              <div
+                className={cn(
+                  "flex items-center",
+                  isMobile ? "h-11 gap-1 max-md:h-6" : "h-11 gap-3 max-md:h-6",
+                )}
+              >
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
                   <Coin />
                   <div className="font-bold text-yellow-2 max-md:text-xs">
                     {isMobile && prizeDistribution
-                      ? prizeDistribution[orderIndex] ?? 0
+                      ? (prizeDistribution[orderIndex] ?? 0)
                       : entry.prize}
                   </div>
                 </div>
 
-
-                  <PointDisplayer
-                    points={entry.totalPoints}
-                    wagered={entry.totalWager}
-                    trigger={
-                      <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2 max-md:py-1">
-                        <PointsIcon className="text-green-1" />
-                        <div className="flex items-center gap-1 max-md:text-xs">
-                          <div className="font-semibold text-green-1 max-md:text-xs">
-                            {formatNumberToReadable(entry.totalPoints)}
-                          </div>
-                          <span className="font-semibold text-green-1">
-                            <Trans id="top.three_points" />
-                          </span>
+                <PointDisplayer
+                  points={entry.totalPoints}
+                  wagered={entry.totalWager}
+                  trigger={
+                    <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2 max-md:py-1">
+                      <PointsIcon className="text-green-1" />
+                      <div className="flex items-center gap-1 max-md:text-xs">
+                        <div className="font-semibold text-green-1 max-md:text-xs">
+                          {formatNumberToReadable(entry.totalPoints)}
                         </div>
+                        <span className="font-semibold text-green-1">
+                          <Trans id="top.three_points" />
+                        </span>
                       </div>
-                    }
-                  />
+                    </div>
+                  }
+                />
               </div>
             </div>
           </div>

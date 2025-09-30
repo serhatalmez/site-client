@@ -23,7 +23,7 @@ const PointDisplayer = ({
         <TooltipTrigger>
           {trigger ?? (
             <div>
-              <div className="flex items-center gap-1.5 text-yellow-1">
+              <div className="flex items-center gap-1.5 text-light-3">
                 <PointsIcon className="size-4" />
                 <span className="text-sm font-semibold leading-tight">
                   {formatNumberToReadable(points)}
@@ -34,10 +34,10 @@ const PointDisplayer = ({
         </TooltipTrigger>
         <TooltipContent>
           <div className="flex flex-col gap-2 py-1">
-            <div className="flex items-center gap-1.5 text-yellow-1">
-              <PointsIcon className="size-4" />
+            <div className="flex items-center gap-1.5 ">
+              <PointsIcon className="size-4 text-light-3" />
 
-              <span className="text-sm font-semibold">
+              <span className="text-sm font-semibold text-light-1">
                 {formatNumberToReadable(points)}
               </span>
             </div>

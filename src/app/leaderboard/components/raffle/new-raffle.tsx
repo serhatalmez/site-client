@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 
+import { LBHeaderTimer } from "../lb-header-timer";
 import { LeaderboardEntriesTable } from "../leaderboard-entries";
 import PastRaffle from "./past-raffle";
 
@@ -82,6 +83,9 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
 
   return (
     <div className="flex size-full flex-col items-center justify-center gap-12 text-white">
+      <div className="flex w-full flex-col items-center justify-center gap-6">
+        <LBHeaderTimer endDate={endDate || null} />
+      </div>
       <div className="relative mb-12 flex size-[400px] items-center justify-center max-md:mb-8 max-md:size-[250px]">
         {/* i used img here as next/image doesnt allow this */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -23,7 +23,7 @@ const LeaderboardEntryComponent = ({
 
   if (isMobile) {
     return (
-      <div className="z-10 flex flex-col overflow-hidden rounded-lg bg-dark-2  transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
+      <div className="z-10 flex flex-col overflow-hidden rounded-lg bg-dark-2 transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
         <div className="flex size-full items-center justify-between p-3">
           <DisplayUser
             user={entry.user}
@@ -57,8 +57,8 @@ const LeaderboardEntryComponent = ({
   }
 
   return (
-    <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard gap-x-6 rounded-lg bg-dark-2 p-3 px-6 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
-      <div className="justify-center font-semibold text-light-1">
+    <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard gap-x-6 rounded-lg border border-white/5 bg-dark-1 p-3 px-6 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
+      <div className="w-fit justify-center rounded-full bg-light-5 px-2 py-0.5 font-semibold text-light-2">
         {entry.rank}
       </div>
       <div>
