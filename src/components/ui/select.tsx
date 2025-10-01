@@ -19,7 +19,7 @@ const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
     icon?: React.ReactNode;
-    variant?: "secondary" | "battleSortBy";
+    variant?: "secondary" | "battleSortBy" | "dark";
     size?: "sm" | "md" | "sm-icon" | "icon";
     wrapperClassName?: string;
   }

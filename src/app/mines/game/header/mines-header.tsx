@@ -24,24 +24,20 @@ export default function MinesHeader() {
   return (
     <div className="flex w-full items-center justify-between">
       <div className="flex items-center gap-3">
-        <Button
-          onClick={() => router.back()}
-          variant="ghost"
-          className="relative size-8 font-semibold transition-all duration-300 ease-in-out"
-        >
-          <ChevronLeft className="size-4 text-light-2" />
+        <Button onClick={() => router.back()} variant="link">
+          <ChevronLeft className="!size-6" />
         </Button>
 
-        <p className="font-bold text-white">
+        <p className="font-bold text-white text-lg">
           <Trans id="landing.mines"></Trans>
         </p>
       </div>
 
-      <div className="flex items-center gap-1">
-        <VolumeSlider className="relative w-max " iconColor="text-light-2" />
+      <div className="flex items-center gap-1.5">
+        <VolumeSlider className="relative w-max" />
 
         <Button variant="ghost" size="icon" onClick={handleOpenModal}>
-          <Safety className="size-4 text-light-2" />
+          <Safety className="!size-5" />
         </Button>
       </div>
     </div>

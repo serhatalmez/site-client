@@ -68,7 +68,7 @@ export function LanguageSelector({
           handleLanguageChange(value);
         }}
       >
-        <SelectTrigger className="h-8 basis-auto bg-inherit hover:bg-dark-2">
+        <SelectTrigger className="basis-auto" variant="dark">
           <SelectValue asChild>
             <span className="text-sm font-semibold">
               <Image

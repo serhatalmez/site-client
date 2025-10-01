@@ -4,7 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ import { trackButtonClick } from "@/utils/google";
 import AnimatedNumber from "../animated-number";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
+import DisplayUser from "../display-user";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
@@ -123,7 +124,12 @@ const Header = () => {
   };
 
   const handleChatBarChange = () => {
-    window.toggleAppChatState?.();
+    useAppStore.setState((state) => ({
+      sidebarStates: {
+        ...state.sidebarStates,
+        chat: !state.sidebarStates.chat,
+      },
+    }));
   };
 
   function toggleBalanceUpdate(difference: string | null) {
@@ -170,28 +176,17 @@ const Header = () => {
   return (
     <div className="relative top-0 mb-0 flex w-full justify-center border-b border-dark-1 bg-dark-4 bg-clip-padding">
       <div className="main-padding flex h-[60px] w-full flex-row items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={handleNavbarChange}
-            className="relative left-0 -ml-2 mr-[-4px] hidden cursor-pointer pl-3 transition lg:block xl:hidden"
-          >
-            <SidebarIcon />
-          </Button>
-
-          <HeaderLogo />
-        </div>
+        <HeaderLogo />
 
         {/* Centered Content */}
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex h-10 flex-row items-center gap-1.5 rounded border border-dark-1 bg-dark-2 px-4">
+              <div className="flex flex-row items-center gap-1.5 rounded-md bg-dark-1 px-4 py-2">
                 <Coin className="!size-3.5" />
                 <AnimatedNumber
                   value={userBalance}
-                  className="text-[14px] font-bold tracking-[2%] text-white"
+                  className="text-sm font-semibold text-white"
                   formatter={commafy}
                   animate={true}
                   staticOnInitial={true}
@@ -209,7 +204,7 @@ const Header = () => {
               </Button>
               <Button
                 variant="green"
-                className="hidden px-6 md:flex"
+                className="hidden px-6 mb-0.5 md:flex"
                 size="sm"
                 onClick={handleDepositPress}
               >
@@ -245,13 +240,7 @@ const Header = () => {
                 }}
                 className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
               >
-                <Image
-                  src={me.avatar}
-                  alt="avatar"
-                  width={48}
-                  height={48}
-                  className="size-8 rounded xl:size-9"
-                />
+                <DisplayUser user={me} className="gap-2" avatarOnly noLevel />
               </div>
             </div>
           ) : (

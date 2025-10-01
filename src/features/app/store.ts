@@ -23,6 +23,10 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       fontFamily: montserrat.style.fontFamily,
       isTwoFactorEnabled: false,
       serverInfo: null,
+      sidebarStates: {
+        chat: true,
+        main: true,
+      },
       houseEdge: {
         ROULETTE: 0.0,
         CASES: 0.0,

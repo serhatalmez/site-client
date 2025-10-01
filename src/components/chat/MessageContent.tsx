@@ -99,6 +99,9 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
             ? "bg-gradient-to-r from-yellow-2/10 to-yellow-2/0"
             : ""
         }`}
+        style={{
+          wordBreak: "break-word",
+        }}
       >
         {messageContent}
       </div>

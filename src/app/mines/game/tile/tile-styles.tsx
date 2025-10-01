@@ -2,21 +2,21 @@ const iconMap: { [key: string]: React.ReactElement } = {
   logo: (
     <img
       src="/icons/logo-simple.svg"
-      className="size-full object-contain text-white opacity-70 mix-blend-overlay"
+      className="size-full object-contain text-white opacity-70 mix-blend-overlay 2xl:size-[60px]"
       draggable={false}
     />
   ),
   fish: (
     <img
       src="/assets/mines/images/fish.webp"
-      className="size-full object-contain"
+      className="size-full object-contain 2xl:size-[60px]"
       draggable={false}
     />
   ),
   crab: (
     <img
       src="/assets/mines/images/crab.webp"
-      className="size-full object-contain"
+      className="size-full object-contain 2xl:size-[60px]"
       draggable={false}
     />
   ),

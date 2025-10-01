@@ -45,6 +45,7 @@ const formatItem = (item: CaseSkinInterface): CaseSkinInterface => {
 
 const InspectRewardCard = () => {
   const { closeModal, isOpen, data } = useModal(EModalType.INSPECT_REWARD_CASE);
+  console.log(data);
   const { serverInfo } = useAppStore(
     useShallow((serverInfo) => ({ serverInfo: serverInfo.serverInfo })),
   );

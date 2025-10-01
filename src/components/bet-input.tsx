@@ -112,17 +112,16 @@ const BetInput = ({
   return (
     <div
       className={cn(
-        "flex justify-between rounded-xl p-2 gap-2 bg-dark-1 border border-dark-1",
+        "flex justify-between rounded-xl p-2 gap-2 bg-dark-1",
         inputClassName,
       )}
     >
-      <div className="flex w-full items-center gap-2 pl-2">
-        <Coin className="size-[18px]" />
+      <div className="flex w-full items-center gap-3 pl-2">
+        <Coin className="size-4" />
         <Input
           type="number"
           className={cn(
-            "text-white placeholder:text-light-4 placeholder:pl-0 pl-0 bg-transparent",
-            inputClassName,
+            "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 bg-transparent font-semibold text-sm",
           )}
           onChange={useBlur ? handleInputWithBlur : handleInput}
           onBlur={useBlur ? handleBlur : undefined}

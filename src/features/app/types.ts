@@ -26,6 +26,7 @@ interface AppStore {
   fontFamily: string;
   tabsState: Record<ClosableTabs, boolean>;
   time_offset: number;
+  sidebarStates: Record<"chat" | "main", boolean>;
   onlines: {
     chat: number;
   };
