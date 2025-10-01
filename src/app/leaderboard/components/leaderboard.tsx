@@ -76,7 +76,7 @@ const Leaderboard = () => {
 
   return (
     <div className="relative flex w-full flex-col">
-      <div className="relative -mt-20 flex w-full flex-col items-center justify-center gap-6">
+      <div className="relative -mt-20 flex w-full flex-col items-center justify-center gap-6 max-md:mt-0">
         <div className="absolute top-4 z-0 h-40 w-[400px]">
           <Image
             src="https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp"
@@ -110,7 +110,7 @@ const Leaderboard = () => {
         <LBHeaderTimer endDate={leaderboardResponse?.data?.endDate || null} />
       </div>
 
-      <div className="relative xl:mt-12">
+      <div className="relative max-md:mt-12 xl:mt-12">
         <TopThree entries={entries.slice(0, 3) || []} />
 
         <div className="mt-96 flex flex-col gap-2.5">

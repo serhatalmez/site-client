@@ -62,8 +62,17 @@ interface LeaderboardRaffle {
   prize: number;
 }
 
-interface IParticipant extends IMinUser {
+interface IParticipant {
   totalAmount: number;
+  user: {
+    id: string;
+    username: string;
+    avatar: string;
+    xp: number;
+    currentLevel: LevelInfo;
+    isAnon: boolean;
+    placeholder?: boolean;
+  };
 }
 
 interface CreatorLeaderboard {

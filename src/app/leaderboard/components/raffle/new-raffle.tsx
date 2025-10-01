@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import { useLeaderboardStore } from "@/features/leaderboard/store";
@@ -86,7 +87,14 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
       <div className="flex w-full flex-col items-center justify-center gap-6">
         <LBHeaderTimer endDate={endDate || null} />
       </div>
-      <div className="relative mb-12 flex size-[400px] items-center justify-center max-md:mb-8 max-md:size-[250px]">
+      <div className="absolute top-[185px] -ml-16 flex h-[367px] w-[600px] animate-[floating_3s_infinite] items-center justify-center max-md:top-[230px] max-md:-ml-4 max-md:h-[306px] max-md:w-[500px]">
+        <Image
+          src="https://cdn.csgold.bet/assets/v2/lb/rf_tickets.webp"
+          alt="Tickets"
+          fill
+        />
+      </div>
+      <div className="relative -mt-12 flex size-[400px] items-center justify-center max-md:size-[250px]">
         {/* i used img here as next/image doesnt allow this */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -95,8 +103,6 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
           alt="Raffle Day 0"
           className="user-select-none pointer-events-none size-full object-contain"
         />
-        <div className="absolute -bottom-2 left-20 size-36 rounded-full bg-[#da1818] opacity-90 mix-blend-color-dodge blur-[134px]" />
-        <div className="absolute -bottom-0 left-28 size-28 rounded-full bg-[#da1818] opacity-90 mix-blend-color-dodge blur-[134px]" />
       </div>
 
       <div className="relative flex size-full flex-col items-center justify-center gap-2.5">

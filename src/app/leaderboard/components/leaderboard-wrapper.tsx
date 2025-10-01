@@ -117,8 +117,9 @@ const LeaderboardWrapper = () => {
           <Tabs
             onTabChange={(index) => setActiveTab(index)}
             currentIndex={activeTab}
-            containerClassName="h-full"
-            tabsClassName="h-full max-md:flex-nowrap"
+            containerClassName="h-fit max-md:w-full"
+            buttonClassName="max-md:h-10 max-md:w-full"
+            tabsClassName="h-full max-md:flex-nowrap max-md:w-full max-md:h-fit"
             showContent={false}
             tabs={[
               {
@@ -137,7 +138,12 @@ const LeaderboardWrapper = () => {
             ]}
           />
           {activeTab !== 0 && (
-            <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+            <div
+              className={cn(
+                "text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2",
+                activeTab === 0 && "max-md:hidden",
+              )}
+            >
               {activeTab === 1
                 ? t`Raffle`
                 : activeTab === 2
@@ -168,6 +174,7 @@ const LeaderboardWrapper = () => {
             disabled={false}
             variant={"ghost"}
             size={"icon"}
+            className="max-md:mt-2"
           >
             <Info className="!size-5" />
           </Button>

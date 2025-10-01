@@ -2,15 +2,16 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { CreatorLeaderboardEntries } from "@/app/landing/components/landing-leaderboard";
 import { useAppStore } from "@/features/app/store";
 import type {
   CreatorLeaderboard,
   IParticipant,
+  LeaderboardEntryForTable,
 } from "@/features/leaderboard/types";
 import Coin from "@/icons/coin.svg";
 import Points from "@/icons/points.svg";
-import Trophy from "@/icons/trophy.svg";
+
+import { LeaderboardEntriesTable } from "./leaderboard-entries";
 interface CreatorLeaderboardPageProps {
   creatorData: CreatorLeaderboard;
 }
@@ -50,11 +51,11 @@ const CreatorLeaderboardPage = ({
   useEffect(() => {
     if (me && participants.length > 0) {
       const ownParticipant = participants.find(
-        (participant) => participant.id === me.id,
+        (participant) => participant.user.id === me.id,
       );
 
       const ownIndex = participants.findIndex(
-        (participant) => participant.id === me.id,
+        (participant) => participant.user.id === me.id,
       );
 
       if (ownParticipant) {
@@ -90,6 +91,15 @@ const CreatorLeaderboardPage = ({
 
     return () => clearInterval(timer);
   }, [getTimeRemaining]);
+
+  const cLbEntries = participants.map((entry, index) => ({
+    ...entry,
+    rank: index + 1,
+    prize: prizeDistribution[index] || 0,
+    totalWager: entry.totalAmount,
+    totalPoints: entry.totalAmount,
+    tickets: 0,
+  })) as LeaderboardEntryForTable[];
 
   return (
     <div className="flex w-full flex-col gap-8">
@@ -136,17 +146,7 @@ const CreatorLeaderboardPage = ({
         </div>
         <TimerBoxComponent timeLeft={timeLeft} />
       </div>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2.5">
-          <Trophy className="size-[18px] text-light-2" />
-          <span className="font-semibold text-light-2">Placements</span>
-        </div>
-        <CreatorLeaderboardEntries
-          participants={participants}
-          prizeDistribution={prizeDistribution}
-          boxClassName="!px-0"
-        />
-      </div>
+      <LeaderboardEntriesTable entries={cLbEntries} />
     </div>
   );
 };

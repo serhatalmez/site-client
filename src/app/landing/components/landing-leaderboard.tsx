@@ -102,6 +102,25 @@ export const CreatorLeaderboard = () => {
       prize: getPrize(index),
     })) as LeaderboardEntryForTable[]) || [];
 
+  const cLbEntries = participants.map((entry, index) => ({
+    ...entry,
+    rank: index + 1,
+    prize: creatorPrizeDistribution[index] || 0,
+    totalWager: entry.totalAmount,
+    totalPoints: entry.totalAmount,
+    tickets: 0,
+  })) as LeaderboardEntryForTable[];
+
+  const ownLbEntries =
+    (ownCreatorLeaderboard?.data?.users.map((entry, index) => ({
+      ...entry,
+      rank: index + 1,
+      prize: creatorPrizeDistribution[index] || 0,
+      totalWager: entry.totalAmount,
+      totalPoints: entry.totalAmount,
+      tickets: 0,
+    })) as LeaderboardEntryForTable[]) || [];
+
   const switchTab = (index: number) => {
     setCurrentTab(
       index === 0
@@ -179,34 +198,15 @@ export const CreatorLeaderboard = () => {
       </div>
       <div className="w-full flex-col rounded-md bg-sidebar py-3">
         {currentTab === "creator" && (
-          <div className="w-full min-w-full border-spacing-8">
-            {haveUsedCode && (
-              <CreatorLeaderboardEntries
-                participants={participants}
-                prizeDistribution={creatorPrizeDistribution}
-              />
-            )}
+          <div className="flex flex-col gap-3 md:px-3">
+            <LeaderboardEntriesTable entries={cLbEntries} />
           </div>
         )}
-        {currentTab === "ownCreatorLeaderboard" &&
-          ownCreatorLeaderboard?.data?.users &&
-          ownCreatorLeaderboard.data.users.length > 0 && (
-            <div className="flex flex-col gap-3 md:px-3">
-              {ownCreatorLeaderboard.data.users.map((item, index) => (
-                <ParticipantEntry
-                  key={index}
-                  index={index}
-                  item={item}
-                  prize={
-                    ownCreatorLeaderboard.data
-                      ? ownCreatorLeaderboard.data.prizeDistribution?.[index] ||
-                        0
-                      : 0
-                  }
-                />
-              ))}
-            </div>
-          )}
+        {currentTab === "ownCreatorLeaderboard" && (
+          <div className="flex flex-col gap-3 md:px-3">
+            <LeaderboardEntriesTable entries={ownLbEntries} />
+          </div>
+        )}
         {currentTab === "general" && (
           <div className="flex flex-col gap-3 md:px-3">
             <LeaderboardEntriesTable entries={entries} />
