@@ -94,18 +94,14 @@ const LeaderboardEntryComponent = ({
 
 const LeaderboardEntriesTable = ({
   entries,
-  isRaffle,
 }: {
   entries: LeaderboardEntryForTable[];
-  isRaffle: boolean;
 }) => {
   return (
     <>
       <div className="z-10 flex w-full flex-col gap-1.5">
         <div className="auto-cols-[1fr] grid-cols-leaderboard flex-row-reverse justify-between gap-x-6 rounded-lg px-3 py-2 text-left text-sm font-semibold text-light-3 max-md:flex md:grid md:px-6">
-          <div className="flex items-center justify-center">
-            {/* <Trophy className="size-3" /> */}#
-          </div>
+          <div className="flex items-center justify-center">#</div>
 
           <div>User</div>
           <div className="max-md:hidden">Points</div>

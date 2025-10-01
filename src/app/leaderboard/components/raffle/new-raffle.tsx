@@ -100,7 +100,7 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
       </div>
 
       <div className="relative flex size-full flex-col items-center justify-center gap-2.5">
-        <LeaderboardEntriesTable isRaffle={true} entries={entries} />
+        <LeaderboardEntriesTable entries={entries} />
       </div>
       <PastRaffle />
     </div>

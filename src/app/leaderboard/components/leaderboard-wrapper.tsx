@@ -95,16 +95,19 @@ const LeaderboardWrapper = () => {
             : "[background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]",
         )}
       />
-      <div className="absolute left-0 top-0 h-[60vh] w-full">
+      <div className="absolute -top-8 left-0 h-[60vh] w-full">
         <Image
           src={
             activeTab === 0
-              ? "https://cdn.csgold.bet/assets/v2/lb/lb_newheader.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/rf_new_header.webp"
+              ? "https://cdn.csgold.bet/assets/v2/lb/kings.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/raffle.webp"
           }
           alt="Leaderboard Background"
           fill
-          className={cn("object-cover", activeTab !== 0 && "object-cover")}
+          className={cn(
+            "object-fill opacity-5",
+            activeTab === 1 && "opacity-10",
+          )}
           priority
         />
       </div>
