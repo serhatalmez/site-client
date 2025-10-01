@@ -2685,7 +2685,7 @@ msgstr "Enter tip amount"
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-input.tsx
 msgid "tip.modal.enter_username"
-msgstr "Enter username or Steam64 ID"
+msgstr "Enter username or ID"
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-input.tsx
