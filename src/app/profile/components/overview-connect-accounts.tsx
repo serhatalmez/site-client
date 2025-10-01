@@ -9,7 +9,6 @@ import type { OverviewItemProps } from "@/features/profile/types";
 import { useModal } from "@/hooks/useModal";
 import DiscordIcon from "@/icons/discord.svg";
 import GoogleIcon from "@/icons/google.svg";
-import CSGoldIcon from "@/icons/logo-simple.svg";
 import SteamIcon from "@/icons/steam.svg";
 
 const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
@@ -46,16 +45,16 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
     },
-    {
-      type: "CSGold",
-      icon: CSGoldIcon,
-      color: "#4A3D13",
-      secondaryColor: "#FFC91A",
-      buttonTextColor: "#000000",
-      connected: Boolean(me.email && me.hasPassword),
-      isActive: true,
-      url: "",
-    },
+    // {
+    //   type: "CSGold",
+    //   icon: CSGoldIcon,
+    //   color: "#4A3D13",
+    //   secondaryColor: "#FFC91A",
+    //   buttonTextColor: "#000000",
+    //   connected: Boolean(me.email && me.hasPassword),
+    //   isActive: true,
+    //   url: "",
+    // },
   ];
 
   return (
