@@ -22,7 +22,7 @@ import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import { cn } from "@/lib/utils";
 
-import { fetchInfoUser } from "../api/rewards-api";
+import { fetchInfoUser, fetchRankcaseForUser } from "../api/rewards-api";
 import CaseDisplay from "./case-display";
 import CreatorProgramBanner from "./footer";
 import RankCases from "./rank-cases";
@@ -163,11 +163,10 @@ const Rewards = () => {
       return;
     }
 
+    const RankCaseResponse = await fetchRankcaseForUser(caseId);
+
     inspectRewardCaseModal.openModal({
-      response: {
-        success: true,
-        data: rankCase,
-      },
+      response: RankCaseResponse,
       rank: rankToUse,
       keys: rankCase.keysAmount || 0,
       initialTimer: rankCase.timer,
@@ -186,11 +185,10 @@ const Rewards = () => {
       return;
     }
 
+    const RankCaseResponse = await fetchRankcaseForUser(caseId);
+
     inspectRewardCaseModal.openModal({
-      response: {
-        success: true,
-        data: rankCase,
-      },
+      response: RankCaseResponse,
       rank: rankToUse,
       keys: rankCase.keysAmount || 0,
       initialTimer: rankCase.timer,
