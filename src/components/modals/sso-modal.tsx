@@ -82,7 +82,7 @@ const SSOModal: React.FC = () => {
           </p>
           <Button
             className="w-full"
-            disabled={true}
+            disabled={!isLogin}
             onClick={async () => {
               let success = false;
 
