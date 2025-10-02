@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
@@ -11,6 +11,7 @@ import type {
 import Coin from "@/icons/coin.svg";
 import Points from "@/icons/points.svg";
 
+import { LBHeaderTimer } from "./lb-header-timer";
 import { LeaderboardEntriesTable } from "./leaderboard-entries";
 interface CreatorLeaderboardPageProps {
   creatorData: CreatorLeaderboard;
@@ -23,23 +24,14 @@ const CreatorLeaderboardPage = ({
   const [prizeDistribution, setPrizeDistribution] = useState<number[]>([]);
   const [endDate, setEndDate] = useState<string>("");
   const [ownPlacement, setOwnPlacement] = useState<number | null>(null);
-  const [timeLeft, setTimeLeft] = useState<{
-    days: number;
-    hours: number;
-    minutes: number;
-    seconds: number;
-  }>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
   const [ownData, setOwnData] = useState<IParticipant | null>(null);
+
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
     })),
   );
+
   useEffect(() => {
     if (creatorData) {
       setParticipants(creatorData.users);
@@ -64,33 +56,6 @@ const CreatorLeaderboardPage = ({
       }
     }
   }, [me, participants]);
-
-  const getTimeRemaining = useCallback(() => {
-    const now = new Date();
-    const end = new Date(creatorData?.end || now);
-    const total = end.getTime() - now.getTime();
-    const seconds = Math.floor((total / 1000) % 60);
-    const minutes = Math.floor((total / 1000 / 60) % 60);
-    const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
-    const days = Math.floor(total / (1000 * 60 * 60 * 24));
-    return {
-      days,
-      hours,
-      minutes,
-      seconds,
-    };
-  }, [creatorData]);
-
-  useEffect(() => {
-    const updateTimeLeft = () => {
-      setTimeLeft(getTimeRemaining());
-    };
-
-    updateTimeLeft();
-    const timer = setInterval(updateTimeLeft, 1000);
-
-    return () => clearInterval(timer);
-  }, [getTimeRemaining]);
 
   const cLbEntries = participants.map((entry, index) => ({
     ...entry,
@@ -144,7 +109,7 @@ const CreatorLeaderboardPage = ({
             className="rounded-full object-cover"
           />
         </div>
-        <TimerBoxComponent timeLeft={timeLeft} />
+        <LBHeaderTimer endDate={endDate} />
       </div>
       <LeaderboardEntriesTable entries={cLbEntries} />
     </div>
@@ -168,51 +133,3 @@ const TextBoxComponent = ({
   );
 };
 TextBoxComponent.displayName = "TextBoxComponent";
-
-const TimerBoxComponent = ({
-  timeLeft,
-}: {
-  timeLeft: {
-    days: number;
-    hours: number;
-    minutes: number;
-    seconds: number;
-  };
-}) => {
-  return (
-    <div className="flex items-center gap-2 max-md:order-2 max-md:w-full">
-      <div className="flex w-20 flex-col gap-3 rounded-lg border border-white/10 bg-light-5 px-4 py-3 max-md:w-full">
-        <div className="text-center text-xl font-bold text-light-1">
-          {timeLeft.days}
-        </div>
-        <div className="text-center text-sm font-medium text-light-2">Days</div>
-      </div>
-      <div className="flex w-20 flex-col gap-3 rounded-lg border border-white/10 bg-light-5 px-4 py-3 max-md:w-full">
-        <div className="text-center text-xl font-bold text-light-1">
-          {timeLeft.hours}
-        </div>
-        <div className="text-center text-sm font-medium text-light-2">
-          Hours
-        </div>
-      </div>
-      <div className="flex w-20 flex-col gap-3 rounded-lg border border-white/10 bg-light-5 px-4 py-3 max-md:w-full">
-        <div className="text-center text-xl font-bold text-light-1">
-          {timeLeft.minutes}
-        </div>
-        <div className="text-center text-sm font-medium text-light-2">
-          Minutes
-        </div>
-      </div>
-      <div className="flex w-20 flex-col gap-3 rounded-lg border border-white/10 bg-light-5 px-4 py-3 max-md:w-full">
-        <div className="text-center text-xl font-bold text-light-1">
-          {timeLeft.seconds}
-        </div>
-        <div className="text-center text-sm font-medium text-light-2">
-          Seconds
-        </div>
-      </div>
-    </div>
-  );
-};
-
-TimerBoxComponent.displayName = "TimerBoxComponent";

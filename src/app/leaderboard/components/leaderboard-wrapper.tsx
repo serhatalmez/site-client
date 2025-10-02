@@ -104,10 +104,7 @@ const LeaderboardWrapper = () => {
           }
           alt="Leaderboard Background"
           fill
-          className={cn(
-            "object-fill opacity-5",
-            activeTab === 1 && "opacity-10",
-          )}
+          className={cn("object-fill opacity-10")}
           priority
         />
       </div>
@@ -140,7 +137,7 @@ const LeaderboardWrapper = () => {
           {activeTab !== 0 && (
             <div
               className={cn(
-                "text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2",
+                "text-[32px] font-bold text-white max-md:mt-2 lg:absolute lg:left-1/2 lg:-translate-x-1/2",
                 activeTab === 0 && "max-md:hidden",
               )}
             >

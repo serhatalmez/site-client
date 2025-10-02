@@ -83,21 +83,21 @@ const Leaderboard = () => {
             alt="Coin Tilted"
             width={40}
             height={40}
-            className="absolute bottom-10 right-12 rotate-[-15.3deg] animate-[floating_3s_infinite] opacity-30"
+            className="absolute bottom-10 right-12 rotate-[-15.3deg] animate-[floating_3s_infinite] opacity-30 delay-0"
           />
           <Image
             src="https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp"
             alt="Coin Tilted"
             width={18}
             height={18}
-            className="absolute right-24 top-4 rotate-[103.62deg] animate-[floating_3s_infinite] opacity-20"
+            className="absolute right-24 top-4 rotate-[103.62deg] animate-[floating_3s_infinite] opacity-20 delay-1000"
           />
           <Image
             src="https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp"
             alt="Coin Tilted"
             width={35}
             height={35}
-            className="absolute left-14 top-8 rotate-[103.62deg] animate-[floating_3s_infinite] opacity-20"
+            className="absolute left-14 top-8 rotate-[103.62deg] animate-[floating_3s_infinite] opacity-20 delay-300"
           />
         </div>
         <Image
