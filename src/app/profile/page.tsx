@@ -39,10 +39,8 @@ export const metadata: Metadata = {
 
 export default async function ProfilePage() {
   return (
-    <div className="relative flex size-full items-center justify-center">
-      <div className="main-padding size-full h-full text-white">
-        <ProfileTabs />
-      </div>
+    <div className="main-padding size-full">
+      <ProfileTabs />
     </div>
   );
 }

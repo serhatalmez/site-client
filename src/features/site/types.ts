@@ -74,6 +74,6 @@ interface IServerInfo {
   cloudflare_siteKey: string;
 }
 
-export type { IServerInfo };
+export type { CaseTimingsInterface, IServerInfo };
 
 export { GameType };

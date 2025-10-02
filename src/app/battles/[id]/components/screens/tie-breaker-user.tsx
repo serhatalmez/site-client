@@ -1,6 +1,9 @@
 import Image from "next/image";
 
-import { getPlayerModeTieStyles } from "@/app/battles/utils/color-utils";
+import {
+  getPlayerModeTieStyles,
+  getPlayerModeTileColor,
+} from "@/app/battles/utils/color-utils";
 import { LevelArea } from "@/components/level-area";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
@@ -13,12 +16,18 @@ export interface TieBreakerUserProps {
   user: TieBreakerUserInterface;
   mode: EBattlePlayerMode;
   displayWinner: boolean;
-  index: number;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
-const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
+const TieBreakerUser = ({
+  user,
+  mode,
+  displayWinner,
+  ref,
+}: TieBreakerUserProps) => {
   return (
     <div
+      ref={ref}
       className={cn(
         "flex h-[72px] w-[120px] items-center justify-center relative transition-all duration-300 align-middle",
         getPlayerModeTieStyles(mode, user.seat),
@@ -35,15 +44,20 @@ const TieBreakerUser = ({ user, mode, displayWinner }: TieBreakerUserProps) => {
       <div
         className={cn(
           "absolute z-20 h-full w-0 border-b-2 transition-all duration-700 border-transparent",
-          user.isWinner &&
-            displayWinner &&
-            "w-[2000px] !shadow-[0_0_72px_10px_rgba(90,234,1,0.5) !border-green-1",
+          user.isWinner && displayWinner && "w-[2000px]",
+          getPlayerModeTieStyles(mode, user.seat),
         )}
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, transparent 0%, #71E42A 20%, #3E7E17 55%, #3E7E17 80%, transparent)",
-          transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
-        }}
+        style={
+          user.isWinner && displayWinner
+            ? {
+                transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
+                boxShadow: `0px 0px 32px 10px ${getPlayerModeTileColor(mode, user.seat)}80`,
+              }
+            : {
+                transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
+                boxShadow: "none",
+              }
+        }
       />
 
       <div

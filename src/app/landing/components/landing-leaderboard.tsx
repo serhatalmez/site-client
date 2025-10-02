@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import LeaderboardTimer from "@/app/leaderboard/components/leaderboard-timer";
-import { LeaderboardEntriesNormal } from "@/app/leaderboard/components/other-entries";
 import { Tabs } from "@/components/tabs";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
@@ -108,21 +107,21 @@ export const CreatorLeaderboard = () => {
   };
 
   return (
-    <div className="mt-16 flex w-full flex-col gap-4">
+    <div className="flex w-full flex-col gap-4">
       <div className="flex w-full items-center justify-between gap-4 max-md:flex-wrap">
         <div className="[&_div]justify-between flex gap-2 max-md:w-full [&_div]:flex-nowrap">
           <Tabs
             tabs={[
               {
                 name: "Leaderboard",
-                icon: <Leaderboard />,
+                icon: Leaderboard,
                 content: null,
               },
               ...(me && haveUsedCode
                 ? [
                     {
                       name: `${creatorName} Leaderboard`,
-                      icon: <GiftFilled />,
+                      icon: GiftFilled,
                       content: null,
                     },
                   ]
@@ -131,7 +130,7 @@ export const CreatorLeaderboard = () => {
                 ? [
                     {
                       name: "My Leaderboard",
-                      icon: <GiftFilled />,
+                      icon: GiftFilled,
                       content: null,
                     },
                   ]
@@ -164,15 +163,6 @@ export const CreatorLeaderboard = () => {
         </div>
       </div>
       <div className="w-full flex-col rounded-md bg-sidebar py-3">
-        <div className="flex justify-between px-4 pb-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:flex-col max-md:gap-2">
-          <div className="w-full text-left">User</div>
-
-          <div className="flex items-center gap-16 max-md:gap-3">
-            <div className="text-left">Points</div>
-            <div className="text-right max-md:w-full">Prize</div>
-            <div className="text-end">Rank</div>
-          </div>
-        </div>
         {currentTab === "creator" && (
           <div className="w-full min-w-full border-spacing-8">
             {haveUsedCode && (
@@ -204,7 +194,7 @@ export const CreatorLeaderboard = () => {
           )}
         {currentTab === "general" && (
           <div className="flex flex-col gap-3 md:px-3">
-            <LeaderboardEntriesNormal size={10} />
+            {/* <LeaderboardEntriesNormal size={10} /> */}
           </div>
         )}
       </div>
@@ -222,7 +212,7 @@ export const CreatorLeaderboardEntries = ({
   boxClassName?: string;
 }) => {
   return (
-    <div className={`flex flex-col gap-3 md:px-3 ${boxClassName}`}>
+    <td>
       {participants.map((participant, index) => (
         <ParticipantEntry
           key={index}
@@ -231,6 +221,6 @@ export const CreatorLeaderboardEntries = ({
           prize={prizeDistribution[index] || 0}
         />
       ))}
-    </div>
+    </td>
   );
 };

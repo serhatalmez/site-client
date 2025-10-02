@@ -17,7 +17,7 @@ const SheetOverlay = React.forwardRef<
   <SheetPrimitive.Overlay
     className={cn(
       // 60px is the height of the header
-      "fixed inset-0 z-50 bg-black/50 mt-[60px] -mb-[60px] transition data-[state=open]:duration-0 data-[state=closed]:duration-300  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-black/50 max-lg:mt-[61px] mt-[60px] max-lg:max-h-[calc(100vh-125px)] transition data-[state=open]:duration-0 data-[state=closed]:duration-300  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}
     {...props}

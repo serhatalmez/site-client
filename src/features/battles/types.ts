@@ -79,7 +79,6 @@ interface CaseInterface {
   imageUrl: string;
   tags: (keyof typeof CASE_TAGS)[];
   isRankCase: boolean;
-  cooldownPeriod: Date | null;
 }
 
 interface CaseWithSkinsInterface extends CaseInterface {

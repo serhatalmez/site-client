@@ -1,0 +1,73 @@
+import { useEffect, useRef } from "react";
+
+interface LBHeaderTimerProps {
+  endDate: string | null;
+}
+
+const LBHeaderTimer = ({ endDate, type }: LBHeaderTimerProps) => {
+  const daysRef = useRef<HTMLSpanElement>(null);
+  const hoursRef = useRef<HTMLSpanElement>(null);
+  const minutesRef = useRef<HTMLSpanElement>(null);
+  const secondsRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const updateTimer = () => {
+      if (!endDate) return;
+
+      const end = new Date(endDate).getTime();
+      const now = new Date().getTime();
+      const difference = end - now;
+
+      if (difference > 0) {
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24))
+          .toString()
+          .padStart(2, "0");
+        const hours = Math.floor(
+          (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        )
+          .toString()
+          .padStart(2, "0");
+        const minutes = Math.floor(
+          (difference % (1000 * 60 * 60)) / (1000 * 60),
+        )
+          .toString()
+          .padStart(2, "0");
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000)
+          .toString()
+          .padStart(2, "0");
+
+        if (daysRef.current) daysRef.current.textContent = days;
+        if (hoursRef.current) hoursRef.current.textContent = hours;
+        if (minutesRef.current) minutesRef.current.textContent = minutes;
+        if (secondsRef.current) secondsRef.current.textContent = seconds;
+      }
+    };
+
+    updateTimer();
+    const timer = setInterval(updateTimer, 1000);
+
+    return () => clearInterval(timer);
+  }, [endDate]);
+  return (
+    <div className="pointer-events-none flex w-fit select-none items-center justify-center gap-3 rounded-full bg-dark-1 px-6 py-4">
+      <div className="flex items-center gap-1 uppercase">
+        <span className="font-bold text-light-2" ref={daysRef}></span>
+        <span className="text-md text-light-3">DAYS</span>
+      </div>
+      <div className="flex items-center gap-1 uppercase">
+        <span className="font-bold text-light-2" ref={hoursRef}></span>
+        <span className="text-md text-light-3">HOURS</span>
+      </div>
+      <div className="flex items-center gap-1 uppercase">
+        <span className="font-bold text-light-2" ref={minutesRef}></span>
+        <span className="text-md text-light-3">MINUTES</span>
+      </div>
+      <div className="flex items-center gap-1 uppercase">
+        <span className="font-bold text-light-2" ref={secondsRef}></span>
+        <span className="text-md text-light-3">SECONDS</span>
+      </div>
+    </div>
+  );
+};
+
+export { LBHeaderTimer };

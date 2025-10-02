@@ -72,6 +72,46 @@ img {
     transform-origin: left;
   }
 }
+
+@keyframes scaleDownAndFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(2);
+    transform-origin: center;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: center;
+  }
+}
+
+@keyframes scaleUpAndFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: center;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+    transform-origin: center;
+  }
+}
+
+@keyframes scaleZeroAndFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: center;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: center;
+  }
+}
+
 .blur-pulse {
   animation: blurPulse 50ms linear;
 }
@@ -825,7 +865,6 @@ video {
   padding: 0;
   font-size: 100%;
   font: inherit;
-  vertical-align: baseline;
 }
 /* HTML5 display-role reset for older browsers */
 article,

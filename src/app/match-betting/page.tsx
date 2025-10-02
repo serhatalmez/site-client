@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from "react";
 import root from "react-shadow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
-import { getToken } from "@/features/matchbetting/domain";
+import { getToken } from "@/features/match-betting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getServerLocale } from "@/utils/locale";

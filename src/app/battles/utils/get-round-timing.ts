@@ -1,0 +1,71 @@
+import type {
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+} from "@/features/battles/types";
+import type { CaseTimingsInterface } from "@/features/site/types";
+
+import isGoldenRound from "./is-golden-round";
+
+const getRoundTiming = (
+  isGoldenSpin: boolean,
+  isFastSpin: boolean,
+  drops: CaseSkinInterface[][],
+  totalRounds: number,
+  caseTimings: CaseTimingsInterface,
+  allCases: CaseWithSkinsInterface[],
+): { duration: number }[] => {
+  const timings = [];
+
+  for (let round = 0; round < totalRounds; round++) {
+    const isGold = isGoldenRound(drops[round], allCases[round]);
+    const timing = calculateTiming(
+      isGoldenSpin,
+      isGold,
+      isFastSpin,
+      caseTimings,
+    );
+    timings.push(timing);
+  }
+
+  return timings;
+};
+
+function calculateTiming(
+  isGoldenSpin: boolean,
+  isGold: boolean,
+  isFastSpin: boolean,
+  caseTimings: CaseTimingsInterface,
+): { duration: number } {
+  const {
+    FAST_GOLDEN_SPIN,
+    GOLDEN_SPIN,
+    FAST_SPIN,
+    FAST_DELAY,
+    NORMAL_SPIN,
+    NORMAL_DELAY,
+    GOLDEN_ANIMATION,
+    CENTER_DELAY,
+  } = caseTimings;
+
+  let duration = 0;
+  let delay = 0;
+  let extraDelay = (CENTER_DELAY || 0) + 350;
+
+  if (isFastSpin) {
+    duration = FAST_SPIN || 2000;
+    delay = FAST_DELAY || 1500;
+  } else {
+    duration = NORMAL_SPIN || 8500;
+    delay = NORMAL_DELAY || 2000;
+  }
+
+  if (isGoldenSpin && isGold) {
+    extraDelay =
+      GOLDEN_ANIMATION +
+        (isFastSpin ? FAST_GOLDEN_SPIN + 1000 : GOLDEN_SPIN + 2000) || 0;
+  }
+
+  return { duration: duration + delay + extraDelay };
+}
+
+export default getRoundTiming;

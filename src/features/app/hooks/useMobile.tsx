@@ -34,5 +34,5 @@ export function useDeviceSize() {
     }
   }, [isMobile, isTablet]);
 
-  return { isMobile, isTablet };
+  return { isMobile, isTablet, isDesktop: !isMobile && !isTablet };
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { CreatorLeaderboardEntries } from "@/app/landing/components/creator-leaderboard";
+import { CreatorLeaderboardEntries } from "@/app/landing/components/landing-leaderboard";
 import { useAppStore } from "@/features/app/store";
 import type {
   CreatorLeaderboard,

@@ -145,7 +145,7 @@ const Transactions = () => {
   const CashierTabs = [
     ...CASHIER_TRANSACTIONS_TABS.map(({ type, icon: Icon, trueType }) => ({
       name: type,
-      icon: Icon ? <Icon /> : null,
+      icon: Icon,
       onClick: () => handleTypeChange(trueType),
     })),
   ];

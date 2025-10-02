@@ -11,15 +11,18 @@ import type { CaseBattleInterface } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import Cases from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
+import Refresh from "@/icons/refresh.svg";
 
 import Winners from "./winners";
 
 function BattleFinished({
   battle,
   currentState,
+  handleReplayBattle,
 }: {
   battle: CaseBattleInterface;
   currentState: BattleStates;
+  handleReplayBattle: () => void;
 }) {
   const router = useRouter();
   const hasPlayedRef = React.useRef(false);
@@ -92,6 +95,14 @@ function BattleFinished({
       >
         <Cases />
         <Trans id="battle.finished.recreate">Recreate Battle</Trans>
+      </Button>
+      <Button
+        size="hug-sm"
+        onClick={handleReplayBattle}
+        className="animate-fade-in-up opacity-0 delay-300"
+      >
+        <Refresh />
+        <Trans id="battle.finished.replay">Replay</Trans>
       </Button>
       <div className="absolute -z-10 size-[160px] animate-fade-in rounded-full bg-green-1/60 blur-[80px]" />
     </div>

@@ -4,17 +4,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Button } from "./ui/button";
+interface TabItem {
+  name: string | React.ReactNode;
+  icon?: React.ElementType;
+  content?: React.ReactNode;
+  id?: string;
+  onClick?: () => void;
+}
 
 interface TabsProps {
-  tabs: {
-    name: string | React.ReactNode;
-    icon?: React.ReactNode;
-    content?: React.ReactNode;
-    id?: string;
-    onClick?: () => void;
-  }[];
-  buttonVariant?: "default" | "ghost" | "green" | "secondary";
+  tabs: TabItem[];
   defaultIndex?: number;
   currentIndex?: number;
   containerClassName?: string;
@@ -22,10 +21,30 @@ interface TabsProps {
   tabsClassName?: string;
   onTabChange?: (index: number) => void;
   showContent?: boolean;
-  onClick?: () => void;
   renderContent?: (index: number) => React.ReactNode;
   disabled?: boolean;
+  mode?: "horizontal" | "vertical" | "forced-vertical"; // "horizontal" (default), "vertical" (desktop only), "forced-vertical" (always vertical)
 }
+
+// Mode-based variants outside the component for performance and clarity
+const containerVariants = {
+  horizontal: "flex flex-col items-start gap-4",
+  vertical: "flex flex-col items-start gap-4 md:flex-row",
+  "forced-vertical": "flex flex-row items-start gap-4 w-full",
+};
+
+const tabListVariants = {
+  horizontal: "flex-wrap md:flex-nowrap gap-2 w-full",
+  vertical:
+    "flex-wrap gap-2 w-full pb-1.5 md:flex-col md:min-w-[185px] md:w-auto",
+  "forced-vertical": "flex-col gap-2 min-w-[160px] w-auto",
+};
+
+const tabButtonVariants = {
+  horizontal: "",
+  vertical: "md:min-w-[120px] md:justify-start",
+  "forced-vertical": "min-w-[120px] text-left justify-start",
+};
 
 const Tabs = ({
   tabs,
@@ -36,80 +55,150 @@ const Tabs = ({
   buttonClassName,
   tabsClassName,
   renderContent,
-  buttonVariant = "default",
   showContent = true,
   disabled = false,
+  mode = "horizontal",
 }: TabsProps) => {
+  // State for selected tab
   const [selectedIndex, setSelectedIndex] = useState(
-    currentIndex ? currentIndex : defaultIndex,
+    currentIndex ?? defaultIndex,
   );
-  const [direction, setDirection] = useState(0);
+  // Refs for container and tab elements
   const containerRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // State for tab positions (for animated background)
+  const [tabRects, setTabRects] = useState<
+    { left: number; top: number; width: number; height: number }[]
+  >([]);
 
+  // Controlled mode: keep selectedIndex in sync with currentIndex
   useEffect(() => {
-    if (currentIndex !== undefined) {
-      setSelectedIndex(currentIndex);
-    }
+    if (currentIndex !== undefined) setSelectedIndex(currentIndex);
   }, [currentIndex]);
 
+  // Helper to recalculate tab positions for animated background
+  const recalculateTabRects = () => {
+    if (!containerRef.current) return;
+    setTabRects(
+      tabRefs.current.map((btn) => {
+        if (!btn || !containerRef.current)
+          return { left: 0, top: 0, width: 0, height: 0 };
+        const rect = btn.getBoundingClientRect();
+        const parentRect = containerRef.current.getBoundingClientRect();
+        return {
+          left: rect.left - parentRect.left,
+          top: rect.top - parentRect.top,
+          width: rect.width,
+          height: rect.height,
+        };
+      }),
+    );
+  };
+
+  // Calculate tab positions for animated background on mount, tab change, and window resize
+  useEffect(() => {
+    recalculateTabRects();
+
+    window.addEventListener("resize", recalculateTabRects);
+
+    return () => {
+      window.removeEventListener("resize", recalculateTabRects);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tabs.length, selectedIndex]);
+
+  // Tab change handler
   const handleTabChange = (index: number) => {
-    setDirection(index > selectedIndex ? 1 : -1);
-
-    if (tabs[index].onClick) {
-      tabs[index].onClick();
-    }
-    if (onTabChange) {
-      onTabChange(index);
-    } else {
-      setSelectedIndex(index);
-    }
+    if (tabs[index].onClick) tabs[index].onClick();
+    if (onTabChange) onTabChange(index);
+    else setSelectedIndex(index);
   };
 
-  const slideVariants = {
-    enter: () => ({
-      opacity: 0,
-    }),
-    center: {
-      zIndex: 1,
-      opacity: 1,
-    },
-    exit: () => ({
-      zIndex: 0,
-      opacity: 0,
-    }),
-  };
+  // Orientation logic
+  const isForcedVertical = mode === "forced-vertical";
+  const isVertical = mode === "vertical" || isForcedVertical;
 
   return (
-    <div className={cn("flex flex-col items-start gap-4", containerClassName)}>
+    <div className={cn(containerVariants[mode], containerClassName)}>
       <div
         ref={containerRef}
         className={cn(
-          "relative flex flex-wrap md:flex-nowrap gap-2 w-full overflow-hidden rounded-md bg-dark-1 p-1 pb-1.5",
+          "relative flex overflow-hidden rounded-lg bg-dark-2 p-2",
+          tabListVariants[mode],
           tabsClassName,
         )}
+        style={{ position: "relative" }}
       >
+        {/* Animated background */}
+        {tabRects[selectedIndex] && (
+          <div
+            className="absolute z-0 rounded-md bg-dark-1 transition-all duration-150"
+            style={{
+              transitionTimingFunction: "cubic-bezier(0.77, 0, 0.175, 1)",
+              left: tabRects[selectedIndex].left,
+              top: tabRects[selectedIndex].top,
+              width: tabRects[selectedIndex].width,
+              height: tabRects[selectedIndex].height,
+            }}
+          />
+        )}
         {tabs.map((tab, index) => (
-          <Button
+          <div
             key={"tab.name" + index}
-            className={buttonClassName + " flex-grow"}
-            onClick={() => handleTabChange(index)}
-            variant={index === selectedIndex ? buttonVariant : "ghost"}
-            disabled={disabled}
-            size="sm"
+            ref={(el) => {
+              tabRefs.current[index] = el;
+            }}
+            className={cn(
+              "flex-grow z-10 text-light-4 *:transition-all *:ease-in-out *:duration-200 relative cursor-pointer group select-none py-2 px-3 text-sm font-semibold rounded-md transition-colors duration-150 flex items-center justify-center gap-2",
+              tabButtonVariants[mode],
+              buttonClassName,
+              disabled && "opacity-50 pointer-events-none",
+            )}
+            tabIndex={disabled ? -1 : 0}
+            role="tab"
+            aria-selected={selectedIndex === index}
+            aria-disabled={disabled}
+            aria-controls={tab.id ? `tabpanel-${tab.id}` : `tabpanel-${index}`}
+            id={tab.id ? `tab-${tab.id}` : `tab-${index}`}
+            onClick={() => !disabled && handleTabChange(index)}
+            onKeyDown={(e) => {
+              if (!disabled && (e.key === "Enter" || e.key === " ")) {
+                handleTabChange(index);
+              }
+            }}
           >
             {tab.icon && (
-              <span className="transition-transform duration-150 ease-in-out group-hover:scale-110">
-                {tab.icon}
-              </span>
+              <tab.icon className="!size-4 group-hover:!text-yellow-2 group-aria-[selected=true]:text-yellow-2" />
             )}
-            <span>{tab.name}</span>
-          </Button>
+            <span className="group-hover:text-white group-aria-[selected=true]:text-white">
+              {tab.name}
+            </span>
+          </div>
         ))}
       </div>
 
       {showContent && (
-        <div className="relative w-full overflow-hidden">
-          <div className="w-full">{tabs[selectedIndex]?.content}</div>
+        <div
+          className={cn(
+            isVertical ? "flex-1 w-full" : "relative w-full overflow-hidden",
+          )}
+        >
+          <div
+            className="w-full"
+            id={
+              tabs[selectedIndex]?.id
+                ? `tabpanel-${tabs[selectedIndex]?.id}`
+                : `tabpanel-${selectedIndex}`
+            }
+            role="tabpanel"
+            aria-labelledby={
+              tabs[selectedIndex]?.id
+                ? `tab-${tabs[selectedIndex]?.id}`
+                : `tab-${selectedIndex}`
+            }
+          >
+            {tabs[selectedIndex]?.content}
+          </div>
         </div>
       )}
 

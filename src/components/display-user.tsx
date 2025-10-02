@@ -19,6 +19,7 @@ type IShortUser = {
   };
   isAnon?: boolean;
   role?: string;
+  placeholder?: boolean;
 };
 
 const DisplayUser = ({
@@ -92,7 +93,7 @@ const DisplayUser = ({
             onClick={onClick}
           />
         )}
-        {!noLevel && user.currentLevel && !isAnon && (
+        {!noLevel && user.currentLevel && !isAnon && !user.placeholder && (
           <LevelArea
             level={user.currentLevel.Level}
             rank={user.currentLevel.Tier}
@@ -102,8 +103,13 @@ const DisplayUser = ({
           />
         )}
         {isAnon && (
-          <div className="flex size-8 rounded bg-gradient-to-b from-[#41485E] to-[#202430] p-2">
-            <Anon className="size-4" />
+          <div
+            className="flex rounded bg-gradient-to-b from-[#41485E] to-[#202430] items-center justify-center aspect-square"
+            style={{
+              width: avatarSize || 32,
+            }}
+          >
+            <Anon style={{ width: (avatarSize || 32) - 12 }} />
           </div>
         )}
       </div>

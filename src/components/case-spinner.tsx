@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import Arrow from "@/icons/arrow.svg";
+import BattleDivider from "@/icons/battle_divider.svg";
 import { cn } from "@/lib/utils";
 
 const HUD_COLORS = {
@@ -64,6 +65,34 @@ export const CaseSpinner = ({
         <>
           {(showSeparate && twoRows && (
             <>
+              <BattleDivider
+                className="absolute top-0 z-30 flex h-1/2 w-[24px] flex-col items-center justify-center"
+                style={{
+                  left: `33%`,
+                  transform: "translateX(-0%)",
+                }}
+              />
+              <BattleDivider
+                className="absolute top-0 z-30 flex h-1/2 w-[24px] flex-col items-center justify-center"
+                style={{
+                  left: `66%`,
+                  transform: "translateX(-0%)",
+                }}
+              />
+              <BattleDivider
+                className="absolute bottom-0 z-30 flex h-1/2 w-[24px] flex-col items-center justify-center"
+                style={{
+                  left: `33%`,
+                  transform: "translateX(-0%)",
+                }}
+              />
+              <BattleDivider
+                className="absolute bottom-0 z-30 flex h-1/2 w-[24px] flex-col items-center justify-center"
+                style={{
+                  left: `66%`,
+                  transform: "translateX(-0%)",
+                }}
+              />
               <Arrow
                 className={cn(
                   "absolute -left-3 z-[12] h-auto w-6 top-3/4 -translate-y-3/4",
@@ -112,9 +141,9 @@ export const CaseSpinner = ({
       <div
         className={cn(
           "relative flex size-full items-center justify-center overflow-hidden md:w-full !flex-row",
-          twoRows && "grid grid-cols-3 gap-3",
-          showSeparate && "py-2",
-          "flex-col size-full bg-[linear-gradient(180deg,#191B23_0%,#30303E_50%,#191B23_100%)]",
+          twoRows && "grid grid-cols-3",
+          // showSeparate && "py-2",
+          "flex-col size-full bg-dark-3 border border-dark-1 rounded-lg",
         )}
       >
         {children}

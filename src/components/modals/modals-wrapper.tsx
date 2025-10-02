@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -74,8 +75,27 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
 export default function ModalsWrapper() {
   const [mounted, setMounted] = useState(false);
   // Get modal open state and data from store
-  const modals = useModalStore((state) => state.modals);
-  const datas = useModalStore((state) => state.datas);
+  const { modals, datas, open } = useModalStore((state) => state);
+
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const modal = searchParams.get("m")?.toUpperCase();
+    if (!modal || !(modal in EModalType)) return;
+
+    open(modal as EModalType);
+
+    // Remove the query parameter from the URL without refreshing the page
+    const params = new URLSearchParams(window.location.search);
+
+    params.delete("m");
+    const newUrl =
+      window.location.pathname +
+      (params.toString() ? `?${params.toString()}` : "") +
+      window.location.hash;
+
+    window.history.replaceState({}, "", newUrl);
+  }, [searchParams, open]);
 
   useEffect(() => {
     setMounted(true);

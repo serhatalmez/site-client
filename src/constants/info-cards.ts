@@ -15,6 +15,8 @@ import {
   Users,
 } from "lucide-react";
 
+import Safe from "@/icons/safe.svg";
+
 const getGameInfoCards = () => ({
   BATTLES: {
     titleId: "gameInfoCards.battles.title",
@@ -228,7 +230,7 @@ const getGameInfoCards = () => ({
         textDefault: "25 Second Rounds",
       },
       {
-        icon: Shield,
+        icon: Safe,
         textId: "gameInfoCards.roulette.features.2",
         textDefault: "Provably Fair",
       },

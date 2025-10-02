@@ -2,7 +2,7 @@
 
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -15,9 +15,7 @@ import { cn } from "@/lib/utils";
 import { Input } from "./ui/input";
 
 interface BetInputProps {
-  type: string;
-  showClear?: boolean;
-  noExtraButtons?: boolean;
+  variant?: "default" | "seperated" | "no-extra-buttons";
   maxAmount?: number;
   minAmount?: number;
   betAmount: number;
@@ -31,9 +29,7 @@ interface BetInputProps {
 }
 
 const BetInput = ({
-  type,
-  showClear = false,
-  noExtraButtons = false,
+  variant = "default",
   maxAmount = 1000,
   minAmount = 0.01,
   betAmount,
@@ -45,198 +41,215 @@ const BetInput = ({
   tempValue = 0,
   setTempValue = () => {},
 }: BetInputProps) => {
-  const [ticker, setTicker] = useState<number>(0.0);
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
-
+  // Get user balance from store
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const balance = me?.wallet.balance || 0.0;
-
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { value } = e.target;
-    // maximum 2 decimal places
-    const amount = parseFloat(value);
-    if (amount > maxAmount) {
-      setAmount(maxAmount);
-      return;
+  // Helper to play button sound
+  const playButtonSound = () => {
+    if (buttonPressSound) {
+      soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
     }
-    if (amount < minAmount) {
+  };
+
+  // Helper to clamp and set amount
+  const setAmount = (amount: number) => {
+    const clamped = Math.max(
+      minAmount,
+      Math.min(maxAmount, parseFloat(amount.toFixed(2))),
+    );
+    onBetAmountChange(clamped);
+  };
+
+  // Handle direct input change
+  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = parseFloat(e.target.value);
+    if (isNaN(value)) {
       setAmount(minAmount);
       return;
     }
-    setAmount(amount);
+    setAmount(value);
   };
 
+  // Handle input with blur (for temp value)
   const handleInputWithBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     if (!useBlur) return;
-    const { value } = e.target;
-    const amount = parseFloat(value);
-    setTempValue(amount);
+    const value = parseFloat(e.target.value);
+    setTempValue(isNaN(value) ? 0 : value);
   };
 
+  // On blur, commit temp value to bet amount
   const handleBlur = () => {
     if (!useBlur) return;
     const amount = tempValue;
-    if (amount > maxAmount) {
-      setTempValue(maxAmount);
-      setAmount(maxAmount);
-      return;
-    }
-    if (amount < minAmount) {
-      setTempValue(minAmount);
-      setAmount(minAmount);
-      return;
-    }
-    setAmount(amount);
+    setAmount(isNaN(amount) ? minAmount : amount);
+    setTempValue(isNaN(amount) ? 0 : amount);
   };
 
-  const setAmount = (amount: number) => {
-    const value = parseFloat(amount.toFixed(2));
-    onBetAmountChange(value);
-  };
-
+  // Clear input
   const clear = () => {
     setAmount(0);
     setTempValue(0);
   };
 
-  function handleButtonPressSound() {
-    if (!buttonPressSound) return;
-    soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
-  }
+  // Helper for extra amount buttons
+  const handleAddAmount = (amount: number) => {
+    playButtonSound();
+    setAmount(betAmount + amount);
+  };
+
+  // Helper for 1/2 button
+  const handleHalf = () => {
+    playButtonSound();
+    setAmount(betAmount / 2);
+  };
+
+  // Helper for x2 button
+  const handleDouble = () => {
+    playButtonSound();
+    if (betAmount <= 0) return;
+    setAmount(Math.min(betAmount * 2, maxAmount, balance));
+  };
+
+  // Helper for MAX button
+  const handleMax = () => {
+    playButtonSound();
+    setAmount(Math.min(balance, maxAmount));
+  };
 
   return (
-    <div
-      className={cn(
-        "flex justify-between rounded-xl p-2 gap-2 bg-dark-1",
-        inputClassName,
-      )}
-    >
-      <div className="flex w-full items-center gap-3 pl-2">
-        <Coin className="size-4" />
-        <Input
-          type="number"
-          className={cn(
-            "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 bg-transparent font-semibold text-sm",
-          )}
-          onChange={useBlur ? handleInputWithBlur : handleInput}
-          onBlur={useBlur ? handleBlur : undefined}
-          placeholder={i18n._({
-            id: "enter.play.amount",
-            message: "Enter play amount",
-          })}
-          value={
-            useBlur
-              ? tempValue > 0
-                ? tempValue
-                : ""
-              : betAmount > 0
-                ? betAmount
-                : ""
-          }
-          ref={inputRef}
-          variant={type === "mines" ? "transparent" : "default"}
-          disabled={disabled}
-        />
-      </div>
-
-      <div className="flex items-center gap-2 max-md:pr-px">
-        <div className="flex gap-2 max-md:hidden">
-          {showClear && (
+    <div className="flex flex-col gap-1.5">
+      <div
+        className={cn(
+          "flex justify-between rounded-xl p-2 gap-2 bg-dark-1",
+          inputClassName,
+        )}
+      >
+        <div className="flex w-full items-center gap-3 pl-2">
+          <Coin className="size-4" />
+          <Input
+            type="number"
+            className={cn(
+              "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 bg-transparent font-semibold text-sm",
+            )}
+            onChange={useBlur ? handleInputWithBlur : handleInput}
+            onBlur={useBlur ? handleBlur : undefined}
+            placeholder={i18n._({
+              id: "enter.play.amount",
+              message: "Enter play amount",
+            })}
+            value={
+              useBlur
+                ? tempValue > 0
+                  ? tempValue
+                  : ""
+                : betAmount > 0
+                  ? betAmount
+                  : ""
+            }
+            ref={inputRef}
+            disabled={disabled}
+          />
+        </div>
+        {variant !== "seperated" && (
+          <div className="flex items-center gap-2 max-md:pr-px">
+            <div className="flex gap-2 max-md:hidden">
+              <Button
+                variant="ghost"
+                className="h-9 px-2"
+                onClick={clear}
+                disabled={disabled}
+              >
+                <span>
+                  <Trans id="bet.input.clear">CLEAR</Trans>
+                </span>
+              </Button>
+              {variant !== "no-extra-buttons" && (
+                <>
+                  {[0.1, 0.5, 1, 5, 10].map((amount) => (
+                    <Button
+                      className="h-9 w-12"
+                      key={amount}
+                      variant="ghost"
+                      onClick={() => handleAddAmount(amount)}
+                      disabled={disabled}
+                    >
+                      <span>+{amount}</span>
+                    </Button>
+                  ))}
+                </>
+              )}
+            </div>
             <Button
               variant="ghost"
-              className="h-9 px-2"
-              onClick={clear}
+              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              onClick={handleHalf}
               disabled={disabled}
             >
-              <span>
-                <Trans id="bet.input.clear">CLEAR</Trans>
-              </span>
+              <span>1/2</span>
             </Button>
-          )}
-
-          {!noExtraButtons && (
-            <>
-              {[0.1, 0.5, 1, 5, 10].map((amount) => (
-                <Button
-                  className="h-9 w-12"
-                  key={amount.toString()}
-                  variant="ghost"
-                  onClick={() => {
-                    handleButtonPressSound();
-
-                    if (betAmount + amount > maxAmount) {
-                      setAmount(maxAmount);
-                      return;
-                    }
-
-                    setAmount(
-                      (parseFloat((betAmount * 100).toFixed(2)) +
-                        amount * 100) /
-                        100,
-                    );
-                  }}
-                  disabled={disabled}
-                >
-                  <span>+{amount}</span>
-                </Button>
-              ))}
-            </>
-          )}
-        </div>
-
-        <Button
-          variant="ghost"
-          className="h-9 w-12 max-md:w-10 max-md:px-0"
-          onClick={() => {
-            handleButtonPressSound();
-            if (betAmount / 2 < minAmount) {
-              setAmount(minAmount);
-            } else {
-              setAmount(betAmount / 2);
-            }
-          }}
-          disabled={disabled}
-        >
-          <span>1/2</span>
-        </Button>
-        <Button
-          variant="ghost"
-          className="h-9 w-12 max-md:w-10 max-md:px-0"
-          onClick={() => {
-            handleButtonPressSound();
-            if (betAmount <= 0) return;
-            if (betAmount * 2 > maxAmount) {
-              setAmount(maxAmount);
-              return;
-            }
-            if (betAmount * 2 > balance) {
-              setAmount(balance);
-              return;
-            }
-            setAmount(betAmount * 2);
-          }}
-          disabled={disabled}
-        >
-          <span>x2</span>
-        </Button>
-        <Button
-          variant="ghost"
-          className="h-9 w-12 max-md:w-12 max-md:px-0"
-          onClick={() => {
-            handleButtonPressSound();
-            setAmount(Math.min(balance, maxAmount));
-            setTicker(ticker + 1);
-          }}
-          disabled={disabled}
-        >
-          <span>MAX</span>
-        </Button>
+            <Button
+              variant="ghost"
+              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              onClick={handleDouble}
+              disabled={disabled}
+            >
+              <span>x2</span>
+            </Button>
+            <Button
+              variant="ghost"
+              className="h-9 w-12 max-md:w-12 max-md:px-0"
+              onClick={handleMax}
+              disabled={disabled}
+            >
+              <span>MAX</span>
+            </Button>
+          </div>
+        )}
       </div>
+      {variant === "seperated" && (
+        <div className="flex items-center justify-between gap-1.5">
+          <Button
+            variant="ghost"
+            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            size="sm-icon"
+            onClick={clear}
+            disabled={disabled}
+          >
+            <span>
+              <Trans id="bet.input.clear">CLEAR</Trans>
+            </span>
+          </Button>
+          <Button
+            variant="ghost"
+            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            size="sm-icon"
+            onClick={handleHalf}
+            disabled={disabled}
+          >
+            <span>1/2</span>
+          </Button>
+          <Button
+            variant="ghost"
+            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            size="sm-icon"
+            onClick={handleDouble}
+            disabled={disabled}
+          >
+            <span>x2</span>
+          </Button>
+          <Button
+            variant="ghost"
+            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            size="sm-icon"
+            onClick={handleMax}
+            disabled={disabled}
+          >
+            <span>MAX</span>
+          </Button>
+        </div>
+      )}
     </div>
   );
 };

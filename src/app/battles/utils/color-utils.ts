@@ -74,3 +74,31 @@ export const getPlayerModeTieStyles = (
       return "";
   }
 };
+
+export const getPlayerModeTileColor = (
+  playerMode: EBattlePlayerMode,
+  seat: number,
+) => {
+  if (!playerMode) return "";
+
+  if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
+    return seat < 2 ? "#33FF61" : "#FFC91A";
+  }
+
+  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
+    return seat < 3 ? "#33FF61" : "#FFC91A";
+  }
+
+  switch (seat) {
+    case 0:
+      return "#33FF61";
+    case 1:
+      return "#FFC91A";
+    case 2:
+      return "#6B39FF";
+    case 3:
+      return "#FF8433";
+    default:
+      return "#FFC91A";
+  }
+};

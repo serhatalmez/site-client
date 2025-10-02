@@ -1,0 +1,89 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React from "react";
+
+import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
+import { cn } from "@/lib/utils";
+
+interface SidebarMenuSectionProps {
+  title: MessageDescriptor | React.ReactNode;
+  items: SidebarMenuItemType[] | React.ReactNode;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}
+
+function isMessageDescriptor(obj: unknown): obj is MessageDescriptor {
+  return typeof obj === "object" && obj !== null && "message" in obj;
+}
+
+export function SidebarMenuSection({
+  title,
+  items,
+  open,
+  setOpen,
+}: SidebarMenuSectionProps) {
+  const pathname = usePathname();
+
+  const isMessageDescriptorTitle = isMessageDescriptor(title);
+
+  return (
+    <div className={"rounded-md bg-dark-2 "}>
+      <div
+        className="flex cursor-pointer items-center justify-between p-4 text-light-3  transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
+        onClick={() => setOpen(!open)}
+      >
+        <p
+          className={cn("text-xs font-semibold uppercase", {
+            truncate: isMessageDescriptorTitle,
+          })}
+        >
+          {isMessageDescriptorTitle ? title.message : title}
+        </p>
+        <ChevronDown
+          className={cn(
+            "size-3.5 min-w-max transition-all duration-200 ease-in-out",
+            {
+              "rotate-180": open,
+              "group-data-[collapsible=icon]:hidden": !isMessageDescriptorTitle,
+            },
+          )}
+        />
+      </div>
+      <div
+        className={cn(
+          "grid transition-all duration-300 ease-in-out overflow-hidden",
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        )}
+      >
+        <div className="overflow-hidden">
+          {Array.isArray(items)
+            ? items.map((item) => (
+                <div
+                  key={item.name.id}
+                  className="flex h-10 w-full items-center last:mb-2"
+                >
+                  <Link
+                    href={item.href}
+                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-3 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
+                    // onClick={item.action}
+                    aria-current={
+                      pathname.startsWith(item.href) ? "true" : "false"
+                    }
+                  >
+                    {item.icon && (
+                      <item.icon className="!size-4 min-w-fit group-hover/section:text-yellow-2 group-aria-[current=true]/section:text-yellow-2" />
+                    )}
+                    <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
+                      {item.name.message}
+                    </span>
+                  </Link>
+                </div>
+              ))
+            : items}
+        </div>
+      </div>
+    </div>
+  );
+}

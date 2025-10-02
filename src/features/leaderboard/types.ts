@@ -2,14 +2,39 @@ import type { IMinUser } from "@/features/user/types";
 import type { LevelInfo } from "@/types/level";
 
 interface LeaderboardEntry {
-  userId: string;
-  username: string;
-  avatar: string;
-  xp: number | null;
   totalWager: number;
   totalPoints: number;
-  currentLevel: LevelInfo;
-  isAnon: boolean;
+  user: {
+    id: string;
+    username: string;
+    avatar: string;
+    xp: number;
+    currentLevel: LevelInfo;
+    isAnon: boolean;
+    placeholder?: boolean;
+  };
+}
+
+interface LeaderboardRaffleEntry {
+  tickets: number;
+  totalWager: number;
+  totalPoints: number;
+  user: {
+    id: string;
+    username: string;
+    avatar: string;
+    xp: number;
+    currentLevel: LevelInfo;
+    isAnon: boolean;
+    placeholder?: boolean;
+  };
+}
+
+interface LeaderboardEntryForTable
+  extends LeaderboardEntry,
+    LeaderboardRaffleEntry {
+  rank: number;
+  prize: number;
 }
 
 export interface LeaderboardStore {
@@ -20,20 +45,6 @@ export interface LeaderboardStore {
   isRaffle: boolean;
   ticketInfo: TicketInfo | null;
   prizeDistribution: number[];
-}
-
-interface LeaderboardRaffleEntry {
-  userId: string;
-  tickets: number;
-  totalWager: number;
-  totalPoints: number;
-  user: {
-    username: string;
-    avatar: string;
-    xp: number;
-    currentLevel: LevelInfo;
-    isAnon: boolean;
-  };
 }
 
 interface Leaderboard {
@@ -80,6 +91,7 @@ export type {
   IParticipant,
   Leaderboard,
   LeaderboardEntry,
+  LeaderboardEntryForTable,
   LeaderboardRaffle,
   LeaderboardRaffleEntry,
   TicketInfo,

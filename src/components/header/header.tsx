@@ -2,9 +2,8 @@
 
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { use, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -25,9 +24,9 @@ import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
 import AnimatedNumber from "../animated-number";
+import DisplayUser from "../display-user";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
-import DisplayUser from "../display-user";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
@@ -119,9 +118,6 @@ const Header = () => {
     if (me) return;
     loginModal.openModal();
   }
-  const handleNavbarChange = () => {
-    window.toggleAppNavbarState?.();
-  };
 
   const handleChatBarChange = () => {
     useAppStore.setState((state) => ({
@@ -176,7 +172,24 @@ const Header = () => {
   return (
     <div className="relative top-0 mb-0 flex w-full justify-center border-b border-dark-1 bg-dark-4 bg-clip-padding">
       <div className="main-padding flex h-[60px] w-full flex-row items-center justify-between">
-        <HeaderLogo />
+        <div className="flex items-center gap-3">
+          <Button
+            variant="link"
+            size="icon"
+            className="flex !size-10 max-lg:hidden lg:block xl:hidden"
+            onClick={() =>
+              useAppStore.setState((state) => ({
+                sidebarStates: {
+                  ...state.sidebarStates,
+                  main: !state.sidebarStates.main,
+                },
+              }))
+            }
+          >
+            <SidebarIcon className="!size-5" />
+          </Button>
+          <HeaderLogo />
+        </div>
 
         {/* Centered Content */}
         <div className="absolute left-1/2 -translate-x-1/2">
@@ -204,7 +217,7 @@ const Header = () => {
               </Button>
               <Button
                 variant="green"
-                className="hidden px-6 mb-0.5 md:flex"
+                className="mb-0.5 hidden px-6 md:flex"
                 size="sm"
                 onClick={handleDepositPress}
               >

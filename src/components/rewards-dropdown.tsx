@@ -13,7 +13,7 @@ import { EModalType } from "@/features/modal/types";
 import {
   MINIMUM_RAKEBACK_BALANCE,
   REWARDS_QUERY_KEYS,
-} from "@/features/reward/constants";
+} from "@/features/rewards/constants";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
 import { cn } from "@/lib/utils";

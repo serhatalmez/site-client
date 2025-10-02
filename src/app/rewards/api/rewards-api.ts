@@ -9,8 +9,8 @@ import {
   fetchRankcase,
   redeemRakeCase,
   redeemRankCase,
-} from "@/features/reward/domains";
-import type { RakeCaseTypes } from "@/features/reward/types";
+} from "@/features/rewards/domains";
+import type { RakeCaseTypes } from "@/features/rewards/types";
 import type { APIResponse } from "@/types/api";
 
 export const fetchRankcaseForUser = async (

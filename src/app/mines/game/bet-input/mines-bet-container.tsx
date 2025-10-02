@@ -100,18 +100,16 @@ function MinesBetContainer({
   }
 
   return (
-    <div className="relative flex md:h-[340px] w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
+    <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
       <div className="flex w-full flex-col gap-3">
-        <p className="font-medium text-light-3">
+        <p className="font-semibold text-sm text-light-1">
           <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
         </p>
 
         <BetInput
           betAmount={localBetAmount}
           onBetAmountChange={setLocalBetAmount}
-          type="mines"
-          noExtraButtons={true}
-          showClear={false}
+          variant="seperated"
           maxAmount={maxBet}
           minAmount={minBet}
           inputClassName="w-full flex items-center justify-center rounded-lg bg-dark-2 py-1.5 md:py-3"
@@ -119,7 +117,7 @@ function MinesBetContainer({
         />
       </div>
       <div className="flex w-full flex-col gap-3">
-        <p className="font-medium text-light-3">
+        <p className="font-semibold text-sm text-light-1">
           <Trans id="mines.number_of_mines">Number of Mines</Trans>
         </p>
         <MinesAmountInput

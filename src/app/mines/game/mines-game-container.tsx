@@ -65,9 +65,7 @@ export default function MinesGameContainer({
   return (
     <div
       className={cn(
-        "relative flex flex-col bg-dark-2 border-dark-1",
-        "border-2 rounded-[24px] text-center items-center justify-center",
-        "p-3 lg:p-4 overflow-hidden",
+        "relative flex flex-col text-center items-center justify-center px-6 py-12",
       )}
       onClick={handleClick}
     >
@@ -80,7 +78,7 @@ export default function MinesGameContainer({
 
       <div
         className={cn(
-          "grid size-full grid-cols-5 md:gap-x-[8px] gap-x-[5px] gap-y-[10px] pb-1 md:pb-0",
+          "grid grid-cols-5 md:gap-x-[8px] gap-x-[5px] gap-y-[10px] pb-1 md:pb-0",
           round.isPostGame && "opacity-20",
         )}
       >

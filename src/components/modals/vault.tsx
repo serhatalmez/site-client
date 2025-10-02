@@ -172,7 +172,7 @@ const Vault = () => {
           tabs={[
             {
               name: <Trans id="vault.deposit">Deposit</Trans>,
-              icon: <Deposit />,
+              icon: Deposit,
               content: (
                 <div className="flex w-full flex-col gap-6">
                   <div className="flex w-full flex-col gap-3">
@@ -299,7 +299,7 @@ const Vault = () => {
             },
             {
               name: <Trans id="vault.withdraw">Withdraw</Trans>,
-              icon: <Withdraw />,
+              icon: Withdraw,
               content: (
                 <div className="flex w-full flex-col gap-6 pb-1">
                   <div className="flex w-full flex-col gap-3">

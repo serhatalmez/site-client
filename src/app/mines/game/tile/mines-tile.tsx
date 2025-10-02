@@ -17,7 +17,7 @@ function MinesTile({ isMine, onClick, isRevealed, isPending }: MinesTileProps) {
   return (
     <div
       className={cn(
-        `group aspect-square active:scale-95 sm:size-full md:size-[72px] lg:size-[96px] 2xl:size-[128px] translate-y-0 cursor-pointer transition duration-200 hover:-translate-y-[2px] active:translate-y-0`,
+        `group aspect-square active:scale-95 sm:size-full md:size-[72px] xl:size-[96px] 2xl:size-[128px] translate-y-0 cursor-pointer transition duration-200 hover:-translate-y-[2px] active:translate-y-0`,
       )}
       onClick={() => {
         if (!isRevealed && !isPending) {

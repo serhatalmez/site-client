@@ -215,7 +215,7 @@ const Bets: React.FC = () => {
     ...Object.values(games).map((game) => ({
       name: typeof game.name === "string" ? game.name : i18n._(game.name),
       value: game.labelDefault,
-      icon: <game.icon />,
+      icon: game.icon,
       onClick: () => handleTypeChange(game.labelDefault),
     })),
   ];

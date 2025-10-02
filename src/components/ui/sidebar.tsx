@@ -14,10 +14,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
-import { useAppStore } from "@/features/app/store";
-import { useShallow } from "zustand/react/shallow";
+
 import { Sheet, SheetContent } from "./sheet";
 
 const SIDEBAR_WIDTH_MOBILE = "16rem";
@@ -30,8 +30,6 @@ const Sidebar = React.forwardRef<
     width?: string;
     open?: boolean;
     setOpen?: (open: boolean) => void;
-    sidebarId: "main" | "chat";
-    mobileMode?: boolean;
   }
 >(
   (
@@ -43,12 +41,12 @@ const Sidebar = React.forwardRef<
       children,
       setOpen,
       width = SIDEBAR_WIDTH_MOBILE,
-      sidebarId,
-      mobileMode = false,
       ...props
     },
     ref,
   ) => {
+    const { isDesktop } = useDeviceSize();
+
     const [state, setState] = React.useState<"expanded" | "collapsed">(
       "expanded",
     );
@@ -70,13 +68,13 @@ const Sidebar = React.forwardRef<
       );
     }, [width]);
 
-    if (mobileMode) {
+    if (!isDesktop) {
       return (
         <Sheet open={open} onOpenChange={onOpenChange} {...props}>
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="z-[200] w-[--sidebar-width] bg-dark-5 p-0 text-sidebar-foreground"
+            className="z-[200] mt-[60px] max-h-[calc(100vh-60px)] w-[--sidebar-width] bg-dark-5 p-0 text-sidebar-foreground max-lg:mt-[61px] max-lg:max-h-[calc(100vh-125px)]"
             style={
               {
                 "--sidebar-width": "80%",
@@ -254,17 +252,17 @@ const SidebarMenuItem = React.forwardRef<
 SidebarMenuItem.displayName = "SidebarMenuItem";
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded p-5 text-left text-sm font-semibold outline-none ring-sidebar-ring transition-all focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-dark-1 data-[active=true]:text-yellow-2 group-data-[collapsible=icon]:px-3 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 ",
+  "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded text-left text-sm font-semibold outline-none transition-all focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50  data-[active=true]:text-light-1 group-data-[collapsible=icon]:px-3 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:data-[active=true]:!text-yellow-2 ",
   {
     variants: {
       variant: {
-        default: "text-light-2 hover:bg-dark-1",
-        outline: "bg-dark-1 hover:text-foreground",
+        default: "text-light-3 hover:text-white",
+        outline: "bg-dark-1 hover:text-white",
       },
       size: {
         default: "h-8",
         sm: "h-7",
-        lg: "h-14",
+        lg: "h-auto",
       },
     },
     defaultVariants: {

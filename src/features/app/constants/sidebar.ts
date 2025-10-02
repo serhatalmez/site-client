@@ -1,0 +1,88 @@
+import { defineMessage } from "@lingui/core/macro";
+
+import CaseBattles from "@/icons/battles.svg";
+import Cases from "@/icons/cases.svg";
+import Mines from "@/icons/mines.svg";
+import Spin from "@/icons/spin.svg";
+import Upgrader from "@/icons/upgrader.svg";
+import Affiliates from "@/icons/affiliates.svg";
+import Rewards from "@/icons/rewards.svg";
+import Leaderboard from "@/icons/leaderboard.svg";
+import Vault from "@/icons/vault.svg";
+import RedeemCode from "@/icons/redeem.svg";
+
+import type { SidebarMenuItemType } from "../types/sidebar";
+
+const Games: SidebarMenuItemType[] = [
+  {
+    name: defineMessage({ id: "sidebar.games.spin", message: "Spin" }),
+    href: "/spin",
+    icon: Spin,
+    isGambling: true,
+  },
+  {
+    name: defineMessage({ id: "sidebar.games.cases", message: "Cases" }),
+    href: "/cases",
+    icon: Cases,
+  },
+  {
+    name: defineMessage({
+      id: "sidebar.games.battles",
+      message: "Case Battles",
+    }),
+    href: "/battles",
+    icon: CaseBattles,
+  },
+  {
+    name: defineMessage({ id: "sidebar.games.mines", message: "Mines" }),
+    href: "/mines",
+    icon: Mines,
+  },
+  {
+    name: defineMessage({ id: "sidebar.games.upgrader", message: "Upgrader" }),
+    href: "/upgrader",
+    icon: Upgrader,
+  },
+];
+
+const More: SidebarMenuItemType[] = [
+  {
+    name: defineMessage({
+      id: "sidebar.more.affiliates",
+      message: "Affiliates",
+    }),
+    href: "/affiliates",
+    icon: Affiliates,
+  },
+  {
+    name: defineMessage({ id: "sidebar.more.rewards", message: "Rewards" }),
+    href: "/rewards",
+    icon: Rewards,
+  },
+  {
+    name: defineMessage({
+      id: "sidebar.more.golden_kings",
+      message: "Golden Kings",
+    }),
+    href: "/leaderboard",
+    icon: Leaderboard,
+  },
+  {
+    name: defineMessage({
+      id: "sidebar.more.vault",
+      message: "Vault",
+    }),
+    href: "?m=vault",
+    icon: Vault,
+  },
+  {
+    name: defineMessage({
+      id: "sidebar.more.redeem_code",
+      message: "Redeem Code",
+    }),
+    href: "?m=redeem_affiliate",
+    icon: RedeemCode,
+  },
+];
+
+export { Games, More };

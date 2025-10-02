@@ -596,6 +596,11 @@ msgid "battle.finished.recreate"
 msgstr "Recriar Batalha"
 
 #. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/battle-finished.tsx
+msgid "battle.finished.replay"
+msgstr "Repetição"
+
+#. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
 msgid "battle.finished.view"
 msgstr "Ver Batalha"

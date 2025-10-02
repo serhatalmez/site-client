@@ -101,7 +101,7 @@ const AppMobileNavbar = () => {
       ref={navbarRef}
       className="fixed -bottom-px z-50 flex w-full flex-col items-center"
     >
-      <div className="relative left-0 z-40 flex w-full items-center justify-center gap-2 rounded-t-lg border-t-2 border-dark-1 bg-dark-2 lg:hidden">
+      <div className="relative left-0 z-40 flex w-full items-center justify-center gap-2 rounded-t-lg border-t border-dark-1 bg-dark-2 lg:hidden">
         {Tabs.map((item, index) => {
           if (item.type === "popup") {
             if (currentTab === item.name) {

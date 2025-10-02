@@ -8,7 +8,6 @@ import { useShallow } from "zustand/react/shallow";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {
   getCreatorLeaderboard,
@@ -51,8 +50,6 @@ const LeaderboardWrapper = () => {
   const [creatorName, setCreatorName] = useState("");
   const [haveUsedCode, setHaveUsedCode] = useState(false);
 
-  const { isMobile } = useDeviceSize();
-
   const searchParams = useSearchParams();
 
   const tab = searchParams.get("tab");
@@ -92,77 +89,84 @@ const LeaderboardWrapper = () => {
     <div className="relative flex w-full justify-center">
       <div
         className={cn(
-          `fixed top-0 z-[-1] h-96 w-full overflow-hidden max-md:hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]`,
+          `fixed top-0 z-[-1] h-96 w-full overflow-hidden max-md:hidden `,
+          activeTab === 0
+            ? "[background-image:radial-gradient(50%_100%_at_50%_0%,_#493519_0%,_#13141B_75%,_transparent_100%)]"
+            : "[background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]",
         )}
       />
-      <Image
-        src={
-          activeTab === 1
-            ? !isMobile
-              ? "https://cdn.csgold.bet/assets/v2/lb/rf_header_image.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/rf_header_image_mobile.webp"
-            : !isMobile
-              ? "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_v2.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/lb_header_image_mobile.webp"
-        }
-        alt={activeTab === 0 ? "Leaderboard Header" : "Raffle Header"}
-        fill
-        className={
-          "absolute !-top-40 right-0 !h-[71vh] w-full max-md:!-top-32 max-md:!h-[82vh] lg:max-w-[80vw]"
-        }
-      />
+      <div className="absolute left-0 top-0 h-[60vh] w-full">
+        <Image
+          src={
+            activeTab === 0
+              ? "https://cdn.csgold.bet/assets/v2/lb/lb_newheader.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/rf_new_header.webp"
+          }
+          alt="Leaderboard Background"
+          fill
+          className={cn("object-cover", activeTab !== 0 && "object-cover")}
+          priority
+        />
+      </div>
+
       <div className="main-padding relative flex w-full flex-col items-center gap-12 max-md:gap-4">
         <div className="flex w-full items-center justify-between max-md:flex-col">
           <Tabs
             onTabChange={(index) => setActiveTab(index)}
             currentIndex={activeTab}
-            buttonClassName="px-6 py-3 h-full"
             containerClassName="h-full"
-            tabsClassName="h-full max-md:flex-nowrap max-md:h-12"
+            tabsClassName="h-full max-md:flex-nowrap"
             showContent={false}
             tabs={[
               {
                 name: t`Weekly`,
-                content: <></>,
               },
               {
                 name: t`Raffle`,
-                content: <></>,
               },
               ...(me && haveUsedCode
                 ? [
                     {
                       name: `${creatorName}`,
-                      content: <></>,
                     },
                   ]
                 : []),
             ]}
           />
-          <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-            {activeTab === 0
-              ? t`Weekly Leaderboard`
-              : activeTab === 1
+          {activeTab !== 0 && (
+            <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+              {activeTab === 1
                 ? t`Raffle`
                 : activeTab === 2
                   ? t`${creatorName} Leaderboard`
                   : t`My Leaderboard`}
-          </div>
+            </div>
+          )}
           <Button
-            onClick={() =>
-              activeTab === 1
-                ? rulesModal.openModal({ type: "RAFFLE" })
-                : activeTab === 0
-                  ? rulesModal.openModal({ type: "LEADERBOARD" })
-                  : activeTab === 2
-                    ? rulesModal.openModal({ type: "LEADERBOARD" })
-                    : undefined
-            }
+            onClick={() => {
+              let type: string;
+
+              switch (activeTab) {
+                case 0:
+                  type = "LEADERBOARD";
+                  break;
+                case 1:
+                  type = "RAFFLE";
+                  break;
+                case 2:
+                  type = "LEADERBOARD";
+                  break;
+                default:
+                  type = "LEADERBOARD";
+              }
+
+              rulesModal.openModal({ type });
+            }}
             disabled={false}
             variant={"ghost"}
             size={"icon"}
           >
-            <Info className="size-4 text-light-3" />
+            <Info className="!size-5" />
           </Button>
         </div>
 

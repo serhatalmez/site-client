@@ -1,35 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
+import Image from "next/image";
+import React, { useEffect } from "react";
 
-import { OtherEntries } from "@/app/leaderboard/components/other-entries";
-import { TopThreeWrapper } from "@/app/leaderboard/components/top-three";
-import { useAppStore } from "@/features/app/store";
+import { LeaderboardEntriesTable } from "@/app/leaderboard/components/leaderboard-entries";
 import { getLeaderboard } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
-import Clock from "@/icons/clock.svg";
-import Trophy from "@/icons/trophy.svg";
+import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
+
+import { LBHeaderTimer } from "./lb-header-timer";
+import { TopThree } from "./leaderboard-top-three";
 
 const Leaderboard = () => {
   const { data: leaderboardResponse } = useQuery({
     queryKey: ["leaderboard"],
     queryFn: getLeaderboard,
   });
-
-  const [timeRemaining, setTimeRemaining] = useState<string>("");
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-
-  const userPlacement = useMemo(() => {
-    if (!leaderboardResponse || !leaderboardResponse.data || !me) return null;
-
-    for (let i = 0; i < leaderboardResponse?.data?.entries.length; i++) {
-      const entry = leaderboardResponse.data.entries[i];
-
-      if (entry.userId === useAppStore.getState().me?.id) {
-        return i + 1; // Return the placement (1-indexed)
-      }
-    }
-  }, [leaderboardResponse, me]);
 
   useEffect(() => {
     if (leaderboardResponse && leaderboardResponse.data) {
@@ -42,47 +27,74 @@ const Leaderboard = () => {
     }
   }, [leaderboardResponse]);
 
-  const getTimeRemaining = useCallback(() => {
-    const now = new Date();
-    const end = new Date(leaderboardResponse?.data?.endDate || now);
-    const total = end.getTime() - now.getTime();
-    const seconds = Math.floor((total / 1000) % 60);
-    const minutes = Math.floor((total / 1000 / 60) % 60);
-    const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
-    const days = Math.floor(total / (1000 * 60 * 60 * 24));
-    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
-  }, [leaderboardResponse]);
+  // useEffect(() => {
+  //   const updateTimeRemaining = () => {
+  //     setTimeRemaining(getTimeRemaining());
+  //   };
 
-  useEffect(() => {
-    const updateTimeRemaining = () => {
-      setTimeRemaining(getTimeRemaining());
-    };
+  //   updateTimeRemaining();
+  //   const timer = setInterval(updateTimeRemaining, 1000);
 
-    updateTimeRemaining();
-    const timer = setInterval(updateTimeRemaining, 1000);
+  //   return () => clearInterval(timer);
+  // }, [getTimeRemaining]);
 
-    return () => clearInterval(timer);
-  }, [getTimeRemaining]);
+  const { leaderboard, prizeDistribution } = useLeaderboardStore();
+
+  const getPrize = (index: number) =>
+    leaderboard && prizeDistribution ? prizeDistribution[index] : 0;
+
+  let entries = leaderboard?.entries.map((entry, index) => ({
+    ...entry,
+    rank: index + 1,
+    prize: getPrize(index),
+  })) as LeaderboardEntryForTable[];
+
+  const placeholders = new Array(Math.max(20 - (entries?.length || 0), 0))
+    .fill(null)
+    .map((_, i) => ({
+      isAnon: true,
+      totalWager: 0,
+      totalPoints: 0,
+      tickets: 0,
+      rank: i + (entries?.length || 0) + 1,
+      prize: getPrize(i + (entries?.length || 0)),
+      user: {
+        placeholder: true,
+        id: Math.random().toString(),
+        username: "User",
+        avatar: "/assets/img/avatars/anonymous.jpg",
+        currentLevel: {
+          Level: 0,
+          Tier: "Gladiator",
+          XP: 0,
+        },
+        isAnon: false,
+        xp: 0,
+      },
+    })) as LeaderboardEntryForTable[];
+
+  entries = [...(entries || []), ...placeholders];
 
   return (
-    <div className="flex w-full flex-col">
-      <div className="relative mt-4">
-        <TopThreeWrapper />
+    <div className="relative flex w-full flex-col">
+      <div className="flex w-full flex-col items-center justify-center gap-6 pt-10 lg:pt-16">
+        <Image
+          src="https://cdn.csgold.bet/assets/v2/lb/golden_kings_fullsize.webp"
+          alt="Golden Kings"
+          width={246}
+          height={130}
+        />
+        <LBHeaderTimer endDate={leaderboardResponse?.data?.endDate || null} />
+      </div>
 
-        <div className="flex flex-col gap-2.5 max-md:mt-96 lg:mt-96">
-          <div className="flex w-full items-center justify-between">
-            <div className="z-10 flex items-center gap-2">
-              <Trophy className="size-4 text-light-2" />
-              <span className="font-semibold text-light-2">
-                {userPlacement ? `#${userPlacement}` : "#N/A"}
-              </span>
-            </div>
-            <div className="z-10 flex items-center gap-2">
-              <Clock className="size-4 text-yellow-2" />
-              <span className="font-medium text-yellow-2">{timeRemaining}</span>
-            </div>
-          </div>
-          <OtherEntries isRaffle={false} />
+      <div className="relative xl:mt-16">
+        <TopThree entries={entries.slice(0, 3) || []} />
+
+        <div className="mt-96 flex flex-col gap-2.5">
+          <LeaderboardEntriesTable
+            entries={entries.slice(3)}
+            isRaffle={false}
+          />
         </div>
       </div>
     </div>

@@ -20,7 +20,7 @@ import Vault from "@/icons/vault.svg";
 import { isBrowser } from "@/utils/is-browser";
 import { XpToLevel } from "@/utils/xp-to-level";
 
-import { EventCard } from "../navbar/event-card";
+import { EventCard } from "../main-sidebar/event-card";
 import { RewardsDropDown } from "../rewards-dropdown";
 
 const items = [

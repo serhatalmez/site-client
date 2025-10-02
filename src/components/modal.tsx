@@ -1,5 +1,5 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { memo } from "react";
+import { forwardRef, memo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import CloseIcon from "@/icons/close.svg";
@@ -20,75 +20,88 @@ interface ModalProps {
   loading?: boolean;
   titleClassName?: string;
 }
-
 const Modal = memo(
-  ({
-    isOpen,
-    onClose,
-    disableXButton,
-    children,
-    className,
-    title,
-    titleIcon,
-    showHeader = true,
-    loading = false,
-    layoutClassName,
-  }: ModalProps) => {
-    return (
-      <Dialog
-        as="div"
-        className={cn(
-          "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in md:items-center pb-16 items-end justify-center bg-black/40 text-white",
-          layoutClassName,
-        )}
-        onClose={onClose}
-        open={isOpen}
-      >
-        <DialogPanel
-          className={twMerge(
-            `relative  border border-dark-1 bg-dark-4 transition-all duration-300 
-            ease-in-out max-md:w-full md:h-auto flex items-center justify-center rounded-t-lg  md:rounded-lg 
-            h-[calc(100vh-120px)] animate-slide-in-bottom p-6`,
-            className,
+  forwardRef<HTMLDivElement, ModalProps>(
+    (
+      {
+        isOpen,
+        onClose,
+        disableXButton,
+        children,
+        className,
+        title,
+        titleIcon,
+        showHeader = true,
+        loading = false,
+        layoutClassName,
+        titleClassName,
+      },
+      ref,
+    ) => {
+      return (
+        <Dialog
+          as="div"
+          className={cn(
+            "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in md:items-center pb-16 items-end justify-center bg-black/40 text-white",
+            layoutClassName,
           )}
+          onClose={onClose}
+          open={isOpen}
         >
-          <div className="flex size-full flex-col ">
-            {showHeader && title && (
-              <div className="mb-6 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  {titleIcon && (
-                    <span className="size-5 text-light-3">{titleIcon}</span>
-                  )}
-                  <span className="text-lg font-semibold leading-none text-white">
-                    {title}
-                  </span>
-                </div>
-                {disableXButton || (
-                  <div
-                    className="cursor-pointer text-light-4 transition-colors hover:text-light-3"
-                    onClick={() => {
-                      onClose();
-                    }}
-                  >
-                    <CloseIcon className="size-3" />
+          <DialogPanel
+            className={twMerge(
+              `relative  border border-dark-1 bg-dark-4 transition-all duration-300 
+              ease-in-out max-md:w-full md:h-auto flex items-center justify-center rounded-t-lg  md:rounded-lg 
+              h-[calc(100vh-120px)] animate-slide-in-bottom p-6`,
+              className,
+            )}
+          >
+            <div className="flex size-full flex-col">
+              {showHeader && title && (
+                <div className="mb-6 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {titleIcon && (
+                      <span className="size-5 text-light-3">{titleIcon}</span>
+                    )}
+                    <span
+                      className={twMerge(
+                        "text-lg font-semibold leading-none text-white",
+                        titleClassName,
+                      )}
+                    >
+                      {title}
+                    </span>
                   </div>
+                  {disableXButton || (
+                    <div
+                      className="cursor-pointer text-light-4 transition-colors hover:text-light-3"
+                      onClick={() => {
+                        onClose();
+                      }}
+                    >
+                      <CloseIcon className="size-3" />
+                    </div>
+                  )}
+                </div>
+              )}
+              <div
+                className="hide-scrollbar flex size-full flex-col overflow-y-auto"
+                ref={ref}
+              >
+                {loading ? (
+                  <div className="flex size-full items-center justify-center">
+                    <Loader />
+                  </div>
+                ) : (
+                  <>{children}</>
                 )}
               </div>
-            )}
-            <div className="hide-scrollbar flex size-full flex-col overflow-y-auto">
-              {loading ? (
-                <div className="flex size-full items-center justify-center">
-                  <Loader />
-                </div>
-              ) : (
-                <>{children}</>
-              )}
             </div>
-          </div>
-        </DialogPanel>
-      </Dialog>
-    );
-  },
+          </DialogPanel>
+        </Dialog>
+      );
+    },
+  ),
 );
 
 Modal.displayName = "Modal";

@@ -23,11 +23,10 @@ import Sparkle from "@/icons/sparkle.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
-import { CreatorLeaderboard } from "./creator-leaderboard";
+import { CreatorLeaderboard } from "./landing-leaderboard";
 import GameCard from "./gamecard";
 import WelcomeBanner from "./welcome-banner";
 import WelcomeBannerAlternative from "./welcome-banner-alternative";
-import WinsFeed from "./wins-feed";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -227,14 +226,14 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           </div>
         )}
       </div>
-      <div className="relative flex h-max flex-col gap-6">
+      {/* <div className="relative flex h-max flex-col gap-6">
         <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
           <span className="uppercase">
             <Trans id="landing.live_drops.title">Live Drops</Trans>
           </span>
         </div>
         <WinsFeed />
-      </div>
+      </div> */}
       <CreatorLeaderboard />
       {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}
     </div>

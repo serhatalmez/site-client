@@ -8,7 +8,6 @@ declare global {
 
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
-import { usePathname } from "next/navigation";
 import React, {
   useCallback,
   useEffect,
@@ -24,14 +23,13 @@ import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
 
-import { Sidebar, SidebarContent, SidebarHeader } from "../ui/sidebar";
+import { Sidebar, SidebarContent } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
 import { ChatInput } from "./chat-input";
 
 export function AppChat() {
-  const pathname = usePathname();
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [messages, setMessages] = useState<IChatMessage[]>([]);
 
@@ -112,16 +110,16 @@ export function AppChat() {
     return sidebarStates.chat;
   }, [sidebarStates]);
 
-  const { isMobile, isTablet } = useDeviceSize();
+  const { isDesktop } = useDeviceSize();
 
   useEffect(() => {
     useAppStore.setState((state) => ({
       sidebarStates: {
         ...state.sidebarStates,
-        chat: isMobile ? false : true,
+        chat: !isDesktop ? false : true,
       },
     }));
-  }, [isMobile]);
+  }, [isDesktop]);
 
   const handleMention = (username: string) => {
     if (inputRef.current) {
@@ -164,12 +162,10 @@ export function AppChat() {
             },
           }));
         }}
-        sidebarId="chat"
-        mobileMode={isMobile}
       >
         <div
           className={
-            "z-20 flex h-[60px] relative flex-row items-center justify-between px-6"
+            "relative z-20 flex h-[60px] flex-row items-center justify-between px-6"
           }
         >
           <div className="relative flex w-full items-center justify-between text-sm">

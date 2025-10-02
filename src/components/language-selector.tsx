@@ -1,6 +1,5 @@
 "use client";
 
-import { useLingui } from "@lingui/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -28,7 +27,6 @@ export function LanguageSelector({
   className = "",
   showNativeName = false,
 }: LanguageSelectorProps) {
-  const { i18n } = useLingui();
   const [currentLocale, setCurrentLocale] =
     useState<ValidLocale>(getClientLocale());
 

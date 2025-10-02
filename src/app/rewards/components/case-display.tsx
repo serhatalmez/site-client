@@ -4,7 +4,7 @@ import React from "react";
 
 import { Button } from "@/components/ui/button";
 import type { PrizePoolInfo, TPrizePoolType } from "@/features/battles/types";
-import { MINIMUM_RAKEBACK_BALANCE } from "@/features/reward/constants";
+import { MINIMUM_RAKEBACK_BALANCE } from "@/features/rewards/constants";
 import Coin from "@/icons/coin.svg";
 
 interface CaseDisplayProps {
