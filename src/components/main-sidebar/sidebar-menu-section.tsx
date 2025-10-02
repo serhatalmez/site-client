@@ -34,13 +34,13 @@ export function SidebarMenuSection({
         className="flex cursor-pointer items-center justify-between p-4 text-light-3  transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
         onClick={() => setOpen(!open)}
       >
-        <p
-          className={cn("text-xs font-semibold uppercase", {
+        <div
+          className={cn("text-xs font-semibold udivpercase", {
             truncate: isMessageDescriptorTitle,
           })}
         >
           {isMessageDescriptorTitle ? title.message : title}
-        </p>
+        </div>
         <ChevronDown
           className={cn(
             "size-3.5 min-w-max transition-all duration-200 ease-in-out",

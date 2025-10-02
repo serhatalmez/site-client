@@ -39,7 +39,6 @@ const Leaderboard = () => {
   // }, [getTimeRemaining]);
 
   const { leaderboard, prizeDistribution } = useLeaderboardStore();
-
   const getPrize = (index: number) =>
     leaderboard && prizeDistribution ? prizeDistribution[index] : 0;
 
@@ -77,24 +76,45 @@ const Leaderboard = () => {
 
   return (
     <div className="relative flex w-full flex-col">
-      <div className="flex w-full flex-col items-center justify-center gap-6 pt-10 lg:pt-16">
+      <div className="relative -mt-20 flex w-full flex-col items-center justify-center gap-6 max-md:mt-0">
+        <div className="absolute top-4 z-0 h-40 w-[400px]">
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp"
+            alt="Coin Tilted"
+            width={40}
+            height={40}
+            className="absolute bottom-10 right-12 rotate-[-15.3deg] animate-[floating_3s_infinite] opacity-30 delay-0"
+          />
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp"
+            alt="Coin Tilted"
+            width={18}
+            height={18}
+            className="absolute right-24 top-4 rotate-[103.62deg] animate-[floating_3s_infinite] opacity-20 delay-1000"
+          />
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp"
+            alt="Coin Tilted"
+            width={35}
+            height={35}
+            className="absolute left-14 top-8 rotate-[103.62deg] animate-[floating_3s_infinite] opacity-20 delay-300"
+          />
+        </div>
         <Image
           src="https://cdn.csgold.bet/assets/v2/lb/golden_kings_fullsize.webp"
           alt="Golden Kings"
           width={246}
           height={130}
+          className="z-10"
         />
         <LBHeaderTimer endDate={leaderboardResponse?.data?.endDate || null} />
       </div>
 
-      <div className="relative xl:mt-16">
+      <div className="relative max-md:mt-12 xl:mt-12">
         <TopThree entries={entries.slice(0, 3) || []} />
 
         <div className="mt-96 flex flex-col gap-2.5">
-          <LeaderboardEntriesTable
-            entries={entries.slice(3)}
-            isRaffle={false}
-          />
+          <LeaderboardEntriesTable entries={entries.slice(3)} />
         </div>
       </div>
     </div>

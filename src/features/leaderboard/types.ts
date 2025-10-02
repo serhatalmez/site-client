@@ -62,8 +62,9 @@ interface LeaderboardRaffle {
   prize: number;
 }
 
-interface IParticipant extends IMinUser {
-  totalAmount: string;
+interface IParticipant {
+  totalAmount: number;
+  user: IMinUser;
 }
 
 interface CreatorLeaderboard {

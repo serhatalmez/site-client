@@ -51,20 +51,32 @@ const LBHeaderTimer = ({ endDate, type }: LBHeaderTimerProps) => {
   return (
     <div className="pointer-events-none flex w-fit select-none items-center justify-center gap-3 rounded-full bg-dark-1 px-6 py-4">
       <div className="flex items-center gap-1 uppercase">
-        <span className="font-bold text-light-2" ref={daysRef}></span>
-        <span className="text-md text-light-3">DAYS</span>
+        <span
+          className="font-bold tabular-nums text-light-2"
+          ref={daysRef}
+        ></span>
+        <span className="text-md text-light-3 max-md:text-[10px]">DAYS</span>
       </div>
       <div className="flex items-center gap-1 uppercase">
-        <span className="font-bold text-light-2" ref={hoursRef}></span>
-        <span className="text-md text-light-3">HOURS</span>
+        <span
+          className="font-bold tabular-nums text-light-2"
+          ref={hoursRef}
+        ></span>
+        <span className="text-md text-light-3 max-md:text-[10px]">HOURS</span>
       </div>
       <div className="flex items-center gap-1 uppercase">
-        <span className="font-bold text-light-2" ref={minutesRef}></span>
-        <span className="text-md text-light-3">MINUTES</span>
+        <span
+          className="font-bold tabular-nums text-light-2"
+          ref={minutesRef}
+        ></span>
+        <span className="text-md text-light-3 max-md:text-[10px]">MINUTES</span>
       </div>
       <div className="flex items-center gap-1 uppercase">
-        <span className="font-bold text-light-2" ref={secondsRef}></span>
-        <span className="text-md text-light-3">SECONDS</span>
+        <span
+          className="font-bold tabular-nums text-light-2"
+          ref={secondsRef}
+        ></span>
+        <span className="text-md text-light-3 max-md:text-[10px]">SECONDS</span>
       </div>
     </div>
   );

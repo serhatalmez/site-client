@@ -8,6 +8,7 @@ import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
 import { formatNumberToReadable } from "@/utils/format-number-to-readable";
 
 import PointDisplayer from "./point-displayer";
@@ -57,8 +58,15 @@ const LeaderboardEntryComponent = ({
   }
 
   return (
-    <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard gap-x-6 rounded-lg bg-dark-1 p-3 px-6 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
-      <div className="justify-center font-semibold text-light-1">
+    <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg border border-white/5 bg-dark-1 p-3 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
+      <div
+        className={cn(
+          "w-fit justify-center rounded-full bg-light-5 px-2 py-0 font-semibold text-light-3",
+          entry.rank === 1 && "bg-yellow-4 text-yellow-2",
+          entry.rank === 2 && "text-light-2",
+          entry.rank === 3 && "bg-[#5B3A1E] text-[#FF8433]",
+        )}
+      >
         {entry.rank}
       </div>
       <div>
@@ -94,18 +102,14 @@ const LeaderboardEntryComponent = ({
 
 const LeaderboardEntriesTable = ({
   entries,
-  isRaffle,
 }: {
   entries: LeaderboardEntryForTable[];
-  isRaffle: boolean;
 }) => {
   return (
     <>
       <div className="z-10 flex w-full flex-col gap-1.5">
-        <div className="auto-cols-[1fr] grid-cols-leaderboard flex-row-reverse justify-between gap-x-6 rounded-lg px-3 py-2 text-left text-sm font-semibold text-light-3 max-md:flex md:grid md:px-6">
-          <div className="flex items-center justify-center">
-            {/* <Trophy className="size-3" /> */}#
-          </div>
+        <div className="auto-cols-[1fr] grid-cols-leaderboard flex-row-reverse justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold text-light-3 max-md:flex md:grid">
+          <div className="flex items-center justify-start">#</div>
 
           <div>User</div>
           <div className="max-md:hidden">Points</div>

@@ -95,16 +95,16 @@ const LeaderboardWrapper = () => {
             : "[background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]",
         )}
       />
-      <div className="absolute left-0 top-0 h-[60vh] w-full">
+      <div className="absolute -top-8 left-0 h-[60vh] w-full">
         <Image
           src={
             activeTab === 0
-              ? "https://cdn.csgold.bet/assets/v2/lb/lb_newheader.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/rf_new_header.webp"
+              ? "https://cdn.csgold.bet/assets/v2/lb/kings.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/raffle.webp"
           }
           alt="Leaderboard Background"
           fill
-          className={cn("object-cover", activeTab !== 0 && "object-cover")}
+          className={cn("object-fill opacity-10")}
           priority
         />
       </div>
@@ -114,8 +114,9 @@ const LeaderboardWrapper = () => {
           <Tabs
             onTabChange={(index) => setActiveTab(index)}
             currentIndex={activeTab}
-            containerClassName="h-full"
-            tabsClassName="h-full max-md:flex-nowrap"
+            containerClassName="h-fit max-md:w-full"
+            buttonClassName="max-md:h-10 max-md:w-full"
+            tabsClassName="h-full max-md:flex-nowrap max-md:w-full max-md:h-fit"
             showContent={false}
             tabs={[
               {
@@ -134,7 +135,12 @@ const LeaderboardWrapper = () => {
             ]}
           />
           {activeTab !== 0 && (
-            <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+            <div
+              className={cn(
+                "text-[32px] font-bold text-white max-md:mt-2 lg:absolute lg:left-1/2 lg:-translate-x-1/2",
+                activeTab === 0 && "max-md:hidden",
+              )}
+            >
               {activeTab === 1
                 ? t`Raffle`
                 : activeTab === 2
@@ -165,6 +171,7 @@ const LeaderboardWrapper = () => {
             disabled={false}
             variant={"ghost"}
             size={"icon"}
+            className="max-md:mt-2"
           >
             <Info className="!size-5" />
           </Button>
