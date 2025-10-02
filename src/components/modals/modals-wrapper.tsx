@@ -31,7 +31,7 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
       import("@/components/modals/info-card-modal").then((m) => m.default),
     ), // Not in enum
     [EModalType.INSPECT_REWARD_CASE]: dynamic(() =>
-      import("@/components/modals/instpect-reward-case").then((m) => m.default),
+      import("@/components/modals/inspect-reward-case").then((m) => m.default),
     ),
     [EModalType.OTHER_PROFILE]: dynamic(() =>
       import("@/components/modals/other-profile").then((m) => m.default),
