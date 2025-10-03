@@ -16,12 +16,13 @@ export default function MatchBettingCatchAll() {
   const shadowContainerRef = useRef(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
+  const cashierModal = useModal(EModalType.CASHIER);
   const { isMobile, isTablet } = useDeviceSize();
 
   const init = async () => {
     if (isInitializedRef.current) return;
 
-    const res = await getToken();
+    const res = await getToken(await getServerLocale());
     const data = res?.data;
     const mountNode = mountRef.current;
     if (!data || !mountNode || !(window as Window).BTRenderer) return;
@@ -42,7 +43,7 @@ export default function MatchBettingCatchAll() {
       brand_id: data.brand_id,
       token: data.token,
       onTokenExpired: async () => {
-        const newTokenRes = await getToken();
+        const newTokenRes = await getToken(await getServerLocale());
         return newTokenRes?.data?.token || data.token;
       },
       themeName: "csgold-tile",
@@ -62,6 +63,11 @@ export default function MatchBettingCatchAll() {
       onSessionRefresh: () => {
         btRef.current?.kill?.();
         void init();
+      },
+      OnRecharge: () => {
+        cashierModal.openModal({
+          type: "DEPOSIT",
+        });
       },
     } as const;
 

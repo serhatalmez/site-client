@@ -44,7 +44,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       <div className="w-full">
         <div
           className={`hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center ${
-            isMatchBetting ? "pt-4 pb-0 lg:py-8" : "py-4 lg:py-8"
+            isMatchBetting ? "" : "py-4 lg:py-8"
           } ${fadeClass}`}
         >
           {children}
