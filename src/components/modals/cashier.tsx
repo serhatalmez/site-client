@@ -12,7 +12,9 @@ import { FixedSizeList as _FixedSizeList } from "react-window";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
+import SwappedIframe from "@/components/modals/cashier-modals/cashier-swapped-iframe";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { COUNTRIES } from "@/features/site/constants";
@@ -41,11 +43,9 @@ import AffiliateCode from "./cashier-modals/cashier-affiliate-code";
 import CashierCardInfo from "./cashier-modals/cashier-card-info";
 import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
 import GiftCards from "./cashier-modals/cashier-giftcards";
-import SwappedIframe from "@/components/modals/cashier-modals/cashier-swapped-iframe";
 import PlayRequired from "./cashier-modals/cashier-play-required";
 import ProviderCard from "./cashier-modals/cashier-provider-card";
 import CryptoWithdraw from "./cashier-modals/cashier-withdraw-crypto";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 const FixedSizeList =
   _FixedSizeList as unknown as ComponentType<FixedSizeListProps>;
@@ -211,7 +211,6 @@ const Cashier = () => {
         setCurrentMethodId(method.id);
 
         if (isMobile) {
-          console.log(ref);
           //scroll to bottom on modal
           setTimeout(() => {
             ref.current?.scrollTo({
@@ -343,7 +342,6 @@ const Cashier = () => {
               { name: <Trans id="cashier.tittle.2">Deposit</Trans> },
               { name: <Trans id="cashier.tittle.3">Withdraw</Trans> },
             ]}
-            buttonVariant="green"
             containerClassName="w-full"
             tabsClassName="w-full"
             showContent={false}

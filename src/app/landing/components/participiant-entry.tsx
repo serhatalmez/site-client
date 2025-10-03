@@ -29,8 +29,8 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
       <td className="flex max-w-36 shrink-0 items-center justify-start lg:max-w-full">
         <DisplayUser
           user={{
-            username: item.username,
-            avatar: item.avatar,
+            username: item.user.username,
+            avatar: item.user.avatar,
             currentLevel: {
               Level: 5,
               Tier: "Gladiator",

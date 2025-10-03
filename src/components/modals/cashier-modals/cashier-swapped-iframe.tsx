@@ -13,7 +13,12 @@ interface SwappedIframeProps {
   countryCode?: string;
 }
 
-const SwappedIframe = ({ toggled, onBack, method, countryCode }: SwappedIframeProps) => {
+const SwappedIframe = ({
+  toggled,
+  onBack,
+  method,
+  countryCode,
+}: SwappedIframeProps) => {
   const {
     data: widget,
     isFetching,

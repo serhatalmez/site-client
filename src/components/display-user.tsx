@@ -1,13 +1,13 @@
 "use client";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import type { LevelTier } from "@/constants/level";
+import { useAppStore } from "@/features/app/store";
 import Anon from "@/icons/anon.svg";
 
 import { LevelArea } from "./level-area";
-import { useAppStore } from "@/features/app/store";
-import { useShallow } from "zustand/react/shallow";
 
 type IShortUser = {
   id?: string;

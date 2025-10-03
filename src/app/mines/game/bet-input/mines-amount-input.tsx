@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import React from "react";
 

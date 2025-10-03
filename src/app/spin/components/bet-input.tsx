@@ -30,9 +30,7 @@ const BetInput = ({
       <BetInputInside
         betAmount={localBetAmount}
         onBetAmountChange={setLocalBetAmount}
-        showClear={true}
         inputClassName="w-full"
-        type="no-label"
         maxAmount={maxBet}
         minAmount={minBet}
       />

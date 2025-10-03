@@ -61,7 +61,7 @@ const LeaderboardEntryComponent = ({
     <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg border border-white/5 bg-dark-1 p-3 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
       <div
         className={cn(
-          "w-fit justify-center rounded-full bg-light-5 px-2 py-0 font-semibold text-light-3",
+          "w-fit justify-center rounded-full bg-light-5 px-2 py-0.5 font-semibold text-light-3",
           entry.rank === 1 && "bg-yellow-4 text-yellow-2",
           entry.rank === 2 && "text-light-2",
           entry.rank === 3 && "bg-[#5B3A1E] text-[#FF8433]",
@@ -109,7 +109,7 @@ const LeaderboardEntriesTable = ({
     <>
       <div className="z-10 flex w-full flex-col gap-1.5">
         <div className="auto-cols-[1fr] grid-cols-leaderboard flex-row-reverse justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold text-light-3 max-md:flex md:grid">
-          <div className="flex items-center justify-start">#</div>
+          <div className="ml-2 flex items-center justify-start">#</div>
 
           <div>User</div>
           <div className="max-md:hidden">Points</div>

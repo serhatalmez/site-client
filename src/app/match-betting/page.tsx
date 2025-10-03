@@ -3,14 +3,14 @@
 import Script from "next/script";
 import { useEffect, useMemo, useRef } from "react";
 import root from "react-shadow";
+import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { useAppStore } from "@/features/app/store";
 import { getToken } from "@/features/match-betting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getServerLocale } from "@/utils/locale";
-import { useShallow } from "zustand/react/shallow";
-import { useAppStore } from "@/features/app/store";
 
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);

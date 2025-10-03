@@ -9,9 +9,9 @@ import { Suspense } from "react";
 
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
+import { AppSidebar } from "@/components/main-sidebar/main-sidebar";
 import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
-import { AppSidebar } from "@/components/main-sidebar/main-sidebar";
 import { NotVerified } from "@/components/not-verified";
 import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";

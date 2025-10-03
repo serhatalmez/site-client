@@ -3,6 +3,7 @@ import { Key } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
+
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
 import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
 import {
@@ -16,6 +17,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
 import { getPriceColorKey } from "@/utils/price-to-color";
+
 import { Button } from "../ui/button";
 
 const formatItem = (item: CaseSkinInterface): CaseSkinInterface => ({

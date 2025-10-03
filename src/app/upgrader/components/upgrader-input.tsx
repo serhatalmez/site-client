@@ -35,11 +35,8 @@ const UpgraderInput = ({
           <Trans id="upgrader.playAmount">Play Amount</Trans>
         </div>
         <BetInput
-          type="mines"
           minAmount={minBet}
           maxAmount={maxBet}
-          noExtraButtons={true}
-          showClear={true}
           betAmount={amount}
           onBetAmountChange={setAmount}
           buttonPressSound={true}
