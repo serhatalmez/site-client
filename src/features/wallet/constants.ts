@@ -64,23 +64,28 @@ const VersoliteGiftcardRegex = new RegExp(
 );
 const VersoliteGiftcardVariants = [
   {
+    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-5.webp",
+    link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNA==",
+    name: "$5 Giftcard",
+  },
+  {
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-10.webp",
-    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjI=",
+    link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwMw==",
     name: "$10 Giftcard",
   },
   {
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-25.webp",
-    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjM=",
+    link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNQ==",
     name: "$25 Giftcard",
   },
   {
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-50.webp",
-    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjQ=",
+    link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNg==",
     name: "$50 Giftcard",
   },
   {
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-100.webp",
-    link: "https://e2b470f7.vkeys.pages.dev/product/one-click?product_id=6&variant_id=UHJvZHVjdFZhcmlhbnQ6MjU=",
+    link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNw==",
     name: "$100 Giftcard",
   },
 ];

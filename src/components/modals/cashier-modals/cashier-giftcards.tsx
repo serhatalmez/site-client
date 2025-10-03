@@ -18,7 +18,7 @@ interface GiftcardContentProps {
   type: string | undefined;
 }
 
-const GIFCARD_PROVIDERS = [
+const GIFTCARD_PROVIDERS = [
   {
     name: "KINGUIN",
     content: (
@@ -76,7 +76,9 @@ const GiftcardContent = ({
   onBack,
   type = "KINGUIN",
 }: GiftcardContentProps) => {
-  const provider = GIFCARD_PROVIDERS.find((provider) => provider.name === type);
+  const provider = GIFTCARD_PROVIDERS.find(
+    (provider) => provider.name === type,
+  );
 
   if (!toggled || !type || !provider) return null;
 

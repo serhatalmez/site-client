@@ -65,9 +65,9 @@ export default function MinesGameContainer({
   return (
     <div
       className={cn(
-        "relative flex lg:w-[630px] w-full lg:max-size-[630px] bg-dark-2 border-dark-1",
+        "relative flex flex-col bg-dark-2 border-dark-1",
         "border-2 rounded-[24px] text-center items-center justify-center",
-        "md:p-4 sm:p-3 p-2 overflow-hidden",
+        "p-3 lg:p-4 overflow-hidden",
       )}
       onClick={handleClick}
     >

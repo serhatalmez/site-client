@@ -98,13 +98,13 @@ function MinesClient() {
   }
 
   return (
-    <div className="relative -mt-1 flex size-full max-w-[1048px] flex-col gap-1 px-0 transition-all md:mt-0 md:gap-6">
+    <div className="relative flex size-full main-padding flex-col gap-3 transition-all md:gap-6">
       <link rel="preload" href="/assets/mines/images/fish.webp" as="image" />
       <link rel="preload" href="/assets/mines/images/crab.webp" as="image" />
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <MinesHeader />
-      <div className="flex flex-1 flex-col-reverse items-center justify-center gap-4 transition-all md:flex-row md:items-start">
+      <div className="flex w-full flex-1 flex-col-reverse items-center justify-center gap-6 transition-all md:flex-row md:items-start">
         <div className="z-10 w-full">
           <MinesBetContainer
             round={round}
@@ -117,7 +117,7 @@ function MinesClient() {
           />
         </div>
 
-        <div className="relative z-10 w-full">
+        <div className="relative z-10 min-w-fit max-md:!size-full">
           <MinesGameContainer
             tileClickHandler={(index: number) => {
               setRound((prev) => ({

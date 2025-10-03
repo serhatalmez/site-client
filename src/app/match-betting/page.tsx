@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import root from "react-shadow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -9,6 +9,8 @@ import { getToken } from "@/features/matchbetting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getServerLocale } from "@/utils/locale";
+import { useShallow } from "zustand/react/shallow";
+import { useAppStore } from "@/features/app/store";
 
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
@@ -16,7 +18,17 @@ export default function MatchBettingCatchAll() {
   const shadowContainerRef = useRef(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
-  const { isMobile, isTablet } = useDeviceSize();
+  const { isMobile } = useDeviceSize();
+
+  const { sidebarStates } = useAppStore(
+    useShallow((state) => ({
+      sidebarStates: state.sidebarStates,
+    })),
+  );
+
+  const chatOpen = useMemo(() => {
+    return sidebarStates?.chat;
+  }, [sidebarStates]);
 
   const init = async () => {
     if (isInitializedRef.current) return;
@@ -31,12 +43,10 @@ export default function MatchBettingCatchAll() {
       : 0;
 
     let initialBetSlipOffsetRight = 0;
-    try {
-      const savedChatOpen = sessionStorage.getItem("chatOpen");
-      if (savedChatOpen && savedChatOpen === "true") {
-        initialBetSlipOffsetRight = 280;
-      }
-    } catch {}
+
+    if (chatOpen) {
+      initialBetSlipOffsetRight = 320;
+    }
 
     const options = {
       brand_id: data.brand_id,
@@ -91,13 +101,54 @@ export default function MatchBettingCatchAll() {
     };
   }, []);
 
+  useEffect(() => {
+    const bt = window?.bt;
+    if (!bt?.updateOptions) return;
+
+    const target = chatOpen ? 320 : 0;
+    const current = bt.__currentOffset ?? (chatOpen ? 0 : 320);
+    if (target === current) return;
+
+    if (bt.__animation) cancelAnimationFrame(bt.__animation);
+
+    const startTime = performance.now();
+    const duration = 300;
+
+    const animate = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      const easedProgress =
+        progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+      const offset = current + (target - current) * easedProgress;
+
+      bt.updateOptions({ betSlipOffsetRight: offset });
+      bt.__currentOffset = offset;
+
+      if (progress < 1) {
+        bt.__animation = requestAnimationFrame(animate);
+      } else {
+        if (offset !== target) {
+          bt.updateOptions({ betSlipOffsetRight: target });
+          bt.__currentOffset = target;
+        }
+        bt.__animation = null;
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [open]);
+
   return (
-    <div className={`${isMobile ? "" : "main-padding"} -mt-64 w-full`}>
+    <div className={`-mt-64 w-full -mb-8`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>
       <Script
-        src="https://ui.invisiblesport.com/bt-renderer.min.js"
+        src="https://csgold.sptpub.com/bt-renderer.min.js"
         strategy="afterInteractive"
         onLoad={() => {
           if (!isInitializedRef.current) void init();

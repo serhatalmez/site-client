@@ -46,7 +46,12 @@ const Tabs: Array<TabsItem> = [
     icon: ChatIcon,
     type: "action",
     action: () => {
-      window.toggleAppChatState?.();
+      useAppStore.setState((state) => ({
+        sidebarStates: {
+          ...state.sidebarStates,
+          chat: !state.sidebarStates.chat,
+        },
+      }));
     },
   },
 ];

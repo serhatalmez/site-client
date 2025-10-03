@@ -71,9 +71,13 @@ const CreationCase = ({
       }}
       className={cn(
         `z-5 relative flex w-full sm:w-full md:w-full flex-col hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
-        items-center cursor-pointer border border-dark-1 justify-center rounded-md bg-gradient-to-t from-[#1F2332] to-[#181A22]`,
+        items-center cursor-pointer border border-dark-1 justify-center rounded-md`,
         draggable && "cursor-move",
       )}
+      style={{
+        background:
+          "radial-gradient(101.58% 101.58% at 50% 0%, #24293B 0%, #15171E 100%)",
+      }}
     >
       <div className="absolute left-2 top-2 grid auto-cols-auto grid-flow-col gap-1">
         {Object.entries(CASE_TAGS)
@@ -124,11 +128,11 @@ const CreationCase = ({
             "flex flex-col w-full items-center justify-center px-3 gap-4",
           )}
         >
-          <span className="max-w-full truncate text-nowrap text-center text-sm font-medium text-light-2">
+          <span className="text-basr max-w-full text-center font-medium text-light-2">
             {content.name}
           </span>
-          <span className="flex items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
-            <Coin className="size-4" />
+          <span className="flex items-center justify-center gap-1.5 text-sm font-semibold leading-none text-white">
+            <Coin className="size-3.5" />
             {commafy(content.price)}
           </span>
         </div>

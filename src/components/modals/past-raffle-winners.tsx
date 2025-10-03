@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 import DisplayUser from "../display-user";
+
 const PastRaffleWinnersModal = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.PAST_RAFFLE_WINNERS);
   const [prize, setPrize] = useState(0);
@@ -37,7 +38,7 @@ const PastRaffleWinnersModal = () => {
         <span className="text-xs font-medium text-light-3">
           Check out the previous winners
         </span>
-        <div className="w-full grid grid-cols-2 gap-1">
+        <div className="grid w-full grid-cols-2 gap-1">
           {entries.map((entry, index) => (
             <div
               key={index}
@@ -75,4 +76,4 @@ const PastRaffleWinnersModal = () => {
   );
 };
 
-export { PastRaffleWinnersModal };
+export default PastRaffleWinnersModal;

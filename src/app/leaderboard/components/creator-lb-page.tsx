@@ -108,7 +108,7 @@ const CreatorLeaderboardPage = ({
                 <div className="flex items-center gap-2">
                   <Points className="size-[18px] text-light-2" />
                   <span className="w-fit text-sm font-semibold text-light-2">
-                    {Math.floor(ownData.totalAmount)} Points
+                    {Math.floor(Number(ownData.totalAmount))} Points
                   </span>
                 </div>
               </TextBoxComponent>

@@ -9,7 +9,13 @@ declare global {
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname } from "next/navigation";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -17,8 +23,6 @@ import { useAppStore } from "@/features/app/store";
 import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
-import { cn } from "@/lib/utils";
-import { isBrowser } from "@/utils/is-browser";
 
 import { Sidebar, SidebarContent, SidebarHeader } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
@@ -100,111 +104,24 @@ export function AppChat() {
     }
   }, [messages, scrollToBottom]);
 
-  const [open, setOpen] = useState(false);
-  const [isMobileMode, setIsMobileMode] = useState(false);
+  const { sidebarStates } = useAppStore(
+    useShallow((state) => ({ sidebarStates: state.sidebarStates })),
+  );
+
+  const open = useMemo(() => {
+    return sidebarStates.chat;
+  }, [sidebarStates]);
 
   const { isMobile, isTablet } = useDeviceSize();
 
-  function toggleSidebar() {
-    setOpen((prev) => {
-      const newState = !prev;
-      sessionStorage.setItem("chatOpen", String(newState));
-      return newState;
-    });
-  }
-
   useEffect(() => {
-    if (sessionStorage.getItem("chatOpen") === null) {
-      sessionStorage.setItem("chatOpen", "false");
-    }
-  }, []);
-
-  useEffect(() => {
-    if (isBrowser()) {
-      const savedState = sessionStorage.getItem("chatOpen");
-      if (savedState !== null) {
-        setOpen(savedState === "true");
-      }
-
-      window.toggleAppChatState = toggleSidebar;
-    }
-
-    return () => {
-      if (isBrowser()) {
-        window.toggleAppChatState = null;
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    function handleResize() {
-      const width = window.innerWidth;
-
-      if (width < 1280) {
-        setIsMobileMode(true);
-      } else {
-        setIsMobileMode(false);
-      }
-    }
-
-    handleResize();
-  }, [isMobile, isTablet]);
-
-  useEffect(() => {
-    const savedState = sessionStorage.getItem("chatOpen");
-    if (savedState === null) {
-      setOpen(!isMobileMode);
-    }
-  }, [isMobileMode]);
-
-  useEffect(() => {
-    if (isMobileMode) {
-      setOpen(false);
-    }
-  }, [isMobileMode]);
-
-  useEffect(() => {
-    if (!pathname?.startsWith("/match-betting")) return;
-
-    const bt = window?.bt;
-    if (!bt?.updateOptions) return;
-
-    const target = open ? 280 : 0;
-    const current = bt.__currentOffset ?? (open ? 0 : 280);
-    if (target === current) return;
-
-    if (bt.__animation) cancelAnimationFrame(bt.__animation);
-
-    const startTime = performance.now();
-    const duration = 300;
-
-    const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      const easedProgress =
-        progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-      const offset = current + (target - current) * easedProgress;
-
-      bt.updateOptions({ betSlipOffsetRight: offset });
-      bt.__currentOffset = offset;
-
-      if (progress < 1) {
-        bt.__animation = requestAnimationFrame(animate);
-      } else {
-        if (offset !== target) {
-          bt.updateOptions({ betSlipOffsetRight: target });
-          bt.__currentOffset = target;
-        }
-        bt.__animation = null;
-      }
-    };
-
-    requestAnimationFrame(animate);
-  }, [open, pathname]);
+    useAppStore.setState((state) => ({
+      sidebarStates: {
+        ...state.sidebarStates,
+        chat: isMobile ? false : true,
+      },
+    }));
+  }, [isMobile]);
 
   const handleMention = (username: string) => {
     if (inputRef.current) {
@@ -228,24 +145,32 @@ export function AppChat() {
     <div
       style={
         {
-          "--sidebar-width": "280px",
+          "--sidebar-width": "320px",
           "--sidebar-width-icon": "280px",
         } as React.CSSProperties
       }
-      className={cn("group/sidebar-wrapper flex min-h-svh")}
+      className={"group/sidebar-wrapper flex min-h-svh"}
     >
       <Sidebar
-        className="overflow-hidden border-dark-1 bg-dark-3 !px-4 !py-6 !pt-0"
+        className="overflow-hidden"
         collapsible="offcanvas"
         side="right"
         open={open}
-        setOpen={setOpen}
-        mobileMode={isMobileMode}
+        setOpen={(open) => {
+          useAppStore.setState((state) => ({
+            sidebarStates: {
+              ...state.sidebarStates,
+              chat: open,
+            },
+          }));
+        }}
+        sidebarId="chat"
+        mobileMode={isMobile}
       >
-        <SidebarHeader
-          className={cn(
-            "z-20 flex h-[60px] relative flex-row items-center justify-between gap-2 !p-0",
-          )}
+        <div
+          className={
+            "z-20 flex h-[60px] relative flex-row items-center justify-between px-6"
+          }
         >
           <div className="relative flex w-full items-center justify-between text-sm">
             <ChatOverlay />
@@ -259,8 +184,8 @@ export function AppChat() {
               </span>
             </span>
           </div>
-        </SidebarHeader>
-        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden">
+        </div>
+        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden px-6 pb-6">
           <div className="relative flex w-full flex-col items-center gap-3 px-0">
             <div
               ref={chatContainerRef}

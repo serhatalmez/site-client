@@ -244,4 +244,4 @@ const XPBreakdown = () => {
   );
 };
 
-export { XPBreakdown };
+export default XPBreakdown;

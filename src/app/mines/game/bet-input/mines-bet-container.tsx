@@ -100,33 +100,38 @@ function MinesBetContainer({
   }
 
   return (
-    <div className="relative flex h-[340px] w-full flex-col items-start justify-start gap-2 bg-transparent md:gap-3">
-      <p className="relative -mt-2 flex w-full justify-start text-sm font-medium text-light-2 md:mt-0">
-        <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
-      </p>
+    <div className="relative flex md:h-[340px] w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
+      <div className="flex w-full flex-col gap-3">
+        <p className="font-medium text-light-3">
+          <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
+        </p>
 
-      <BetInput
-        betAmount={localBetAmount}
-        onBetAmountChange={setLocalBetAmount}
-        type="mines"
-        noExtraButtons={true}
-        showClear={false}
-        maxAmount={maxBet}
-        minAmount={minBet}
-        inputClassName="w-full bg-dark-4 flex items-center justify-center rounded-lg"
-        disabled={isActiveGame}
-      />
-
-      <MinesAmountInput
-        amount={minesAmount}
-        updateAmount={handleSetMinesAmount}
-        disabled={isActiveGame}
-      />
+        <BetInput
+          betAmount={localBetAmount}
+          onBetAmountChange={setLocalBetAmount}
+          type="mines"
+          noExtraButtons={true}
+          showClear={false}
+          maxAmount={maxBet}
+          minAmount={minBet}
+          inputClassName="w-full flex items-center justify-center rounded-lg bg-dark-2 py-1.5 md:py-3"
+          disabled={isActiveGame}
+        />
+      </div>
+      <div className="flex w-full flex-col gap-3">
+        <p className="font-medium text-light-3">
+          <Trans id="mines.number_of_mines">Number of Mines</Trans>
+        </p>
+        <MinesAmountInput
+          amount={minesAmount}
+          updateAmount={handleSetMinesAmount}
+          disabled={isActiveGame}
+        />
+      </div>
 
       <Button
         variant={isActiveGame ? "green" : "default"}
-        size="sm-icon"
-        className="h-[42px] w-full rounded-lg"
+        className="w-full"
         loading={isCashoutLoading || isPlaceBetLoading}
         onClick={() => handleClick()}
         disabled={

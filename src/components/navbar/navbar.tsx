@@ -6,9 +6,16 @@ import { Trans as TransMacro } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, ChevronUp, HeadphoneOff } from "lucide-react";
+import SidebarIcon from "@/icons/sidebar.svg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -40,32 +47,28 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarProvider,
   SidebarSeparator,
-  SidebarTrigger,
 } from "../ui/sidebar";
 import { EventCard } from "./event-card";
 
 export function AppSidebar() {
-  const { me } = useAppStore(
+  const { me, sidebarStates } = useAppStore(
     useShallow((state) => ({
       me: state.me,
+      sidebarStates: state.sidebarStates,
     })),
   );
-
-  const [open, setOpen] = useState(true);
-  const [isMobileMode, setIsMobileMode] = useState(false);
 
   const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
   const vaultModal = useModal(EModalType.VAULT);
   const ssoModal = useModal(EModalType.SSO_MODAL);
 
-  const pathname = usePathname();
-  const handleActiveView = (view: string) => {
-    setActiveView(view);
-  };
+  const { isMobile } = useDeviceSize();
 
-  const [activeView, setActiveView] = useState("games");
+  const pathname = usePathname();
+
+  const open = useMemo(() => sidebarStates.main, [sidebarStates.main]);
+
   useEffect(() => {
     setActiveURL(pathname);
 
@@ -75,8 +78,6 @@ export function AppSidebar() {
   }, [pathname]);
 
   const [activeURL, setActiveURL] = useState("");
-
-  const { leaderboardEndDate, raffleEndDate } = useLeaderboardStore();
 
   const fetchLeaderboard = useMutation({
     mutationFn: getLeaderboard,
@@ -123,15 +124,15 @@ export function AppSidebar() {
     Crisp.chat.onChatClosed(() => {
       setCrispOpen(false);
     });
-  }, [isMobileMode]);
+  }, [isMobile]);
 
   const [crispOpen, setCrispOpen] = useState(false);
 
   const handleCrispToggle = useCallback(() => {
     if (!isBrowser()) return;
 
-    if (isMobileMode) {
-      setOpen(false);
+    if (isMobile) {
+      toggleSidebar(false);
     }
     if (crispOpen) {
       Crisp.chat.hide();
@@ -145,64 +146,18 @@ export function AppSidebar() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crispOpen]);
 
-  function toggleSidebar() {
-    handleActiveView("games");
-
-    setOpen((prev) => {
-      const newState = !prev;
-      sessionStorage.setItem("navbarOpen", String(newState));
-      return newState;
-    });
+  function toggleSidebar(bool?: boolean) {
+    useAppStore.setState((state) => ({
+      sidebarStates: {
+        ...state.sidebarStates,
+        main: bool !== undefined ? bool : !state.sidebarStates.main,
+      },
+    }));
   }
 
   useEffect(() => {
-    if (isBrowser()) {
-      const savedState = sessionStorage.getItem("navbarOpen");
-      if (savedState !== null) {
-        setOpen(savedState === "true");
-      }
-
-      window.toggleAppNavbarState = toggleSidebar;
-    }
-
-    return () => {
-      if (isBrowser()) {
-        window.toggleAppNavbarState = null;
-      }
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const { isMobile, isTablet } = useDeviceSize();
-
-  useEffect(() => {
-    function handleResize() {
-      const width = window.innerWidth;
-
-      if (width < 1280) {
-        setIsMobileMode(true);
-      } else {
-        setIsMobileMode(false);
-      }
-    }
-
-    handleResize();
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isMobile, isTablet]);
-
-  useEffect(() => {
-    const savedState = sessionStorage.getItem("navbarOpen");
-    if (savedState === null) {
-      setOpen(!isMobileMode);
-      setOpen(true);
-    }
-
-    if (isMobileMode) {
-      setOpen(false);
-      handleActiveView("games");
-    }
-  }, [isMobileMode]);
+    toggleSidebar(!isMobile);
+  }, [isMobile]);
 
   const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
 
@@ -247,7 +202,7 @@ export function AppSidebar() {
       onClick: () => {
         if (!me) return ssoModal.openModal();
         vaultModal.openModal({ amount: "20" });
-        if (isMobileMode) setOpen(false);
+        if (isMobile) toggleSidebar(false);
       },
       needAuth: true,
     },
@@ -257,267 +212,199 @@ export function AppSidebar() {
       onClick: () => {
         if (!me) return ssoModal.openModal();
         redeemAffiliateModal.openModal({ code: "" });
-        if (isMobileMode) setOpen(false);
+        if (isMobile) toggleSidebar(false);
       },
       needAuth: true,
     },
   ];
 
   return (
-    <SidebarProvider>
-      <Sidebar
-        className="overflow-hidden !border-dark-1 !shadow-sidebarbox"
-        collapsible="icon"
-        open={open}
-        mobileMode={isMobileMode}
-        side="left"
-        setOpen={setOpen}
+    <Sidebar
+      className="overflow-hidden !shadow-sidebarbox"
+      collapsible="icon"
+      open={open}
+      side="left"
+      sidebarId="main"
+    >
+      <div
+        className={cn(
+          "flex h-[60px] flex-row items-center justify-between gap-3 px-6 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
+        )}
       >
-        <SidebarHeader
+        <div>
+          <Button
+            variant="link"
+            size="icon"
+            className="flex !size-10"
+            onClick={() => toggleSidebar()}
+          >
+            <SidebarIcon className="!size-5" />
+          </Button>
+        </div>
+
+        <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden group-data-[collapsible=icon]:pointer-events-none">
+          <Button variant={"flat"} className="h-9 w-full">
+            <TransMacro id="navbar.games">Games</TransMacro>
+          </Button>
+          <Button variant={"link"} className="h-9 w-full !px-3">
+            <TransMacro id="navbar.sports">Sports</TransMacro>
+          </Button>
+        </div>
+      </div>
+      <SidebarContent>
+        <SidebarGroup
           className={cn(
-            "flex h-[60px] flex-row items-center justify-between gap-4 px-6 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
+            "hide-scrollbar overflow-y-auto overflow-x-hidden",
+            me && "mt-2",
           )}
         >
-          <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
-            <div className="flex items-center">
-              <SidebarTrigger />
-            </div>
+          <div className="w-full">
+            <AppSidebarUser />
           </div>
-          <div className="flex w-full items-center justify-center gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
-            <div className="relative flex w-full flex-nowrap gap-0.5 overflow-hidden rounded p-0 pb-0.5">
-              <Button
-                className={cn(
-                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-2 !shadow-none`,
-                  activeView === "games" ? "" : "bg-dark-1",
-                )}
-                variant={activeView === "games" ? "default" : "ghost"}
-                onClick={() => handleActiveView("games")}
-              >
-                <TransMacro id="navbar.games">Games</TransMacro>
-              </Button>
-              <Button
-                className={cn(
-                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-2 !shadow-none`,
-                  activeView === "events" ? "" : "bg-dark-1",
-                )}
-                variant={activeView === "events" ? "default" : "ghost"}
-                onClick={() => handleActiveView("events")}
-              >
-                <TransMacro id="navbar.events">Events</TransMacro>
-              </Button>
-            </div>
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup
-            className={cn(
-              "hide-scrollbar overflow-y-auto overflow-x-hidden",
-              me && "mt-2",
-            )}
+
+          <div
+            ref={dropdownRef}
+            className="flex w-full flex-col justify-between gap-6 px-4 py-2 transition-all duration-200 group-data-[collapsible=icon]:px-0"
           >
-            <div className="w-full">
-              <AppSidebarUser />
-            </div>
-
-            <div
-              ref={dropdownRef}
-              className="flex w-full flex-col justify-between gap-6 px-4 py-2 transition-all duration-200 group-data-[collapsible=icon]:px-0"
-            >
-              <SidebarMenuButton
-                asChild
-                tooltip={i18n._({ id: "navbar.rewards", message: "Rewards" })}
-                size="lg"
-                className="flex h-[50px] w-full justify-between bg-dark-1 text-light-4 transition-all
+            <SidebarMenuButton
+              asChild
+              tooltip={i18n._({ id: "navbar.rewards", message: "Rewards" })}
+              size="lg"
+              className="flex h-[50px] w-full justify-between bg-dark-1 text-light-4 transition-all
                        hover:cursor-pointer hover:bg-light-4 hover:text-light-2 group-data-[collapsible=icon]:pl-3 "
-                onClick={() => {
-                  if (me) {
-                    setRewardsDropdownOpen(!rewardsDropdownOpen);
-                  } else {
-                    window.location.href = "/rewards";
-                  }
-                }}
-              >
-                <div className="left-0 flex w-full items-center justify-start gap-3">
-                  <GiftIcon className="flex text-green-2 " />
+              onClick={() => {
+                if (me) {
+                  setRewardsDropdownOpen(!rewardsDropdownOpen);
+                } else {
+                  window.location.href = "/rewards";
+                }
+              }}
+            >
+              <div className="left-0 flex w-full items-center justify-start gap-3">
+                <GiftIcon className="flex text-green-2 " />
 
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex text-green-2">
-                      {" "}
-                      <TransMacro id="navbar.rewards">Rewards</TransMacro>
-                    </span>
-                  </div>
-                  <div className="ml-auto flex items-center justify-end">
-                    {me && (
-                      <>
-                        {rewardsDropdownOpen ? (
-                          <ChevronUp className="flex size-5" />
-                        ) : (
-                          <ChevronDown className="flex size-5" />
-                        )}
-                      </>
-                    )}
-                  </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex text-green-2">
+                    {" "}
+                    <TransMacro id="navbar.rewards">Rewards</TransMacro>
+                  </span>
                 </div>
-              </SidebarMenuButton>
-
-              <RewardsDropDown
-                className="mt-[52px] group-data-[collapsible=icon]:ml-[50px] group-data-[collapsible=icon]:mt-0"
-                dropDownOpen={rewardsDropdownOpen}
-                closeDropDown={() => setRewardsDropdownOpen(false)}
-              />
-            </div>
-
-            {activeView === "games" && (
-              <>
-                <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                  {Game_Items.map((item, idx) =>
-                    item.isGambling &&
-                    activeURL === "/play" ? null : item.needAuth &&
-                      !me ? null : (
-                      <SidebarMenuItem
-                        key={item.url ?? idx}
-                        onClick={() => isMobileMode && setOpen(false)}
-                      >
-                        <SidebarMenuButton
-                          isActive={
-                            item.url ? activeURL.startsWith(item.url) : false
-                          }
-                          asChild
-                          tooltip={i18n._(item.title)}
-                          size="lg"
-                          className="text-light-4 hover:text-light-2"
-                        >
-                          {item.url && (
-                            <Link
-                              href={item.url}
-                              className="flex items-center gap-3"
-                            >
-                              {item.icon && <item.icon className="size-5" />}
-                              <span>{i18n._(item.title)}</span>
-                            </Link>
-                          )}
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ),
+                <div className="ml-auto flex items-center justify-end">
+                  {me && (
+                    <>
+                      {rewardsDropdownOpen ? (
+                        <ChevronUp className="flex size-5" />
+                      ) : (
+                        <ChevronDown className="flex size-5" />
+                      )}
+                    </>
                   )}
-                </SidebarMenu>
-              </>
-            )}
-
-            {activeView === "events" && (
-              <div className="-group-data-[state=expanded]:hidden block">
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <div className="flex flex-col items-center justify-center gap-3 px-4">
-                      <EventCard
-                        title={
-                          <TransMacro id="events.weeklyLeaderboard">
-                            Weekly Leaderboard
-                          </TransMacro>
-                        }
-                        description={
-                          <TransMacro id="events.weeklyLeaderboardDescription">
-                            Bet and win to climb the leaderboard
-                          </TransMacro>
-                        }
-                        endDate={leaderboardEndDate}
-                        icon="/shared/event-coins.svg"
-                        color="#71E42A"
-                        route="/leaderboard"
-                        buttonVariant="green"
-                      />
-                      <EventCard
-                        title={
-                          <TransMacro id="events.weeklyRaffle">
-                            Weekly Raffle
-                          </TransMacro>
-                        }
-                        description={
-                          <TransMacro id="events.weeklyRaffleDescription">
-                            Bet and win tickets to the raffle
-                          </TransMacro>
-                        }
-                        endDate={raffleEndDate}
-                        icon="/shared/event-tickets.svg"
-                        color="#FF4D4D"
-                        route="/leaderboard"
-                        buttonVariant="red"
-                      />
-                    </div>
-                  </SidebarMenuItem>
-                </SidebarMenu>
+                </div>
               </div>
-            )}
+            </SidebarMenuButton>
 
-            <>
-              <SidebarSeparator className="m-4" />
-              <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-                {Other_Items.map((item, index) =>
-                  item.needAuth && !me ? null : (
-                    <SidebarMenuItem
-                      key={index}
-                      onClick={() => isMobileMode && setOpen(false)}
-                    >
-                      <SidebarMenuButton
-                        isActive={item.url === activeURL}
-                        asChild
-                        tooltip={item.title}
-                        size="lg"
-                        className="text-light-4 hover:text-light-2"
-                        onClick={item.onClick ? item.onClick : undefined}
-                      >
-                        {item.url ? (
-                          <Link
-                            href={item.url}
-                            className={cn(
-                              "flex items-center gap-2",
-                              // item.green && "text-green-500/80",
-                            )}
-                          >
-                            {item.icon && <item.icon className="size-5" />}
+            <RewardsDropDown
+              className="mt-[52px] group-data-[collapsible=icon]:ml-[50px] group-data-[collapsible=icon]:mt-0"
+              dropDownOpen={rewardsDropdownOpen}
+              closeDropDown={() => setRewardsDropdownOpen(false)}
+            />
+          </div>
 
-                            <span>{item.title}</span>
-                          </Link>
-                        ) : (
-                          <span className="flex items-center gap-2">
-                            {item.icon && <item.icon className="size-5" />}
-                            <span>{item.title}</span>
-                          </span>
-                        )}
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ),
-                )}
-
-                <SidebarMenuItem>
+          <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+            {Game_Items.map((item, idx) =>
+              item.isGambling && activeURL === "/play" ? null : item.needAuth &&
+                !me ? null : (
+                <SidebarMenuItem
+                  key={item.url ?? idx}
+                  onClick={() => isMobile && toggleSidebar(false)}
+                >
                   <SidebarMenuButton
+                    isActive={item.url ? activeURL.startsWith(item.url) : false}
                     asChild
+                    tooltip={i18n._(item.title)}
                     size="lg"
-                    tooltip={i18n._({
-                      id: "navbar.support",
-                      message: "Support",
-                    })}
-                    onClick={handleCrispToggle}
                     className="text-light-4 hover:text-light-2"
                   >
-                    <span>
-                      {crispOpen ? <HeadphoneOff /> : <Support />}
-                      <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                        <TransMacro id="navbar.support">Support</TransMacro>
-                        {count > 0 && (
-                          <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
-                            {count > 0 ? (count > 99 ? "99+" : count) : ""}
-                          </div>
-                        )}
-                      </span>
-                    </span>
+                    {item.url && (
+                      <Link href={item.url} className="flex items-center gap-3">
+                        {item.icon && <item.icon className="size-5" />}
+                        <span>{i18n._(item.title)}</span>
+                      </Link>
+                    )}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-              </SidebarMenu>
-            </>
-          </SidebarGroup>
-        </SidebarContent>
-      </Sidebar>
-    </SidebarProvider>
+              ),
+            )}
+          </SidebarMenu>
+
+          <>
+            <SidebarSeparator className="m-4" />
+            <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+              {Other_Items.map((item, index) =>
+                item.needAuth && !me ? null : (
+                  <SidebarMenuItem
+                    key={index}
+                    onClick={() => isMobile && toggleSidebar(false)}
+                  >
+                    <SidebarMenuButton
+                      isActive={item.url === activeURL}
+                      asChild
+                      tooltip={item.title}
+                      size="lg"
+                      className="text-light-4 hover:text-light-2"
+                      onClick={item.onClick ? item.onClick : undefined}
+                    >
+                      {item.url ? (
+                        <Link
+                          href={item.url}
+                          className={cn(
+                            "flex items-center gap-2",
+                            // item.green && "text-green-500/80",
+                          )}
+                        >
+                          {item.icon && <item.icon className="size-5" />}
+
+                          <span>{item.title}</span>
+                        </Link>
+                      ) : (
+                        <span className="flex items-center gap-2">
+                          {item.icon && <item.icon className="size-5" />}
+                          <span>{item.title}</span>
+                        </span>
+                      )}
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ),
+              )}
+
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  size="lg"
+                  tooltip={i18n._({
+                    id: "navbar.support",
+                    message: "Support",
+                  })}
+                  onClick={handleCrispToggle}
+                  className="text-light-4 hover:text-light-2"
+                >
+                  <span>
+                    {crispOpen ? <HeadphoneOff /> : <Support />}
+                    <span className="relative flex w-[70px] items-center  overflow-visible text-left">
+                      <TransMacro id="navbar.support">Support</TransMacro>
+                      {count > 0 && (
+                        <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
+                          {count > 0 ? (count > 99 ? "99+" : count) : ""}
+                        </div>
+                      )}
+                    </span>
+                  </span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
   );
 }

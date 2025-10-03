@@ -1,8 +1,9 @@
 import type { APIResponse } from "@/types/api";
 import type { LevelInfo } from "@/types/level";
 
+import type { CheckEmailInterface, IEnableTwoFactor } from "../auth/types";
 import type { GameType, IServerInfo } from "../site/types";
-import type { IEnableTwoFactor, IUser } from "../user/types";
+import type { IUser } from "../user/types";
 
 type ClosableTabs = "plinkoHistory";
 
@@ -20,10 +21,12 @@ interface INewXp {
 
 interface AppStore {
   me: IUser | null;
+  emailData: CheckEmailInterface | null;
   isSiteLoading: boolean;
   fontFamily: string;
   tabsState: Record<ClosableTabs, boolean>;
   time_offset: number;
+  sidebarStates: Record<"chat" | "main", boolean>;
   onlines: {
     chat: number;
   };

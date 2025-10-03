@@ -16,7 +16,7 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
-import { fetchUserByUserId, toggleBlock } from "@/features/user/domain";
+import { getUserById, toggleBlock } from "@/features/user/domain";
 import { tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import BlockIcon from "@/icons/block.svg";
@@ -42,7 +42,7 @@ const OtherProfile = () => {
 
   const getProfileQuery = useQuery({
     queryKey: ["GET_PROFILE", otherProfileModal.data?.userId],
-    queryFn: () => fetchUserByUserId(otherProfileModal.data?.userId),
+    queryFn: () => getUserById(otherProfileModal.data?.userId),
     enabled: !!otherProfileModal.data?.userId,
   });
 
@@ -307,4 +307,4 @@ const OtherProfile = () => {
   );
 };
 
-export { OtherProfile };
+export default OtherProfile;

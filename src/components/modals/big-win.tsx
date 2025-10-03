@@ -51,4 +51,4 @@ const BigWin = () => {
   );
 };
 
-export { BigWin };
+export default BigWin;

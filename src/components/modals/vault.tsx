@@ -370,4 +370,4 @@ const Vault = () => {
   );
 };
 
-export { Vault };
+export default Vault;

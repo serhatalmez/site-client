@@ -151,9 +151,9 @@ const RainPopup = () => {
   }, [rain]);
 
   return (
-    <div className="boder-light-2 absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-3">
-      <div className="relative h-14 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
-        <div className="absolute size-full overflow-hidden  rounded-t-lg">
+    <div className="boder-light-2 absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-4">
+      <div className="relative flex items-center justify-end h-12 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
+        <div className="absolute size-full overflow-hidden rounded-t-lg">
           <Image
             src={RainDots}
             alt=""
@@ -163,22 +163,21 @@ const RainPopup = () => {
             loading="lazy"
           />
         </div>
-        <div className="absolute bottom-2 left-1 size-full">
+        <div className="absolute bottom-3 left-1 size-full">
           <Image
             src={RainIllustration}
             alt=""
-            className="w-36 [filter:drop-shadow(0px_0px_10px_rgba(255,210,30,0.4))]"
+            className="w-32 [filter:drop-shadow(0px_0px_10px_rgba(255,210,30,0.4))]"
             draggable={false}
           />
         </div>
-        <div className="flex size-full items-center justify-end gap-1 p-3 pl-2">
-          <div className="flex items-center justify-start gap-1 rounded bg-white/30 px-3 py-2 font-semibold text-light-1 backdrop-blur-sm">
-            <Coin />
-            <AnimatedNumber
-              value={rain.updatedPrize}
-              className="!mx-0 !text-sm"
-            />
-          </div>
+
+        <div className="flex items-center justify-start mr-3 gap-1 rounded-md bg-white/30 px-3 py-1.5 font-medium text-light-1 backdrop-blur-sm">
+          <Coin />
+          <AnimatedNumber
+            value={rain.updatedPrize}
+            className="!mx-0 !text-sm"
+          />
         </div>
       </div>
       <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5 transition-all">
@@ -199,7 +198,7 @@ const RainPopup = () => {
 
         {showCaptcha ? (
           <div className="flex w-full flex-col items-center justify-center">
-            <div className="origin-center scale-[0.76]">
+            <div className="origin-center scale-[0.85]">
               <TurnstileComponent
                 onSuccess={handleCaptchaSuccess}
                 onError={() => {
@@ -214,9 +213,10 @@ const RainPopup = () => {
         ) : (
           <>
             {me && (
-              <div className="flex w-full gap-3">
+              <div className="flex w-full gap-1.5">
                 <Button
                   variant="secondary"
+                  size={"sm"}
                   className="w-full"
                   onClick={() => {
                     if (rainTipModal) {
@@ -227,7 +227,9 @@ const RainPopup = () => {
                   <Trans id="chat.rain.tip">Tip Rain</Trans>
                 </Button>
                 <Button
-                  className="w-full font-semibold"
+                  className="w-full"
+                  variant={"flat"}
+                  size={"sm"}
                   onClick={handleJoinRain}
                   disabled={!me || playerJoined}
                 >

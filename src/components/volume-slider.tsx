@@ -76,7 +76,7 @@ const VolumeSlider = ({
           mobileSize={mobileSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
-          <Volume className={iconColor || "text-inherit"} />
+          <Volume className={cn(iconColor || "text-inherit", "!size-5")} />
         </Button>
         {volumeSliderOpen && (
           <div

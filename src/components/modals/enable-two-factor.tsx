@@ -8,8 +8,8 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";
+import type { IEnableTwoFactor } from "@/features/auth/types";
 import { EModalType } from "@/features/modal/types";
-import type { IEnableTwoFactor } from "@/features/user/types";
 import useClipboard from "@/hooks/useClipboard";
 import { useModal } from "@/hooks/useModal";
 import CloseIcon from "@/icons/close.svg";
@@ -158,5 +158,5 @@ const EnableTwoFactor = () => {
     </Modal>
   );
 };
-
+export default EnableTwoFactor;
 export { EnableTwoFactor };

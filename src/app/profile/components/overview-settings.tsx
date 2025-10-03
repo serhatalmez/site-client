@@ -41,6 +41,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   const [usernameToSet, setUsernameToSet] = useState(me.username);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
   const enableTwoFactorModal = useModal(EModalType.ENABLE_TWO_FACTOR);
+  const resetPasswordModal = useModal(EModalType.PASSWORD_RESET);
 
   const { data: seedPair } = useQuery({
     queryKey: [],
@@ -196,6 +197,13 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                   <Trans id="username.change">Change Username</Trans>
                 </Button>
               </div>
+              {/* <Button
+                onClick={() => resetPasswordModal.openModal()}
+                size={"sm"}
+                className="h-full px-6 py-3 max-md:w-full"
+              >
+                Change Password
+              </Button> */}
             </div>
           </div>
         </div>

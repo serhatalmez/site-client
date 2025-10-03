@@ -88,4 +88,4 @@ const VerifyTwoFactor = () => {
   );
 };
 
-export { VerifyTwoFactor };
+export default VerifyTwoFactor;
