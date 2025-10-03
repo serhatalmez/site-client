@@ -70,34 +70,30 @@ const CreatorLeaderboardPage = ({
     <div className="flex w-full flex-col gap-8">
       <div className="flex items-center justify-center gap-8 max-md:flex-col max-md:gap-4">
         <div className="flex items-center gap-2.5 max-md:order-3 max-md:w-full max-md:flex-col">
-          {ownData && (
-            <>
-              <TextBoxComponent title="Your Position">
-                <div className="w-fit rounded-full bg-light-5 px-2 py-0.5">
-                  <span className="w-fit text-sm font-semibold text-light-3">
-                    {ownPlacement}
-                  </span>
-                </div>
-              </TextBoxComponent>
-              <TextBoxComponent title="Your Points">
-                <div className="flex items-center gap-2">
-                  <Points className="size-[18px] text-light-2" />
-                  <span className="w-fit text-sm font-semibold text-light-2">
-                    {Math.floor(ownData.totalAmount)} Points
-                  </span>
-                </div>
-              </TextBoxComponent>
-              {ownPlacement && (
-                <TextBoxComponent title="Your Reward">
-                  <div className="flex items-center gap-2">
-                    <Coin className="size-[18px]" />
-                    <span className="w-fit text-sm font-semibold text-light-1">
-                      {prizeDistribution[ownPlacement - 1] || 0}
-                    </span>
-                  </div>
-                </TextBoxComponent>
-              )}
-            </>
+          <TextBoxComponent title="Your Position">
+            <div className="w-fit rounded-full bg-light-5 px-2 py-0.5">
+              <span className="w-fit text-sm font-semibold text-light-3">
+                {ownPlacement || "N/A"}
+              </span>
+            </div>
+          </TextBoxComponent>
+          <TextBoxComponent title="Your Points">
+            <div className="flex items-center gap-2">
+              <Points className="size-[18px] text-light-2" />
+              <span className="w-fit text-sm font-semibold text-light-2">
+                {Math.floor(ownData?.totalAmount || 0)} Points
+              </span>
+            </div>
+          </TextBoxComponent>
+          {ownPlacement && (
+            <TextBoxComponent title="Your Reward">
+              <div className="flex items-center gap-2">
+                <Coin className="size-[18px]" />
+                <span className="w-fit text-sm font-semibold text-light-1">
+                  {prizeDistribution[ownPlacement - 1] || 0}
+                </span>
+              </div>
+            </TextBoxComponent>
           )}
         </div>
         <div className="size-32 rounded-full bg-yellow-2 max-md:order-1">

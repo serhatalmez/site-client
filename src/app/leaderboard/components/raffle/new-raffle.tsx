@@ -84,17 +84,17 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
 
   return (
     <div className="flex size-full flex-col items-center justify-center gap-12 text-white">
-      <div className="flex w-full flex-col items-center justify-center gap-6">
+      <div className="flex w-full flex-col items-center justify-center">
         <LBHeaderTimer endDate={endDate || null} />
       </div>
-      <div className="absolute top-[185px] -ml-16 flex h-[367px] w-[600px] animate-[floating_3s_infinite] items-center justify-center max-md:top-[230px] max-md:-ml-4 max-md:h-[306px] max-md:w-[500px]">
+      <div className="absolute top-[185px] -ml-14 flex h-[368px] w-[600px] animate-[floating_3s_infinite] items-center justify-center max-md:top-[230px] max-md:-ml-4 max-md:h-[306px] max-md:w-[500px]">
         <Image
           src="https://cdn.csgold.bet/assets/v2/lb/rf_tickets.webp"
           alt="Tickets"
           fill
         />
       </div>
-      <div className="relative -mt-12 flex size-[400px] items-center justify-center max-md:size-[250px]">
+      <div className="relative -mt-12 flex h-[355px] w-[315px] items-center justify-center max-md:size-[250px]">
         {/* i used img here as next/image doesnt allow this */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

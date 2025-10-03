@@ -74,6 +74,27 @@ const Leaderboard = () => {
 
   entries = [...(entries || []), ...placeholders];
 
+  const preloadImages = () => {
+    const images = [
+      "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg",
+      "https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp",
+      "https://cdn.csgold.bet/assets/v2/lb/golden_kings_fullsize.webp",
+      "https://cdn.csgold.bet/assets/v2/lb/rf_tickets.webp",
+      "https://cdn.csgold.bet/assets/v2/lb/kings.webp",
+      "https://cdn.csgold.bet/assets/v2/lb/raffle.webp",
+      "https://cdn.csgold.bet/assets/v2/lb/card_1.png",
+      "https://cdn.csgold.bet/assets/v2/lb/card_2.png",
+      "https://cdn.csgold.bet/assets/v2/lb/card_3.png",
+    ];
+    images.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  };
+
+  useEffect(() => {
+    preloadImages();
+  }, []);
   return (
     <div className="relative flex w-full flex-col">
       <div className="relative -mt-20 flex w-full flex-col items-center justify-center gap-6 max-md:mt-0">
