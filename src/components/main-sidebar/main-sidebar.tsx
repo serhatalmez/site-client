@@ -1,54 +1,34 @@
 "use client";
 
-import { defineMessage, t } from "@lingui/core/macro";
+import { defineMessage } from "@lingui/core/macro";
 import { Trans as TransMacro } from "@lingui/react/macro";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { Crisp } from "crisp-sdk-web";
-import { ChevronDown, ChevronUp, Key } from "lucide-react";
-import { usePathname } from "next/navigation";
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Key } from "lucide-react";
+import Image from "next/image";
+import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
+import { Games, More } from "@/features/app/constants/sidebar";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-
-import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
-import type { OtherGames } from "@/features/navbar/constants";
-import { useModal } from "@/hooks/useModal";
-import GiftIcon from "@/icons/gift_filled.svg";
-import LeaderboardIcon from "@/icons/leaderboard.svg";
-import LinkIcon from "@/icons/link.svg";
-import RedeemCode from "@/icons/redeem.svg";
-import RewardsIcon from "@/icons/rewards.svg";
-import SidebarIcon from "@/icons/sidebar.svg";
-import Vault from "@/icons/vault.svg";
-import { cn } from "@/lib/utils";
-import { isBrowser } from "@/utils/is-browser";
-
-import AppSidebarUser from "../app-sidebar-user";
-import { RewardsDropDown } from "../rewards-dropdown";
-import { Button } from "../ui/button";
-import { Sidebar, SidebarContent, SidebarGroup } from "../ui/sidebar";
-import { games } from "@/constants/games";
-import { SidebarMenuSection } from "./sidebar-menu-section";
-import { Games, More } from "@/features/app/constants/sidebar";
 import {
   CASE_TYPE_LABELS,
   CASE_TYPES,
   REWARDS_QUERY_KEYS,
 } from "@/features/rewards/constants";
-import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+import { useModal } from "@/hooks/useModal";
+import GiftIcon from "@/icons/gift_filled.svg";
+import SidebarIcon from "@/icons/sidebar.svg";
+import { cn } from "@/lib/utils";
+
+import AppSidebarUser from "../app-sidebar-user";
 import { Loader } from "../loader";
-import Image from "next/image";
-import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
+import { Button } from "../ui/button";
+import { Sidebar, SidebarContent } from "../ui/sidebar";
+import { SidebarMenuSection } from "./sidebar-menu-section";
 
 export function AppSidebar() {
   const { me, sidebarStates } = useAppStore(

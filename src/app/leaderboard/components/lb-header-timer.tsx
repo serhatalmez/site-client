@@ -4,7 +4,7 @@ interface LBHeaderTimerProps {
   endDate: string | null;
 }
 
-const LBHeaderTimer = ({ endDate, type }: LBHeaderTimerProps) => {
+const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
   const daysRef = useRef<HTMLSpanElement>(null);
   const hoursRef = useRef<HTMLSpanElement>(null);
   const minutesRef = useRef<HTMLSpanElement>(null);

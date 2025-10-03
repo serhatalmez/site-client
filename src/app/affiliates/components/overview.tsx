@@ -11,7 +11,6 @@ import type { IUser } from "@/features/user/types";
 import Eye from "@/icons/eye.svg";
 import Rank from "@/icons/rank.svg";
 import Users from "@/icons/users.svg";
-import { cn } from "@/lib/utils";
 
 import OverviewMain from "./overview-main";
 

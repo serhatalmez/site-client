@@ -1,15 +1,15 @@
 import { defineMessage } from "@lingui/core/macro";
 
+import Affiliates from "@/icons/affiliates.svg";
 import CaseBattles from "@/icons/battles.svg";
 import Cases from "@/icons/cases.svg";
+import Leaderboard from "@/icons/leaderboard.svg";
 import Mines from "@/icons/mines.svg";
+import RedeemCode from "@/icons/redeem.svg";
+import Rewards from "@/icons/rewards.svg";
 import Spin from "@/icons/spin.svg";
 import Upgrader from "@/icons/upgrader.svg";
-import Affiliates from "@/icons/affiliates.svg";
-import Rewards from "@/icons/rewards.svg";
-import Leaderboard from "@/icons/leaderboard.svg";
 import Vault from "@/icons/vault.svg";
-import RedeemCode from "@/icons/redeem.svg";
 
 import type { SidebarMenuItemType } from "../types/sidebar";
 

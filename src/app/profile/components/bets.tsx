@@ -223,7 +223,6 @@ const Bets: React.FC = () => {
   return (
     <div className="size-full gap-6 rounded-lg bg-dark-1 p-4 pb-6">
       <Tabs
-        buttonVariant="secondary"
         tabsClassName="w-full bg-dark-2 p-1 gap-1"
         buttonClassName="gap-2"
         tabs={playsTabs}
