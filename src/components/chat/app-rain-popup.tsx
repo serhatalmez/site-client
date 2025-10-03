@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
+import { Circle } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -16,7 +17,6 @@ import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
-import RainIllustration from "@/public/assets/chat/rain-illustration.png";
 
 import AnimatedNumber from "../animated-number";
 import { TurnstileComponent } from "../turnstile";
@@ -30,7 +30,6 @@ const RainPopup = () => {
   );
 
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const [showCaptcha, setShowCaptcha] = useState<boolean>(false);
   const rainTipModal = useModal(EModalType.RAIN_TIP);
@@ -102,6 +101,8 @@ const RainPopup = () => {
   }, [me, rain]);
 
   useEffect(() => {
+    // i wanna show like 40m 10s like this
+
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
       const difference = endDate.getTime() - new Date().getTime();
@@ -118,9 +119,9 @@ const RainPopup = () => {
         let timeString;
 
         if (hours > 0) {
-          timeString = `${hours < 10 ? "0" : ""}${hours}:${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+          timeString = `${hours < 10 ? "0" : ""}${hours}m ${minutes < 10 ? "0" : ""}${minutes}s`;
         } else {
-          timeString = `${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+          timeString = `${minutes < 10 ? "0" : ""}${minutes}m ${seconds < 10 ? "0" : ""}${seconds}s`;
         }
 
         return {
@@ -130,7 +131,7 @@ const RainPopup = () => {
       }
 
       return {
-        timeString: "00:00",
+        timeString: "00m 00s",
         progress: 100,
       };
     };
@@ -139,11 +140,7 @@ const RainPopup = () => {
       const time = calculateTimeLeft();
 
       if (timeLeftRef.current) {
-        timeLeftRef.current.textContent = time.timeString;
-      }
-
-      if (progressBarRef.current) {
-        progressBarRef.current.style.width = `${time.progress}%`;
+        timeLeftRef.current.textContent = `${time.timeString}`;
       }
     }, 1000);
 
@@ -151,28 +148,28 @@ const RainPopup = () => {
   }, [rain]);
 
   return (
-    <div className="boder-light-2 absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-4">
-      <div className="relative flex items-center justify-end h-12 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
+    <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg border-light-2 bg-dark-4 ">
+      <div className="relative flex h-14 w-full items-center justify-between rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold px-3 py-2 ">
         <div className="absolute size-full overflow-hidden rounded-t-lg">
           <Image
             src={RainDots}
             alt=""
             fill
-            className="object-cover"
+            className="object-cover opacity-35"
             draggable={false}
             loading="lazy"
           />
         </div>
-        <div className="absolute bottom-3 left-1 size-full">
-          <Image
-            src={RainIllustration}
-            alt=""
-            className="w-32 [filter:drop-shadow(0px_0px_10px_rgba(255,210,30,0.4))]"
-            draggable={false}
-          />
+        <div className="flex flex-col items-start justify-center">
+          <span className="font-bungee text-2xl leading-tight text-light-1">
+            RAIN
+          </span>
+          <div className="flex items-center justify-start gap-1">
+            <Circle className="size-1.5 fill-yellow-2 text-yellow-2" />
+            <span className="font-bungee text-xs text-yellow-2">LIVE</span>
+          </div>
         </div>
-
-        <div className="flex items-center justify-start mr-3 gap-1 rounded-md bg-white/30 px-3 py-1.5 font-medium text-light-1 backdrop-blur-sm">
+        <div className="flex items-center justify-start gap-1 rounded-md bg-white/30 px-3 py-1.5 font-medium text-light-1 backdrop-blur-md">
           <Coin />
           <AnimatedNumber
             value={rain.updatedPrize}
@@ -183,8 +180,8 @@ const RainPopup = () => {
       <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5 transition-all">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-1 font-medium text-light-3">
-            <Clock className="size-3.5" />
-            <span className="text-xs font-semibold" ref={timeLeftRef}></span>
+            <Clock className="size-3.5 text-yellow-2" />
+            <span className="text-xs text-yellow-2" ref={timeLeftRef}></span>
           </div>
           <div className="flex items-center gap-1 font-medium text-light-3">
             <User className="size-4" />
@@ -244,10 +241,6 @@ const RainPopup = () => {
           </>
         )}
       </div>
-      <span
-        className="absolute bottom-0 h-[2px] w-full bg-primary"
-        ref={progressBarRef}
-      />
     </div>
   );
 };

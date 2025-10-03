@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { levelData } from "@/constants/level";
 import { useAppStore } from "@/features/app/store";
 import type {
   Info,
@@ -21,6 +22,10 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import { cn } from "@/lib/utils";
+import {
+  transformRakeCaseForModal,
+  transformRankCaseForModal,
+} from "@/utils/rewards-data-transform";
 
 import { fetchInfoUser, fetchRankcaseForUser } from "../api/rewards-api";
 import CaseDisplay from "./case-display";
@@ -35,21 +40,15 @@ const Rewards = () => {
 
   const rankInitialized = useRef(false);
 
-  const levels = useMemo(
-    () => [
-      "gladiator",
-      "archer",
-      "centurion",
-      "senator",
-      "amethyst",
-      "emperor",
-    ],
-    [],
-  );
+  const levels = useMemo(() => {
+    return [...new Set(levelData.map((level) => level.Tier.toLowerCase()))];
+  }, []);
 
   const [rankCases, setRankCases] = useState<Info[]>([]);
-  const [selectedRank, setSelectedRank] =
-    useState<(typeof levels)[number]>("gladiator");
+
+  const [selectedRank, setSelectedRank] = useState<(typeof levels)[number]>(
+    levels[0],
+  );
 
   const [rakeCases, setRakeCases] = useState<{
     daily?: PrizePoolInfo;
@@ -120,38 +119,20 @@ const Rewards = () => {
   const handleViewRakeCase = async (type: TPrizePoolType = "daily") => {
     const poolInfo = rakeCases[type];
     if (!poolInfo || !poolInfo.rakeCase) return;
-
-    inspectRewardCaseModal.openModal({
-      response: {
-        success: true,
-        data: {
-          rakeCase: poolInfo.rakeCase,
-          timer: poolInfo.timer,
-          poolType: type,
-        },
-      },
-      rank: null,
-      inspecting: true,
-    });
+    inspectRewardCaseModal.openModal(
+      transformRakeCaseForModal(poolInfo, type, true),
+    );
   };
 
   const handleOpenRakeCase = async (type: TPrizePoolType = "daily") => {
     const poolInfo = rakeCases[type];
     if (!poolInfo || !poolInfo.rakeCase) return;
 
-    inspectRewardCaseModal.openModal({
-      response: {
-        success: true,
-        data: {
-          rakeCase: poolInfo.rakeCase,
-          timer: poolInfo.timer,
-          poolType: type,
-        },
-      },
-      rank: null,
-      inspecting: false,
-    });
+    inspectRewardCaseModal.openModal(
+      transformRakeCaseForModal(poolInfo, type, false),
+    );
   };
+
   const handleViewRankCase = async (rankId?: string) => {
     const rankToUse = rankId || selectedRank;
 
@@ -163,15 +144,14 @@ const Rewards = () => {
       return;
     }
 
-    const response = await fetchRankcaseForUser(caseId);
+    const rankCaseResponse = await fetchRankcaseForUser(caseId);
+    const rankCaseData = rankCaseResponse.data;
 
-    inspectRewardCaseModal.openModal({
-      response,
-      rank: rankToUse,
-      keys: rankCase.keysAmount || 0,
-      initialTimer: rankCase.timer,
-      inspecting: true,
-    });
+    if (rankCaseResponse?.success && rankCaseData) {
+      inspectRewardCaseModal.openModal(
+        transformRankCaseForModal(rankCaseData, rankCase, rankToUse, true),
+      );
+    }
   };
 
   const handleOpenRankCase = async (rankId?: string) => {
@@ -184,15 +164,14 @@ const Rewards = () => {
     if (!caseId) {
       return;
     }
-    const response = await fetchRankcaseForUser(caseId);
+    const rankCaseResponse = await fetchRankcaseForUser(caseId);
+    const rankCaseData = rankCaseResponse.data;
 
-    inspectRewardCaseModal.openModal({
-      response,
-      rank: rankToUse,
-      keys: rankCase.keysAmount || 0,
-      initialTimer: rankCase.timer,
-      inspecting: false,
-    });
+    if (rankCaseResponse?.success && rankCaseData) {
+      inspectRewardCaseModal.openModal(
+        transformRankCaseForModal(rankCaseData, rankCase, rankToUse, false),
+      );
+    }
   };
 
   if (!me) {

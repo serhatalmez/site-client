@@ -7,16 +7,20 @@ import React, { useEffect } from "react";
 import toast from "react-hot-toast";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
-import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
 import type { TPrizePoolType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import {
   MINIMUM_RAKEBACK_BALANCE,
+  RAKEBACK_IMAGES,
   REWARDS_QUERY_KEYS,
 } from "@/features/rewards/constants";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
 import { cn } from "@/lib/utils";
+import {
+  transformDepositCaseForModal,
+  transformRakeCaseForModal,
+} from "@/utils/rewards-data-transform";
 
 import { RewardsDropdownSkeleton } from "./rewards-dropdown-skeleton";
 import { Button } from "./ui/button";
@@ -147,25 +151,9 @@ const RewardsDropDown = ({
                   onClick={() => {
                     if (!rewardsInfo) return;
                     closeDropDown?.();
-                    inspectRewardCaseModal.openModal({
-                      response: {
-                        success: true,
-                        data: {
-                          skins: case_.skins || case_.items || [],
-                          caseInfo: {
-                            id: case_.id,
-                            name: case_.name,
-                            imageUrl: case_.imageUrl,
-                            price: 0.2,
-                          },
-                        },
-                      },
-                      inspecting: false,
-                      keys: case_.keysAmount || 0,
-                      isDepositCase: true,
-                      depositCaseName: case_.name,
-                      depositCaseImage: case_.imageUrl,
-                    });
+                    inspectRewardCaseModal.openModal(
+                      transformDepositCaseForModal(case_, false),
+                    );
                   }}
                   variant={"green"}
                   size={"sm"}
@@ -219,18 +207,9 @@ const RewardsDropDown = ({
                       </Trans>,
                     );
                   }
-                  inspectRewardCaseModal.openModal({
-                    response: {
-                      success: true,
-                      data: {
-                        rakeCase: poolInfo.rakeCase,
-                        timer: poolInfo.timer,
-                        poolType: type,
-                      },
-                    },
-                    rank: null,
-                    inspecting: false,
-                  });
+                  inspectRewardCaseModal.openModal(
+                    transformRakeCaseForModal(poolInfo, type, false),
+                  );
                 }}
                 variant={"green"}
                 size={"sm"}

@@ -2,53 +2,37 @@
 
 import { defineMessage, t } from "@lingui/core/macro";
 import { Trans as TransMacro } from "@lingui/react/macro";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { Crisp } from "crisp-sdk-web";
-import { ChevronDown, ChevronUp, Key } from "lucide-react";
-import { usePathname } from "next/navigation";
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Key } from "lucide-react";
+import Image from "next/image";
+import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+import { Games, More } from "@/features/app/constants/sidebar";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-
-import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
-import type { OtherGames } from "@/features/navbar/constants";
-import { useModal } from "@/hooks/useModal";
-import GiftIcon from "@/icons/gift_filled.svg";
-import LeaderboardIcon from "@/icons/leaderboard.svg";
-import LinkIcon from "@/icons/link.svg";
-import RedeemCode from "@/icons/redeem.svg";
-import RewardsIcon from "@/icons/rewards.svg";
-import SidebarIcon from "@/icons/sidebar.svg";
-import Vault from "@/icons/vault.svg";
-import { cn } from "@/lib/utils";
-import { isBrowser } from "@/utils/is-browser";
-
-import AppSidebarUser from "../app-sidebar-user";
-import { RewardsDropDown } from "../rewards-dropdown";
-import { Button } from "../ui/button";
-import { Sidebar, SidebarContent, SidebarGroup } from "../ui/sidebar";
-import { games } from "@/constants/games";
-import { SidebarMenuSection } from "./sidebar-menu-section";
-import { Games, More } from "@/features/app/constants/sidebar";
 import {
   CASE_TYPE_LABELS,
   CASE_TYPES,
+  RAKEBACK_IMAGES,
   REWARDS_QUERY_KEYS,
 } from "@/features/rewards/constants";
-import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+import { useModal } from "@/hooks/useModal";
+import GiftIcon from "@/icons/gift_filled.svg";
+import SidebarIcon from "@/icons/sidebar.svg";
+import { cn } from "@/lib/utils";
+import {
+  transformDepositCaseForModal,
+  transformRakeCaseForModal,
+} from "@/utils/rewards-data-transform";
+
+import AppSidebarUser from "../app-sidebar-user";
 import { Loader } from "../loader";
-import Image from "next/image";
-import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
+import { Button } from "../ui/button";
+import { Sidebar, SidebarContent } from "../ui/sidebar";
+import { SidebarMenuSection } from "./sidebar-menu-section";
 
 export function AppSidebar() {
   const { me, sidebarStates } = useAppStore(
@@ -100,23 +84,6 @@ export function AppSidebar() {
       (depositCase) => (depositCase.keysAmount ?? 0) >= 0,
     ) || [];
 
-  // const caseInfo = rewardsInfo.rakeCases[type];
-  // const isClaimable =
-  //   caseInfo.timer && new Date(caseInfo.timer).getTime() <= Date.now();
-  // const caseLabel = CASE_TYPE_LABELS[type];
-
-  const rewardsCases = [
-    ...rakeCases.map((type) => ({
-      imageUrl: RAKEBACK_IMAGES[type],
-      name: CASE_TYPE_LABELS[type],
-    })),
-    ...depositCasesWithKeys.map((case_) => ({
-      imageUrl: case_.imageUrl || "/placeholder-image.png",
-      name: { id: case_.name, message: case_.name },
-      data: case_,
-    })),
-  ];
-
   return (
     <Sidebar
       className="overflow-hidden !shadow-sidebarbox"
@@ -150,14 +117,14 @@ export function AppSidebar() {
           </Button>
         </div>
       </div>
-      <SidebarContent className="px-6 group-data-[collapsible=icon]:!px-2 transition-all duration-200">
+      <SidebarContent className="px-6 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
         <div
           className={cn(
             "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-3",
             me && "mt-2",
           )}
         >
-          <div className="w-full my-3">
+          <div className="my-3 w-full">
             <AppSidebarUser />
           </div>
 
@@ -165,7 +132,6 @@ export function AppSidebar() {
             title={
               <div className="left-0 flex w-full items-center justify-start gap-2 overflow-hidden group-data-[collapsible=icon]:gap-0">
                 <GiftIcon className="!size-3.5 text-green-2" />
-
                 <span className="text-green-2 transition-all duration-300 ease-in-out group-data-[collapsible=icon]:max-w-0">
                   <TransMacro id="navbar.rewards">Rewards</TransMacro>
                 </span>
@@ -174,7 +140,7 @@ export function AppSidebar() {
             items={
               <div>
                 {isLoading && (
-                  <div className="flex size-full pb-4 pt-2 items-center justify-center">
+                  <div className="flex size-full items-center justify-center pb-4 pt-2">
                     <Loader />
                   </div>
                 )}
@@ -183,15 +149,10 @@ export function AppSidebar() {
                     return (
                       <div
                         key={`deposit-${case_.id}`}
-                        className="h-10 transition-all duration-200 flex items-center px-4 justify-between cursor-pointer group/section group-data-[collapsible=icon]:!px-3"
+                        className="group/section flex h-10 cursor-pointer items-center justify-between px-4 transition-all duration-200 group-data-[collapsible=icon]:!px-3"
                         onClick={() => {
                           inspectRewardCaseModal.openModal({
-                            ...case_,
-                            inspecting: false,
-                            keys: case_.keysAmount || 0,
-                            isDepositCase: true,
-                            depositCaseName: case_.name,
-                            depositCaseImage: case_.imageUrl,
+                            ...transformDepositCaseForModal(case_, false),
                           });
                         }}
                       >
@@ -203,7 +164,7 @@ export function AppSidebar() {
                             height={26}
                             className="-mx-2 mb-0.5"
                           />
-                          <span className="text-sm truncate font-semibold text-light-3 group-hover/section:text-light-1 transition-colors duration-150">
+                          <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1">
                             {case_.name}
                           </span>
                         </div>
@@ -212,6 +173,38 @@ export function AppSidebar() {
                           <Key className="!size-3 text-yellow-2" />
                           <span className="text-sm font-bold">
                             {case_.keysAmount ?? 0}{" "}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {rakeCases.map((type) => {
+                    const prizePool = rewardsResponse?.data?.rakeCases[type];
+                    if (!prizePool) return null;
+                    return (
+                      <div
+                        key={`rake-${type}`}
+                        className="group/section flex h-10 cursor-pointer items-center justify-between px-4 transition-all duration-200 group-data-[collapsible=icon]:!px-3"
+                        onClick={() => {
+                          inspectRewardCaseModal.openModal({
+                            ...transformRakeCaseForModal(
+                              prizePool,
+                              type,
+                              false,
+                            ),
+                          });
+                        }}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Image
+                            src={RAKEBACK_IMAGES[type]}
+                            alt={type}
+                            width={26}
+                            height={16}
+                            className="-mx-0.5 mb-0.5"
+                          />
+                          <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1">
+                            {t(CASE_TYPE_LABELS[type])}
                           </span>
                         </div>
                       </div>

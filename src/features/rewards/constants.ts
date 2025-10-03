@@ -27,10 +27,12 @@ export const CASE_TYPE_LABELS: Record<TPrizePoolType, MessageDescriptor> = {
   }),
 };
 
-export const RAKEBACK_IMAGES: Record<TPrizePoolType, string> = {
-  daily: "/images/rakeback/daily.png",
-  weekly: "/images/rakeback/weekly.png",
-  monthly: "/images/rakeback/monthly.png",
+const RAKEBACK_IMAGES = {
+  daily: "/assets/rewards/daily-rake.png",
+  weekly: "/assets/rewards/weekly-rake.png",
+  monthly: "/assets/rewards/monthly-rake.png",
 };
 
 export const MINIMUM_RAKEBACK_BALANCE = 0.01;
+
+export { RAKEBACK_IMAGES };

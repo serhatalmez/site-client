@@ -4,7 +4,10 @@ import React from "react";
 
 import { Button } from "@/components/ui/button";
 import type { PrizePoolInfo, TPrizePoolType } from "@/features/battles/types";
-import { MINIMUM_RAKEBACK_BALANCE } from "@/features/rewards/constants";
+import {
+  MINIMUM_RAKEBACK_BALANCE,
+  RAKEBACK_IMAGES,
+} from "@/features/rewards/constants";
 import Coin from "@/icons/coin.svg";
 
 interface CaseDisplayProps {
@@ -16,12 +19,6 @@ interface CaseDisplayProps {
     monthly?: PrizePoolInfo;
   };
 }
-
-export const RAKEBACK_IMAGES = {
-  daily: "/assets/rewards/daily-rake.png",
-  weekly: "/assets/rewards/weekly-rake.png",
-  monthly: "/assets/rewards/monthly-rake.png",
-} as const;
 
 const CaseDisplay: React.FC<CaseDisplayProps> = ({
   handleInspectRakeCase,
