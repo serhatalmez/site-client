@@ -1,6 +1,6 @@
 "use client";
 
-import { defineMessage } from "@lingui/core/macro";
+import { defineMessage, t } from "@lingui/core/macro";
 import { Trans as TransMacro } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Key } from "lucide-react";
@@ -9,7 +9,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
-import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
 import { Games, More } from "@/features/app/constants/sidebar";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
@@ -17,12 +16,17 @@ import { EModalType } from "@/features/modal/types";
 import {
   CASE_TYPE_LABELS,
   CASE_TYPES,
+  RAKEBACK_IMAGES,
   REWARDS_QUERY_KEYS,
 } from "@/features/rewards/constants";
 import { useModal } from "@/hooks/useModal";
 import GiftIcon from "@/icons/gift_filled.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
+import {
+  transformDepositCaseForModal,
+  transformRakeCaseForModal,
+} from "@/utils/rewards-data-transform";
 
 import AppSidebarUser from "../app-sidebar-user";
 import { Loader } from "../loader";
