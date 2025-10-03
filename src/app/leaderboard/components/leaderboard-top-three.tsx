@@ -61,13 +61,13 @@ const TopThree = ({
     }
     switch (orderIndex) {
       case 0:
-        return "bg-[#795724] lg:h-16 border border-white/20 rounded-lg p-4 py-4";
+        return "bg-[#795724] lg:h-16 border border-white/20 rounded-lg p-4 py-4 min-w-[240px]";
       case 1:
-        return "bg-[#505050] lg:h-14 border border-white/5 rounded-lg p-4";
+        return "bg-[#505050] lg:h-14 border border-white/5 rounded-lg p-4 min-w-[220px]";
       case 2:
-        return "bg-[#3B2620] lg:h-14 border border-white/5 rounded-lg p-4";
+        return "bg-[#3B2620] lg:h-14 border border-white/5 rounded-lg p-4 min-w-[220px]";
       default:
-        return "bg-[#3B2620] lg:h-14 border border-white/5 rounded-lg p-4";
+        return "bg-[#3B2620] lg:h-14 border border-white/5 rounded-lg p-4 min-w-[240px]";
     }
   };
 
@@ -117,7 +117,7 @@ const TopThree = ({
             >
               <div
                 className={cn(
-                  "flex items-center",
+                  "flex items-center justify-center",
                   isMobile
                     ? "border border-white/5 rounded-lg p-2"
                     : returnContainerStyle(orderIndex),
@@ -128,7 +128,7 @@ const TopThree = ({
                   user={entry.user || entry}
                   className="gap-3"
                   usernameClassName={
-                    isMobile ? "!max-w-[40px] text-sm" : "!max-w-[70px]"
+                    isMobile ? "!max-w-[40px] text-sm" : "!max-w-[110px]"
                   }
                   nameRankClassName="gap-3"
                 />
