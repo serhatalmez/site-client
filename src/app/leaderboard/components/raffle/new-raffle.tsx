@@ -84,7 +84,7 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
 
   return (
     <div className="flex size-full flex-col items-center justify-center gap-12 text-white">
-      <div className="flex w-full flex-col items-center justify-center">
+      <div className="flex w-full items-center justify-center">
         <LBHeaderTimer endDate={endDate || null} />
       </div>
       <div className="absolute top-[185px] -ml-14 flex h-[368px] w-[600px] animate-[floating_3s_infinite] items-center justify-center max-md:top-[230px] max-md:-ml-4 max-md:h-[306px] max-md:w-[500px]">
