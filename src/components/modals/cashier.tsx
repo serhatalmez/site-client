@@ -41,6 +41,7 @@ import AffiliateCode from "./cashier-modals/cashier-affiliate-code";
 import CashierCardInfo from "./cashier-modals/cashier-card-info";
 import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
 import GiftCards from "./cashier-modals/cashier-giftcards";
+import SwappedIframe from "@/components/modals/cashier-modals/cashier-swapped-iframe";
 import PlayRequired from "./cashier-modals/cashier-play-required";
 import ProviderCard from "./cashier-modals/cashier-provider-card";
 import CryptoWithdraw from "./cashier-modals/cashier-withdraw-crypto";
@@ -490,6 +491,15 @@ const Cashier = () => {
             method={currentMethod?.key}
             region={region}
             closeModal={cashierModal.closeModal}
+          />
+
+          <SwappedIframe
+            toggled={currentMethod?.provider === "SWAPPED"}
+            onBack={() => {
+              setCurrentMethodId("");
+            }}
+            method={currentMethod?.key}
+            countryCode={region}
           />
         </div>
 
