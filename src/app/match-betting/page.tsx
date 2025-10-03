@@ -45,7 +45,7 @@ export default function MatchBettingCatchAll() {
         const newTokenRes = await getToken();
         return newTokenRes?.data?.token || data.token;
       },
-      themeName: "default",
+      themeName: "csgold-tile",
       lang: (await getServerLocale()) + "-x-sweepstk",
       target: mountNode,
       betSlipOffsetTop: 60,
