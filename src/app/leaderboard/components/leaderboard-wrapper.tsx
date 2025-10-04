@@ -92,7 +92,7 @@ const LeaderboardWrapper = () => {
           `fixed top-0 z-[-1] h-96 w-full overflow-hidden max-md:hidden `,
           activeTab === 0
             ? "[background-image:radial-gradient(50%_100%_at_50%_0%,_#493519_0%,_#13141B_75%,_transparent_100%)]"
-            : "[background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%,_transparent_100%)]",
+            : "[background-image:radial-gradient(50%_100%_at_50%_0%,_#2A2C3B_0%,_#13141B_75%,_transparent_100%)]",
         )}
       />
       <div className="absolute -top-8 left-0 h-[60vh] w-full">

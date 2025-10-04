@@ -50,28 +50,28 @@ const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
   }, [endDate]);
   return (
     <div className="pointer-events-none flex w-fit select-none items-center justify-center gap-3 rounded-full bg-dark-1 px-6 py-4">
-      <div className="flex items-center gap-1 uppercase">
+      <div className="flex items-center gap-2 uppercase">
         <span
           className="font-bold tabular-nums text-light-2"
           ref={daysRef}
         ></span>
         <span className="text-md text-light-3 max-md:text-[10px]">DAYS</span>
       </div>
-      <div className="flex items-center gap-1 uppercase">
+      <div className="flex items-center gap-2 uppercase">
         <span
           className="font-bold tabular-nums text-light-2"
           ref={hoursRef}
         ></span>
         <span className="text-md text-light-3 max-md:text-[10px]">HOURS</span>
       </div>
-      <div className="flex items-center gap-1 uppercase">
+      <div className="flex items-center gap-2 uppercase">
         <span
           className="font-bold tabular-nums text-light-2"
           ref={minutesRef}
         ></span>
         <span className="text-md text-light-3 max-md:text-[10px]">MINUTES</span>
       </div>
-      <div className="flex items-center gap-1 uppercase">
+      <div className="flex items-center gap-2 uppercase">
         <span
           className="font-bold tabular-nums text-light-2"
           ref={secondsRef}
