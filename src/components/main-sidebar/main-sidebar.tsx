@@ -120,7 +120,7 @@ export function AppSidebar() {
       <SidebarContent className="px-6 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
         <div
           className={cn(
-            "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-3",
+            "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-3 pb-4",
             me && "mt-2",
           )}
         >

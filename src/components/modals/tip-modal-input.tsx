@@ -33,7 +33,7 @@ function TipModalInput({
           className="h-[42px] bg-dark-4"
           placeholder={i18n._({
             id: "tip.modal.enter_username",
-            message: "Enter username or Steam64 ID",
+            message: "Enter username or ID",
           })}
           value={playerIdentifer}
           onChange={(e) => setPlayerIdentifer(e.target.value)}

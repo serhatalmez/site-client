@@ -39,7 +39,8 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
         ...base,
         kind: "COINS",
         amount:
-          event.additionalInfo.gameType === GameType.MINES
+          event.additionalInfo.gameType === GameType.MINES ||
+          event.additionalInfo.gameType === GameType.ROULETTE
             ? event.additionalInfo.amount
             : event.amount,
         additionalInfo: event.additionalInfo,

@@ -125,7 +125,7 @@ const AffiliateCode = () => {
           </div>
         </div>
         <div className="ml-auto flex items-center gap-0.5 text-xs font-medium text-foreground">
-          <Trans id="cashier.ratio"> $1 = 1.64</Trans>
+          $1 = 1.64
           <Coin />
         </div>
       </div>
