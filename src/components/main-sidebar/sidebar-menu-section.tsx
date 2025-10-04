@@ -15,7 +15,7 @@ interface SidebarMenuSectionProps {
 }
 
 function isMessageDescriptor(obj: unknown): obj is MessageDescriptor {
-  return typeof obj === "object" && obj !== null && "message" in obj;
+  return typeof obj === "object" && obj !== null && "id" in obj;
 }
 
 export function SidebarMenuSection({

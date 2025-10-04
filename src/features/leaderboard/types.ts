@@ -18,7 +18,6 @@ interface LeaderboardEntry {
 interface LeaderboardRaffleEntry {
   tickets: number;
   totalWager: number;
-  totalPoints: number;
   user: {
     id: string;
     username: string;

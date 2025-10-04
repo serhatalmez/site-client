@@ -6,6 +6,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
 
 #: src/app/faq/constants/questions.ts
 msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
@@ -856,12 +862,12 @@ msgid "case.contains.items"
 msgstr "Items in this case"
 
 #. js-lingui-explicit-id
-#: src/components/modals/instpect-reward-case.tsx
+#: src/components/modals/inspect-reward-case.tsx
 msgid "case.contains.keys"
 msgstr "Keys"
 
 #. js-lingui-explicit-id
-#: src/components/modals/instpect-reward-case.tsx
+#: src/components/modals/inspect-reward-case.tsx
 msgid "case.contains.open"
 msgstr "Open Case"
 
@@ -871,7 +877,7 @@ msgid "case.header.any.risk"
 msgstr "Any Risk"
 
 #. js-lingui-explicit-id
-#: src/components/modals/instpect-reward-case.tsx
+#: src/components/modals/inspect-reward-case.tsx
 msgid "case.rewards.contains.items"
 msgstr "Items in this case"
 
@@ -977,8 +983,8 @@ msgstr "Cashier Lock"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
-msgid "cashier.ratio"
-msgstr " $1 = 1.64"
+#~ msgid "cashier.ratio"
+#~ msgstr " $1 = 1.64"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/transactions.tsx

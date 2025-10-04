@@ -18,7 +18,7 @@ export default function MatchBettingCatchAll() {
   const shadowContainerRef = useRef(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
-  
+
   const { isMobile } = useDeviceSize();
 
   const { sidebarStates } = useAppStore(
@@ -31,7 +31,6 @@ export default function MatchBettingCatchAll() {
     return sidebarStates?.chat;
   }, [sidebarStates]);
   const cashierModal = useModal(EModalType.CASHIER);
-
 
   const init = async () => {
     if (isInitializedRef.current) return;

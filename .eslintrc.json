@@ -69,6 +69,6 @@
       }
     ]
   },
-  "ignorePatterns": ["node_modules", "out"],
+  "ignorePatterns": ["node_modules", "out", "src/locales"],
   "root": true
 }

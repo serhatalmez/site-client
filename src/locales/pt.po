@@ -6,6 +6,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: pt\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
 
 #: src/app/faq/constants/questions.ts
 msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
@@ -849,12 +855,12 @@ msgid "case.contains.items"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/modals/instpect-reward-case.tsx
+#: src/components/modals/inspect-reward-case.tsx
 msgid "case.contains.keys"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/modals/instpect-reward-case.tsx
+#: src/components/modals/inspect-reward-case.tsx
 msgid "case.contains.open"
 msgstr ""
 
@@ -864,7 +870,7 @@ msgid "case.header.any.risk"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/modals/instpect-reward-case.tsx
+#: src/components/modals/inspect-reward-case.tsx
 msgid "case.rewards.contains.items"
 msgstr ""
 
@@ -970,8 +976,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
-msgid "cashier.ratio"
-msgstr ""
+#~ msgid "cashier.ratio"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/transactions.tsx
