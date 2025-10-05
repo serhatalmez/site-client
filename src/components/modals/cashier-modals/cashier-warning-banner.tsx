@@ -29,7 +29,7 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
           <span className="text-light-2">
             {" "}
             Minimum deposit amount is 10 coins (10{" "}
-            <Coin className="inline-block" /> = $6)
+            <Coin className="inline-block" /> ~ $6.10)
           </span>
         )}
       </span>

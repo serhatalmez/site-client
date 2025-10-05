@@ -8,9 +8,8 @@ const NetworkColorClasses: Record<string, string> = {
 };
 
 const ProviderColorClasses: Record<string, string> = {
-  KINGUIN: "text-[#FFB800] bg-[#FFB80025]",
-  PULSE: "text-[#FF4D00] bg-[#FF4D0025]",
-  VERSOLITE: "text-[#00BFFF] bg-[#00BFFF25]",
+  SWAPPED: "text-[#c300ff] bg-[#3f0152]",
+  NICHECLEAR: "text-[#00BFFF] bg-[#00BFFF25]",
 };
 
 const WithdrawFeeLevelLabels = {

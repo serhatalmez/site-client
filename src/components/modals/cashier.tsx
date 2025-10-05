@@ -403,6 +403,7 @@ const Cashier = () => {
                             logo={method.metadata?.icon}
                             provider={method.provider}
                             name={method.metadata?.name}
+                            showProvider={true}
                             disabled={method.disabledCashierMethods.includes(
                               cashierType,
                             )}
@@ -444,7 +445,6 @@ const Cashier = () => {
                             disabled={method.disabledCashierMethods.includes(
                               cashierType,
                             )}
-                            showProvider={true}
                             onClick={() => setCurrentMethodId(method.id)}
                           />
                         ))}
