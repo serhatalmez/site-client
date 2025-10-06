@@ -112,8 +112,8 @@ export function AppSidebar() {
           <Button variant={"flat"} className="h-9 w-full">
             <TransMacro id="sidebar.header.games">Games</TransMacro>
           </Button>
-          <Button variant={"link"} className="h-9 w-full !px-3">
-            <TransMacro id="sidebar.header.sports">Sports</TransMacro>
+          <Button variant={"link"} disabled className="h-9 w-full !px-3">
+            <TransMacro id="sidebar.header.events">Events</TransMacro>
           </Button>
         </div>
       </div>
