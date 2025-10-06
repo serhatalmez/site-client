@@ -71,6 +71,10 @@ msgstr "Deposited"
 msgid "TIME"
 msgstr "TIME"
 
+#: src/constants/games.ts
+msgid "Sports"
+msgstr "Sports"
+
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "User"
 msgstr "User"

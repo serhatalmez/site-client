@@ -6,6 +6,7 @@ enum GameType {
   MINES = "MINES",
   CASES = "CASES",
   UPGRADER = "UPGRADER",
+  MATCH_BETTING = "MATCH_BETTING",
 }
 
 interface CaseTimingsInterface {

@@ -150,7 +150,7 @@ export default function MatchBettingCatchAll() {
   }, [open]);
 
   return (
-    <div className={`${isMobile ? "" : "main-padding -my-8"} w-full`}>
+    <div className={`${isMobile ? "" : "main-padding -my-6"} w-full`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>
