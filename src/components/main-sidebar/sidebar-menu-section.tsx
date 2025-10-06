@@ -1,4 +1,5 @@
 import type { MessageDescriptor } from "@lingui/core";
+import { i18n } from "@lingui/core";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,7 +40,7 @@ export function SidebarMenuSection({
             truncate: isMessageDescriptorTitle,
           })}
         >
-          {isMessageDescriptorTitle ? title.message : title}
+          {isMessageDescriptorTitle ? i18n._(title) : title}
         </div>
         <ChevronDown
           className={cn(
@@ -76,7 +77,7 @@ export function SidebarMenuSection({
                       <item.icon className="!size-4 min-w-fit group-hover/section:text-yellow-2 group-aria-[current=true]/section:text-yellow-2" />
                     )}
                     <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
-                      {item.name.message}
+                      {i18n._(item.name)}
                     </span>
                   </Link>
                 </div>

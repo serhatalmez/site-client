@@ -1,4 +1,5 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
+import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import Link from "next/link";
 import React from "react";
@@ -69,7 +70,7 @@ const Footer = React.memo(() => {
                 className="flex flex-col gap-6 lg:gap-8"
               >
                 <div className="text-xs font-bold uppercase text-light-4">
-                  {section.name.message}
+                  {i18n._(section.name)}
                 </div>
                 <div className="flex flex-col gap-3 text-sm font-bold uppercase text-light-2 lg:gap-6">
                   {section.items.map((item) => {
@@ -88,7 +89,7 @@ const Footer = React.memo(() => {
                           className="flex items-center gap-2 lg:gap-3"
                         >
                           {item.icon && <item.icon className="!size-[18px]" />}
-                          <span>{item.name.message}</span>
+                          <span>{i18n._(item.name)}</span>
                           {/* {item.external && (
                             <ExternalLinkIcon className="size-4" />
                           )} */}

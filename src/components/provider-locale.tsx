@@ -5,8 +5,8 @@ import { I18nProvider } from "@lingui/react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
-import enMessages from "@/locales/en-US";
-import ptMessages from "@/locales/pt-PT";
+import enMessages from "@/locales/en";
+import ptMessages from "@/locales/pt";
 import { getClientLocale } from "@/utils/locale/client";
 import type { ValidLocale } from "@/utils/locale/valid-locales";
 
