@@ -27,11 +27,11 @@ function MinesTile({ isMine, onClick, isRevealed, isPending }: MinesTileProps) {
     >
       <div className="relative isolate size-full">
         <div
-          className={`absolute inset-0 z-0 rounded-[14px] shadow-[0px_5px_0px_#272B36] ${edgeStyleMap[type]}`}
+          className={`absolute inset-0 z-0 rounded-[16px] shadow-[0px_5px_0px_#272B36] ${edgeStyleMap[type]}`}
         />
         <div
           className={cn(
-            `linear relative z-10 flex size-full items-center justify-center rounded-[10px] transition duration-300 group-hover:brightness-125`,
+            `linear relative z-10 flex size-full items-center justify-center rounded-[16px] transition duration-300 group-hover:brightness-125`,
             innerStyleMap[type],
           )}
         >

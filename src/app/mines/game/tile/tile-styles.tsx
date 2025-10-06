@@ -8,8 +8,8 @@ const iconMap: { [key: string]: React.ReactElement } = {
   ),
   fish: (
     <img
-      src="/assets/mines/images/fish.webp"
-      className="size-full object-contain 2xl:size-[60px]"
+      src="/icons/logo-simple.svg"
+      className="size-full object-contain 2xl:size-[60px] mix-blend-overlay opacity-70"
       draggable={false}
     />
   ),
@@ -24,7 +24,7 @@ const iconMap: { [key: string]: React.ReactElement } = {
 
 const innerStyleMap: { [key: string]: string } = {
   logo: "bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#4C5364_0%,#313643_100%)] shadow-[inset_0px_4px_4px_rgba(255,255,255,0.25)]",
-  fish: "bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#6A9BB6_0%,#3C569B_100%)] shadow-[0px_5px_0px_#2F467E,inset_0px_4px_4px_rgba(117,186,255,0.25)]",
+  fish: "bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#428D3D_0%,#71E42A_100%)] shadow-[0px_5px_0px_#2B770A,inset_0px_4px_4px_rgba(255,255,255,0.25)]",
   crab: "bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#F7685B_0%,#9B3C3C_100%)] shadow-[0px_5px_0px_#7E2F2F,inset_0px_4px_4px_rgba(117,186,255,0.25)]",
 };
 

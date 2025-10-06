@@ -67,7 +67,11 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     return (
       <Popover>
         <PopoverTrigger className={messageClassNames}>
-          <div className="break-word relative size-full grow whitespace-pre-wrap break-all">
+          <div
+            className={
+              "break-word relative size-full grow whitespace-pre-wrap break-all"
+            }
+          >
             {isMessageUserOrSystem && (
               <div
                 className={cn(

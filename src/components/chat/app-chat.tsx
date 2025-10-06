@@ -165,14 +165,16 @@ export function AppChat() {
       >
         <div
           className={
-            "relative z-20 flex h-[60px] flex-row items-center justify-between px-6"
+            "relative z-20 flex h-[60px] flex-row items-center justify-between px-3"
           }
         >
           <div className="relative flex w-full items-center justify-between text-sm">
             <ChatOverlay />
             <RainPopup />
-            <span className="text-base font-semibold text-white">Chat</span>
-            <span className="flex items-center gap-2">
+            <span className="pl-3 text-base font-semibold text-white">
+              Chat
+            </span>
+            <span className="flex items-center gap-2 pr-3">
               <div className="relative size-1.5 rounded-full bg-green-1" />
               <span className="flex items-center gap-2 text-center text-sm font-medium text-light-3">
                 <Trans id="chat.players_count">Online: </Trans>
@@ -185,7 +187,7 @@ export function AppChat() {
           <div className="relative flex w-full flex-col items-center gap-3 px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-4 overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
                 <div

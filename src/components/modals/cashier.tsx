@@ -10,6 +10,8 @@ import type { FixedSizeListProps } from "react-window";
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { FixedSizeList as _FixedSizeList } from "react-window";
 import { useShallow } from "zustand/react/shallow";
+import DepositIcon from "@/icons/deposit.svg";
+import WithdrawIcon from "@/icons/withdraw.svg";
 
 import { Modal } from "@/components/modal";
 import SwappedIframe from "@/components/modals/cashier-modals/cashier-swapped-iframe";
@@ -339,11 +341,26 @@ const Cashier = () => {
           </div>
           <Tabs
             tabs={[
-              { name: <Trans id="cashier.tittle.2">Deposit</Trans> },
-              { name: <Trans id="cashier.tittle.3">Withdraw</Trans> },
+              {
+                name: <Trans id="cashier.tittle.2">Deposit</Trans>,
+                icon: DepositIcon,
+              },
+              {
+                name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
+                icon: WithdrawIcon,
+              },
             ]}
-            containerClassName="w-full"
-            tabsClassName="w-full"
+            containerClassName="w-full bg-dark-2"
+            tabsClassName="bg-dark-3 w-full !p-1"
+            animatedBackgroundClassName={
+              cashierType === "DEPOSIT" ? "bg-green-2" : "bg-dark-1"
+            }
+            tabNameClassName={
+              cashierType === "DEPOSIT"
+                ? "group-hover:!text-white group-aria-[selected=true]:!text-black"
+                : "group-hover:!text-white group-aria-[selected=true]:!text-white"
+            }
+            buttonClassName="!p-4"
             showContent={false}
             currentIndex={cashierType === "DEPOSIT" ? 0 : 1}
             onTabChange={(index) => {
@@ -367,7 +384,7 @@ const Cashier = () => {
                     <div className="flex items-center justify-between text-sm font-semibold text-light-3">
                       <span>Skins</span>
                     </div>
-                    <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
+                    <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
                       {methods
                         .filter((method) => method.category === "SKINS")
                         .map((method) => (
@@ -390,7 +407,7 @@ const Cashier = () => {
                     <span className="text-sm font-semibold text-light-3">
                       Fiat
                     </span>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {methods
                         .filter(
                           (method) =>
@@ -456,7 +473,7 @@ const Cashier = () => {
                   <span className="text-sm font-semibold text-light-3">
                     Crypto
                   </span>
-                  <div className="flex flex-row gap-3 max-md:flex-col">
+                  <div className="flex flex-row gap-2 max-md:flex-col">
                     {cryptoMethods.map((method, index) => (
                       <ProviderCard
                         key={index}

@@ -26,7 +26,7 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
   return (
     <div className="pt-2">
       <div
-        className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-transparent bg-dark-1 px-4 py-3 transition-colors hover:border-light-4 hover:bg-light-5"
+        className="flex w-full cursor-pointer items-center justify-between rounded-lg  bg-dark-2 p-3 transition-colors hover:!text-light-1 hover:bg-dark-4"
         onClick={(e) => {
           e.stopPropagation();
           router.push(url);
@@ -38,7 +38,7 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
             <Trans id="chat.embedded.battle">Battle</Trans>
           </span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <Coin className="size-3.5" />
           <span className="text-sm font-semibold text-light-1">
             {commafy(joinCost)}

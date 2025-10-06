@@ -210,7 +210,7 @@ const Header = () => {
               <Button
                 variant="green"
                 size="sm-icon"
-                className="flex md:hidden"
+                className="flex md:hidden mb-0.5"
                 onClick={handleDepositPress}
               >
                 <Plus className="!size-3" />

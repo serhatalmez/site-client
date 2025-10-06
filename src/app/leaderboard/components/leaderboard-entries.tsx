@@ -58,7 +58,7 @@ const LeaderboardEntryComponent = ({
   }
 
   return (
-    <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg border border-white/5 bg-dark-1 p-3 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
+    <div className="z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg bg-dark-1 p-3 text-sm transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
       <div
         className={cn(
           "w-fit justify-center rounded-full bg-light-5 px-2 py-0.5 font-semibold text-light-3",
@@ -74,7 +74,6 @@ const LeaderboardEntryComponent = ({
           user={entry.user}
           levelSize="sm"
           avatarSize={24}
-          usernameClassName="font-medium text-light-1"
           onClick={() => {
             if (!entry.user.isAnon && !entry.user.placeholder) {
               userProfileModal.openModal({ userId: entry.user.id });
@@ -115,7 +114,7 @@ const LeaderboardEntriesTable = ({
           <div className="max-md:hidden">Points</div>
           <div className="text-right max-md:hidden">Prize</div>
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1">
           {entries.map((entry) => (
             <LeaderboardEntryComponent key={entry.user.id} entry={entry} />
           ))}

@@ -21,7 +21,7 @@ const DashedWarningBox = ({
       <div className={`flex items-center gap-3 ${isWarning ? "" : ""}`}>
         {isWarning ? (
           <>
-            <Warn className="size-4 text-light-2" />
+            <Warn className="size-4" />
             <div className="text-light-2">Warning</div>
           </>
         ) : (

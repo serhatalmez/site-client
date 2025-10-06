@@ -74,10 +74,10 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="z-[200] mt-[60px] max-h-[calc(100vh-60px)] w-[--sidebar-width] bg-dark-5 p-0 text-sidebar-foreground max-lg:mt-[61px] max-lg:max-h-[calc(100vh-125px)]"
+            className="z-[200] mt-[60px] max-h-[calc(100vh-60px)] max-w-[--sidebar-width] bg-dark-5 p-0 text-sidebar-foreground max-lg:mt-[61px] max-lg:max-h-[calc(100vh-124px)]"
             style={
               {
-                "--sidebar-width": "80%",
+                "--sidebar-width": "100%",
               } as React.CSSProperties
             }
             side={side}

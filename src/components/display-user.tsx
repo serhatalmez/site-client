@@ -104,7 +104,7 @@ const DisplayUser = ({
         )}
         {isAnon && (
           <div
-            className="flex rounded bg-gradient-to-b from-[#41485E] to-[#202430] items-center justify-center aspect-square"
+            className="flex aspect-square items-center justify-center rounded bg-gradient-to-b from-[#41485E] to-[#202430]"
             style={{
               width: avatarSize || 32,
             }}

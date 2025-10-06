@@ -136,11 +136,9 @@ export default async function RootLayout({
               <Suspense fallback={null}>
                 <ModalsWrapper />
               </Suspense>
-
+              <Toaster />
               <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
                 <PageWrapper>{children}</PageWrapper>
-
-                <Toaster />
               </main>
 
               <AppChat />
