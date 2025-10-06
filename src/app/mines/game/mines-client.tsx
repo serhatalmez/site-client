@@ -104,8 +104,8 @@ function MinesClient() {
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <MinesHeader />
-      <div className="flex w-full flex-1 flex-col-reverse items-center justify-center rounded-lg bg-dark-5 md:flex-row md:items-start">
-        <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[360px]">
+      <div className="flex w-full flex-1 flex-col-reverse items-center justify-center rounded-3xl bg-dark-2 md:flex-row md:items-start">
+        <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[460px]">
           <MinesBetContainer
             round={round}
             onCashout={(data: MinesInterface) => {
@@ -117,7 +117,7 @@ function MinesClient() {
           />
         </div>
 
-        <div className="relative z-10 w-full rounded-r-lg bg-dark-3">
+        <div className="relative z-10 w-full overflow-hidden rounded-3xl bg-dark-3">
           <MinesGameContainer
             tileClickHandler={(index: number) => {
               setRound((prev) => ({

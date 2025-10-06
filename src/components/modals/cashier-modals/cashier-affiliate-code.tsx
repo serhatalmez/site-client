@@ -118,7 +118,7 @@ const AffiliateCode = () => {
         </TooltipProvider>
         <div className="flex gap-1">
           <div className="rounded-full bg-[#25392E] px-2 py-1 text-xs font-medium text-[#58F67B]">
-            <Trans id="cashier.affiliate.depositBonus.2"> %5 Deposit</Trans>
+            <Trans id="cashier.affiliate.depositBonus">5% Bonus</Trans>
           </div>
           <div className="rounded-full bg-[#463D20] px-2 py-1 text-xs font-medium text-yellow-2">
             <Trans id="cashier.affiliate.freeCases.1cls"> + 3 Free Cases</Trans>

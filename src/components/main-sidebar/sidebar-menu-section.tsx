@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
 
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { useAppStore } from "@/features/app/store";
 import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +26,8 @@ export function SidebarMenuSection({
   open,
   setOpen,
 }: SidebarMenuSectionProps) {
+  const { isDesktop } = useDeviceSize();
+
   const pathname = usePathname();
 
   const isMessageDescriptorTitle = isMessageDescriptor(title);
@@ -67,15 +71,24 @@ export function SidebarMenuSection({
                   <Link
                     href={item.href}
                     className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-3 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
-                    // onClick={item.action}
                     aria-current={
                       pathname.startsWith(item.href) ? "true" : "false"
                     }
+                    onClick={() => {
+                      if (!isDesktop) {
+                        useAppStore.setState((state) => ({
+                          sidebarStates: {
+                            ...state.sidebarStates,
+                            main: false,
+                          },
+                        }));
+                      }
+                    }}
                   >
                     {item.icon && (
-                      <item.icon className="!size-4 min-w-fit group-hover/section:text-yellow-2 group-aria-[current=true]/section:text-yellow-2" />
+                      <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-yellow-2" />
                     )}
-                    <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
+                    <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-yellow-2">
                       {item.name.message}
                     </span>
                   </Link>

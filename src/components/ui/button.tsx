@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2  disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-  {
-    variants: {
+{
+  variants: {
       variant: {
         default:
           "bg-yellow-2 text-black shadow-buttons-primary-default hover:bg-yellow-1 hover:shadow-buttons-primary-hover active:shadow-buttons-primary-active active:translate-y-0.5",
@@ -28,7 +28,7 @@ const buttonVariants = cva(
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
         dark: "bg-dark-2 hover:bg-dark-3",
-        link: "bg-transparent underline-offset-4 text-light-4 hover:text-yellow-1 !p-0 !size-auto",
+        link: "!size-auto bg-transparent !p-0 text-light-4 underline-offset-4 hover:text-yellow-1",
       },
       size: {
         default: "h-10 px-4",

@@ -94,7 +94,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
 
     return (
       <div
-        className={`w-full text-left text-sm font-medium leading-6 text-light-3  ${
+        className={`w-full text-left text-sm font-medium leading-6 text-light-2  ${
           containsMention
             ? "bg-gradient-to-r from-yellow-2/10 to-yellow-2/0"
             : ""

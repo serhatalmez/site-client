@@ -31,15 +31,18 @@ const Footer = React.memo(() => {
           <div className="flex flex-col justify-between gap-6 text-sm max-lg:order-1 lg:h-full lg:max-w-lg">
             <LogoArea footer />
             <div className="flex flex-col gap-6">
-              <div className="text-sm font-medium">
+              <div className="text-sm font-medium  text-light-2">
                 The Fastest Growing CS2 (CS:GO) Unboxing Site. <br />
-                <br /> CSGOLD.gg is independent and not affiliated with,
-                endorsed by, or connected to Counter-Strike, Valve LLC, Steam,
-                or any of its subsidiaries or affiliates.
+                <br />{" "}
+                <span className="text-light-3">
+                  CSGOLD.gg is independent and not affiliated with, endorsed by,
+                  or connected to Counter-Strike, Valve LLC, Steam, or any of
+                  its subsidiaries or affiliates.
+                </span>
               </div>
 
               <div
-                className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-3 hover:text-yellow-2"
+                className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-2 hover:text-yellow-2"
                 onClick={() => copySupportEmail()}
               >
                 <p className="uppercase">support@csgold.bet</p>
@@ -52,7 +55,7 @@ const Footer = React.memo(() => {
                 <div className="rounded-lg bg-dark-2 p-1.5 px-6" key={provider}>
                   <Imgproxy
                     key={provider}
-                    src={provider}
+                    src={`https://cdn.csgold.gg/providers/${provider}`}
                     alt="Payment Provider"
                     className="h-6 w-auto grayscale"
                   />

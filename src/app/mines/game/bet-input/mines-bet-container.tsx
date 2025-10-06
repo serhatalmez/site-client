@@ -102,7 +102,7 @@ function MinesBetContainer({
   return (
     <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
       <div className="flex w-full flex-col gap-3">
-        <p className="font-semibold text-sm text-light-1">
+        <p className="font-medium text-sm text-light-2">
           <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
         </p>
 
@@ -112,12 +112,12 @@ function MinesBetContainer({
           variant="seperated"
           maxAmount={maxBet}
           minAmount={minBet}
-          inputClassName="w-full flex items-center justify-center rounded-lg bg-dark-2 py-1.5 md:py-3"
+          inputClassName="w-full flex items-center justify-center py-1.5 md:py-3"
           disabled={isActiveGame}
         />
       </div>
       <div className="flex w-full flex-col gap-3">
-        <p className="font-semibold text-sm text-light-1">
+        <p className="font-medium text-sm text-light-2">
           <Trans id="mines.number_of_mines">Number of Mines</Trans>
         </p>
         <MinesAmountInput
@@ -129,7 +129,7 @@ function MinesBetContainer({
 
       <Button
         variant={isActiveGame ? "green" : "default"}
-        className="w-full"
+        className="w-full rounded-lg"
         loading={isCashoutLoading || isPlaceBetLoading}
         onClick={() => handleClick()}
         disabled={

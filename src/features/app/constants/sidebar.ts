@@ -48,6 +48,14 @@ const Games: SidebarMenuItemType[] = [
 const More: SidebarMenuItemType[] = [
   {
     name: defineMessage({
+      id: "sidebar.more.golden_kings",
+      message: "Golden Kings",
+    }),
+    href: "/leaderboard",
+    icon: Leaderboard,
+  },
+  {
+    name: defineMessage({
       id: "sidebar.more.affiliates",
       message: "Affiliates",
     }),
@@ -58,14 +66,6 @@ const More: SidebarMenuItemType[] = [
     name: defineMessage({ id: "sidebar.more.rewards", message: "Rewards" }),
     href: "/rewards",
     icon: Rewards,
-  },
-  {
-    name: defineMessage({
-      id: "sidebar.more.golden_kings",
-      message: "Golden Kings",
-    }),
-    href: "/leaderboard",
-    icon: Leaderboard,
   },
   {
     name: defineMessage({

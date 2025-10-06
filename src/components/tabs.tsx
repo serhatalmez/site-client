@@ -16,7 +16,9 @@ interface TabsProps {
   tabs: TabItem[];
   defaultIndex?: number;
   currentIndex?: number;
+  animatedBackgroundClassName?: string;
   containerClassName?: string;
+  tabNameClassName?: string;
   buttonClassName?: string;
   tabsClassName?: string;
   onTabChange?: (index: number) => void;
@@ -55,6 +57,8 @@ const Tabs = ({
   buttonClassName,
   tabsClassName,
   renderContent,
+  tabNameClassName,
+  animatedBackgroundClassName,
   showContent = true,
   disabled = false,
   mode = "horizontal",
@@ -123,7 +127,7 @@ const Tabs = ({
       <div
         ref={containerRef}
         className={cn(
-          "relative flex overflow-hidden rounded-lg bg-dark-2 p-2",
+          "relative flex overflow-hidden rounded-lg bg-dark-2 p-1.5",
           tabListVariants[mode],
           tabsClassName,
         )}
@@ -132,7 +136,10 @@ const Tabs = ({
         {/* Animated background */}
         {tabRects[selectedIndex] && (
           <div
-            className="absolute z-0 rounded-md bg-dark-1 transition-all duration-150"
+            className={cn(
+              "absolute z-0 rounded-md bg-dark-1 transition-all duration-150",
+              animatedBackgroundClassName,
+            )}
             style={{
               transitionTimingFunction: "cubic-bezier(0.77, 0, 0.175, 1)",
               left: tabRects[selectedIndex].left,
@@ -168,9 +175,19 @@ const Tabs = ({
             }}
           >
             {tab.icon && (
-              <tab.icon className="!size-4 group-hover:!text-yellow-2 group-aria-[selected=true]:text-yellow-2" />
+              <tab.icon
+                className={cn(
+                  "!size-4 group-hover:!text-yellow-2 group-aria-[selected=true]:text-yellow-2",
+                  tabNameClassName,
+                )}
+              />
             )}
-            <span className="group-hover:text-white group-aria-[selected=true]:text-white">
+            <span
+              className={cn(
+                "group-hover:text-white group-aria-[selected=true]:text-white",
+                tabNameClassName,
+              )}
+            >
               {tab.name}
             </span>
           </div>

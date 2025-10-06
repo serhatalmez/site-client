@@ -148,7 +148,7 @@ const RainPopup = () => {
   }, [rain]);
 
   return (
-    <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg border-light-2 bg-dark-4 ">
+    <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg border-light-2 bg-dark-2">
       <div className="relative flex h-14 w-full items-center justify-between rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold px-3 py-2 ">
         <div className="absolute size-full overflow-hidden rounded-t-lg">
           <Image

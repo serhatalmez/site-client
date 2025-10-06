@@ -54,8 +54,8 @@ export function AppSidebar() {
 
   const [states, setStates] = useState({
     games: true,
-    more: true,
-    rewards: true,
+    platform: true,
+    rewards: false,
   });
 
   const { isDesktop } = useDeviceSize();
@@ -81,7 +81,7 @@ export function AppSidebar() {
 
   const depositCasesWithKeys =
     rewardsResponse?.data?.depositCases?.filter(
-      (depositCase) => (depositCase.keysAmount ?? 0) >= 0,
+      (depositCase) => (depositCase.keysAmount ?? 0) > 0,
     ) || [];
 
   return (
@@ -145,7 +145,7 @@ export function AppSidebar() {
                   </div>
                 )}
                 <div className="flex size-full flex-col last:mb-2">
-                  {depositCasesWithKeys.map((case_, _index) => {
+                  {depositCasesWithKeys?.map((case_, _index) => {
                     return (
                       <div
                         key={`deposit-${case_.id}`}
@@ -178,7 +178,7 @@ export function AppSidebar() {
                       </div>
                     );
                   })}
-                  {rakeCases.map((type) => {
+                  {rakeCases?.map((type) => {
                     const prizePool = rewardsResponse?.data?.rakeCases[type];
                     if (!prizePool) return null;
                     return (
@@ -231,12 +231,14 @@ export function AppSidebar() {
 
           <SidebarMenuSection
             title={defineMessage({
-              id: "sidebar.section.more",
-              message: "More",
+              id: "sidebar.section.platform",
+              message: "Platform",
             })}
             items={More}
-            open={states.more}
-            setOpen={(open) => setStates((prev) => ({ ...prev, more: open }))}
+            open={states.platform}
+            setOpen={(open) =>
+              setStates((prev) => ({ ...prev, platform: open }))
+            }
           />
         </div>
       </SidebarContent>

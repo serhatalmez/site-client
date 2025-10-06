@@ -20,14 +20,28 @@ const Tabs: Array<TabsItem> = [
   {
     name: "Browse",
     icon: NavbarBrowseIcon,
-    type: "popup",
-    page: <NavbarBrowse />,
+    type: "action",
+    action: () => {
+      useAppStore.setState((state) => ({
+        sidebarStates: {
+          ...state.sidebarStates,
+          main: !state.sidebarStates.main,
+        },
+      }));
+    },
   },
   {
     name: "Games",
     icon: NavbarGamesIcon,
-    type: "popup",
-    page: <NavbarGames />,
+    type: "action",
+    action: () => {
+      useAppStore.setState((state) => ({
+        sidebarStates: {
+          ...state.sidebarStates,
+          main: !state.sidebarStates.main,
+        },
+      }));
+    },
   },
   {
     name: "Rewards",

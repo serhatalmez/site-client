@@ -119,11 +119,12 @@ const BetInput = ({
   };
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-1">
       <div
         className={cn(
-          "flex justify-between rounded-xl p-2 gap-2 bg-dark-1",
+          "flex justify-between rounded-lg p-2 gap-2 bg-dark-1",
           inputClassName,
+          variant === "seperated" && "rounded-b-none",
         )}
       >
         <div className="flex w-full items-center gap-3 pl-2">
@@ -131,7 +132,7 @@ const BetInput = ({
           <Input
             type="number"
             className={cn(
-              "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 bg-transparent font-semibold text-sm",
+              "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 !bg-transparent font-semibold text-sm",
             )}
             onChange={useBlur ? handleInputWithBlur : handleInput}
             onBlur={useBlur ? handleBlur : undefined}
@@ -209,10 +210,12 @@ const BetInput = ({
         )}
       </div>
       {variant === "seperated" && (
-        <div className="flex items-center justify-between gap-1.5">
+        <div className="flex items-center justify-between gap-1">
           <Button
             variant="ghost"
-            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            className={
+              "w-full rounded-none rounded-bl-lg bg-dark-1 text-light-4"
+            }
             size="sm-icon"
             onClick={clear}
             disabled={disabled}
@@ -223,7 +226,7 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            className={"w-full rounded-none bg-dark-1 text-light-4"}
             size="sm-icon"
             onClick={handleHalf}
             disabled={disabled}
@@ -232,7 +235,7 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            className={"w-full rounded-none bg-dark-1 text-light-4"}
             size="sm-icon"
             onClick={handleDouble}
             disabled={disabled}
@@ -241,7 +244,9 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-lg bg-dark-2 text-light-4"}
+            className={
+              "w-full rounded-none rounded-br-lg bg-dark-1 text-light-4"
+            }
             size="sm-icon"
             onClick={handleMax}
             disabled={disabled}

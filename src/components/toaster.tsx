@@ -58,14 +58,6 @@ const ToastTimer = ({
 };
 
 const Toaster = () => {
-  const [isChatOpen, setIsChatOpen] = useState(true);
-  useEffect(() => {
-    const stored = sessionStorage.getItem("chatOpen");
-    if (stored !== null) {
-      setIsChatOpen(stored === "true");
-    }
-  }, []);
-
   return (
     <ToasterHot
       position="bottom-right"

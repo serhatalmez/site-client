@@ -49,34 +49,38 @@ const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
     return () => clearInterval(timer);
   }, [endDate]);
   return (
-    <div className="pointer-events-none flex w-fit select-none items-center justify-center gap-3 rounded-full bg-dark-1 px-6 py-4">
+    <div className="pointer-events-none flex w-fit select-none items-center justify-center gap-4 rounded-full bg-dark-1 px-6 py-3">
       <div className="flex items-center gap-2 uppercase">
         <span
-          className="font-bold tabular-nums text-light-2"
+          className="font-bold tabular-nums text-light-2 text-lg"
           ref={daysRef}
         ></span>
-        <span className="text-md text-light-3 max-md:text-[10px]">DAYS</span>
+        <span className="text-base text-light-3 max-md:text-[10px]">DAYS</span>
       </div>
       <div className="flex items-center gap-2 uppercase">
         <span
-          className="font-bold tabular-nums text-light-2"
+          className="font-bold tabular-nums text-light-2 text-lg"
           ref={hoursRef}
         ></span>
-        <span className="text-md text-light-3 max-md:text-[10px]">HOURS</span>
+        <span className="text-base text-light-3 max-md:text-[10px]">HOURS</span>
       </div>
       <div className="flex items-center gap-2 uppercase">
         <span
-          className="font-bold tabular-nums text-light-2"
+          className="font-bold tabular-nums text-light-2 text-lg"
           ref={minutesRef}
         ></span>
-        <span className="text-md text-light-3 max-md:text-[10px]">MINUTES</span>
+        <span className="text-base text-light-3 max-md:text-[10px]">
+          MINUTES
+        </span>
       </div>
       <div className="flex items-center gap-2 uppercase">
         <span
-          className="font-bold tabular-nums text-light-2"
+          className="font-bold tabular-nums text-light-2 text-lg"
           ref={secondsRef}
         ></span>
-        <span className="text-md text-light-3 max-md:text-[10px]">SECONDS</span>
+        <span className="text-base text-light-3 max-md:text-[10px]">
+          SECONDS
+        </span>
       </div>
     </div>
   );
