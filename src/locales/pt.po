@@ -719,7 +719,7 @@ msgstr "Modo Terminal"
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
 msgid "battle.preparing.join"
-msgstr "Entrar na batalha"
+msgstr "Entrar"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
@@ -729,7 +729,7 @@ msgstr "Usuário desconhecido"
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
 msgid "battle.view"
-msgstr "Ver batalha"
+msgstr "Ver"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
