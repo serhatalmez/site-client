@@ -1392,6 +1392,11 @@ msgstr "Sign In"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
+msgid "sidebar.section.platform"
+msgstr "Platform"
+
+#. js-lingui-explicit-id
+#: src/components/main-sidebar/main-sidebar.tsx
 msgid "sidebar.header.events"
 msgstr "Events"
 

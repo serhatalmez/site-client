@@ -2663,6 +2663,11 @@ msgstr "Gorjeta de chuva"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
+msgid "sidebar.section.platform"
+msgstr "Plataforma"
+
+#. js-lingui-explicit-id
+#: src/components/main-sidebar/main-sidebar.tsx
 msgid "sidebar.header.events"
 msgstr "Eventos"
 
