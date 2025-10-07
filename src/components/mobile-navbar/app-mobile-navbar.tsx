@@ -13,9 +13,8 @@ import NavbarNotificationIcon from "@/icons/navbar_notification.svg";
 
 import type { TabsItem } from "./mobile-navbar-item";
 import { MobileNavbarItem } from "./mobile-navbar-item";
-import { NavbarBrowse } from "./navbar-browse";
-import { NavbarGames } from "./navbar-games";
 import { NavbarNotificationCenter } from "./navbar-notification-center";
+
 const Tabs: Array<TabsItem> = [
   {
     name: "Browse",

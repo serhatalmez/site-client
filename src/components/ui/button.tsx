@@ -12,14 +12,14 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2  disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-{
-  variants: {
+  {
+    variants: {
       variant: {
         default:
-          "bg-yellow-2 text-black shadow-buttons-primary-default hover:bg-yellow-1 hover:shadow-buttons-primary-hover active:shadow-buttons-primary-active active:translate-y-0.5",
+          "bg-yellow-2 text-black shadow-buttons-primary-default hover:bg-yellow-1 hover:shadow-buttons-primary-hover active:translate-y-0.5 active:shadow-buttons-primary-active",
         flat: "bg-yellow-2 text-black hover:bg-yellow-1",
         green:
-          "bg-green-2 text-black shadow-buttons-green-default hover:bg-green-1 hover:shadow-buttons-green-hover active:shadow-buttons-green-active active:translate-y-0.5",
+          "bg-green-2 text-black shadow-buttons-green-default hover:bg-green-1 hover:shadow-buttons-green-hover active:translate-y-0.5 active:shadow-buttons-green-active",
         red: "active:shadow-buttons-red-active bg-red-2 text-light-1 shadow-buttons-red-default hover:bg-red-1 hover:shadow-buttons-red-hover active:translate-y-0.5",
         secondary: "bg-dark-1 text-light-4 hover:bg-light-5",
         battleSortBy: "bg-dark-2 text-light-1  hover:bg-dark-3",

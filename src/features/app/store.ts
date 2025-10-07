@@ -34,6 +34,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         MINES: 0.0,
         UPGRADER: 0.0,
         PLINKO: 0.0,
+        MATCH_BETTING: 0.0,
       },
       tabsState: {
         plinkoHistory: false,
