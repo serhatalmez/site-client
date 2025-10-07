@@ -509,12 +509,12 @@ msgstr "Iniciando"
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
 msgid "battle.component.cost"
-msgstr "Custo da batalha"
+msgstr "Custo"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/battle-header.tsx
 msgid "battle.cost"
-msgstr "Custo da batalha"
+msgstr "Custo"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-header.tsx
