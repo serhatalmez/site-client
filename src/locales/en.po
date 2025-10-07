@@ -1391,6 +1391,11 @@ msgid "header.button.signIn"
 msgstr "Sign In"
 
 #. js-lingui-explicit-id
+#: src/components/main-sidebar/main-sidebar.tsx
+msgid "sidebar.header.events"
+msgstr "Events"
+
+#. js-lingui-explicit-id
 #: src/components/header/header.tsx
 msgid "header.button.withdraw"
 msgstr "Withdraw"
@@ -2671,7 +2676,7 @@ msgstr "Rain Tip"
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-top-three.tsx
 msgid "top.three_points"
-msgstr "top.three_points"
+msgstr "Points"
 
 #. js-lingui-explicit-id
 #: src/app/tos/tos.tsx

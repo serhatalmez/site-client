@@ -2662,9 +2662,14 @@ msgid "tip.title"
 msgstr "Gorjeta de chuva"
 
 #. js-lingui-explicit-id
+#: src/components/main-sidebar/main-sidebar.tsx
+msgid "sidebar.header.events"
+msgstr "Eventos"
+
+#. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-top-three.tsx
 msgid "top.three_points"
-msgstr "Top 3 Pontos"
+msgstr "Pontos"
 
 #. js-lingui-explicit-id
 #: src/app/tos/tos.tsx
