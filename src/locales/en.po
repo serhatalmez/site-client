@@ -2606,7 +2606,7 @@ msgstr "{0} to {1} of {totalItems}"
 #: src/components/modals/rain-tip.tsx
 #: src/components/modals/other-profile.tsx
 msgid "tip.amount"
-msgstr "tip.amount"
+msgstr "Tip Amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
