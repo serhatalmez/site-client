@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { getSwappedWidgetUrl } from "@/features/wallet/domain";
 
 import { Button } from "../../ui/button";
@@ -29,6 +30,7 @@ const SwappedIframe = ({
     enabled: toggled,
     refetchOnWindowFocus: false,
   });
+  const { isMobile, isTablet } = useDeviceSize();
 
   if (!toggled) return null;
 
@@ -39,13 +41,15 @@ const SwappedIframe = ({
           Back
         </Button>
       </div>
+
       {!isFetching && !isError && widget?.data?.url && (
-        <iframe
-          src={widget?.data?.url}
-          className="h-[660px] w-full rounded border-0"
-          referrerPolicy="no-referrer"
-          allow="payment *; clipboard-write"
-        />
+        <div className="relative w-full">
+          <iframe
+            src={widget?.data?.url}
+            className={`h-[560px] w-full rounded border-0 ${isMobile ? "h-[calc(100dvh-220px)]" : ""} ${isTablet ? "h-[calc(100dvh-240px)]" : ""}`}
+            allow="accelerometer; autoplay; camera; encrypted-media; gyroscope; payment; clipboard-read; clipboard-write"
+          />
+        </div>
       )}
     </div>
   );

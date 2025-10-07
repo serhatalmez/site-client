@@ -10,8 +10,6 @@ import type { FixedSizeListProps } from "react-window";
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { FixedSizeList as _FixedSizeList } from "react-window";
 import { useShallow } from "zustand/react/shallow";
-import DepositIcon from "@/icons/deposit.svg";
-import WithdrawIcon from "@/icons/withdraw.svg";
 
 import { Modal } from "@/components/modal";
 import SwappedIframe from "@/components/modals/cashier-modals/cashier-swapped-iframe";
@@ -29,6 +27,8 @@ import type {
 } from "@/features/wallet/types";
 import { useModal } from "@/hooks/useModal";
 import CloseIcon from "@/icons/close.svg";
+import DepositIcon from "@/icons/deposit.svg";
+import WithdrawIcon from "@/icons/withdraw.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
@@ -192,6 +192,17 @@ const Cashier = () => {
   useEffect(() => {
     setRegion(_region);
   }, [_region]);
+
+  useEffect(() => {
+    if (!isMobile || !cashierModal.isOpen) return;
+    if (currentMethodId !== undefined) {
+      const container = ref.current;
+      if (!container) return;
+      setTimeout(() => {
+        container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+      }, 100);
+    }
+  }, [isMobile, cashierModal.isOpen, currentMethodId]);
 
   // Handlers (memoized)
   const handleProvider = useMemo(
