@@ -949,6 +949,11 @@ msgstr "Tente ajustar seus filtros"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
+msgid "cashier.affiliate.depositBonus"
+msgstr "5% Bonus"
+
+#. js-lingui-explicit-id
+#: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
 msgid "cashier.affiliate.depositBonus.1"
 msgstr "Bônus de Depósito de 5%"
 
