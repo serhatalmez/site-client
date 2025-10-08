@@ -124,6 +124,8 @@ msgid ""
 "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
 "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
 msgstr ""
+"Por favor, certifique-se de que seu perfil da Steam é público e que seu link de troca está atualizado e válido. Se isso não funcionar e você ainda estiver com problemas, entre em contato com um de nossos funcionários no Discord da CSGold indo para a aba #support e clicando em \"criar um ticket\", dentro do ticket que você criou, por favor poste o seguinte para que um membro da equipe possa ajudá-lo imediatamente:\n"
+"Link do perfil da Steam / Steam ID 64 - e uma explicação detalhada do problema e do que ocorreu."
 
 #: src/app/faq/constants/questions.ts
 msgid "How do we prove our games are fair?"
@@ -187,6 +189,8 @@ msgid ""
 "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
 "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
 msgstr ""
+"Há uma opção para silenciar os sons ou reduzi-los levemente na página de perfil > configurações.\n"
+"Se você não consegue encontrar como fazer isso, você pode clicar com o botão direito do mouse no cabeçalho do domínio onde está escrito (CSGold) e procurar por \"silenciar site\""
 
 #: src/app/upgrader/game/upgrader-items-list.tsx
 #: src/app/cases/components/cases-client.tsx
@@ -204,6 +208,9 @@ msgid ""
 "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
 "No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
 msgstr ""
+"CSGold usa um hash seguro, gerado aleatoriamente, para tornar todos os modos de jogo justos. O sistema CSGold é projetado de forma que ninguém possa saber ou obter o resultado de um jogo ou jogos antes que a rodada tenha terminado.\n"
+"Os jogos são determinados por duas sementes geradas aleatoriamente que, quando combinadas, decidem o resultado para o jogo / rodada.\n"
+"Ninguém na equipe da CSGold sabe o resultado dos jogos antes que a rodada tenha terminado. O sistema sempre será justiça provável."
 
 #: src/app/profile/components/transactions.tsx
 #: src/app/profile/components/bets.tsx
