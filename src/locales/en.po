@@ -1152,7 +1152,7 @@ msgstr "Tip Rain"
 #. js-lingui-explicit-id
 #: src/components/chat/chat-input.tsx
 msgid "chat.type.message"
-msgstr "chat.type.message"
+msgstr "Type your message..."
 
 #. js-lingui-explicit-id
 #: src/components/chat/app-chat-user-won.tsx
