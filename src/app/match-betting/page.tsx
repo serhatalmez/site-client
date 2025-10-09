@@ -44,11 +44,7 @@ export default function MatchBettingCatchAll() {
       ? document.getElementById("mobile-navbar")?.offsetHeight || 64
       : 0;
 
-    let initialBetSlipOffsetRight = 0;
-
-    if (chatOpen) {
-      initialBetSlipOffsetRight = 320;
-    }
+    const initialBetSlipOffsetRight = 0;
 
     const options = {
       brand_id: data.brand_id,
@@ -150,7 +146,7 @@ export default function MatchBettingCatchAll() {
   }, [open]);
 
   return (
-    <div className={`${isMobile ? "" : "main-padding -my-6"} w-full`}>
+    <div className={`${isMobile ? "" : "main-padding"} w-full`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

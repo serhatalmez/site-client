@@ -9,6 +9,9 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
   const [fadeClass, setFadeClass] = useState("opacity-0 translate-y-5");
+  const isMatchBetting = pathname.startsWith("/match-betting");
+  const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
+  const effectiveFadeClass = isMatchBetting ? "" : fadeClass;
 
   useEffect(() => {
     setFadeClass("opacity-0 translate-y-5");
@@ -37,7 +40,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       </div>
       <div className="w-full">
         <div
-          className={`hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center py-4 lg:py-8 ${fadeClass}`}
+          className={`hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center ${paddingYClass} ${effectiveFadeClass}`}
         >
           {children}
         </div>
