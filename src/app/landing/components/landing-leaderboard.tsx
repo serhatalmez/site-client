@@ -98,7 +98,7 @@ export const CreatorLeaderboard = () => {
   const entries =
     (leaderboard?.entries.map((entry, index) => ({
       ...entry,
-      rank: index + 1,
+      rank: "rank" in entry ? entry.rank : index + 1,
       prize: getPrize(index),
     })) as LeaderboardEntryForTable[]) || [];
 
