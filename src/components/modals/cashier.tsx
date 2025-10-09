@@ -291,7 +291,6 @@ const Cashier = () => {
   return (
     <Modal
       className="absolute flex !max-w-[1000px] bg-dark-2 p-0 md:top-16 lg:w-full"
-      layoutClassName="md:!justfiy-start"
       isOpen={cashierModal.isOpen}
       onClose={() => {
         if (document.activeElement?.role === "combobox") return;
@@ -303,7 +302,7 @@ const Cashier = () => {
     >
       <div
         className={cn(
-          "relative flex size-full h-full max-md:flex-col",
+          "relative flex size-full h-full max-md:flex-col overflow-y-auto max-h-[90vh]",
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >

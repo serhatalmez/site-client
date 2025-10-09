@@ -13,6 +13,7 @@ interface LeaderboardEntry {
     isAnon: boolean;
     placeholder?: boolean;
   };
+  rank: number;
 }
 
 interface LeaderboardRaffleEntry {
@@ -47,7 +48,6 @@ export interface LeaderboardStore {
 }
 
 interface Leaderboard {
-  lastUpdated: string;
   entries: LeaderboardEntry[];
   endDate: string;
   prizeDistribution: number[];
@@ -62,7 +62,7 @@ interface LeaderboardRaffle {
 }
 
 interface IParticipant {
-  totalAmount: number;
+  totalAmount: string;
   user: IMinUser;
 }
 

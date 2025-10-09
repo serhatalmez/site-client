@@ -1,5 +1,6 @@
 "use client";
 
+import { Crisp } from "crisp-sdk-web";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -10,6 +11,7 @@ import NavbarBrowseIcon from "@/icons/navbar_browse.svg";
 import NavbarGamesIcon from "@/icons/navbar_games.svg";
 import NavbarGiftIcon from "@/icons/navbar_gift.svg";
 import NavbarNotificationIcon from "@/icons/navbar_notification.svg";
+import SupportIcon from "@/icons/support.svg";
 
 import type { TabsItem } from "./mobile-navbar-item";
 import { MobileNavbarItem } from "./mobile-navbar-item";
@@ -65,6 +67,26 @@ const Tabs: Array<TabsItem> = [
           chat: !state.sidebarStates.chat,
         },
       }));
+    },
+  },
+  {
+    name: "Support",
+    icon: SupportIcon,
+    type: "action",
+    action: () => {
+      const isCrispOpen = useAppStore.getState().supportOpen;
+
+      useAppStore.setState((state) => ({
+        ...state,
+        supportOpen: !isCrispOpen,
+      }));
+
+      if (isCrispOpen) {
+        Crisp.chat.hide();
+      } else {
+        Crisp.chat.show();
+        Crisp.chat.open();
+      }
     },
   },
 ];
