@@ -159,7 +159,7 @@ const Vault = () => {
 
   return (
     <Modal
-      className="absolute flex size-full md:top-24 md:!max-w-[25rem]"
+      className="absolute flex md:top-24 md:!max-w-[25rem]"
       isOpen={isOpen}
       onClose={closeModal}
       title={<Trans id="vault.myVault">My Vault</Trans>}

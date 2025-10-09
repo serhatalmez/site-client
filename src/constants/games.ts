@@ -41,7 +41,7 @@ const games = {
   },
   [GameType.MATCH_BETTING]: {
     name: msg`Sports`,
-    labelDefault: "Sports",
+    labelDefault: "Match Betting",
     icon: MatchBettingIcon,
     routes: ["/match-betting"],
   },
