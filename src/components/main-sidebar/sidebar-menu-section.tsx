@@ -75,7 +75,13 @@ export function SidebarMenuSection({
                     aria-current={
                       pathname.startsWith(item.href) ? "true" : "false"
                     }
-                    onClick={() => {
+                    onClick={(e) => {
+                      if (item.href === "?a=support") {
+                        e.preventDefault();
+                        item.action?.();
+                        return;
+                      }
+
                       if (!isDesktop) {
                         useAppStore.setState((state) => ({
                           sidebarStates: {
@@ -90,7 +96,9 @@ export function SidebarMenuSection({
                       <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-yellow-2" />
                     )}
                     <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
-                      {i18n._(item.name)}
+                      {item.href === "?a=support"
+                        ? "Support"
+                        : i18n._(item.name)}
                     </span>
                   </Link>
                 </div>

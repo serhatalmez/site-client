@@ -41,6 +41,7 @@ interface AppStore {
   serverInfo: IServerInfo | null;
   setOnlines: (onlines: AppStore["onlines"]) => void;
   setServerInfo: (serverInfo: IServerInfo) => void;
+  supportOpen: boolean;
 }
 
 export type { AppStore, INewBalance, INewXp };

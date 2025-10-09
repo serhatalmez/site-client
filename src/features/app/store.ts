@@ -45,6 +45,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       time_offset: 0,
       region: "",
       debug: false,
+      supportOpen: false,
       setOnlines: ({ chat }: AppStore["onlines"]) => {
         set({ onlines: { chat } });
       },
