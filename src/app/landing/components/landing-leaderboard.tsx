@@ -106,8 +106,8 @@ export const CreatorLeaderboard = () => {
     ...entry,
     rank: index + 1,
     prize: creatorPrizeDistribution[index] || 0,
-    totalWager: entry.totalAmount,
-    totalPoints: entry.totalAmount,
+    totalWager: Number(entry.totalAmount),
+    totalPoints: Number(entry.totalAmount),
     tickets: 0,
   })) as LeaderboardEntryForTable[];
 
@@ -116,8 +116,8 @@ export const CreatorLeaderboard = () => {
       ...entry,
       rank: index + 1,
       prize: creatorPrizeDistribution[index] || 0,
-      totalWager: entry.totalAmount,
-      totalPoints: entry.totalAmount,
+      totalWager: Number(entry.totalAmount),
+      totalPoints: Number(entry.totalAmount),
       tickets: 0,
     })) as LeaderboardEntryForTable[]) || [];
 

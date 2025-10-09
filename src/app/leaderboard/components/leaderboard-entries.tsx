@@ -49,7 +49,7 @@ const LeaderboardEntryComponent = ({
             <>
               <span className="font-medium text-light-3">Prize:</span>
               <Coin className="size-3.5" />
-              <span>{formatNumberToReadable(entry.totalWager ?? 0)}</span>
+              <span>{formatNumberToReadable(entry.prize ?? 0)}</span>
             </>
           </div>
         </div>
@@ -67,7 +67,7 @@ const LeaderboardEntryComponent = ({
           entry.rank === 3 && "bg-[#5B3A1E] text-[#FF8433]",
         )}
       >
-        {entry.rank}
+        {entry.rank === -1 ? "N/A" : entry.rank}
       </div>
       <div>
         <DisplayUser
@@ -92,7 +92,7 @@ const LeaderboardEntryComponent = ({
       <div className="flex items-center justify-end gap-1.5 text-sm font-semibold text-light-1">
         <>
           <Coin className="size-3.5" />
-          <span>{formatNumberToReadable(entry.totalWager ?? 0)}</span>
+          <span>{formatNumberToReadable(entry.prize ?? 0)}</span>
         </>
       </div>
     </div>

@@ -61,8 +61,8 @@ const CreatorLeaderboardPage = ({
     ...entry,
     rank: index + 1,
     prize: prizeDistribution[index] || 0,
-    totalWager: entry.totalAmount,
-    totalPoints: entry.totalAmount,
+    totalWager: Number(entry.totalAmount),
+    totalPoints: Number(entry.totalAmount),
     tickets: 0,
   })) as LeaderboardEntryForTable[];
 
@@ -81,7 +81,7 @@ const CreatorLeaderboardPage = ({
             <div className="flex items-center gap-2">
               <Points className="size-[18px] text-light-2" />
               <span className="w-fit text-sm font-semibold text-light-2">
-                {Math.floor(ownData?.totalAmount || 0)} Points
+                {Math.floor(Number(ownData?.totalAmount ?? "0"))} Points
               </span>
             </div>
           </TextBoxComponent>
