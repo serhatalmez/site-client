@@ -10,6 +10,20 @@ const CrispChat = () => {
 
   const crispWebsiteId = "b4f3512a-e452-4694-bcb3-028da9d8d4e3";
 
+  const generateSupportFull = (
+    id: string,
+    username: string,
+    email: string | null,
+    steamId: string | null,
+    hash: string,
+  ) => {
+    const hashString = `${id}-${username}-${email ?? ""}-${steamId ?? ""}`;
+
+    const encoded = Buffer.from(hashString, "utf8").toString("base64");
+
+    return `${encoded}.${hash}`;
+  };
+
   useEffect(() => {
     if (!crispWebsiteId) return;
     Crisp.configure(crispWebsiteId, {
@@ -35,17 +49,18 @@ const CrispChat = () => {
 
     Crisp.session.onLoaded(() => {
       Crisp.session.setData({
-        steam_id: me.steamId,
-        user_id: me.id,
-        balance: me.wallet?.balance,
-        role: me.role,
-        deposited: me.totalDeposit,
-        discord_id: me.discordId,
-        twitter_id: me.twitterId,
-        restricted: me.generalRestriction.isRestricted,
-        restricted_reason: me.generalRestriction.description,
-        restricted_until: me.generalRestriction.expiresAt,
-        current_level: me.currentLevel,
+        id: me.id,
+        username: me.username,
+        email: me.email || "",
+        steamId: me.steamId,
+        supportHash: me.supportHash,
+        supportFull: generateSupportFull(
+          me.id,
+          me.username,
+          me.email,
+          me.steamId,
+          me.supportHash,
+        ),
       });
     });
   }, [me]);
