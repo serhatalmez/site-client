@@ -44,8 +44,6 @@ export default function MatchBettingCatchAll() {
       ? document.getElementById("mobile-navbar")?.offsetHeight || 64
       : 0;
 
-    const initialBetSlipOffsetRight = 0;
-
     const options = {
       brand_id: data.brand_id,
       token: data.token,
@@ -57,7 +55,7 @@ export default function MatchBettingCatchAll() {
       lang: (await getServerLocale()) + "-x-sweepstk",
       target: mountNode,
       betSlipOffsetTop: 60,
-      betSlipOffsetRight: initialBetSlipOffsetRight,
+      betSlipOffsetRight: chatOpen ? 320 : 0,
       betSlipOffsetBottom,
       betslipZIndex: 20,
       stickyTop: 60,
@@ -143,7 +141,7 @@ export default function MatchBettingCatchAll() {
     };
 
     requestAnimationFrame(animate);
-  }, [open]);
+  }, [chatOpen]);
 
   return (
     <div className={` w-full`}>
