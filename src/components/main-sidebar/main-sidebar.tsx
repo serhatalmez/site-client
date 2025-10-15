@@ -120,6 +120,7 @@ export function AppSidebar() {
           </Button>
           <Button
             variant={"green"}
+            disabled
             onClick={() => router.push("/match-betting")}
             className="h-9 w-full !px-3"
           >

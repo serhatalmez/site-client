@@ -36,7 +36,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       // mobile navbar pb-16
       className="hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16"
     >
-      <div className="sticky top-0 z-[99] flex w-full justify-center  bg-transparent">
+      <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>
       <div className="w-full">
