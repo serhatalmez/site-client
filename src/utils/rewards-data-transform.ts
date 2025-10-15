@@ -49,6 +49,7 @@ const transformDepositCaseForModal = (
   price: 0.2,
   items: depositCase.skins || depositCase.items || [],
   keys: depositCase.keysAmount || 0,
+  isDepositCase: true,
   inspecting,
 });
 
