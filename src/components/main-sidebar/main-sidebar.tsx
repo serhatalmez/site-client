@@ -5,6 +5,7 @@ import { Trans as TransMacro } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Key } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -41,6 +42,7 @@ export function AppSidebar() {
       sidebarStates: state.sidebarStates,
     })),
   );
+  const router = useRouter();
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
@@ -109,11 +111,19 @@ export function AppSidebar() {
         </div>
 
         <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden group-data-[collapsible=icon]:pointer-events-none">
-          <Button variant={"flat"} className="h-9 w-full">
+          <Button
+            variant={"flat"}
+            onClick={() => router.push("/")}
+            className="h-9 w-full"
+          >
             <TransMacro id="sidebar.header.games">Games</TransMacro>
           </Button>
-          <Button variant={"link"} disabled className="h-9 w-full !px-3">
-            <TransMacro id="sidebar.header.events">Events</TransMacro>
+          <Button
+            variant={"green"}
+            onClick={() => router.push("/match-betting")}
+            className="h-9 w-full !px-3"
+          >
+            <TransMacro id="sidebar.header.sports">Sports</TransMacro>
           </Button>
         </div>
       </div>

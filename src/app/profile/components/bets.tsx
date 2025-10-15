@@ -212,14 +212,12 @@ const Bets: React.FC = () => {
       name: <Trans id="games.all" message="All" />,
       onClick: () => handleTypeChange(""),
     },
-    ...Object.values(games)
-      .filter((game) => game.labelDefault !== "Match Betting")
-      .map((game) => ({
-        name: typeof game.name === "string" ? game.name : i18n._(game.name),
-        value: game.labelDefault,
-        icon: game.icon,
-        onClick: () => handleTypeChange(game.labelDefault),
-      })),
+    ...Object.values(games).map((game) => ({
+      name: typeof game.name === "string" ? game.name : i18n._(game.name),
+      value: game.labelDefault,
+      icon: game.icon,
+      onClick: () => handleTypeChange(game.labelDefault),
+    })),
   ];
 
   return (
