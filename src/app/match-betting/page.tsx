@@ -52,7 +52,7 @@ export default function MatchBettingCatchAll() {
         return newTokenRes?.data?.token || data.token;
       },
       themeName: "csgold-tile",
-      lang: (await getServerLocale()) + "-x-sweepstk",
+      lang: "en-x-sweepstk",
       target: mountNode,
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
