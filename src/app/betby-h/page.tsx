@@ -48,7 +48,7 @@ export default function MatchBettingCatchAll() {
       brand_id: data.brand_id,
       token: data.token,
       onTokenExpired: async () => {
-        const newTokenRes = await getToken(await getServerLocale());
+        const newTokenRes = await getToken("en");
         return newTokenRes?.data?.token || data.token;
       },
       themeName: "csgold-tile",
@@ -144,7 +144,7 @@ export default function MatchBettingCatchAll() {
   }, [chatOpen]);
 
   return (
-    <div className={` w-full`}>
+    <div className={`w-full`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>
