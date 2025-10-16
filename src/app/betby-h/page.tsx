@@ -32,16 +32,38 @@ export default function MatchBettingCatchAll() {
   }, [sidebarStates]);
   const cashierModal = useModal(EModalType.CASHIER);
 
+  // Ensure betby runs without being constrained by app-level overflow wrappers
   useEffect(() => {
-    const body = document.body;
-    const main = document.querySelector("main") as HTMLElement | null;
+    const elements = [
+      { element: document.body, classesToRemove: ["overflow-hidden"] },
+      {
+        element: document.querySelector("main"),
+        classesToRemove: ["h-screen", "overflow-hidden"],
+      },
+      {
+        element: document.querySelector('[data-page-wrapper="true"]'),
+        classesToRemove: ["overflow-y-auto", "overflow-x-hidden"],
+      },
+    ];
 
-    body.style.overflowY = "auto";
+    // Store original classes and remove specified classes
+    const cleanupFunctions = elements
+      .map(({ element, classesToRemove }) => {
+        if (!element || !(element instanceof HTMLElement)) return null;
 
-    if (main) {
-      main.style.overflowX = "hidden";
-      main.style.height = "auto";
-    }
+        const originalClasses = [...element.classList];
+        element.classList.remove(...classesToRemove);
+
+        // Return cleanup function
+        return () => {
+          element.className = originalClasses.join(" ");
+        };
+      })
+      .filter(Boolean);
+
+    return () => {
+      cleanupFunctions.forEach((cleanup) => cleanup?.());
+    };
   }, []);
 
   const init = async () => {
@@ -69,7 +91,7 @@ export default function MatchBettingCatchAll() {
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
       betSlipOffsetBottom,
-      betslipZIndex: 20,
+      betslipZIndex: 10,
       stickyTop: 60,
       onLogin: () => {
         loginModal.openModal();
@@ -156,7 +178,7 @@ export default function MatchBettingCatchAll() {
   }, [chatOpen]);
 
   return (
-    <div className={`w-full`}>
+    <div className={`w-full ${isMobile ? "" : "main-padding"}`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

@@ -13,6 +13,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
     pathname.startsWith("/match-betting") || pathname.startsWith("/betby-h");
   const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
   const effectiveFadeClass = isMatchBetting ? "" : fadeClass;
+  const overflowClass = isMatchBetting ? "" : "overflow-x-hidden";
 
   useEffect(() => {
     setFadeClass("opacity-0 translate-y-5");
@@ -34,7 +35,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
     <div
       ref={containerRef}
       // mobile navbar pb-16
-      className="hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16"
+      className={`hide-scrollbar relative flex size-full flex-col ${overflowClass} max-md:pb-16`}
     >
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
