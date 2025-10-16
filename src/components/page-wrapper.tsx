@@ -35,6 +35,8 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
     <div
       ref={containerRef}
       // mobile navbar pb-16
+      data-page-wrapper="true"
+      data-match-betting={isMatchBetting ? "true" : "false"}
       className={`hide-scrollbar relative flex size-full flex-col ${overflowClass} max-md:pb-16`}
     >
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
