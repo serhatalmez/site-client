@@ -32,6 +32,18 @@ export default function MatchBettingCatchAll() {
   }, [sidebarStates]);
   const cashierModal = useModal(EModalType.CASHIER);
 
+  useEffect(() => {
+    const body = document.body;
+    const main = document.querySelector("main") as HTMLElement | null;
+
+    body.style.overflowY = "auto";
+
+    if (main) {
+      main.style.overflowX = "hidden";
+      main.style.height = "auto";
+    }
+  }, []);
+
   const init = async () => {
     if (isInitializedRef.current) return;
 
