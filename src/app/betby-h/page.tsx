@@ -35,7 +35,9 @@ export default function MatchBettingCatchAll() {
   const init = async () => {
     if (isInitializedRef.current) return;
 
-    const res = await getToken(await getServerLocale());
+    const locale = await getServerLocale();
+
+    const res = await getToken(locale);
     const data = res?.data;
     const mountNode = mountRef.current;
     if (!data || !mountNode || !(window as Window).BTRenderer) return;
@@ -48,11 +50,11 @@ export default function MatchBettingCatchAll() {
       brand_id: data.brand_id,
       token: data.token,
       onTokenExpired: async () => {
-        const newTokenRes = await getToken("en");
+        const newTokenRes = await getToken(locale);
         return newTokenRes?.data?.token || data.token;
       },
       themeName: "csgold-tile",
-      lang: "en-x-sweepstk",
+      lang: locale === "en" ? "en-x-sweepstk" : locale,
       target: mountNode,
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
