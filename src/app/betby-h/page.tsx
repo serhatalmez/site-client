@@ -10,7 +10,6 @@ import { useAppStore } from "@/features/app/store";
 import { getToken } from "@/features/match-betting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { getServerLocale } from "@/utils/locale";
 
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
@@ -35,9 +34,7 @@ export default function MatchBettingCatchAll() {
   const init = async () => {
     if (isInitializedRef.current) return;
 
-    const locale = await getServerLocale();
-
-    const res = await getToken(locale);
+    const res = await getToken();
     const data = res?.data;
     const mountNode = mountRef.current;
     if (!data || !mountNode || !(window as Window).BTRenderer) return;
@@ -50,11 +47,11 @@ export default function MatchBettingCatchAll() {
       brand_id: data.brand_id,
       token: data.token,
       onTokenExpired: async () => {
-        const newTokenRes = await getToken(locale);
+        const newTokenRes = await getToken();
         return newTokenRes?.data?.token || data.token;
       },
       themeName: "csgold-tile",
-      lang: locale === "en" ? "en-x-sweepstk" : locale,
+      lang: "en-x-sweepstk",
       target: mountNode,
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
@@ -151,7 +148,7 @@ export default function MatchBettingCatchAll() {
         <div ref={mountRef} />
       </root.div>
       <Script
-        src="https://csgold.sptpub.com/bt-renderer.min.js"
+        src="https://sports.csgold.gg/sportsbook.min.js"
         strategy="afterInteractive"
         onLoad={() => {
           if (!isInitializedRef.current) void init();
