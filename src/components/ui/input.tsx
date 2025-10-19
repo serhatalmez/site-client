@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-9 w-full rounded px-4 py-3 text-sm font-medium text-light-2 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-5 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex h-9 w-full rounded-md px-4 py-3 text-sm font-medium text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-5 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -38,11 +38,21 @@ export interface InputProps
   icon?: React.ReactNode;
   error?: string | React.ReactNode;
   iconClassName?: string;
+  right?: React.ReactNode;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
-    { className, variant, inputSize, type, icon, iconClassName, ...props },
+    {
+      className,
+      variant,
+      inputSize,
+      type,
+      icon,
+      iconClassName,
+      right,
+      ...props
+    },
     ref,
   ) => {
     // Determine if we have an icon
@@ -58,6 +68,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             )}
           >
             {icon}
+          </div>
+        )}
+        {right && (
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-light-5">
+            {right}
           </div>
         )}
         <input

@@ -14,7 +14,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { TAG_OPTIONS } from "@/features/battles/constants";
 import HighestPrice from "@/icons/highest_price.svg";
 import LowestPrice from "@/icons/lowest_price.svg";
 import MostPopular from "@/icons/most_popular.svg";
@@ -96,86 +95,51 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             message: "Search for cases...",
           })}
           onChange={(e) => handleSearchChange(e.target.value)}
-          className="h-10 pl-9"
+          className="h-12"
           icon={<Search className="size-4 text-light-4" />}
           variant={"secondary"}
         />
       </div>
-      <div className="flex w-full gap-3 max-md:flex-col">
-        <div className="flex flex-row gap-3 md:w-2/3">
-          <Select
-            onValueChange={(value) =>
-              setFilter({ ...filter, priceRange: value })
-            }
-            value={filter.priceRange}
-          >
-            <SelectTrigger
-              size="sm"
-              className="h-10 truncate shadow-none"
-              variant="battleSortBy"
-            >
-              <SelectValue
-                placeholder={<Trans id="any.price">All</Trans>}
-                className="truncate"
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {PRICE_RANGES.map((range) => (
-                <SelectItem key={range} value={range}>
-                  {range}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select
-            onValueChange={(value) =>
-              setFilter({ ...filter, sortOption: value })
-            }
-            value={filter.sortOption.toString()}
-          >
-            <SelectTrigger
-              size="sm"
-              className="h-10 shadow-none"
-              variant="battleSortBy"
-            >
-              <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
-            </SelectTrigger>
-            <SelectContent>
-              {SORT_OPTIONS.map((option, index) => (
-                <SelectItem
-                  key={index}
-                  value={index.toString()}
-                  icon={option.icon}
-                  disabled={option.disabled}
-                >
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
 
+      <div className="flex flex-row gap-2 md:w-2/3">
         <Select
-          onValueChange={(value) =>
-            setFilter({ ...filter, selectedTag: value })
-          }
-          value={filter.selectedTag || "ALL_TAGS"}
+          onValueChange={(value) => setFilter({ ...filter, priceRange: value })}
+          value={filter.priceRange}
         >
           <SelectTrigger
-            variant="battleSortBy"
             size="sm"
-            className="h-10 shadow-none md:w-1/3"
+            className="h-12 truncate shadow-none"
+            variant="dark"
           >
             <SelectValue
-              placeholder={<Trans id="case.header.any.risk">Any Risk</Trans>}
+              placeholder={<Trans id="any.price">All</Trans>}
+              className="truncate"
             />
           </SelectTrigger>
           <SelectContent>
-            {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
-              <SelectItem key={key} value={key} className={tag.selectClassName}>
-                <div className="flex flex-row items-center gap-2 ">
-                  <span className="truncate">{i18n._(tag.label)}</span>
-                </div>
+            {PRICE_RANGES.map((range) => (
+              <SelectItem key={range} value={range}>
+                {range}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select
+          onValueChange={(value) => setFilter({ ...filter, sortOption: value })}
+          value={filter.sortOption.toString()}
+        >
+          <SelectTrigger size="sm" className="h-12 shadow-none" variant="dark">
+            <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
+          </SelectTrigger>
+          <SelectContent>
+            {SORT_OPTIONS.map((option, index) => (
+              <SelectItem
+                key={index}
+                value={index.toString()}
+                icon={option.icon}
+                disabled={option.disabled}
+              >
+                {option.label}
               </SelectItem>
             ))}
           </SelectContent>

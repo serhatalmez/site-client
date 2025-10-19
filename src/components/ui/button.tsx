@@ -11,7 +11,7 @@ import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2  disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2  disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -27,7 +27,9 @@ const buttonVariants = cva(
         ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
-        dark: "bg-dark-2 hover:bg-dark-3",
+        dark: "bg-dark-2 text-white hover:bg-dark-3",
+        select:
+          "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
         link: "!size-auto bg-transparent !p-0 text-light-4 underline-offset-4 hover:text-yellow-1",
       },
       size: {
@@ -90,12 +92,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           e.stopPropagation();
           return;
         }
+
         if (requiresAuth && !me) {
           e.preventDefault();
           e.stopPropagation();
           ssoModal.openModal();
           return;
         }
+
         if (onClick) {
           onClick(e);
         }

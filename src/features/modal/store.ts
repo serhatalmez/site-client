@@ -9,6 +9,7 @@ type ModalStore = {
   datas: Record<EModalType, any>;
   open: (modal: EModalType, data?: any) => void;
   close: (modal: EModalType) => void;
+  clearData: (modal: EModalType) => void;
   reset: () => void;
 };
 
@@ -34,6 +35,12 @@ export const useModalStore = create<ModalStore>((set) => ({
   close: (modal) =>
     set((state) => ({
       modals: { ...state.modals, [modal]: false },
+      // Keep data during exit animation - will be cleared after animation completes
+      datas: state.datas,
+    })),
+
+  clearData: (modal) =>
+    set((state) => ({
       datas: { ...state.datas, [modal]: null },
     })),
 

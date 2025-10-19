@@ -1,4 +1,5 @@
 "use client";
+import { AnimatePresence } from "motion/react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -25,9 +26,7 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.ENABLE_TWO_FACTOR]: dynamic(() =>
       import("@/components/modals/enable-two-factor").then((m) => m.default),
     ),
-    [EModalType.EVENT]: dynamic(() =>
-      import("@/components/modals/event").then((m) => m.default),
-    ),
+
     [EModalType.INFO_MODAL]: dynamic(() =>
       import("@/components/modals/info-card-modal").then((m) => m.default),
     ), // Not in enum
@@ -70,12 +69,17 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.VERIFY_TWO_FACTOR]: dynamic(() =>
       import("./verify-two-factor").then((m) => m.default),
     ),
+    [EModalType.CREATE_AFFILIATE_BRANDING]: dynamic(() =>
+      import("../../app/affiliates/components/create-affiliate-branding").then(
+        (m) => m.default,
+      ),
+    ),
   };
 
 export default function ModalsWrapper() {
   const [mounted, setMounted] = useState(false);
   // Get modal open state and data from store
-  const { modals, datas, open } = useModalStore((state) => state);
+  const { modals, datas, open, clearData } = useModalStore((state) => state);
 
   const searchParams = useSearchParams();
 
@@ -105,7 +109,16 @@ export default function ModalsWrapper() {
   if (!mounted) return null;
 
   return createPortal(
-    <>
+    <AnimatePresence
+      onExitComplete={() => {
+        // Clear data for all closed modals after exit animation completes
+        Object.entries(modals).forEach(([type, isOpen]) => {
+          if (!isOpen) {
+            clearData(type as EModalType);
+          }
+        });
+      }}
+    >
       {Object.entries(modals)
         .filter(([_, isOpen]) => isOpen)
         .map(([type, _], idx) => {
@@ -119,7 +132,7 @@ export default function ModalsWrapper() {
             </Suspense>
           );
         })}
-    </>,
+    </AnimatePresence>,
     document.body,
   );
 }

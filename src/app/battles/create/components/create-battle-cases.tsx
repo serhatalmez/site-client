@@ -90,7 +90,11 @@ export function CreateBattleCases() {
             onDragEnter={onDragEnter}
             onDragEnd={onDragEnd}
           >
-            <CreationCase content={battleCase} draggable={true} />
+            <CreationCase
+              content={battleCase}
+              draggable={true}
+              volatility={Math.random() * 100}
+            />
           </div>
         ))}
       </div>

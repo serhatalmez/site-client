@@ -1,5 +1,6 @@
 "use client";
 
+import { Trans } from "@lingui/react/macro";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useShallow } from "zustand/react/shallow";
@@ -8,8 +9,6 @@ import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import CloseIcon from "@/icons/close.svg";
-import Locked from "@/icons/tier_locked.svg";
 
 import { OTPInput } from "../otp-input";
 
@@ -59,21 +58,9 @@ const VerifyTwoFactor = () => {
       isOpen={verifyTwoFactorModal.isOpen}
       onClose={verifyTwoFactorModal.closeModal}
       className="rounded-lg border-none bg-dark-1 md:max-w-[350px]"
-      showHeader={false}
+      title={<Trans id="modals.verify_two_factor.title">Verify 2FA</Trans>}
     >
       <div className="flex flex-col gap-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Locked className="size-4 text-light-2" />
-            <span className="text-sm font-semibold">Verify 2FA</span>
-          </div>
-          <div
-            className="cursor-pointer text-light-4 transition-colors hover:text-light-3"
-            onClick={verifyTwoFactorModal.closeModal}
-          >
-            <CloseIcon className="size-3" />
-          </div>
-        </div>
         <div className="flex gap-6 rounded-lg bg-dark-3 p-4">
           <div className="flex flex-col justify-between gap-3">
             <span className="text-xs font-semibold text-light-2">

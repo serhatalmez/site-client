@@ -173,6 +173,7 @@ interface OpenCaseResponse {
   transactionId: number;
 }
 
+
 type TPrizePoolPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
 type TPrizePoolType = "daily" | "weekly" | "monthly";
 

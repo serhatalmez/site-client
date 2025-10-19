@@ -28,7 +28,6 @@ import HighestPrice from "@/icons/highest_price.svg";
 import LowestPrice from "@/icons/lowest_price.svg";
 import MostPopular from "@/icons/most_popular.svg";
 import Newest from "@/icons/newest.svg";
-import PlusFilled from "@/icons/plus_filled.svg";
 import Search from "@/icons/search.svg";
 
 import { CreationCase } from "./creation-case";
@@ -155,8 +154,8 @@ const CaseSelector = () => {
         }
         closeModal();
       }}
-      className="flex w-full items-center gap-6 rounded border-[#313643] bg-dark-1 p-6 sm:w-fit"
-      titleIcon={<PlusFilled className="size-5" />}
+      className="gap-6 sm:w-fit lg:w-[900px]"
+      title={<Trans id="case.selector.title">Add Cases</Trans>}
     >
       <div className="flex size-full flex-col items-center gap-3">
         <div className="flex w-full flex-col gap-3">
@@ -164,7 +163,6 @@ const CaseSelector = () => {
             <div className="flex w-full flex-col gap-2 md:w-full">
               <Input
                 type="search"
-                variant={"secondary"}
                 id="search"
                 icon={<Search className="size-4" />}
                 placeholder={i18n._({
@@ -173,7 +171,7 @@ const CaseSelector = () => {
                 })}
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
-                className="input h-10 w-full bg-[#13141B] shadow-none"
+                className="input h-10 w-full shadow-none"
                 autoComplete="off"
               />
             </div>
@@ -188,11 +186,7 @@ const CaseSelector = () => {
                   onValueChange={handleTagFilterChange}
                   value={filters.tagFilter || "ALL_TAGS"}
                 >
-                  <SelectTrigger
-                    variant="battleSortBy"
-                    size="sm"
-                    className="h-10 shadow-none"
-                  >
+                  <SelectTrigger size="sm" className="h-10 shadow-none">
                     <SelectValue
                       placeholder={<Trans id="any.risk">Any Risk</Trans>}
                     />
@@ -225,7 +219,7 @@ const CaseSelector = () => {
                   <SelectTrigger
                     size="sm"
                     className="h-10 shadow-none"
-                    variant="battleSortBy"
+                    variant="dark"
                   >
                     <SelectValue
                       placeholder={<Trans id="sort.by">Sort By</Trans>}
@@ -248,13 +242,17 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full flex-1 overflow-y-scroll rounded bg-dark-2 p-2">
+        <div className="w-full flex-1 overflow-y-scroll rounded-md bg-dark-5 pl-3">
           <div
-            className="grid grid-cols-2 gap-3 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[640px] 
+            className="grid grid-cols-2 gap-3 overflow-hidden overflow-y-scroll py-4 pr-3 sm:h-[500px]
           sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))]"
           >
             {filteredCases.map((battleCase) => (
-              <CreationCase key={battleCase.id} content={battleCase} />
+              <CreationCase
+                key={battleCase.id}
+                content={battleCase}
+                volatility={Math.random() * 100}
+              />
             ))}
           </div>
         </div>

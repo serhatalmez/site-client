@@ -281,7 +281,7 @@ export default function Upgrader() {
       <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full flex-col gap-4">
           <UpgraderHeader />
-          <div className="flex size-full items-center gap-6 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse xl:flex-row">
+          <div className="flex size-full items-center gap-6 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse xl:flex-row bg-dark-3">
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}
@@ -301,23 +301,22 @@ export default function Upgrader() {
               tempValue={tempValue}
               setTempValue={setTempValue}
             />
-            <div className="flex items-center gap-6 max-md:flex-col-reverse max-md:gap-2">
-              <UpgraderWheel
-                odds={odds}
-                rollType={rollType}
-                gameInfo={gameInfo}
-                resultType={resultType}
-                skinValue={skinValue}
-                resetUpgraderWheel={resetUpgraderWheel}
-                onSpinEnd={handleSpinEnd}
-              />
-              <UpgraderResult
-                type={resultType}
-                selectedSkin={selectedSkin}
-                skinValue={skinValue}
-                clearSkin={handleClearSkin}
-              />
-            </div>
+
+            <UpgraderWheel
+              odds={odds}
+              rollType={rollType}
+              gameInfo={gameInfo}
+              resultType={resultType}
+              skinValue={skinValue}
+              resetUpgraderWheel={resetUpgraderWheel}
+              onSpinEnd={handleSpinEnd}
+            />
+            <UpgraderResult
+              type={resultType}
+              selectedSkin={selectedSkin}
+              skinValue={skinValue}
+              clearSkin={handleClearSkin}
+            />
           </div>
           <UpgraderItemsList
             initialData={initialData}

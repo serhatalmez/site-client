@@ -6,7 +6,6 @@ import { Trans as TransMacro } from "@lingui/react/macro";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { XIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -20,6 +19,7 @@ import { getUserById, toggleBlock } from "@/features/user/domain";
 import { tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import BlockIcon from "@/icons/block.svg";
+import CloseIcon from "@/icons/close.svg";
 import Coin from "@/icons/coin.svg";
 import Hidden from "@/icons/hidden.svg";
 import TipRainIcon from "@/icons/tip-rain.svg";
@@ -97,12 +97,12 @@ const OtherProfile = () => {
 
   return (
     <Modal
-      className="w-[574px] bg-dark-2"
+      className="w-[574px] bg-dark-2 pt-6"
       isOpen={otherProfileModal.isOpen}
       onClose={() => {
         setTipOpen(false);
+
         otherProfileModal.closeModal();
-        // redirect("/");
       }}
       showHeader={false}
       loading={getProfileQuery.isLoading}
@@ -140,7 +140,6 @@ const OtherProfile = () => {
                 <div className="ml-[-180px] flex  items-center gap-1 pt-9 sm:mx-0 sm:pt-0">
                   <Button
                     variant={isBlocked ? "secondary" : "ghost"}
-                    className="w-20"
                     disabled={!me || blockUserMutation.isPending}
                     onClick={() => {
                       blockUserMutation.mutate(profileData.id);
@@ -171,12 +170,11 @@ const OtherProfile = () => {
             <Button
               variant={"ghost"}
               size={"sm-icon"}
-              className="-ml-16 size-8 sm:ml-0 sm:w-10 sm:pb-0 sm:pl-0"
               onClick={() => {
                 otherProfileModal.closeModal();
               }}
             >
-              <XIcon />
+              <CloseIcon />
             </Button>
           </div>
           <div className="flex w-full flex-col gap-6">

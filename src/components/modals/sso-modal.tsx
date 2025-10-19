@@ -56,7 +56,7 @@ const SSOModal: React.FC = () => {
 
   return (
     <Modal
-      className="h-[640px] w-[800px] border-0 bg-dark-3 p-0 "
+      className="h-[640px] w-[800px] border-0 bg-dark-3 !p-0"
       isOpen={isOpen}
       onClose={closeModal}
     >

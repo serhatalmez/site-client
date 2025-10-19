@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { ReactElement } from "react";
 
 import type {
   CaseSkinInterface,
@@ -26,7 +25,6 @@ enum EModalType {
   "MANUAL_WITHDRAW" = "MANUAL_WITHDRAW",
   "COINFLIP_CREATE" = "COINFLIP_CREATE",
   "INSPECT_REWARD_CASE" = "INSPECT_REWARD_CASE",
-  "EVENT" = "EVENT",
   "VAULT" = "VAULT",
   "CASE_BATTLES_INFO" = "CASE_BATTLES_INFO",
   "ROULETTE_INFO" = "ROULETTE_INFO",
@@ -47,6 +45,7 @@ enum EModalType {
   "PAST_RAFFLE_WINNERS" = "PAST_RAFFLE_WINNERS",
   "PASSWORD_RESET" = "PASSWORD_RESET",
   "CSGOLD_LINK" = "CSGOLD_LINK",
+  "CREATE_AFFILIATE_BRANDING" = "CREATE_AFFILIATE_BRANDING",
 }
 
 type IModalData = {
@@ -100,7 +99,6 @@ type IModalData = {
     rank: string | null;
     inspecting: boolean;
   };
-  [EModalType.EVENT]?: EventData;
   [EModalType.OTHER_PROFILE]: {
     userId: string;
     userData?: IUser;
@@ -118,19 +116,10 @@ type IModalData = {
   [EModalType.RULES_MODAL]: {
     type: string;
   };
+  [EModalType.CREATE_AFFILIATE_BRANDING]: {
+    code: string | null;
+  };
 };
-
-interface EventData {
-  title: string;
-  description: string;
-  endDate: string;
-  link: string;
-  items: { [key: string]: string };
-  color: string;
-  icon: string;
-  textIcon: ReactElement;
-  route: string;
-}
 
 interface ProvablyFairData {
   gameid: string;
@@ -152,4 +141,4 @@ interface ModalStore {
   setData: (name: EModalType, data: any) => void;
 }
 
-export { EModalType, type EventData, type IModalData, type ModalStore };
+export { EModalType, type IModalData, type ModalStore };

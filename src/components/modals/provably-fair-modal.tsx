@@ -37,7 +37,6 @@ function ProvablyFairModal() {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      // titleIcon={<Info className="size-5 text-dark-4" />}
       title={
         <>
           {data?.game || "Game"}{" "}

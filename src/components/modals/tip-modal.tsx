@@ -107,7 +107,7 @@ function TipModal() {
       isOpen={tipUserModal.isOpen}
       onClose={tipUserModal.closeModal}
       title={<Trans id="tip.modal.title">Send Tip</Trans>}
-      titleIcon={<TipRainIcon className="size-5 !text-light-3" />}
+      titleIcon={TipRainIcon}
     >
       {!openConfirmation ? (
         <TipModalInput

@@ -92,7 +92,11 @@ const CasesClient = () => {
             animationDelay: `${index * 32}ms`,
           }}
         >
-          <CreationCase content={caseItem} haveAmount={false} />
+          <CreationCase
+            content={caseItem}
+            haveAmount={false}
+            volatility={Math.random() * 100}
+          />
         </Link>
       );
     });
@@ -102,11 +106,11 @@ const CasesClient = () => {
     <div className="main-padding relative w-full">
       <CasesHeader filter={filter} setFilter={setFilter} />
 
-      <div className="mt-6 w-full">
+      <div className="mt-4 w-full">
         {isLoading ? (
           <Loader />
         ) : filteredAndSortedCases.length > 0 ? (
-          <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-cases-page">
+          <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-cases-page">
             {cases}
           </div>
         ) : (

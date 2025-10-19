@@ -135,9 +135,7 @@ export function AppSidebar() {
             me && "mt-2",
           )}
         >
-          <div className="my-3 w-full">
-            <AppSidebarUser />
-          </div>
+          <AppSidebarUser />
 
           <SidebarMenuSection
             title={
@@ -228,6 +226,7 @@ export function AppSidebar() {
             setOpen={(open) =>
               setStates((prev) => ({ ...prev, rewards: open }))
             }
+            needsAuth
           />
 
           <SidebarMenuSection

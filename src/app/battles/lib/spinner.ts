@@ -6,21 +6,35 @@ import type {
 } from "@/features/battles/types";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
-const CONSTANTS = {
-  NUMBER_OF_ITEMS: 50,
+const SPINNER_CONSTANTS = {
+  ACTIVE_ITEMS: 10,
+  GAP: 48, // gap-12 in Tailwind (12 * 4 = 48px)
+  ITEM_SIZE_MOBILE: 72,
+  ITEM_SIZE_DESKTOP: 148,
   TOTAL_TICKETS: 100000,
+  NUMBER_OF_ITEMS: 70,
+  SOUND_THROTTLE: 60,
+  // Animation constants
+  IDLE_START_INDEX: 6, // 10th item (index 9)
+  IDLE_END_INDEX: 20, // 40th item (index 39)
+  CYCLE_BUFFER: 6, // Items to duplicate for seamless cycling
+  IDLE_DURATION: 120, // seconds for full cycle
+  RUNNING_DURATION: 4, // seconds for running animation
+  CORRECTION_DURATION: 0.1, // seconds for correction
+  DISPLAY_DURATION: 10000, // ms to display winning item
+  // Fast spin constants
+  FAST_RUNNING_DURATION: 2, // seconds for running animation (40% of normal)
+  FAST_CORRECTION_DURATION: 0.1, // seconds for correction (70% of normal)
+  FAST_DISPLAY_DURATION: 10000, // ms to display winning item (40% of normal)
 } as const;
 
 interface GenerateItemsConfig {
   seed: string;
-  winningItem?: CaseSkinInterface | null;
-  currentCase: CaseWithSkinsInterface;
-  isGoldenSpinEnabled?: boolean;
+  crate: CaseWithSkinsInterface;
+  isGoldenRound?: boolean;
+  isGoldenActive: boolean;
 }
 
-/**
- * Generates a golden dummy item for special spins
- */
 const GOLD_DUMMY_ITEM: CaseSkinInterface = {
   odds: 0,
   ticketEnd: 0,
@@ -32,118 +46,118 @@ const GOLD_DUMMY_ITEM: CaseSkinInterface = {
   color: PRICE_COLORS.ORANGE,
 };
 
-/**
- * Determines if an item should be replaced with a golden item
- */
 const shouldUseGoldItem = (
   item: CaseSkinInterface,
   cratePrice: number,
-  isGoldenSpinEnabled?: boolean,
 ): boolean => {
-  if (!isGoldenSpinEnabled) return false;
   return item.price >= cratePrice * 3;
 };
 
-/**
- * Generates items for the spinner based on case probabilities
- */
+const generateIdleItems = ({
+  oldItems,
+  winningIndex,
+}: {
+  oldItems: CaseSkinInterface[];
+  winningIndex: number;
+}): CaseSkinInterface[] => {
+  const newItems = [...oldItems];
+
+  // Place winning item at idle center (IDLE_START_INDEX = 9)
+  newItems[SPINNER_CONSTANTS.IDLE_START_INDEX] = oldItems[winningIndex];
+
+  // Place surrounding items from the old list around the idle center
+  for (let i = 1; i <= SPINNER_CONSTANTS.CYCLE_BUFFER; i++) {
+    // Left side of winning item
+    const leftSourceIndex =
+      (winningIndex - i + SPINNER_CONSTANTS.NUMBER_OF_ITEMS) %
+      SPINNER_CONSTANTS.NUMBER_OF_ITEMS;
+    const leftTargetIndex = SPINNER_CONSTANTS.IDLE_START_INDEX - i;
+    if (leftTargetIndex >= 0) {
+      newItems[leftTargetIndex] = oldItems[leftSourceIndex];
+    }
+
+    // Right side of winning item
+    const rightSourceIndex =
+      (winningIndex + i) % SPINNER_CONSTANTS.NUMBER_OF_ITEMS;
+    const rightTargetIndex = SPINNER_CONSTANTS.IDLE_START_INDEX + i;
+    if (rightTargetIndex < SPINNER_CONSTANTS.NUMBER_OF_ITEMS) {
+      newItems[rightTargetIndex] = oldItems[rightSourceIndex];
+    }
+  }
+
+  return newItems;
+};
+
 const generateItems = ({
   seed,
-  winningItem,
-  currentCase,
-  isGoldenSpinEnabled = false,
+  crate,
+  isGoldenRound = false,
+  isGoldenActive = false,
 }: GenerateItemsConfig): CaseSkinInterface[] => {
-  return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
-    // Handle winning tile separately to ensure consistency
-    if (index === CONSTANTS.NUMBER_OF_ITEMS - 10) {
-      if (!winningItem) return currentCase.skins[0];
+  let items = crate.skins;
 
-      if (isGoldenSpinEnabled && currentCase.price) {
-        return winningItem.price >= currentCase.price! * 3
-          ? GOLD_DUMMY_ITEM
-          : winningItem;
-      }
-      return winningItem;
-    }
+  if (isGoldenRound) {
+    items = crate.skins.filter((item) => item.price >= crate.price! * 3);
+  }
 
-    // Generate deterministic random number for this position
-    const positionSeed = `${seed}-position-${index}`;
-    const positionRng = seedrandom(positionSeed);
-    const randomNumber = positionRng();
+  // Calculate total tickets from the filtered items
+  const totalTickets = isGoldenRound
+    ? items.reduce((sum, item) => sum + (item.ticketEnd - item.ticketStart), 0)
+    : SPINNER_CONSTANTS.TOTAL_TICKETS;
 
-    // Select item based on weighted probabilities
-    let cumulativeWeight = 0;
-    for (const item of currentCase.skins) {
-      const itemWeight =
-        (item.ticketEnd - item.ticketStart) / CONSTANTS.TOTAL_TICKETS;
-      cumulativeWeight += itemWeight;
+  const generatedItems = Array.from(
+    { length: SPINNER_CONSTANTS.NUMBER_OF_ITEMS },
+    (_, index) => {
+      // Generate deterministic random number for this position
+      const positionSeed = `${seed}-position-${index}`;
+      const positionRng = seedrandom(positionSeed);
+      const randomNumber = positionRng();
 
-      if (randomNumber <= cumulativeWeight) {
-        // Check if this item should be replaced with a golden item
-        if (
-          shouldUseGoldItem(item, currentCase.price ?? 0, isGoldenSpinEnabled)
-        ) {
-          return GOLD_DUMMY_ITEM;
+      // Select item based on weighted probabilities
+      let cumulativeWeight = 0;
+      for (const item of items) {
+        const itemWeight = (item.ticketEnd - item.ticketStart) / totalTickets;
+        cumulativeWeight += itemWeight;
+
+        if (randomNumber <= cumulativeWeight) {
+          if (isGoldenActive && !isGoldenRound && shouldUseGoldItem(item, crate.price!)) {
+            return GOLD_DUMMY_ITEM;
+          }
+
+          return item;
         }
-        return item;
       }
-    }
 
-    return currentCase.skins[0];
-  });
-};
-
-/**
- * Generates golden items for special spins
- */
-const generateGoldenItems = ({
-  seed,
-  winningItem,
-  currentCase,
-}: GenerateItemsConfig): CaseSkinInterface[] => {
-  if (!currentCase.price) return [];
-
-  // Filter items that qualify for golden spin
-  const goldenItems = currentCase.skins.filter(
-    (item) => item.price >= currentCase.price! * 3,
+      return items[0];
+    },
   );
 
-  if (goldenItems.length === 0) return [];
+  // Ensure seamless cycling: items 5-13 should match items 35-43
+  const { IDLE_START_INDEX, IDLE_END_INDEX, CYCLE_BUFFER } = SPINNER_CONSTANTS;
 
-  return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
-    // Handle winning tile - use the ACTUAL winning item, not a gold dummy
-    if (index === CONSTANTS.NUMBER_OF_ITEMS - 10) {
-      if (!winningItem) return goldenItems[0];
-      return winningItem; // Return the actual winning item
+  // Make items around start (5-13) match items around end (35-43) for seamless cycling
+  for (let i = 0; i < CYCLE_BUFFER * 2 + 1; i++) {
+    const startBoundaryIndex = IDLE_START_INDEX - CYCLE_BUFFER + i; // 5, 6, 7, 8, 9, 10, 11, 12, 13
+    const endBoundaryIndex = IDLE_END_INDEX - CYCLE_BUFFER + i; // 35, 36, 37, 38, 39, 40, 41, 42, 43
+
+    if (
+      startBoundaryIndex >= 0 &&
+      startBoundaryIndex < SPINNER_CONSTANTS.NUMBER_OF_ITEMS &&
+      endBoundaryIndex >= 0 &&
+      endBoundaryIndex < SPINNER_CONSTANTS.NUMBER_OF_ITEMS
+    ) {
+      // Copy the pattern from start boundary to end boundary for seamless loop
+      generatedItems[endBoundaryIndex] = generatedItems[startBoundaryIndex];
     }
+  }
 
-    // Generate deterministic random number
-    const positionSeed = `${seed}-position-${index}`;
-    const positionRng = seedrandom(positionSeed);
-    const randomNumber = positionRng();
-
-    // Calculate total weight for normalization
-    const totalWeight = goldenItems.reduce(
-      (sum, item) => sum + (item.ticketEnd - item.ticketStart),
-      0,
-    );
-
-    // Select item based on normalized weights
-    let cumulativeWeight = 0;
-    for (const item of goldenItems) {
-      const normalizedWeight =
-        (item.ticketEnd - item.ticketStart) / totalWeight;
-      cumulativeWeight += normalizedWeight;
-
-      if (randomNumber <= cumulativeWeight) {
-        return item;
-      }
-    }
-
-    // Fallback to random golden item
-    const fallbackIndex = Math.floor(randomNumber * goldenItems.length);
-    return goldenItems[fallbackIndex];
-  });
+  return generatedItems;
 };
 
-export { generateGoldenItems, generateItems };
+export {
+  generateIdleItems,
+  generateItems,
+  GOLD_DUMMY_ITEM,
+  shouldUseGoldItem,
+  SPINNER_CONSTANTS,
+};

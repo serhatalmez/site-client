@@ -4,7 +4,6 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import * as React from "react";
 
-import Check from "@/icons/check.svg";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./button";
@@ -19,7 +18,7 @@ const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
     icon?: React.ReactNode;
-    variant?: "secondary" | "battleSortBy" | "dark";
+    variant?: "select" | "secondary" | "dark";
     size?: "sm" | "md" | "sm-icon" | "icon";
     wrapperClassName?: string;
   }
@@ -30,7 +29,7 @@ const SelectTrigger = React.forwardRef<
       children,
       icon,
       size = "md",
-      variant = "secondary",
+      variant = "select",
       wrapperClassName,
       ...props
     },
@@ -154,14 +153,14 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full select-none items-center text-light-2 h-10 px-3 text-sm outline-none cursor-pointer focus:bg-dark-1 rounded focus:text-light-1 data-[state=checked]:text-light-1  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 group",
+      "relative flex min-w-fit select-none items-center group-data-[state=checked]:!bg-red-1 text-light-2 h-10 px-3 text-sm outline-none cursor-pointer focus:bg-dark-1 rounded focus:text-light-1 data-[state=checked]:text-light-1  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 group",
       className,
     )}
     {...props}
   >
     <span className="absolute right-3 flex size-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="size-3 text-yellow-2" />
+        {/* <Check className="size-5 text-yellow-2" /> */}
       </SelectPrimitive.ItemIndicator>
     </span>
 

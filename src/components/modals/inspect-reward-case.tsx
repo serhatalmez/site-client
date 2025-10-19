@@ -4,18 +4,20 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
-import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
 } from "@/app/rewards/api/rewards-api";
+import ItemCard from "@/components/item-card";
 import { Modal } from "@/components/modal";
+import { SpinnerOverlay } from "@/components/spinner-overlay";
+import GameSpinner from "@/components/unified-game-spinner";
 import { useAppStore } from "@/features/app/store";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
+import { cn } from "@/lib/utils";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 import { Button } from "../ui/button";
@@ -37,16 +39,20 @@ const InspectRewardCard = () => {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({ serverInfo: state.serverInfo })),
   );
-  const [drops, setDrops] = useState<CaseSkinInterface[]>([]);
+  const [winningDrop, setWinningDrop] = useState<CaseSkinInterface | null>(
+    null,
+  );
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
+  const [_spinnerFinished, setSpinnerFinished] = useState(false);
 
   // Reset state when modal closes/opens
   useEffect(() => {
     if (!isOpen) {
-      setDrops([]);
+      setWinningDrop(null);
       setIsRedeeming(false);
       setTimeRemaining(0);
+      setSpinnerFinished(false);
     } else if (data?.timer) {
       const redeemTime = new Date(data.timer);
       const currentTime = new Date();
@@ -80,18 +86,31 @@ const InspectRewardCard = () => {
 
   // Format case data for spinner
   const formatCaseData = () => {
-    if (!data) return null;
+    if (!data) {
+      return {
+        id: 0,
+        name: "Default Case",
+        price: 2.5,
+        skins: [],
+        imageUrl: "",
+        tags: [] as ("LOW_RISK" | "MEDIUM_RISK" | "HIGH_RISK")[],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        isRankCase: false,
+        amount: 1,
+      };
+    }
     return {
       id: data.id || Math.random(),
       name: data.name || "Deposit Case",
       price: data.price || 2.5,
       skins: getItems(),
-      imageUrl: data.imageUrl,
-      tags: [],
+      imageUrl: data.imageUrl || "",
+      tags: [] as ("LOW_RISK" | "MEDIUM_RISK" | "HIGH_RISK")[],
       createdAt: new Date(),
       updatedAt: new Date(),
-      amount: 1,
       isRankCase: !!data.rank,
+      amount: 1,
     };
   };
 
@@ -111,43 +130,41 @@ const InspectRewardCard = () => {
       response = await redeemRankCaseForUser(caseId);
       if (response?.data?.items?.[0]) {
         const winningItem = response.data.items[0];
-        setDrops([
-          {
-            ...winningItem,
-            color:
-              getPriceColorKey(winningItem.price, data.price || 2.5) ||
-              "LIGHT_GRAY",
-          },
-        ]);
+        setWinningDrop({
+          ...winningItem,
+          color:
+            getPriceColorKey(winningItem.price, data.price || 2.5) ||
+            "LIGHT_GRAY",
+        });
       }
     } else {
       response = await redeemRakeCaseForUser(data.poolType);
       if (response?.data?.openedRakeCase?.skin) {
         const winningItem = response.data.openedRakeCase.skin;
-        setDrops([
-          {
-            ...winningItem,
-            color:
-              getPriceColorKey(winningItem.price, data.rakeCase?.price || 0) ||
-              "LIGHT_GRAY",
-          },
-        ]);
+        setWinningDrop({
+          ...winningItem,
+          color:
+            getPriceColorKey(winningItem.price, data.rakeCase?.price || 0) ||
+            "LIGHT_GRAY",
+        });
       }
     }
-    setTimeout(() => {
-      window.triggerSpinnerAnimations?.[0]?.();
-    }, 50);
     setIsRedeeming(false);
   };
 
   if (!serverInfo) return null;
 
+  // Prevent closing modal during case opening or when redeeming
+  const handleClose = () => {
+    closeModal();
+  };
+
   return (
     <Modal
       isOpen={isOpen}
-      onClose={closeModal}
-      showHeader
-      className="size-full md:max-h-[850px] md:max-w-[1000px]"
+      onClose={handleClose}
+      className="md:max-w-screen-lg"
+      insideClassName="gap-3"
       title={
         <div className="flex items-center gap-2">
           <Image
@@ -157,40 +174,35 @@ const InspectRewardCard = () => {
             height={48}
             className="mr-2"
           />
-          <span className="text-base">{data.name}</span>
+          <span className="text-lg">{data.name}</span>
         </div>
       }
     >
-      <div
-        className="relative rounded-2xl p-[2px]"
-        style={{
-          background:
-            "linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)",
-        }}
+      <SpinnerOverlay
+        variant="normal"
+        className="!h-[350px] !min-h-[350px]"
+        vertical={false}
       >
-        <div className="relative rounded-2xl bg-dark-4 p-2">
-          <div className="relative rounded-lg bg-dark-2 p-px">
-            <div className="relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26]">
-              <CaseSpinner
-                drops={drops}
-                currentCase={formatCaseData()}
-                seat={1}
-                publicSeed=""
-                serverInfo={serverInfo}
-                orientation="horizontal"
-                spinnerIndex={0}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+        <GameSpinner
+          drop={winningDrop}
+          crate={formatCaseData()}
+          seat={1}
+          orientation="horizontal"
+          isGoldenSpin={false}
+          isFastSpin={false}
+          gameMode="case"
+          round={1}
+          onFinish={() => setSpinnerFinished(true)}
+        />
+      </SpinnerOverlay>
 
       {!data?.inspecting && (
-        <div className="mt-6 flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
+        <div className="flex min-h-10 w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
           <Button
             onClick={handleRedeem}
-            className="w-full sm:absolute sm:left-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2"
-            size="sm"
+            className="absolute left-1/2 -translate-x-1/2"
+            variant="flat"
+            size={"lg"}
             disabled={
               isRedeeming ||
               timeRemaining > 0 ||
@@ -200,7 +212,7 @@ const InspectRewardCard = () => {
           >
             <Trans id="case.contains.open">Open Case</Trans>
           </Button>
-          <div className="mt-2 flex w-full items-center justify-between sm:mt-0">
+          <div className="flex w-full items-center justify-between">
             <div className="z-10 flex items-center gap-4">
               {(data?.rank || data?.isDepositCase) && (
                 <div className="flex items-center gap-3 rounded bg-dark-3 px-4 py-2 text-sm font-medium text-light-3">
@@ -227,11 +239,8 @@ const InspectRewardCard = () => {
           </div>
         </div>
       )}
-      <div className="mt-4 flex w-full flex-col gap-3">
-        <span className="text-sm font-semibold text-light-3">
-          <Trans id="case.rewards.contains.items">Items in this case</Trans>
-        </span>
-        <div className="hide-scrollbar z-10 grid grid-cols-2 gap-3 overflow-auto sm:grid-cols-4 md:max-h-72 lg:grid-cols-5">
+      <div className={"flex w-full flex-col gap-3"}>
+        <div className="hide-scrollbar z-10 grid grid-cols-2 gap-3 overflow-auto rounded-lg bg-dark-4 p-3 sm:grid-cols-4 md:max-h-96 lg:grid-cols-5">
           {getItems()
             .sort(
               (a: CaseSkinInterface, b: CaseSkinInterface) => b.price - a.price,

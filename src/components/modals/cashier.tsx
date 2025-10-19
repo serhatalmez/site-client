@@ -26,7 +26,6 @@ import type {
   WalletMethodType,
 } from "@/features/wallet/types";
 import { useModal } from "@/hooks/useModal";
-import CloseIcon from "@/icons/close.svg";
 import DepositIcon from "@/icons/deposit.svg";
 import WithdrawIcon from "@/icons/withdraw.svg";
 import { cn } from "@/lib/utils";
@@ -290,14 +289,46 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="absolute flex !max-w-[1000px] bg-dark-2 p-0 md:top-16 lg:w-full"
+      className="top-16 !max-w-[1000px] bg-dark-2 p-0 lg:w-full"
+      fixed
       isOpen={cashierModal.isOpen}
       onClose={() => {
         if (document.activeElement?.role === "combobox") return;
         setCurrentMethodId("");
         cashierModal.closeModal();
       }}
-      showHeader={false}
+      title={<Trans id="cashier.tittle.1">Wallet</Trans>}
+      titleRight={
+        <Select value={region} onValueChange={setRegion}>
+          <SelectTrigger size="sm" className="basis-auto">
+            <SelectValue asChild>
+              <span className="text-sm font-semibold">
+                <span className="mr-2">{currentRegion?.emoji}</span>
+                {currentRegion?.name}
+              </span>
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent className="!w-[300px]">
+            <FixedSizeList
+              width={"100%"}
+              height={400}
+              itemCount={COUNTRIES.length}
+              itemSize={40}
+            >
+              {({ index, style }) => (
+                <SelectItem
+                  key={COUNTRIES[index].code}
+                  value={COUNTRIES[index].code}
+                  icon={<span>{COUNTRIES[index].emoji}</span>}
+                  style={{ ...style }}
+                >
+                  {COUNTRIES[index].name}
+                </SelectItem>
+              )}
+            </FixedSizeList>
+          </SelectContent>
+        </Select>
+      }
       ref={ref}
     >
       <div
@@ -306,49 +337,7 @@ const Cashier = () => {
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col gap-6 p-6 pt-0">
-          <div className="sticky top-0 z-[100] -mb-6 flex items-center justify-between bg-dark-2/90 py-6 backdrop-blur-sm">
-            <span className="text-lg font-semibold leading-none text-white">
-              <Trans id="cashier.tittle.1">Wallet</Trans>
-            </span>
-            <div className="flex items-center gap-3">
-              <Select value={region} onValueChange={setRegion}>
-                <SelectTrigger className="h-8 basis-auto">
-                  <SelectValue asChild>
-                    <span className="text-sm font-semibold">
-                      <span className="mr-2">{currentRegion?.emoji}</span>
-                      {currentRegion?.name}
-                    </span>
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent className="!w-[300px]">
-                  <FixedSizeList
-                    width={"100%"}
-                    height={400}
-                    itemCount={COUNTRIES.length}
-                    itemSize={40}
-                  >
-                    {({ index, style }) => (
-                      <SelectItem
-                        key={COUNTRIES[index].code}
-                        value={COUNTRIES[index].code}
-                        icon={<span>{COUNTRIES[index].emoji}</span>}
-                        style={{ ...style }}
-                      >
-                        {COUNTRIES[index].name}
-                      </SelectItem>
-                    )}
-                  </FixedSizeList>
-                </SelectContent>
-              </Select>
-              <div
-                className="cursor-pointer text-light-5 transition-colors hover:text-light-4"
-                onClick={cashierModal.closeModal}
-              >
-                <CloseIcon className="size-3" />
-              </div>
-            </div>
-          </div>
+        <div className="flex w-full flex-col gap-6 pt-0">
           <Tabs
             tabs={[
               {
@@ -360,6 +349,7 @@ const Cashier = () => {
                 icon: WithdrawIcon,
               },
             ]}
+            isInsideModal
             containerClassName="w-full bg-dark-2"
             tabsClassName="bg-dark-3 w-full !p-1"
             animatedBackgroundClassName={

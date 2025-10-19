@@ -16,6 +16,7 @@ interface TabsProps {
   tabs: TabItem[];
   defaultIndex?: number;
   currentIndex?: number;
+  isInsideModal?: boolean;
   animatedBackgroundClassName?: string;
   containerClassName?: string;
   tabNameClassName?: string;
@@ -59,6 +60,7 @@ const Tabs = ({
   renderContent,
   tabNameClassName,
   animatedBackgroundClassName,
+  isInsideModal = false,
   showContent = true,
   disabled = false,
   mode = "horizontal",
@@ -87,21 +89,30 @@ const Tabs = ({
       tabRefs.current.map((btn) => {
         if (!btn || !containerRef.current)
           return { left: 0, top: 0, width: 0, height: 0 };
-        const rect = btn.getBoundingClientRect();
-        const parentRect = containerRef.current.getBoundingClientRect();
-        return {
-          left: rect.left - parentRect.left,
-          top: rect.top - parentRect.top,
-          width: rect.width,
-          height: rect.height,
-        };
+
+        // Use offsetLeft/offsetTop instead of getBoundingClientRect for better transform handling
+        const left = btn.offsetLeft;
+        const top = btn.offsetTop;
+        const width = btn.offsetWidth;
+        const height = btn.offsetHeight;
+
+        return { left, top, width, height };
       }),
     );
   };
 
   // Calculate tab positions for animated background on mount, tab change, and window resize
   useEffect(() => {
-    recalculateTabRects();
+    if (isInsideModal) {
+      const timeouts = [50, 150, 300, 500];
+      timeouts.forEach((delay) => {
+        setTimeout(() => {
+          requestAnimationFrame(recalculateTabRects);
+        }, delay);
+      });
+    } else {
+      recalculateTabRects();
+    }
 
     window.addEventListener("resize", recalculateTabRects);
 
@@ -134,21 +145,21 @@ const Tabs = ({
         style={{ position: "relative" }}
       >
         {/* Animated background */}
-        {tabRects[selectedIndex] && (
-          <div
-            className={cn(
-              "absolute z-0 rounded-md bg-dark-1 transition-all duration-150",
-              animatedBackgroundClassName,
-            )}
-            style={{
-              transitionTimingFunction: "cubic-bezier(0.77, 0, 0.175, 1)",
-              left: tabRects[selectedIndex].left,
-              top: tabRects[selectedIndex].top,
-              width: tabRects[selectedIndex].width,
-              height: tabRects[selectedIndex].height,
-            }}
-          />
-        )}
+
+        <div
+          className={cn(
+            "absolute z-0 rounded-md bg-dark-1 transition-all duration-150 origin-top-right",
+            animatedBackgroundClassName,
+          )}
+          style={{
+            transitionTimingFunction: "cubic-bezier(0.77, 0, 0.175, 1)",
+            left: tabRects[selectedIndex]?.left ?? 0,
+            top: tabRects[selectedIndex]?.top ?? 0,
+            width: tabRects[selectedIndex]?.width ?? 0,
+            height: tabRects[selectedIndex]?.height ?? 0,
+          }}
+        />
+
         {tabs.map((tab, index) => (
           <div
             key={"tab.name" + index}

@@ -8,7 +8,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import Drops from "@/app/battles/[id]/components/item-cards/drops";
-import { CaseSpinner } from "@/components/case-spinner";
+// import { CaseSpinner } from "@/components/spinner-overlay";
 import { socket } from "@/config/socket";
 import { ERoomType } from "@/constants/rooms";
 import { SOUND_KEYS } from "@/constants/sounds";
@@ -29,11 +29,6 @@ import type {
 import { soundManager } from "@/features/sound/sound-manager";
 import { useSocket } from "@/hooks/useSocket";
 import ChevronUp from "@/icons/arrow_up.svg";
-import BattleDivider from "@/icons/battle_divider.svg";
-import BattleDividerHorizontal from "@/icons/battle_divider_horizontal.svg";
-import BattleDividerMobile from "@/icons/battle_divider_mobile.svg";
-import Versus from "@/icons/versus.svg";
-import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
 import { getPriceColorKey } from "@/utils/price-to-color";
@@ -41,12 +36,6 @@ import { getPriceColorKey } from "@/utils/price-to-color";
 import getRoundTiming from "../../utils/get-round-timing";
 import { BattleHeader } from "./battle-header";
 import PlayerStats from "./player-stats/player-stats";
-import BattleFinished from "./screens/battle-finished";
-import OverlayContainer from "./screens/container";
-import Countdown from "./screens/countdown";
-import { GameTie } from "./screens/og-post-game";
-import PreparingState from "./screens/preparing-state";
-import Spinner from "./spinner";
 
 const DROP_COLUMNS = {
   [EBattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
@@ -609,7 +598,7 @@ export default function BattleClient() {
       </div>
 
       {/* main game */}
-      <CaseSpinner
+      {/* <CaseSpinner
         variant={variant}
         twoRows={isTwoRows}
         showSeparate={
@@ -742,7 +731,7 @@ export default function BattleClient() {
             )}
           </div>
         ))}
-      </CaseSpinner>
+      </CaseSpinner> */}
 
       {/* player stats */}
       {battle.userMode !== EBattlePlayerMode.THREE_V_THREE ? (

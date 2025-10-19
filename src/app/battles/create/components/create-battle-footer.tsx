@@ -2,9 +2,7 @@
 
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -17,7 +15,6 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
-import { settings } from "@/utils/settings";
 
 export function CreateBattleFooter() {
   const router = useRouter();
@@ -57,31 +54,6 @@ export function CreateBattleFooter() {
     (acc, curr) => acc + (curr.amount ? curr.amount : 0),
     0,
   );
-
-  const totalMaxPayout = useMemo(() => {
-    const versusModeToMultiplier = {
-      [EBattlePlayerMode.ONE_V_ONE]: 2,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
-      [EBattlePlayerMode.TWO_V_TWO]: 4,
-      [EBattlePlayerMode.THREE_V_THREE]: 6,
-    };
-
-    return selectedCases.reduce((total, currentCase) => {
-      const maxSkinPrice =
-        currentCase.skins?.reduce((max, skin) => {
-          return Math.max(max, Number(skin?.price) || 0);
-        }, 0) || 0;
-
-      const validAmount = Math.max(0, Number(currentCase.amount) || 0);
-
-      const versusMultiplier = selectedVersus
-        ? versusModeToMultiplier[selectedVersus] || 1
-        : 1;
-
-      return total + maxSkinPrice * validAmount * versusMultiplier;
-    }, 0);
-  }, [selectedCases, selectedVersus]);
 
   const totalCost = selectedCases.reduce(
     (acc, curr) =>
@@ -202,15 +174,6 @@ export function CreateBattleFooter() {
             loading={loading}
           >
             <Trans id="battle.footer.create">Create Battle</Trans>
-            {settings.eventMode === "xmas" && (
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
-                alt="snow"
-                width={36}
-                height={32}
-                className="pointer-events-none absolute -bottom-3 -right-1 z-50"
-              />
-            )}
           </Button>
         </div>
       </div>

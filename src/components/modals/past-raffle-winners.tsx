@@ -31,7 +31,7 @@ const PastRaffleWinnersModal = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title={"Previous Winners"}
-      titleIcon={<User className="size-[18px] !text-light-3" />}
+      titleIcon={User}
       className="border-light-5 bg-dark-1"
     >
       <div className="flex w-full flex-col gap-4">

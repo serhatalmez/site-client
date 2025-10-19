@@ -1,12 +1,10 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import ChevronLeft from "@/icons/chevron_left.svg";
-import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
   return (
@@ -23,16 +21,6 @@ export function CreateBattleHeader() {
             <Trans id="battle.create">Create Battle</Trans>
           </span>
         </div>
-
-        {settings.eventMode === "xmas" && (
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/xmas/under_battle_back.webp"
-            alt="snow"
-            width={70}
-            height={50}
-            className="pointer-events-none absolute -bottom-6 left-1/2 z-50 -translate-x-1/2"
-          />
-        )}
       </div>
     </div>
   );

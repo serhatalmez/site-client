@@ -19,7 +19,6 @@ import { EModalType } from "@/features/modal/types";
 import { redeemPromoCode } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import Check from "@/icons/check.svg";
-import GiftFilled from "@/icons/gift_filled.svg";
 
 import { Tabs } from "../tabs";
 
@@ -82,25 +81,25 @@ const RedeemCodeModal = () => {
       isOpen={redeemModal.isOpen}
       onClose={redeemModal.closeModal}
       title={t`Redeem Code`}
-      titleIcon={<GiftFilled className="size-6 !text-light-2" />}
-      className="max-w-96 !overflow-hidden border-light-5 bg-dark-1 pb-0"
+      className="max-w-96 !overflow-hidden bg-dark-1 pb-0"
     >
       <Tabs
         tabs={[
           {
             name: "Affiliate Code",
             content: (
-              <div className="flex w-full flex-col gap-6 overflow-hidden">
+              <div className="flex w-full flex-col gap-6 ">
                 <div className="flex flex-col">
-                  <p className="text-sm text-light-3">
+                  <p className="text-sm font-medium text-light-3">
                     {affiliateData?.data?.code ? (
                       <>
                         <Trans id="redeem_code.current_code">
                           You are currently using code{" "}
                         </Trans>
+
                         <span className="font-bold">{displayCode}</span>
                         {isInCooldown ? (
-                          <span className="mt-1 block">
+                          <span className="mt-6 block">
                             <Trans id="redeem_code.change_date">
                               You can change your affiliate code again on{" "}
                             </Trans>
@@ -112,7 +111,7 @@ const RedeemCodeModal = () => {
                             </Trans>
                           </span>
                         ) : (
-                          <span className="mt-1 block">
+                          <span className="mt-3 block">
                             <Trans id="redeem_code.change_affiliate_code">
                               Click the button below to change your affiliate
                               code.
@@ -126,7 +125,7 @@ const RedeemCodeModal = () => {
                           You were referred to by{" "}
                         </Trans>
                         <span className="font-bold">{displayCode}</span>.
-                        <span className="mt-1 block">
+                        <span className="mt-3 block">
                           <Trans id="redeem_code.claim_rewards">
                             Click the button below to claim the rewards.
                           </Trans>
@@ -136,13 +135,13 @@ const RedeemCodeModal = () => {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
                   <div className="flex w-full items-center">
-                    <span className="text-sm text-light-3">
+                    <span className="text-sm font-medium text-light-1">
                       <Trans id="redeem_code.code">Code</Trans>
                     </span>
                   </div>
-                  <div className="flex w-full items-center gap-2">
+                  <div className="relative flex w-full items-center gap-2">
                     <Input
                       type="text"
                       onChange={(e) => setCode(e.target.value)}
@@ -187,9 +186,9 @@ const RedeemCodeModal = () => {
           {
             name: "Promocode",
             content: (
-              <div className="flex w-full flex-col gap-6 overflow-hidden">
+              <div className="flex w-full flex-col gap-6 ">
                 <div className="flex flex-col">
-                  <p className="text-sm text-light-3">
+                  <p className="text-sm font-medium text-light-3">
                     <Trans id="redeem_code.promocode_description">
                       Enter a promotional code to redeem rewards. <br /> Do not
                       share your promo code with others.
@@ -197,9 +196,9 @@ const RedeemCodeModal = () => {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
                   <div className="flex w-full items-center">
-                    <span className="text-sm text-light-3">
+                    <span className="text-sm text-light-1 font-medium">
                       <Trans id="redeem_code.promocode">Promocode</Trans>
                     </span>
                   </div>
@@ -247,14 +246,14 @@ const RedeemCodeModal = () => {
         defaultIndex={0}
         buttonClassName="w-full"
       />
-      <div className="absolute inset-x-0 -bottom-8 z-0 h-[50px] rounded-3xl bg-yellow-1 blur-[42px]" />
+      <div className="absolute inset-x-0 -bottom-8 z-0 h-[50px] rounded-3xl bg-yellow-2 blur-[42px]" />
       <div className="flex justify-center">
         <Image
           src={"assets/rewards/rewards-artwork.webp"}
           alt={""}
           width={400}
           height={280}
-          className="-mt-14 translate-y-[60px] -rotate-6 scale-110"
+          className="-mt-20 translate-y-[96px] -rotate-6 scale-110"
         />
       </div>
     </Modal>

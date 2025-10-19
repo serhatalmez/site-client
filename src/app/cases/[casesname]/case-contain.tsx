@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 
-import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
+import ItemCard from "@/components/item-card";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
@@ -15,7 +15,7 @@ const CaseContain = ({ caseData }: CaseContainProps) => {
         {" "}
         <Trans id="case.contains.items">Items in this case</Trans>
       </p>
-      <div className="grid grid-cols-item-cards-horizontal gap-2">
+      <div className="grid grid-cols-item-cards-horizontal gap-4">
         {caseData?.skins
           .slice()
           .sort((a, b) => b.price - a.price)

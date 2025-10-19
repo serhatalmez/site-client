@@ -1,10 +1,13 @@
+import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import { cn } from "@/lib/utils";
+import type { PRICE_COLORS } from "@/utils/price-to-color";
 
 interface ItemNameProps {
   className?: string;
   name: string;
   breakLine?: boolean;
   spinItem?: boolean;
+  color?: string;
   displayWearContainer?: boolean;
 }
 
@@ -73,6 +76,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
   name,
   breakLine,
   className,
+  color,
   spinItem,
   displayWearContainer = true,
 }) => {
@@ -80,35 +84,46 @@ export const ItemName: React.FC<ItemNameProps> = ({
 
   const components = extractComponents(name);
 
+  const colorSet = GRADE_TO_COLORS[color as keyof typeof PRICE_COLORS];
+
   return (
     <div
       className={cn(
-        "flex items-center size-auto gap-2 relative",
+        "flex items-center size-auto gap-0.5 relative",
         breakLine ? "flex-col" : "flex-row items-center",
         spinItem && "flex-col justify-center",
         className,
       )}
     >
       {displayWearContainer && (
-        <div className="flex w-full flex-row justify-center gap-1 truncate text-xs font-medium text-white">
+        <div
+          className={cn(
+            "flex w-full flex-row justify-center gap-1 truncate font-medium text-white !leading-tight",
+            spinItem ? "max-md:text-xs text-sm" : "text-xs",
+          )}
+        >
           {components.isStatTrak && (
-            <div className="font-xs font-medium text-[#CF6A32]">ST</div>
+            <div className="font-medium text-[#CF6A32] truncate">ST</div>
           )}
 
           {components.isSouvenir && (
-            <div className="font-xs font-medium text-gold-light-1">SV</div>
+            <div className="font-medium text-yellow-3 truncate">SV</div>
           )}
 
-          <div className={"font-xs truncate font-medium text-foreground"}>
+          <div className={"truncate font-medium text-foreground"}>
             {components.weaponName}
           </div>
         </div>
       )}
 
       <span
-        className={
-          "w-full truncate px-2 text-center text-xs font-bold text-white"
-        }
+        className={cn(
+          "w-full truncate text-ellipsis px-2 text-center font-semibold text-white !leading-tight",
+          spinItem ? "max-md:text-sm text-base" : "text-sm",
+        )}
+        style={{
+          color: colorSet?.main || "white",
+        }}
       >
         {components.skinName}
       </span>

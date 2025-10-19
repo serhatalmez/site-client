@@ -24,8 +24,6 @@ import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
 import { ItemName } from "../../components/item-name";
-import { generateGoldenItems, generateItems } from "../../lib/spinner";
-import SpinItem from "./spin-item";
 import { playGoldSpinner } from "./util/play-gold-anim";
 
 // Constants moved to top level
@@ -121,12 +119,12 @@ export default function Spinner({
 
     const isGoldenSpinEnabled = isGoldenSpin;
 
-    return generateItems({
-      seed,
-      winningItem,
-      currentCase,
-      isGoldenSpinEnabled,
-    });
+    // return generateItems({
+    //   seed,
+    //   winningItem,
+    //   currentCase,
+    //   isGoldenSpinEnabled,
+    // });
   }
 
   function generatedGoldenItems({
@@ -154,7 +152,7 @@ export default function Spinner({
       seat || 0,
     );
 
-    return generateGoldenItems({ seed, winningItem, currentCase });
+    // return generateGoldenItems({ seed, winningItem, currentCase });
   }
 
   useEffect(() => {
@@ -206,7 +204,7 @@ export default function Spinner({
 
             spinTimeRef.current -= 950;
 
-            setGeneratedItems(items);
+            // setGeneratedItems(items);
             setIsGoldenSpinRound(false);
           }, serverInfo.caseTimings.GOLDEN_ANIMATION + 500); // <== add 450ms here
 
@@ -248,7 +246,7 @@ export default function Spinner({
       ? serverInfo.caseTimings.FAST_SPIN
       : serverInfo.caseTimings.NORMAL_SPIN;
 
-    setGeneratedItems(items);
+    // setGeneratedItems(items);
   }, [currentRound]);
 
   const ITEM_HEIGHT = isMobile ? 56 : 150;
@@ -484,13 +482,13 @@ export default function Spinner({
                 "h-[56px] md:h-[150px] relative opacity-100 scale-[0.87] w-full",
               )}
             >
-              <SpinItem
+              {/* <SpinItem
                 index={index}
                 item={item}
                 currentCase={currentCase}
                 seat={seat || 0}
                 currentRound={currentRound}
-              />
+              /> */}
             </div>
           ))}
         </div>

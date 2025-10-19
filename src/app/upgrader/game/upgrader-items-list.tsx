@@ -39,7 +39,7 @@ import { msg } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 
-import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
+import ItemCard from "@/components/item-card";
 import type { UpgraderSkinInterface } from "@/features/upgrader/types";
 import SearchIcon from "@/icons/search.svg";
 import { getPriceColorKey } from "@/utils/price-to-color";

@@ -79,12 +79,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   isThereMessage && "float-left",
                 )}
               >
-                {message.type !== EMessageType.USER && (
-                  <span className="text-4xl text-red-500">
-                    <i className="fas fa-exclamation-circle" />
-                  </span>
-                )}
-
                 {message.type === EMessageType.USER && (
                   <DisplayUser
                     user={message.user}

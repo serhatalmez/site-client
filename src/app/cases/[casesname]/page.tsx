@@ -1,15 +1,16 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
+
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import Spinner from "@/app/cases/[casesname]/components/case-spinner";
-import { CaseSpinner } from "@/components/case-spinner";
+import { SpinnerOverlay } from "@/components/spinner-overlay";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
+import GameSpinner from "@/components/unified-game-spinner";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import {
@@ -33,13 +34,15 @@ import CaseHeader from "./case-header";
 const CasePage = () => {
   const [caseAmount, setCaseAmount] = useState(1);
   const [drops, setDrops] = useState<CaseSkinInterface[]>([]);
+  const [roundId, setRoundId] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const [goldToggle, setGoldToggle] = useState(false);
   const [fastToggle, setFastToggle] = useState(false);
   const params = useParams();
-  const caseName = decodeURIComponent(params.casesname as string).replace(
-    /-/g,
-    " ",
+
+  const caseName = useMemo(
+    () => decodeURIComponent(params.casesname as string).replace(/-/g, " "),
+    [params.casesname],
   );
 
   const { houseEdge } = useAppStore(
@@ -53,7 +56,7 @@ const CasePage = () => {
     queryFn: getCases,
   });
 
-  const { mutate: openCase, isPending } = useMutation({
+  const { mutate: openCase, isPending: openCaseIsPending } = useMutation({
     mutationFn: openSoloCaseDomain,
     onSuccess: (res) => {
       if (!res?.data || !caseData) return;
@@ -64,6 +67,8 @@ const CasePage = () => {
         GameType.CASES,
         caseAmount * caseData.price,
       );
+
+      setRoundId(res.data.transactionId || 0);
 
       const newDrops = res.data.drops.map((result) => {
         const wonItem = result.items[0];
@@ -82,133 +87,109 @@ const CasePage = () => {
       });
 
       setIsSpinning(true);
-      setTimeout(
-        () => {
-          setDrops(newDrops);
-
-          if (window.triggerSpinnerAnimations) {
-            newDrops.forEach((_, index) => {
-              if (window.triggerSpinnerAnimations[index]) {
-                window.triggerSpinnerAnimations[index]();
-              }
-            });
-          }
-        },
-        drops.length > 0 ? 600 : 50,
-      );
-      setDrops([]);
-      setTimeout(
-        () => {
-          setIsSpinning(false);
-        },
-        fastToggle ? 6000 : 10000,
-      );
+      setDrops(newDrops);
     },
   });
 
-  const caseData = casesData?.data?.find(
-    (c) => c.name.toLowerCase() === caseName.toLowerCase(),
-  );
+  const { mutate: openDemoCase, isPending: openDemoCaseIsPending } =
+    useMutation({
+      mutationFn: openDemoCaseDomain,
+      onSuccess: (res) => {
+        if (!res?.data || !caseData) return;
 
-  const handleOpenDemoCase = async () => {
-    if (!caseData?.id) return;
+        setRoundId(res.data.transactionId || 0);
 
-    const res = await openDemoCaseDomain(caseData.id, caseAmount);
-    if (!res?.data) return;
+        const newDrops = res.data.drops.map((result) => {
+          const wonItem = result.items[0];
+          const matchedSkin = caseData.skins.find(
+            (skin) => skin.id === wonItem.id,
+          );
 
-    const newDrops = (
-      res.data as unknown as { items: CaseSkinInterface[] }[]
-    ).map((result) => {
-      const wonItem = result.items[0];
-      const matchedSkin = caseData.skins.find((skin) => skin.id === wonItem.id);
+          const finalItem: CaseSkinInterface = {
+            ...(matchedSkin || {}),
+            ...wonItem,
+            odds: matchedSkin?.odds || 0,
+            color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
+          };
 
-      const finalItem: CaseSkinInterface = {
-        ...(matchedSkin || {}),
-        id: wonItem.id,
-        name: wonItem.name,
-        price: wonItem.price,
-        imageUrl: wonItem.imageUrl,
-        ticketStart: wonItem.ticketStart,
-        ticketEnd: wonItem.ticketEnd,
-        odds: matchedSkin?.odds || 0,
-        color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
-      };
+          return finalItem;
+        });
 
-      return finalItem;
+        setIsSpinning(true);
+        setDrops(newDrops);
+      },
     });
 
-    setIsSpinning(true);
-    setDrops(newDrops);
+  const isPending = openCaseIsPending || openDemoCaseIsPending;
 
-    setTimeout(() => {
-      if (window.triggerSpinnerAnimations) {
-        newDrops.forEach((_, index) => {
-          if (window.triggerSpinnerAnimations[index]) {
-            window.triggerSpinnerAnimations[index]();
-          }
-        });
-      }
-    }, 200);
-
-    setTimeout(
-      () => {
-        setIsSpinning(false);
-      },
-      fastToggle ? 6000 : 10000,
+  const caseData = useMemo(() => {
+    return casesData?.data?.find(
+      (c) => c.name.toLowerCase() === caseName.toLowerCase(),
     );
-  };
-
-  const { serverInfo } = useAppStore(
-    useShallow((serverInfo) => ({ serverInfo: serverInfo.serverInfo })),
-  );
+  }, [casesData, caseName]);
 
   const useHorizontalLayout = caseAmount === 1;
 
   const maxSpinnerCount = 4;
 
-  if (!caseData || !serverInfo) return null;
+  const handleSpinnerFinish = useCallback(() => {
+    setIsSpinning(false);
+    setDrops([]);
+  }, []);
+
+  const tabs = useMemo(() => {
+    return Array.from({ length: maxSpinnerCount }, (_, i) => ({
+      name: `${i + 1}`,
+      content: null,
+    }));
+  }, [maxSpinnerCount]);
+
+  const onTabChange = useCallback(
+    (index: number) => {
+      setCaseAmount(index + 1);
+      setDrops([]);
+    },
+    [setCaseAmount, setDrops],
+  );
+
+  if (!caseData) return null;
+
   return (
     <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
       <CaseHeader caseData={caseData} />
       <div className="flex size-full flex-col items-stretch gap-4">
-        <CaseSpinner isSpinning>
+        <SpinnerOverlay vertical={!useHorizontalLayout}>
           <div
             key={`spinners-container-${caseAmount}`}
             className="pointer-events-none relative z-20 flex size-full items-center justify-center"
           >
             {Array.from({ length: caseAmount }).map((_, index) => (
-              <Spinner
+              <GameSpinner
                 key={`spinner-${caseAmount}-${index}`}
-                drops={drops}
-                seat={1}
-                currentCase={caseData}
-                serverInfo={serverInfo}
-                publicSeed={""}
+                gameMode="case"
+                drop={drops[index]}
+                round={roundId}
+                seat={index}
+                crate={caseData}
                 orientation={useHorizontalLayout ? "horizontal" : "vertical"}
-                spinnerIndex={index}
-                goldToggle={goldToggle}
-                fastSpin={fastToggle}
+                isGoldenSpin={goldToggle}
+                isFastSpin={fastToggle}
+                onFinish={handleSpinnerFinish}
               />
             ))}
           </div>
-        </CaseSpinner>
+        </SpinnerOverlay>
         <div className="relative flex items-center justify-between gap-3 max-md:flex-col">
           <div className="flex items-center gap-2 max-md:w-full">
             <Tabs
-              tabs={Array.from({ length: maxSpinnerCount }, (_, i) => ({
-                name: `${i + 1}`,
-                content: null,
-              }))}
+              tabs={tabs}
               buttonClassName="!px-4"
-              tabsClassName="bg-dark-3 w-full"
+              tabsClassName="w-full"
               containerClassName="md:w-auto max-md:w-full"
               disabled={isSpinning || isPending}
               currentIndex={caseAmount - 1}
               showContent={false}
-              onTabChange={(index) => {
-                setCaseAmount(index + 1);
-                setDrops([]);
-              }}
+              onTabChange={onTabChange}
             />
             <Button
               variant={fastToggle ? "toggleEnabled" : "toggleDisabled"}
@@ -224,7 +205,7 @@ const CasePage = () => {
               onClick={() => setGoldToggle(!goldToggle)}
               disabled={isSpinning || isPending}
             >
-              <DiceNoBorder />
+              <DiceNoBorder className="!size-5" />
             </Button>
           </div>
 
@@ -259,7 +240,15 @@ const CasePage = () => {
           <Button
             variant={"ghost"}
             className="max-md:w-full"
-            onClick={handleOpenDemoCase}
+            onClick={() => {
+              if (!caseData.id) return;
+
+              openDemoCase({
+                caseId: caseData.id,
+                amount: caseAmount,
+              });
+            }}
+            loading={openDemoCaseIsPending}
             disabled={isSpinning}
             requiresAuth
           >

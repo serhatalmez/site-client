@@ -1,8 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
-import React from "react";
+import React, { useMemo } from "react";
 
-import DetailOverlay from "@/app/battles/components/detail-overlay";
 import { ItemName } from "@/app/battles/components/item-name";
 import { Imgproxy } from "@/components/imgproxy";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
@@ -19,130 +17,107 @@ interface ItemCardProps {
 }
 
 const ItemCard = ({ item, upgrader, onClick }: ItemCardProps) => {
-  const itemData = item;
-  const colorSet =
-    GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
-    GRADE_TO_COLORS.unknown;
+  const { colorSet, formattedOdds, formattedPrice } = useMemo(() => {
+    if (!item) {
+      return {
+        colorSet: GRADE_TO_COLORS.unknown,
+        backgroundImage: "",
+        formattedOdds: "",
+        formattedPrice: "",
+      };
+    }
 
-  const color = itemData?.color?.toLowerCase() || "gray";
+    const colorSet =
+      GRADE_TO_COLORS[item.color as keyof typeof PRICE_COLORS] ||
+      GRADE_TO_COLORS.unknown;
 
-  const backgroundImage = `url(/assets/battles/glows/${color}.webp)`;
+    return {
+      colorSet,
+      formattedOdds: formatOdds(item.odds),
+      formattedPrice: commafy(item.price),
+    };
+  }, [item]);
 
-  const backgroundColor =
-    colorSet?.background || GRADE_TO_COLORS.unknown.background;
+  if (!item) {
+    return (
+      <div className="group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-2 py-3 transition-all hover:brightness-110">
+        <DiceNoBorder className="size-11 text-dark-2 md:size-20" />
+      </div>
+    );
+  }
 
   return (
     <div
-      className={
-        "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110"
-      }
-      style={
-        itemData
-          ? {
-              background: backgroundColor,
-              border: "none",
-              borderColor: "transparent",
-            }
-          : {
-              background: backgroundColor,
-              border: `1px solid #272D3C`,
-            }
-      }
+      className="group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-2 py-3 transition-all hover:brightness-110"
+      style={{ "--main-color": colorSet.main } as React.CSSProperties}
       onClick={onClick}
     >
-      {!itemData ? (
-        <DiceNoBorder className="size-11 text-dark-2 md:size-20" />
-      ) : (
-        <>
-          {/* glow */}
-          <div
-            className="mb-[60px] size-full -scale-100 rounded-full opacity-75 mix-blend-plus-lighter blur-lg md:size-[135px]"
-            style={{
-              position: "absolute",
-              backgroundImage,
-              backgroundPosition: "50% 50%",
-              backgroundSize: "cover",
-            }}
-          />
-          <div
-            className="mb-[60px] size-full -scale-100 rounded-full opacity-75 mix-blend-plus-lighter blur-sm md:size-[64px]"
-            style={{
-              position: "absolute",
-              backgroundImage,
-              backgroundPosition: "50% 50%",
-              backgroundSize: "cover",
-            }}
-          />
+      {/* Glow effects */}
 
-          {!upgrader && (
-            <DetailOverlay
-              itemData={itemData}
-              className="group-hover:opacity-100"
-            />
-          )}
-          <div
-            className={
-              "flex w-full cursor-pointer items-center justify-center md:py-3"
-            }
-          >
-            {!upgrader && (
-              <div
-                className="absolute right-2 top-2 w-auto rounded-full px-2 py-1 text-[10px] font-semibold"
-                style={{
-                  background: colorSet.oddContainerBackground,
-                  color: colorSet.oddContainerText,
-                }}
-              >
-                {formatOdds(itemData.odds)}
-              </div>
-            )}
-
-            <div className="relative z-[100] aspect-[106/97] h-[90px] w-3/4 max-w-[107px]">
-              <Imgproxy
-                id={`item-card-${itemData.id}`}
-                src={itemData.imageUrl}
-                alt="item"
-                className="absolute inset-0 size-full object-contain saturate-[150%]"
-              />
-            </div>
-          </div>
-
-          <div className="relative flex w-full flex-col items-center justify-center gap-1">
-            <div className="absolute -top-1/2 z-[100] flex w-full items-center justify-center gap-1.5">
-              {itemData.additionalData?.stickers?.map((sticker, index) => (
-                <Imgproxy
-                  src={sticker.imageUrl}
-                  alt={sticker.name}
-                  key={index}
-                  className="size-6"
-                  crop={{
-                    width: 100,
-                    height: 100,
-                  }}
-                />
-              ))}
-            </div>
-            <ItemName
-              breakLine
-              name={itemData.name}
-              className="mb-1 w-full text-center"
-            />
-
-            <div className="flex flex-row items-center gap-1.5">
-              <Image
-                src="/icons/coin.svg"
-                alt=""
-                className="size-3.5"
-                width={16}
-                height={16}
-              />
-              <span className="text-xs font-bold text-yellow-2">
-                {commafy(itemData.price)}
+      <div className="flex w-full cursor-pointer items-center justify-center md:py-3">
+        {!upgrader && (
+          <div className="absolute left-0 top-0 flex w-full justify-end p-3">
+            <div className="relative *:transition-opacity *:duration-200">
+              <span className="absolute right-0 text-nowrap text-xs font-semibold text-light-3 opacity-0 group-hover:opacity-100  group-hover:delay-100">
+                {item.ticketStart} - {item.ticketEnd}
+              </span>
+              <span className="absolute right-0 text-xs font-semibold text-light-3 group-hover:opacity-0">
+                {formattedOdds}
               </span>
             </div>
           </div>
-        </>
-      )}
+        )}
+
+        <div className="relative z-[100] aspect-[106/97] h-[90px] w-full max-w-[120px]">
+          <Imgproxy
+            id={`item-card-${item.id}`}
+            src={item.imageUrl}
+            alt="item"
+            className="absolute inset-0 size-full object-contain saturate-[150%]"
+          />
+        </div>
+      </div>
+
+      <div className="relative flex w-full flex-col items-center justify-center gap-1">
+        {/* Stickers */}
+        {item.additionalData?.stickers && (
+          <div className="absolute -top-1/2 z-[100] flex w-full items-center justify-center gap-1.5">
+            {item.additionalData.stickers.map(
+              (sticker: { imageUrl: string; name: string }, index: number) => (
+                <Imgproxy
+                  key={index}
+                  src={sticker.imageUrl}
+                  alt={sticker.name}
+                  className="size-6"
+                  crop={{ width: 100, height: 100 }}
+                />
+              ),
+            )}
+          </div>
+        )}
+
+        <ItemName
+          breakLine
+          name={item.name}
+          color={item.color}
+          className="mb-1 w-full text-center"
+        />
+
+        <div className="flex flex-row items-center gap-2 text-white">
+          <Image
+            src="/icons/coin.svg"
+            alt=""
+            className="size-4"
+            width={16}
+            height={16}
+          />
+          <span className="text-sm font-bold">{formattedPrice}</span>
+        </div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 h-1/2 w-full bg-gradient-to-t from-[var(--main-color)] to-transparent opacity-20 blur-md" />
+
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-[var(--main-color)]" />
     </div>
   );
 };

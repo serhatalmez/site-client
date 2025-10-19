@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react";
 
-import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
+import ItemCard from "@/components/item-card";
 import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";

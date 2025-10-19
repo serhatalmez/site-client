@@ -1,34 +1,35 @@
 "use client";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import { domAnimation, LazyMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { usePathname } from "next/navigation";
+import { type ReactNode, useEffect, useRef } from "react";
+
+import { cn } from "@/lib/utils";
+
+import DebugLogViewer from "./debug-log-viewer";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
+
   const containerRef = useRef<HTMLDivElement>(null);
-  const [fadeClass, setFadeClass] = useState("opacity-0 translate-y-5");
+
   const isMatchBetting =
     pathname.startsWith("/match-betting") || pathname.startsWith("/betby-h");
+
   const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
-  const effectiveFadeClass = isMatchBetting ? "" : fadeClass;
+
   const overflowClass = isMatchBetting ? "" : "overflow-x-hidden";
 
   useEffect(() => {
-    setFadeClass("opacity-0 translate-y-5");
-    const timeout = setTimeout(() => {
-      setFadeClass("opacity-100 translate-y-0 transition-all duration-300");
-    }, 10);
-
     if (containerRef.current) {
       containerRef.current.scrollTo({
         top: 0,
         behavior: "smooth",
       });
     }
-
-    return () => clearTimeout(timeout);
   }, [pathname]);
 
   return (
@@ -43,11 +44,21 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         <Header />
       </div>
       <div className="w-full">
-        <div
-          className={`hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center ${paddingYClass} ${effectiveFadeClass}`}
-        >
-          {children}
-        </div>
+        <LazyMotion features={domAnimation}>
+          <m.div
+            key={pathname} // Add key to trigger animation on route change
+            animate={{ opacity: 1, translateY: 0 }}
+            initial={{ opacity: 0, translateY: 30 }}
+            transition={{ duration: 0.5 }}
+            className={cn(
+              "hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center",
+              paddingYClass,
+            )}
+          >
+            {children}
+            <DebugLogViewer />
+          </m.div>
+        </LazyMotion>
       </div>
       <Footer />
     </div>
