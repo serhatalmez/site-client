@@ -643,7 +643,7 @@ const GameSpinner = React.memo(function GameSpinner({
           {/* Only show item details if not showing gold dummy */}
           {!(isCurrentItemGolden && !isGoldenSpinActiveRef.current) && (
             <>
-              <div className="relative z-[999] flex w-full">
+              <div className="relative z-[999] flex w-auto overflow-hidden truncate">
                 <ItemName
                   spinItem
                   name={winningItem.name}
