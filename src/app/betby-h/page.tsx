@@ -56,7 +56,7 @@ export default function MatchBettingCatchAll() {
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
       betSlipOffsetBottom,
-      betslipZIndex: 10,
+      betslipZIndex: 99999,
       stickyTop: 60,
       onLogin: () => {
         loginModal.openModal();
@@ -143,7 +143,7 @@ export default function MatchBettingCatchAll() {
   }, [chatOpen]);
 
   return (
-    <div className={`w-full ${isMobile ? "" : "main-padding"}`}>
+    <div className={`z-20 w-full ${isMobile ? "" : "main-padding"}`}>
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>
