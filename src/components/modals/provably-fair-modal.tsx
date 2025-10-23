@@ -18,6 +18,7 @@ function ProvablyFairModal() {
   const formatDate = (date: string) => {
     return new Date(date).toLocaleString();
   };
+
   const { data: seedPair, refetch } = useQuery({
     queryKey: [],
     queryFn: getClientSeedPair,

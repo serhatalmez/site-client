@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { MinesGameStates } from "@/features/mines/constants";
 import type { RoundStateInterface } from "@/features/mines/types";
 import { soundManager } from "@/features/sound/sound-manager";

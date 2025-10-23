@@ -10,7 +10,7 @@ import React, {
 import { useShallow } from "zustand/react/shallow";
 
 import AnimatedNumber from "@/components/animated-number";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";

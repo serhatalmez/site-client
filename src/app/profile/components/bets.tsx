@@ -9,7 +9,7 @@ import React from "react";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
-import { games } from "@/constants/games";
+import { Games } from "@/features/app/constants/games";
 import { getCase } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
 import {
@@ -212,7 +212,7 @@ const Bets: React.FC = () => {
       name: <Trans id="games.all" message="All" />,
       onClick: () => handleTypeChange(""),
     },
-    ...Object.values(games).map((game) => ({
+    ...Object.values(Games).map((game) => ({
       name: typeof game.name === "string" ? game.name : i18n._(game.name),
       value: game.labelDefault,
       icon: game.icon,

@@ -1,4 +1,4 @@
-import { levelData } from "@/constants/level";
+import { levelData } from "@/features/app/constants/level";
 
 const XpToLevel = (xp: number): number => {
   // Sort levels by XP in ascending order

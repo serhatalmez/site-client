@@ -1,3 +1,4 @@
+import { Imgproxy } from "@/components/imgproxy";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -30,12 +31,11 @@ const GameCard: React.FC<GameCardProps> = ({
       }`}
       onClick={handleClick}
     >
-      <Image
+      <Imgproxy
         src={imagePath}
         alt="Game mode"
         fill
         className={`rounded-lg object-cover ${isComingSoon ? "blur-sm" : ""}`}
-        priority
       />
       {isComingSoon && (
         <div className="absolute inset-0 flex items-center justify-center rounded-lg ">

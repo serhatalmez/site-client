@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import type { RoundStateInterface } from "@/features/mines/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import CoinIcon from "@/icons/coin.svg";

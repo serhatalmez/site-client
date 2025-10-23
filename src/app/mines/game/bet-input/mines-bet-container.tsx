@@ -6,7 +6,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { MinesGameStates } from "@/features/mines/constants";
 import { cashoutMinesBet, placeMinesBet } from "@/features/mines/domains";

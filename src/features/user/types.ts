@@ -1,4 +1,4 @@
-import type { LevelTier } from "@/constants/level";
+import type { LevelTier } from "@/features/app/constants/level";
 import type { LevelInfo } from "@/types/level";
 
 enum EUserRoles {

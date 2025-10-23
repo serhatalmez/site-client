@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
 import { getUpgraderSkins, placeUpgraderBet } from "@/features/upgrader/domain";
@@ -281,7 +281,7 @@ export default function Upgrader() {
       <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full flex-col gap-4">
           <UpgraderHeader />
-          <div className="flex size-full items-center gap-6 max-md:flex-col-reverse max-md:gap-2 md:flex-col-reverse xl:flex-row bg-dark-3">
+          <div className="grid grid-cols-3 size-full gap-6 bg-dark-3">
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}

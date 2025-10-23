@@ -30,7 +30,7 @@ import { commafy } from "@/utils/commafy";
 
 import DebugContainer from "./debug-container";
 import { soundManager } from "@/features/sound/sound-manager";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 
 // Animation states
 type AnimationState = "none" | "idle" | "running" | "correcting";

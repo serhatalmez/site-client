@@ -46,7 +46,7 @@ const Modal = memo(
           {/* Backdrop */}
           <motion.div
             className={cn(
-              "fixed inset-0 z-[100] flex h-screen w-screen items-center justify-center bg-black/40 text-white",
+              "fixed inset-0 z-[100] flex h-screen w-screen md:items-center items-end justify-center bg-black/40 text-white",
               layoutClassName,
             )}
             initial={{ opacity: 0 }}
@@ -61,7 +61,7 @@ const Modal = memo(
             className={cn(
               `fixed left-1/2 top-1/2 z-[101] border border-dark-1 bg-dark-2 
                max-md:w-full md:h-auto flex items-center justify-center rounded-t-lg md:rounded-lg 
-               h-[calc(100vh-120px)] max-md:top-1/2 max-md:-translate-y-1/2 pb-6`,
+               h-[calc(100vh-120px)] max-md:top-auto max-md:bottom-16 max-md:translate-y-0 pb-6`,
               className,
             )}
             initial={{

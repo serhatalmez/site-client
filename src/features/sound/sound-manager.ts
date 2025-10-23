@@ -1,6 +1,6 @@
 "use client";
-import type { SoundKey } from "@/constants/sounds";
-import { SOUND_PATHS } from "@/constants/sounds";
+import type { SoundKey } from "@/features/app/constants/sounds";
+import { SOUND_PATHS } from "@/features/app/constants/sounds";
 import { isBrowser } from "@/utils/is-browser";
 class SoundManager {
   private audioContext: AudioContext | null = null;

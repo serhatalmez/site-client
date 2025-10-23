@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React, { useCallback, useMemo } from "react";
 
-import { emojis } from "@/constants/emojis";
+import { emojis } from "@/features/chat/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 

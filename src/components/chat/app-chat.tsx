@@ -150,7 +150,7 @@ export function AppChat() {
       className={"group/sidebar-wrapper flex min-h-svh"}
     >
       <Sidebar
-        className="overflow-hidden"
+        className="overflow-hidden !bg-dark-5"
         collapsible="offcanvas"
         side="right"
         open={open}
