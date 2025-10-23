@@ -7153,11 +7153,6 @@ vary@^1, vary@^1.1.2:
   resolved "https://registry.npmjs.org/vary/-/vary-1.1.2.tgz"
   integrity sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==
 
-virtua@^0.45.3:
-  version "0.45.3"
-  resolved "https://registry.yarnpkg.com/virtua/-/virtua-0.45.3.tgz#1d1e554a82a8fe9c74f46823d15c7e64c11513a4"
-  integrity sha512-+nW3VOwXhlte3m4jbS9gVMked/cZo95IKChH0qol+XUApQVZpPaLDGee1BC/rVng0tsMfxs0vJPEPEUAAfKpkw==
-
 vue-eslint-parser@^9.1.0:
   version "9.4.3"
   resolved "https://registry.npmjs.org/vue-eslint-parser/-/vue-eslint-parser-9.4.3.tgz"

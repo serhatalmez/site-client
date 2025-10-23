@@ -180,7 +180,7 @@ const UpgraderWheel = ({
   }, [oddsShown, rollType]);
 
   return (
-    <div className="relative z-40 flex items-center justify-center rounded-full w-full">
+    <div className="relative z-40 flex size-[309px] items-center justify-center rounded-full">
       <Image
         src="/assets/upgrader/upgrader_wheel.png"
         alt="Upgrader Wheel"

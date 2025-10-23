@@ -51,4 +51,63 @@ const WheelColorset: Record<UpgraderResultType, Record<1 | 2, string>> = {
   },
 };
 
-export { FAST_SPIN_DURATION, resultCircleStyles, SPIN_DURATION, WheelColorset };
+export const UPGRADER_QUERY_KEYS = {
+  SKINS: "UPGRADER_SKINS",
+};
+
+const calculateOdds = (price: number, wager: number) => {
+  const multiplier = roundToPrecision(price / wager, 4);
+  const chance = roundToPrecision(1 / multiplier, 4);
+  const chanceWithHouseEdge = roundToPrecision(
+    chance * (1 - (price > 15_000 ? 0.13 : 0.1)),
+    4,
+  );
+
+  return chanceWithHouseEdge;
+};
+
+const roundToPrecision = (num: number, precision: number) => {
+  if (typeof num === "string") {
+    num = parseFloat(num);
+  }
+
+  const factor = Math.pow(10, precision);
+  return Math.floor(num * factor) / factor;
+};
+
+const calculateWager = (price: number, desiredOdds: number) => {
+  const chance = roundToPrecision(
+    desiredOdds / (price > 15_000 ? 0.87 : 0.9),
+    4,
+  );
+  const multiplier = roundToPrecision(1 / chance, 4);
+  const wager = roundToPrecision(price / multiplier, 2);
+
+  const maxAdjustment = Math.max(price * 0.01, 1);
+  const stepSize = Math.max(price * 0.0001, 0.001);
+
+  for (
+    let adjustment = 0;
+    adjustment <= maxAdjustment;
+    adjustment += stepSize
+  ) {
+    const testWager = roundToPrecision(wager + adjustment, 2);
+    const testOdds = calculateOdds(price, testWager);
+
+    if (testOdds >= desiredOdds) {
+      return testWager;
+    }
+  }
+
+  return roundToPrecision(wager, 2);
+};
+
+export {
+  calculateOdds,
+  calculateWager,
+  FAST_SPIN_DURATION,
+  resultCircleStyles,
+  roundToPrecision,
+  SPIN_DURATION,
+  WheelColorset,
+};
