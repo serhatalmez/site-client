@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
+import { SOUND_KEYS } from "@/constants/sounds";
 import type { UpgraderInputProps } from "@/features/upgrader/types";
 import Bolt from "@/icons/bolt.svg";
 import Coin from "@/icons/coin.svg";
@@ -72,6 +73,7 @@ const UpgraderInput = ({
           className="w-full rounded-lg"
           disabled={disabled || skinValue === null || amount <= 0}
           onClick={handlePlay}
+          sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
         >
           <div className="flex items-center gap-2">
             <Trans id="upgrader.play">Upgrade</Trans>

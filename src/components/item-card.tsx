@@ -32,8 +32,9 @@ const ItemCard = React.memo<ItemCardProps>(
       }
 
       const colorSet =
-        GRADE_TO_COLORS[item.color as keyof typeof PRICE_COLORS] ||
-        GRADE_TO_COLORS.unknown;
+        GRADE_TO_COLORS[
+          (item.color as keyof typeof PRICE_COLORS) || "unknown"
+        ] || GRADE_TO_COLORS.unknown;
 
       return {
         colorSet,
@@ -97,9 +98,13 @@ const ItemCard = React.memo<ItemCardProps>(
       return (
         <div
           className={cn(
-            "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-2 py-3 transition-all hover:brightness-110",
+            "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
             className,
           )}
+          style={{
+            background: GRADE_TO_COLORS.unknown.background,
+            border: `1px solid ${GRADE_TO_COLORS.unknown.stroke}`,
+          }}
         >
           <DiceNoBorder className="size-11 text-dark-2 md:size-20" />
         </div>

@@ -84,7 +84,9 @@ export const ItemName: React.FC<ItemNameProps> = ({
 
   const components = extractComponents(name);
 
-  const colorSet = GRADE_TO_COLORS[color as keyof typeof PRICE_COLORS];
+  const colorSet =
+    GRADE_TO_COLORS[(color as keyof typeof PRICE_COLORS) || "unknown"] ||
+    GRADE_TO_COLORS.unknown;
 
   return (
     <div
@@ -103,11 +105,11 @@ export const ItemName: React.FC<ItemNameProps> = ({
           )}
         >
           {components.isStatTrak && (
-            <div className="font-medium text-[#CF6A32] truncate">ST</div>
+            <div className="truncate font-medium text-[#CF6A32]">ST</div>
           )}
 
           {components.isSouvenir && (
-            <div className="font-medium text-yellow-3 truncate">SV</div>
+            <div className="truncate font-medium text-yellow-3">SV</div>
           )}
 
           <div className={"truncate font-medium text-foreground"}>

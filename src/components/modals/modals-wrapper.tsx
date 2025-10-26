@@ -23,6 +23,11 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.CASE_INSPECTOR]: dynamic(() =>
       import("@/components/modals/case-inspector").then((m) => m.default),
     ),
+    [EModalType.CASE_SELECTOR]: dynamic(() =>
+      import("@/app/battles/create/components/case-selector").then(
+        (m) => m.CaseSelector,
+      ),
+    ),
     [EModalType.ENABLE_TWO_FACTOR]: dynamic(() =>
       import("@/components/modals/enable-two-factor").then((m) => m.default),
     ),

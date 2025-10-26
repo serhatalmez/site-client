@@ -89,7 +89,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   return (
     <div
       className={cn(
-        "absolute z-30 flex size-full items-center justify-center",
+        "absolute z-30 select-none flex size-full items-center justify-center pointer-events-auto",
         className,
       )}
     >

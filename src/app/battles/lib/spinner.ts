@@ -8,9 +8,9 @@ import { PRICE_COLORS } from "@/utils/price-to-color";
 
 const SPINNER_CONSTANTS = {
   ACTIVE_ITEMS: 10,
-  GAP: 48, // gap-12 in Tailwind (12 * 4 = 48px)
+  GAP: 0, // gap-12 in Tailwind (12 * 4 = 48px)
   ITEM_SIZE_MOBILE: 72,
-  ITEM_SIZE_DESKTOP: 148,
+  ITEM_SIZE_DESKTOP: 120,
   TOTAL_TICKETS: 100000,
   NUMBER_OF_ITEMS: 70,
   SOUND_THROTTLE: 60,
@@ -18,14 +18,15 @@ const SPINNER_CONSTANTS = {
   IDLE_START_INDEX: 6, // 10th item (index 9)
   IDLE_END_INDEX: 20, // 40th item (index 39)
   CYCLE_BUFFER: 6, // Items to duplicate for seamless cycling
+
   IDLE_DURATION: 120, // seconds for full cycle
   RUNNING_DURATION: 4, // seconds for running animation
   CORRECTION_DURATION: 0.1, // seconds for correction
-  DISPLAY_DURATION: 10000, // ms to display winning item
+  DISPLAY_DURATION: 5000, // ms to display winning item
   // Fast spin constants
   FAST_RUNNING_DURATION: 2, // seconds for running animation (40% of normal)
   FAST_CORRECTION_DURATION: 0.1, // seconds for correction (70% of normal)
-  FAST_DISPLAY_DURATION: 10000, // ms to display winning item (40% of normal)
+  FAST_DISPLAY_DURATION: 2000, // ms to display winning item (40% of normal)
 } as const;
 
 interface GenerateItemsConfig {
@@ -98,6 +99,10 @@ const generateItems = ({
 
   if (isGoldenRound) {
     items = crate.skins.filter((item) => item.price >= crate.price! * 3);
+    // If no items qualify for golden round, fall back to normal items to avoid undefined entries
+    if (items.length === 0) {
+      items = crate.skins;
+    }
   }
 
   // Calculate total tickets from the filtered items
@@ -120,7 +125,11 @@ const generateItems = ({
         cumulativeWeight += itemWeight;
 
         if (randomNumber <= cumulativeWeight) {
-          if (isGoldenActive && !isGoldenRound && shouldUseGoldItem(item, crate.price!)) {
+          if (
+            isGoldenActive &&
+            !isGoldenRound &&
+            shouldUseGoldItem(item, crate.price!)
+          ) {
             return GOLD_DUMMY_ITEM;
           }
 

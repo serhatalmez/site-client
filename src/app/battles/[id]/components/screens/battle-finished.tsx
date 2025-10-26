@@ -67,7 +67,7 @@ function BattleFinished({
   return (
     <div
       ref={containerRef}
-      className={`absolute z-20 flex size-full  flex-col items-center justify-center gap-4 overflow-hidden`}
+      className={`pointer-events-auto absolute z-20 flex  size-full select-none flex-col items-center justify-center gap-4 overflow-hidden`}
     >
       <div className="flex animate-fade-in-up flex-col items-center gap-4 opacity-0">
         <div className="text-xs font-semibold text-yellow-2">
@@ -100,6 +100,7 @@ function BattleFinished({
         size="hug-sm"
         onClick={handleReplayBattle}
         className="animate-fade-in-up opacity-0 delay-300"
+        sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
       >
         <Refresh />
         <Trans id="battle.finished.replay">Replay</Trans>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
+import { SOUND_KEYS } from "@/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
@@ -172,6 +173,7 @@ export function CreateBattleFooter() {
             onClick={onCreateBattle}
             requiresAuth
             loading={loading}
+            sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
           >
             <Trans id="battle.footer.create">Create Battle</Trans>
           </Button>
