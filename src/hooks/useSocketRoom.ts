@@ -1,6 +1,6 @@
 "use client";
 
-import { ERoomType } from "@/constants/rooms";
+import { ERoomType } from "@/features/app/constants/rooms";
 
 import { useSocket } from "./useSocket";
 

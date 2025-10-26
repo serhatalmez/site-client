@@ -8,7 +8,7 @@ import MinesIcon from "@/icons/mines.svg";
 import RouletteIcon from "@/icons/spin.svg";
 import UpgraderIcon from "@/icons/upgrader.svg";
 
-const games = {
+const Games = {
   [GameType.ROULETTE]: {
     name: msg`Spin`,
     labelDefault: "Spin",
@@ -47,4 +47,4 @@ const games = {
   },
 };
 
-export { games };
+export { Games };

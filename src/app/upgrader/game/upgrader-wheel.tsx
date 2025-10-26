@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import AnimatedNumber from "@/components/animated-number";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
 import { WheelColorset } from "@/features/upgrader/constants";
@@ -180,7 +180,7 @@ const UpgraderWheel = ({
   }, [oddsShown, rollType]);
 
   return (
-    <div className="relative z-40 flex items-center justify-center rounded-full w-full">
+    <div className="relative z-40 flex size-[309px] items-center justify-center rounded-full">
       <Image
         src="/assets/upgrader/upgrader_wheel.png"
         alt="Upgrader Wheel"

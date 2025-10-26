@@ -749,4 +749,29 @@ const tosMatters = [
     `,
   },
 ];
-export { tosMatters };
+
+const introContent = [
+  {
+    content: `CSGOLD is operated by Opuline LTD (Reg. Number: HE459095), located at Kalymnou 1, Larnaca, Cyprus.`,
+  },
+  {
+    content: `We appreciate you taking the time to review the Terms and Conditions of Use ("Terms of Use," "Terms," or "Agreement") presented by CSGOLD ("We," "Us," or "Our"). Through our website <a href="https://csgold.gg">(https://csgold.gg/)</a>, mobile application ("App"), and additional services ("Services"), we offer you ("You," "Your," "User," or "Users") access under the conditions of this Agreement. This document outlines both what you can expect from us at CSGOLD and what we expect from you as users.`,
+  },
+  {
+    content: `By accessing or using the content, services, and tools provided on our site, you indicate your acceptance of these terms without any reservations or limitations. These terms establish a binding legal agreement governing your interaction with our site and services, and remain in effect even after your use of the site has ended. If you do not agree with any part of these terms, we request that you refrain from using our site.`,
+  },
+  {
+    content: `We provide you access to the Website and permission to use our Services strictly for personal and entertainment purposes. The main purpose of our Website and Services is to deliver gaming experiences and/or provide access to various features available on the Website`,
+  },
+  {
+    content: `We guarantee that all outcomes on our Site are generated through a system that is provably fair, and rewards are distributed in line with those results. You accept that the system's decision is final, and any interface errors do not entitle you to any items displayed on the Site.`,
+  },
+  {
+    content: `Before creating a CSGOLD account ("Account"), accessing the Website, or engaging with CSGOLD in any way, we encourage you to carefully read this Agreement. If you have any questions regarding the Terms or the Privacy Policy, please contact us at support@csgold.bet.`,
+  },
+  {
+    content: `Using CSGOLD as a trading platform may result in your account being locked.`
+  },
+];
+
+export { introContent, tosMatters };

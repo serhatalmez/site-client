@@ -1,5 +1,5 @@
-import type { LevelTier } from "@/constants/level";
-import { levelData } from "@/constants/level";
+import type { LevelTier } from "@/features/app/constants/level";
+import { levelData } from "@/features/app/constants/level";
 
 const LevelToTier = (level: number): LevelTier => {
   // Find the level data entry that matches the given level

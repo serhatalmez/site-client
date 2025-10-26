@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import React, { useEffect, useState } from "react";
 
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { soundManager } from "@/features/sound/sound-manager";
 import Eos from "@/icons/eos.svg";
 import { cn } from "@/lib/utils";

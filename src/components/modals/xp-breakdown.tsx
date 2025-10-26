@@ -13,8 +13,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { IXPBreakdownItem, LevelInfo } from "@/constants/level";
-import { levelData } from "@/constants/level";
+import type {
+  IXPBreakdownItem,
+  LevelInfo,
+} from "@/features/app/constants/level";
+import { levelData } from "@/features/app/constants/level";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 

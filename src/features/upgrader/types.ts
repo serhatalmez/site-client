@@ -30,8 +30,6 @@ interface UpgraderInputProps {
   handlePlay?: () => void;
   setOdds: (odds: number) => void;
   inputDisabled: boolean;
-  tempValue: number;
-  setTempValue: (value: number) => void;
 }
 
 interface UpgraderBet {

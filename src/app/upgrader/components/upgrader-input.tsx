@@ -1,4 +1,5 @@
 import { Trans } from "@lingui/react/macro";
+import { useEffect, useState } from "react";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
@@ -26,16 +27,21 @@ const UpgraderInput = ({
   fastMode,
   setFastMode,
   inputDisabled,
-  tempValue,
-  setTempValue,
 }: UpgraderInputProps) => {
+  const [tempValue, setTempValue] = useState(amount);
+
+  useEffect(() => {
+    setTempValue(amount);
+  }, [amount]);
+
   return (
-    <div className="z-50 flex flex-col gap-6">
-      <div className="flex flex-col gap-2.5">
+    <div className="z-50 flex max-w-96 flex-col gap-6">
+      <div className="flex  flex-col gap-2.5">
         <div className="text-sm font-medium text-light-4">
           <Trans id="upgrader.playAmount">Play Amount</Trans>
         </div>
         <BetInput
+          variant="no-extra-buttons"
           minAmount={minBet}
           maxAmount={maxBet}
           betAmount={amount}
