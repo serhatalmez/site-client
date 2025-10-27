@@ -33,7 +33,7 @@ body:has([data-match-betting="true"]) {
 
 main:has([data-match-betting="true"]) {
   height: auto !important;
-  overflow: visible !important;
+  overflow-y: visible !important;
 }
 
 [data-page-wrapper="true"][data-match-betting="true"] {
