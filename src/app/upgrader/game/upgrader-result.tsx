@@ -11,7 +11,6 @@ import type { PRICE_COLORS } from "@/utils/price-to-color";
 import { getPriceColorKey } from "@/utils/price-to-color";
 const UpgraderResult = ({
   type,
-  skinValue,
   selectedSkin,
   clearSkin,
 }: UpgraderResultComponentProps) => {
@@ -19,7 +18,7 @@ const UpgraderResult = ({
   const middleCircleBackground = styles.middleCircleBackground;
   const mainBackground = styles.mainBackground;
   const circleBackground = styles.circleBackground;
-  const color = getPriceColorKey(skinValue || 0, 100);
+  const color = getPriceColorKey(selectedSkin?.price || 0, 100);
   const colorSet =
     GRADE_TO_COLORS[color as keyof typeof PRICE_COLORS] ||
     GRADE_TO_COLORS.unknown;
@@ -50,7 +49,7 @@ const UpgraderResult = ({
                 <div className="mb-4 flex items-center justify-center gap-1">
                   <Coin className="size-[14px]" />
                   <div className="text-sm font-bold text-light-1">
-                    {commafy(skinValue || 0)}
+                    {commafy(selectedSkin?.price || 0)}
                   </div>
                 </div>
               </>
