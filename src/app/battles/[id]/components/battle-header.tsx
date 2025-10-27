@@ -130,11 +130,15 @@ export function BattleHeader({
             <span
               className={cn(
                 "font-bold text-white",
-                battle.isFunded ||
-                  (battle.percentPaid < 1 && "text-green-1 ml-1"),
+                battle.isFunded
+                  ? "text-green-1"
+                  : battle.percentPaid < 1 && "text-green-1 ml-1",
               )}
             >
-              {commafy(battle.joinCost)}
+              {commafy(
+                battle.joinCost *
+                  (1 - (battle.isFunded ? battle.percentFunded : 0)),
+              )}
             </span>
           </div>
         </div>

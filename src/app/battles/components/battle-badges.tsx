@@ -112,60 +112,50 @@ const BattleBadges = ({
           </Tooltip>
         </TooltipProvider>
       )}
+      {battle.isFunded && (
+        <TooltipProvider delayDuration={0}>
+          <Tooltip>
+            <TooltipTrigger>
+              <div className="flex items-center gap-2 rounded-full bg-[#15324D] p-2 pr-3">
+                <PortionIcon className="size-full text-[#47A6FF]" />
+                <div className="text-xs font-medium text-[#47A6FF]">
+                  {(battle.percentFunded * 100).toFixed(0)}%
+                </div>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <Trans id="battle.badge.sponsored">
+                Sponsored Mode, some user paid
+              </Trans>{" "}
+              {(battle.percentFunded * 100).toFixed(0)}%{" "}
+              <Trans id="battle.badge.battleCost">of the battle cost.</Trans>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      )}
       {battle.percentPaid < 1 && (
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
               <div className="flex items-center gap-2 rounded-full bg-[#15324D] p-2 pr-3">
-                {battle.isFunded ? (
-                  <>
-                    <PortionIcon className="size-full text-[#47A6FF]" />
-                    <div className="text-xs font-medium text-[#47A6FF]">
-                      {battle.percentPaid < 1
-                        ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
-                        : "No Discount"}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <DiscountIcon className="size-full text-[#47A6FF]" />
-                    <div className="text-xs font-medium text-[#47A6FF]">
-                      {battle.percentPaid < 1
-                        ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
-                        : "No Discount"}
-                    </div>
-                  </>
-                )}
+                <DiscountIcon className="size-full text-[#47A6FF]" />
+                <div className="text-xs font-medium text-[#47A6FF]">
+                  {battle.percentPaid < 1
+                    ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
+                    : "No Discount"}
+                </div>
               </div>
             </TooltipTrigger>
             <TooltipContent>
-              {battle.isFunded ? (
-                <Trans id="battle.badge.sponsored">
-                  Sponsored Mode, some user paid
-                </Trans>
-              ) : (
-                <Trans id="battle.badge.discount">
-                  Discount Mode, you will receive
-                </Trans>
-              )}
-              {battle.isFunded ? (
-                <>
-                  {battle.percentPaid < 1
-                    ? ` ${(battle.percentPaid * 100).toFixed(0)}%`
-                    : ""}
-                </>
-              ) : (
-                <>
-                  {battle.percentPaid < 1
-                    ? ` ${(battle.percentPaid * 100).toFixed(0)}%`
-                    : ""}
-                </>
-              )}{" "}
-              {battle.isFunded ? (
-                <Trans id="battle.badge.battleCost">of the battle cost.</Trans>
-              ) : (
-                <Trans id="battle.badge.prize">of the prize.</Trans>
-              )}
+              <Trans id="battle.badge.discount">
+                Discount Mode, you will receive
+              </Trans>
+              <>
+                {battle.percentPaid < 1
+                  ? ` ${(battle.percentPaid * 100).toFixed(0)}%`
+                  : ""}
+              </>{" "}
+              <Trans id="battle.badge.prize">of the prize.</Trans>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
