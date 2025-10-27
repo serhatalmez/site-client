@@ -136,11 +136,7 @@ export function CreateBattleFooter() {
     if (discount < 0.2) {
       discount = 0.2; // Minimum discount of 20%
     } else if (discount > 0.8) {
-      if (isFunded) {
-        discount = 1; // No discount for funded battles
-      } else {
-        discount = 0.8; // Maximum discount of 80%
-      }
+      discount = 0.8; // Maximum discount of 80%
     }
 
     discount = Math.floor(discount * 100) / 100; // Round to two decimal places

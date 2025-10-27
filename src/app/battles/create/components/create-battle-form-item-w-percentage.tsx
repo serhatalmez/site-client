@@ -24,6 +24,10 @@ interface CreateBattleFormItemWPercentageProps {
   isFunded?: boolean;
   minPercentage: number; // Optional minimum percentage
   maxPercentage: number; // Optional maximum percentage
+  discountData?: {
+    isDiscounted: boolean;
+    discountPercentage?: number;
+  };
 }
 const CreateBattleFormItemWPercentage = ({
   title,
@@ -32,7 +36,7 @@ const CreateBattleFormItemWPercentage = ({
   glowColor,
   textColor,
   Icon,
-  currentPrice = 500,
+  currentPrice = 0,
   setState,
   selectedVersus = EBattlePlayerMode.ONE_V_ONE,
   disabled = false,
@@ -41,26 +45,47 @@ const CreateBattleFormItemWPercentage = ({
   isFunded = false,
   minPercentage, // Default minimum percentage
   maxPercentage, // Default maximum percentage
+  discountData,
 }: CreateBattleFormItemWPercentageProps) => {
+  const [battleCost, setBattleCost] = useState(currentPrice);
   const [costForThem, setCostForThem] = useState(0);
   const [costForYou, setCostForYou] = useState(0);
 
   useEffect(() => {
     const playerModeToUserCount: Record<EBattlePlayerMode, number> = {
-      [EBattlePlayerMode.ONE_V_ONE]: 1,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 2,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 3,
-      [EBattlePlayerMode.TWO_V_TWO]: 3,
+      [EBattlePlayerMode.ONE_V_ONE]: 2,
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
+      [EBattlePlayerMode.TWO_V_TWO]: 4,
       [EBattlePlayerMode.THREE_V_THREE]: 6,
     };
 
+    if (discountData?.isDiscounted) {
+      const discountMultiplier = 1 - (discountData.discountPercentage || 0);
+      const discountedPrice = Math.round(currentPrice * discountMultiplier);
+      setBattleCost(discountedPrice);
+    } else {
+      setBattleCost(currentPrice);
+    }
+
     if (selectedVersus) {
       const userCount = playerModeToUserCount[selectedVersus];
-      setCostForThem(currentPrice ? Math.round(currentPrice * percentage) : 0);
-      const totalForYou = (currentPrice - costForThem) * userCount;
-      setCostForYou(totalForYou + currentPrice);
+      const costForThem = battleCost
+        ? Math.round(battleCost * (1 - percentage))
+        : battleCost;
+      const costForYou = battleCost * userCount * percentage;
+
+      setCostForThem(costForThem);
+      setCostForYou(costForYou);
     }
-  }, [currentPrice, percentage, selectedVersus, costForThem]);
+  }, [
+    currentPrice,
+    percentage,
+    selectedVersus,
+    costForThem,
+    discountData,
+    battleCost,
+  ]);
 
   return (
     <div
@@ -139,7 +164,7 @@ const CreateBattleFormItemWPercentage = ({
             </div>
           </div>
           <div className="flex items-center gap-6 rounded-lg bg-dark-4 px-6 py-4 max-md:flex-col">
-            {title === "Sponsored" ? (
+            {isFunded ? (
               <>
                 <div className="flex items-center gap-3 max-md:w-full max-md:justify-between">
                   <div className="text-xs font-medium text-light-3 max-md:w-full">
@@ -148,8 +173,18 @@ const CreateBattleFormItemWPercentage = ({
                   <ChevronRight className="hidden size-[18px] min-w-[18px] text-light-4 max-md:block" />
                   <div className="flex items-center gap-1 max-md:w-full max-md:justify-end">
                     <Coin className="size-[14px] text-light-2" />
-                    <div className="text-sm font-bold text-light-1">
+                    <div
+                      className={cn(
+                        "relative text-sm font-bold text-light-1",
+                        discountData?.isDiscounted && "text-green-2",
+                      )}
+                    >
                       {commafy(costForYou)}
+                      {discountData?.isDiscounted && (
+                        <div className="absolute -right-4 -top-3.5 rotate-6 text-[10px] font-medium text-light-4 line-through">
+                          {commafy(battleCost)}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

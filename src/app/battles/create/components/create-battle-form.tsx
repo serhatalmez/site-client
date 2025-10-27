@@ -293,14 +293,12 @@ export function CreateBattleForm() {
             Icon={DiscountIcon}
             minPercentage={0.2}
             maxPercentage={0.8}
-            disabled={isFunded}
+            disabled={false}
             setState={() => {
-              if (!isFunded) {
-                useBattlesStore.setState({
-                  isDiscounted: !isDiscounted,
-                });
-                useBattlesStore.setState({ discountPercentage: 0 });
-              }
+              useBattlesStore.setState({
+                isDiscounted: !isDiscounted,
+              });
+              useBattlesStore.setState({ discountPercentage: 0 });
             }}
             percentage={discountPercentage}
             setPercentage={(value) => {
@@ -325,18 +323,21 @@ export function CreateBattleForm() {
               minPercentage={0.2}
               maxPercentage={1.0}
               selectedVersus={selectedVersus}
-              // currentPrice={totalCost}
-              disabled={true}
+              currentPrice={totalCost}
+              discountData={{
+                isDiscounted,
+                discountPercentage,
+              }}
               setState={() => {
-                if (!isDiscounted) {
-                  useBattlesStore.setState({
-                    isFunded: !isFunded,
-                  });
-                  useBattlesStore.setState({ fundedPercentage: 1.0 });
-                }
+                useBattlesStore.setState({
+                  isFunded: !isFunded,
+                });
+                useBattlesStore.setState({ fundedPercentage: 0 });
               }}
               percentage={fundedPercentage}
-              setPercentage={() => {}}
+              setPercentage={(value) => {
+                useBattlesStore.setState({ fundedPercentage: value });
+              }}
             />
           )}
         </div>

@@ -42,6 +42,7 @@ function BattleFinished({
       isCrazy: battle.isCrazy,
       isFunded: battle.isFunded,
       discountPercentage: battle.percentPaid ? 1 - battle.percentPaid : 0,
+      fundedPercentage: battle.fundedPercentage || 0,
       isDiscounted: battle.percentPaid !== 1,
     });
 
