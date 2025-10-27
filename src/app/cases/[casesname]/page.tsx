@@ -1,7 +1,6 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
@@ -11,6 +10,7 @@ import { SpinnerOverlay } from "@/components/spinner-overlay";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import GameSpinner from "@/components/unified-game-spinner";
+import { SOUND_KEYS } from "@/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import {
@@ -210,7 +210,7 @@ const CasePage = () => {
           </div>
 
           <Button
-            variant="green"
+            variant="default"
             className="z-20 flex items-center justify-center gap-1 px-6 max-md:w-full md:absolute md:left-1/2 md:-translate-x-1/2"
             onClick={() => {
               if (!caseData.id) return;
@@ -225,6 +225,7 @@ const CasePage = () => {
             disabled={isSpinning || !caseData.id}
             requiresAuth
             loading={isPending}
+            sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
           >
             <div className="flex items-center gap-3">
               <span>

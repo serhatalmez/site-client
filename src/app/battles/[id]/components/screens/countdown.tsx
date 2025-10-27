@@ -68,8 +68,8 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs font-medium">
-          <Eos className="size-[18px] text-light-3" />{" "}
+        <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs font-medium text-light-3">
+          <Eos className="size-[18px] " />{" "}
           <Trans id="battles.waiting_for_eos">Waiting for EOS Block</Trans>
         </div>
         <div className="relative flex w-full flex-col items-center text-xs font-bold text-white">

@@ -18,19 +18,19 @@ import {
 } from "@/app/battles/lib/spinner";
 import type { SpinItemRefHandle } from "@/components/spin-item";
 import SpinItem from "@/components/spin-item";
+import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
 } from "@/features/battles/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { useDebug } from "@/hooks/useDebug";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 import DebugContainer from "./debug-container";
-import { soundManager } from "@/features/sound/sound-manager";
-import { SOUND_KEYS } from "@/features/app/constants/sounds";
 
 // Animation states
 type AnimationState = "none" | "idle" | "running" | "correcting";
@@ -93,6 +93,7 @@ const GameSpinner = React.memo(function GameSpinner({
 
   const controls = useAnimation();
   const displayItemControls = useAnimation();
+  const vignetteControls = useAnimation();
 
   const goldenSpinEnabled = useMemo(
     () => isGoldenSpin || debugForceGoldenSpin,
@@ -130,9 +131,10 @@ const GameSpinner = React.memo(function GameSpinner({
   const shouldShowAsGold = useCallback(
     (item: CaseSkinInterface): boolean => {
       if (debugForceGoldenSpin) return true;
-      return isGoldenSpin && !!crate.price && item.price >= crate.price * 3;
+      if (!crate?.price) return false;
+      return isGoldenSpin && item.price >= crate.price * 3;
     },
-    [isGoldenSpin, crate.price, debugForceGoldenSpin],
+    [isGoldenSpin, crate?.price, debugForceGoldenSpin],
   );
 
   // Generic animation function for switching items with smooth transitions
@@ -215,7 +217,8 @@ const GameSpinner = React.memo(function GameSpinner({
   // Generate initial items
   useEffect(() => {
     if (!crate) return;
-    const itemSeed = `${gameMode}-${crate.id}-${round}-${seat}-${Math.random()}`;
+    // Stable base seed per game/seat/crate to avoid unintended reorders between phases
+    const itemSeed = `${gameMode}-${crate.id}-${round}-${seat}`;
     const generatedItems = generateItems({
       seed: itemSeed,
       crate,
@@ -246,7 +249,7 @@ const GameSpinner = React.memo(function GameSpinner({
     );
 
     animateItemSwitch(() => {
-      const itemSeed = `${gameMode}-${crate.id}-${round}-${seat}-${Math.random()}`;
+      const itemSeed = `${gameMode}-${crate.id}-${round}-${seat}`;
       return generateItems({
         seed: itemSeed,
         crate,
@@ -286,8 +289,8 @@ const GameSpinner = React.memo(function GameSpinner({
         rootMargin:
           orientation === "horizontal"
             ? "0px -45% 0px -45%"
-            : "-35% 0px -35% 0px",
-        threshold: 0.3,
+            : "-45% 0px -45% 0px",
+        threshold: orientation === "horizontal" ? 0.1 : 0.2,
       },
     );
 
@@ -301,18 +304,20 @@ const GameSpinner = React.memo(function GameSpinner({
     return () => {
       observer.disconnect();
     };
-  }, [items, orientation]);
+  }, [items, orientation, itemSize]);
 
-  // Calculate random offset within the specified range
+  // Calculate random offset within the specified range (±45% of item size)
   const calculateRandomOffset = useCallback(() => {
-    // Calculate offset as ±80% of item size (e.g., 50px -> -40 to +40)
-    const maxOffset = itemSize * 0.6;
-    return Math.random() * (maxOffset - maxOffset * -1 + 1) + maxOffset * -1;
+    const maxOffset = itemSize * 0.45;
+    return (Math.random() * 2 - 1) * maxOffset; // uniform in [-maxOffset, +maxOffset]
   }, [itemSize]);
 
   const startIdleAnimation = useCallback(
     (fromPosition?: number) => {
       if (!spinnerContainer.current) return;
+
+      // Clear any active highlights when entering idle
+      itemRefs.current.forEach((ref) => ref?.setActive(false));
 
       const containerCenter =
         orientation === "vertical"
@@ -383,31 +388,41 @@ const GameSpinner = React.memo(function GameSpinner({
       const itemPosition = winningIndex * (itemSize + gap) + itemSize / 2;
       const exactPosition = itemPosition - containerCenter;
 
-      controls
-        .start({
-          y: orientation === "vertical" ? -exactPosition : 0,
-          x: orientation === "horizontal" ? -exactPosition : 0,
-          transition: {
-            duration: spinTimings.correctionDuration,
-            ease: "linear",
-            delay: 0.25,
-            // type: "spring",
-            // stiffness: 50,
-            // damping: 10,
-          },
-        })
-        .then(() => {
-          if (!goldenSpinEnabled) {
-            soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
-          }
+      controls.start({
+        y: orientation === "vertical" ? -exactPosition : 0,
+        x: orientation === "horizontal" ? -exactPosition : 0,
+        transition: {
+          type: "spring",
+          stiffness: 350, // Lower = softer (try 150-300)
+          damping: 20, // Higher = less bouncy (try 15-30)
+          mass: 1, // Higher = slower, more momentum
+          delay: 0.1,
+        },
+      });
 
-          itemRefs.current[winningIndex]?.setWinning(true);
-          displayItemControls.start({
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.3, ease: "easeOut" },
-          });
+      // Trigger reveal at a fixed time from correction start to keep sync across spinners
+      setTimeout(() => {
+        // Play bag drop only on final reveal:
+        // - Always for normal spins
+        // - For golden spins, only on the second (final) spin
+        const isFinalReveal =
+          !isCurrentItemGolden || isGoldenSpinActiveRef.current;
+        if (isFinalReveal) {
+          soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
+        }
+
+        itemRefs.current[winningIndex]?.setWinning(true);
+        displayItemControls.start({
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.3, ease: "easeOut" },
         });
+        // Intensify vignette during reveal
+        vignetteControls.start({
+          opacity: 1,
+          transition: { duration: 0.25, ease: "easeOut" },
+        });
+      }, spinTimings.correctionDuration + 150);
       // Regenerate items with winning item pattern at idle start position
       const newItems = generateIdleItems({
         oldItems,
@@ -415,84 +430,97 @@ const GameSpinner = React.memo(function GameSpinner({
       });
 
       // Wait to display the item then return to idle
-      setTimeout(() => {
-        if (!crate) return;
+      setTimeout(
+        () => {
+          if (!crate) return;
 
-        log("Displaying winning item");
+          log("Displaying winning item");
 
-        itemRefs.current[winningIndex]?.setWinning(false);
-        displayItemControls.start({
-          opacity: 0,
-          y: 20,
-          transition: { duration: 0.3, ease: "easeOut" },
-        });
+          itemRefs.current[winningIndex]?.setWinning(false);
+          displayItemControls.start({
+            opacity: 0,
+            y: 20,
+            transition: { duration: 0.3, ease: "easeOut" },
+          });
+          vignetteControls.start({
+            opacity: 0,
+            transition: { duration: 0.25, ease: "easeIn" },
+          });
 
-        setTimeout(() => {
-          setItems(newItems);
+          setTimeout(() => {
+            setItems(newItems);
 
-          // Check if this is a golden spin and we need a second spin
-          if (isCurrentItemGolden && !isGoldenSpinActiveRef.current) {
-            log("Starting golden spin - switching to golden items");
-            isGoldenSpinActiveRef.current = true;
+            // Check if this is a golden spin and we need a second spin
+            if (isCurrentItemGolden && !isGoldenSpinActiveRef.current) {
+              log("Starting golden spin - switching to golden items");
+              isGoldenSpinActiveRef.current = true;
 
-            // Hide display items and switch to golden items
-            itemRefs.current[winningIndex]?.setWinning(false);
-            displayItemControls.start({
-              opacity: 0,
-              y: 20,
-              transition: { duration: 0.3, ease: "easeOut" },
-            });
-
-            // Generate golden items and start second spin
-            animateItemSwitch(() => {
-              const goldenItemSeed = `${gameMode}-${crate.id}-${round}-${seat}-golden-${Math.random()}`;
-              return generateItems({
-                seed: goldenItemSeed,
-                crate,
-                isGoldenRound: true,
-                isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
+              // Hide display items and switch to golden items
+              itemRefs.current[winningIndex]?.setWinning(false);
+              displayItemControls.start({
+                opacity: 0,
+                y: 20,
+                transition: { duration: 0.3, ease: "easeOut" },
               });
-            }).then(() => {
-              // After golden items are loaded, immediately start the second spin
-              currentCenterIndexRef.current =
-                SPINNER_CONSTANTS.IDLE_START_INDEX;
-              animationStateRef.current = "running";
-
-              // Start the second spin immediately
-              if (startRunningAnimationRef.current) {
-                startRunningAnimationRef.current();
-              }
-            });
-          } else if (isGoldenSpinActiveRef.current) {
-            // Golden spin just ended - return to normal items
-            log("Golden spin ended - returning to normal items");
-
-            animateItemSwitch(() => {
-              const normalItemSeed = `${gameMode}-${crate.id}-${round}-${seat}-${Math.random()}`;
-              return generateItems({
-                seed: normalItemSeed,
-                crate,
-                isGoldenRound: false,
-                isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
+              vignetteControls.start({
+                opacity: 0,
+                transition: { duration: 0.25, ease: "easeIn" },
               });
-            }).then(() => {
+
+              // Generate golden items and start second spin
+              animateItemSwitch(() => {
+                const goldenItemSeed = `${gameMode}-${crate.id}-${round}-${seat}-golden`;
+                return generateItems({
+                  seed: goldenItemSeed,
+                  crate,
+                  isGoldenRound: true,
+                  isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
+                });
+              }).then(() => {
+                // After golden items are loaded, immediately start the second spin
+                currentCenterIndexRef.current =
+                  SPINNER_CONSTANTS.IDLE_START_INDEX;
+                animationStateRef.current = "running";
+
+                // Start the second spin immediately
+                if (startRunningAnimationRef.current) {
+                  startRunningAnimationRef.current();
+                }
+              });
+            } else if (isGoldenSpinActiveRef.current) {
+              // Golden spin just ended - return to normal items
+              log("Golden spin ended - returning to normal items");
+
+              animateItemSwitch(() => {
+                const normalItemSeed = `${gameMode}-${crate.id}-${round}-${seat}`;
+                return generateItems({
+                  seed: normalItemSeed,
+                  crate,
+                  isGoldenRound: false,
+                  isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
+                });
+              }).then(() => {
+                setWinningItem(null);
+                isGoldenSpinActiveRef.current = false;
+                onFinish?.();
+                animationStateRef.current = "idle";
+
+                startIdleAnimation();
+              });
+            } else {
+              // Normal completion
               setWinningItem(null);
               isGoldenSpinActiveRef.current = false;
               onFinish?.();
               animationStateRef.current = "idle";
-
               startIdleAnimation();
-            });
-          } else {
-            // Normal completion
-            setWinningItem(null);
-            isGoldenSpinActiveRef.current = false;
-            onFinish?.();
-            animationStateRef.current = "idle";
-            startIdleAnimation();
-          }
-        }, 500);
-      }, spinTimings.displayDuration - 500);
+            }
+          }, 500);
+        },
+        spinTimings.correctionDuration +
+          250 +
+          (spinTimings.displayDuration - 500),
+      );
     },
     [
       orientation,
@@ -505,6 +533,7 @@ const GameSpinner = React.memo(function GameSpinner({
       crate,
       log,
       isCurrentItemGolden,
+      goldenSpinEnabled,
       animateItemSwitch,
       gameMode,
       round,
@@ -529,9 +558,9 @@ const GameSpinner = React.memo(function GameSpinner({
         ? spinnerContainer.current.offsetHeight / 2
         : spinnerContainer.current.offsetWidth / 2;
 
-    // Use current center index + 44 for winning index (dynamic positioning)
+    // Use current center index + RUN_AHEAD_ITEMS for winning index (dynamic positioning)
     const winningIndex =
-      (currentCenterIndexRef.current + 44) % SPINNER_CONSTANTS.NUMBER_OF_ITEMS;
+      (currentCenterIndexRef.current + 20) % SPINNER_CONSTANTS.NUMBER_OF_ITEMS;
 
     // Prepare items for spinning - golden dummy for first golden spin, actual item otherwise
     const newItems = [...items];
@@ -544,7 +573,8 @@ const GameSpinner = React.memo(function GameSpinner({
 
     // Calculate target position and start spinning animation
     const randomOffset = calculateRandomOffset();
-    const itemPosition = winningIndex * (itemSize + gap) + randomOffset;
+    const itemPosition =
+      winningIndex * (itemSize + gap) + itemSize / 2 + randomOffset;
     const targetPosition = itemPosition - containerCenter;
 
     // Start the spinning animation
@@ -651,7 +681,7 @@ const GameSpinner = React.memo(function GameSpinner({
                   //   displayWearContainer={true}
                 />
               </div>
-              <div className="relative z-[999] flex items-center justify-center gap-1.5 max-md:text-sm text-base font-bold leading-none">
+              <div className="relative z-[999] flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white max-md:text-sm">
                 <Coin className="!size-3.5" />
                 {commafy(winningItem.price)}
               </div>
@@ -659,7 +689,6 @@ const GameSpinner = React.memo(function GameSpinner({
           )}
         </motion.div>
       )}
-
       <motion.div
         className={cn(
           "flex h-full w-full items-center justify-start top-0 gap-[var(--spinner-item-gap)]",

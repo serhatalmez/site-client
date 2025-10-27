@@ -24,16 +24,16 @@ const MotionImage = motion(Image);
 // Animation variants for item image
 const IMAGE_VARIANTS: Variants = {
   inactive: {
-    scale: 0.9,
-    opacity: 0.6,
+    scale: 0.95,
+    opacity: 0.7,
     y: 0,
-    filter: "brightness(1)",
+    filter: "brightness(0.85)",
     transition: {
-      duration: 0.3,
+      duration: 0.1,
     },
   },
   active: {
-    scale: 1,
+    scale: 1.05,
     opacity: 1,
     y: 0,
     filter: "brightness(1)",
@@ -85,8 +85,11 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
       DotLottie[] | null
     >(null);
 
-    const colorSet =
-      GRADE_TO_COLORS[item.color as keyof typeof GRADE_TO_COLORS];
+    const colorSet = item
+      ? GRADE_TO_COLORS[
+          (item.color as keyof typeof GRADE_TO_COLORS) || "unknown"
+        ] || GRADE_TO_COLORS.unknown
+      : GRADE_TO_COLORS.unknown;
 
     const isGoldItem = item?.id === -1;
 
@@ -111,8 +114,6 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
     const handleSetWinning = (winning: boolean) => {
       setActive(false);
       setIsWinning(winning);
-      // Play lottie animation when winning
-      console.log("dotLottieRef", dotLottieRefs, isGoldItem);
     };
 
     useEffect(() => {
@@ -153,11 +154,23 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
         ref={divRef}
         style={
           !isGoldItem
-            ? ({
-                "--item-color": colorSet.main,
-                "--gradient-size": "40%",
-                "--gradient-opacity": "0.2",
-              } as React.CSSProperties)
+            ? isWinning
+              ? ({
+                  "--item-color": colorSet.main,
+                  "--gradient-size": "40%",
+                  "--gradient-opacity": "0.6",
+                } as React.CSSProperties)
+              : active
+                ? ({
+                    "--item-color": colorSet.main,
+                    "--gradient-size": "40%",
+                    "--gradient-opacity": "0.6",
+                  } as React.CSSProperties)
+                : ({
+                    "--item-color": colorSet.main,
+                    "--gradient-size": "40%",
+                    "--gradient-opacity": "0.1",
+                  } as React.CSSProperties)
             : undefined
         }
         data-index={index}
@@ -185,13 +198,16 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
         {/* Gold Animation with DotLottie - only for gold winning items */}
         {isGoldItem && (
           <>
-            {/* <DotLottieReact
-              dotLottieRefCallback={dotLottieRefCallback}
-              src="/assets/lottie/background.lottie"
-              className="absolute -z-10 size-[1400px]"
-              autoplay={false}
-              loop={false}
-            /> */}
+            <MotionImage
+              src={item.imageUrl}
+              alt={`${item.name} skin`}
+              fill
+              className="absolute object-contain"
+              draggable={false}
+              variants={IMAGE_VARIANTS}
+              animate={currentVariant}
+              initial="inactive"
+            />
             <DotLottieReact
               dotLottieRefCallback={dotLottieRefCallback}
               src="/assets/lottie/saber.lottie"

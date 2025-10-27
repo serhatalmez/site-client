@@ -102,7 +102,7 @@ function MinesBetContainer({
   return (
     <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
       <div className="flex w-full flex-col gap-3">
-        <p className="font-medium text-sm text-light-2">
+        <p className="text-sm font-medium text-light-2">
           <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
         </p>
 
@@ -117,7 +117,7 @@ function MinesBetContainer({
         />
       </div>
       <div className="flex w-full flex-col gap-3">
-        <p className="font-medium text-sm text-light-2">
+        <p className="text-sm font-medium text-light-2">
           <Trans id="mines.number_of_mines">Number of Mines</Trans>
         </p>
         <MinesAmountInput
@@ -132,6 +132,7 @@ function MinesBetContainer({
         className="w-full rounded-lg"
         loading={isCashoutLoading || isPlaceBetLoading}
         onClick={() => handleClick()}
+        sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
         disabled={
           isActiveGame
             ? isCashoutLoading || !round.betAmount || !round.currentMultiplier

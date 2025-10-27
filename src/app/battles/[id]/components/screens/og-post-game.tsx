@@ -20,6 +20,7 @@ interface PostGameSpinnerProps {
   seed: string | undefined;
   userChances?: { id: string; chance: number }[];
   isJackpot?: boolean;
+  onComplete?: () => void;
 }
 
 export const LANDING_TILE = 58;
@@ -34,6 +35,7 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   seed,
   userChances = [],
   isJackpot = false,
+  onComplete,
 }) => {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -149,6 +151,12 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     setTimeout(
       () => {
         clearInterval(intervalId);
+        // Signal completion back to parent after spin window + delay
+        if (onComplete) {
+          setTimeout(() => {
+            onComplete();
+          }, serverInfo?.caseTimings?.POST_GAME_DELAY || 1500);
+        }
       },
       (serverInfo?.caseTimings?.POST_GAME_SPIN || 4000) + 1000,
     );
@@ -162,6 +170,8 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     runAnimation,
     mode,
     serverInfo?.caseTimings?.POST_GAME_SPIN,
+    serverInfo?.caseTimings?.POST_GAME_DELAY,
+    onComplete,
   ]);
 
   const generateTieBreakerUsers = ({

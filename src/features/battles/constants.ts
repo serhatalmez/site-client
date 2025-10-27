@@ -314,7 +314,7 @@ export const GRADE_TO_COLORS = {
   unknown: {
     background:
       "radial-gradient(101.58% 101.58% at 50% 0%, #24293B 0%, #15171E 100%)",
-    stroke: "#1E222F",
+    stroke: "#272D3C",
     main: "#FFFFFFAF",
   },
 };

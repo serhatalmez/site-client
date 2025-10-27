@@ -7,11 +7,17 @@ import { useParams } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { BattleHeader } from "@/app/battles/[id]/components/battle-header";
 import Drops from "@/app/battles/[id]/components/item-cards/drops";
-// import { CaseSpinner } from "@/components/spinner-overlay";
+import PlayerStats from "@/app/battles/[id]/components/player-stats/player-stats";
+import Countdown from "@/app/battles/[id]/components/screens/countdown";
+import getRoundTiming from "@/app/battles/utils/get-round-timing";
+import { SpinnerOverlay } from "@/components/spinner-overlay";
+import GameSpinner from "@/components/unified-game-spinner";
 import { socket } from "@/config/socket";
-import { ERoomType } from "@/features/app/constants/rooms";
-import { SOUND_KEYS } from "@/features/app/constants/sounds";
+import { ERoomType } from "@/constants/rooms";
+import { SOUND_KEYS } from "@/constants/sounds";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {
   BattleSlots,
@@ -25,17 +31,23 @@ import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
   DetailedBattleUserInterface,
+  TieBreakerUserInterface,
 } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { useSocket } from "@/hooks/useSocket";
 import ChevronUp from "@/icons/arrow_up.svg";
+import BattleDivider from "@/icons/battle_divider.svg";
+import BattleDividerHorizontal from "@/icons/battle_divider_horizontal.svg";
+import BattleDividerMobile from "@/icons/battle_divider_mobile.svg";
+import Versus from "@/icons/versus.svg";
+import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
-import getRoundTiming from "../../utils/get-round-timing";
-import { BattleHeader } from "./battle-header";
-import PlayerStats from "./player-stats/player-stats";
+import BattleFinished from "./screens/battle-finished";
+import { GameTie } from "./screens/og-post-game";
+import PreparingState from "./screens/preparing-state";
 
 const DROP_COLUMNS = {
   [EBattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
@@ -47,7 +59,7 @@ const DROP_COLUMNS = {
 
 export default function BattleClient() {
   const { id } = useParams<{ id: string }>();
-
+  const { isMobile } = useDeviceSize();
   const { me, serverInfo } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -60,7 +72,7 @@ export default function BattleClient() {
 
   const {
     data: battleData,
-    isFetching,
+    isFetching: _isFetching,
     isSuccess: isBattleSuccess,
     refetch: refetchBattle,
   } = useQuery({
@@ -68,9 +80,9 @@ export default function BattleClient() {
     queryFn: ({ queryKey }) => getBattleWithId({ id: queryKey[1] as string }),
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
-    enabled: false, // Disable automatic fetching
+    enabled: false,
     refetchOnMount: false,
-    refetchInterval: 10000, // Refetch every 10 seconds
+    refetchInterval: 10000,
   });
 
   useEffect(() => {
@@ -127,11 +139,7 @@ export default function BattleClient() {
   }, [battle?.cases]);
 
   const isTwoRows = useMemo(() => {
-    if (battle?.userMode === EBattlePlayerMode.THREE_V_THREE) {
-      return true;
-    }
-
-    return false;
+    return battle?.userMode === EBattlePlayerMode.THREE_V_THREE;
   }, [battle?.userMode]);
 
   const variant = useMemo(() => {
@@ -177,21 +185,12 @@ export default function BattleClient() {
           );
 
           if (!foundItem) {
-            console.log(
-              "[REFETCH Battle] Item not found for dropId:",
-              dropId,
-              "in case:",
-              currentCase,
-            );
             refetchBattle();
             const lowestValueItem = currentCase.skins.reduce((prev, curr) => {
               if (!prev) return curr;
               return curr.price < prev.price ? curr : prev;
             }, currentCase.skins[0]);
-            console.log(
-              "[REFETCH Battle] Assigning lowest value item to prevent crash:",
-              lowestValueItem.name,
-            );
+
             return lowestValueItem;
           }
 
@@ -206,11 +205,11 @@ export default function BattleClient() {
           return foundItem;
         });
 
-        return userDrops.flat();
+        return userDrops;
       });
 
     return finalDrops;
-  }, [battle, flatCases]);
+  }, [battle, flatCases, refetchBattle]);
 
   const totalWinnings = useMemo(() => {
     return (
@@ -227,6 +226,8 @@ export default function BattleClient() {
       }, 0) || 0
     );
   }, [battle?.users, filledDrops]);
+
+  // Using GameTie for tie-breaker UI; derive winners directly in component props
 
   const calculateWinningPercentage = useCallback(
     (userId: string) => {
@@ -289,7 +290,7 @@ export default function BattleClient() {
         return (userTotal / totalWinnings) * 100;
       }
     },
-    [battle, filledDrops, totalWinnings],
+    [battle, filledDrops, totalWinnings, activeRound],
   );
 
   const calculateAmountWon = useCallback(
@@ -319,14 +320,14 @@ export default function BattleClient() {
         return total + drop.price;
       }, 0);
     },
-    [battle, filledDrops],
+    [battle, filledDrops, activeRound],
   );
 
   const handleReplayBattle = useCallback(() => {
     if (!battle) return;
     let replayIsTie = false;
 
-    if (isTie || battle.battleMode === EBattleMode.JACKPOT) {
+    if (battle.isTie || isTie || battle.battleMode === EBattleMode.JACKPOT) {
       replayIsTie = true;
       setIsTie(false);
     }
@@ -341,13 +342,11 @@ export default function BattleClient() {
     if (serverInfo?.caseTimings === undefined) return;
     if (totalRounds === undefined) return;
 
-    // filledDrops user indexe gore rounda bakiyor, burada rounda gore droplari birlestiriyorum
     const roundDrops = Array.from(
       { length: totalRounds || 0 },
       (_, roundIndex) => filledDrops.map((userDrops) => userDrops[roundIndex]),
     );
 
-    // cases have .amount, need to expand to each round
     const roundCases = battle?.cases.reduce<CaseWithSkinsInterface[][]>(
       (acc, caseItem) => {
         return acc.concat(
@@ -416,7 +415,7 @@ export default function BattleClient() {
                     }));
                   },
                   (serverInfo?.caseTimings?.POST_GAME_SPIN || 5000) +
-                    (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
+                    (serverInfo?.caseTimings?.POST_GAME_DELAY || 1500),
                 );
               } else {
                 return battleBeforeReplay;
@@ -532,6 +531,8 @@ export default function BattleClient() {
 
       if (updatedBattle.isTie) {
         setIsTie(updatedBattle.isTie);
+      } else if (updatedBattle.isTie === false) {
+        setIsTie(false);
       }
 
       setBattle((prev) => ({
@@ -583,9 +584,107 @@ export default function BattleClient() {
     return null;
   }
 
+  const _userChances = usersWithSlots.map((user) => ({
+    id: user.id,
+    chance: calculateWinningPercentage(user.id),
+  }));
+
+  const showDividers = battle.state === BattleStates.PLAYING && !isTie;
+
+  const overlayContent = (
+    <>
+      {showDividers &&
+        usersWithSlots.slice(0, -1).map((_, index) => {
+          const isEven = index % 2 === 0;
+          const isTeamMode =
+            (isEven && battle.userMode === EBattlePlayerMode.TWO_V_TWO) ||
+            battle.battleMode === EBattleMode.GROUP;
+
+          let DesktopIcon = isTeamMode ? BattleDivider : Versus;
+          let MobileIcon = isTeamMode ? BattleDividerMobile : VersusMobile;
+
+          if (isTwoRows) {
+            if (index !== 0) return null;
+
+            DesktopIcon = BattleDividerHorizontal;
+            MobileIcon = BattleDividerHorizontal;
+          }
+
+          return (
+            <div
+              key={`divider-${index}`}
+              className={cn(
+                "absolute z-30 flex h-full w-[21px] flex-col items-center justify-center",
+                isTwoRows && "!w-[250px]",
+              )}
+              style={{
+                left: `${isTwoRows ? 50 : ((index + 1) / usersWithSlots.length) * 100}%`,
+                transform: "translateX(-50%)",
+              }}
+            >
+              <DesktopIcon
+                className={cn(
+                  "hidden h-full w-[24px] md:block",
+                  isTwoRows && "!w-[250px] !block",
+                )}
+              />
+              <MobileIcon
+                className={cn(
+                  "absolute mt-4 h-[74px] w-[21px] md:hidden",
+                  isTwoRows && "!hidden",
+                )}
+              />
+            </div>
+          );
+        })}
+
+      {battle.state === BattleStates.FINISHED && !isTie && (
+        <BattleFinished
+          battle={battle}
+          currentState={battle.state}
+          handleReplayBattle={handleReplayBattle}
+        />
+      )}
+
+      {battle.state === "COUNTDOWN" && (
+        <Countdown
+          eosBlockId={battle.eosBlockId}
+          publicSeed={battle.publicSeed}
+          countFrom={3}
+        />
+      )}
+
+      {isTie && (
+        <GameTie
+          users={battle.users as TieBreakerUserInterface[]}
+          winners={battle.winners?.winningTeamUsers || []}
+          mode={battle.userMode}
+          seed={battle.publicSeed ?? undefined}
+          userChances={
+            battle.battleMode === EBattleMode.JACKPOT ? _userChances : undefined
+          }
+          isJackpot={battle.battleMode === EBattleMode.JACKPOT}
+          onComplete={() => {
+            // Clear tie to allow finished state UI to render
+            setIsTie(false);
+            // Ensure battle state is set to finished if server hasn’t sent it yet
+            setBattle((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    state: BattleStates.FINISHED,
+                    activeRound: -1,
+                  }
+                : prev,
+            );
+          }}
+        />
+      )}
+    </>
+  );
+
   return (
     <div className="relative flex size-full flex-col items-center gap-3">
-      {/* header */}
       <div className="relative flex w-full flex-col items-center gap-3">
         <div className="relative z-10 w-full md:mb-2">
           <BattleHeader
@@ -597,143 +696,55 @@ export default function BattleClient() {
         </div>
       </div>
 
-      {/* main game */}
-      {/* <CaseSpinner
+      <SpinnerOverlay
+        className={cn("w-full", isMobile ? "min-h-[370px]" : "")}
         variant={variant}
         twoRows={isTwoRows}
-        showSeparate={
-          (battle.state === BattleStates.PLAYING && !isTie) ||
-          battle.state === BattleStates.PREPARING
-        }
-        isSpinning={battle.state === BattleStates.PLAYING && !isTie}
-        overlay={
-          <>
-            <BattleFinished
-              battle={battle}
-              currentState={battle.state}
-              handleReplayBattle={handleReplayBattle}
-            />
-
-            {battle.state === BattleStates.PLAYING &&
-              !isTie &&
-              usersWithSlots.slice(0, -1).map((_, index) => {
-                const isEven = index % 2 === 0;
-                const isThird = index !== 2;
-                const isTeamMode =
-                  (isEven && battle.userMode === EBattlePlayerMode.TWO_V_TWO) ||
-                  battle.battleMode === EBattleMode.GROUP;
-
-                let DesktopIcon = isTeamMode ? BattleDivider : Versus;
-                let MobileIcon = isTeamMode
-                  ? BattleDividerMobile
-                  : VersusMobile;
-
-                if (isTwoRows) {
-                  if (index !== 0) return null;
-
-                  DesktopIcon = BattleDividerHorizontal;
-                  MobileIcon = BattleDividerHorizontal;
-                }
-
-                return (
-                  <div
-                    key={`divider-${index}`}
-                    className={cn(
-                      "absolute z-30 flex h-full w-[21px] flex-col items-center justify-center",
-                      isTwoRows && "!w-[250px]",
-                    )}
-                    style={{
-                      left: `${isTwoRows ? 50 : ((index + 1) / usersWithSlots.length) * 100}%`,
-                      transform: "translateX(-50%)",
-                    }}
-                  >
-                    <DesktopIcon
-                      className={cn(
-                        "hidden h-full w-[24px] md:block",
-                        isTwoRows && "!w-[250px] !block",
-                      )}
-                    />
-                    <MobileIcon
-                      className={cn(
-                        "absolute mt-4 h-[74px] w-[21px] md:hidden",
-                        isTwoRows && "!hidden",
-                      )}
-                    />
-                  </div>
-                );
-              })}
-
-            <OverlayContainer className="absolute z-30 flex size-full flex-wrap items-center justify-center p-2">
-              {battle.state === BattleStates.COUNTDOWN && (
-                <Countdown
-                  eosBlockId={battle.eosBlockId}
-                  publicSeed={battle.publicSeed}
-                  countFrom={3}
+        vertical={true}
+        overlay={overlayContent}
+      >
+        <div
+          className={cn(
+            "flex size-full items-stretch ",
+            // For 3v3, lay out six spinners in a 3x2 grid
+            isTwoRows ? "grid grid-cols-3 grid-rows-2" : "flex-row",
+          )}
+        >
+          {usersWithSlots.map((user) => (
+            <div
+              className="relative z-20 flex size-full items-center justify-center"
+              key={user.id}
+            >
+              {battle.state === BattleStates.PREPARING && (
+                <PreparingState
+                  key={`preparing-state-${user.id}`}
+                  battleId={battle.id}
+                  localClientId={me?.id || ""}
+                  user={user}
+                  users={usersWithSlots}
+                  isSelf={me?.id === battle.createdBy}
+                  joinPrice={battle.joinCost}
+                  playerCount={battle.users.length}
+                  slots={slots}
+                  className="pointer-events-auto"
                 />
               )}
-
-              {isTie &&
-                battle.winners &&
-                battle.state !== BattleStates.FINISHED && (
-                  <GameTie
-                    users={battle.users.map((user) => ({
-                      ...user,
-                      repeatCount: 1,
-                      isWinner: false,
-                    }))}
-                    mode={battle.userMode}
-                    winners={battle.winners.winningTeamUsers}
-                    seed={battle.serverSeed + battle.eosBlockId}
-                    userChances={usersWithSlots.map((user) => ({
-                      id: user.id,
-                      chance: calculateWinningPercentage(user.id),
-                    }))}
-                    isJackpot={battle.battleMode === EBattleMode.JACKPOT}
-                  />
-                )}
-            </OverlayContainer>
-          </>
-        }
-      >
-        {usersWithSlots.map((user) => (
-          <div
-            className="pointer-events-none relative z-20 flex size-full items-center justify-center"
-            key={user.id}
-          >
-            {battle.state === BattleStates.PLAYING && !isTie && (
-              <Spinner
+              <GameSpinner
                 key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
-                battle={battle}
-                user={user}
-                drops={filledDrops[user.seat]}
+                gameMode="battle"
+                drop={filledDrops[user.seat]?.[activeRound - 1] ?? null}
+                crate={currentCase as CaseWithSkinsInterface}
                 seat={user.seat}
-                currentRound={activeRound - 1}
-                currentCase={currentCase as CaseWithSkinsInterface}
-                currentBattleState={battle.state}
-                localClientId={me?.id || ""}
+                round={activeRound}
+                orientation="vertical"
                 isGoldenSpin={battle.isGoldenSpin}
                 isFastSpin={battle.isFastSpin}
               />
-            )}
-            {battle.state === BattleStates.PREPARING && (
-              <PreparingState
-                key={`preparing-state-${user.id}`}
-                battleId={battle.id}
-                localClientId={me?.id || ""}
-                user={user}
-                users={usersWithSlots}
-                isSelf={me?.id === battle.createdBy}
-                joinPrice={battle.joinCost}
-                playerCount={battle.users.length}
-                slots={slots}
-                className="pointer-events-auto"
-              />
-            )}
-          </div>
-        ))}
-      </CaseSpinner> */}
+            </div>
+          ))}
+        </div>
+      </SpinnerOverlay>
 
-      {/* player stats */}
       {battle.userMode !== EBattlePlayerMode.THREE_V_THREE ? (
         <>
           <div
@@ -753,7 +764,6 @@ export default function BattleClient() {
             ))}
           </div>
 
-          {/* drops */}
           <div
             className={cn(
               "grid md:gap-2 w-full gap-2 overflow-y-auto max-h-[470px]",
@@ -763,7 +773,7 @@ export default function BattleClient() {
             {usersWithSlots.map((user) => (
               <div key={`drops-${user.id}`} className="w-full">
                 <Drops
-                  key={`player-${user.seat}}-${user.id}`}
+                  key={`player-${user.seat}-${user.id}`}
                   drops={filledDrops[user.seat]}
                   currentState={battle.state}
                   playerMode={battle.userMode}
@@ -796,10 +806,9 @@ export default function BattleClient() {
                     <ChevronUp className="size-3.5 rotate-180 text-light-3" />
                   )}
 
-                  {/* pfps */}
                   <div className="flex -space-x-1.5">
                     {usersWithSlots
-                      .filter((u) => u.seat < 3 === (teamIndex === 0))
+                      .filter((u) => (u.seat < 3 ? 0 : 1) === teamIndex)
                       .map((user) => (
                         <Image
                           key={`pfp-${user.id}`}
@@ -815,10 +824,9 @@ export default function BattleClient() {
                       ))}
                   </div>
 
-                  {/* usernames */}
                   <div className="text-sm font-semibold text-light-1">
                     {usersWithSlots
-                      .filter((u) => u.seat < 3 === (teamIndex === 0))
+                      .filter((u) => (u.seat < 3 ? 0 : 1) === teamIndex)
                       .map((u) =>
                         !u.username
                           ? "Empty"
@@ -836,7 +844,6 @@ export default function BattleClient() {
 
               {!collapsed[teamIndex] && (
                 <>
-                  {/* team stats */}
                   <div
                     className={cn(
                       "grid md:gap-1 w-full gap-1",
@@ -844,7 +851,7 @@ export default function BattleClient() {
                     )}
                   >
                     {usersWithSlots
-                      .filter((u) => u.seat < 3 === (teamIndex === 0))
+                      .filter((u) => (u.seat < 3 ? 0 : 1) === teamIndex)
                       .map((user) => (
                         <PlayerStats
                           key={`player-stats-${user.id}`}
@@ -856,7 +863,6 @@ export default function BattleClient() {
                       ))}
                   </div>
 
-                  {/* team drops */}
                   <div
                     className={cn(
                       "grid md:gap-1 w-full gap-1 overflow-y-auto max-h-[470px]",
@@ -864,11 +870,11 @@ export default function BattleClient() {
                     )}
                   >
                     {usersWithSlots
-                      .filter((u) => u.seat < 3 === (teamIndex === 0))
+                      .filter((u) => (u.seat < 3 ? 0 : 1) === teamIndex)
                       .map((user) => (
                         <div key={`drops-${user.id}`} className="w-full">
                           <Drops
-                            key={`player-${user.seat}}-${user.id}`}
+                            key={`player-${user.seat}-${user.id}`}
                             drops={filledDrops[user.seat]}
                             currentState={battle.state}
                             playerMode={battle.userMode}

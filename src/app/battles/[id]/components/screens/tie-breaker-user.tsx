@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import {
   getPlayerModeTieStyles,
@@ -25,14 +26,18 @@ const TieBreakerUser = ({
   displayWinner,
   ref,
 }: TieBreakerUserProps) => {
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    setAnimate(true);
+  }, []);
+
   return (
     <div
       ref={ref}
       className={cn(
         "flex h-[72px] w-[120px] items-center justify-center relative transition-all duration-300 align-middle",
         getPlayerModeTieStyles(mode, user.seat),
-        // displayWinner &&
-        //   user.isWinner &&
       )}
       style={{
         width:
@@ -44,11 +49,11 @@ const TieBreakerUser = ({
       <div
         className={cn(
           "absolute z-20 h-full w-0 border-b-2 transition-all duration-700 border-transparent",
-          user.isWinner && displayWinner && "w-[2000px]",
+          user.isWinner && displayWinner && animate && "w-[2000px]",
           getPlayerModeTieStyles(mode, user.seat),
         )}
         style={
-          user.isWinner && displayWinner
+          user.isWinner && displayWinner && animate
             ? {
                 transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
                 boxShadow: `0px 0px 32px 10px ${getPlayerModeTileColor(mode, user.seat)}80`,
@@ -64,7 +69,7 @@ const TieBreakerUser = ({
         className={cn(
           "absolute flex size-full items-center justify-center overflow-hidden opacity-20 z-10 transition-all duration-500 ease-in-out",
           user.isWinner && "z-[25]",
-          user.isWinner && displayWinner && "w-[600px]",
+          user.isWinner && displayWinner && animate && "w-[600px]",
         )}
       >
         <div
@@ -92,7 +97,7 @@ const TieBreakerUser = ({
             user.isWinner && "z-[25]",
           )}
         />
-        {displayWinner && user.isWinner && (
+        {displayWinner && user.isWinner && animate && (
           <div
             className={cn(
               "z-10 flex items-center gap-2 text-sm font-semibold text-light-1",

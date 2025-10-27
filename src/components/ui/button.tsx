@@ -4,9 +4,11 @@ import { Loader2 } from "lucide-react";
 import * as React from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import type { SoundKey } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
@@ -59,6 +61,7 @@ export interface ButtonProps
   loading?: boolean;
   requiresAuth?: boolean;
   mobileSize?: VariantProps<typeof buttonVariants>["size"];
+  sound?: SoundKey;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -102,9 +105,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
         if (onClick) {
           onClick(e);
+          if (props.sound) {
+            soundManager.play(props.sound);
+          }
         }
       },
-      [isDisabled, requiresAuth, me, ssoModal, onClick],
+      [isDisabled, requiresAuth, me, ssoModal, onClick, props.sound],
     );
 
     return (

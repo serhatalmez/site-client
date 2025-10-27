@@ -34,6 +34,7 @@ const SOUND_KEYS = {
 
   UPGRADER_SPIN: "UPGRADER_SPIN",
   UPGRADER_SPARKLE: "UPGRADER_SPARKLE",
+  BATTLE_BUTTON_CLICK: "BATTLE_BUTTON_CLICK",
 } as const;
 
 const SOUND_PATHS = {
@@ -50,6 +51,7 @@ const SOUND_PATHS = {
   [SOUND_KEYS.BATTLE_BOINK]: "/sound/battle/battle-boink.ogg",
   [SOUND_KEYS.BATTLE_POSTGAME_START]: "/sound/battle/battle-postgame-start.ogg",
   [SOUND_KEYS.BATTLE_ROUND_END]: "/sound/battle/battle-round-end.ogg",
+  [SOUND_KEYS.BATTLE_BUTTON_CLICK]: "/sound/battle/BUTTON_BATTLES.ogg",
   [SOUND_KEYS.BATTLE_SPINNER_START]: "/sound/battle/battle-spinner-start.ogg",
 
   [SOUND_KEYS.BATTLE_POSTGAME_WIN]: "/sound/battle/postgame-win.ogg",
