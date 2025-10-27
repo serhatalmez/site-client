@@ -7,11 +7,7 @@ import { useShallow } from "zustand/react/shallow";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
-import {
-  calculateOdds,
-  calculateWager,
-  UPGRADER_QUERY_KEYS,
-} from "@/features/upgrader/constants";
+import { UPGRADER_QUERY_KEYS } from "@/features/upgrader/constants";
 import { getUpgraderSkins, placeUpgraderBet } from "@/features/upgrader/domain";
 import type {
   RollType,
@@ -21,6 +17,8 @@ import type {
   UpgraderResultType,
   UpgraderSkinInterface,
 } from "@/features/upgrader/types";
+import { calculateOdds } from "@/utils/calculate-odds";
+import { calculateWager } from "@/utils/calculate-wager";
 
 import UpgraderHeader from "./components/upgrader-header";
 import UpgraderInput from "./components/upgrader-input";
@@ -226,7 +224,6 @@ export default function Upgrader() {
             <UpgraderResult
               type={resultType}
               selectedSkin={selectedSkin}
-              skinValue={selectedSkin?.price}
               clearSkin={handleClearSkin}
             />
           </div>
