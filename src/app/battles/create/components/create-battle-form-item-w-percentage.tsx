@@ -64,14 +64,12 @@ const CreateBattleFormItemWPercentage = ({
       const discountMultiplier = 1 - (discountData.discountPercentage || 0);
       const discountedPrice = Math.round(currentPrice * discountMultiplier);
       setBattleCost(discountedPrice);
-    } else {
-      setBattleCost(currentPrice);
     }
 
     if (selectedVersus) {
       const userCount = playerModeToUserCount[selectedVersus];
       const costForThem = battleCost
-        ? Math.round(battleCost * (1 - percentage))
+        ? battleCost * (1 - percentage)
         : battleCost;
       const costForYou = battleCost * userCount * percentage;
 
@@ -201,7 +199,7 @@ const CreateBattleFormItemWPercentage = ({
                     <div className="relative text-sm font-bold text-green-2">
                       {commafy(costForThem)}
                       <div className="absolute -right-4 -top-3.5 rotate-6 text-[10px] font-medium text-light-4 line-through">
-                        {commafy(currentPrice)}
+                        {commafy(battleCost)}
                       </div>
                     </div>
                   </div>
