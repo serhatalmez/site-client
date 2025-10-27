@@ -10,7 +10,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [fadeClass, setFadeClass] = useState("opacity-0 translate-y-5");
   const isMatchBetting =
-    pathname.startsWith("/match-betting") || pathname.startsWith("/betby-h");
+    pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
   const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
   const effectiveFadeClass = isMatchBetting ? "" : fadeClass;
   const overflowClass = isMatchBetting ? "" : "overflow-x-hidden";
