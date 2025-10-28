@@ -26,7 +26,7 @@ body {
   text-rendering: optimizeLegibility !important;
   -webkit-font-smoothing: antialiased !important;
 }
-
+/* 
 body:has([data-match-betting="true"]) {
   overflow: visible !important;
 }
@@ -34,12 +34,12 @@ body:has([data-match-betting="true"]) {
 main:has([data-match-betting="true"]) {
   height: auto !important;
   overflow-y: visible !important;
-}
-
+} */
+/* 
 [data-page-wrapper="true"][data-match-betting="true"] {
   overflow: visible !important;
   height: auto !important;
-}
+} */
 
 ::selection {
   background: rgb(245, 190, 57);

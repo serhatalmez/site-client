@@ -29,6 +29,7 @@ export default function MatchBettingCatchAll() {
   const chatOpen = useMemo(() => {
     return sidebarStates?.chat;
   }, [sidebarStates]);
+
   const cashierModal = useModal(EModalType.CASHIER);
 
   const init = async () => {
@@ -99,11 +100,12 @@ export default function MatchBettingCatchAll() {
       btRef.current = null;
       (window as Window).bt = null;
     };
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
     const bt = window?.bt;
     if (!bt?.updateOptions) return;
+    if (isMobile) return;
 
     const target = chatOpen ? 320 : 0;
     const current = bt.__currentOffset ?? (chatOpen ? 0 : 320);
@@ -143,7 +145,7 @@ export default function MatchBettingCatchAll() {
   }, [chatOpen]);
 
   return (
-    <div className={`z-20 w-full ${isMobile ? "" : "main-padding"}`}>
+    <div className="size-full">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>
