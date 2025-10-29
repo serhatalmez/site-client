@@ -401,28 +401,31 @@ const GameSpinner = React.memo(function GameSpinner({
       });
 
       // Trigger reveal at a fixed time from correction start to keep sync across spinners
-      setTimeout(() => {
-        // Play bag drop only on final reveal:
-        // - Always for normal spins
-        // - For golden spins, only on the second (final) spin
-        const isFinalReveal =
-          !isCurrentItemGolden || isGoldenSpinActiveRef.current;
-        if (isFinalReveal) {
-          soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
-        }
+      setTimeout(
+        () => {
+          // Play bag drop only on final reveal:
+          // - Always for normal spins
+          // - For golden spins, only on the second (final) spin
+          const isFinalReveal =
+            !isCurrentItemGolden || isGoldenSpinActiveRef.current;
+          if (isFinalReveal) {
+            soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
+          }
 
-        itemRefs.current[winningIndex]?.setWinning(true);
-        displayItemControls.start({
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.3, ease: "easeOut" },
-        });
-        // Intensify vignette during reveal
-        vignetteControls.start({
-          opacity: 1,
-          transition: { duration: 0.25, ease: "easeOut" },
-        });
-      }, spinTimings.correctionDuration + 150);
+          itemRefs.current[winningIndex]?.setWinning(true);
+          displayItemControls.start({
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.3, ease: "easeOut" },
+          });
+          // Intensify vignette during reveal
+          vignetteControls.start({
+            opacity: 1,
+            transition: { duration: 0.25, ease: "easeOut" },
+          });
+        },
+        spinTimings.correctionDuration * 1000 + 150,
+      );
       // Regenerate items with winning item pattern at idle start position
       const newItems = generateIdleItems({
         oldItems,
@@ -524,7 +527,7 @@ const GameSpinner = React.memo(function GameSpinner({
             }
           }, 500);
         },
-        spinTimings.correctionDuration +
+        spinTimings.correctionDuration * 1000 +
           spinTimings.displayDuration +
           extraHoldMs,
       );
