@@ -15,11 +15,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import CoinIcon from "@/icons/coin.svg";
 import HighestPrice from "@/icons/highest_price.svg";
 import LowestPrice from "@/icons/lowest_price.svg";
 import MostPopular from "@/icons/most_popular.svg";
 import Newest from "@/icons/newest.svg";
+import { cn } from "@/lib/utils";
 // Types
 interface CasesHeaderFilterState {
   searchTerm: string;
@@ -73,6 +75,8 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
     [number, number]
   >(filter.volatilityRangePercent);
 
+  const { isMobile, isTablet } = useDeviceSize();
+
   const handleSearchChange = useCallback((value: string) => {
     setSearchTerm(value);
   }, []);
@@ -123,7 +127,13 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
   }, [localVolatilityRange, filter.volatilityRangePercent, setFilter]);
 
   return (
-    <div className="flex w-full flex-col items-center gap-2 lg:flex-row">
+    //mobile use column layout
+    <div
+      className={cn(
+        "flex w-full flex-col items-center gap-2 lg:flex-row",
+        isMobile || isTablet ? "flex-col" : "flex-row",
+      )}
+    >
       <div className="relative w-1/3">
         <Input
           type="text"
@@ -138,8 +148,18 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
         />
       </div>
 
-      <div className="flex w-full flex-row gap-2 md:w-5/6">
-        <div className="flex w-2/3 flex-col gap-1 rounded-lg bg-dark-2 p-2">
+      <div
+        className={cn(
+          "flex w-full flex-row gap-2 md:w-5/6",
+          isMobile || isTablet ? "flex-col" : "flex-row ",
+        )}
+      >
+        <div
+          className={cn(
+            "flex flex-col gap-1 rounded-lg bg-dark-2 p-2",
+            isMobile || isTablet ? "w-full" : "w-2/3",
+          )}
+        >
           <div className="flex items-center justify-between text-xs text-white">
             <span className="flex items-center gap-1">
               <Trans id="cases.header.price_range">Price </Trans>
@@ -157,7 +177,12 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             onValueChange={(val) => setLocalPriceRange(val as [number, number])}
           />
         </div>
-        <div className="flex w-2/3 flex-col gap-1 rounded-lg bg-dark-2 p-2">
+        <div
+          className={cn(
+            "flex flex-col gap-1 rounded-lg bg-dark-2 p-2",
+            isMobile || isTablet ? "w-full" : "w-2/3",
+          )}
+        >
           <div className="flex items-center justify-between text-xs text-white">
             <span>
               <Trans id="cases.header.volatility">Risk</Trans>
