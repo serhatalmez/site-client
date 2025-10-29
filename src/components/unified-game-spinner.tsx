@@ -408,8 +408,14 @@ const GameSpinner = React.memo(function GameSpinner({
           // - For golden spins, only on the second (final) spin
           const isFinalReveal =
             !isCurrentItemGolden || isGoldenSpinActiveRef.current;
+
           if (isFinalReveal) {
             soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
+          }
+
+          const isGoldenSpinIndicative = isGoldenSpin && !isCurrentItemGolden;
+          if (isGoldenSpinIndicative) {
+            soundManager.play(SOUND_KEYS.GOLD_SPIN);
           }
 
           itemRefs.current[winningIndex]?.setWinning(true);
