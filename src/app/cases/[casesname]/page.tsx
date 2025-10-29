@@ -10,7 +10,7 @@ import { SpinnerOverlay } from "@/components/spinner-overlay";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import GameSpinner from "@/components/unified-game-spinner";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import {

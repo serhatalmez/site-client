@@ -202,7 +202,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
               src={item.imageUrl}
               alt={`${item.name} skin`}
               fill
-              className="absolute object-contain"
+              className="absolute object-contain drop-shadow-lg"
               draggable={false}
               variants={IMAGE_VARIANTS}
               animate={currentVariant}
@@ -224,7 +224,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
             src={item.imageUrl}
             alt={`${item.name} skin`}
             fill
-            className="absolute object-contain"
+            className="absolute object-contain drop-shadow-lg"
             draggable={false}
             variants={IMAGE_VARIANTS}
             animate={currentVariant}

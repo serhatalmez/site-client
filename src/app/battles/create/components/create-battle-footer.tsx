@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";

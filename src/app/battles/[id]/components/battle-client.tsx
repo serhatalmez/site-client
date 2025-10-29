@@ -15,8 +15,8 @@ import getRoundTiming from "@/app/battles/utils/get-round-timing";
 import { SpinnerOverlay } from "@/components/spinner-overlay";
 import GameSpinner from "@/components/unified-game-spinner";
 import { socket } from "@/config/socket";
-import { ERoomType } from "@/constants/rooms";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { ERoomType } from "@/features/app/constants/rooms";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {

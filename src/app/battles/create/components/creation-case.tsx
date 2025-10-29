@@ -7,6 +7,12 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import {
+  getVolatilityIndex,
+  getVolatilityLevel,
+  VOLATILITY_COLORS,
+  VOLATILITY_LEVELS,
+} from "@/app/cases/utils/volatility";
 import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
 import { useBattlesStore } from "@/features/battles/store";
@@ -118,61 +124,35 @@ const CreationCase = ({
 
           <div className="mt-4 flex w-full flex-col">
             <div className="relative flex h-1 w-full gap-1">
-              <div
-                className={cn("w-full rounded-l-lg bg-light-5", {
-                  "bg-green-1": volatility < 25,
-                })}
-              />
-              <div
-                className={cn("w-full bg-light-5", {
-                  "bg-yellow-1": volatility >= 25 && volatility < 50,
-                })}
-              />
-              <div
-                className={cn("w-full bg-light-5", {
-                  "bg-yellow-3": volatility >= 50 && volatility < 75,
-                })}
-              />
-              <div
-                className={cn("w-full bg-light-5 rounded-r-lg", {
-                  "bg-red-1": volatility >= 75,
-                })}
-              />
+              {VOLATILITY_LEVELS.map((lvl, idx) => (
+                <div
+                  key={lvl}
+                  className={cn(
+                    "w-full bg-light-5",
+                    idx === 0 && "rounded-l-lg",
+                    idx === VOLATILITY_LEVELS.length - 1 && "rounded-r-lg",
+                    getVolatilityIndex(volatility) === idx &&
+                      VOLATILITY_COLORS[lvl],
+                  )}
+                />
+              ))}
 
               <div
                 className="absolute -bottom-0.5 h-2 w-0.5 bg-white"
-                style={{ left: `${volatility}%` }}
+                style={{ left: `${volatility * 100}%` }}
               />
             </div>
             <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
-              <span
-                className={cn({
-                  "!text-light-1": volatility < 25,
-                })}
-              >
-                L
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatility >= 25 && volatility < 50,
-                })}
-              >
-                M
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatility >= 50 && volatility < 75,
-                })}
-              >
-                H
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatility >= 75,
-                })}
-              >
-                E
-              </span>
+              {VOLATILITY_LEVELS.map((lvl) => (
+                <span
+                  key={lvl}
+                  className={cn({
+                    "!text-light-1": getVolatilityLevel(volatility) === lvl,
+                  })}
+                >
+                  {lvl}
+                </span>
+              ))}
             </div>
           </div>
         </div>

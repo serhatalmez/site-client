@@ -84,6 +84,7 @@ interface CaseInterface {
 interface CaseWithSkinsInterface extends CaseInterface {
   skins: CaseSkinInterface[];
   amount: number;
+  volatility: number;
 }
 
 interface BattleWinnersInterface {
@@ -172,7 +173,6 @@ interface OpenCaseResponse {
   drops: { items: CaseSkinInterface[] }[];
   transactionId: number;
 }
-
 
 type TPrizePoolPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
 type TPrizePoolType = "daily" | "weekly" | "monthly";

@@ -274,7 +274,7 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         }
         ref={arrowRef}
       >
-        <Arrow className="size-6 rotate-90" />
+        <Arrow className="size-6" />
         <Arrow className="size-6 -rotate-90" />
       </div>
 

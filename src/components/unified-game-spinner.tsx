@@ -18,7 +18,7 @@ import {
 } from "@/app/battles/lib/spinner";
 import type { SpinItemRefHandle } from "@/components/spin-item";
 import SpinItem from "@/components/spin-item";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type {
   CaseSkinInterface,
@@ -429,7 +429,14 @@ const GameSpinner = React.memo(function GameSpinner({
         winningIndex: winningIndex,
       });
 
-      // Wait to display the item then return to idle
+      const extraHoldMs =
+        isGoldenSpin && !isCurrentItemGolden
+          ? spinTimings.displayDuration +
+            spinTimings.correctionDuration * 1000 +
+            spinTimings.runningDuration * 1000 +
+            1000
+          : 0;
+
       setTimeout(
         () => {
           if (!crate) return;
@@ -518,8 +525,8 @@ const GameSpinner = React.memo(function GameSpinner({
           }, 500);
         },
         spinTimings.correctionDuration +
-          250 +
-          (spinTimings.displayDuration - 500),
+          spinTimings.displayDuration +
+          extraHoldMs,
       );
     },
     [
@@ -528,8 +535,10 @@ const GameSpinner = React.memo(function GameSpinner({
       gap,
       controls,
       spinTimings.correctionDuration,
+      spinTimings.runningDuration,
       spinTimings.displayDuration,
       displayItemControls,
+      vignetteControls,
       crate,
       log,
       isCurrentItemGolden,
@@ -706,6 +715,61 @@ const GameSpinner = React.memo(function GameSpinner({
           />
         ))}
       </motion.div>
+
+      {/* Top and bottom vignette overlay*/}
+      {orientation === "vertical" && (
+        <>
+          {/* Top vignette */}
+          <div
+            className={cn(
+              "pointer-events-none absolute inset-x-0 top-0 z-[200]",
+              "h-[calc(var(--spinner-item-size)*0.8)]",
+              "bg-gradient-to-b from-dark-3 via-dark-3/20 to-transparent",
+            )}
+          />
+          {/* Bottom vignette */}
+          <div
+            className={cn(
+              "pointer-events-none absolute inset-x-0 bottom-0 z-[200]",
+              "h-[calc(var(--spinner-item-size)*0.8)]",
+              "bg-gradient-to-t from-dark-3 via-dark-3/20 to-transparent",
+            )}
+          />
+          {/* Center Brightness */}
+          <div
+            className={cn(
+              "pointer-events-none absolute inset-x-0 top-1/2 z-[220] -translate-y-1/2",
+              "h-[calc(var(--spinner-item-size)*2)]",
+            )}
+            style={{
+              backdropFilter: "brightness(1.2) saturate(1.05)",
+              WebkitBackdropFilter: "brightness(1.2) saturate(1.05)",
+              // Feather edges: transparent -> opaque -> transparent within the band
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0) 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.35) 70%, rgba(0,0,0,0) 100%)",
+            }}
+          />
+          {/* On reveal vignette increase*/}
+          <motion.div
+            className={cn(
+              "pointer-events-none absolute inset-x-0 top-1/2 z-[221] -translate-y-1/2",
+              "h-[calc(var(--spinner-item-size)*2)]",
+            )}
+            animate={vignetteControls}
+            initial={{ opacity: 0 }}
+            style={{
+              backdropFilter: "brightness(1.35) saturate(1.15)",
+              WebkitBackdropFilter: "brightness(1.35) saturate(1.15)",
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 30%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0) 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 30%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0) 100%)",
+            }}
+          />
+        </>
+      )}
     </div>
   );
 });

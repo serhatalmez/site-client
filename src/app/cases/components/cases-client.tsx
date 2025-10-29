@@ -1,6 +1,5 @@
 "use client";
 
-import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
@@ -15,14 +14,7 @@ import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { CreationCase } from "../../battles/create/components/creation-case";
 import { CasesHeader } from "./case-header";
 
-const parsePriceRange = (range: string): [number, number] => {
-  if (range === "All") return [0, Infinity];
-
-  const [min, max] = range
-    .split("-")
-    .map((str) => parseFloat(str.replace(/[^0-9.]/g, "")));
-  return [min || 0, max || Infinity];
-};
+// price and volatility ranges are handled with sliders now
 
 const applySortOption = (
   a: CaseWithSkinsInterface,
@@ -42,7 +34,8 @@ const applySortOption = (
 const CasesClient = () => {
   const [filter, setFilter] = useState({
     searchTerm: "",
-    priceRange: t`All`,
+    priceRange: [0, 5000] as [number, number],
+    volatilityRangePercent: [0, 100] as [number, number],
     selectedTag: "ALL_TAGS",
     sortOption: "0", // Default to lowest price
   });
@@ -55,7 +48,10 @@ const CasesClient = () => {
   const filteredAndSortedCases = useMemo(() => {
     const cases = casesData?.data || [];
     const searchTermLower = filter.searchTerm.toLowerCase();
-    const [minPrice, maxPrice] = parsePriceRange(filter.priceRange);
+    const [minPrice, maxPrice] = filter.priceRange;
+    const [minVolPct, maxVolPct] = filter.volatilityRangePercent;
+    const minVol = Math.max(0, Math.min(1, minVolPct / 100));
+    const maxVol = Math.max(0, Math.min(1, maxVolPct / 100));
 
     return cases
       .filter((crate) => {
@@ -65,13 +61,13 @@ const CasesClient = () => {
             ? crate.tags.includes(filter.selectedTag as keyof typeof CASE_TAGS)
             : true;
 
-        if (filter.priceRange === "All") return nameMatch && tagMatch;
-
         return (
           nameMatch &&
           tagMatch &&
           crate.price >= minPrice &&
-          crate.price <= maxPrice
+          crate.price <= maxPrice &&
+          crate.volatility >= minVol &&
+          crate.volatility <= maxVol
         );
       })
       .sort((a, b) => applySortOption(a, b, filter.sortOption));
@@ -95,7 +91,7 @@ const CasesClient = () => {
           <CreationCase
             content={caseItem}
             haveAmount={false}
-            volatility={Math.random() * 100}
+            volatility={caseItem.volatility}
           />
         </Link>
       );

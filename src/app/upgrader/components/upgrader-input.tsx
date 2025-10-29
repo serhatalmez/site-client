@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import type { UpgraderInputProps } from "@/features/upgrader/types";
 import Bolt from "@/icons/bolt.svg";
 import Coin from "@/icons/coin.svg";
