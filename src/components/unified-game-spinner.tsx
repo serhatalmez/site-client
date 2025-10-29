@@ -777,6 +777,23 @@ const GameSpinner = React.memo(function GameSpinner({
                 "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 30%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0) 100%)",
             }}
           />
+          <motion.div animate={vignetteControls} initial={{ opacity: 0 }}>
+            <div
+              className={cn(
+                "pointer-events-none absolute inset-x-0 top-0 z-[200]",
+                "h-[calc(var(--spinner-item-size)*1.2)]",
+                "bg-gradient-to-b from-dark-3 via-dark-3/80 to-transparent",
+              )}
+            />
+            {/* Bottom vignette */}
+            <div
+              className={cn(
+                "pointer-events-none absolute inset-x-0 bottom-0 z-[200]",
+                "h-[calc(var(--spinner-item-size)*1.2)]",
+                "bg-gradient-to-t from-dark-3 via-dark-3/80 to-transparent",
+              )}
+            />
+          </motion.div>
         </>
       )}
     </div>

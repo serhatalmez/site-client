@@ -1,10 +1,7 @@
-import type { DotLottie } from "@lottiefiles/dotlottie-react";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { motion, type Variants } from "motion/react";
 import Image from "next/image";
 import React, {
   forwardRef,
-  useCallback,
   useEffect,
   useImperativeHandle,
   useMemo,
@@ -81,9 +78,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
     const [isWinning, setIsWinning] = React.useState(false);
 
     const divRef = useRef<HTMLDivElement>(null);
-    const [dotLottieRefs, setDotLottieRefs] = React.useState<
-      DotLottie[] | null
-    >(null);
+    const videoRef = useRef<HTMLVideoElement | null>(null);
 
     const colorSet = item
       ? GRADE_TO_COLORS[
@@ -97,37 +92,27 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
       setActive(isActive);
     };
 
-    const dotLottieRefCallback = useCallback(
-      (lottie: DotLottie | null) => {
-        lottie?.setFrame(30); // Set initial frame to avoid flash
-        setDotLottieRefs((prev) => {
-          if (prev) {
-            return lottie ? [...prev, lottie] : prev;
-          } else {
-            return lottie ? [lottie] : null;
-          }
-        });
-      },
-      [isGoldItem],
-    );
-
     const handleSetWinning = (winning: boolean) => {
       setActive(false);
       setIsWinning(winning);
     };
 
     useEffect(() => {
-      if (isWinning && dotLottieRefs) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        dotLottieRefs.forEach((dotLottie) => dotLottie.play());
+      const video = videoRef.current;
+      if (!video) return;
+      if (isWinning) {
+        // Play from the beginning when marked as winning
+        try {
+          video.currentTime = 0;
+        } catch {}
+        void video.play();
+      } else {
+        video.pause();
+        try {
+          video.currentTime = 0;
+        } catch {}
       }
-
-      // Stop lottie animation when not winning
-      if (!isWinning && dotLottieRefs) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        dotLottieRefs.forEach((dotLottie) => dotLottie.stop());
-      }
-    }, [isWinning, dotLottieRefs]);
+    }, [isWinning]);
 
     useImperativeHandle(
       ref,
@@ -198,22 +183,32 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
         {/* Gold Animation with DotLottie - only for gold winning items */}
         {isGoldItem && (
           <>
-            <MotionImage
-              src={item.imageUrl}
-              alt={`${item.name} skin`}
-              fill
-              className="absolute object-contain drop-shadow-lg"
-              draggable={false}
-              variants={IMAGE_VARIANTS}
-              animate={currentVariant}
-              initial="inactive"
-            />
-            <DotLottieReact
-              dotLottieRefCallback={dotLottieRefCallback}
-              src="/assets/lottie/saber.lottie"
-              className="absolute z-[9999] size-[200px]"
-              autoplay={false}
-              loop={false}
+            {!isWinning && (
+              <MotionImage
+                src={item.imageUrl}
+                alt={`${item.name} skin`}
+                fill
+                className="absolute object-contain drop-shadow-lg"
+                draggable={false}
+                variants={IMAGE_VARIANTS}
+                animate={currentVariant}
+                initial="inactive"
+              />
+            )}
+            <video
+              ref={videoRef}
+              src="/assets/battles/gold.webm"
+              preload="auto"
+              playsInline
+              muted
+              className="absolute size-[200px] !bg-transparent"
+              onLoadedMetadata={(e) => {
+                e.currentTarget.currentTime = 0;
+              }}
+              onEnded={(e) => {
+                e.currentTarget.currentTime = 0;
+                e.currentTarget.pause();
+              }}
             />
           </>
         )}
