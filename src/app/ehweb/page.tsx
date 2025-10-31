@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useMemo, useRef } from "react";
 import root from "react-shadow";
@@ -14,7 +15,7 @@ import { useModal } from "@/hooks/useModal";
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
   const isInitializedRef = useRef(false);
-  const shadowContainerRef = useRef(null);
+  const shadowContainerRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
 
@@ -143,6 +144,19 @@ export default function MatchBettingCatchAll() {
 
     requestAnimationFrame(animate);
   }, [chatOpen]);
+
+  const searchParams = useSearchParams();
+  const btPath = searchParams.get("bt-path");
+  const prevBtPathRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (prevBtPathRef.current !== null && btPath !== prevBtPathRef.current) {
+      const container = mountRef.current ?? shadowContainerRef.current;
+      if (container)
+        container.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    prevBtPathRef.current = btPath;
+  }, [btPath]);
 
   return (
     <div className="size-full">
