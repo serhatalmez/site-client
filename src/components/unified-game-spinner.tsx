@@ -166,6 +166,10 @@ const GameSpinner = React.memo(function GameSpinner({
         ? currentPositionRef.current
         : null;
 
+      log(
+        `Switching items: preservePosition=${preservePosition ? "true" : "false"}, containerCenter=${containerCenter}`,
+      );
+
       // Fade out current items
       await controls.start({
         opacity: [1, 0],
@@ -183,6 +187,8 @@ const GameSpinner = React.memo(function GameSpinner({
 
       // Update items state
       setItems(newItems);
+
+      log(`Items updated: count=${newItems.length}`);
 
       // Reset position to 6th item (IDLE_START_INDEX) or restore previous position
       if (currentTransform) {
@@ -212,9 +218,11 @@ const GameSpinner = React.memo(function GameSpinner({
         },
       });
 
+      log("Item switch animation completed");
+
       return newItems;
     },
-    [controls, orientation, itemSize, gap],
+    [controls, orientation, itemSize, gap, log],
   );
 
   // Check if current winning item is eligible for golden spin
@@ -236,6 +244,9 @@ const GameSpinner = React.memo(function GameSpinner({
       isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
     });
     setItems(generatedItems);
+    log(
+      `Initial items generated: count=${generatedItems.length}, seed=${itemSeed}, goldenActive=${isGoldenSpin || debugForceGoldenSpin ? "true" : "false"}, orientation=${orientation}`,
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crate, gameMode, seat]);
 
@@ -366,6 +377,10 @@ const GameSpinner = React.memo(function GameSpinner({
         });
       }
 
+      log(
+        `Start idle: fromPosition=${fromPosition ?? "fresh"}, duration=${duration.toFixed(3)}s`,
+      );
+
       // Start the infinite animation
       const targetY = orientation === "vertical" ? -idleEndPos : 0;
       const targetX = orientation === "horizontal" ? -idleEndPos : 0;
@@ -382,7 +397,7 @@ const GameSpinner = React.memo(function GameSpinner({
         },
       });
     },
-    [controls, itemSize, gap, orientation, spinTimings.idleDuration],
+    [controls, itemSize, gap, orientation, spinTimings.idleDuration, log],
   );
 
   const startCorrectionAnimation = useCallback(
@@ -398,6 +413,10 @@ const GameSpinner = React.memo(function GameSpinner({
       const itemPosition = winningIndex * (itemSize + gap) + itemSize / 2;
       const exactPosition = itemPosition - containerCenter;
 
+      log(
+        `Start correction: index=${winningIndex}, exactPosition=${exactPosition.toFixed(2)}, duration=${spinTimings.correctionDuration}s`,
+      );
+
       controls.start({
         y: orientation === "vertical" ? -exactPosition : 0,
         x: orientation === "horizontal" ? -exactPosition : 0,
@@ -411,37 +430,37 @@ const GameSpinner = React.memo(function GameSpinner({
       });
 
       // Trigger reveal at a fixed time from correction start to keep sync across spinners
-      setTimeout(
-        () => {
-          // Play bag drop only on final reveal:
-          // - Always for normal spins
-          // - For golden spins, only on the second (final) spin
-          const isFinalReveal =
-            !isCurrentItemGolden || isGoldenSpinActiveRef.current;
+      setTimeout(() => {
+        log(
+          `Displaying winning item: finalReveal=${!isCurrentItemGolden || isGoldenSpinActiveRef.current ? "true" : "false"}, goldenIndicative=${isGoldenSpin && isCurrentItemGolden ? "true" : "false"}`,
+        );
+        // Play bag drop only on final reveal:
+        // - Always for normal spins
+        // - For golden spins, only on the second (final) spin
+        const isFinalReveal =
+          !isCurrentItemGolden || isGoldenSpinActiveRef.current;
 
-          if (isFinalReveal) {
-            soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
-          }
+        if (isFinalReveal) {
+          soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
+        }
 
-          const isGoldenSpinIndicative = isGoldenSpin && isCurrentItemGolden;
-          if (isGoldenSpinIndicative) {
-            soundManager.play(SOUND_KEYS.GOLD_SPIN);
-          }
+        const isGoldenSpinIndicative = isGoldenSpin && isCurrentItemGolden;
+        if (isGoldenSpinIndicative) {
+          soundManager.play(SOUND_KEYS.GOLD_SPIN);
+        }
 
-          itemRefs.current[winningIndex]?.setWinning(true);
-          displayItemControls.start({
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.3, ease: "easeOut" },
-          });
-          // Intensify vignette during reveal
-          vignetteControls.start({
-            opacity: 1,
-            transition: { duration: 0.25, ease: "easeOut" },
-          });
-        },
-        spinTimings.correctionDuration * 1000 + 150,
-      );
+        itemRefs.current[winningIndex]?.setWinning(true);
+        displayItemControls.start({
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.3, ease: "easeOut" },
+        });
+        // Intensify vignette during reveal
+        vignetteControls.start({
+          opacity: 1,
+          transition: { duration: 0.25, ease: "easeOut" },
+        });
+      }, spinTimings.correctionDuration);
       // Regenerate items with winning item pattern at idle start position
       const newItems = generateIdleItems({
         oldItems,
@@ -450,17 +469,14 @@ const GameSpinner = React.memo(function GameSpinner({
 
       const extraHoldMs =
         isGoldenSpin && !isCurrentItemGolden
-          ? spinTimings.displayDuration +
-            spinTimings.correctionDuration * 1000 +
-            spinTimings.runningDuration * 1000 +
-            1000
+          ? (serverInfo?.caseTimings?.GOLDEN_ANIMATION as number)
           : 0;
 
       setTimeout(
         () => {
           if (!crate) return;
 
-          log("Displaying winning item");
+          log("Post-reveal: preparing next phase");
 
           itemRefs.current[winningIndex]?.setWinning(false);
           displayItemControls.start({
@@ -537,6 +553,7 @@ const GameSpinner = React.memo(function GameSpinner({
               // Normal completion
               setWinningItem(null);
               isGoldenSpinActiveRef.current = false;
+              log("Spin finished - normal completion");
               onFinish?.();
               animationStateRef.current = "idle";
               startIdleAnimation();
@@ -554,19 +571,18 @@ const GameSpinner = React.memo(function GameSpinner({
       gap,
       controls,
       spinTimings.correctionDuration,
-      spinTimings.runningDuration,
       spinTimings.displayDuration,
+      controls,
+      isGoldenSpin,
+      isCurrentItemGolden,
+      serverInfo?.caseTimings?.GOLDEN_ANIMATION,
       displayItemControls,
       vignetteControls,
       crate,
-      log,
-      isCurrentItemGolden,
-      goldenSpinEnabled,
       animateItemSwitch,
       gameMode,
       round,
       seat,
-      isGoldenSpin,
       debugForceGoldenSpin,
       onFinish,
       startIdleAnimation,
@@ -576,6 +592,11 @@ const GameSpinner = React.memo(function GameSpinner({
   useEffect(() => {
     setWinningItem(drop);
     isGoldenSpinActiveRef.current = false;
+    if (drop) {
+      log(
+        `New winning drop received: name="${drop.name}", price=${drop.price}, goldenEligible=${shouldShowAsGold(drop) ? "true" : "false"}`,
+      );
+    }
   }, [drop]);
 
   const startRunningAnimation = useCallback(() => {
@@ -589,6 +610,10 @@ const GameSpinner = React.memo(function GameSpinner({
     // Use current center index + RUN_AHEAD_ITEMS for winning index (dynamic positioning)
     const winningIndex =
       (currentCenterIndexRef.current + 20) % SPINNER_CONSTANTS.NUMBER_OF_ITEMS;
+
+    log(
+      `Start spinning: targetIndex=${winningIndex}, item="${winningItem.name}", duration=${spinTimings.runningDuration}s`,
+    );
 
     // Prepare items for spinning - golden dummy for first golden spin, actual item otherwise
     const newItems = [...items];
@@ -643,6 +668,7 @@ const GameSpinner = React.memo(function GameSpinner({
   // Animation logic - simple and clean
   useEffect(() => {
     if (!winningItem && animationStateRef.current !== "idle") {
+      log("Switching to idle state");
       animationStateRef.current = "idle";
       startIdleAnimation();
     } else if (
@@ -650,6 +676,7 @@ const GameSpinner = React.memo(function GameSpinner({
       (animationStateRef.current === "none" ||
         animationStateRef.current === "idle")
     ) {
+      log("Switching to running state");
       animationStateRef.current = "running";
       startRunningAnimation();
     }

@@ -34,6 +34,7 @@ import type {
   TieBreakerUserInterface,
 } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
+import { useDebug } from "@/hooks/useDebug";
 import { useSocket } from "@/hooks/useSocket";
 import ChevronUp from "@/icons/arrow_up.svg";
 import BattleDivider from "@/icons/battle_divider.svg";
@@ -226,6 +227,12 @@ export default function BattleClient() {
       }, 0) || 0
     );
   }, [battle?.users, filledDrops]);
+  const { log } = useDebug(`BATTLE-CLIENT`);
+
+  // log battle state
+  useEffect(() => {
+    log(`battle state: ${battle?.state}`);
+  }, [battle?.state]);
 
   // Using GameTie for tie-breaker UI; derive winners directly in component props
 
