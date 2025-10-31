@@ -15,8 +15,6 @@ interface UpgraderInputProps {
   minBet: number;
   maxBet: number;
   disabled: boolean;
-  // multiplier related props
-  multiplier: number;
   // roll related props
   rollType: RollType;
   setRollType: (type: RollType) => void;

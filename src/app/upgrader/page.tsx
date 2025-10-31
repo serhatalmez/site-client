@@ -57,11 +57,6 @@ export default function Upgrader() {
     return calculateOdds(selectedSkin.price, playAmount);
   }, [selectedSkin?.price, playAmount]);
 
-  const playMultiplier = useMemo(() => {
-    if (!selectedSkin?.price || playAmount <= 0) return 1;
-    return parseFloat((selectedSkin.price / playAmount).toFixed(2));
-  }, [selectedSkin?.price, playAmount]);
-
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
@@ -194,38 +189,47 @@ export default function Upgrader() {
       <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full flex-col gap-4">
           <UpgraderHeader />
-          <div className="mb-12 mt-8 grid w-full 2xl:grid-cols-3">
-            <UpgraderInput
-              amount={playAmount}
-              setAmount={setPlayAmount}
-              minBet={minMaxBet.min}
-              maxBet={minMaxBet.max}
-              disabled={disabled}
-              multiplier={playMultiplier}
-              rollType={rollType}
-              setRollType={setRollType}
-              odds={odds}
-              skinValue={selectedSkin?.price}
-              handlePlay={handlePlay}
-              setOdds={handleSetOdds}
-              fastMode={fastMode}
-              inputDisabled={inputDisabled}
-              setFastMode={setFastMode}
-            />
-            <UpgraderWheel
-              odds={odds}
-              rollType={rollType}
-              gameInfo={gameInfo}
-              resultType={resultType}
-              skinValue={selectedSkin?.price}
-              resetUpgraderWheel={resetUpgraderWheel}
-              onSpinEnd={handleSpinEnd}
-            />
-            <UpgraderResult
-              type={resultType}
-              selectedSkin={selectedSkin}
-              clearSkin={handleClearSkin}
-            />
+          <div className="grid w-full 2xl:mb-12 2xl:mt-8 2xl:grid-cols-3">
+            <div className="order-1 2xl:order-2">
+              <UpgraderWheel
+                odds={odds}
+                rollType={rollType}
+                gameInfo={gameInfo}
+                resultType={resultType}
+                skinValue={selectedSkin?.price}
+                resetUpgraderWheel={resetUpgraderWheel}
+                onSpinEnd={handleSpinEnd}
+              />
+            </div>
+
+            <div className="order-2 2xl:order-1">
+              <UpgraderInput
+                amount={playAmount}
+                setAmount={setPlayAmount}
+                minBet={minMaxBet.min}
+                maxBet={minMaxBet.max}
+                disabled={disabled}
+                rollType={rollType}
+                setRollType={setRollType}
+                odds={odds}
+                skinValue={selectedSkin?.price}
+                handlePlay={handlePlay}
+                setOdds={handleSetOdds}
+                fastMode={fastMode}
+                inputDisabled={inputDisabled}
+                setFastMode={setFastMode}
+              />
+            </div>
+
+            <div className="order-3 h-4 2xl:hidden"></div>
+
+            <div className="order-4 h-full 2xl:order-3">
+              <UpgraderResult
+                type={resultType}
+                selectedSkin={selectedSkin}
+                clearSkin={handleClearSkin}
+              />
+            </div>
           </div>
           <UpgraderItemsList
             initialData={initialData?.data || []}

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { twMerge } from "tailwind-merge";
 
 import { ItemName } from "@/app/battles/components/item-name";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
@@ -28,7 +27,7 @@ const UpgraderResult = ({
 
   return (
     <div
-      className="cursor-pointer bg-dark-2 p-6 rounded-r-xl"
+      className="h-full min-h-72 cursor-pointer rounded-xl bg-dark-2 p-6 2xl:min-h-0 2xl:rounded-l-none 2xl:rounded-r-xl"
       // style={{ background: mainBackground }}
       onClick={clearSkin}
     >

@@ -5,7 +5,6 @@ import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
-
 import type {
   RollType,
   UpgraderGameInfo,
@@ -134,19 +133,13 @@ const UpgraderWheel = ({
         wheel.style.transition = "none";
         wheel.style.transform = `rotate(${currentRotation - 90}deg)`;
         const maxWinningAngleForOver = 360 * (oddsShown / 100); // Calculate the winning angle based on odds
-        if (rollType === "OVER") {
-          if (isWinning) {
-            angle = 360 - Math.random() * maxWinningAngleForOver;
-          } else {
-            angle = 360 + Math.random() * (360 - maxWinningAngleForOver);
-          }
+
+        if (isWinning) {
+          angle = Math.random() * maxWinningAngleForOver;
         } else {
-          if (isWinning) {
-            angle = Math.random() * maxWinningAngleForOver;
-          } else {
-            angle = 360 - Math.random() * (360 - maxWinningAngleForOver);
-          }
+          angle = 360 - Math.random() * (360 - maxWinningAngleForOver);
         }
+
         soundManager.play(SOUND_KEYS.UPGRADER_SPIN);
 
         angle += 360 * 5; // Spin the wheel multiple times for effect
@@ -288,10 +281,10 @@ const UpgraderWheel = ({
                       Upgrade Chance
                     </p>
 
-                    <p className="text-5xl font-bold text-light-1 transition-all">
+                    <p className="transition-all">
                       <AnimatedNumber
                         value={oddsShown}
-                        className="text-5xl font-bold"
+                        className="text-4xl font-bold text-light-1 2xl:text-5xl"
                         formatter={(value) =>
                           isNaN(value) ? "0.00%" : value.toFixed(2) + "%"
                         }

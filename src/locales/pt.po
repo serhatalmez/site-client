@@ -2748,8 +2748,8 @@ msgstr "Pesquisar itens..."
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-input.tsx
-msgid "upgrader.multiplier"
-msgstr "Multiplicador"
+msgid "upgrader.winpercentage"
+msgstr "Porcentagem de Vitória"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-input.tsx

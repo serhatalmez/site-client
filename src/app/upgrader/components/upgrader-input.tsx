@@ -8,7 +8,6 @@ import type { UpgraderInputProps } from "@/features/upgrader/types";
 import Bolt from "@/icons/bolt.svg";
 import UpgradeIcon from "@/icons/upgrader.svg";
 
-import UpgradeMultiplierInput from "./upgrader-multiplier-input";
 import UpgraderRollChanger from "./upgrader-roll-changer";
 
 const UpgraderInput = ({
@@ -16,7 +15,6 @@ const UpgraderInput = ({
   maxBet,
   amount,
   setAmount,
-  multiplier,
   disabled,
   rollType,
   setRollType,
@@ -35,7 +33,7 @@ const UpgraderInput = ({
   }, [amount]);
 
   return (
-    <div className="z-50 flex flex-col items-center justify-center gap-3 bg-dark-2 p-6 rounded-l-xl">
+    <div className="z-50 flex h-full flex-col items-center justify-center gap-3 rounded-b-xl bg-dark-2 p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
       <div className="flex flex-col gap-3">
         <div className="text-sm font-medium text-light-2">
           <Trans id="upgrader.playAmount">Play Amount</Trans>
@@ -54,24 +52,18 @@ const UpgraderInput = ({
           setTempValue={setTempValue}
         />
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="flex w-full flex-col gap-3">
         <div className="text-sm font-medium text-light-2">
-          <Trans id="upgrader.multiplier">Multiplier</Trans>
+          <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
-        <div className="flex items-center gap-2 max-md:flex-col">
-          <UpgradeMultiplierInput
-            multiplier={multiplier}
-            setOdds={setOdds}
-            disabled={disabled}
-          />
-          <UpgraderRollChanger
-            rollType={rollType}
-            setRollType={setRollType}
-            odds={odds}
-            disabled={disabled}
-            setOdds={setOdds}
-          />
-        </div>
+
+        <UpgraderRollChanger
+          rollType={rollType}
+          setRollType={setRollType}
+          odds={odds}
+          disabled={disabled}
+          setOdds={setOdds}
+        />
       </div>
       <div className="flex w-full items-center justify-between gap-3">
         <Button
