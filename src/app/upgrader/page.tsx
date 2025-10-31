@@ -194,7 +194,7 @@ export default function Upgrader() {
       <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full flex-col gap-4">
           <UpgraderHeader />
-          <div className="flex size-full items-center justify-between gap-6 max-md:flex-col-reverse max-md:gap-16 xl:flex-row">
+          <div className="mb-12 mt-8 grid w-full 2xl:grid-cols-3">
             <UpgraderInput
               amount={playAmount}
               setAmount={setPlayAmount}

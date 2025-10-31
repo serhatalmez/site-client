@@ -14,7 +14,7 @@ const UpgradeMultiplierInput = ({
   disabled?: boolean;
 }) => {
   return (
-    <div className="flex w-full items-center justify-center gap-2 rounded-lg border border-dark-1 bg-dark-1 p-2">
+    <div className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-dark-1 bg-dark-1 p-2">
       <div className="flex w-full min-w-16 items-center gap-2 pl-2">
         <XIcon className="size-4 text-yellow-2" />
         <Input

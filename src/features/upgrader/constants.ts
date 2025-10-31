@@ -6,15 +6,12 @@ const resultCircleStyles = (type: UpgraderResultType) => {
   switch (type) {
     case "selected":
       return {
-        mainBackground: "linear-gradient(180deg, #FFC91A 0%, #4A402C 100%)",
+
         middleCircleBackground: "#181A22",
-        circleBackground: "linear-gradient(180deg, #2D2920 0%, #15171E 100%)",
       };
     case "success":
       return {
-        mainBackground: "linear-gradient(180deg, #58F67C 0%, #2C4A3D 100%)",
         middleCircleBackground: "#181A22",
-        circleBackground: "linear-gradient(180deg, #202D26 0%, #15171E 100%)",
       };
     case "fail":
       return {
