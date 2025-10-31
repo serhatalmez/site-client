@@ -8,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { ItemName } from "@/app/battles/components/item-name";
 import {
@@ -20,6 +21,7 @@ import type { SpinItemRefHandle } from "@/components/spin-item";
 import SpinItem from "@/components/spin-item";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { useAppStore } from "@/features/app/store";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
@@ -61,7 +63,11 @@ const GameSpinner = React.memo(function GameSpinner({
 }: GameSpinnerProps) {
   const { isMobile } = useDeviceSize();
   const { log } = useDebug(`SPINNER-${seat}`);
-
+  const { serverInfo } = useAppStore(
+    useShallow((state) => ({
+      serverInfo: state.serverInfo,
+    })),
+  );
   const spinnerContainer = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(SpinItemRefHandle | null)[]>([]);
   const intersectionObserver = useRef<IntersectionObserver | null>(null);
@@ -103,16 +109,20 @@ const GameSpinner = React.memo(function GameSpinner({
   // Fast spin timing adjustments
   const spinTimings = useMemo(
     () => ({
-      idleDuration: SPINNER_CONSTANTS.IDLE_DURATION, // Keep idle duration constant
-      runningDuration: isFastSpin
-        ? SPINNER_CONSTANTS.FAST_RUNNING_DURATION
-        : SPINNER_CONSTANTS.RUNNING_DURATION,
+      idleDuration: (serverInfo?.caseTimings?.IDLE_DURATION as number) / 1000,
+      runningDuration: (() => {
+        const serverMs = isFastSpin
+          ? serverInfo?.caseTimings?.FAST_SPIN
+          : serverInfo?.caseTimings?.NORMAL_SPIN;
+        // server provides ms; we need seconds for framer-motion
+        return (serverMs as number) / 1000;
+      })(),
       correctionDuration: isFastSpin
         ? SPINNER_CONSTANTS.FAST_CORRECTION_DURATION
         : SPINNER_CONSTANTS.CORRECTION_DURATION,
       displayDuration: isFastSpin
-        ? SPINNER_CONSTANTS.FAST_DISPLAY_DURATION
-        : SPINNER_CONSTANTS.DISPLAY_DURATION,
+        ? (serverInfo?.caseTimings?.FAST_DELAY as number)
+        : (serverInfo?.caseTimings?.NORMAL_DELAY as number),
     }),
     [isFastSpin],
   );
@@ -413,7 +423,7 @@ const GameSpinner = React.memo(function GameSpinner({
             soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
           }
 
-          const isGoldenSpinIndicative = isGoldenSpin && !isCurrentItemGolden;
+          const isGoldenSpinIndicative = isGoldenSpin && isCurrentItemGolden;
           if (isGoldenSpinIndicative) {
             soundManager.play(SOUND_KEYS.GOLD_SPIN);
           }

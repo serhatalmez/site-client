@@ -10,6 +10,7 @@ enum GameType {
 }
 
 interface CaseTimingsInterface {
+  IDLE_DURATION: number;
   NORMAL_SPIN: number;
   NORMAL_DELAY: number;
   GOLDEN_SPIN: number;
