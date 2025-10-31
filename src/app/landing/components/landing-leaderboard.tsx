@@ -216,26 +216,3 @@ export const CreatorLeaderboard = () => {
     </div>
   );
 };
-
-export const CreatorLeaderboardEntries = ({
-  participants,
-  prizeDistribution,
-  boxClassName = "",
-}: {
-  participants: IParticipant[];
-  prizeDistribution: number[];
-  boxClassName?: string;
-}) => {
-  return (
-    <td>
-      {participants.map((participant, index) => (
-        <ParticipantEntry
-          key={index}
-          index={index}
-          item={participant}
-          prize={prizeDistribution[index] || 0}
-        />
-      ))}
-    </td>
-  );
-};

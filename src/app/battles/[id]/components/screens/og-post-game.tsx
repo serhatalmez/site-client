@@ -23,7 +23,7 @@ interface PostGameSpinnerProps {
   onComplete?: () => void;
 }
 
-export const LANDING_TILE = 58;
+const LANDING_TILE = 58;
 export const TILE_WIDTH = 120;
 const TILE_GAP = 0;
 const TILE_AMOUNT = 70;

@@ -155,15 +155,6 @@ export const BattleTeamColors: {
   3: "border-red-2",
 };
 
-export const BattleTieShadows: {
-  [key: number]: string;
-} = {
-  0: "shadow-[0px_5px_0px_#488B1F]",
-  1: "shadow-[0px_5px_0px_#A85E22]",
-  2: "shadow-[0px_5px_0px_#614AA9]",
-  3: "shadow-[0px_5px_0px_#A94A4B]",
-};
-
 export const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
   LATEST: {
     nameId: "battles.sort.latest",

@@ -163,10 +163,4 @@ const generateItems = ({
   return generatedItems;
 };
 
-export {
-  generateIdleItems,
-  generateItems,
-  GOLD_DUMMY_ITEM,
-  shouldUseGoldItem,
-  SPINNER_CONSTANTS,
-};
+export { generateIdleItems, generateItems, GOLD_DUMMY_ITEM, SPINNER_CONSTANTS };

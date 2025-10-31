@@ -8,7 +8,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BattleHeader } from "@/app/battles/[id]/components/battle-header";
-import Drops from "@/app/battles/[id]/components/item-cards/drops";
+import Drops from "@/app/battles/[id]/components/drops";
 import PlayerStats from "@/app/battles/[id]/components/player-stats/player-stats";
 import Countdown from "@/app/battles/[id]/components/screens/countdown";
 import getRoundTiming from "@/app/battles/utils/get-round-timing";

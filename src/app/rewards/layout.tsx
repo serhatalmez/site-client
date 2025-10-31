@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 
-import RewardClient from "./components/rewards-client";
-
 export const metadata: Metadata = {
   title: "Rewards | Daily & Level Cases | CSGOLD",
   description:

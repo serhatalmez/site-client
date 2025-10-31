@@ -1,5 +1,5 @@
 // Auto-generated from CSS flag data
-export interface FlagData {
+interface FlagData {
   width: number;
   height: number;
   dataUrl: string;
