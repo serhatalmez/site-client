@@ -21,6 +21,7 @@ const UpgraderWheel = ({
   skinValue,
   resetUpgraderWheel,
   onSpinEnd,
+  playMultiplier,
 }: {
   odds: number;
   rollType: RollType;
@@ -29,6 +30,7 @@ const UpgraderWheel = ({
   skinValue?: number | null;
   resetUpgraderWheel: () => void;
   onSpinEnd?: () => void;
+  playMultiplier: number;
 }) => {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -91,7 +93,7 @@ const UpgraderWheel = ({
 
       if (wheelRef.current) {
         wheelRef.current.style.transition = "none";
-        wheelRef.current.style.transform = `rotate(${newRotation - 90}deg)`;
+        wheelRef.current.style.transform = `rotate(${newRotation}deg)`;
       }
     },
     [
@@ -131,13 +133,15 @@ const UpgraderWheel = ({
       if (isRolling) {
         let angle = 0;
         wheel.style.transition = "none";
-        wheel.style.transform = `rotate(${currentRotation - 90}deg)`;
-        const maxWinningAngleForOver = 360 * (oddsShown / 100); // Calculate the winning angle based on odds
-
+        wheel.style.transform = `rotate(${currentRotation}deg)`;
+        // find win angle based on odds (roll type doesn't matter for visual spin)
         if (isWinning) {
-          angle = Math.random() * maxWinningAngleForOver;
+          angle = 360 - (oddsShown / 100) * 360 + Math.random() * (360 / 100); // Randomize within winning segment
         } else {
-          angle = 360 - Math.random() * (360 - maxWinningAngleForOver);
+          angle =
+            360 -
+            ((oddsShown + 0.01) / 100) * 360 +
+            Math.random() * (360 - (360 - ((oddsShown + 0.01) / 100) * 360)); // Randomize within losing segment
         }
 
         soundManager.play(SOUND_KEYS.UPGRADER_SPIN);
@@ -152,7 +156,7 @@ const UpgraderWheel = ({
           wheel.addEventListener("transitionend", handleTransitionEnd, {
             once: true,
           });
-          wheel.style.transform = `rotate(${angle - 90}deg)`;
+          wheel.style.transform = `rotate(${angle + 90}deg)`;
           wheel.style.transition = `transform ${spinDuration}ms cubic-bezier(0.12, 0.8, 0.38, 1)`;
         }, 50);
       }
@@ -172,7 +176,6 @@ const UpgraderWheel = ({
       // Reset the wheel if odds or rollType changed
       const wheel = wheelRef.current;
       wheel.style.transition = "none";
-      wheel.style.transform = "rotate(-90deg)";
       setCurrentRotation(0);
     }
   }, [oddsShown, rollType]);
@@ -198,7 +201,7 @@ const UpgraderWheel = ({
                       : "cursor-grab",
                 )}
                 style={{
-                  rotate: "-90deg",
+                  rotate: `-90deg`,
                   touchAction: "none",
                   userSelect: "none",
                 }}
@@ -299,6 +302,18 @@ const UpgraderWheel = ({
                           : `0.0000 - ${oddsShown.toFixed(4)}`}
                       </p>
                     </div>
+
+                    {/* Multiplier display */}
+                    <p
+                      className={cn(
+                        "text-sm font-medium text-light-2 transition-all",
+                        resultType === "success"
+                          ? "opacity-100 text-green-400"
+                          : "opacity-50",
+                      )}
+                    >
+                      {playMultiplier}x
+                    </p>
 
                     {skinValue !== null && skinValue !== undefined && (
                       <p

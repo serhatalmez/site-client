@@ -57,6 +57,11 @@ export default function Upgrader() {
     return calculateOdds(selectedSkin.price, playAmount);
   }, [selectedSkin?.price, playAmount]);
 
+  const playMultiplier = useMemo(() => {
+    if (!selectedSkin?.price || playAmount <= 0) return 1;
+    return parseFloat((selectedSkin.price / playAmount).toFixed(2));
+  }, [selectedSkin?.price, playAmount]);
+
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
@@ -199,6 +204,7 @@ export default function Upgrader() {
                 skinValue={selectedSkin?.price}
                 resetUpgraderWheel={resetUpgraderWheel}
                 onSpinEnd={handleSpinEnd}
+                playMultiplier={playMultiplier}
               />
             </div>
 
