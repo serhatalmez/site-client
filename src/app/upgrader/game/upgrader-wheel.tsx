@@ -12,6 +12,7 @@ import type {
 } from "@/features/upgrader/types";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
 
 const UpgraderWheel = ({
   odds,
@@ -21,7 +22,6 @@ const UpgraderWheel = ({
   skinValue,
   resetUpgraderWheel,
   onSpinEnd,
-  playMultiplier,
 }: {
   odds: number;
   rollType: RollType;
@@ -30,7 +30,6 @@ const UpgraderWheel = ({
   skinValue?: number | null;
   resetUpgraderWheel: () => void;
   onSpinEnd?: () => void;
-  playMultiplier: number;
 }) => {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -274,7 +273,7 @@ const UpgraderWheel = ({
                   <div className="relative flex size-full translate-y-3 flex-col items-center justify-center gap-2 rounded-full p-4 text-center">
                     <p
                       className={cn(
-                        "font-medium transition-all",
+                        "font-medium transition-all duration-300",
                         resultType === "selected" && "text-yellow-2",
                         resultType === "success" && "text-green-2",
                         resultType === "fail" && "text-red-2",
@@ -295,41 +294,24 @@ const UpgraderWheel = ({
                       />
                     </p>
 
-                    <div>
-                      <p className="text-sm text-light-3">
-                        {rollType === "OVER"
-                          ? `${oddsShown.toFixed(4)} - 100.0000`
-                          : `0.0000 - ${oddsShown.toFixed(4)}`}
-                      </p>
-                    </div>
-
-                    {/* Multiplier display */}
-                    <p
-                      className={cn(
-                        "text-sm font-medium text-light-2 transition-all",
-                        resultType === "success"
-                          ? "opacity-100 text-green-400"
-                          : "opacity-50",
-                      )}
-                    >
-                      {playMultiplier}x
+                    <p className="text-sm text-light-3">
+                      {rollType === "OVER"
+                        ? `${oddsShown.toFixed(4)} - 100.0000`
+                        : `0.0000 - ${oddsShown.toFixed(4)}`}
                     </p>
 
                     {skinValue !== null && skinValue !== undefined && (
-                      <p
+                      <div
                         className={cn(
-                          "text-xs font-bold h-4 transition-all flex items-center gap-1",
+                          "transition-all flex items-center gap-1.5 font-bold",
                           resultType === "success"
                             ? "opacity-100 text-green-500"
                             : "opacity-0",
                         )}
                       >
-                        <Coin className="size-3" />
-                        <AnimatedNumber
-                          value={skinValue}
-                          className="text-xs font-bold"
-                        />
-                      </p>
+                        <Coin className="size-3.5" />
+                        <span>{commafy(skinValue)}</span>
+                      </div>
                     )}
                   </div>
                 </div>

@@ -1,12 +1,6 @@
 type UpgraderResultType = "selected" | "success" | "fail" | "empty";
 type RollType = "UNDER" | "OVER";
 
-interface UpgraderResultComponentProps {
-  type: UpgraderResultType;
-  skinValue?: number | null;
-  selectedSkin?: UpgraderSkinInterface | null;
-  clearSkin: () => void;
-}
 
 interface UpgraderInputProps {
   // bet related props

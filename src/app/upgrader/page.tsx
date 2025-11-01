@@ -133,7 +133,7 @@ export default function Upgrader() {
     }
   };
 
-  const { mutate: placeBet } = useMutation({
+  const { mutate: placeBet, isPending: isPlacingBet } = useMutation({
     mutationFn: placeUpgraderBet,
     onSuccess(res) {
       if (res?.success && res.data) {
@@ -204,7 +204,6 @@ export default function Upgrader() {
                 skinValue={selectedSkin?.price}
                 resetUpgraderWheel={resetUpgraderWheel}
                 onSpinEnd={handleSpinEnd}
-                playMultiplier={playMultiplier}
               />
             </div>
 
@@ -222,7 +221,7 @@ export default function Upgrader() {
                 handlePlay={handlePlay}
                 setOdds={handleSetOdds}
                 fastMode={fastMode}
-                inputDisabled={inputDisabled}
+                inputDisabled={inputDisabled || isPlacingBet}
                 setFastMode={setFastMode}
               />
             </div>
@@ -234,6 +233,7 @@ export default function Upgrader() {
                 type={resultType}
                 selectedSkin={selectedSkin}
                 clearSkin={handleClearSkin}
+                playMultiplier={playMultiplier}
               />
             </div>
           </div>

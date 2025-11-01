@@ -60,7 +60,7 @@ const UpgraderRollChanger = ({
         variant={"secondary"}
         size={"md-icon"}
         onClick={() => setRollType(rollType === "UNDER" ? "OVER" : "UNDER")}
-        className="rounded-lg"
+        className="shrink-0"
         disabled={disabled}
       >
         <Rounds className="size-4 text-light-3" />
