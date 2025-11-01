@@ -79,6 +79,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
         (m) => m.default,
       ),
     ),
+    [EModalType.PASSWORD_RESET]: dynamic(() =>
+      import("./password-reset").then((m) => m.PasswordReset),
+    ),
   };
 
 export default function ModalsWrapper() {

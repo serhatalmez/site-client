@@ -53,59 +53,52 @@ const SelfBan = () => {
   const durationOptions = Array.from({ length: 30 }, (_, i) => i + 1);
 
   return (
-    <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
-      <Modal
-        className="overflow-hidden rounded-lg border border-dark-4 bg-dark-4 md:max-w-[440px]"
-        isOpen={isOpen}
-        onClose={closeModal}
-        title={"Self Ban"}
-      >
-        <div className="flex size-full flex-col">
-          <div className="flex w-full flex-col gap-2">
-            <div className="flex w-full flex-col items-start justify-between gap-1">
-              <span className="text-sm font-normal text-white ">
-                Select Ban Duration
-              </span>
-              <div className="w-full">
-                <Select onValueChange={(value) => setDuration(Number(value))}>
-                  <SelectTrigger className="h-10  bg-dark-2 font-normal text-white shadow-dark-2-box">
-                    <SelectValue
-                      placeholder={<Trans id="select.days">Select days</Trans>}
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {durationOptions.map((days) => (
-                      <SelectItem key={days} value={days.toString()}>
-                        {days} {days === 1 ? "day" : "days"}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <span className="mt-1 text-xs font-normal text-foreground">
-                Max 30 days
-              </span>
+    <Modal isOpen={isOpen} onClose={closeModal} title={"Self Ban"}>
+      <div className="flex size-full flex-col">
+        <div className="flex w-full flex-col gap-2">
+          <div className="flex w-full flex-col items-start justify-between gap-1">
+            <span className="text-sm font-normal text-white ">
+              Select Ban Duration
+            </span>
+            <div className="w-full">
+              <Select onValueChange={(value) => setDuration(Number(value))}>
+                <SelectTrigger className="h-10  bg-dark-2 font-normal text-white shadow-dark-2-box">
+                  <SelectValue
+                    placeholder={<Trans id="select.days">Select days</Trans>}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  {durationOptions.map((days) => (
+                    <SelectItem key={days} value={days.toString()}>
+                      {days} {days === 1 ? "day" : "days"}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
+            <span className="mt-1 text-xs font-normal text-foreground">
+              Max 30 days
+            </span>
+          </div>
 
-            <Button
-              className="mt-1 w-full"
-              onClick={handleConfirm}
-              disabled={duration <= 0}
-            >
-              <Hammer />
-              Confirm Self Ban
-            </Button>
+          <Button
+            className="mt-1 w-full"
+            onClick={handleConfirm}
+            disabled={duration <= 0}
+          >
+            <Hammer />
+            Confirm Self Ban
+          </Button>
 
-            <div className="mt-1">
-              <p className="text-xs font-normal text-foreground">
-                Once confirmed, you will be unable to access your account until
-                the selected time period ends. This action cannot be undone.
-              </p>
-            </div>
+          <div className="mt-1">
+            <p className="text-xs font-normal text-foreground">
+              Once confirmed, you will be unable to access your account until
+              the selected time period ends. This action cannot be undone.
+            </p>
           </div>
         </div>
-      </Modal>
-    </div>
+      </div>
+    </Modal>
   );
 };
 

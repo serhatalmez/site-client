@@ -11,12 +11,13 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   fixed?: boolean;
+  fixedToTop?: boolean;
   title?: string | React.ReactNode;
   titleRight?: React.ReactNode;
   titleIcon?: React.ElementType;
   children: React.ReactNode;
   className?: string;
-  insideClassName?: string;
+  contentClassName?: string;
   showHeader?: boolean;
   layoutClassName?: string;
   loading?: boolean;
@@ -28,10 +29,11 @@ const Modal = memo(
     (
       {
         fixed,
+        fixedToTop,
         onClose,
         children,
         className,
-        insideClassName,
+        contentClassName,
         title,
         titleIcon: TitleIcon,
         titleRight,
@@ -46,7 +48,7 @@ const Modal = memo(
           {/* Backdrop */}
           <motion.div
             className={cn(
-              "fixed inset-0 z-[100] flex h-screen w-screen md:items-center items-end justify-center bg-black/40 text-white",
+              "fixed inset-0 z-[9990] flex h-screen w-screen md:items-center items-end justify-center bg-black/40 text-white",
               layoutClassName,
             )}
             initial={{ opacity: 0 }}
@@ -59,28 +61,33 @@ const Modal = memo(
           {/* Modal Content */}
           <motion.div
             className={cn(
-              `fixed left-1/2 top-1/2 z-[101] border border-dark-1 bg-dark-2 
+              `fixed left-1/2 z-[9991] border border-dark-1 bg-dark-2 
                max-md:w-full md:h-auto flex items-center justify-center rounded-t-lg md:rounded-lg 
-               h-[calc(100vh-120px)] max-md:top-auto max-md:bottom-16 max-md:translate-y-0 pb-6`,
+               max-md:top-auto max-md:bottom-16 max-md:translate-y-0`,
+              fixedToTop
+                ? "top-[60px] h-[calc(100vh-60px)] translate-y-0"
+                : fixed
+                  ? "top-1/2 h-[calc(100vh-120px)] translate-y-0 pb-6"
+                  : "top-1/2 h-[calc(100vh-120px)] -translate-y-1/2 pb-6",
               className,
             )}
             initial={{
               opacity: 0,
               scale: 0.8,
               x: "-50%",
-              y: fixed ? "0%" : "-50%",
+              y: fixedToTop ? "0%" : fixed ? "0%" : "-50%",
             }}
             animate={{
               opacity: 1,
               scale: 1,
               x: "-50%",
-              y: fixed ? "0%" : "-50%",
+              y: fixedToTop ? "0%" : fixed ? "0%" : "-50%",
             }}
             exit={{
               opacity: 0,
               scale: 0.95,
               x: "-50%",
-              y: fixed ? "0%" : "-50%",
+              y: fixedToTop ? "0%" : fixed ? "0%" : "-50%",
             }}
             transition={{ duration: 0.3, ease: [0.86, 0, 0.14, 1] }}
             onClick={(e) => e.stopPropagation()}
@@ -107,8 +114,14 @@ const Modal = memo(
               )}
               <div
                 className={cn(
-                  "hide-scrollbar flex size-full flex-col overflow-y-auto px-6 pt-0 text-white max-h-[calc(100vh-12rem)]",
-                  insideClassName,
+                  "hide-scrollbar flex size-full flex-col overflow-y-auto text-white",
+                  // Default padding only if no custom contentClassName is provided
+                  !contentClassName && "px-6",
+                  // Set max-height based on modal type
+                  fixedToTop
+                    ? "max-h-[calc(100vh-120px)]"
+                    : "max-h-[calc(100vh-12rem)]",
+                  contentClassName,
                 )}
                 ref={ref}
               >

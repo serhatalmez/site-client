@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-9 w-full rounded-md px-4 py-3 text-sm font-medium text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-5 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex h-9 w-full rounded-lg px-4 py-3 text-sm font-medium text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-5 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -39,6 +39,7 @@ export interface InputProps
   error?: string | React.ReactNode;
   iconClassName?: string;
   right?: React.ReactNode;
+  label?: string;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -51,6 +52,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       icon,
       iconClassName,
       right,
+      label,
       ...props
     },
     ref,
@@ -59,47 +61,54 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const hasIcon = !!icon;
 
     return (
-      <div className="relative w-full">
-        {icon && (
-          <div
-            className={cn(
-              "absolute left-3 top-1/2 -translate-y-1/2 text-light-5",
-              iconClassName,
-            )}
-          >
-            {icon}
-          </div>
+      <div className="w-full">
+        {label && (
+          <label className="mb-1 block text-sm font-medium text-light-2">
+            {label}
+          </label>
         )}
-        {right && (
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-light-5">
-            {right}
-          </div>
-        )}
-        <input
-          type={type}
-          className={cn(
-            inputVariants({
-              variant,
-              inputSize,
-              hasIcon,
-              className,
-            }),
-            ...(props.error ? "border-red-2" : ""),
+        <div className="relative w-full">
+          {icon && (
+            <div
+              className={cn(
+                "absolute left-3 top-1/2 -translate-y-1/2 text-light-5",
+                iconClassName,
+              )}
+            >
+              {icon}
+            </div>
           )}
-          ref={ref}
-          {...props}
-        />
-        {props.error && (
-          <>
-            {typeof props.error === "string" ? (
-              <div className="absolute left-0 top-full mt-1 text-xs text-red-2">
-                {props.error}
-              </div>
-            ) : (
-              props.error
+          {right && (
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-light-5">
+              {right}
+            </div>
+          )}
+          <input
+            type={type}
+            className={cn(
+              inputVariants({
+                variant,
+                inputSize,
+                hasIcon,
+                className,
+              }),
+              ...(props.error ? "border-red-2" : ""),
             )}
-          </>
-        )}
+            ref={ref}
+            {...props}
+          />
+          {props.error && (
+            <>
+              {typeof props.error === "string" ? (
+                <div className="absolute left-0 top-full mt-1 text-xs text-red-2">
+                  {props.error}
+                </div>
+              ) : (
+                props.error
+              )}
+            </>
+          )}
+        </div>
       </div>
     );
   },

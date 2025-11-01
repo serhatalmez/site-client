@@ -103,7 +103,7 @@ function TipModal() {
 
   return (
     <Modal
-      className="h-[520px] w-[574px] overflow-hidden bg-dark-1 md:min-h-[282px]"
+      className="max-w-screen-2xl"
       isOpen={tipUserModal.isOpen}
       onClose={tipUserModal.closeModal}
       title={<Trans id="tip.modal.title">Send Tip</Trans>}

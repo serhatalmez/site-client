@@ -3,6 +3,7 @@ import { Ban } from "lucide-react";
 
 import Support from "@/icons/support.svg";
 import UserSafety from "@/icons/user-safety.svg";
+
 const GameRulesCards = {
   CHAT: {
     title: msg`Chat Rules`,

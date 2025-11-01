@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { useModalStore } from "@/features/modal/store";
 import { DEBUG_EVENTS, useDebug } from "@/hooks/useDebug";
 
-import DebugContainer from "./debug-container";
+import DebugContainer, { type DebugTab } from "./debug-container";
+import ModalDebugger from "./modal-debugger";
 
 // Function to generate consistent colors from service name
 const generateColorFromService = (serviceName: string): string => {
@@ -34,9 +36,10 @@ const generateColorFromService = (serviceName: string): string => {
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 };
 
-const DebugLogViewer = () => {
-  const { enabled, toggle } = useDebug();
+const DebugPanel = () => {
+  const { enabled } = useDebug();
   const logContainerRef = useRef<HTMLDivElement>(null);
+  const { modals } = useModalStore();
 
   const [logStream, setLogStream] = useState<
     {
@@ -46,7 +49,7 @@ const DebugLogViewer = () => {
     }[]
   >([]);
 
-  const [showTimestamps, setShowTimestamps] = useState(true);
+  const [activeTab, setActiveTab] = useState<string>("logs");
 
   // Listen for debug state changes from other components
   useEffect(() => {
@@ -78,33 +81,6 @@ const DebugLogViewer = () => {
     setLogStream([]);
   }, []);
 
-  const buttons = useMemo(
-    () => [
-      {
-        label: "Clear",
-        onClick: clearLog,
-        variant: "primary" as const,
-      },
-      {
-        label: "Disable",
-        onClick: toggle,
-        variant: "danger" as const,
-      },
-    ],
-    [clearLog, toggle],
-  );
-
-  const toggles = useMemo(
-    () => [
-      {
-        label: "Show Timestamps",
-        checked: showTimestamps,
-        onChange: setShowTimestamps,
-      },
-    ],
-    [showTimestamps, setShowTimestamps],
-  );
-
   // Memoized log display to prevent unnecessary re-renders of individual log items
   const logDisplay = useMemo(() => {
     if (logStream.length === 0) {
@@ -116,13 +92,9 @@ const DebugLogViewer = () => {
         key={`${log.timestamp}-${index}`}
         className="whitespace-pre-wrap leading-relaxed"
       >
-        {showTimestamps && (
-          <>
-            <span className="text-[10px] text-gray-500">
-              {new Date(log.timestamp).toLocaleTimeString()}
-            </span>{" "}
-          </>
-        )}
+        <span className="text-[10px] text-gray-500">
+          {new Date(log.timestamp).toLocaleTimeString()}
+        </span>{" "}
         {log.service && (
           <span
             className="font-mono text-[10px]"
@@ -134,21 +106,66 @@ const DebugLogViewer = () => {
         <span className="text-gray-300">{log.message}</span>
       </div>
     ));
-  }, [logStream, showTimestamps]);
+  }, [logStream]);
+
+  // Modal debugger content
+  const modalDebugContent = useMemo(() => <ModalDebugger />, []);
+
+  // Tab system
+  const tabs: DebugTab[] = useMemo(
+    () => [
+      {
+        id: "logs",
+        label: `Logs (${logStream.length})`,
+        content: (
+          <div ref={logContainerRef} className="space-y-1 text-xs">
+            {logDisplay}
+          </div>
+        ),
+      },
+      {
+        id: "modals",
+        label: `Modals (${Object.values(modals).filter(Boolean).length})`,
+        content: modalDebugContent,
+      },
+    ],
+    [logStream.length, logDisplay, modals, modalDebugContent],
+  );
+
+  const handleTabChange = useCallback((tabId: string) => {
+    setActiveTab(tabId);
+  }, []);
+
+  const getActionsForTab = useCallback(
+    (tabId: string) => {
+      if (tabId === "logs") {
+        return [
+          {
+            label: "Clear",
+            onClick: clearLog,
+            variant: "primary" as const,
+          },
+        ];
+      }
+
+      // Modal actions are handled by the ModalDebugger component
+      return [];
+    },
+    [clearLog],
+  );
 
   return (
     <DebugContainer
+      title="Debug Console"
+      tabs={tabs}
+      defaultTab="logs"
+      buttons={getActionsForTab(activeTab)}
+      onTabChange={handleTabChange}
+      initialSize={{ width: 380, height: 300 }}
       draggable
-      resizable={false}
-      title="Debug Log"
-      toggles={toggles}
-      buttons={buttons}
-    >
-      <div ref={logContainerRef} className="space-y-1 text-xs">
-        {logDisplay}
-      </div>
-    </DebugContainer>
+      resizable
+    />
   );
 };
 
-export default DebugLogViewer;
+export default DebugPanel;

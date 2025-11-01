@@ -7,7 +7,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-import DebugLogViewer from "./debug-log-viewer";
+import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
@@ -56,7 +56,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
             )}
           >
             {children}
-            <DebugLogViewer />
+            <DebugPanel />
           </m.div>
         </LazyMotion>
       </div>

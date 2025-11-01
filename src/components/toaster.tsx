@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
@@ -58,11 +59,20 @@ const ToastTimer = ({
 };
 
 const Toaster = () => {
-  return (
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  return createPortal(
     <ToasterHot
       position="bottom-right"
       containerStyle={{
         bottom: "80px",
+        zIndex: 99999,
       }}
       toastOptions={{
         duration: 5000,
@@ -133,7 +143,8 @@ const Toaster = () => {
           </div>
         );
       }}
-    </ToasterHot>
+    </ToasterHot>,
+    document.body,
   );
 };
 

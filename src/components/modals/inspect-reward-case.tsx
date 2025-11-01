@@ -164,7 +164,7 @@ const InspectRewardCard = () => {
       isOpen={isOpen}
       onClose={handleClose}
       className="md:max-w-screen-lg"
-      insideClassName="gap-3"
+      contentClassName="gap-3 px-6"
       title={
         <div className="flex items-center gap-2">
           <Image

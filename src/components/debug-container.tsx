@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { useDebug } from "@/hooks/useDebug";
 import { cn } from "@/lib/utils";
@@ -28,6 +35,13 @@ interface DebugButton {
   onClick: () => void;
   variant?: "primary" | "secondary" | "danger";
   disabled?: boolean;
+}
+
+export interface DebugTab {
+  id: string;
+  label: string;
+  content: ReactNode;
+  badge?: number | string;
 }
 
 const getValueType = (value: unknown): KeyValuePair["type"] => {
@@ -115,28 +129,37 @@ const KeyValueDisplay = ({
   );
 };
 
-const DebugContainer = ({
-  draggable = false,
-  resizable = true,
-  children,
-  className,
-  data,
-  title,
-  toggles,
-  buttons,
-  initialSize = { width: 320, height: "auto" },
-}: {
+interface DebugContainerProps {
   draggable?: boolean;
   resizable?: boolean;
-  children?: React.ReactNode;
+  children?: ReactNode;
   className?: string;
   data?: Record<string, unknown> | KeyValuePair[];
   title?: string;
   toggles?: DebugToggle[];
   buttons?: DebugButton[];
   initialSize?: { width: number | "auto"; height: number | "auto" };
-}) => {
-  const { enabled } = useDebug();
+  // Tab functionality
+  tabs?: DebugTab[];
+  defaultTab?: string;
+  onTabChange?: (tabId: string) => void;
+}
+
+const DebugContainer = ({
+  draggable = false,
+  resizable = true,
+  children,
+  className,
+  data,
+  title = "Debug Panel",
+  toggles,
+  buttons,
+  initialSize = { width: 320, height: "auto" },
+  tabs,
+  defaultTab,
+  onTabChange,
+}: DebugContainerProps) => {
+  const { enabled, toggle: toggleDebug } = useDebug();
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
@@ -156,6 +179,40 @@ const DebugContainer = ({
     startX: 0,
     startY: 0,
   });
+
+  // Tab management
+  const [activeTab, setActiveTab] = useState<string>(
+    defaultTab || tabs?.[0]?.id || "",
+  );
+
+  const handleTabChange = useCallback(
+    (tabId: string) => {
+      setActiveTab(tabId);
+      onTabChange?.(tabId);
+    },
+    [onTabChange],
+  );
+
+  // Enhanced buttons with debug toggle
+  const enhancedButtons = useMemo(() => {
+    const baseButtons = buttons || [];
+    if (tabs && tabs.length > 0) {
+      return [
+        ...baseButtons,
+        {
+          label: "Close Debug",
+          onClick: toggleDebug,
+          variant: "danger" as const,
+        },
+      ];
+    }
+    return baseButtons;
+  }, [buttons, tabs, toggleDebug]);
+
+  const activeTabData = useMemo(
+    () => tabs?.find((tab) => tab.id === activeTab),
+    [tabs, activeTab],
+  );
 
   // Convert "auto" height to actual pixel value for resizing
   useEffect(() => {
@@ -338,7 +395,8 @@ const DebugContainer = ({
 
   // Memoized button list for performance
   const buttonList = useMemo(() => {
-    if (!buttons || buttons.length === 0) return null;
+    const buttonsToUse = tabs && tabs.length > 0 ? enhancedButtons : buttons;
+    if (!buttonsToUse || buttonsToUse.length === 0) return null;
 
     const getButtonStyles = (variant: DebugButton["variant"] = "secondary") => {
       const baseStyles =
@@ -355,7 +413,7 @@ const DebugContainer = ({
 
     return (
       <div className="flex flex-wrap gap-2">
-        {buttons.map((button, index) => (
+        {buttonsToUse.map((button, index) => (
           <button
             key={`${button.label}-${index}`}
             onClick={button.onClick}
@@ -367,7 +425,7 @@ const DebugContainer = ({
         ))}
       </div>
     );
-  }, [buttons]);
+  }, [buttons, enhancedButtons, tabs]);
 
   if (!enabled) return null;
 
@@ -435,20 +493,60 @@ const DebugContainer = ({
               <div className="space-y-2">{toggleList}</div>
             </div>
           )}
-          {children && (
+
+          {/* Tab Navigation */}
+          {tabs && tabs.length > 1 && (
             <div
               className={cn(
-                (data || toggles) && "mt-3 border-t border-gray-600 pt-3",
+                "mb-3 flex border-b border-gray-600",
+                (data || (toggles && toggles.length > 0)) &&
+                  "mt-3 border-t border-gray-600 pt-3",
               )}
             >
-              {children}
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => handleTabChange(tab.id)}
+                  className={cn(
+                    "relative px-3 py-1 text-xs font-medium transition-colors",
+                    activeTab === tab.id
+                      ? "border-b-2 border-blue-400 text-blue-400"
+                      : "text-gray-400 hover:text-gray-200",
+                  )}
+                >
+                  {tab.label}
+                  {tab.badge !== undefined && (
+                    <span className="ml-1 rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] text-white">
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              ))}
             </div>
+          )}
+
+          {/* Tab Content or Children */}
+          {tabs && tabs.length > 0 ? (
+            <div className="min-h-0 flex-1 overflow-hidden">
+              {activeTabData?.content}
+            </div>
+          ) : (
+            children && (
+              <div
+                className={cn(
+                  (data || (toggles && toggles.length > 0)) &&
+                    "mt-3 border-t border-gray-600 pt-3",
+                )}
+              >
+                {children}
+              </div>
+            )
           )}
           {buttonList && (
             <div
               className={cn(
                 "sticky bottom-0 bg-dark-1/90 backdrop-blur-sm border-t border-gray-600 p-2 -m-3 mt-3 rounded-b-md",
-                (data || toggles || children) && "mt-3",
+                (data || (toggles && toggles.length > 0) || children) && "mt-3",
               )}
             >
               {buttonList}

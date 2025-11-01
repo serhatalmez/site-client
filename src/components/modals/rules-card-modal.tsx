@@ -35,34 +35,19 @@ const RulesCardModal = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      className={cn(
-        "bg-dark-2 border !border-dark-1 rounded p-6 pt-5",
-        gameInfo?.className,
+      title={i18n._(
+        gameInfo?.title || { id: "rules.title", message: "Game Rules" },
       )}
+      className={gameInfo?.className}
     >
       {gameInfo && (
         <div className="flex flex-col gap-6">
-          <div className="flex w-full items-center gap-2">
-            <Rules className="-ml-0.5 size-5 text-light-3" />
-            <span className="w-full text-base font-semibold text-white">
-              {i18n._(gameInfo.title)}
-            </span>
-            <div
-              className="cursor-pointer text-light-5 transition-colors hover:text-yellow-2"
-              onClick={() => {
-                closeModal();
-                setGameInfo(null);
-              }}
-            >
-              <CloseIcon className="size-3 text-light-5" />
-            </div>
-          </div>
           {gameInfo.rules && (
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-3">
               {gameInfo.rules.map((rule, index) => (
-                <div key={index} className="text-sm font-bold text-light-3">
+                <p key={index} className="text-sm text-light-2">
                   {i18n._(rule)}
-                </div>
+                </p>
               ))}
             </div>
           )}
@@ -71,10 +56,10 @@ const RulesCardModal = () => {
               {gameInfo.features.map((feature, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-center gap-2 rounded-3xl border border-light-5 px-4 py-2"
+                  className="flex items-center justify-center gap-2 rounded-full border border-light-5 bg-dark-1 p-3"
                 >
                   <feature.icon className="size-3.5 text-yellow-2" />
-                  <span className="text-xs font-medium leading-none text-light-1">
+                  <span className="text-sm font-medium leading-none text-light-1">
                     {i18n._(feature.text)}
                   </span>
                 </div>
