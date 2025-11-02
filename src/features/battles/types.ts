@@ -127,6 +127,7 @@ interface CaseBattleInterface {
   percentPaid: number;
   fundedPercentage?: number;
   spin?: boolean;
+  percentFunded: number;
 }
 
 interface RankCaseResponse {
