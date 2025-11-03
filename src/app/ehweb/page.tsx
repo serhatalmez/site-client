@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useMemo, useRef } from "react";
 import root from "react-shadow";
