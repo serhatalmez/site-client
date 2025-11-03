@@ -3,8 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import { isBrowser } from "@/utils/is-browser";
 
 export function useDeviceSize() {
-  const [isMobile, setIsMobile] = useState(false);
-  const [isTablet, setIsTablet] = useState(false);
+  const width = isBrowser() ? window.innerWidth : null;
+
+  const [isMobile, setIsMobile] = useState(
+    width !== null ? width < 768 : false,
+  );
+  const [isTablet, setIsTablet] = useState(
+    width !== null ? width >= 768 && width < 1280 : false,
+  );
 
   const prevWidth = useRef(0);
 
