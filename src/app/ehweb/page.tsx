@@ -60,7 +60,6 @@ export default function MatchBettingCatchAll() {
       betSlipOffsetRight: chatOpen ? 320 : 0,
       betSlipOffsetBottom,
       betslipZIndex: 99999,
-      stickyTop: 60,
       onLogin: () => {
         loginModal.openModal();
       },
@@ -147,20 +146,9 @@ export default function MatchBettingCatchAll() {
   }, [chatOpen]);
 
   const searchParams = useSearchParams();
-  const btPath = searchParams.get("bt-path");
-  const prevBtPathRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (prevBtPathRef.current !== null && btPath !== prevBtPathRef.current) {
-      const container = mountRef.current ?? shadowContainerRef.current;
-      if (container)
-        container.scrollIntoView({ block: "start", behavior: "smooth" });
-    }
-    prevBtPathRef.current = btPath;
-  }, [btPath]);
 
   return (
-    <div className="size-full">
+    <div className="min-h-screen w-full max-w-full overflow-hidden">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

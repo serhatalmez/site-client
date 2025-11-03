@@ -116,7 +116,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${euclid.className} ${bungee.variable} relative size-full overflow-hidden bg-dark-4`}
+        className={`${euclid.className} ${bungee.variable} relative min-h-screen bg-dark-4`}
         data-mode="dark"
       >
         <Providers locale={locale}>
@@ -130,14 +130,14 @@ export default async function RootLayout({
             <SiteLoader />
             <CrispWithNoSSR />
 
-            <div className="max-w-screen relative z-10 flex">
+            <div className="max-w-screen relative z-10 flex min-h-screen">
               <AppSidebar />
 
               <Suspense fallback={null}>
                 <ModalsWrapper />
               </Suspense>
               <Toaster />
-              <main className="relative flex size-full h-screen flex-col overflow-hidden">
+              <main className="relative flex min-w-0 flex-1 flex-col">
                 <PageWrapper>{children}</PageWrapper>
               </main>
 
