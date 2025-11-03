@@ -116,9 +116,7 @@ const CasePage = () => {
     const res = await openDemoCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;
 
-    const newDrops = (
-      res.data as unknown as { items: CaseSkinInterface[] }[]
-    ).map((result) => {
+    const newDrops = res.data.drops.map((result) => {
       const wonItem = result.items[0];
       const matchedSkin = caseData.skins.find((skin) => skin.id === wonItem.id);
 

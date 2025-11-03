@@ -3,7 +3,6 @@ import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { EBattleMode } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
-  CaseSkinInterface,
   CaseWithSkinsInterface,
   CreateBattleCaseInterface,
   OpenCaseResponse,
@@ -92,7 +91,7 @@ const openSoloCase = async ({
 
 const openDemoCase = async (caseId: number, amount: number) => {
   return (
-    await api.post<APIResponse<CaseSkinInterface[]>>(`/case/open-demo`, {
+    await api.post<APIResponse<OpenCaseResponse>>(`/case/open-demo`, {
       caseId,
       amount,
     })
