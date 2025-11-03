@@ -35,6 +35,7 @@ export default function MatchBettingCatchAll() {
 
   const init = async () => {
     if (isInitializedRef.current) return;
+    isInitializedRef.current = true;
 
     const res = await getToken();
     const data = res?.data;
@@ -79,7 +80,6 @@ export default function MatchBettingCatchAll() {
 
     btRef.current = new (window as Window).BTRenderer().initialize(options);
     (window as Window).bt = btRef.current;
-    isInitializedRef.current = true;
   };
 
   useEffect(() => {
@@ -152,16 +152,9 @@ export default function MatchBettingCatchAll() {
 
   useEffect(() => {
     if (prevBtPathRef.current !== null && btPath !== prevBtPathRef.current) {
-      const scrollableContainer = document.querySelector(
-        '[data-page-wrapper="true"]',
-      );
-
-      if (scrollableContainer) {
-        scrollableContainer.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        });
-      }
+      const container = mountRef.current ?? shadowContainerRef.current;
+      if (container)
+        container.scrollIntoView({ block: "start", behavior: "smooth" });
     }
     prevBtPathRef.current = btPath;
   }, [btPath]);
