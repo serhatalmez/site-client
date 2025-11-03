@@ -93,6 +93,7 @@ export default function MatchBettingCatchAll() {
 
     return () => {
       isInitializedRef.current = false;
+      shadowContainerRef.current = null;
       if (btRef.current?.kill) {
         try {
           btRef.current.kill();
