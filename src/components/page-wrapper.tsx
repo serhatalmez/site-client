@@ -35,7 +35,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       data-match-betting={isMatchBetting ? "true" : "false"}
       className={`relative flex w-full flex-col max-md:pb-16`}
     >
-      <div className="sticky top-0 z-[99998] flex w-full justify-center bg-transparent">
+      <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>
       <div className="w-full">

@@ -59,6 +59,7 @@ export default function MatchBettingCatchAll() {
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
       betSlipOffsetBottom,
+      stickyTop: 61,
       betslipZIndex: 99999,
       onLogin: () => {
         loginModal.openModal();
@@ -145,10 +146,8 @@ export default function MatchBettingCatchAll() {
     requestAnimationFrame(animate);
   }, [chatOpen]);
 
-  const searchParams = useSearchParams();
-
   return (
-    <div className="min-h-screen w-full max-w-full overflow-hidden">
+    <div className="max-w-full">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

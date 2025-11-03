@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { isBrowser } from "@/utils/is-browser";
 
 export function useDeviceSize() {
-  const width = isBrowser() ? window.innerWidth : null;
+  const width = useMemo(() => (isBrowser() ? window.innerWidth : null), []);
 
   const [isMobile, setIsMobile] = useState(
     width !== null ? width < 768 : false,
@@ -38,7 +38,7 @@ export function useDeviceSize() {
       window.addEventListener("resize", check);
       return () => window.removeEventListener("resize", check);
     }
-  }, [isMobile, isTablet]);
+  }, []);
 
   return { isMobile, isTablet, isDesktop: !isMobile && !isTablet };
 }
