@@ -151,9 +151,16 @@ export default function MatchBettingCatchAll() {
 
   useEffect(() => {
     if (prevBtPathRef.current !== null && btPath !== prevBtPathRef.current) {
-      const container = mountRef.current ?? shadowContainerRef.current;
-      if (container)
-        container.scrollIntoView({ block: "start", behavior: "smooth" });
+      const scrollableContainer = document.querySelector(
+        '[data-page-wrapper="true"]',
+      );
+
+      if (scrollableContainer) {
+        scrollableContainer.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
     }
     prevBtPathRef.current = btPath;
   }, [btPath]);
