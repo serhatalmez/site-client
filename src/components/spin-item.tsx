@@ -9,8 +9,10 @@ import React, {
 } from "react";
 import type { ClassNameValue } from "tailwind-merge";
 
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
 import { Imgproxy } from "./imgproxy";
@@ -208,6 +210,9 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
               onEnded={(e) => {
                 e.currentTarget.currentTime = 0;
                 e.currentTarget.pause();
+              }}
+              onPlay={() => {
+                soundManager.play(SOUND_KEYS.GOLD_SPIN);
               }}
             />
           </>
