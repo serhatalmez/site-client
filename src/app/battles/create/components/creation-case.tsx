@@ -106,6 +106,8 @@ const CreationCase = ({
             alt={content.name}
             className="z-1 relative scale-110"
             pictureClassName="py-6"
+            width={302}
+            height={107}
           />
         </div>
 

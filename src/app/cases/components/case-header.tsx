@@ -134,7 +134,9 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
         isMobile || isTablet ? "flex-col" : "flex-row",
       )}
     >
-      <div className="relative w-1/3">
+      <div
+        className={cn("relative", isMobile || isTablet ? "w-full" : "w-1/3")}
+      >
         <Input
           type="text"
           placeholder={i18n._({
@@ -160,7 +162,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             isMobile || isTablet ? "w-full" : "w-2/3",
           )}
         >
-          <div className="flex items-center justify-between text-xs text-white">
+          <div className="h-6- flex items-center justify-between text-xs text-white">
             <span className="flex items-center gap-1">
               <Trans id="cases.header.price_range">Price </Trans>
               <CoinIcon className="size-3" />
@@ -171,7 +173,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
           </div>
           <RangeSlider
             min={0}
-            max={1000}
+            max={1500}
             minGap={100}
             value={localPriceRange}
             onValueChange={(val) => setLocalPriceRange(val as [number, number])}
