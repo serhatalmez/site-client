@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+/* eslint-disable import/order */
+/* eslint-disable simple-import-sort/imports */
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
@@ -36,6 +38,7 @@ import type {
 import { soundManager } from "@/features/sound/sound-manager";
 import { useDebug } from "@/hooks/useDebug";
 import { useSocket } from "@/hooks/useSocket";
+import { useRoundQueue } from "@/hooks/useRoundQueue";
 import ChevronUp from "@/icons/arrow_up.svg";
 import BattleDivider from "@/icons/battle_divider.svg";
 import BattleDividerHorizontal from "@/icons/battle_divider_horizontal.svg";
@@ -120,6 +123,19 @@ export default function BattleClient() {
   }, [battle?.id]);
 
   const [isTie, setIsTie] = useState<boolean>(false);
+
+  const { enqueueRound, enqueuePostGame, onSpinnerFinish, onRoundEnd } =
+    useRoundQueue({
+      battle,
+      setBattle,
+      onPostGame: (updatedBattle) => {
+        if (updatedBattle.isTie) {
+          setIsTie(true);
+        } else if (updatedBattle.isTie === false) {
+          setIsTie(false);
+        }
+      },
+    });
 
   const [usersWithSlots, setUsersWithSlots] = useState<
     DetailedBattleUserInterface[]
@@ -232,7 +248,7 @@ export default function BattleClient() {
   // log battle state
   useEffect(() => {
     log(`battle state: ${battle?.state}`);
-  }, [battle?.state]);
+  }, [battle?.state, log]);
 
   // Using GameTie for tie-breaker UI; derive winners directly in component props
 
@@ -342,14 +358,11 @@ export default function BattleClient() {
     const battleBeforeReplay = battle;
     const usersBeforeReplay = battle.users as DetailedBattleUserInterface[];
 
-    const roundDropsFromUserIndex = (userIndex: number, round: number) => {
-      return usersBeforeReplay[userIndex]?.drops.slice(0, round) || [];
-    };
-
     if (serverInfo?.caseTimings === undefined) return;
     if (totalRounds === undefined) return;
 
-    const roundDrops = Array.from(
+    // Compute per-round target skins (for id) and durations for UI
+    const roundSkins = Array.from(
       { length: totalRounds || 0 },
       (_, roundIndex) => filledDrops.map((userDrops) => userDrops[roundIndex]),
     );
@@ -383,79 +396,53 @@ export default function BattleClient() {
     const roundTimings = getRoundTiming(
       battle.isGoldenSpin || false,
       battle.isFastSpin || false,
-      roundDrops,
+      roundSkins,
       totalRounds || 0,
       serverInfo?.caseTimings,
       roundCases.flat(),
     );
 
+    // Reset to playing state with empty drops; queue will append per round
     setBattle((prev) => ({
       ...prev!,
       state: BattleStates.PLAYING,
-      activeRound: 1,
-      users: prev!.users.map((user) => ({
-        ...user,
-        drops: roundDropsFromUserIndex(user.seat, 1),
-      })),
+      activeRound: 0,
+      users: prev!.users.map((user) => ({ ...user, drops: [] })),
     }));
 
-    let currentRound = 1;
+    // Enqueue all rounds; the queue ensures strict ordering and waits for spinner finishes
+    for (let r = 1; r <= (totalRounds || 0); r++) {
+      const duration =
+        roundTimings[r - 1] === undefined ? 8000 : roundTimings[r - 1].duration;
 
-    const scheduleNextRound = () => {
-      if (currentRound > totalRounds) return;
+      const drops = usersBeforeReplay.map((u) => {
+        const skin = filledDrops[u.seat]?.[r - 1];
+        return { userId: u.id, itemId: String(skin?.id ?? -1) };
+      });
 
-      setTimeout(
-        () => {
-          setBattle((prev) => {
-            if (!prev) return prev;
-            if ((prev.activeRound || 0) >= (totalRounds || 0)) {
-              if (replayIsTie) {
-                setIsTie(true);
-                setTimeout(
-                  () => {
-                    setIsTie(false);
-                    setBattle((prev) => ({
-                      ...prev!,
-                      state: BattleStates.FINISHED,
-                      activeRound: -1,
-                      users: usersBeforeReplay,
-                    }));
-                  },
-                  (serverInfo?.caseTimings?.POST_GAME_SPIN || 5000) +
-                    (serverInfo?.caseTimings?.POST_GAME_DELAY || 1500),
-                );
-              } else {
-                return battleBeforeReplay;
-              }
-              return prev;
-            }
+      enqueueRound({
+        id: battleBeforeReplay.id,
+        activeRound: r,
+        drops,
+        duration,
+      });
+    }
 
-            return {
-              ...prev,
-              activeRound: (prev.activeRound || 0) + 1,
-              users: prev.users.map((user) => ({
-                ...user,
-                drops: roundDropsFromUserIndex(
-                  user.seat,
-                  (prev.activeRound || 0) + 1,
-                ),
-              })),
-            };
-          });
-
-          currentRound++;
-          if (currentRound <= totalRounds) {
-            scheduleNextRound();
-          }
-        },
-        roundTimings[currentRound - 1] === undefined
-          ? 8000
-          : roundTimings[currentRound - 1].duration,
-      );
-    };
-
-    scheduleNextRound();
-  }, [battle, totalRounds, filledDrops, serverInfo?.caseTimings, isTie]);
+    // After rounds, enqueue post-game (tie or normal)
+    if (replayIsTie) {
+      enqueuePostGame({ ...battleBeforeReplay, isTie: true });
+    } else {
+      enqueuePostGame(battleBeforeReplay);
+    }
+  }, [
+    battle,
+    totalRounds,
+    filledDrops,
+    serverInfo?.caseTimings,
+    isTie,
+    enqueueRound,
+    enqueuePostGame,
+  ]);
 
   function getPlayerAmountWon(playerId: string): {
     amount: number;
@@ -479,11 +466,30 @@ export default function BattleClient() {
     handler: (updatedBattle: Partial<CaseBattleInterface>) => {
       if (updatedBattle.id !== battle?.id) return;
 
-      setBattle((prev) => ({
-        ...prev!,
-        ...updatedBattle,
-        spin: false,
-      }));
+      // Sanitize: do not let queue-managed fields be overridden here
+      setBattle((prev) => {
+        if (!prev) return prev;
+        const {
+          activeRound: _activeRound,
+          spin: _spin,
+          users: updatedUsers,
+          ...rest
+        } = updatedBattle;
+
+        let mergedUsers = prev.users;
+        if (updatedUsers && Array.isArray(updatedUsers)) {
+          mergedUsers = prev.users.map((u) => {
+            const upd = updatedUsers.find((x) => x.id === u.id);
+            return upd ? { ...u, ...upd, drops: u.drops } : u;
+          });
+        }
+
+        return {
+          ...prev,
+          ...rest,
+          users: mergedUsers,
+        };
+      });
     },
   });
 
@@ -499,22 +505,8 @@ export default function BattleClient() {
       duration: number;
     }) => {
       if (roundData.id !== battle?.id) return;
-
-      setBattle((prev) => ({
-        ...prev!,
-        spin: true,
-        activeRound: roundData.activeRound,
-        duration: roundData.duration,
-        users: prev!.users.map((user) => ({
-          ...user,
-          drops: [
-            ...user.drops,
-            Number(
-              roundData.drops?.find((drop) => drop.userId === user.id)?.itemId,
-            ),
-          ],
-        })),
-      }));
+      // Enqueue the round; the queue will mutate battle when it starts processing
+      enqueueRound(roundData);
     },
   });
 
@@ -522,12 +514,8 @@ export default function BattleClient() {
     event: "game:battles:round:end",
     handler: (roundData: { activeRound: number; id: string }) => {
       if (roundData.id !== battle?.id) return;
-
-      setBattle((prev) => ({
-        ...prev!,
-        activeRound: roundData.activeRound,
-        spin: false,
-      }));
+      // Signal queue that the server marked this round as ended; queue will complete only when spinners also finished
+      onRoundEnd(roundData.activeRound);
     },
   });
 
@@ -535,19 +523,8 @@ export default function BattleClient() {
     event: "game:battles:post_game",
     handler: (updatedBattle: CaseBattleInterface) => {
       if (updatedBattle.id !== battle?.id) return;
-
-      if (updatedBattle.isTie) {
-        setIsTie(updatedBattle.isTie);
-      } else if (updatedBattle.isTie === false) {
-        setIsTie(false);
-      }
-
-      setBattle((prev) => ({
-        ...prev!,
-        ...updatedBattle,
-        spin: false,
-        activeRound: -1,
-      }));
+      // Enqueue post-game; will apply after queue drains
+      enqueuePostGame(updatedBattle);
     },
   });
 
@@ -595,6 +572,31 @@ export default function BattleClient() {
     id: user.id,
     chance: calculateWinningPercentage(user.id),
   }));
+
+  //helper function to check waitForOtherGold
+  function waitForOtherGold(user: DetailedBattleUserInterface) {
+    return (() => {
+      const roundIndex = (activeRound || 1) - 1;
+      const thisDrop = filledDrops[user.seat]?.[roundIndex];
+      const isThisGold = !!(
+        battle?.isGoldenSpin &&
+        currentCase?.price &&
+        thisDrop &&
+        thisDrop.price >= (currentCase.price || 0) * 3
+      );
+      const anyOtherGold = usersWithSlots.some((u) => {
+        if (u.seat === user.seat) return false;
+        const d = filledDrops[u.seat]?.[roundIndex];
+        return !!(
+          battle?.isGoldenSpin &&
+          currentCase?.price &&
+          d &&
+          d.price >= (currentCase.price || 0) * 3
+        );
+      });
+      return anyOtherGold && !isThisGold;
+    })();
+  }
 
   const showDividers = battle.state === BattleStates.PLAYING && !isTie;
 
@@ -746,6 +748,8 @@ export default function BattleClient() {
                 orientation="vertical"
                 isGoldenSpin={battle.isGoldenSpin}
                 isFastSpin={battle.isFastSpin}
+                waitForOtherGold={waitForOtherGold(user)}
+                onFinish={() => onSpinnerFinish(user.seat)}
               />
             </div>
           ))}

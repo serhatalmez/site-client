@@ -154,6 +154,19 @@ const CasePage = () => {
 
   if (!caseData) return null;
 
+  function waitForOtherGold(index: number) {
+    return (() => {
+      const thisDrop = drops[index];
+      const isThisGold = !!(
+        goldToggle &&
+        caseData?.price &&
+        thisDrop &&
+        thisDrop.price >= (caseData.price || 0) * 3
+      );
+      return !isThisGold;
+    })();
+  }
+
   return (
     <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
       <CaseHeader caseData={caseData} />
@@ -174,6 +187,7 @@ const CasePage = () => {
                 orientation={useHorizontalLayout ? "horizontal" : "vertical"}
                 isGoldenSpin={goldToggle}
                 isFastSpin={fastToggle}
+                waitForOtherGold={waitForOtherGold(index)}
                 onFinish={handleSpinnerFinish}
               />
             ))}
