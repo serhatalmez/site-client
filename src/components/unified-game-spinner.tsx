@@ -422,7 +422,8 @@ const GameSpinner = React.memo(function GameSpinner({
           ? spinTimings.correctionDuration * 1000 +
             spinTimings.displayDuration +
             spinTimings.goldenAnimationDuration +
-            (isFastSpin ? 150 : 2000)
+            spinTimings.runningDuration +
+            (isFastSpin ? 416 : 2450)
           : 0;
 
       setTimeout(

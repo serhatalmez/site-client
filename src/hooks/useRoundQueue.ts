@@ -4,11 +4,15 @@ import { useCallback, useRef, useState } from "react";
 
 import type { CaseBattleInterface } from "@/features/battles/types";
 
+import { useDebug } from "./useDebug";
+
 type RoundSocketPayload = {
   id: string;
   activeRound: number;
   drops: { userId: string; itemId: string }[];
   duration: number;
+  // when true, this round is part of a local replay (no socket round:end)
+  isReplay?: boolean;
 };
 
 type QueueItem =
@@ -21,6 +25,7 @@ export function useRoundQueue(params: {
   onPostGame?: (updatedBattle: CaseBattleInterface) => void;
 }) {
   const { battle, setBattle, onPostGame } = params;
+  const { log } = useDebug(`ROUND-QUEUE`);
 
   const queueRef = useRef<QueueItem[]>([]);
   const processingRef = useRef<{
@@ -53,10 +58,11 @@ export function useRoundQueue(params: {
       processingRef.current = {
         round: rd.activeRound,
         pendingSeats,
-        ended: false,
+        // For replay, there is no socket "round:end", so treat as ended immediately
+        ended: rd.isReplay ? true : false,
       };
       setProcessingRound(rd.activeRound);
-
+      log(`Processing round ${rd.activeRound}`);
       // Apply the round to the battle state (this is the only place we mutate for rounds)
       setBattle((prev) => ({
         ...prev!,
@@ -94,6 +100,7 @@ export function useRoundQueue(params: {
   const enqueueRound = useCallback(
     (data: RoundSocketPayload) => {
       queueRef.current.push({ type: "round", data });
+      log(`Enqueued round ${data.activeRound} (isReplay: ${data.isReplay})`);
       // Try to kick processing
       setTimeout(processNext, 0);
     },

@@ -425,6 +425,8 @@ export default function BattleClient() {
         activeRound: r,
         drops,
         duration,
+        // mark as replay so queue doesn't wait for socket round:end
+        isReplay: true,
       });
     }
 
@@ -739,7 +741,7 @@ export default function BattleClient() {
                 />
               )}
               <GameSpinner
-                key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
+                key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}-${activeRound}`}
                 gameMode="battle"
                 drop={filledDrops[user.seat]?.[activeRound - 1] ?? null}
                 crate={currentCase as CaseWithSkinsInterface}
