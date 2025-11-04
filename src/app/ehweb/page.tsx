@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useMemo, useRef } from "react";
 import root from "react-shadow";
@@ -14,7 +15,7 @@ import { useModal } from "@/hooks/useModal";
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
   const isInitializedRef = useRef(false);
-  const shadowContainerRef = useRef(null);
+  const shadowContainerRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
 
@@ -29,6 +30,7 @@ export default function MatchBettingCatchAll() {
   const chatOpen = useMemo(() => {
     return sidebarStates?.chat;
   }, [sidebarStates]);
+
   const cashierModal = useModal(EModalType.CASHIER);
 
   const init = async () => {
@@ -56,7 +58,7 @@ export default function MatchBettingCatchAll() {
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
       betSlipOffsetBottom,
-      betslipZIndex: 10,
+      betslipZIndex: 99999,
       stickyTop: 60,
       onLogin: () => {
         loginModal.openModal();
@@ -99,11 +101,12 @@ export default function MatchBettingCatchAll() {
       btRef.current = null;
       (window as Window).bt = null;
     };
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
     const bt = window?.bt;
     if (!bt?.updateOptions) return;
+    if (isMobile) return;
 
     const target = chatOpen ? 320 : 0;
     const current = bt.__currentOffset ?? (chatOpen ? 0 : 320);
@@ -142,8 +145,28 @@ export default function MatchBettingCatchAll() {
     requestAnimationFrame(animate);
   }, [chatOpen]);
 
+  const searchParams = useSearchParams();
+  const btPath = searchParams.get("bt-path");
+  const prevBtPathRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (prevBtPathRef.current !== null && btPath !== prevBtPathRef.current) {
+      const scrollableContainer = document.querySelector(
+        '[data-page-wrapper="true"]',
+      );
+
+      if (scrollableContainer) {
+        scrollableContainer.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+    }
+    prevBtPathRef.current = btPath;
+  }, [btPath]);
+
   return (
-    <div className={`w-full ${isMobile ? "" : "main-padding"}`}>
+    <div className="size-full">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

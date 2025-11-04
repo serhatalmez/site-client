@@ -3,7 +3,6 @@ import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { EBattleMode } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
-  CaseSkinInterface,
   CaseWithSkinsInterface,
   CreateBattleCaseInterface,
   OpenCaseResponse,
@@ -149,7 +148,9 @@ const createBattle = async ({
         isPrivate,
         isFastSpin,
         isCrazy,
-        percentPaid: 1,
+        isFunded,
+        percentFunded: fundedPercentage,
+        percentPaid: isDiscounted ? discountPercentage : 1,
       })
     ).data;
   } else {

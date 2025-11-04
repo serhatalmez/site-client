@@ -16,12 +16,12 @@ import { useAppStore } from "@/features/app/store";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { BATTLE_GAMEMODES, EBattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
-import { EUserRoles } from "@/features/user/types";
+// import { EUserRoles } from "@/features/user/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
 import Clover from "@/icons/clover.svg";
 import DiscountIcon from "@/icons/discount.svg";
 import InfoFilled from "@/icons/info_filled.svg";
-import PortionIcon from "@/icons/portion.svg";
+// import PortionIcon from "@/icons/portion.svg";
 import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
 
@@ -293,21 +293,19 @@ export function CreateBattleForm() {
             Icon={DiscountIcon}
             minPercentage={0.2}
             maxPercentage={0.8}
-            disabled={isFunded}
+            disabled={false}
             setState={() => {
-              if (!isFunded) {
-                useBattlesStore.setState({
-                  isDiscounted: !isDiscounted,
-                });
-                useBattlesStore.setState({ discountPercentage: 0 });
-              }
+              useBattlesStore.setState({
+                isDiscounted: !isDiscounted,
+              });
+              useBattlesStore.setState({ discountPercentage: 0 });
             }}
             percentage={discountPercentage}
             setPercentage={(value) => {
               useBattlesStore.setState({ discountPercentage: value });
             }}
           />
-          {me?.role == EUserRoles.YOUTUBER && (
+          {/* {me?.role == EUserRoles.YOUTUBER && (
             <CreateBattleFormItemWPercentage
               title={
                 <Trans id="battle.options.sponsored.title">Sponsored</Trans>
@@ -325,20 +323,23 @@ export function CreateBattleForm() {
               minPercentage={0.2}
               maxPercentage={1.0}
               selectedVersus={selectedVersus}
-              // currentPrice={totalCost}
-              disabled={true}
+              currentPrice={totalCost}
+              discountData={{
+                isDiscounted,
+                discountPercentage,
+              }}
               setState={() => {
-                if (!isDiscounted) {
-                  useBattlesStore.setState({
-                    isFunded: !isFunded,
-                  });
-                  useBattlesStore.setState({ fundedPercentage: 1.0 });
-                }
+                useBattlesStore.setState({
+                  isFunded: !isFunded,
+                });
+                useBattlesStore.setState({ fundedPercentage: 0 });
               }}
               percentage={fundedPercentage}
-              setPercentage={() => {}}
+              setPercentage={(value) => {
+                useBattlesStore.setState({ fundedPercentage: value });
+              }}
             />
-          )}
+          )} */}
         </div>
       </div>
     </div>
