@@ -27,8 +27,8 @@ export default function MatchBettingCatchAll() {
   );
 
   const chatOpen = useMemo(() => {
-    return sidebarStates?.chat;
-  }, [sidebarStates]);
+    return sidebarStates?.chat && !isMobile;
+  }, [sidebarStates, isMobile]);
 
   const cashierModal = useModal(EModalType.CASHIER);
 
