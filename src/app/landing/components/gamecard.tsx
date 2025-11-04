@@ -1,7 +1,8 @@
-import { Imgproxy } from "@/components/imgproxy";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
+
+import { Imgproxy } from "@/components/imgproxy";
 
 interface GameCardProps {
   path: string;

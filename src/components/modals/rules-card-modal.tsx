@@ -8,9 +8,6 @@ import { Modal } from "@/components/modal";
 import { GameRulesCards } from "@/constants/rules-cards";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import CloseIcon from "@/icons/close.svg";
-import Rules from "@/icons/rules.svg";
-import { cn } from "@/lib/utils";
 
 interface IGameRules {
   title: MessageDescriptor;

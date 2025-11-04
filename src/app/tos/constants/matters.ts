@@ -770,7 +770,7 @@ const introContent = [
     content: `Before creating a CSGOLD account ("Account"), accessing the Website, or engaging with CSGOLD in any way, we encourage you to carefully read this Agreement. If you have any questions regarding the Terms or the Privacy Policy, please contact us at support@csgold.bet.`,
   },
   {
-    content: `Using CSGOLD as a trading platform may result in your account being locked.`
+    content: `Using CSGOLD as a trading platform may result in your account being locked.`,
   },
 ];
 

@@ -22,8 +22,6 @@ import GiftFilled from "@/icons/gift_filled.svg";
 import Leaderboard from "@/icons/leaderboard.svg";
 import { commafy } from "@/utils/commafy";
 
-import ParticipantEntry from "./participiant-entry";
-
 export const CreatorLeaderboard = () => {
   const [participants, setParticipants] = useState<IParticipant[]>([]);
   const [haveUsedCode, setHaveUsedCode] = useState(false);

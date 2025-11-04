@@ -7,7 +7,7 @@ import React, { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import Clock from "@/icons/clock.svg";
 import { cn } from "@/lib/utils";
-import { calculateTimeLeft } from "@/utils/time-formatter";
+// import { calculateTimeLeft } from "@/utils/time-formatter";
 
 interface EventCardProps {
   title: string | React.ReactNode;
@@ -29,10 +29,10 @@ const EventCard = (eventData: EventCardProps) => {
 
   useEffect(() => {
     const updateTimeLeft = () => {
-      const timeLeft = calculateTimeLeft(endDate);
-      if (timeLeftRef.current) {
-        timeLeftRef.current.textContent = timeLeft;
-      }
+      // const timeLeft = calculateTimeLeft(endDate);
+      // if (timeLeftRef.current) {
+      //   timeLeftRef.current.textContent = timeLeft;
+      // }
     };
 
     updateTimeLeft();

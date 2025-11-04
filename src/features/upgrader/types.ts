@@ -1,7 +1,6 @@
 type UpgraderResultType = "selected" | "success" | "fail" | "empty";
 type RollType = "UNDER" | "OVER";
 
-
 interface UpgraderInputProps {
   // bet related props
   amount: number;
@@ -63,7 +62,6 @@ export type {
   UpgraderBetResponseInterface,
   UpgraderGameInfo,
   UpgraderInputProps,
-  UpgraderResultComponentProps,
   UpgraderResultType,
   UpgraderSkinInterface,
 };
