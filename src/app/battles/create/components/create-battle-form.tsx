@@ -307,7 +307,9 @@ export function CreateBattleForm() {
               useBattlesStore.setState({ discountPercentage: value });
             }}
           />
-          {me?.role == EUserRoles.YOUTUBER && (
+          {(me?.role == EUserRoles.YOUTUBER ||
+            me?.role == EUserRoles.ADMINISTRATOR ||
+            me?.role == EUserRoles.OWNER) && (
             <CreateBattleFormItemWPercentage
               title={
                 <Trans id="battle.options.sponsored.title">Sponsored</Trans>
