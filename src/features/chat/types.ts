@@ -19,7 +19,7 @@ enum EMessageType {
 }
 
 type IChatMessageBase = {
-  id: string;
+  id: number;
   type: EMessageType;
   room: EChatRoom;
   createdAt: string;

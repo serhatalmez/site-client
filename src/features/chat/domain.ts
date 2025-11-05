@@ -1,3 +1,5 @@
+import axios from "axios";
+
 import { api } from "@/config/api";
 import type { EChatRoom, IChatMessage } from "@/features/chat/types";
 import type { APIResponse } from "@/types/api";
@@ -20,4 +22,8 @@ const sendChatMessage = async ({
   });
 };
 
-export { getChatMessages, sendChatMessage };
+const hideChatMessage = async (messageId: number) => {
+  await axios.patch(`https://rainabuse-api.csgold.gg/chat/${messageId}/hide`);
+};
+
+export { getChatMessages, hideChatMessage, sendChatMessage };

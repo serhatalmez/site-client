@@ -1,5 +1,5 @@
 import { PopoverTrigger } from "@radix-ui/react-popover";
-import { AtSign } from "lucide-react";
+import { AtSign, Trash } from "lucide-react";
 import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -8,6 +8,7 @@ import { ChatUserWon } from "@/components/chat/app-chat-user-won";
 import { MessageContent } from "@/components/chat/MessageContent";
 import DisplayUser from "@/components/display-user";
 import { useAppStore } from "@/features/app/store";
+import { hideChatMessage } from "@/features/chat/domain";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
@@ -127,6 +128,20 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                 >
                   <AtSign size={18} />
                 </Button>
+                {(me?.role === "OWNER" ||
+                  me?.role === "ADMINISTRATOR" ||
+                  me?.role === "MODERATOR") && (
+                  <Button
+                    onClick={async () => {
+                      await hideChatMessage(message.id);
+                    }}
+                    variant="secondary"
+                    className="text-light-3 hover:text-light-2"
+                    size={"icon"}
+                  >
+                    <Trash size={18} />
+                  </Button>
+                )}
               </PopoverContent>
             )}
 
