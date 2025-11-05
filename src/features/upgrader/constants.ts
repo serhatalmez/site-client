@@ -6,7 +6,6 @@ const resultCircleStyles = (type: UpgraderResultType) => {
   switch (type) {
     case "selected":
       return {
-
         middleCircleBackground: "#181A22",
       };
     case "success":

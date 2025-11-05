@@ -38,10 +38,11 @@ const RainTip = () => {
 
     if (isNaN(amount) || amount < MIN_TIP_AMOUNT) {
       toast.error(
-        i18n._({
-          id: "tip.invalid.amount",
-          message: `Minimum tip amount is ${MIN_TIP_AMOUNT}`,
-        }),
+        <Trans
+          id="tip.invalid.amount"
+          message="Minimum tip amount is {min}"
+          values={{ min: MIN_TIP_AMOUNT }}
+        />,
       );
       return;
     }

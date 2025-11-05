@@ -251,7 +251,7 @@ const CaseSelector = () => {
               <CreationCase
                 key={battleCase.id}
                 content={battleCase}
-                volatility={Math.random() * 100}
+                volatility={battleCase.volatility}
               />
             ))}
           </div>

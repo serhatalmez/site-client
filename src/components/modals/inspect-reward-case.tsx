@@ -17,7 +17,6 @@ import type { CaseSkinInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
-import { cn } from "@/lib/utils";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 import { Button } from "../ui/button";
@@ -98,6 +97,7 @@ const InspectRewardCard = () => {
         updatedAt: new Date(),
         isRankCase: false,
         amount: 1,
+        volatility: 0,
       };
     }
     return {
@@ -111,6 +111,7 @@ const InspectRewardCard = () => {
       updatedAt: new Date(),
       isRankCase: !!data.rank,
       amount: 1,
+      volatility: 0,
     };
   };
 

@@ -26,8 +26,8 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
 
-const getGameIcon = (gameType: GameType) => {
-  const game = games[gameType];
+export const getGameIcon = (gameType: GameType) => {
+  const game = Games[gameType];
   if (game) {
     return <game.icon />;
   }

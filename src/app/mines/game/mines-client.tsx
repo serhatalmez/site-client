@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import GameHeader from "@/components/game-header";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { MinesGameStates } from "@/features/mines/constants";
@@ -11,13 +12,12 @@ import type {
   MinesInterface,
   RoundStateInterface,
 } from "@/features/mines/types";
+import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 
 import MinesBetContainer from "./bet-input/mines-bet-container";
-import MinesHeader from "./header/mines-header";
 import MinesGameContainer from "./mines-game-container";
-import GameHeader from "@/components/game-header";
-import { GameType } from "@/features/site/types";
+
 function MinesClient() {
   const { me } = useAppStore(
     useShallow((state) => ({
