@@ -64,6 +64,8 @@ const CreateBattleFormItemWPercentage = ({
       const discountMultiplier = 1 - (discountData.discountPercentage || 0);
       const discountedPrice = Math.round(currentPrice * discountMultiplier);
       setBattleCost(discountedPrice);
+    } else {
+      setBattleCost(currentPrice);
     }
 
     if (selectedVersus) {
