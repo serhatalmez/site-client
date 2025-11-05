@@ -216,11 +216,7 @@ const CaseSelector = () => {
                   onValueChange={handleSortOrderChange}
                   value={filters.sortOrder.toString()}
                 >
-                  <SelectTrigger
-                    size="sm"
-                    className="h-10 shadow-none"
-                    variant="dark"
-                  >
+                  <SelectTrigger size="sm" className="h-10 shadow-none">
                     <SelectValue
                       placeholder={<Trans id="sort.by">Sort By</Trans>}
                     />

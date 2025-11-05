@@ -24,6 +24,8 @@ interface PreparingStateProps {
   playerCount: number;
   slots: number;
   className?: string;
+  isFunded?: boolean;
+  percentFunded?: number;
 }
 
 const PreparingState: React.FC<PreparingStateProps> = ({
@@ -36,6 +38,8 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   playerCount,
   slots,
   className,
+  isFunded,
+  percentFunded,
 }) => {
   const router = useRouter();
 
@@ -72,10 +76,22 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     const id = battleId;
 
     if (isSelf) {
-      callBotsMutation.mutate({ id, seat: user.seat });
+      if (isFunded) {
+        joinBattleMutation.mutate({ id, seat: user.seat });
+      } else {
+        callBotsMutation.mutate({ id, seat: user.seat });
+      }
     } else {
       joinBattleMutation.mutate({ id, seat: user.seat });
     }
+  }
+
+  function handleFillBotOnSeat() {
+    if (!battleId || !user) return;
+
+    const id = battleId;
+
+    callBotsMutation.mutate({ id, seat: user.seat });
   }
 
   function handleFillBots() {
@@ -155,8 +171,21 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             <div className="text-center text-xs font-medium text-light-3 md:text-base">
               <Trans id="battles.awaiting.player">Awaiting player</Trans>
             </div>
+            {isSelf && isFunded && (
+              <Button
+                onClick={handleJoinBattle}
+                size="hug-sm"
+                className={cn(!isSelf && "md:min-w-24", "max-md:!text-xs")}
+                mobileSize={"sm"}
+                loading={loading}
+              >
+                <span className={cn(loading && "hidden")}>
+                  <Trans id="battles.join">Join</Trans>
+                </span>
+              </Button>
+            )}
             <Button
-              onClick={handleJoinBattle}
+              onClick={isSelf ? handleFillBotOnSeat : handleJoinBattle}
               size="hug-sm"
               className={cn(!isSelf && "md:min-w-24", "max-md:!text-xs")}
               mobileSize={"sm"}
@@ -171,12 +200,24 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               </span>
             </Button>
 
-            {!isSelf && (
-              <div className="flex items-center justify-center gap-1 text-xs font-bold text-white md:gap-2 md:text-base">
-                <Coin className="size-3 md:size-4" />
-                <div>{commafy(joinPrice)}</div>
-              </div>
-            )}
+            {!isSelf ||
+              (isFunded && (
+                <div
+                  className={cn(
+                    "flex items-center justify-center gap-1 text-xs font-bold text-white md:gap-2 md:text-base",
+                    isFunded && "text-green-1",
+                  )}
+                >
+                  <Coin className="size-3 md:size-4" />
+                  <div>
+                    {commafy(
+                      isFunded
+                        ? joinPrice! * (1 - percentFunded!)!
+                        : joinPrice!,
+                    )}
+                  </div>
+                </div>
+              ))}
           </div>
         )}
       </div>
