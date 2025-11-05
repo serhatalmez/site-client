@@ -1,6 +1,7 @@
 import { PopoverTrigger } from "@radix-ui/react-popover";
 import { AtSign, Trash } from "lucide-react";
 import React, { useMemo } from "react";
+import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
 import { ChatRainTipMessage } from "@/components/chat/app-chat-rain-tip";
@@ -134,6 +135,9 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   <Button
                     onClick={async () => {
                       await hideChatMessage(message.id);
+                      toast.success(
+                        "Message hidden successfully, just refresh!",
+                      );
                     }}
                     variant="secondary"
                     className="text-light-3 hover:text-light-2"
