@@ -33,9 +33,11 @@ const buttonVariants = cva(
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
         link: "!size-auto bg-transparent !p-0 text-light-4 underline-offset-4 hover:text-yellow-1",
+        gray: "bg-transparent text-light-4 hover:bg-light-4 hover:text-light-2 data-[active=true]:bg-light-4 data-[active=true]:text-light-2",
       },
       size: {
         default: "h-10 px-4",
+        xs: "h-8 p-3 text-xs",
         sm: "h-8 px-3 py-2 text-sm",
         md: "h-10 px-4",
         lg: "h-10 px-8",

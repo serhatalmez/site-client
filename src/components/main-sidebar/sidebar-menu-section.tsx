@@ -42,7 +42,7 @@ export function SidebarMenuSection({
   const isMessageDescriptorTitle = isMessageDescriptor(title);
 
   return (
-    <div className={"rounded-md bg-dark-2 "}>
+    <div className={"rounded-md bg-dark-1"}>
       <div
         className="flex cursor-pointer items-center justify-between p-4 text-light-3  transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
         onClick={() => {
@@ -63,7 +63,7 @@ export function SidebarMenuSection({
         {(!needsAuth || me) && (
           <ChevronDown
             className={cn(
-              "size-3.5 min-w-max transition-all duration-200 ease-in-out",
+              "size-4 min-w-max transition-all duration-200 ease-in-out",
               {
                 "rotate-180": open,
                 "group-data-[collapsible=icon]:hidden":

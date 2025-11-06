@@ -2,122 +2,206 @@ import { Trans } from "@lingui/react/macro";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
+import type { ButtonProps } from "@/components/ui/button";
 import { Button } from "@/components/ui/button";
 import Clock from "@/icons/clock.svg";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
-// import { calculateTimeLeft } from "@/utils/time-formatter";
+
+const PRESETS: Record<
+  "gold" | "red",
+  {
+    background: string;
+    valuePillBackground: string;
+    buttonVariant: ButtonProps["variant"];
+  }
+> = {
+  gold: {
+    background: "linear-gradient(180deg, #1F1615 0%, #B07F35 100%)",
+    valuePillBackground:
+      "radial-gradient(263.83% 50% at 50% 0%, rgba(208, 142, 50, 0.80) 0%, rgba(136, 86, 15, 0.80) 100%)",
+    buttonVariant: "default",
+  },
+  red: {
+    background: "linear-gradient(180deg, #1F1615 0%, #B03535 100%)",
+    valuePillBackground:
+      "radial-gradient(263.83% 50% at 50% 0%, rgba(219, 59, 59, 0.80) 0%, rgba(136, 15, 15, 0.80) 100%)",
+    buttonVariant: "red",
+  },
+};
 
 interface EventCardProps {
-  title: string | React.ReactNode;
-  description: string | React.ReactNode;
   endDate: string;
   icon: string;
   route: string;
   color: string;
-  buttonVariant?: "green" | "red";
+  prizePool: number;
+  variant?: "gold" | "red";
+  background?: string;
+  valueIcon?: React.ElementType;
+  svgIcon?: React.ElementType;
 }
 
 const EventCard = (eventData: EventCardProps) => {
   const router = useRouter();
 
-  const { endDate, title, description, color, icon, route, buttonVariant } =
-    eventData;
+  const {
+    endDate,
+    color,
+    icon,
+    route,
+    prizePool,
+    variant = "gold",
+    background,
+    valueIcon: ValueIcon = Coin,
+    svgIcon: SvgIcon = Coin,
+  } = eventData;
 
-  const timeLeftRef = useRef<HTMLParagraphElement>(null);
+  const [timeLeft, setTimeLeft] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+  } | null>(null);
+
+  const hasEndDate = useMemo(() => !!endDate, [endDate]);
 
   useEffect(() => {
-    const updateTimeLeft = () => {
-      // const timeLeft = calculateTimeLeft(endDate);
-      // if (timeLeftRef.current) {
-      //   timeLeftRef.current.textContent = timeLeft;
-      // }
+    if (!hasEndDate) return;
+
+    const target = new Date(endDate).getTime();
+    const calculate = () => {
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+      );
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      setTimeLeft({ days, hours, minutes, seconds });
     };
 
-    updateTimeLeft();
-    const timer = setInterval(updateTimeLeft, 1000);
-
+    calculate();
+    const timer = setInterval(calculate, 1000);
     return () => clearInterval(timer);
-  }, [endDate]);
+  }, [hasEndDate, endDate]);
 
   return (
     <div
       className={cn(
-        `flex overflow-hidden rounded-md hover:brightness-[1.2] min-w-[226px] w-full h-[192px] p-[1px]`, // this has to be rounded-md for border effect to work
+        "relative overflow-hidden rounded-lg min-w-[226px] w-full h-[142px] p-4 transition-all duration-300",
+        "group-data-[collapsible=icon]:min-w-[42px] group-data-[collapsible=icon]:w-[42px] group-data-[collapsible=icon]:h-[42px] group-data-[collapsible=icon]:p-0",
       )}
       style={{
-        background: `linear-gradient(to top, ${color}00, ${color}00 60%, ${color}00 100%)`,
-        transition: "all 0.16s ease",
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLDivElement).style.background =
-          `linear-gradient(to top, ${color}, ${color} 60%, ${color}00 100%)`;
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLDivElement).style.background =
-          `linear-gradient(to top, ${color}00, ${color}00 60%, ${color}00 100%)`;
+        background: background || PRESETS[variant].background,
       }}
     >
-      <div
-        className={cn(
-          `relative flex flex-col w-full justify-between gap-3 overflow-hidden
-        cursor-auto px-5 py-5 transition-all duration-200 
-        before:absolute before:inset-0 before:bg-gradient-to-b before:from-dark-1 
-        before:to-transparent before:h-[25%] before:z-10 before:pointer-events-none rounded bg-dark-3`,
-        )}
-      >
-        <div className="z-20 flex flex-col items-start gap-3">
-          <p className="items-center truncate text-left text-sm font-semibold text-light-1">
-            {title}
-          </p>
-          <p className="text-xs leading-relaxed text-light-2">{description}</p>
+      <div className="pointer-events-none absolute inset-0 group-data-[collapsible=icon]:hidden">
+        <div className="absolute left-[calc(50%-150px)] top-[calc(50%-50px)] size-[68px] rotate-[256deg] opacity-20 ">
+          <SvgIcon
+            alt="bg-icon"
+            width={68}
+            height={68}
+            className="size-full object-cover"
+          />
         </div>
-        <div className="absolute bottom-[70px] items-center gap-1.5 text-xs font-medium text-yellow-2">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-yellow-2">
-            {endDate ? (
-              // <Image
-              //   src="/icons/clock.svg"
-              //   alt="Clock Icon"
-              //   width={14}
-              //   height={14}
-              //   className="shrink-0"
-              // />
-              <Clock className="size-3.5" />
-            ) : (
-              <Loader2 className="size-3.5 animate-spin" />
-            )}
-            <span ref={timeLeftRef}>{"00:00:00:00"}</span>
-          </div>
+        <div className="absolute left-[calc(50%+58px)] top-[calc(50%-90px)] size-[41px] rotate-[256deg] opacity-60">
+          <SvgIcon
+            alt="bg-icon"
+            width={41}
+            height={41}
+            className="size-full object-cover"
+          />
         </div>
-        <div className="relative flex w-full items-center justify-center">
-          <Button
-            variant={buttonVariant}
-            onClick={() => router.push(route)}
-            size={"sm"}
-            className="h-[32px] w-full"
-          >
-            <Trans id="navbar.view_event">View Event</Trans>
-          </Button>
-        </div>
-
-        <div
-          className="absolute bottom-0 left-0 size-full"
-          style={{
-            background: `linear-gradient(to top, ${color}40 15%, ${color}00 95%)`,
-          }}
-        />
-
-        <div className="absolute bottom-[-50px] right-[-30px] scale-[.55]">
-          <Image
-            src={icon}
-            alt={"Event Icon"}
-            width={130}
-            height={130}
-            className="object-cover"
+        <div className="absolute left-[calc(50%-30px)] top-[calc(50%-75px)] size-[22px] rotate-[9deg] opacity-10">
+          <SvgIcon
+            alt="bg-icon"
+            width={22}
+            height={22}
+            className="size-full object-cover"
           />
         </div>
       </div>
+
+      <div className="pointer-events-none absolute inset-0 hidden items-center justify-center group-data-[collapsible=icon]:flex">
+        <Image
+          src={icon}
+          alt="Event Logo"
+          width={20}
+          height={20}
+          className="size-9 object-contain"
+        />
+      </div>
+
+      <div className="relative flex size-full flex-col gap-3 group-data-[collapsible=icon]:hidden">
+        <div className="flex w-full items-center gap-2">
+          <div className="flex-1">
+            <Image
+              src={icon}
+              alt="Event Logo"
+              width={88}
+              height={variant === "red" ? 61 : 46}
+              className={cn(
+                "w-[88px] object-contain",
+                variant === "red" ? "h-[61px]" : "h-[46px]",
+              )}
+            />
+          </div>
+
+          <div className="flex w-[97px] flex-col items-stretch">
+            <div
+              className="flex items-center justify-center gap-1 rounded-t-lg border border-[rgba(255,226,226,0.2)] p-2 "
+              style={{
+                background: PRESETS[variant].valuePillBackground,
+              }}
+            >
+              <ValueIcon className="size-[11px]" />
+              <p className="text-[14px] font-bold leading-none text-white">
+                {prizePool === 0 ? (
+                  <Loader2 className="size-[14px] animate-spin text-light-2" />
+                ) : (
+                  prizePool
+                )}
+              </p>
+            </div>
+            <div className="flex items-center justify-center gap-1 rounded-b-lg bg-black/40 px-0 py-2">
+              {hasEndDate ? (
+                <Clock className="size-[14px] text-light-2" />
+              ) : (
+                <Loader2 className="size-[14px] animate-spin text-light-2" />
+              )}
+              <p className="text-center text-[10px] font-bold text-light-2">
+                {timeLeft ? `${timeLeft.days} D` : "-- D"}
+              </p>
+              <p className="text-center text-[10px] font-bold text-light-2">
+                {timeLeft ? `${timeLeft.hours} H` : "-- H"}
+              </p>
+              <p className="text-center text-[10px] font-bold text-light-2">
+                {timeLeft ? `${timeLeft.seconds} S` : "-- S"}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <Button
+          variant={PRESETS[variant].buttonVariant}
+          onClick={() => router.push(route)}
+          size="sm"
+          className="h-[34px] w-full"
+        >
+          <Trans id="navbar.event.enter">Enter</Trans>
+        </Button>
+      </div>
+
+      <div
+        className="pointer-events-none absolute inset-0 group-data-[collapsible=icon]:hidden"
+        style={{
+          background: `linear-gradient(to top, ${color}26 0%, transparent 60%)`,
+        }}
+      />
     </div>
   );
 };

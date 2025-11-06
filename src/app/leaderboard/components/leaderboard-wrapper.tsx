@@ -134,20 +134,6 @@ const LeaderboardWrapper = () => {
                 : []),
             ]}
           />
-          {activeTab !== 0 && (
-            <div
-              className={cn(
-                "text-[32px] font-bold text-white max-md:mt-2 lg:absolute lg:left-1/2 lg:-translate-x-1/2",
-                activeTab === 0 && "max-md:hidden",
-              )}
-            >
-              {activeTab === 1
-                ? t`Raffle`
-                : activeTab === 2
-                  ? t`${creatorName} Leaderboard`
-                  : t`My Leaderboard`}
-            </div>
-          )}
           <Button
             onClick={() => {
               let type: string;

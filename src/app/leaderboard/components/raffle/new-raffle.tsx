@@ -84,7 +84,14 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
 
   return (
     <div className="flex size-full flex-col items-center justify-center gap-12 text-white">
-      <div className="flex w-full items-center justify-center">
+      <Image
+        src="https://media.discordapp.net/attachments/1345929085175599185/1436016322885718179/mafia-raffle-fullsize.webp?ex=690e11eb&is=690cc06b&hm=63680fb1e65e28364ce784948f4fecf5244c3d4a3148fdec22d7322df29024a4&=&format=webp&width=1215&height=842"
+        alt="Mafia Raffle"
+        width={246}
+        height={130}
+        className="z-10 md:-mt-24"
+      />
+      <div className="z-10 flex w-full items-center justify-center">
         <LBHeaderTimer endDate={endDate || null} />
       </div>
       <div className="absolute top-[185px] -ml-14 flex h-[368px] w-[600px] animate-[floating_3s_infinite] items-center justify-center max-md:top-[230px] max-md:-ml-4 max-md:h-[306px] max-md:w-[500px]">

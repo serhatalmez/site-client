@@ -42,4 +42,13 @@ const ItemTypeToClass: Record<string, string> = {
   GOLD: "bg-yellow-4 border-[#E4A50C]/30",
 };
 
-export { ItemTypeToClass, RouletteColorToImage, SkinColorToClass };
+const LIVE_QUERY_KEYS = {
+  EVENTS: "EVENTS",
+};
+
+export {
+  ItemTypeToClass,
+  LIVE_QUERY_KEYS,
+  RouletteColorToImage,
+  SkinColorToClass,
+};
