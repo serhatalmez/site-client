@@ -55,9 +55,6 @@ export function AppSidebar() {
   );
   const router = useRouter();
   const pathname = usePathname();
-  const [hoveredTop, setHoveredTop] = useState<"casino" | "sports" | null>(
-    null,
-  );
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
@@ -118,21 +115,17 @@ export function AppSidebar() {
       >
         <div
           className={cn(
-            "flex h-[60px] flex-row items-center justify-between gap-3 px-6 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
-            "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-2",
+            "flex h-[60px] flex-row items-center justify-between gap-2 mb-1 px-6 group-data-[collapsible=icon]:mb-3 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
+            "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0",
           )}
         >
-          <div className="flex w-full flex-nowrap gap-1 overflow-hidden rounded-md bg-dark-1 p-1 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
+          <div className="flex w-full flex-nowrap gap-1 overflow-hidden rounded-lg bg-dark-1 p-1 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
             <Button
-              variant={"gray"}
-              onClick={() => router.push("/")}
-              className="h-10 w-20 gap-0.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
-              data-active={
-                pathname === "/" &&
-                (hoveredTop === null || hoveredTop === "casino")
+              variant={
+                !pathname?.startsWith("/match-betting") ? "flat" : "ghost"
               }
-              onMouseEnter={() => setHoveredTop("casino")}
-              onMouseLeave={() => setHoveredTop(null)}
+              onClick={() => router.push("/")}
+              className="h-9 w-full gap-1.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 rounded-md"
               size="xs"
             >
               <Spin />
@@ -141,15 +134,11 @@ export function AppSidebar() {
               </span>
             </Button>
             <Button
-              variant={"gray"}
-              onClick={() => router.push("/match-betting")}
-              className="h-10 w-20 gap-0.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
-              data-active={
-                pathname?.startsWith("/match-betting") &&
-                (hoveredTop === null || hoveredTop === "sports")
+              variant={
+                pathname?.startsWith("/match-betting") ? "flat" : "ghost"
               }
-              onMouseEnter={() => setHoveredTop("sports")}
-              onMouseLeave={() => setHoveredTop(null)}
+              onClick={() => router.push("/match-betting")}
+              className="h-9 w-full gap-1.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 rounded-md"
               size="xs"
             >
               <Sports />
@@ -158,13 +147,8 @@ export function AppSidebar() {
               </span>
             </Button>
           </div>
-          <div className="ml-auto group-data-[collapsible=icon]:order-1">
-            <Button
-              variant="link"
-              size="icon"
-              className="flex !size-10"
-              onClick={() => toggleSidebar()}
-            >
+          <div className="flex h-[60px] items-center justify-center group-data-[collapsible=icon]:order-1">
+            <Button variant="link" size="icon" onClick={() => toggleSidebar()}>
               <SidebarIcon className="!size-5" />
             </Button>
           </div>
@@ -173,7 +157,6 @@ export function AppSidebar() {
           <div
             className={cn(
               "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-3 pb-4",
-              me && "mt-2",
             )}
           >
             <SidebarMenuSection
