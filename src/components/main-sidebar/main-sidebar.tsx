@@ -110,7 +110,7 @@ export function AppSidebar() {
       }
     >
       <Sidebar
-        className="overflow-hidden bg-dark-3 pt-4 !shadow-sidebarbox"
+        className="overflow-hidden bg-dark-3 !shadow-sidebarbox"
         collapsible="icon"
         open={open}
         setOpen={(toggle) => toggleSidebar(toggle)}
