@@ -20,7 +20,7 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import GiftFilled from "@/icons/gift_filled.svg";
 import Sparkle from "@/icons/sparkle.svg";
-import Sports from "@/icons/sports.svg";
+// import Sports from "@/icons/sports.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
@@ -32,14 +32,14 @@ import WelcomeBannerAlternative from "./welcome-banner-alternative";
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const annoucementData = [
-  {
-    name: <Trans id="landing.sports_betting">Sports Betting</Trans>,
-    icon: <Sports />,
-    image: "sports-betting.webp",
-    label: <Trans id="landing.sports_betting.label">Now Live</Trans>,
-    colors: "bg-light-blue/20 text-light-blue",
-    link: "/sports-betting",
-  },
+  // {
+  //   name: <Trans id="landing.sports_betting">Sports Betting</Trans>,
+  //   icon: <Sports />,
+  //   image: "sports-betting.webp",
+  //   label: <Trans id="landing.sports_betting.label">Now Live</Trans>,
+  //   colors: "bg-light-blue/20 text-light-blue",
+  //   link: "/sports-betting",
+  // },
   {
     name: <Trans id="landing.vip_rewards">VIP Rewards</Trans>,
     icon: <StarFolder />,
