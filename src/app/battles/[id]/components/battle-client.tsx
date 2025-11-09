@@ -736,6 +736,8 @@ export default function BattleClient() {
                 isSelf={me?.id === battle.createdBy}
                 joinPrice={battle.joinCost}
                 playerCount={battle.users.length}
+                isFunded={battle.isFunded}
+                percentFunded={battle.percentFunded || 0}
                 slots={slots}
                 className="pointer-events-auto"
               />
