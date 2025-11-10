@@ -7,7 +7,7 @@ axios.defaults.withCredentials = true;
 
 const api = axios.create({
   baseURL: isBrowser()
-    ? "/api"
+    ? "/main-api"
     : (process.env.NEXT_PUBLIC_API_BASE_URL as string),
   withCredentials: true,
 });

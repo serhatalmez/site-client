@@ -55,6 +55,7 @@ const nextConfig: NextConfig = {
       "via.placeholder.com",
       "community.cloudflare.steamstatic.com",
       "steamcdn-a.akamaihd.net",
+      "localhost", // For local Payload uploads
     ],
     loader: "custom",
     loaderFile: "./src/lib/imageLoader.ts",
@@ -64,12 +65,18 @@ const nextConfig: NextConfig = {
         hostname: "cdn.csgold.bet",
         pathname: "/assets/**",
       },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "3000",
+        pathname: "/media/**",
+      },
     ],
   },
   rewrites: async () => {
     return [
       {
-        source: "/api/:path*",
+        source: "/main-api/:path*",
         destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/:path*`,
       },
       {

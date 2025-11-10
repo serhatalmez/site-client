@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+import { fetchInfoUser } from "@/app/(csgold)/rewards/api/rewards-api";
 import { Games, More } from "@/features/app/constants/sidebar";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";

@@ -6,7 +6,7 @@ import Image from "next/image";
 import React, { useEffect } from "react";
 import toast from "react-hot-toast";
 
-import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+import { fetchInfoUser } from "@/app/(csgold)/rewards/api/rewards-api";
 import type { TPrizePoolType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import {

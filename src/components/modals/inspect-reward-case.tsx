@@ -4,12 +4,12 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
-import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
+import ItemCard from "@/app/(csgold)/battles/[id]/components/item-cards/item-card";
+import CaseSpinner from "@/app/(csgold)/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
-} from "@/app/rewards/api/rewards-api";
+} from "@/app/(csgold)/rewards/api/rewards-api";
 import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";
 import type { CaseSkinInterface } from "@/features/battles/types";

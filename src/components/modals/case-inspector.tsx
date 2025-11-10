@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
+import ItemCard from "@/app/(csgold)/battles/[id]/components/item-cards/item-card";
 import { Modal } from "@/components/modal";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
