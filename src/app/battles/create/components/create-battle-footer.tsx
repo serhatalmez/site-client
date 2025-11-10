@@ -174,12 +174,24 @@ export function CreateBattleFooter() {
             <span
               className={cn(
                 "font-bold",
-                isDiscounted && discountPercentage && "text-green-1 ml-2",
+                ((isDiscounted && discountPercentage) ||
+                  (isFunded && fundedPercentage)) &&
+                  "text-green-1 ml-2",
               )}
             >
-              {isDiscounted && discountPercentage
-                ? commafy(totalCost * (1 - discountPercentage))
-                : totalCost.toFixed(2)}
+              {(() => {
+                let finalCost = totalCost;
+                if (isDiscounted && discountPercentage) {
+                  finalCost = finalCost * (1 - discountPercentage);
+                }
+                if (isFunded && fundedPercentage) {
+                  finalCost = finalCost * (1 - fundedPercentage);
+                }
+
+                return finalCost === totalCost
+                  ? totalCost.toFixed(2)
+                  : commafy(finalCost);
+              })()}
             </span>
           </span>
         </div>

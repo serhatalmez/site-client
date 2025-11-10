@@ -16,12 +16,12 @@ import { useAppStore } from "@/features/app/store";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { BATTLE_GAMEMODES, EBattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
-// import { EUserRoles } from "@/features/user/types";
+import { EUserRoles } from "@/features/user/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
 import Clover from "@/icons/clover.svg";
 import DiscountIcon from "@/icons/discount.svg";
 import InfoFilled from "@/icons/info_filled.svg";
-// import PortionIcon from "@/icons/portion.svg";
+import PortionIcon from "@/icons/portion.svg";
 import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
 
@@ -298,14 +298,18 @@ export function CreateBattleForm() {
               useBattlesStore.setState({
                 isDiscounted: !isDiscounted,
               });
-              useBattlesStore.setState({ discountPercentage: 0 });
+              useBattlesStore.setState({
+                discountPercentage: isDiscounted ? 0 : 0.2,
+              });
             }}
             percentage={discountPercentage}
             setPercentage={(value) => {
               useBattlesStore.setState({ discountPercentage: value });
             }}
           />
-          {/* {me?.role == EUserRoles.YOUTUBER && (
+          {(me?.role == EUserRoles.YOUTUBER ||
+            me?.role == EUserRoles.ADMINISTRATOR ||
+            me?.role == EUserRoles.OWNER) && (
             <CreateBattleFormItemWPercentage
               title={
                 <Trans id="battle.options.sponsored.title">Sponsored</Trans>
@@ -332,14 +336,14 @@ export function CreateBattleForm() {
                 useBattlesStore.setState({
                   isFunded: !isFunded,
                 });
-                useBattlesStore.setState({ fundedPercentage: 0 });
+                useBattlesStore.setState({ fundedPercentage: 0.2 });
               }}
               percentage={fundedPercentage}
               setPercentage={(value) => {
                 useBattlesStore.setState({ fundedPercentage: value });
               }}
             />
-          )} */}
+          )}
         </div>
       </div>
     </div>
