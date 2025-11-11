@@ -1,12 +1,12 @@
 import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Bungee } from "next/font/google";
 import localFont from "next/font/local";
 import { Suspense } from "react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
