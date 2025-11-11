@@ -43,16 +43,18 @@ async function getPost(
 
     return {
       post,
-      relatedPosts: relatedPosts.docs as BlogPost[],
+      relatedPosts: relatedPosts.docs as Post[],
     };
-  } catch (error) {
+  } catch {
     return null;
   }
 }
 
 export async function generateMetadata({
   params,
-}: PageProps): Promise<Metadata> {
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
   const data = await getPost(params.slug);
 
   if (!data) {
@@ -73,25 +75,36 @@ export async function generateMetadata({
       type: "article",
       url: `${baseUrl}/blog/${post.slug}`,
       images: [
-        {
-          url: post.meta?.image?.toString() || post.featuredImage.toString(),
-          width: 1200,
-          height: 630,
-          alt: post.featuredImage.alt,
-        },
+        typeof post.meta?.image !== "string"
+          ? {
+              url: post.meta?.image?.url || "",
+              width: post.meta?.image?.width || 1200,
+              height: post.meta?.image?.height || 630,
+              alt: post.meta?.image?.alt || "",
+            }
+          : {
+              url: post.meta?.image?.toString() || "",
+              width: 1200,
+              height: 630,
+              alt: post.title,
+            },
       ],
-      publishedTime: post.publishedAt,
+      publishedTime: post.publishedAt ?? undefined,
     },
     twitter: {
       card: "summary_large_image",
       title: post.meta?.title || post.title,
       description: post.meta?.description || post.excerpt,
-      images: [post.meta?.image?.url || post.featuredImage.url],
+      images: [post.meta?.image?.toString() || post.featuredImage.toString()],
     },
   };
 }
 
-export default async function BlogPostPage({ params }: PageProps) {
+export default async function BlogPostPage({
+  params,
+}: {
+  params: { slug: string };
+}) {
   const data = await getPost(params.slug);
 
   if (!data) {
@@ -108,14 +121,16 @@ export default async function BlogPostPage({ params }: PageProps) {
     });
   };
 
+  if (typeof post.featuredImage === "string") return null;
+
   return (
     <div className="min-h-screen max-w-screen-md">
       <div className="mb-6 flex items-end justify-between">
         <h1 className="text-3xl font-bold text-light-1">{post.title}</h1>
       </div>
       <Image
-        src={post.featuredImage.toString()}
-        alt={post.featuredImage.toString()}
+        src={post.featuredImage.url || ""}
+        alt={post.featuredImage.alt || ""}
         width={1200}
         height={600}
         className="h-96 w-full rounded-lg object-cover"

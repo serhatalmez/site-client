@@ -19,13 +19,15 @@ export function BlogCard({ post, variant = "grid" }: BlogCardProps) {
     });
   };
 
+  if (typeof post.featuredImage === "string") return null;
+
   return (
     <Link href={`/blog/${post.slug}`} className="group block">
       <article className="overflow-hidden rounded-lg bg-dark-2 transition-all hover:-translate-y-1">
         <div className="relative">
           <Image
-            src={post.featuredImage.toString()}
-            alt={post.featuredImage.toString()}
+            src={post.featuredImage.url || ""}
+            alt={post.featuredImage.alt || ""}
             width={post.featured ? 800 : 400}
             height={post.featured ? 400 : 250}
             className="h-48 w-full object-cover md:h-56"

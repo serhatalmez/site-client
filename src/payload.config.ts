@@ -4,7 +4,6 @@ import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
 import path from "path";
 import { buildConfig } from "payload";
-import sharp from "sharp";
 import { fileURLToPath } from "url";
 
 import { Media } from "./collections/media";
