@@ -50,7 +50,6 @@ export default buildConfig({
       },
     }),
   ],
-  sharp,
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || "",
   }),
