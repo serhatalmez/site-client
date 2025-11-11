@@ -53,9 +53,10 @@ async function getPost(
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const data = await getPost(params.slug);
+  const { slug } = await params;
+  const data = await getPost(slug);
 
   if (!data) {
     return {
@@ -103,9 +104,10 @@ export async function generateMetadata({
 export default async function BlogPostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const data = await getPost(params.slug);
+  const { slug } = await params;
+  const data = await getPost(slug);
 
   if (!data) {
     notFound();
