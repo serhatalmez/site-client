@@ -25,20 +25,31 @@ export default function GameHeader({ game }: { game: GameType }) {
   return (
     <div className="flex w-full items-center justify-between">
       <div className="flex items-center gap-3">
-        <Button onClick={() => router.back()} variant="link">
-          <ChevronLeft className="!size-6" />
+        <Button
+          onClick={() => router.back()}
+          variant={"secondary"}
+          size={"sm-icon"}
+        >
+          <ChevronLeft />
         </Button>
 
-        <p className="text-lg font-bold text-white">
-          {gameProps?.name.message}
-        </p>
+        <div className="flex gap-1.5 items-center">
+          {/* <gameProps.icon className="!size-5 text-white" /> */}
+          <p className="font-semibold text-lg text-white">
+            {gameProps?.name.message}
+          </p>
+        </div>
       </div>
 
       <div className="flex items-center gap-1.5">
-        <VolumeSlider className="relative w-max" />
+        <VolumeSlider
+          className="relative w-max"
+          buttonSize="sm-icon"
+          variant="secondary"
+        />
 
-        <Button variant="ghost" size="icon" onClick={handleOpenModal}>
-          <Safety className="!size-5" />
+        <Button variant="secondary" size="sm-icon" onClick={handleOpenModal}>
+          <Safety />
         </Button>
       </div>
     </div>

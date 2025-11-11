@@ -24,7 +24,7 @@ const VolumeSlider = ({
   sliderClassName?: string;
   left?: boolean;
   iconColor?: string;
-  variant?: "ghost" | "ghost";
+  variant?: "ghost" | "secondary" | "default";
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
@@ -76,7 +76,7 @@ const VolumeSlider = ({
           mobileSize={mobileSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
-          <Volume className={cn(iconColor || "text-inherit", "!size-5")} />
+          <Volume className={cn(iconColor || "text-inherit")} />
         </Button>
         {volumeSliderOpen && (
           <div

@@ -25,6 +25,8 @@ import UpgraderInput from "./components/upgrader-input";
 import UpgraderItemsList from "./game/upgrader-items-list";
 import UpgraderResult from "./game/upgrader-result";
 import UpgraderWheel from "./game/upgrader-wheel";
+import GameHeader from "@/components/game-header";
+import { GameType } from "@/features/site/types";
 
 export default function Upgrader() {
   const [playAmount, setPlayAmount] = useState(0);
@@ -193,7 +195,7 @@ export default function Upgrader() {
     <>
       <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
         <div className="relative flex w-full flex-col gap-4">
-          <UpgraderHeader />
+          <GameHeader game={GameType.UPGRADER} />
           <div className="grid w-full 2xl:mb-12 2xl:mt-8 2xl:grid-cols-3">
             <div className="order-1 2xl:order-2">
               <UpgraderWheel

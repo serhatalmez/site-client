@@ -15,7 +15,7 @@ import type { CaseSkinInterface } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
-import { Imgproxy } from "./imgproxy";
+import { Imgproxy } from "../imgproxy";
 
 // Create motion Image component
 const MotionImage = motion(Image);
