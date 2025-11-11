@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { Bungee } from "next/font/google";
 import localFont from "next/font/local";
 import { Suspense } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
@@ -123,6 +124,7 @@ export default async function RootLayout({
           <GoogleTagManager
             gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-56NNL4NG"}
           />
+          <SpeedInsights />
           <SkinsbackContextProvider>
             {/* <WDYRWrapper> */}
             <BlockedPage />
