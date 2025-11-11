@@ -1,14 +1,15 @@
 import { mongooseAdapter } from "@payloadcms/db-mongodb";
 import { seoPlugin } from "@payloadcms/plugin-seo";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { s3Storage } from "@payloadcms/storage-s3";
 import path from "path";
 import { buildConfig } from "payload";
+import sharp from "sharp";
 import { fileURLToPath } from "url";
 
 import { Media } from "./collections/media";
 import { Posts } from "./collections/posts";
 import { Users } from "./collections/users";
-import { s3Storage } from "@payloadcms/storage-s3";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -17,14 +18,14 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || "your-secret-here",
   admin: {
     user: Users.slug,
-  importMap: {
+    importMap: {
       baseDir: path.resolve(dirname),
     },
   },
   editor: lexicalEditor({}),
   collections: [Users, Media, Posts],
   typescript: {
-    outputFile: path.resolve(dirname, "src/types/payload-types.ts"),
+    outputFile: path.resolve(dirname, "types/payload-types.ts"),
   },
   plugins: [
     seoPlugin({
@@ -38,7 +39,6 @@ export default buildConfig({
     s3Storage({
       collections: {
         media: true,
-
       },
       bucket: process.env.S3_BUCKET || "",
       config: {
@@ -47,10 +47,10 @@ export default buildConfig({
           secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || "",
         },
         region: process.env.AWS_REGION || "",
-        // ... Other S3 configuration
       },
     }),
   ],
+  sharp,
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || "",
   }),

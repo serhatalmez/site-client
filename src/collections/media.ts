@@ -1,21 +1,8 @@
-import { s3Storage } from "@payloadcms/storage-s3";
 import type { CollectionConfig } from "payload";
 
 export const Media: CollectionConfig = {
   slug: "media",
   upload: {
-    ...(process.env.S3_BUCKET
-      ? s3Storage({
-          bucket: process.env.S3_BUCKET!,
-          config: {
-            credentials: {
-              accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-              secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-            },
-            region: process.env.AWS_REGION || "us-east-1",
-          },
-        })
-      : { staticDir: "media" }),
     imageSizes: [
       {
         name: "thumbnail",

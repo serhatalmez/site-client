@@ -1,7 +1,8 @@
-import type { MetadataRoute } from "next";
 import { getPayloadHMR } from "@payloadcms/next/utilities";
+import type { MetadataRoute } from "next";
 
 import configPromise from "@/payload.config";
+import type { Post } from "@/types/payload-types";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://csgold.gg";
@@ -96,10 +97,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Fetch blog posts for dynamic sitemap generation
   let blogRoutes: MetadataRoute.Sitemap = [];
-  
+
   try {
     const payload = await getPayloadHMR({ config: configPromise });
-    
+
     const posts = await payload.find({
       collection: "posts",
       where: {
@@ -109,13 +110,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       sort: "-publishedAt",
     });
 
-    blogRoutes = posts.docs.map((post: any) => ({
+    blogRoutes = posts.docs.map((post: Post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt || post.publishedAt),
+      lastModified: post.updatedAt
+        ? new Date(post.updatedAt)
+        : new Date(post.createdAt),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));
-  } catch (error) {
+  } catch {
     // Continue with static routes only if blog fetch fails
   }
 

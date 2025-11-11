@@ -28,7 +28,7 @@ export default function MinesHeader() {
           <ChevronLeft className="!size-6" />
         </Button>
 
-        <p className="font-bold text-white text-lg">
+        <p className="text-lg font-bold text-white">
           <Trans id="landing.mines"></Trans>
         </p>
       </div>

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <div className="main-padding">
-      <h1 className="text-2xl font-bold text-light-1 mb-6">Blog</h1>
+      <h1 className="mb-6 text-2xl font-bold text-light-1">Blog</h1>
       <BlogServer />
     </div>
   );

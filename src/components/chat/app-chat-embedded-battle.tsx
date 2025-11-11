@@ -26,7 +26,7 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
   return (
     <div className="pt-2">
       <div
-        className="flex w-full cursor-pointer items-center justify-between rounded-lg  bg-dark-2 p-3 transition-colors hover:!text-light-1 hover:bg-dark-4"
+        className="flex w-full cursor-pointer items-center justify-between rounded-lg  bg-dark-2 p-3 transition-colors hover:bg-dark-4 hover:!text-light-1"
         onClick={(e) => {
           e.stopPropagation();
           router.push(url);

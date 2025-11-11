@@ -9,7 +9,7 @@ const iconMap: { [key: string]: React.ReactElement } = {
   fish: (
     <img
       src="/icons/logo-simple.svg"
-      className="size-full object-contain 2xl:size-[60px] mix-blend-overlay opacity-70"
+      className="size-full object-contain opacity-70 mix-blend-overlay 2xl:size-[60px]"
       draggable={false}
     />
   ),

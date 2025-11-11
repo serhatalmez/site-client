@@ -21,7 +21,7 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
         <span className="text-sm font-bold">Warning</span>
       </div>
 
-      <span className="max-md:text-xs text-sm font-medium text-light-3">
+      <span className="text-sm font-medium text-light-3 max-md:text-xs">
         {type === "DEPOSIT"
           ? `Only transfer ${method.metadata.name} to this wallet using the ${networkName} network. Sending anything else, will result in a permanent loss.`
           : `Your wallet must support the ${networkName} network. Sending anything else, will result in a permanent loss.`}

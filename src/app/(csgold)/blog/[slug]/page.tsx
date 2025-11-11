@@ -1,51 +1,16 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Image from "next/image";
-
 import { getPayloadHMR } from "@payloadcms/next/utilities";
-import configPromise from "@/payload.config";
-import { RichTextRenderer } from "@/components/blog/rich-text-renderer";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+
 import { BlogCard } from "@/components/blog/blog-card";
-
-interface BlogPost {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  content: any;
-  publishedAt: string;
-  readingTime: number;
-  featured?: boolean;
-  featuredImage: {
-    url: string;
-    alt: string;
-  };
-  author: {
-    firstName: string;
-    lastName: string;
-    bio?: string;
-    avatar?: {
-      url: string;
-    };
-  };
-  meta?: {
-    title?: string;
-    description?: string;
-    image?: {
-      url: string;
-    };
-  };
-}
-
-interface PageProps {
-  params: {
-    slug: string;
-  };
-}
+import { RichTextRenderer } from "@/components/blog/rich-text-renderer";
+import configPromise from "@/payload.config";
+import type { Post } from "@/types/payload-types";
 
 async function getPost(
   slug: string,
-): Promise<{ post: BlogPost; relatedPosts: BlogPost[] } | null> {
+): Promise<{ post: Post; relatedPosts: Post[] } | null> {
   try {
     const payload = await getPayloadHMR({ config: configPromise });
 
@@ -63,7 +28,7 @@ async function getPost(
       return null;
     }
 
-    const post = posts.docs[0] as BlogPost;
+    const post = posts.docs[0];
 
     // Fetch related posts (recent posts, excluding current)
     const relatedPosts = await payload.find({
@@ -109,14 +74,13 @@ export async function generateMetadata({
       url: `${baseUrl}/blog/${post.slug}`,
       images: [
         {
-          url: post.meta?.image?.url || post.featuredImage.url,
+          url: post.meta?.image?.toString() || post.featuredImage.toString(),
           width: 1200,
           height: 630,
           alt: post.featuredImage.alt,
         },
       ],
       publishedTime: post.publishedAt,
-      authors: [`${post.author.firstName} ${post.author.lastName}`],
     },
     twitter: {
       card: "summary_large_image",
@@ -146,19 +110,19 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen max-w-screen-md">
-      <div className="mb-6 flex justify-between items-end">
+      <div className="mb-6 flex items-end justify-between">
         <h1 className="text-3xl font-bold text-light-1">{post.title}</h1>
       </div>
       <Image
-        src={post.featuredImage.url}
-        alt={post.featuredImage.alt}
+        src={post.featuredImage.toString()}
+        alt={post.featuredImage.toString()}
         width={1200}
         height={600}
-        className="h-96 w-full object-cover rounded-lg"
+        className="h-96 w-full rounded-lg object-cover"
         priority
       />
-      <p className="text-sm my-3 text-light-3 font-medium">
-        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+      <p className="my-3 text-sm font-medium text-light-3">
+        <time dateTime={post.createdAt}>{formatDate(post.createdAt)}</time>
         <span> ({post.readingTime} min read)</span>
       </p>
 

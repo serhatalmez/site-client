@@ -1,31 +1,13 @@
 "use client";
 
 import { useState } from "react";
+
+import type { Post } from "@/types/payload-types";
+
 import { BlogCard } from "./blog-card";
 
-interface BlogPost {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  publishedAt: string;
-  readingTime: number;
-  featured?: boolean;
-  featuredImage: {
-    url: string;
-    alt: string;
-  };
-  author: {
-    firstName: string;
-    lastName: string;
-    avatar?: {
-      url: string;
-    };
-  };
-}
-
 interface BlogListingProps {
-  initialPosts: BlogPost[];
+  initialPosts: Post[];
   totalPages: number;
 }
 
@@ -33,7 +15,7 @@ export function BlogListing({
   initialPosts = [],
   totalPages: initialTotalPages = 1,
 }: BlogListingProps) {
-  const [posts] = useState<BlogPost[]>(initialPosts);
+  const [posts] = useState<Post[]>(initialPosts);
 
   return (
     <div>
