@@ -89,7 +89,13 @@ const openSoloCase = async ({
   ).data;
 };
 
-const openDemoCase = async (caseId: number, amount: number) => {
+const openDemoCase = async ({
+  caseId,
+  amount,
+}: {
+  caseId: number;
+  amount: number;
+}) => {
   return (
     await api.post<APIResponse<OpenCaseResponse>>(`/case/open-demo`, {
       caseId,

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { LevelInfo } from "@/constants/level";
+import type { LevelInfo } from "@/features/app/constants/level";
 
 import type { EUserRoles } from "../user/types";
 import type {
@@ -84,6 +84,7 @@ interface CaseInterface {
 interface CaseWithSkinsInterface extends CaseInterface {
   skins: CaseSkinInterface[];
   amount: number;
+  volatility: number;
 }
 
 interface BattleWinnersInterface {

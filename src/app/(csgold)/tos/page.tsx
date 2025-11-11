@@ -1,42 +1,38 @@
-import type { Metadata } from "next";
+import React from "react";
 
-import TOSClient from "./tos";
+import { introContent, tosMatters } from "@/app/(csgold)/tos/constants/matters";
+import { AccordionItem } from "@/components/accordion";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | CSGOLD - Fair Unboxing Platform",
-  description:
-    "Read CSGOLD's Terms of Service. Learn about our platform rules, user responsibilities, account policies, and fair gameplay guarantees. Operated by Opuline LTD, providing transparent and secure unboxing experiences.",
-  keywords:
-    "CSGOLD terms of service, unboxing rules, rules, user agreement, fair unboxing, CS:2 unboxing platform, CSGOLD policies, CS:GO betting, betting, unboxing, esports, CSGOLD, skin betting, case opening, case battles, provably fair, instant withdrawals, skin unboxing, CS2 skins, CS:GO skins trading, secure unboxing platform",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://csgold.gg/tos",
-    siteName: "CSGOLD",
-    title: "Terms of Service | CSGOLD - Premium unboxing Platform",
-    description:
-      "Official Terms of Service for CSGOLD - Your trusted platform for fair and secure unboxing experiences. Read about our comprehensive user protection policies, fair gameplay rules, and secure unboxing environment.",
-  },
-  twitter: {
-    card: "summary",
-    title: "Terms of Service | CSGOLD - Premium unboxing Platform",
-    description:
-      "Official Terms of Service for CSGOLD. Fair unboxing rules, user protection policies, and secure unboxing environment. Read our comprehensive terms.",
-    creator: "@CSGOLD",
-  },
-  alternates: {
-    canonical: "https://csgold.gg/tos",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-};
+export default function TOSPage() {
+  const content = introContent
+    .map((paragraph) => paragraph.content)
+    .join("<br/><br/>");
 
-export default function TOS() {
-  return <TOSClient />;
+  return (
+    <div className="main-padding max-w-screen-md flex w-full flex-col gap-6">
+      <h1 className="text-3xl font-bold text-white">
+        {/* {t({
+            id: "tos.title.1",
+            message: "Terms of Service",
+          })} */}
+        Terms of Service
+      </h1>
+
+      <p
+        className="mb-3 text-light-3 text-sm font-medium leading-tight"
+        dangerouslySetInnerHTML={{ __html: content }}
+      />
+
+      <div className="flex size-full flex-col gap-4">
+        {tosMatters.map((matter, index) => (
+          <AccordionItem
+            key={`tos-${index}`}
+            id={`tos-${index}`}
+            title={`${index + 1}. ${matter.title}`}
+            content={matter.explanation}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }

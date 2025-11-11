@@ -4,7 +4,6 @@ import { Crisp } from "crisp-sdk-web";
 import Affiliates from "@/icons/affiliates.svg";
 import CaseBattles from "@/icons/battles.svg";
 import Cases from "@/icons/cases.svg";
-import Leaderboard from "@/icons/leaderboard.svg";
 import Mines from "@/icons/mines.svg";
 import RedeemCode from "@/icons/redeem.svg";
 import Rewards from "@/icons/rewards.svg";
@@ -49,14 +48,6 @@ const Games: SidebarMenuItemType[] = [
 ];
 
 const More: SidebarMenuItemType[] = [
-  {
-    name: defineMessage({
-      id: "sidebar.more.golden_kings",
-      message: "Golden Kings",
-    }),
-    href: "/leaderboard",
-    icon: Leaderboard,
-  },
   {
     name: defineMessage({
       id: "sidebar.more.affiliates",

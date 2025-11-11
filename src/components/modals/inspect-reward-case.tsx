@@ -4,7 +4,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import ItemCard from "@/app/(csgold)/battles/[id]/components/item-cards/item-card";
+import ItemCard from "@/components/item-card";
 import CaseSpinner from "@/app/(csgold)/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,

@@ -1,49 +1,61 @@
 "use client";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
 
+import { domAnimation, LazyMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { usePathname } from "next/navigation";
+import { type ReactNode, useEffect, useRef } from "react";
+
+import { cn } from "@/lib/utils";
+
+import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
-  const [fadeClass, setFadeClass] = useState("opacity-0 translate-y-5");
+
+  const containerRef = useRef<HTMLDivElement>(null);
+
   const isMatchBetting =
     pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
   const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
-  const effectiveFadeClass = isMatchBetting ? "" : fadeClass;
 
   useEffect(() => {
-    setFadeClass("opacity-0 translate-y-5");
-    const timeout = setTimeout(() => {
-      setFadeClass("opacity-100 translate-y-0 transition-all duration-300");
-    }, 10);
-
-    // Scroll to top using window scroll
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-
-    return () => clearTimeout(timeout);
+    if (containerRef.current) {
+      containerRef.current.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
   }, [pathname]);
 
   return (
     <div
+      ref={containerRef}
       // mobile navbar pb-16
       data-page-wrapper="true"
       data-match-betting={isMatchBetting ? "true" : "false"}
-      className={`relative flex w-full flex-col max-md:pb-16`}
+      className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
     >
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>
       <div className="w-full">
-        <div
-          className={`flex min-h-[calc(100vh-60px)] w-full max-w-full justify-center ${paddingYClass} ${effectiveFadeClass}`}
-        >
-          {children}
-        </div>
+        <LazyMotion features={domAnimation}>
+          <m.div
+            key={pathname} // Add key to trigger animation on route change
+            animate={{ opacity: 1, translateY: 0 }}
+            initial={{ opacity: 0, translateY: 30 }}
+            transition={{ duration: 0.5 }}
+            className={cn(
+              "hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center",
+              paddingYClass,
+            )}
+          >
+            {children}
+            <DebugPanel />
+          </m.div>
+        </LazyMotion>
       </div>
       <Footer />
     </div>

@@ -1,41 +1,29 @@
-import type { Metadata } from "next";
+import React from "react";
 
-import FAQClient from "./components/faq-client";
+import { questions } from "@/app/(csgold)/faq/constants/questions";
+import { AccordionItem } from "@/components/accordion";
 
-export const metadata: Metadata = {
-  title: "FAQ | All Your Questions Answered | CSGOLD",
-  description:
-    "Find answers to all your questions about CSGOLD. From how to play to tips on maximizing your wins, our FAQ covers everything you need to know.",
-  keywords:
-    "CSGOLD FAQ, frequently asked questions, How to use CSGOLD, CSGOLD support, CSGOLD help, CSGOLD news CSGOLD HOW TO",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://csgold.gg/faq",
-    siteName: "CSGOLD",
-    title: "FAQ - All Your Questions Answered | CSGOLD",
-    description:
-      "Explore our comprehensive FAQ for all the information you need on CSGOLD. Learn how to play, manage your account, and more. Get your answers here!",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FAQ - All Your Questions Answered | CSGOLD",
-    description:
-      "Get all your questions answered with the CSGOLD FAQ. Whether you're new or a pro, find out how to make the most of your experience!",
-  },
-  alternates: {
-    canonical: "https://csgold.gg/faq",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-};
+export default function FAQPage() {
+  return (
+    <div className="main-padding flex w-full flex-col gap-6">
+      <h1 className="text-3xl font-bold text-white">
+        {/* {t({
+            id: "faq.title.1",
+            message: "Frequently Asked Questions",
+          })} */}
+        Frequently Asked Questions
+      </h1>
 
-export default function FAQ() {
-  return <FAQClient />;
+      <div className="flex size-full flex-col gap-3">
+        {questions.map((question, index) => (
+          <AccordionItem
+            key={`faq-${index}`}
+            id={`faq-${index}`}
+            title={question.title.message || ""}
+            content={question.answer.message || ""}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }

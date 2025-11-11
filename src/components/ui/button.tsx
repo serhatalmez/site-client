@@ -4,14 +4,16 @@ import { Loader2 } from "lucide-react";
 import * as React from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import type { SoundKey } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2  disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2  disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -27,11 +29,15 @@ const buttonVariants = cva(
         ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
-        dark: "bg-dark-2 hover:bg-dark-3",
+        dark: "bg-dark-2 text-white hover:bg-dark-3",
+        select:
+          "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
         link: "!size-auto bg-transparent !p-0 text-light-4 underline-offset-4 hover:text-yellow-1",
+        gray: "bg-transparent text-light-4 hover:bg-light-4 hover:text-light-2 data-[active=true]:bg-light-4 data-[active=true]:text-light-2",
       },
       size: {
         default: "h-10 px-4",
+        xs: "h-8 p-3 text-xs",
         sm: "h-8 px-3 py-2 text-sm",
         md: "h-10 px-4",
         lg: "h-10 px-8",
@@ -57,6 +63,7 @@ export interface ButtonProps
   loading?: boolean;
   requiresAuth?: boolean;
   mobileSize?: VariantProps<typeof buttonVariants>["size"];
+  sound?: SoundKey;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -90,17 +97,22 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           e.stopPropagation();
           return;
         }
+
         if (requiresAuth && !me) {
           e.preventDefault();
           e.stopPropagation();
           ssoModal.openModal();
           return;
         }
+
         if (onClick) {
           onClick(e);
+          if (props.sound) {
+            soundManager.play(props.sound);
+          }
         }
       },
-      [isDisabled, requiresAuth, me, ssoModal, onClick],
+      [isDisabled, requiresAuth, me, ssoModal, onClick, props.sound],
     );
 
     return (

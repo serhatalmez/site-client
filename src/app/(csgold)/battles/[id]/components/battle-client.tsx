@@ -10,8 +10,8 @@ import { useShallow } from "zustand/react/shallow";
 import Drops from "@/app/(csgold)/battles/[id]/components/item-cards/drops";
 import { CaseSpinner } from "@/components/case-spinner";
 import { socket } from "@/config/socket";
-import { ERoomType } from "@/constants/rooms";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { ERoomType } from "@/features/app/constants/rooms";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import {
   BattleSlots,

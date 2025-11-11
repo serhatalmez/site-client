@@ -4,10 +4,13 @@ import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 interface SidebarMenuSectionProps {
@@ -15,6 +18,7 @@ interface SidebarMenuSectionProps {
   items: SidebarMenuItemType[] | React.ReactNode;
   open: boolean;
   setOpen: (open: boolean) => void;
+  needsAuth?: boolean;
 }
 
 function isMessageDescriptor(obj: unknown): obj is MessageDescriptor {
@@ -26,18 +30,28 @@ export function SidebarMenuSection({
   items,
   open,
   setOpen,
+  needsAuth,
 }: SidebarMenuSectionProps) {
-  const { isDesktop } = useDeviceSize();
-
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const pathname = usePathname();
+
+  const { openModal } = useModal(EModalType.SSO_MODAL);
+
+  const { isDesktop } = useDeviceSize();
 
   const isMessageDescriptorTitle = isMessageDescriptor(title);
 
   return (
-    <div className={"rounded-md bg-dark-2 "}>
+    <div className={"rounded-md bg-dark-1"}>
       <div
-        className="flex cursor-pointer items-center justify-between p-4 text-light-3  transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
-        onClick={() => setOpen(!open)}
+        className="flex cursor-pointer items-center justify-between p-4 text-light-2  transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
+        onClick={() => {
+          if (needsAuth && !me) {
+            openModal();
+          } else {
+            setOpen(!open);
+          }
+        }}
       >
         <div
           className={cn("text-xs font-semibold udivpercase", {
@@ -46,15 +60,18 @@ export function SidebarMenuSection({
         >
           {isMessageDescriptorTitle ? i18n._(title) : title}
         </div>
-        <ChevronDown
-          className={cn(
-            "size-3.5 min-w-max transition-all duration-200 ease-in-out",
-            {
-              "rotate-180": open,
-              "group-data-[collapsible=icon]:hidden": !isMessageDescriptorTitle,
-            },
-          )}
-        />
+        {(!needsAuth || me) && (
+          <ChevronDown
+            className={cn(
+              "size-4 min-w-max transition-all duration-200 ease-in-out",
+              {
+                "rotate-180": open,
+                "group-data-[collapsible=icon]:hidden":
+                  !isMessageDescriptorTitle,
+              },
+            )}
+          />
+        )}
       </div>
       <div
         className={cn(
@@ -71,7 +88,7 @@ export function SidebarMenuSection({
                 >
                   <Link
                     href={item.href}
-                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-3 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
+                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-2 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
                     aria-current={
                       pathname.startsWith(item.href) ? "true" : "false"
                     }

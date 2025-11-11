@@ -2,7 +2,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useMemo, useRef } from "react";
 
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { soundManager } from "@/features/sound/sound-manager";
 import type { RouletteColorsEnum, RouletteRound } from "@/features/spin/types";

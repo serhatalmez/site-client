@@ -116,6 +116,10 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
+      <head>
+        {/* <script src="https://unpkg.com/react-scan/dist/auto.global.js" /> */}
+        {/* rest of your scripts go under */}
+      </head>
       <body
         className={`${euclid.className} ${bungee.variable} relative min-h-screen bg-dark-4`}
         data-mode="dark"

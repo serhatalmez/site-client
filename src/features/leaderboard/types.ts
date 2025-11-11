@@ -54,6 +54,17 @@ interface Leaderboard {
   name: string;
 }
 
+interface LeaderboardMinDetails {
+  endDate: string;
+  prizeDistribution: number[];
+  name: string;
+}
+
+interface LeaderboardRaffleMinDetails {
+  endDate: string;
+  prize: number;
+}
+
 interface LeaderboardRaffle {
   serverSeed: string;
   publicSeed: string;
@@ -92,7 +103,9 @@ export type {
   Leaderboard,
   LeaderboardEntry,
   LeaderboardEntryForTable,
+  LeaderboardMinDetails,
   LeaderboardRaffle,
   LeaderboardRaffleEntry,
+  LeaderboardRaffleMinDetails,
   TicketInfo,
 };

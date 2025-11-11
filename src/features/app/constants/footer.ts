@@ -157,4 +157,4 @@ const PaymentProviders = [
   "usdc-provider.webp",
 ];
 
-export { AboutUs, Community, FooterMenu, Games, Links, PaymentProviders };
+export { FooterMenu, PaymentProviders };

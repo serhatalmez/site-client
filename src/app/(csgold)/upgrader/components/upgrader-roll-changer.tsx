@@ -2,7 +2,6 @@ import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import Rounds from "@/icons/rounds.svg";
 
 const UpgraderRollChanger = ({
@@ -26,31 +25,34 @@ const UpgraderRollChanger = ({
   }, [odds]);
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-xl border border-solid border-dark-1 bg-dark-2 p-2 pl-4 max-md:w-full max-md:justify-between">
-      <div className="flex items-center gap-4">
-        <div className="w-fit text-xs font-semibold text-light-2">
+    <div className="flex w-full items-center justify-between gap-2 rounded-xl bg-dark-1 p-2 pl-4 max-md:justify-between">
+      <div className="flex w-full items-center justify-between gap-4">
+        <div className="pointer-events-none w-12 select-none text-xs font-semibold text-light-2">
           {rollType === "UNDER" ? (
             <Trans id="upgrader.roll.under">UNDER</Trans>
           ) : (
             <Trans id="upgrader.roll.over">OVER</Trans>
           )}
         </div>
-        <div className="relative w-[72px]">
-          <Input
-            type="number"
-            value={tempOdds}
-            onChange={(e) => {
-              setTempOdds(Number(e.target.value));
+        <div className="relative">
+          <div
+            contentEditable
+            suppressContentEditableWarning={true}
+            onBlur={(e) => {
+              const value = e.currentTarget.textContent || "";
+              const numValue = parseFloat(value);
+              if (!isNaN(numValue)) {
+                setTempOdds(numValue);
+                setOdds(numValue / 100);
+              }
             }}
-            variant={"transparent"}
-            // only use setOdds when pressed enter
-            onBlur={() => {
-              setOdds(tempOdds / 100);
-            }}
-            className="w-full px-2 text-sm font-semibold text-light-3"
-          />
-          <div className="absolute -right-0.5 top-0 flex h-full items-center justify-end px-2">
-            <span className="text-xs font-semibold text-light-2">%</span>
+            style={{ textAlign: "right" }}
+            className="min-h-8 w-full bg-transparent px-6 py-2 text-sm font-semibold text-light-3 outline-none"
+          >
+            {tempOdds}
+          </div>
+          <div className="absolute right-0 top-0 flex h-full items-center justify-end px-2">
+            <span className="text-sm font-semibold text-light-3">%</span>
           </div>
         </div>
       </div>
@@ -58,7 +60,7 @@ const UpgraderRollChanger = ({
         variant={"secondary"}
         size={"md-icon"}
         onClick={() => setRollType(rollType === "UNDER" ? "OVER" : "UNDER")}
-        className="rounded-lg"
+        className="shrink-0"
         disabled={disabled}
       >
         <Rounds className="size-4 text-light-3" />

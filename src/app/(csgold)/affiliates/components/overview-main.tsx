@@ -1,17 +1,17 @@
 import { Trans } from "@lingui/react/macro";
-import { useState } from "react";
 import toast from "react-hot-toast";
 
 import DisplayUser from "@/components/display-user";
 import { Button } from "@/components/ui/button";
 import type { IAffiliate } from "@/features/affiliates/types";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { EModalType } from "@/features/modal/types";
 import type { IUser } from "@/features/user/types";
+import { useModal } from "@/hooks/useModal";
 import AffiliateBanners from "@/icons/affiliate_banners.svg";
 
 import AffiliateEarnings from "./affiliate-earnings";
 import AffiliateStats from "./affiliate-stats";
-import CreateAffiliateBranding from "./create-affiliate-branding";
 import LevelTimeline from "./level-timeline";
 import MyCode from "./my-code";
 
@@ -23,17 +23,15 @@ export default function OverviewMain({
   affiliate: IAffiliate;
 }) {
   const { isMobile, isTablet } = useDeviceSize();
-
-  const [isCreateBrandingOpen, setIsCreateBrandingOpen] = useState(false);
+  const createBrandingModal = useModal(EModalType.CREATE_AFFILIATE_BRANDING);
 
   function handleCreateBranding() {
     if (isMobile || isTablet) {
       toast.error("This feature is not available on mobile.");
-
       return;
     }
 
-    setIsCreateBrandingOpen(true);
+    createBrandingModal.openModal({ code: affiliate.code || null });
   }
 
   return (
@@ -88,11 +86,6 @@ export default function OverviewMain({
               </div>
             )}
           </div>
-          <CreateAffiliateBranding
-            isOpen={isCreateBrandingOpen}
-            closeModal={() => setIsCreateBrandingOpen(false)}
-            code={affiliate.code || null}
-          />
         </div>
       </div>
     </div>

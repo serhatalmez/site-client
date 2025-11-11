@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 
-import { ERoomType } from "@/constants/rooms";
+import { ERoomType } from "@/features/app/constants/rooms";
 import { useLeaveRoom } from "@/hooks/useSocketRoom";
 
 export default function BattleNotFound({ id }: { id: string }) {

@@ -150,7 +150,7 @@ export function AppChat() {
       className={"group/sidebar-wrapper flex min-h-svh"}
     >
       <Sidebar
-        className="overflow-hidden"
+        className="overflow-hidden !bg-dark-5"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -190,17 +190,12 @@ export function AppChat() {
               className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
-                <div
+                <ChatMessage
                   key={i}
-                  className="flex w-full translate-x-0 opacity-100 transition-all duration-300 ease-in-out"
-                >
-                  <ChatMessage
-                    key={i}
-                    message={message}
-                    currentUserId={me?.id ?? ""}
-                    onMention={handleMention}
-                  />
-                </div>
+                  message={message}
+                  currentUserId={me?.id ?? ""}
+                  onMention={handleMention}
+                />
               ))}
             </div>
             <div

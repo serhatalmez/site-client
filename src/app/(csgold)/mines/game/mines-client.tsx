@@ -3,7 +3,8 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { SOUND_KEYS } from "@/constants/sounds";
+import GameHeader from "@/components/game-header";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { MinesGameStates } from "@/features/mines/constants";
 import { getCurrentSession, selectMinesTile } from "@/features/mines/domains";
@@ -11,11 +12,12 @@ import type {
   MinesInterface,
   RoundStateInterface,
 } from "@/features/mines/types";
+import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 
 import MinesBetContainer from "./bet-input/mines-bet-container";
-import MinesHeader from "./header/mines-header";
 import MinesGameContainer from "./mines-game-container";
+
 function MinesClient() {
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -103,7 +105,7 @@ function MinesClient() {
       <link rel="preload" href="/assets/mines/images/crab.webp" as="image" />
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
-      <MinesHeader />
+      <GameHeader game={GameType.MINES} />
       <div className="flex w-full flex-1 flex-col-reverse items-center justify-center rounded-3xl bg-dark-2 md:flex-row md:items-start">
         <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[460px]">
           <MinesBetContainer

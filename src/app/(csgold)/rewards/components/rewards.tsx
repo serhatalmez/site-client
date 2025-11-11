@@ -11,7 +11,7 @@ import React, {
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { levelData } from "@/constants/level";
+import { levelData } from "@/features/app/constants/level";
 import { useAppStore } from "@/features/app/store";
 import type {
   Info,

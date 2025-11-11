@@ -8,7 +8,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { games } from "@/constants/games";
+import { Games } from "@/features/app/constants/games";
 import {
   ItemTypeToClass,
   SkinColorToClass,
@@ -28,7 +28,7 @@ const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
   const router = useRouter();
 
   const handleGameRedirect = (gameType: GameType) => {
-    const game = games[gameType];
+    const game = Games[gameType];
 
     if (game) {
       if (item.kind === "SKINS" && item.additionalInfo.gameType === "CASES") {

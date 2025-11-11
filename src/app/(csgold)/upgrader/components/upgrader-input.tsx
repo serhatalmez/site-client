@@ -1,20 +1,20 @@
 import { Trans } from "@lingui/react/macro";
+import { useEffect, useState } from "react";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import type { UpgraderInputProps } from "@/features/upgrader/types";
 import Bolt from "@/icons/bolt.svg";
-import Coin from "@/icons/coin.svg";
-import { cn } from "@/lib/utils";
+import UpgradeIcon from "@/icons/upgrader.svg";
 
-import UpgradeMultiplierInput from "./upgrader-multiplier-input";
 import UpgraderRollChanger from "./upgrader-roll-changer";
+
 const UpgraderInput = ({
   minBet,
   maxBet,
   amount,
   setAmount,
-  multiplier,
   disabled,
   rollType,
   setRollType,
@@ -25,81 +25,67 @@ const UpgraderInput = ({
   fastMode,
   setFastMode,
   inputDisabled,
-  tempValue,
-  setTempValue,
 }: UpgraderInputProps) => {
+  const [tempValue, setTempValue] = useState(amount);
+
+  useEffect(() => {
+    setTempValue(amount);
+  }, [amount]);
+
   return (
-    <div className="z-50 flex flex-col gap-6 rounded-lg bg-dark-2 p-6 max-md:-mt-6">
-      <div className="flex flex-col gap-2.5">
-        <div className="text-sm font-medium text-light-4">
+    <div className="z-50 flex h-full flex-col items-center justify-center gap-3 rounded-b-xl bg-dark-2 p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
+      <div className="flex flex-col gap-3">
+        <div className="text-sm font-medium text-light-2">
           <Trans id="upgrader.playAmount">Play Amount</Trans>
         </div>
         <BetInput
+          variant="no-extra-buttons"
           minAmount={minBet}
           maxAmount={maxBet}
           betAmount={amount}
           onBetAmountChange={setAmount}
           buttonPressSound={true}
-          inputClassName="w-full bg-dark-1 flex items-center justify-center rounded-lg"
+          inputClassName="w-full h-12"
           disabled={inputDisabled}
           useBlur={true}
           tempValue={tempValue}
           setTempValue={setTempValue}
         />
       </div>
-      <div className="flex flex-col gap-2.5">
-        <div className="text-sm font-medium text-light-4">
-          <Trans id="upgrader.multiplier">Multiplier</Trans>
+      <div className="flex w-full flex-col gap-3">
+        <div className="text-sm font-medium text-light-2">
+          <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
-        <div className="flex items-center gap-2 max-md:flex-col">
-          <UpgradeMultiplierInput
-            multiplier={multiplier}
-            setOdds={setOdds}
-            disabled={disabled}
-          />
-          <UpgraderRollChanger
-            rollType={rollType}
-            setRollType={setRollType}
-            odds={odds}
-            disabled={disabled}
-            setOdds={setOdds}
-          />
-        </div>
+
+        <UpgraderRollChanger
+          rollType={rollType}
+          setRollType={setRollType}
+          odds={odds}
+          disabled={disabled}
+          setOdds={setOdds}
+        />
       </div>
-      <div className="flex w-full items-center gap-2.5">
+      <div className="flex w-full items-center justify-between gap-3">
         <Button
-          variant="default"
-          className="w-full rounded-lg"
+          variant="flat"
+          className="w-full"
           disabled={disabled || skinValue === null || amount <= 0}
           onClick={handlePlay}
+          sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
         >
           <div className="flex items-center gap-2">
+            <UpgradeIcon className="size-4" />
             <Trans id="upgrader.play">Upgrade</Trans>
-            <div className="flex items-center gap-1">
-              <Coin className="size-4" />
-              <span className="text-sm font-bold">{amount.toFixed(2)}</span>
-            </div>
           </div>
         </Button>
         <Button
-          variant="ghost"
+          variant={fastMode ? "toggleEnabled" : "toggleDisabled"}
           size={"icon"}
+          className="shrink-0"
           onClick={() => setFastMode(!fastMode)}
-          className={cn(
-            "relative group hover:bg-dark-1",
-            fastMode && "bg-yellow-4 hover:bg-yellow-4",
-          )}
           disabled={disabled}
         >
-          <Bolt
-            className={`!size-3 text-light-3 transition-all duration-300 ease-in-out group-hover:text-yellow-1 ${
-              fastMode ? "text-yellow-2" : "text-light-3"
-            }`}
-          />
-          <span className="sr-only">
-            {" "}
-            <Trans id="upgrader.toggleFastMode">Toggle Fast Mode</Trans>
-          </span>
+          <Bolt className="size-4" />
         </Button>
       </div>
     </div>

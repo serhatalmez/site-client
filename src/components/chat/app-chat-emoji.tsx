@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { emojis } from "@/constants/emojis";
+import { emojis } from "@/features/chat/constants/emojis";
 import type { IEmoji } from "@/types/emoji";
 
 interface IChatEmojiProps {

@@ -19,7 +19,7 @@ const AppSidebarUser = () => {
 
   return (
     me && (
-      <div className="flex w-full flex-col gap-6 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+      <div className="my-3 flex w-full flex-col gap-6 transition-all duration-200 group-data-[collapsible=icon]:px-0">
         <div
           className="flex w-full cursor-pointer items-center gap-3"
           onClick={() => router.push("/profile")}

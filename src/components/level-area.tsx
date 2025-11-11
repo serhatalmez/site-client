@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority";
 import Image from "next/image";
 import React from "react";
 
-import type { LevelTier } from "@/constants/level";
+import type { LevelTier } from "@/features/app/constants/level";
 import { cn } from "@/lib/utils";
 
 const levelAreaVariants = cva(

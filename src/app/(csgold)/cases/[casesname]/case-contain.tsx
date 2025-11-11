@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 
-import ItemCard from "@/app/(csgold)/battles/[id]/components/item-cards/item-card";
+import ItemCard from "@/components/item-card";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { getPriceColorKey } from "@/utils/price-to-color";
 

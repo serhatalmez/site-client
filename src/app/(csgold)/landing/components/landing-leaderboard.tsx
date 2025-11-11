@@ -22,8 +22,6 @@ import GiftFilled from "@/icons/gift_filled.svg";
 import Leaderboard from "@/icons/leaderboard.svg";
 import { commafy } from "@/utils/commafy";
 
-import ParticipantEntry from "./participiant-entry";
-
 export const CreatorLeaderboard = () => {
   const [participants, setParticipants] = useState<IParticipant[]>([]);
   const [haveUsedCode, setHaveUsedCode] = useState(false);
@@ -214,28 +212,5 @@ export const CreatorLeaderboard = () => {
         )}
       </div>
     </div>
-  );
-};
-
-export const CreatorLeaderboardEntries = ({
-  participants,
-  prizeDistribution,
-  boxClassName = "",
-}: {
-  participants: IParticipant[];
-  prizeDistribution: number[];
-  boxClassName?: string;
-}) => {
-  return (
-    <td>
-      {participants.map((participant, index) => (
-        <ParticipantEntry
-          key={index}
-          index={index}
-          item={participant}
-          prize={prizeDistribution[index] || 0}
-        />
-      ))}
-    </td>
   );
 };

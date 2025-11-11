@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { BattleStates } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseBattleInterface } from "@/features/battles/types";

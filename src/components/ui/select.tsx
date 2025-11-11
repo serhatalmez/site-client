@@ -4,7 +4,6 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import * as React from "react";
 
-import Check from "@/icons/check.svg";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./button";
@@ -19,7 +18,7 @@ const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
     icon?: React.ReactNode;
-    variant?: "secondary" | "battleSortBy" | "dark";
+    variant?: "select" | "secondary" | "dark";
     size?: "sm" | "md" | "sm-icon" | "icon";
     wrapperClassName?: string;
   }
@@ -30,7 +29,7 @@ const SelectTrigger = React.forwardRef<
       children,
       icon,
       size = "md",
-      variant = "secondary",
+      variant = "select",
       wrapperClassName,
       ...props
     },
@@ -109,7 +108,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "relative z-[102] max-h-96 gap-1 min-w-[8rem] overflow-hidden rounded-lg border border-dark-1 bg-dark-2 text-light-2 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        "relative z-[9999] max-h-96 gap-1 min-w-[8rem] overflow-hidden rounded-lg border border-dark-1 bg-dark-2 text-light-2 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
         position === "popper" &&
           "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-2 data-[side=right]:translate-x-2 data-[side=top]:-translate-y-2",
         className,
@@ -154,14 +153,14 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full select-none items-center text-light-2 h-10 px-3 text-sm outline-none cursor-pointer focus:bg-dark-1 rounded focus:text-light-1 data-[state=checked]:text-light-1  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 group",
+      "relative flex min-w-fit select-none items-center group-data-[state=checked]:!bg-red-1 text-light-2 h-10 px-3 text-sm outline-none cursor-pointer focus:bg-dark-1 rounded focus:text-light-1 data-[state=checked]:text-light-1  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 group",
       className,
     )}
     {...props}
   >
     <span className="absolute right-3 flex size-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="size-3 text-yellow-2" />
+        {/* <Check className="size-5 text-yellow-2" /> */}
       </SelectPrimitive.ItemIndicator>
     </span>
 

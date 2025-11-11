@@ -10,7 +10,7 @@ import {
   generateItems,
 } from "@/app/(csgold)/battles/lib/spinner";
 import AnimatedNumber from "@/components/animated-number";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type {
   CaseBattleInterface,

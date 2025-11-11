@@ -6,17 +6,16 @@ import toast from "react-hot-toast";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
-export default function CreateAffiliateBranding({
-  isOpen,
-  closeModal,
-  code,
-}: {
-  isOpen: boolean;
-  closeModal: () => void;
-  code: string | null;
-}) {
-  if (code === null) return null;
+export default function CreateAffiliateBranding() {
+  const { isOpen, closeModal, data } = useModal(
+    EModalType.CREATE_AFFILIATE_BRANDING,
+  );
+  const code = data?.code;
+
+  if (!isOpen || code === null) return null;
 
   const loadScript = (src: string): Promise<void> => {
     return new Promise((resolve, reject) => {

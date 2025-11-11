@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
 import Coin from "@/icons/coin.svg";
@@ -156,16 +156,18 @@ const BetInput = ({
         {variant !== "seperated" && (
           <div className="flex items-center gap-2 max-md:pr-px">
             <div className="flex gap-2 max-md:hidden">
-              <Button
-                variant="ghost"
-                className="h-9 px-2"
-                onClick={clear}
-                disabled={disabled}
-              >
-                <span>
-                  <Trans id="bet.input.clear">CLEAR</Trans>
-                </span>
-              </Button>
+              {variant !== "no-extra-buttons" && (
+                <Button
+                  variant="ghost"
+                  className="h-9 px-2"
+                  onClick={clear}
+                  disabled={disabled}
+                >
+                  <span>
+                    <Trans id="bet.input.clear">CLEAR</Trans>
+                  </span>
+                </Button>
+              )}
               {variant !== "no-extra-buttons" && (
                 <>
                   {[0.1, 0.5, 1, 5, 10].map((amount) => (

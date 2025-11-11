@@ -350,7 +350,7 @@ module.exports = {
         drops: "repeat(auto-fill, minmax(calc(9rem), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
-        "item-cards-horizontal": "repeat(auto-fill, minmax(9rem, 1fr))",
+        "item-cards-horizontal": "repeat(auto-fill, minmax(10rem, 1fr))",
         "landing-grid": "0.4fr 1fr 0.4fr",
         "leaderboard-grid": "0.5fr 1fr 1fr 1fr",
         "3x-auto": "auto auto auto",
