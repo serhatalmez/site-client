@@ -25,9 +25,6 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.ENABLE_TWO_FACTOR]: dynamic(() =>
       import("@/components/modals/enable-two-factor").then((m) => m.default),
     ),
-    [EModalType.EVENT]: dynamic(() =>
-      import("@/components/modals/event").then((m) => m.default),
-    ),
     [EModalType.INFO_MODAL]: dynamic(() =>
       import("@/components/modals/info-card-modal").then((m) => m.default),
     ), // Not in enum

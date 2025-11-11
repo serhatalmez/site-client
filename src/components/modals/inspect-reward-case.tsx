@@ -4,12 +4,12 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import ItemCard from "@/components/item-card";
 import CaseSpinner from "@/app/(csgold)/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
 } from "@/app/(csgold)/rewards/api/rewards-api";
+import ItemCard from "@/components/item-card";
 import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";
 import type { CaseSkinInterface } from "@/features/battles/types";
@@ -87,6 +87,7 @@ const InspectRewardCard = () => {
       price: data.price || 2.5,
       skins: getItems(),
       imageUrl: data.imageUrl,
+      volatility: data.volatility || "medium",
       tags: [],
       createdAt: new Date(),
       updatedAt: new Date(),

@@ -188,11 +188,7 @@ const CaseSelector = () => {
                   onValueChange={handleTagFilterChange}
                   value={filters.tagFilter || "ALL_TAGS"}
                 >
-                  <SelectTrigger
-                    variant="battleSortBy"
-                    size="sm"
-                    className="h-10 shadow-none"
-                  >
+                  <SelectTrigger size="sm" className="h-10 shadow-none">
                     <SelectValue
                       placeholder={<Trans id="any.risk">Any Risk</Trans>}
                     />
@@ -222,11 +218,7 @@ const CaseSelector = () => {
                   onValueChange={handleSortOrderChange}
                   value={filters.sortOrder.toString()}
                 >
-                  <SelectTrigger
-                    size="sm"
-                    className="h-10 shadow-none"
-                    variant="battleSortBy"
-                  >
+                  <SelectTrigger size="sm" className="h-10 shadow-none">
                     <SelectValue
                       placeholder={<Trans id="sort.by">Sort By</Trans>}
                     />

@@ -113,7 +113,10 @@ const CasePage = () => {
   const handleOpenDemoCase = async () => {
     if (!caseData?.id) return;
 
-    const res = await openDemoCaseDomain(caseData.id, caseAmount);
+    const res = await openDemoCaseDomain({
+      caseId: caseData.id,
+      amount: caseAmount,
+    });
     if (!res?.data) return;
 
     const newDrops = res.data.drops.map((result) => {

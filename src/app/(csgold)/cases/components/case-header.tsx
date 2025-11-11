@@ -109,11 +109,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             }
             value={filter.priceRange}
           >
-            <SelectTrigger
-              size="sm"
-              className="h-10 truncate shadow-none"
-              variant="battleSortBy"
-            >
+            <SelectTrigger size="sm" className="h-10 truncate shadow-none">
               <SelectValue
                 placeholder={<Trans id="any.price">All</Trans>}
                 className="truncate"
@@ -133,11 +129,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             }
             value={filter.sortOption.toString()}
           >
-            <SelectTrigger
-              size="sm"
-              className="h-10 shadow-none"
-              variant="battleSortBy"
-            >
+            <SelectTrigger size="sm" className="h-10 shadow-none">
               <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
             </SelectTrigger>
             <SelectContent>
@@ -161,11 +153,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
           }
           value={filter.selectedTag || "ALL_TAGS"}
         >
-          <SelectTrigger
-            variant="battleSortBy"
-            size="sm"
-            className="h-10 shadow-none md:w-1/3"
-          >
+          <SelectTrigger size="sm" className="h-10 shadow-none md:w-1/3">
             <SelectValue
               placeholder={<Trans id="case.header.any.risk">Any Risk</Trans>}
             />
