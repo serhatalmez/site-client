@@ -4,8 +4,10 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import GameHeader from "@/components/game-header";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
+import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { UPGRADER_QUERY_KEYS } from "@/features/upgrader/constants";
 import { getUpgraderSkins, placeUpgraderBet } from "@/features/upgrader/domain";
@@ -20,13 +22,10 @@ import type {
 import { calculateOdds } from "@/utils/calculate-odds";
 import { calculateWager } from "@/utils/calculate-wager";
 
-import UpgraderHeader from "./components/upgrader-header";
 import UpgraderInput from "./components/upgrader-input";
 import UpgraderItemsList from "./game/upgrader-items-list";
 import UpgraderResult from "./game/upgrader-result";
 import UpgraderWheel from "./game/upgrader-wheel";
-import GameHeader from "@/components/game-header";
-import { GameType } from "@/features/site/types";
 
 export default function Upgrader() {
   const [playAmount, setPlayAmount] = useState(0);
