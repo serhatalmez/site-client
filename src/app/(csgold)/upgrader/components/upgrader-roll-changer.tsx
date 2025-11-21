@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { useEffect, useState } from "react";
+import { createRef, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import Rounds from "@/icons/rounds.svg";
@@ -18,7 +18,7 @@ const UpgraderRollChanger = ({
   setOdds: (odds: number) => void;
 }) => {
   const [tempOdds, setTempOdds] = useState(odds);
-
+  const inputRef = createRef<HTMLDivElement>();
   useEffect(() => {
     const rounded = Math.round(odds * 10000) / 100;
     setTempOdds(rounded);
@@ -36,18 +36,35 @@ const UpgraderRollChanger = ({
         </div>
         <div className="relative">
           <div
+            ref={inputRef}
             contentEditable
             suppressContentEditableWarning={true}
+            style={{ textAlign: "right" }}
+            className="min-h-8 w-full bg-transparent px-6 py-2 text-sm font-semibold text-light-3 outline-none"
             onBlur={(e) => {
               const value = e.currentTarget.textContent || "";
               const numValue = parseFloat(value);
               if (!isNaN(numValue)) {
+                if (numValue > 80) {
+                  setTempOdds(80);
+                  setOdds(0.8);
+                }
                 setTempOdds(numValue);
                 setOdds(numValue / 100);
               }
             }}
-            style={{ textAlign: "right" }}
-            className="min-h-8 w-full bg-transparent px-6 py-2 text-sm font-semibold text-light-3 outline-none"
+            onInput={(e) => {
+              const value = e.currentTarget.textContent || "";
+              const numValue = parseFloat(value);
+              if (!isNaN(numValue)) {
+                if (numValue > 80) {
+                  inputRef.current!.textContent = "80";
+                  setTempOdds(80);
+                  setOdds(0.8);
+                  return;
+                }
+              }
+            }}
           >
             {tempOdds}
           </div>
