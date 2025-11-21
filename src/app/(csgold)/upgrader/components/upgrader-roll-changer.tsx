@@ -49,8 +49,19 @@ const UpgraderRollChanger = ({
                   setTempOdds(80);
                   setOdds(0.8);
                 }
+
+                if (numValue < 0.01) {
+                  inputRef.current!.textContent = odds.toFixed(2);
+                  setTempOdds((odds * 100).toFixed(2) as unknown as number);
+                  setOdds(odds);
+                  return;
+                }
+
                 setTempOdds(numValue);
                 setOdds(numValue / 100);
+              } else {
+                setTempOdds((odds * 100).toFixed(2) as unknown as number);
+                setOdds(odds);
               }
             }}
             onInput={(e) => {
