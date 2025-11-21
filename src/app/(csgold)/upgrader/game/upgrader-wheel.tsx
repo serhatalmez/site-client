@@ -183,7 +183,20 @@ const UpgraderWheel = ({
     <div className="flex justify-center rounded-t-2xl bg-dark-2 p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
       <div className="relative aspect-square w-full max-w-96 2xl:size-72">
         <div className="mx-auto aspect-square 2xl:absolute 2xl:left-1/2 2xl:top-1/2 2xl:size-[130%] 2xl:-translate-x-1/2 2xl:-translate-y-1/2">
-          <div className="size-full rounded-full bg-dark-4 p-2">
+          <div
+            className={cn(
+              "size-full rounded-full bg-dark-4 p-2",
+              isRolling
+                ? "cursor-not-allowed"
+                : isDragging
+                  ? "cursor-grabbing"
+                  : "cursor-grab",
+            )}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerLeave={handlePointerUp}
+          >
             {/* Pointer indicator */}
             <div className="pointer-events-none absolute inset-0 z-10 rounded-full"></div>
 
@@ -193,11 +206,6 @@ const UpgraderWheel = ({
                 viewBox="0 0 120 120"
                 className={cn(
                   "absolute left-0 top-0 size-full transition-transform duration-1000 ease-out",
-                  isRolling
-                    ? "cursor-not-allowed"
-                    : isDragging
-                      ? "cursor-grabbing"
-                      : "cursor-grab",
                 )}
                 style={{
                   rotate: `-90deg`,
@@ -205,10 +213,6 @@ const UpgraderWheel = ({
                   userSelect: "none",
                 }}
                 ref={wheelRef}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerLeave={handlePointerUp}
               >
                 <circle
                   id="percent-bar"
@@ -270,7 +274,7 @@ const UpgraderWheel = ({
                   ></div>
 
                   {/* Center content */}
-                  <div className="relative flex size-full translate-y-3 flex-col items-center justify-center gap-2 rounded-full p-4 text-center">
+                  <div className="relative flex size-full translate-y-3 select-none flex-col items-center justify-center gap-2 rounded-full p-4 text-center">
                     <p
                       className={cn(
                         "font-medium transition-all duration-300",
