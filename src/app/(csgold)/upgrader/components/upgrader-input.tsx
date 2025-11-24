@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,15 @@ const UpgraderInput = ({
 }: UpgraderInputProps) => {
   const [tempValue, setTempValue] = useState(amount);
 
+  const correctTempValue = (value: number) => {
+    if (value < minBet) {
+      setTempValue(minBet);
+      toast.error(`Minimum play amount for this item is ${minBet} coins.`);
+      return;
+    }
+    setTempValue(value);
+  };
+
   useEffect(() => {
     setTempValue(amount);
   }, [amount]);
@@ -49,7 +59,7 @@ const UpgraderInput = ({
           disabled={inputDisabled}
           useBlur={true}
           tempValue={tempValue}
-          setTempValue={setTempValue}
+          setTempValue={correctTempValue}
         />
       </div>
       <div className="flex w-full flex-col gap-3">
