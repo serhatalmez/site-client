@@ -133,15 +133,18 @@ const UpgraderWheel = ({
         let angle = 0;
         wheel.style.transition = "none";
         wheel.style.transform = `rotate(${currentRotation}deg)`;
-        // find win angle based on odds (roll type doesn't matter for visual spin)
-        if (isWinning) {
-          angle = 360 - (oddsShown / 100) * 360 + Math.random() * (360 / 100); // Randomize within winning segment
-        } else {
-          angle =
-            360 -
-            ((oddsShown + 0.01) / 100) * 360 +
-            Math.random() * (360 - (360 - ((oddsShown + 0.01) / 100) * 360)); // Randomize within losing segment
+        if (gameInfo.rolled === null) return;
+
+        const rolled = gameInfo.rolled;
+        let effectiveRolled = rolled;
+        // AI GEN - PROLLY BETTER THAN MY OLD CODE
+        if (rollType === "OVER") {
+          const oddsVal = oddsShown / 100;
+          effectiveRolled = rolled - (1 - oddsVal);
         }
+
+        const segmentAngle = 360 * effectiveRolled;
+        angle = 360 - segmentAngle;
 
         soundManager.play(SOUND_KEYS.UPGRADER_SPIN);
 
@@ -155,7 +158,7 @@ const UpgraderWheel = ({
           wheel.addEventListener("transitionend", handleTransitionEnd, {
             once: true,
           });
-          wheel.style.transform = `rotate(${angle + 90}deg)`;
+          wheel.style.transform = `rotate(${angle}deg)`;
           wheel.style.transition = `transform ${spinDuration}ms cubic-bezier(0.12, 0.8, 0.38, 1)`;
         }, 50);
       }
@@ -168,6 +171,7 @@ const UpgraderWheel = ({
     spinDuration,
     currentRotation,
     onSpinEnd,
+    gameInfo.rolled,
   ]);
 
   useEffect(() => {

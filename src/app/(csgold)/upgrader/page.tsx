@@ -37,6 +37,7 @@ export default function Upgrader() {
     finished: false,
     winningGame: false,
     fastAnimation: false,
+    rolled: null,
   });
   const [minMaxBet, setMinMaxBet] = useState<{ min: number; max: number }>({
     min: 0.01,
@@ -156,6 +157,7 @@ export default function Upgrader() {
       rolling: true,
       finished: false,
       winningGame: betResult.won,
+      rolled: betResult.rolled,
       fastAnimation,
     });
   };
