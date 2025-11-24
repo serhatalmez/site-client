@@ -55,7 +55,6 @@ const nextConfig: NextConfig = {
       "via.placeholder.com",
       "community.cloudflare.steamstatic.com",
       "steamcdn-a.akamaihd.net",
-      "localhost", // For local Payload uploads
     ],
     loader: "custom",
     loaderFile: "./src/lib/imageLoader.ts",

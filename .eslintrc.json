@@ -74,7 +74,6 @@
     "node_modules",
     "out",
     "src/locales",
-    "src/app/(payload)/admin/importMap.js"
   ],
   "root": true
 }

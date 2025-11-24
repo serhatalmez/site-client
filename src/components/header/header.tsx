@@ -1,6 +1,7 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -27,7 +28,6 @@ import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
-import { sendGTMEvent } from "@next/third-parties/google";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
