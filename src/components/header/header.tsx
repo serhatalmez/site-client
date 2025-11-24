@@ -27,6 +27,7 @@ import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
@@ -82,11 +83,12 @@ const Header = () => {
         twoFactorVerifyModal.openModal();
       }
 
-      if (me && window.clarity) {
-        window.clarity("identify", me.id);
-      }
-
       useAppStore.setState({ me });
+
+      sendGTMEvent({
+        event: "user_initialized",
+        user: me,
+      });
     }
   }, [getMeQuery.data]);
 

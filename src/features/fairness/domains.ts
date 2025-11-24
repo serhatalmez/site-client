@@ -1,5 +1,5 @@
-import type { GameHistory } from "@/app/(csgold)/provably-fair/page";
-import type { SeedPair } from "@/app/(csgold)/provably-fair/types/provably";
+import type { GameHistory } from "@/app/provably-fair/page";
+import type { SeedPair } from "@/app/provably-fair/types/provably";
 import { api } from "@/config/api";
 import type { APIResponse } from "@/types/api";
 

@@ -4,11 +4,11 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import CaseSpinner from "@/app/(csgold)/cases/[casesname]/components/case-spinner";
+import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
-} from "@/app/(csgold)/rewards/api/rewards-api";
+} from "@/app/rewards/api/rewards-api";
 import ItemCard from "@/components/item-card";
 import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";

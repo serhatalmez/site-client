@@ -1,3 +1,5 @@
+"use client";
+
 /* eslint-disable react/jsx-no-comment-textnodes */
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";

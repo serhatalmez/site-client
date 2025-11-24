@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React, { useMemo } from "react";
 
-import { ItemName } from "@/app/(csgold)/battles/components/item-name";
+import { ItemName } from "@/app/battles/components/item-name";
 import { Imgproxy } from "@/components/imgproxy";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
