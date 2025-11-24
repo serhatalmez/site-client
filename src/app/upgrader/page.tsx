@@ -37,6 +37,7 @@ export default function Upgrader() {
     finished: false,
     winningGame: false,
     fastAnimation: false,
+    rolled: null,
   });
   const [minMaxBet, setMinMaxBet] = useState<{ min: number; max: number }>({
     min: 0.01,
@@ -45,13 +46,22 @@ export default function Upgrader() {
   const [fastMode, setFastMode] = useState(false);
   const [resultType, setResultType] = useState<UpgraderResultType>("empty");
 
+  const { mutate: placeBet, isPending: isPlacingBet } = useMutation({
+    mutationFn: placeUpgraderBet,
+    onSuccess(res) {
+      if (res?.success && res.data) {
+        handleResults(res.data, fastMode);
+      }
+    },
+  });
+
   const disabled = useMemo(() => {
-    return gameInfo.rolling || !selectedSkin;
-  }, [gameInfo.rolling, selectedSkin]);
+    return gameInfo.rolling || !selectedSkin || isPlacingBet;
+  }, [gameInfo.rolling, selectedSkin, isPlacingBet]);
 
   const inputDisabled = useMemo(() => {
-    return gameInfo.rolling;
-  }, [gameInfo.rolling]);
+    return gameInfo.rolling || isPlacingBet;
+  }, [gameInfo.rolling, isPlacingBet]);
 
   const odds = useMemo(() => {
     if (!selectedSkin?.price) return 0;
@@ -104,7 +114,7 @@ export default function Upgrader() {
   };
 
   const handleSelectSkin = (skin: UpgraderSkinInterface, value: number) => {
-    if (gameInfo.rolling) return; // Prevent selecting skin while rolling
+    if (inputDisabled) return; // Prevent selecting skin while rolling or placing a bet
     if (!skin || value <= 0) {
       setSelectedSkin(null);
       setResultType("empty");
@@ -121,7 +131,7 @@ export default function Upgrader() {
   };
 
   const handleClearSkin = () => {
-    if (gameInfo.rolling) return; // Prevent clearing skin while rolling
+    if (inputDisabled) return; // Prevent clearing skin while rolling or placing a bet
     setSelectedSkin(null);
     setResultType("empty");
   };
@@ -133,15 +143,6 @@ export default function Upgrader() {
       setResultType("empty");
     }
   };
-
-  const { mutate: placeBet, isPending: isPlacingBet } = useMutation({
-    mutationFn: placeUpgraderBet,
-    onSuccess(res) {
-      if (res?.success && res.data) {
-        handleResults(res.data, fastMode);
-      }
-    },
-  });
 
   const handleResults = (
     betResult: UpgraderBetResponseInterface | null,
@@ -156,6 +157,7 @@ export default function Upgrader() {
       rolling: true,
       finished: false,
       winningGame: betResult.won,
+      rolled: betResult.rolled,
       fastAnimation,
     });
   };

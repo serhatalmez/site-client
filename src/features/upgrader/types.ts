@@ -35,6 +35,7 @@ interface UpgraderGameInfo {
   finished: boolean;
   winningGame: boolean;
   fastAnimation: boolean;
+  rolled: number | null;
 }
 
 interface UpgraderBetResponseInterface {
