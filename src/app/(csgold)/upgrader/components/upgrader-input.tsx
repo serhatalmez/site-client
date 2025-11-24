@@ -62,11 +62,7 @@ const UpgraderInput = ({
           setTempValue={correctTempValue}
         />
       </div>
-      <div className="flex w-full flex-col gap-3">
-        <div className="text-sm font-medium text-light-2">
-          <Trans id="upgrader.winpercentage">Win Percentage</Trans>
-        </div>
-
+      <div className="flex w-full gap-3">
         <UpgraderRollChanger
           rollType={rollType}
           setRollType={setRollType}

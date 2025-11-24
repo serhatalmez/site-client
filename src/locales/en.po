@@ -13,15 +13,15 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
 msgstr "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
 
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "Type"
 msgstr "Type"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
 msgstr "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
 
@@ -41,7 +41,7 @@ msgstr "Spin"
 msgid "High Risk"
 msgstr "High Risk"
 
-#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/upgrader/game/upgrader-items-list.tsx
 msgid "Price Ascending"
 msgstr "Price Ascending"
 
@@ -49,27 +49,27 @@ msgstr "Price Ascending"
 msgid "Battle not found"
 msgstr "Battle not found"
 
-#: src/app/affiliates/components/referrals-columns.tsx
+#: src/app/(csgold)/affiliates/components/referrals-columns.tsx
 msgid "Deactivated At"
 msgstr "Deactivated At"
 
-#: src/app/battles/components/detail-overlay.tsx
-#~ msgid "Odds"
-#~ msgstr "Odds"
+#: src/app/(csgold)/battles/components/detail-overlay.tsx
+msgid "Odds"
+msgstr "Odds"
 
 #: src/features/app/constants/games.ts
 msgid "Cases"
 msgstr "Cases"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/(csgold)/leaderboard/components/leaderboard-wrapper.tsx
 msgid "Weekly"
 msgstr "Weekly"
 
-#: src/app/affiliates/components/referrals-columns.tsx
+#: src/app/(csgold)/affiliates/components/referrals-columns.tsx
 msgid "Deposited"
 msgstr "Deposited"
 
-#: src/app/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
 msgid "TIME"
 msgstr "TIME"
 
@@ -77,15 +77,15 @@ msgstr "TIME"
 msgid "Sports"
 msgstr "Sports"
 
-#: src/app/affiliates/components/referrals-columns.tsx
+#: src/app/(csgold)/affiliates/components/referrals-columns.tsx
 msgid "User"
 msgstr "User"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
 msgstr "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
 
-#: src/app/battles/[id]/components/battle-header.tsx
+#: src/app/(csgold)/battles/[id]/components/battle-header.tsx
 msgid "Case Battle"
 msgstr "Case Battle"
 
@@ -101,21 +101,20 @@ msgstr "Terminal"
 msgid "24/7 Moderation"
 msgstr "24/7 Moderation"
 
-#: src/app/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
 msgid "Case"
 msgstr "Case"
 
-#: src/app/affiliates/components/referrals-columns.tsx
+#: src/app/(csgold)/affiliates/components/referrals-columns.tsx
 msgid "Activated At"
 msgstr "Activated At"
 
-#: src/app/upgrader/game/upgrader-items-list.tsx
-#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/upgrader/game/upgrader-items-list.tsx
 msgid "Price Descending"
 msgstr "Price Descending"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/(csgold)/leaderboard/components/leaderboard-wrapper.tsx
 msgid "Raffle"
 msgstr "Raffle"
 
@@ -127,11 +126,11 @@ msgstr "4. Report any suspicious behavior or rule violations to moderators."
 msgid "Normal"
 msgstr "Normal"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "How do I report a bug?"
 msgstr "How do I report a bug?"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid ""
 "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
 "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
@@ -139,7 +138,7 @@ msgstr ""
 "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
 "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "How do we prove our games are fair?"
 msgstr "How do we prove our games are fair?"
 
@@ -147,7 +146,7 @@ msgstr "How do we prove our games are fair?"
 msgid "5. No harassment, spam, or offensive content."
 msgstr "5. No harassment, spam, or offensive content."
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
 msgstr "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
 
@@ -156,7 +155,7 @@ msgstr "If you have deposited items or currency to obtain site tokens and have n
 msgid "{0}"
 msgstr "{0}"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "Bounties are rewarded based on the severity and impact of the reported bug. Rewards can range from site tokens to monetary compensation. The exact reward will be determined by our team after evaluating the bug."
 msgstr "Bounties are rewarded based on the severity and impact of the reported bug. Rewards can range from site tokens to monetary compensation. The exact reward will be determined by our team after evaluating the bug."
 
@@ -164,7 +163,7 @@ msgstr "Bounties are rewarded based on the severity and impact of the reported b
 msgid "Team"
 msgstr "Team"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "How do I mute sounds?"
 msgstr "How do I mute sounds?"
 
@@ -172,7 +171,7 @@ msgstr "How do I mute sounds?"
 msgid "Chat Rules"
 msgstr "Chat Rules"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
 msgstr "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
 
@@ -180,15 +179,15 @@ msgstr "Yes, you can report bugs anonymously. However, providing contact informa
 msgid "Group"
 msgstr "Group"
 
-#: src/app/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
 msgid "Game"
 msgstr "Game"
 
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "Time"
 msgstr "Time"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "How to contact support?"
 msgstr "How to contact support?"
 
@@ -196,7 +195,7 @@ msgstr "How to contact support?"
 msgid "Battle Share"
 msgstr "Battle Share"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid ""
 "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
 "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
@@ -204,15 +203,17 @@ msgstr ""
 "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
 "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
 
-#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/cases/components/cases-client.tsx
+#: src/app/(csgold)/cases/components/case-header.tsx
 msgid "All"
 msgstr "All"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "The time to receive a bounty can vary depending on the complexity of the bug and the verification process. Our team will review the report and, if valid, process the reward as quickly as possible."
 msgstr "The time to receive a bounty can vary depending on the complexity of the bug and the verification process. Our team will review the report and, if valid, process the reward as quickly as possible."
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid ""
 "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
 "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
@@ -222,9 +223,9 @@ msgstr ""
 "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
 "No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
 
-#: src/app/profile/components/transactions.tsx
-#: src/app/profile/components/bets.tsx
-#: src/app/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
 msgid "Result"
 msgstr "Result"
 
@@ -248,578 +249,579 @@ msgstr "3. Avoid spamming, excessive caps, or flooding the chat with repeated me
 msgid "1. Use appropriate language and maintain respectful communication at all times."
 msgstr "1. Use appropriate language and maintain respectful communication at all times."
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
 msgstr "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "What kind of bugs are eligible for a bounty?"
 msgstr "What kind of bugs are eligible for a bounty?"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "Why can't I deposit?"
 msgstr "Why can't I deposit?"
 
-#: src/app/battles/components/detail-overlay.tsx
-#~ msgid "Ticket Range"
-#~ msgstr "Ticket Range"
+#: src/app/(csgold)/battles/components/detail-overlay.tsx
+msgid "Ticket Range"
+msgstr "Ticket Range"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "account.settings"
 msgstr "Account Settings"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/overview-main.tsx
+#: src/app/(csgold)/affiliates/components/overview-main.tsx
 msgid "affiliate.banners.create"
 msgstr "Create"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/overview-main.tsx
+#: src/app/(csgold)/affiliates/components/overview-main.tsx
 msgid "affiliate.banners.description"
 msgstr "Reach bigger audiences with customised CSGOLD graphics."
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/overview-main.tsx
+#: src/app/(csgold)/affiliates/components/overview-main.tsx
 msgid "affiliate.banners.set_code"
 msgstr "Please set affiliate code"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/overview-main.tsx
+#: src/app/(csgold)/affiliates/components/overview-main.tsx
 msgid "affiliate.banners.title"
 msgstr "Affiliate Banners"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/create-affiliate-branding.tsx
+#: src/app/(csgold)/affiliates/components/create-affiliate-branding.tsx
 msgid "affiliate.branding.download_all"
 msgstr "Download All"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/my-code.tsx
+#: src/app/(csgold)/affiliates/components/my-code.tsx
 msgid "affiliate.code"
 msgstr "Code"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/my-code.tsx
+#: src/app/(csgold)/affiliates/components/my-code.tsx
 msgid "affiliate.code_changed"
 msgstr "Affiliate code changed to {code} successfully!"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/my-code.tsx
+#: src/app/(csgold)/affiliates/components/my-code.tsx
 msgid "affiliate.copied"
 msgstr "Copied to clipboard!"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/my-code.tsx
+#: src/app/(csgold)/affiliates/components/my-code.tsx
 msgid "affiliate.copy"
 msgstr "Copy"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/affiliate-earnings.tsx
+#: src/app/(csgold)/affiliates/components/affiliate-earnings.tsx
 msgid "affiliate.earnings.claim"
 msgstr "Claim"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/affiliate-earnings.tsx
+#: src/app/(csgold)/affiliates/components/affiliate-earnings.tsx
 msgid "affiliate.earnings.claimable"
 msgstr "CLAIMABLE EARNINGS"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/affiliate-earnings.tsx
+#: src/app/(csgold)/affiliates/components/affiliate-earnings.tsx
 msgid "affiliate.earnings.total"
 msgstr "TOTAL EARNINGS"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/tier-card.tsx
+#: src/app/(csgold)/affiliates/components/tier-card.tsx
 msgid "affiliate.locked"
 msgstr "Locked"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/my-code.tsx
+#: src/app/(csgold)/affiliates/components/my-code.tsx
 msgid "affiliate.set"
 msgstr "Set"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/my-code.tsx
+#: src/app/(csgold)/affiliates/components/my-code.tsx
 msgid "affiliate.set_code"
 msgstr "Set Code"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/tier-card.tsx
+#: src/app/(csgold)/affiliates/components/tier-card.tsx
 msgid "affiliate.unlocked"
 msgstr "Unlocked"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.1"
 msgstr "Gift your friends a 5% bonus on all their cash deposits and earn with CSGOLD's Affiliate Program!"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.2"
 msgstr "Join the CSGOLD community by signing up at CSGOLD.gg Access the CSGOLD Affiliate Dashboard and create your unique referral code to start your journey."
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.3"
 msgstr "Join the CSGOLD community by signing up at CSGOLD.bet Access the CSGOLD Affiliate Dashboard and create your unique referral code to start your journey."
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.4"
 msgstr "Profit from each friends wager under your code. Earn up to 15% of bet value placed by your referrals and withdraw at any time."
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.title.1"
 msgstr "Invite your friends and earn up to 30% on referrals!"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.tittle.2"
 msgstr "Get Started"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.tittle.3"
 msgstr "Getting Started"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.tittle.4"
 msgstr "Create Account"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.tittle.5"
 msgstr "Share Your Code"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/(csgold)/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.tittle.6"
 msgstr "Earn & Cashout"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/tier-card.tsx
+#: src/app/(csgold)/affiliates/components/tier-card.tsx
 msgid "affiliates.tiers.title.2"
 msgstr "Commission"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/tier-card.tsx
+#: src/app/(csgold)/affiliates/components/tier-card.tsx
 msgid "affiliates.tiers.title.3"
 msgstr "Minimum referrals to claim"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/tier-card.tsx
+#: src/app/(csgold)/affiliates/components/tier-card.tsx
 msgid "affiliates.tiers.tittle.1"
 msgstr "Wagered"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/affiliate-stats.tsx
+#: src/app/(csgold)/affiliates/components/affiliate-stats.tsx
 msgid "affiliates.tittle.1"
 msgstr "AFFILIATES"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/affiliate-stats.tsx
+#: src/app/(csgold)/affiliates/components/affiliate-stats.tsx
 msgid "affiliates.tittle.2"
 msgstr "TOTAL PLAYED"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/affiliate-stats.tsx
+#: src/app/(csgold)/affiliates/components/affiliate-stats.tsx
 msgid "affiliates.tittle.3"
 msgstr "TOTAL DEPOSITED"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "anonymous.mode"
 msgstr "Anonymous Mode"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "anonymous.mode.description"
 msgstr "Hide your site activity from other users"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
-#~ msgid "any.price"
-#~ msgstr "All"
+#: src/app/(csgold)/cases/components/case-header.tsx
+msgid "any.price"
+msgstr "All"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "any.risk"
 msgstr "Any Risk"
 
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
-msgid "My Leaderboard"
-msgstr "My Leaderboard"
+#~ msgid "My Leaderboard"
+#~ msgstr "My Leaderboard"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/battle-header.tsx
+#: src/app/(csgold)/battles/[id]/components/battle-header.tsx
 msgid "battle.back"
 msgstr "Back"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.battleCost"
 msgstr "of the battle cost."
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.cursed"
 msgstr "Cursed Mode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.discount"
 msgstr "Discount Mode, you will receive"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.fastSpin"
 msgstr "Fast Spin"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.goldenSpin"
 msgstr "Gold Spin"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.jackpot"
 msgstr "Jackpot Mode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.private"
 msgstr "Private Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.prize"
 msgstr "of the prize."
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.sponsored"
 msgstr "Sponsored Mode, some user paid"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-badges.tsx
+#: src/app/(csgold)/battles/components/battle-badges.tsx
 msgid "battle.badge.terminal"
 msgstr "Terminal Mode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/cases.tsx
+#: src/app/(csgold)/battles/[id]/components/cases.tsx
 msgid "battle.cases.finished"
 msgstr "Finished"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/cases.tsx
+#: src/app/(csgold)/battles/[id]/components/cases.tsx
 msgid "battle.cases.rounds"
 msgstr "Rounds"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/cases.tsx
+#: src/app/(csgold)/battles/[id]/components/cases.tsx
 msgid "battle.cases.starting"
 msgstr "Starting"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-tile.tsx
+#: src/app/(csgold)/battles/components/battle-tile.tsx
 msgid "battle.component.cost"
 msgstr "Battle Cost"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/battle-header.tsx
+#: src/app/(csgold)/battles/[id]/components/battle-header.tsx
 msgid "battle.cost"
 msgstr "Battle Cost"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-header.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-header.tsx
 msgid "battle.create"
 msgstr "Create Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-cases.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-cases.tsx
 msgid "battle.create.add_cases"
 msgstr "Add Cases"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.create.amount"
 msgstr "Amount"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-cases.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-cases.tsx
 msgid "battle.create.cases"
 msgstr "Cases"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.create.cost_for_them"
 msgstr "Cost for them"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.create.cost_for_you"
 msgstr "Cost for you"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.create.gamemode"
 msgstr "Gamemode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item.tsx
 msgid "battle.create.item.mode_not_available"
 msgstr "is not available in group battles."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.create.mode"
 msgstr "Mode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.create.on_win_you_receive"
 msgstr "On win, you receive "
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.create.total_of_winnings"
 msgstr "total of winnings"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/battle-finished.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/battle-finished.tsx
 msgid "battle.finished.recreate"
 msgstr "Recreate Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/battle-finished.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/battle-finished.tsx
 msgid "battle.finished.replay"
 msgstr "Replay"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-tile.tsx
+#: src/app/(csgold)/battles/components/battle-tile.tsx
 msgid "battle.finished.view"
 msgstr "View Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/battle-finished.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/battle-finished.tsx
 msgid "battle.finished.winners"
 msgstr "WINNERS"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-footer.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-footer.tsx
 msgid "battle.footer.create"
 msgstr "Create Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-footer.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-footer.tsx
 msgid "battle.footer.join_cost"
 msgstr "Join Cost"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-footer.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-footer.tsx
 msgid "battle.footer.rounds"
 msgstr "Rounds"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battles-header.tsx
+#: src/app/(csgold)/battles/components/battles-header.tsx
 msgid "battle.header.active"
 msgstr "Active Battles"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battles-header.tsx
+#: src/app/(csgold)/battles/components/battles-header.tsx
 msgid "battle.header.battles"
 msgstr "Battles"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battles-header.tsx
+#: src/app/(csgold)/battles/components/battles-header.tsx
 msgid "battle.header.create"
 msgstr "Create Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battles-header.tsx
+#: src/app/(csgold)/battles/components/battles-header.tsx
 msgid "battle.header.history"
 msgstr "History"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.item.percentage.create.mode_not_available"
 msgstr "mode is not available."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options"
 msgstr "Battle Options"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.cursed.mode"
 msgstr "Whoever has the least coins dropped will win the battle."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.cursed.mode.title"
 msgstr "Cursed Mode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.discount.description"
 msgstr "Higher prizes, less cost"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.discount.title"
 msgstr "Discount"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.fast.spin.1"
 msgstr "Toggle to speed up the battle."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.fast.spin.2"
 msgstr "Fast Spin"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.golden.spin"
 msgstr "Golden Spin"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.jackpot.mode"
 msgstr "Compete for the jackpot prize pool."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.jackpot.mode.title"
 msgstr "Jackpot Mode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.premium.highlight"
 msgstr "Toggle to highlight premium items during case openings."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.private.mode"
 msgstr "Only people with the battle will be able to join."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.private.mode.title"
 msgstr "Private Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
-#~ msgid "battle.options.sponsored.description"
-#~ msgstr "Sponsor partially or fully the battle for other players"
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
+msgid "battle.options.sponsored.description"
+msgstr "Sponsor partially or fully the battle for other players"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
-#~ msgid "battle.options.sponsored.title"
-#~ msgstr "Sponsored"
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
+msgid "battle.options.sponsored.title"
+msgstr "Sponsored"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.terminal.mode"
 msgstr "Whoever wins the last round wins the entire battle."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/create-battle-form.tsx
+#: src/app/(csgold)/battles/create/components/create-battle-form.tsx
 msgid "battle.options.terminal.mode.title"
 msgstr "Terminal Mode"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-tile.tsx
+#: src/app/(csgold)/battles/components/battle-tile.tsx
 msgid "battle.preparing.join"
 msgstr "Join Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/player-stats/player-stats.tsx
+#: src/app/(csgold)/battles/[id]/components/player-stats/player-stats.tsx
 msgid "battle.unknown_user"
 msgstr "Unknown User"
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-tile.tsx
+#: src/app/(csgold)/battles/components/battle-tile.tsx
 msgid "battle.view"
 msgstr "View Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/player-stats/player-stats.tsx
+#: src/app/(csgold)/battles/[id]/components/player-stats/player-stats.tsx
 msgid "battle.waiting_for_player"
 msgstr "Waiting for player"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/preparing-state.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.awaiting.player"
 msgstr "Awaiting player"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/preparing-state.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.cancel.battle"
 msgstr "Cancel Battle"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "battles.case.selector.sort.most_popular"
 msgstr "Most Popular"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "battles.case.selector.sort.newest"
 msgstr "Newest"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "battles.case.selector.sort.price.asc"
 msgstr "Lowest Price"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "battles.case.selector.sort.price.desc"
 msgstr "Highest Price"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/preparing-state.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.fill.bots"
 msgstr "Fill Bot"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/preparing-state.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/preparing-state.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.join"
 msgstr "Join"
 
 #. js-lingui-explicit-id
-#: src/app/battles/page.tsx
+#: src/app/(csgold)/battles/components/battles-client.tsx
 msgid "battles.no_entries"
 msgstr "No entries found"
 
 #. js-lingui-explicit-id
-#: src/app/battles/page.tsx
+#: src/app/(csgold)/battles/components/battles-client.tsx
 msgid "battles.no_history"
 msgstr "There are no previous battles to show. Start by creating a new one."
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/preparing-state.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.preparing.fill.bots"
 msgstr "Fill Bots"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/preparing-state.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/preparing-state.tsx
 msgid "battles.ready"
 msgstr "Ready"
 
 #. js-lingui-explicit-id
-#: src/app/battles/page.tsx
+#: src/app/(csgold)/battles/components/battles-client.tsx
 msgid "battles.total"
 msgstr " Total Battles "
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/screens/countdown.tsx
+#: src/app/(csgold)/battles/[id]/components/screens/countdown.tsx
 msgid "battles.waiting_for_eos"
 msgstr "Waiting for EOS Block"
 
@@ -834,37 +836,37 @@ msgid "Upgrader"
 msgstr "Upgrader"
 
 #. js-lingui-explicit-id
-#: src/app/skinsback/components/cart.tsx
+#: src/app/(csgold)/skinsback/components/cart.tsx
 msgid "cart.clear"
 msgstr "Clear Cart"
 
 #. js-lingui-explicit-id
-#: src/app/skinsback/components/cart.tsx
+#: src/app/(csgold)/skinsback/components/cart.tsx
 msgid "cart.title"
 msgstr "Cart"
 
 #. js-lingui-explicit-id
-#: src/app/skinsback/components/cart.tsx
+#: src/app/(csgold)/skinsback/components/cart.tsx
 msgid "cart.withdraw"
 msgstr "Withdraw Skins"
 
 #. js-lingui-explicit-id
-#: src/app/cases/[casesname]/case-header.tsx
+#: src/app/(csgold)/cases/[casesname]/case-header.tsx
 msgid "case.back"
 msgstr "Back"
 
 #. js-lingui-explicit-id
-#: src/app/cases/[casesname]/page.tsx
+#: src/app/(csgold)/cases/[casesname]/page.tsx
 msgid "case.buttons.demo"
 msgstr "Demo Spin"
 
 #. js-lingui-explicit-id
-#: src/app/cases/[casesname]/page.tsx
+#: src/app/(csgold)/cases/[casesname]/page.tsx
 msgid "case.buttons.open"
 msgstr "Open Case"
 
 #. js-lingui-explicit-id
-#: src/app/cases/[casesname]/case-contain.tsx
+#: src/app/(csgold)/cases/[casesname]/case-contain.tsx
 msgid "case.contains.items"
 msgstr "Items in this case"
 
@@ -879,102 +881,102 @@ msgid "case.contains.open"
 msgstr "Open Case"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
-#~ msgid "case.header.any.risk"
-#~ msgstr "Any Risk"
+#: src/app/(csgold)/cases/components/case-header.tsx
+msgid "case.header.any.risk"
+msgstr "Any Risk"
 
 #. js-lingui-explicit-id
 #: src/components/modals/inspect-reward-case.tsx
-#~ msgid "case.rewards.contains.items"
-#~ msgstr "Items in this case"
+msgid "case.rewards.contains.items"
+msgstr "Items in this case"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
+#: src/app/(csgold)/cases/components/case-header.tsx
 msgid "case.search.placeholder"
 msgstr "Search for cases..."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "case.sel.search.placeholder"
 msgstr "Search for cases..."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/creation-case.tsx
+#: src/app/(csgold)/battles/create/components/creation-case.tsx
 msgid "case.selector.add"
 msgstr "Add"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "case.selector.addCases"
 msgstr "Add Cases"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "case.selector.clear"
 msgstr "Clear"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "case.selector.joinCost"
 msgstr "Join Cost"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "case.selector.risk"
 msgstr "Risk"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "case.selector.rounds"
 msgstr "Rounds"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/case-selector.tsx
-msgid "case.selector.title"
-msgstr "Add Cases"
+#~ msgid "case.selector.title"
+#~ msgstr "Add Cases"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/filter-cases.tsx
+#: src/app/(csgold)/battles/create/components/filter-cases.tsx
 msgid "cases.filter_ALL"
 msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "cases.header.price_range"
-msgstr "Price "
+#~ msgid "cases.header.price_range"
+#~ msgstr "Price "
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
+#: src/app/(csgold)/cases/components/case-header.tsx
 msgid "cases.header.sort_most_popular"
 msgstr "Most Popular"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
+#: src/app/(csgold)/cases/components/case-header.tsx
 msgid "cases.header.sort_newest"
 msgstr "Newest"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
+#: src/app/(csgold)/cases/components/case-header.tsx
 msgid "cases.header.sort_price_asc"
 msgstr "Lowest Price"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
+#: src/app/(csgold)/cases/components/case-header.tsx
 msgid "cases.header.sort_price_desc"
 msgstr "Highest Price"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "cases.header.volatility"
-msgstr "Risk"
+#~ msgid "cases.header.volatility"
+#~ msgstr "Risk"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/cases-client.tsx
+#: src/app/(csgold)/cases/components/cases-client.tsx
 msgid "cases.no_cases_found"
 msgstr "No cases found"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/cases-client.tsx
+#: src/app/(csgold)/cases/components/cases-client.tsx
 msgid "cases.try_adjusting_filters"
 msgstr "Try adjusting your filters"
 
@@ -999,52 +1001,52 @@ msgid "cashier.affiliate.freeCases.1cls"
 msgstr " + 3 Free Cases"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/safety.tsx
+#: src/app/(csgold)/profile/components/safety.tsx
 msgid "cashier.lock.description"
 msgstr "Restrict your account temporarily if you feel like you need a break"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/safety.tsx
+#: src/app/(csgold)/profile/components/safety.tsx
 msgid "cashier.lock.title"
 msgstr "Cashier Lock"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.affiliate"
 msgstr "Affiliates"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.all"
 msgstr "All"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.bonus"
 msgstr "Bonus"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.cashier"
 msgstr "Cashier"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.leaderboard"
 msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.rewards"
 msgstr "Rewards"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.tip"
 msgstr "Tip"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
 msgid "cashier.tabs.vault"
 msgstr "Vault"
 
@@ -1184,17 +1186,17 @@ msgid "chat.user.won"
 msgstr "won"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "client.seed"
 msgstr "Client Seed"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "client.seed.placeholder"
 msgstr "Enter your client seed"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "client.seed.save"
 msgstr "Save"
 
@@ -1204,22 +1206,22 @@ msgid "confirm.tip"
 msgstr "Confirm Tip"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/footer.tsx
+#: src/app/(csgold)/rewards/components/footer.tsx
 msgid "creatorProgram.applyNow"
 msgstr "Apply Now"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/footer.tsx
+#: src/app/(csgold)/rewards/components/footer.tsx
 msgid "creatorProgram.description"
 msgstr "Turn your best casino moments into rewards. Share your wins, reactions, and unforgettable experiences."
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/footer.tsx
+#: src/app/(csgold)/rewards/components/footer.tsx
 msgid "creatorProgram.discordInfo"
 msgstr "Join our Discord for more info"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/footer.tsx
+#: src/app/(csgold)/rewards/components/footer.tsx
 msgid "creatorProgram.title"
 msgstr "Creator Program"
 
@@ -1238,16 +1240,16 @@ msgid "No-Spam Policy"
 msgstr "No-Spam Policy"
 
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
-msgid "{creatorName} Leaderboard"
-msgstr "{creatorName} Leaderboard"
+#~ msgid "{creatorName} Leaderboard"
+#~ msgstr "{creatorName} Leaderboard"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "enable"
 msgstr "Enable"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "enabled"
 msgstr "Enabled"
 
@@ -1281,7 +1283,7 @@ msgstr "Enter play amount"
 #~ msgid "faq.title.1"
 #~ msgstr "Frequently Asked Questions"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "How long does it take to receive a bounty?"
 msgstr "How long does it take to receive a bounty?"
 
@@ -1401,11 +1403,11 @@ msgid "footer.platform.title"
 msgstr "Platform"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
 msgid "games.all"
 msgstr "All"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "Can I report bugs anonymously?"
 msgstr "Can I report bugs anonymously?"
 
@@ -1424,18 +1426,18 @@ msgstr "Sign In"
 msgid "header.button.withdraw"
 msgstr "Withdraw"
 
-#: src/app/profile/components/transactions.tsx
-#: src/app/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/transactions.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
 msgid "Amount"
 msgstr "Amount"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "hidden.numbers.mode"
 msgstr "Hidden Numbers Mode"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "hidden.numbers.mode.description"
 msgstr "Hide your site activity from other users"
 
@@ -1554,87 +1556,87 @@ msgid "Low Risk"
 msgstr "Low Risk"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/welcome-banner.tsx
+#: src/app/(csgold)/landing/components/welcome-banner.tsx
 msgid "landing.auth.login"
 msgstr "Login"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/welcome-banner.tsx
+#: src/app/(csgold)/landing/components/welcome-banner.tsx
 msgid "landing.auth.options"
 msgstr "Sign Up / Login"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/welcome-banner.tsx
+#: src/app/(csgold)/landing/components/welcome-banner.tsx
 msgid "landing.auth.start"
 msgstr " & start farming rewards"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/landing-page.tsx
+#: src/app/(csgold)/landing/components/landing-page.tsx
 msgid "landing.leaderboard"
 msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/landing-page.tsx
+#: src/app/(csgold)/landing/components/landing-page.tsx
 msgid "landing.leaderboard.label"
 msgstr "Bonus"
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/header/mines-header.tsx
-#: src/app/landing/components/landing-page.tsx
+#: src/app/(csgold)/mines/game/header/mines-header.tsx
+#: src/app/(csgold)/landing/components/landing-page.tsx
 msgid "landing.mines"
 msgstr "Mines"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/landing-page.tsx
+#: src/app/(csgold)/landing/components/landing-page.tsx
 msgid "landing.mines.label"
 msgstr "New"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/welcome-banner.tsx
+#: src/app/(csgold)/landing/components/welcome-banner.tsx
 msgid "landing.rewards"
 msgstr "Rewards"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/landing-page.tsx
+#: src/app/(csgold)/landing/components/landing-page.tsx
 msgid "landing.title.1"
 msgstr "House Games"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/welcome-banner.tsx
+#: src/app/(csgold)/landing/components/welcome-banner.tsx
 msgid "landing.user.section.tittle.1"
 msgstr "Welcome back,"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/landing-page.tsx
+#: src/app/(csgold)/landing/components/landing-page.tsx
 msgid "landing.vip_rewards"
 msgstr "VIP Rewards"
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/landing-page.tsx
+#: src/app/(csgold)/landing/components/landing-page.tsx
 msgid "landing.vip_rewards.label"
 msgstr "Exclusive"
 
 #. js-lingui-explicit-id
-#: src/app/leaderboard/components/leaderboard-timer.tsx
+#: src/app/(csgold)/leaderboard/components/leaderboard-timer.tsx
 msgid "leaderboard.timer.days"
 msgstr "Days"
 
 #. js-lingui-explicit-id
-#: src/app/leaderboard/components/leaderboard-timer.tsx
+#: src/app/(csgold)/leaderboard/components/leaderboard-timer.tsx
 msgid "leaderboard.timer.hours"
 msgstr "Hours"
 
 #. js-lingui-explicit-id
-#: src/app/leaderboard/components/leaderboard-timer.tsx
+#: src/app/(csgold)/leaderboard/components/leaderboard-timer.tsx
 msgid "leaderboard.timer.minutes"
 msgstr "Mins"
 
 #. js-lingui-explicit-id
-#: src/app/leaderboard/components/leaderboard-timer.tsx
+#: src/app/(csgold)/leaderboard/components/leaderboard-timer.tsx
 msgid "leaderboard.timer.seconds"
 msgstr "Seconds"
 
-#: src/app/profile/components/bets.tsx
+#: src/app/(csgold)/profile/components/bets.tsx
 msgid "PNL"
 msgstr "PNL"
 
@@ -1644,11 +1646,11 @@ msgid "loading"
 msgstr "Loading..."
 
 #. js-lingui-explicit-id
-#: src/app/skinsback/components/market.tsx
+#: src/app/(csgold)/skinsback/components/market.tsx
 msgid "market.search.items"
 msgstr "Search for items..."
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "What is a bug bounty?"
 msgstr "What is a bug bounty?"
 
@@ -1657,34 +1659,34 @@ msgid "2. Do not share personal information or request private details from othe
 msgstr "2. Do not share personal information or request private details from others."
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/(csgold)/mines/game/bet-input/mines-bet-container.tsx
 msgid "mines.number_of_mines"
 msgstr "Number of Mines"
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/(csgold)/mines/game/bet-input/mines-bet-container.tsx
 msgid "minesBetContainer.cashout"
 msgstr "Cashout"
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/(csgold)/mines/game/bet-input/mines-bet-container.tsx
 msgid "minesBetContainer.placeBet"
 msgstr "Place Bet"
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/(csgold)/mines/game/bet-input/mines-bet-container.tsx
 msgid "minesBetContainer.playAmount"
 msgstr "Play Amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/xp-breakdown.tsx
-msgid "modal.xp_breakdown.title"
-msgstr "XP Breakdown"
+#~ msgid "modal.xp_breakdown.title"
+#~ msgstr "XP Breakdown"
 
 #. js-lingui-explicit-id
 #: src/components/modals/verify-two-factor.tsx
-msgid "modals.verify_two_factor.title"
-msgstr "Verify 2FA"
+#~ msgid "modals.verify_two_factor.title"
+#~ msgstr "Verify 2FA"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-multiplier-input.tsx
@@ -1695,6 +1697,11 @@ msgstr "Verify 2FA"
 #: src/components/mobile-navbar/navbar-browse.tsx
 #~ msgid "navbar.button.rewards"
 #~ msgstr "Rewards"
+
+#. js-lingui-explicit-id
+#: src/components/main-sidebar/event-card.tsx
+msgid "navbar.event.enter"
+msgstr "Enter"
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
@@ -1708,8 +1715,8 @@ msgstr "Rewards"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/event-card.tsx
-msgid "navbar.view_event"
-msgstr "View Event"
+#~ msgid "navbar.view_event"
+#~ msgstr "View Event"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
@@ -1804,20 +1811,20 @@ msgstr "You have sent "
 msgid "notification.tip_sent_suffix"
 msgstr " as a tip to {username}"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "I deposited items but I was not c  redited?"
 msgstr "I deposited items but I was not c  redited?"
 
 #: src/features/app/constants/games.ts
-#: src/app/mines/game/header/mines-header.tsx
+#: src/app/(csgold)/mines/game/header/mines-header.tsx
 msgid "Mines"
 msgstr "Mines"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "How are bounties rewarded?"
 msgstr "How are bounties rewarded?"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
 msgstr "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
 
@@ -1826,7 +1833,7 @@ msgid "6. Do not make trades outside the platform related to tips to avoid poten
 msgstr "6. Do not make trades outside the platform related to tips to avoid potential scams."
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/upgrader/game/upgrader-items-list.tsx
 msgid "price.range.all"
 msgstr "All"
 
@@ -1866,82 +1873,82 @@ msgid "profile.affiliate.referralCode"
 msgstr "Referral Code"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/safety.tsx
+#: src/app/(csgold)/profile/components/safety.tsx
 msgid "profile.comingSoon"
 msgstr "Coming soon"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-connect-accounts.tsx
+#: src/app/(csgold)/profile/components/overview-connect-accounts.tsx
 msgid "profile.connect"
 msgstr "Connect"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-connect-accounts.tsx
+#: src/app/(csgold)/profile/components/overview-connect-accounts.tsx
 msgid "profile.connectAccounts"
 msgstr "Connect Accounts"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-connect-accounts.tsx
+#: src/app/(csgold)/profile/components/overview-connect-accounts.tsx
 msgid "profile.connected"
 msgstr "Connected"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.freeRaffleTickets"
 msgstr "Free raffle tickets"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.freeRaffleTicketsDescription"
 msgstr "Win free raffle tickets. See raffle page for details."
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.joinRain"
 msgstr "Join the rain and win free coins."
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.start"
 msgstr "Start"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.status"
 msgstr "Status:"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.unlockRain"
 msgstr "Unlock Rain"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.unverified"
 msgstr "Unverified"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.verificationChecks"
 msgstr "All verification checks and documents are stored and analysed by our verification partner, Sumsub.com. In some, rare cases of troubleshooting, an employee from CSGold will manually check them. CSGold or Sumsub.com will never sell your data."
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.verified"
 msgstr "Verified"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.vipRewards"
 msgstr "VIP Rewards"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.kyc.vipRewardsDescription"
 msgstr "Tip other users and get tipped."
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/safety.tsx
+#: src/app/(csgold)/profile/components/safety.tsx
 msgid "profile.lock"
 msgstr "Lock"
 
@@ -2021,68 +2028,68 @@ msgid "profile.modal.wins"
 msgstr "Wins"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-profile.tsx
+#: src/app/(csgold)/profile/components/overview-profile.tsx
 msgid "profile.overview.level"
 msgstr "Level"
 
 #. js-lingui-explicit-id
 #: src/components/not-verified.tsx
-#: src/app/profile/components/overview-profile.tsx
+#: src/app/(csgold)/profile/components/overview-profile.tsx
 msgid "profile.overview.logout"
 msgstr "Log Out"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-profile.tsx
+#: src/app/(csgold)/profile/components/overview-profile.tsx
 msgid "profile.overview.rank"
 msgstr "Rank"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/safety.tsx
+#: src/app/(csgold)/profile/components/safety.tsx
 msgid "profile.statistics"
 msgstr "Statistics"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-statistics.tsx
+#: src/app/(csgold)/profile/components/overview-statistics.tsx
 msgid "profile.stats.affiliate_revenue"
 msgstr "Affiliate Revenue"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-statistics.tsx
+#: src/app/(csgold)/profile/components/overview-statistics.tsx
 msgid "profile.stats.biggest_win"
 msgstr "Biggest Win"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-statistics.tsx
+#: src/app/(csgold)/profile/components/overview-statistics.tsx
 msgid "profile.stats.rewards_claimed"
 msgstr "Rewards Claimed"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-statistics.tsx
+#: src/app/(csgold)/profile/components/overview-statistics.tsx
 msgid "profile.stats.title"
 msgstr "Statistics"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-statistics.tsx
+#: src/app/(csgold)/profile/components/overview-statistics.tsx
 msgid "profile.stats.total_deposited"
 msgstr "Deposited"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-statistics.tsx
+#: src/app/(csgold)/profile/components/overview-statistics.tsx
 msgid "profile.stats.total_play"
 msgstr "Total Play"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/safety.tsx
+#: src/app/(csgold)/profile/components/safety.tsx
 msgid "profile.takeTimeOff"
 msgstr "Take Time Off"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/safety.tsx
+#: src/app/(csgold)/profile/components/safety.tsx
 msgid "profile.takeTimeOffDescription"
 msgstr "Restrict your account temporarily if you feel like you need a break"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/verification.tsx
+#: src/app/(csgold)/profile/components/verification.tsx
 msgid "profile.verification"
 msgstr "Verification"
 
@@ -2092,43 +2099,43 @@ msgid "provably-fair-modal.title"
 msgstr "Information"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.claim"
 msgstr "Claim"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: rank.name
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.exclusive"
 msgstr "Exclusive {0} Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.have.keys"
 msgstr "Keys"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.inspect"
 msgstr "Inspect"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.rakeback"
 msgstr "Rakeback"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.title"
 msgstr "Rank Cases"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.to_unlock"
 msgstr "to Unlock"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rank-cases.tsx
+#: src/app/(csgold)/rewards/components/rank-cases.tsx
 msgid "rank_cases.unlocked"
 msgstr "Unlocked"
 
@@ -2201,17 +2208,17 @@ msgid "redeem_code.referred_by"
 msgstr "You were referred to by "
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/overview.tsx
+#: src/app/(csgold)/affiliates/components/overview.tsx
 msgid "referrals.overview"
 msgstr "Overview"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/overview.tsx
+#: src/app/(csgold)/affiliates/components/overview.tsx
 msgid "referrals.referrals"
 msgstr "Referrals"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/overview.tsx
+#: src/app/(csgold)/affiliates/components/overview.tsx
 msgid "referrals.tiers"
 msgstr "Tiers"
 
@@ -2221,37 +2228,37 @@ msgstr "Tiers"
 #~ msgstr "Claim"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rewards-banner.tsx
+#: src/app/(csgold)/rewards/components/rewards-banner.tsx
 msgid "rewards.banner.title"
 msgstr "Rewards"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/rewards-banner.tsx
+#: src/app/(csgold)/rewards/components/rewards-banner.tsx
 msgid "rewards.banner.welcome"
 msgstr "Welcome back,"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/case-display.tsx
+#: src/app/(csgold)/rewards/components/case-display.tsx
 msgid "rewards.case.availableIn"
 msgstr "Available in"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/case-display.tsx
+#: src/app/(csgold)/rewards/components/case-display.tsx
 msgid "rewards.case.claim"
 msgstr "Claim"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/case-display.tsx
+#: src/app/(csgold)/rewards/components/case-display.tsx
 msgid "rewards.case.claimValue"
 msgstr "Claim value"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/case-display.tsx
+#: src/app/(csgold)/rewards/components/case-display.tsx
 msgid "rewards.case.daily"
 msgstr "Daily"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/case-display.tsx
+#: src/app/(csgold)/rewards/components/case-display.tsx
 msgid "rewards.case.inspect"
 msgstr "Inspect"
 
@@ -2271,12 +2278,12 @@ msgid "rewards.case.label.weekly"
 msgstr "Weekly Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/case-display.tsx
+#: src/app/(csgold)/rewards/components/case-display.tsx
 msgid "rewards.case.monthly"
 msgstr "Monthly"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/case-display.tsx
+#: src/app/(csgold)/rewards/components/case-display.tsx
 msgid "rewards.case.weekly"
 msgstr "Weekly"
 
@@ -2291,147 +2298,147 @@ msgstr "Weekly"
 #~ msgstr "You need to have at least {MINIMUM_RAKEBACK_BALANCE} in your rakeback balance to claim this case."
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out-banner.tsx
+#: src/app/(csgold)/rewards/components/logged-out-banner.tsx
 msgid "rewards.loggedOut.description"
 msgstr "Tailored to suit players of all types, our program allows you to progress through levels and unlock daily, weekly, and monthly cases."
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out-banner.tsx
+#: src/app/(csgold)/rewards/components/logged-out-banner.tsx
 msgid "rewards.loggedOut.title.1"
 msgstr "Enjoy Premier Rewards at "
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out-banner.tsx
+#: src/app/(csgold)/rewards/components/logged-out-banner.tsx
 msgid "rewards.loggedOut.tittle.2"
 msgstr "Get Started"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.amethyst.case"
 msgstr "Exclusive Amethyst Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.amethyst.previous"
 msgstr "Previous Perks"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.amethyst.vip"
 msgstr "VIP Perks"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.archer.case"
 msgstr "Exclusive Archer Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.archer.rakeback"
 msgstr "15% Rakeback Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.centurion.case"
 msgstr "Exclusive Centurion Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.centurion.rakeback"
 msgstr "15% Rakeback Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.1"
 msgstr "Our expert team stands ready at any hour, day or night, to provide personalized assistance and ensure you have everything you need for a seamless experience."
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.2"
 msgstr "Our expert team stands ready at any hour, day or night, to provide personalized assistance and ensure you have everything you need for a seamless experience."
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.3"
 msgstr "Our expert team stands ready at any hour, day or night, to provide personalized assistance and ensure you have everything you need for a seamless experience."
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.description.4"
 msgstr "Our expert team stands ready at any hour, day or night, to provide personalized assistance and ensure you have everything you need for a seamless experience."
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.emperor.case"
 msgstr "Exclusive Emperor Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.emperor.previous"
 msgstr "Previous Perks"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.emperor.vip"
 msgstr "VIP Perks"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.gladiator.case"
 msgstr "Exclusive Gladiator Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.gladiator.rakeback"
 msgstr "15% Rakeback Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.senator.bonuses"
 msgstr "Tailored Bonuses"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.senator.case"
 msgstr "Exclusive Senator Case"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.senator.previous"
 msgstr "Previous Perks"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.1"
 msgstr "Ranking System"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.2"
 msgstr "The Advantages"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.3"
 msgstr "Always Here For You"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.4"
 msgstr "Personal Concierge Service"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.5"
 msgstr "Hassle-Free Benefits"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.title.6"
 msgstr "Bonuses"
 
 #. js-lingui-explicit-id
-#: src/app/rewards/components/logged-out.tsx
+#: src/app/(csgold)/rewards/components/logged-out.tsx
 msgid "rewards.ranks.unlock"
 msgstr "to unlock"
 
@@ -2467,13 +2474,18 @@ msgstr "Upgrader"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
+msgid "sidebar.header.casino"
+msgstr "Casino"
+
+#. js-lingui-explicit-id
+#: src/components/main-sidebar/main-sidebar.tsx
 #~ msgid "sidebar.header.events"
 #~ msgstr "Events"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
-msgid "sidebar.header.games"
-msgstr "Games"
+#~ msgid "sidebar.header.games"
+#~ msgstr "Games"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
@@ -2487,8 +2499,8 @@ msgstr "Affiliates"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
-msgid "sidebar.more.golden_kings"
-msgstr "Golden Kings"
+#~ msgid "sidebar.more.golden_kings"
+#~ msgstr "Golden Kings"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
@@ -2526,85 +2538,85 @@ msgid "sidebar.section.platform"
 msgstr "Platform"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
-#: src/app/battles/create/components/case-selector.tsx
-#: src/app/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/cases/components/case-header.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
+#: src/app/(csgold)/battles/create/components/case-selector.tsx
 msgid "sort.by"
 msgstr "Sort By"
 
 #. js-lingui-explicit-id
-#: src/app/skinsback/components/market.tsx
-#: src/app/skinsback/components/market.tsx
+#: src/app/(csgold)/skinsback/components/market.tsx
+#: src/app/(csgold)/skinsback/components/market.tsx
 msgid "sort.order"
 msgstr "Sort Order"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/bet-container.tsx
+#: src/app/(csgold)/spin/components/bet-container.tsx
 msgid "spin.colors.play"
 msgstr "PLAY "
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/header/header-buttons.tsx
+#: src/app/(csgold)/spin/components/header/header-buttons.tsx
 msgid "spin.header.button.fairness"
 msgstr "Fairness"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/header/header-buttons.tsx
+#: src/app/(csgold)/spin/components/header/header-buttons.tsx
 msgid "spin.header.button.soundOff"
 msgstr "Sound Off"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/header/header-buttons.tsx
+#: src/app/(csgold)/spin/components/header/header-buttons.tsx
 msgid "spin.header.button.soundOn"
 msgstr "Sound On"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/header/last-100.tsx
+#: src/app/(csgold)/spin/components/header/last-100.tsx
 msgid "spin.history.last100"
 msgstr "Last 100"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/header/header.tsx
+#: src/app/(csgold)/spin/components/header/header.tsx
 msgid "spin.history.previousRolls"
 msgstr "Previous Rolls"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/bet-list-item.tsx
+#: src/app/(csgold)/spin/components/bet-list-item.tsx
 msgid "spin.players_count"
 msgstr "Players"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/header/last-100-skeleton.tsx
+#: src/app/(csgold)/spin/components/header/last-100-skeleton.tsx
 msgid "spin.skeleton.history.last100"
 msgstr "Last 100"
 
 #. js-lingui-explicit-id
-#: src/app/spin/components/game.tsx
+#: src/app/(csgold)/spin/components/game.tsx
 msgid "spin.timer"
 msgstr "ROLLING IN"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/tabs.tsx
+#: src/app/(csgold)/profile/components/tabs.tsx
 msgid "tab.overview"
 msgstr "Overview"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/tabs.tsx
+#: src/app/(csgold)/profile/components/tabs.tsx
 msgid "tab.plays"
 msgstr "Plays"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/tabs.tsx
+#: src/app/(csgold)/profile/components/tabs.tsx
 msgid "tab.transactions"
 msgstr "Transactions"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/tabs.tsx
+#: src/app/(csgold)/profile/components/tabs.tsx
 msgid "tab.user_safety"
 msgstr "User Safety"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/tabs.tsx
+#: src/app/(csgold)/profile/components/tabs.tsx
 msgid "tab.verification"
 msgstr "Verification"
 
@@ -2645,18 +2657,18 @@ msgstr "Tip Amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
-msgid "tip.amount.placeholder"
-msgstr "Enter amount"
+#~ msgid "tip.amount.placeholder"
+#~ msgstr "Enter amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
-#~ msgid "tip.description"
-#~ msgstr "Tip the rain pool to increase the prize pool for everyone!"
+msgid "tip.description"
+msgstr "Tip the rain pool to increase the prize pool for everyone!"
 
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
-msgid "tip.invalid.amount"
-msgstr "tip.invalid.amount"
+#~ msgid "tip.invalid.amount"
+#~ msgstr "tip.invalid.amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-confirm.tsx
@@ -2729,7 +2741,7 @@ msgid "tip.title"
 msgstr "Rain Tip"
 
 #. js-lingui-explicit-id
-#: src/app/leaderboard/components/leaderboard-top-three.tsx
+#: src/app/(csgold)/leaderboard/components/leaderboard-top-three.tsx
 msgid "top.three_points"
 msgstr "Points"
 
@@ -2744,32 +2756,32 @@ msgstr "Points"
 #~ msgstr "Terms of Service"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "trade.link.find"
 msgstr "FIND YOUR TRADE LINK HERE"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "trade.link.save"
 msgstr "Save"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "trade.url"
 msgstr "Trade URL"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "trade.url.placeholder"
 msgstr "Enter your trade URL"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "two.factor.authentication"
 msgstr "Two Factor Authentication"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "two.factor.authentication.description"
 msgstr "Increase your accounts security by enabling 2FA"
 
@@ -2777,44 +2789,49 @@ msgstr "Increase your accounts security by enabling 2FA"
 msgid "Case Battles"
 msgstr "Case Battles"
 
-#: src/app/affiliates/components/referrals-columns.tsx
+#: src/app/(csgold)/affiliates/components/referrals-columns.tsx
 msgid "Status"
 msgstr "Status"
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/upgrader/game/upgrader-items-list.tsx
 msgid "upgrade.noItemsFound"
 msgstr "No items found"
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/game/upgrader-items-list.tsx
+#: src/app/(csgold)/upgrader/game/upgrader-items-list.tsx
 msgid "upgrade.search.items"
 msgstr "Search items..."
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/components/upgrader-input.tsx
+#: src/app/(csgold)/upgrader/components/upgrader-input.tsx
 msgid "upgrader.play"
 msgstr "Upgrade"
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/components/upgrader-input.tsx
+#: src/app/(csgold)/upgrader/components/upgrader-input.tsx
 msgid "upgrader.playAmount"
 msgstr "Play Amount"
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/components/upgrader-roll-changer.tsx
+#: src/app/(csgold)/upgrader/components/upgrader-roll-changer.tsx
 msgid "upgrader.roll.over"
 msgstr "OVER"
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/components/upgrader-roll-changer.tsx
+#: src/app/(csgold)/upgrader/components/upgrader-roll-changer.tsx
 msgid "upgrader.roll.under"
 msgstr "UNDER"
 
 #. js-lingui-explicit-id
+#: src/app/(csgold)/upgrader/components/upgrader-roll-changer.tsx
+msgid "upgrader.rolltype"
+msgstr "Roll Type"
+
+#. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-header.tsx
-msgid "upgrader.title"
-msgstr "Upgrader"
+#~ msgid "upgrader.title"
+#~ msgstr "Upgrader"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-input.tsx
@@ -2822,27 +2839,27 @@ msgstr "Upgrader"
 #~ msgstr "Toggle Fast Mode"
 
 #. js-lingui-explicit-id
-#: src/app/upgrader/components/upgrader-input.tsx
+#: src/app/(csgold)/upgrader/components/upgrader-roll-changer.tsx
 msgid "upgrader.winpercentage"
 msgstr "Win Percentage"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "username"
 msgstr "Username"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "username.change"
 msgstr "Change Username"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "username.change.info"
 msgstr "You can change your username only once every 14 days."
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "username.placeholder"
 msgstr "Enter your username"
 
@@ -2863,6 +2880,7 @@ msgid "vault.deposit"
 msgstr "Deposit"
 
 #. js-lingui-explicit-id
+#: src/components/modals/vault.tsx
 #: src/components/modals/vault.tsx
 msgid "vault.depositAmount"
 msgstr "Deposit Amount"
@@ -2896,7 +2914,6 @@ msgstr "My Vault"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
-#: src/components/modals/vault.tsx
 msgid "vault.note"
 msgstr "Note"
 
@@ -2913,25 +2930,25 @@ msgstr "Withdraw"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
-msgid "vault.withdrawAmount"
-msgstr "Withdraw Amount"
+#~ msgid "vault.withdrawAmount"
+#~ msgstr "Withdraw Amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
-msgid "vault.withdrawLockNote"
-msgstr "Your vault is currently locked. You cannot withdraw funds until the lock period expires."
+#~ msgid "vault.withdrawLockNote"
+#~ msgstr "Your vault is currently locked. You cannot withdraw funds until the lock period expires."
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "volume.overall"
 msgstr "Overall Volume"
 
 #. js-lingui-explicit-id
-#: src/app/profile/components/overview-settings.tsx
+#: src/app/(csgold)/profile/components/overview-settings.tsx
 msgid "volume.overall.description"
 msgstr "Adjust the overall volume of the site"
 
-#: src/app/faq/constants/questions.ts
+#: src/app/(csgold)/faq/constants/questions.ts
 msgid "Why can't I claim faucet or redeem a code?"
 msgstr "Why can't I claim faucet or redeem a code?"
 
@@ -2939,7 +2956,7 @@ msgstr "Why can't I claim faucet or redeem a code?"
 msgid "Safe Environment"
 msgstr "Safe Environment"
 
-#: src/app/affiliates/components/referrals-columns.tsx
+#: src/app/(csgold)/affiliates/components/referrals-columns.tsx
 msgid "Wagered"
 msgstr "Wagered"
 
