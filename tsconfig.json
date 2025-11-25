@@ -1,6 +1,10 @@
 {
   "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -10,7 +14,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "plugins": [
       {
@@ -18,9 +22,15 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@/icons/*": ["./public/icons/*"],
-      "@/public/*": ["./public/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@/icons/*": [
+        "./public/icons/*"
+      ],
+      "@/public/*": [
+        "./public/*"
+      ]
     },
     "target": "ES2017"
   },
@@ -30,7 +40,13 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "sst.config.ts"
+    "sst.config.ts",
+    "src/config/sanity/queries.ts",
+    ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "sst.config.ts", "postcss.config.js"]
+  "exclude": [
+    "node_modules",
+    "sst.config.ts",
+    "postcss.config.js"
+  ]
 }

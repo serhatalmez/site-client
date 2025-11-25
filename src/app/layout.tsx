@@ -20,6 +20,13 @@ import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getServerLocale } from "@/utils/locale";
+import axios from "axios";
+import { PAGE_BY_SLUG_QUERY } from "@/config/sanity/queries";
+import { client } from "@/config/sanity/client";
+import { PageFooter } from "@/components/page-footer";
+import { GetStaticProps } from "next";
+import { headers } from "next/headers";
+import { i18n } from "@lingui/core";
 
 const bungee = Bungee({
   subsets: ["latin"],
@@ -61,6 +68,7 @@ export default async function RootLayout({
 }) {
   const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
   const locale = await getServerLocale();
+  i18n.activate(locale);
 
   return (
     <html lang={locale}>
@@ -97,6 +105,7 @@ export default async function RootLayout({
                   </div>
                   <div className="flex min-h-[calc(100vh-60px)] w-full max-w-full justify-center py-8">
                     {children}
+                    {/* <PageFooter /> */}
                   </div>
                   <Footer />
                 </div>

@@ -14,8 +14,6 @@ import {
   CarouselPrevious,
 } from "@/components/carousel";
 import { Imgproxy } from "@/components/imgproxy";
-import CSGoldDesc from "@/components/info-more";
-import CSGoldDescAlt from "@/components/info-more-alternative";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import GiftFilled from "@/icons/gift_filled.svg";
@@ -243,7 +241,6 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <WinsFeed />
       </div> */}
       <CreatorLeaderboard />
-      {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}
     </div>
   );
 };
