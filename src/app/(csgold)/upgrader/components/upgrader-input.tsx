@@ -69,6 +69,9 @@ const UpgraderInput = ({
           odds={odds}
           disabled={disabled}
           setOdds={setOdds}
+          minBet={minBet}
+          maxBet={maxBet}
+          skinValue={skinValue || null}
         />
       </div>
       <div className="flex w-full items-center justify-between gap-3">
