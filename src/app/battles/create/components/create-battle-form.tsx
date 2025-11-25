@@ -99,8 +99,12 @@ export function CreateBattleForm() {
                     | EBattleMode.GROUP
                     | EBattleMode.TEAM,
                 );
+                const isSpecialMode =
+                  selectedMode === EBattleMode.JACKPOT ||
+                  selectedMode === EBattleMode.TERMINAL;
+
                 useBattlesStore.setState({
-                  selectedMode: value as EBattleMode,
+                  ...(!isSpecialMode && { selectedMode: value as EBattleMode }),
                   selectedVersus: playerMode as EBattlePlayerMode,
                 });
               }}
