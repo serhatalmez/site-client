@@ -26,6 +26,7 @@ msgid "Bugs that affect the security, stability, or functionality of our platfor
 msgstr "Bugs que afetam a segurança, a estabilidade ou a funcionalidade da nossa plataforma são elegíveis a uma recompensa. Isso inclui, mas não se limita a, vulnerabilidades de segurança, exploits e problemas críticos de funcionalidade."
 
 #: src/features/battles/constants.ts
+#: src/features/battles/constants.ts
 msgid "Medium Risk"
 msgstr "Risco médio"
 
@@ -37,6 +38,7 @@ msgstr "Roleta"
 #~ msgid "cases.header.price_range"
 #~ msgstr "Preço"
 
+#: src/features/battles/constants.ts
 #: src/features/battles/constants.ts
 msgid "High Risk"
 msgstr "Alto risco"
@@ -213,6 +215,10 @@ msgstr "Tudo"
 msgid "The time to receive a bounty can vary depending on the complexity of the bug and the verification process. Our team will review the report and, if valid, process the reward as quickly as possible."
 msgstr "O prazo para receber a recompensa pode variar dependendo da complexidade do bug e do processo de verificação. Nossa equipe vai revisar o relatório e, se for válido, vai processar a recompensa o mais rápido possível."
 
+#: src/features/battles/constants.ts
+msgid "Extreme Risk"
+msgstr ""
+
 #: src/app/faq/constants/questions.ts
 msgid ""
 "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
@@ -237,6 +243,7 @@ msgstr "Resultado"
 msgid "Redeem Code"
 msgstr "Resgatar código"
 
+#: src/features/battles/constants.ts
 #: src/features/battles/constants.ts
 msgid "Any Risk"
 msgstr "Qualquer risco"
@@ -447,8 +454,8 @@ msgstr "Todos"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/case-selector.tsx
-msgid "any.risk"
-msgstr "Qualquer risco"
+#~ msgid "any.risk"
+#~ msgstr "Qualquer risco"
 
 #: src/app/leaderboard/components/leaderboard-wrapper.tsx
 #~ msgid "My Leaderboard"
@@ -882,8 +889,8 @@ msgstr "Abrir caixa"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "case.header.any.risk"
-msgstr "Algum risco"
+#~ msgid "case.header.any.risk"
+#~ msgstr "Algum risco"
 
 #. js-lingui-explicit-id
 #: src/components/modals/inspect-reward-case.tsx
@@ -1551,6 +1558,7 @@ msgstr "Mostrar menos"
 msgid "info_more.show_more"
 msgstr "Mostrar mais"
 
+#: src/features/battles/constants.ts
 #: src/features/battles/constants.ts
 msgid "Low Risk"
 msgstr "Baixo risco"

@@ -24,7 +24,7 @@ const buttonVariants = cva(
           "bg-green-2 text-black shadow-buttons-green-default hover:bg-green-1 hover:shadow-buttons-green-hover active:translate-y-0.5 active:shadow-buttons-green-active",
         red: "active:shadow-buttons-red-active bg-red-2 text-light-1 shadow-buttons-red-default hover:bg-red-1 hover:shadow-buttons-red-hover active:translate-y-0.5",
         secondary: "bg-dark-1 text-light-4 hover:bg-light-5",
-        battleSortBy: "bg-dark-2 text-light-1  hover:bg-dark-3",
+        inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
         ghost: "bg-transparent text-light-4 hover:bg-light-5",
         ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",

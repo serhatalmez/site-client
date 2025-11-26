@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 
 import { Loader } from "@/components/loader";
 import type { CASE_TAGS } from "@/features/battles/constants";
-import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
+import { BATTLES_QUERY_KEYS, RISK_OPTIONS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 
@@ -40,10 +40,15 @@ const applySortOption = (
 };
 
 const CasesClient = () => {
-  const [filter, setFilter] = useState({
+  const [filter, setFilter] = useState<{
+    searchTerm: string;
+    priceRange: string;
+    selectedRisk: keyof typeof RISK_OPTIONS;
+    sortOption: string;
+  }>({
     searchTerm: "",
     priceRange: t`All`,
-    selectedTag: "ALL_TAGS",
+    selectedRisk: "ALL",
     sortOption: "0", // Default to lowest price
   });
 
@@ -60,16 +65,16 @@ const CasesClient = () => {
     return cases
       .filter((crate) => {
         const nameMatch = crate.name.toLowerCase().includes(searchTermLower);
-        const tagMatch =
-          filter.selectedTag !== "ALL_TAGS"
-            ? crate.tags.includes(filter.selectedTag as keyof typeof CASE_TAGS)
-            : true;
+        const risk = RISK_OPTIONS[filter.selectedRisk];
 
-        if (filter.priceRange === "All") return nameMatch && tagMatch;
+        const riskMatch =
+          filter.selectedRisk !== "ALL"
+            ? crate.volatility >= risk.min && crate.volatility <= risk.max
+            : true;
 
         return (
           nameMatch &&
-          tagMatch &&
+          riskMatch &&
           crate.price >= minPrice &&
           crate.price <= maxPrice
         );

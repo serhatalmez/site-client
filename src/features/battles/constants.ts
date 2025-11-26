@@ -57,6 +57,41 @@ export const TAG_OPTIONS = {
   ...CASE_TAGS,
 };
 
+export const RISK_OPTIONS = {
+  ALL: {
+    label: msg`Any Risk`,
+    selectClassName: "",
+    min: 0,
+    max: 100,
+  },
+  LOW: {
+    label: msg`Low Risk`,
+    selectClassName: "focus:bg-green-4 !text-green-1",
+
+    min: 0,
+    max: 25,
+  },
+  MEDIUM: {
+    label: msg`Medium Risk`,
+    //yelow
+    selectClassName: "focus:bg-yellow-4  !text-yellow-1",
+    min: 26,
+    max: 66,
+  },
+  HIGH: {
+    label: msg`High Risk`,
+    selectClassName: "focus:bg-orange-700 !text-orange-300",
+    min: 67,
+    max: 84,
+  },
+  EXTREME: {
+    label: msg`Extreme Risk`,
+    selectClassName: "focus:bg-red-4 !text-red-2",
+    min: 85,
+    max: 100,
+  },
+};
+
 export const BATTLES_QUERY_KEYS = {
   GET_CASES: "GET_CASES",
   GET_ACTIVE_BATTLES: "GET_ACTIVE_BATTLES",

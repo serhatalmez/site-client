@@ -46,7 +46,7 @@ const SelectTrigger = React.forwardRef<
       /////// // COMPANY GOES BANKRUPT /////////
     >
       <Button
-        variant={variant}
+        variant={variant === "secondary" ? "inputSecondary" : variant}
         size={size}
         className={cn(!size.includes("icon") && "w-full", className)}
       >

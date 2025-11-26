@@ -1,11 +1,12 @@
 import { Trans } from "@lingui/react/macro";
 
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
+import { RISK_OPTIONS } from "@/features/battles/constants";
 
 export default function filterCases(
   cases: CaseWithSkinsInterface[],
   nameFilter: string,
-  tagFilter: string,
+  riskFilter: string,
   priceRange: number,
   sortOrder: number,
 ) {
@@ -24,18 +25,20 @@ export default function filterCases(
   const nameLower = nameFilter.toLowerCase();
 
   return cases
-    .filter((skin) => {
-      if (nameFilter && !skin.name.toLowerCase().includes(nameLower))
+    .filter((crate) => {
+      if (nameFilter && !crate.name.toLowerCase().includes(nameLower))
         return false;
+
+      const risk = RISK_OPTIONS[riskFilter as keyof typeof RISK_OPTIONS];
+
       if (
-        tagFilter &&
-        !skin.tags.some((tag) =>
-          tag.toLowerCase().includes(tagFilter.toLowerCase()),
-        )
+        riskFilter &&
+        !(crate.volatility >= risk.min && crate.volatility <= risk.max)
       )
         return false;
-      if (min !== null && skin.price < min) return false;
-      if (max !== null && skin.price > max) return false;
+
+      if (min !== null && crate.price < min) return false;
+      if (max !== null && crate.price > max) return false;
       return true;
     })
     .sort((a, b) => (sortOrder === 0 ? a.price - b.price : b.price - a.price));

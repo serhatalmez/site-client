@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { Minus, Plus } from "lucide-react";
 import { useMemo } from "react";
@@ -10,15 +9,19 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
-import { CASE_TAGS } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
-import InfoFilled from "@/icons/info_filled.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+
+interface CreationCaseProps {
+  content: CaseWithSkinsInterface;
+  haveAmount?: boolean;
+  draggable?: boolean;
+}
 
 const CreationCase = ({
   content,
@@ -28,6 +31,8 @@ const CreationCase = ({
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
+
+  const volatility = content.volatility ?? 0;
 
   const amount = useMemo(() => {
     return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
@@ -71,70 +76,105 @@ const CreationCase = ({
       }}
       className={cn(
         `z-5 relative flex w-full sm:w-full md:w-full flex-col hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
-        items-center cursor-pointer border border-dark-1 justify-center rounded-md`,
+        items-center cursor-pointer bg-dark-2 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}
-      style={{
-        background:
-          "radial-gradient(101.58% 101.58% at 50% 0%, #24293B 0%, #15171E 100%)",
-      }}
     >
-      <div className="absolute left-2 top-2 grid auto-cols-auto grid-flow-col gap-1">
-        {Object.entries(CASE_TAGS)
-          .filter(([key]) =>
-            content.tags.includes(key as keyof typeof CASE_TAGS),
-          )
-          .map(([index, tag]) => (
-            <div
-              key={index}
-              className={twMerge(
-                "rounded-full text-[10px] flex items-center justify-center px-2 py-1 font-medium",
-              )}
-              style={{
-                background: tag.colors.background,
-                color: tag.colors.text,
-              }}
-            >
-              {i18n._(tag.label)}
-            </div>
-          ))}
-      </div>
-      <div className="relative flex size-full flex-col items-center pb-6">
-        {haveAmount && (
-          <div
-            className="absolute right-2 top-2 z-10 cursor-pointer"
-            onClick={(e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              openModal({
-                content: content,
-                previous: "CREATE",
-              });
-            }}
-          >
-            <InfoFilled className="size-5 text-light-5" />
-          </div>
-        )}
+      <div className="relative flex size-full flex-col items-center pb-4">
+        <div
+          className="pb-6"
+          onClick={(e) => {
+            if (!haveAmount) return;
 
-        <Imgproxy
-          id={`case-${content.id}`}
-          src={content.imageUrl}
-          alt={content.name}
-          className="z-1 relative scale-110"
-          pictureClassName="py-6"
-        />
+            e.stopPropagation();
+            e.preventDefault();
+            openModal({
+              content: content,
+              previous: "CREATE",
+            });
+          }}
+        >
+          <Imgproxy
+            id={`case-${content.id}`}
+            src={content.imageUrl}
+            alt={content.name}
+            className="z-1 relative scale-110"
+            pictureClassName="py-6"
+          />
+        </div>
+
         <div
           className={twMerge(
-            "flex flex-col w-full items-center justify-center px-3 gap-4",
+            "flex flex-col w-full items-center justify-center px-3",
           )}
         >
-          <span className="text-basr max-w-full text-center font-medium text-light-2">
+          <span className="max-w-full truncate text-center text-sm font-medium leading-tight text-light-2">
             {content.name}
           </span>
-          <span className="flex items-center justify-center gap-1.5 text-sm font-semibold leading-none text-white">
-            <Coin className="size-3.5" />
+          <span className="mt-2 flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white">
+            <Coin className="size-[18px]" />
             {commafy(content.price)}
           </span>
+
+          <div className="mt-4 flex w-full flex-col">
+            <div className="relative flex h-1 w-full gap-1">
+              <div
+                className={cn("w-full rounded-l-lg bg-light-5", {
+                  "bg-green-1": volatility < 25,
+                })}
+              />
+              <div
+                className={cn("w-full bg-light-5", {
+                  "bg-yellow-1": volatility >= 25 && volatility < 50,
+                })}
+              />
+              <div
+                className={cn("w-full bg-light-5", {
+                  "bg-yellow-3": volatility >= 50 && volatility < 75,
+                })}
+              />
+              <div
+                className={cn("w-full bg-light-5 rounded-r-lg", {
+                  "bg-red-1": volatility >= 75,
+                })}
+              />
+
+              <div
+                className="absolute -bottom-0.5 h-2 w-0.5 bg-white"
+                style={{ left: `${volatility}%` }}
+              />
+            </div>
+            <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
+              <span
+                className={cn({
+                  "!text-light-1": volatility < 25,
+                })}
+              >
+                L
+              </span>
+              <span
+                className={cn({
+                  "!text-light-1": volatility >= 25 && volatility < 50,
+                })}
+              >
+                M
+              </span>
+              <span
+                className={cn({
+                  "!text-light-1": volatility >= 50 && volatility < 75,
+                })}
+              >
+                H
+              </span>
+              <span
+                className={cn({
+                  "!text-light-1": volatility >= 75,
+                })}
+              >
+                E
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -196,11 +236,5 @@ const CreationCase = ({
     </div>
   );
 };
-
-interface CreationCaseProps {
-  content: CaseWithSkinsInterface;
-  haveAmount?: boolean;
-  draggable?: boolean;
-}
 
 export { CreationCase };

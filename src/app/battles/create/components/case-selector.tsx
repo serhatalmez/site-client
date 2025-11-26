@@ -18,7 +18,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAppStore } from "@/features/app/store";
-import { BATTLES_QUERY_KEYS, TAG_OPTIONS } from "@/features/battles/constants";
+import {
+  BATTLES_QUERY_KEYS,
+  RISK_OPTIONS,
+  TAG_OPTIONS,
+} from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
@@ -85,7 +89,7 @@ const CaseSelector = () => {
 
   const [filters, setFilters] = useState({
     nameFilter: "",
-    tagFilter: "",
+    riskFilter: "",
     priceRange: 0,
     sortOrder: 0,
   });
@@ -108,7 +112,7 @@ const CaseSelector = () => {
       filterCases(
         cases ?? [],
         filters.nameFilter,
-        filters.tagFilter,
+        filters.riskFilter,
         filters.priceRange,
         filters.sortOrder,
       ),
@@ -132,14 +136,14 @@ const CaseSelector = () => {
   const resetFilters = useCallback(() => {
     setFilters({
       nameFilter: "",
-      tagFilter: "",
+      riskFilter: "",
       priceRange: 0,
       sortOrder: 0,
     });
   }, []);
 
-  const handleTagFilterChange = (value: string) => {
-    updateFilter("tagFilter", value === "ALL_TAGS" ? "" : value);
+  const handleRiskFilterChange = (value: string) => {
+    updateFilter("riskFilter", value);
   };
 
   const handleSortOrderChange = (value: string) => {
@@ -155,7 +159,7 @@ const CaseSelector = () => {
         }
         closeModal();
       }}
-      className="flex w-full items-center gap-6 rounded border-[#313643] bg-dark-1 p-6 sm:w-fit"
+      className="sm:w-fit"
       titleIcon={<PlusFilled className="size-5" />}
     >
       <div className="flex size-full flex-col items-center gap-3">
@@ -173,35 +177,39 @@ const CaseSelector = () => {
                 })}
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
-                className="input h-10 w-full bg-[#13141B] shadow-none"
+                className="input h-10 w-full shadow-none"
                 autoComplete="off"
               />
             </div>
 
             <div className="flex w-full items-center gap-2">
-              <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="price-range">
+              <div className="flex w-1/2 flex-col gap-2">
+                <Label htmlFor="price-range" className="font-medium">
                   {" "}
                   <Trans id="case.selector.risk">Risk</Trans>
                 </Label>
                 <Select
-                  onValueChange={handleTagFilterChange}
-                  value={filters.tagFilter || "ALL_TAGS"}
+                  onValueChange={handleRiskFilterChange}
+                  value={filters.riskFilter || "ALL"}
                 >
-                  <SelectTrigger size="sm" className="h-10 shadow-none">
+                  <SelectTrigger
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 shadow-none"
+                  >
                     <SelectValue
-                      placeholder={<Trans id="any.risk">Any Risk</Trans>}
+                      placeholder={i18n._(RISK_OPTIONS["ALL"].label)}
                     />
                   </SelectTrigger>
                   <SelectContent>
-                    {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
+                    {Object.entries(RISK_OPTIONS).map(([key, risk]) => (
                       <SelectItem
                         key={key}
                         value={key}
-                        className={tag.selectClassName}
+                        className={risk.selectClassName}
                       >
                         <div className="flex flex-row items-center gap-2 ">
-                          <span className="truncate">{i18n._(tag.label)}</span>
+                          <span className="truncate">{i18n._(risk.label)}</span>
                         </div>
                       </SelectItem>
                     ))}
@@ -209,8 +217,8 @@ const CaseSelector = () => {
                 </Select>
               </div>
 
-              <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="sort-order">
+              <div className="flex w-1/2 flex-col gap-2">
+                <Label htmlFor="sort-order" className="font-medium">
                   {" "}
                   <Trans id="sort.by">Sort By</Trans>
                 </Label>
@@ -218,7 +226,11 @@ const CaseSelector = () => {
                   onValueChange={handleSortOrderChange}
                   value={filters.sortOrder.toString()}
                 >
-                  <SelectTrigger size="sm" className="h-10 shadow-none">
+                  <SelectTrigger
+                    size="sm"
+                    variant="secondary"
+                    className="h-10 shadow-none"
+                  >
                     <SelectValue
                       placeholder={<Trans id="sort.by">Sort By</Trans>}
                     />
@@ -240,7 +252,7 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full flex-1 overflow-y-scroll rounded bg-dark-2 p-2">
+        <div className="w-full flex-1 overflow-y-scroll rounded-md bg-dark-5 p-2">
           <div
             className="grid grid-cols-2 gap-3 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[640px] 
           sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))]"

@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { TAG_OPTIONS } from "@/features/battles/constants";
+import { RISK_OPTIONS, TAG_OPTIONS } from "@/features/battles/constants";
 import HighestPrice from "@/icons/highest_price.svg";
 import LowestPrice from "@/icons/lowest_price.svg";
 import MostPopular from "@/icons/most_popular.svg";
@@ -25,7 +25,7 @@ interface CasesHeaderProps {
   filter: {
     searchTerm: string;
     priceRange: string;
-    selectedTag: string;
+    selectedRisk: keyof typeof RISK_OPTIONS;
     sortOption: string;
   };
   setFilter: (filter: CasesHeaderProps["filter"]) => void;
@@ -109,7 +109,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             }
             value={filter.priceRange}
           >
-            <SelectTrigger size="sm" className="h-10 truncate shadow-none">
+            <SelectTrigger variant="secondary">
               <SelectValue
                 placeholder={<Trans id="any.price">All</Trans>}
                 className="truncate"
@@ -129,7 +129,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             }
             value={filter.sortOption.toString()}
           >
-            <SelectTrigger size="sm" className="h-10 shadow-none">
+            <SelectTrigger variant="secondary">
               <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
             </SelectTrigger>
             <SelectContent>
@@ -149,17 +149,18 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
 
         <Select
           onValueChange={(value) =>
-            setFilter({ ...filter, selectedTag: value })
+            setFilter({
+              ...filter,
+              selectedRisk: value as keyof typeof RISK_OPTIONS,
+            })
           }
-          value={filter.selectedTag || "ALL_TAGS"}
+          value={filter.selectedRisk || "ALL"}
         >
-          <SelectTrigger size="sm" className="h-10 shadow-none md:w-1/3">
-            <SelectValue
-              placeholder={<Trans id="case.header.any.risk">Any Risk</Trans>}
-            />
+          <SelectTrigger variant="secondary" className="w-full md:w-1/3">
+            <SelectValue placeholder={i18n._(RISK_OPTIONS["ALL"].label)} />
           </SelectTrigger>
           <SelectContent>
-            {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
+            {Object.entries(RISK_OPTIONS).map(([key, tag]) => (
               <SelectItem key={key} value={key} className={tag.selectClassName}>
                 <div className="flex flex-row items-center gap-2 ">
                   <span className="truncate">{i18n._(tag.label)}</span>
