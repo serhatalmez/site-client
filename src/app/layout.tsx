@@ -105,7 +105,7 @@ export default async function RootLayout({
                   </div>
                   <div className="flex min-h-[calc(100vh-60px)] w-full max-w-full justify-center py-8">
                     {children}
-                    {/* <PageFooter /> */}
+                    <PageFooter />
                   </div>
                   <Footer />
                 </div>

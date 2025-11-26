@@ -138,7 +138,7 @@ const Tabs = ({
       <div
         ref={containerRef}
         className={cn(
-          "relative flex overflow-hidden rounded-lg bg-dark-2 p-1.5",
+          "relative flex overflow-hidden rounded-xl bg-dark-2 p-1.5",
           tabListVariants[mode],
           tabsClassName,
         )}

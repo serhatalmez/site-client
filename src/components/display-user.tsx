@@ -5,7 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import type { LevelTier } from "@/features/app/constants/level";
 import { useAppStore } from "@/features/app/store";
-import Anon from "@/icons/anon.svg";
+import Anon from "@/icons/anonymous.svg";
 
 import { LevelArea } from "./level-area";
 
