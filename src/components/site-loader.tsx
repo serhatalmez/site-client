@@ -8,15 +8,10 @@ import { useAppStore } from "@/features/app/store";
 import { SpriteSheetAnimation } from "./sprite-sheet-animation";
 
 const SiteLoader = () => {
-  const { isSiteLoading } = useAppStore(
-    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
-  );
-
   return (
     <div
       className={twMerge(
-        isSiteLoading ? "opacity-100" : "opacity-0 pointer-events-none",
-        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-dark-4 transition-all",
+        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-dark-4",
       )}
     >
       <SpriteSheetAnimation

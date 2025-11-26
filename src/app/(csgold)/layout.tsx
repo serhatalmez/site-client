@@ -20,6 +20,36 @@ import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getServerLocale } from "@/utils/locale";
+import { getMeServer } from "@/features/user/server-domain";
+import { UserHydrator } from "@/components/user-hydrator";
+
+async function AppContent({ children }: { children: React.ReactNode }) {
+  const user = await getMeServer().catch(() => null);
+  const CrispWithNoSSR = dynamic(() => import("../../components/crisp"));
+
+  return (
+    <>
+      <UserHydrator user={user} />
+      <CrispWithNoSSR />
+
+      <div className="max-w-screen relative z-10 flex min-h-screen">
+        <AppSidebar />
+
+        <Suspense fallback={null}>
+          <ModalsWrapper />
+        </Suspense>
+        <Toaster />
+        <main className="relative flex min-w-0 flex-1 flex-col">
+          <PageWrapper user={user}>{children}</PageWrapper>
+        </main>
+
+        <AppChat />
+
+        <AppMobileNavbar />
+      </div>
+    </>
+  );
+}
 
 const bungee = Bungee({
   subsets: ["latin"],
@@ -111,7 +141,6 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const CrispWithNoSSR = dynamic(() => import("../../components/crisp"));
   const locale = await getServerLocale();
 
   return (
@@ -133,24 +162,10 @@ export default async function RootLayout({
             {/* <WDYRWrapper> */}
             <BlockedPage />
             <NotVerified />
-            <SiteLoader />
-            <CrispWithNoSSR />
 
-            <div className="max-w-screen relative z-10 flex min-h-screen">
-              <AppSidebar />
-
-              <Suspense fallback={null}>
-                <ModalsWrapper />
-              </Suspense>
-              <Toaster />
-              <main className="relative flex min-w-0 flex-1 flex-col">
-                <PageWrapper>{children}</PageWrapper>
-              </main>
-
-              <AppChat />
-
-              <AppMobileNavbar />
-            </div>
+            <Suspense fallback={<SiteLoader />}>
+              <AppContent>{children}</AppContent>
+            </Suspense>
             {/* </WDYRWrapper> */}
           </SkinsbackContextProvider>
         </Providers>

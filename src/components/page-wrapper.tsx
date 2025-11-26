@@ -11,7 +11,9 @@ import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
-const PageWrapper = ({ children }: { children: ReactNode }) => {
+import { IUser } from "@/features/user/types";
+
+const PageWrapper = ({ children, user }: { children: ReactNode; user: IUser | null }) => {
   const pathname = usePathname();
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -57,7 +59,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
           </m.div>
         </LazyMotion>
       </div>
-      <Footer />
+      <Footer user={user} />
     </div>
   );
 };
