@@ -2826,7 +2826,7 @@ msgstr "ABAIXO"
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
 msgid "upgrader.rolltype"
-msgstr ""
+msgstr "Tipo de Rolo"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-header.tsx

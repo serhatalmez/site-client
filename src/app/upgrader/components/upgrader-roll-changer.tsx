@@ -1,8 +1,10 @@
 import { Trans } from "@lingui/react/macro";
 import { createRef, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import { Button } from "@/components/ui/button";
 import Rounds from "@/icons/rounds.svg";
+import { calculateWager } from "@/utils/calculate-wager";
 
 const UpgraderRollChanger = ({
   rollType,
@@ -10,12 +12,18 @@ const UpgraderRollChanger = ({
   odds = 0,
   disabled,
   setOdds,
+  minBet,
+  maxBet,
+  skinValue,
 }: {
   rollType: "UNDER" | "OVER";
   setRollType: (type: "UNDER" | "OVER") => void;
   odds?: number;
   disabled: boolean;
   setOdds: (odds: number) => void;
+  minBet: number;
+  maxBet: number;
+  skinValue: number | null;
 }) => {
   const [tempOdds, setTempOdds] = useState(odds);
   const inputRef = createRef<HTMLDivElement>();
@@ -23,6 +31,19 @@ const UpgraderRollChanger = ({
     const rounded = Math.round(odds * 10000) / 100;
     setTempOdds(rounded);
   }, [odds]);
+
+  const correctTempOdds = (value: number) => {
+    const newAmount = calculateWager(skinValue || 0, value / 100);
+    if (newAmount > maxBet) {
+      return true;
+    }
+
+    if (newAmount < minBet) {
+      return true;
+    }
+
+    return false;
+  };
 
   return (
     <>
@@ -57,14 +78,14 @@ const UpgraderRollChanger = ({
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
         <div className="flex w-full items-center justify-between gap-2 rounded-xl bg-dark-1 p-2 pl-4 max-md:justify-between">
-          <div className="flex w-full items-center justify-between gap-4">
+          <div className="flex w-full items-center justify-between gap-4 ">
             <div className="relative">
               <div
                 ref={inputRef}
                 contentEditable
                 suppressContentEditableWarning={true}
                 style={{ textAlign: "left" }}
-                className="min-h-8 w-full rounded-lg px-6 py-2 pl-0 text-sm font-semibold text-light-3 outline-none"
+                className="z-20 -ml-3 min-h-8 w-full min-w-[10px] rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-3 outline-none"
                 onBlur={(e) => {
                   const value = e.currentTarget.textContent || "";
                   const numValue = parseFloat(value);
@@ -75,9 +96,15 @@ const UpgraderRollChanger = ({
                     }
 
                     if (numValue < 0.01) {
-                      inputRef.current!.textContent = odds.toFixed(2);
+                      inputRef.current!.textContent = (odds * 100).toFixed(2);
                       setTempOdds((odds * 100).toFixed(2) as unknown as number);
-                      setOdds(odds);
+                      return;
+                    }
+
+                    if (correctTempOdds(numValue)) {
+                      inputRef.current!.textContent = (odds * 100).toFixed(2);
+                      setTempOdds((odds * 100).toFixed(2) as unknown as number);
+                      toast.error("Invalid bet percentage for this item.");
                       return;
                     }
 
@@ -103,7 +130,7 @@ const UpgraderRollChanger = ({
               >
                 {tempOdds}
               </div>
-              <div className="absolute right-0 top-0 flex h-full items-center justify-end px-2">
+              <div className="absolute right-0 top-0 z-10 flex h-full items-center justify-end px-2">
                 <span className="text-sm font-semibold text-light-3">%</span>
               </div>
             </div>
@@ -111,7 +138,14 @@ const UpgraderRollChanger = ({
           <Button
             variant={"ghost"}
             size={"sm"}
-            onClick={() => setOdds(0.2)}
+            onClick={() => {
+              if (correctTempOdds(20)) {
+                toast.error("Invalid bet percentage for this item.");
+                return;
+              }
+
+              setOdds(0.2);
+            }}
             className="bg-dark-2 px-2"
             disabled={disabled}
           >
