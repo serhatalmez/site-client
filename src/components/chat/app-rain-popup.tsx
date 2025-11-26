@@ -54,9 +54,13 @@ const RainPopup = () => {
   });
 
   const handleInitRain = async () => {
-    const respone = await fetchInitialRain();
-    if (respone.data && respone.data.data) {
-      setRain(respone.data.data);
+    try {
+      const respone = await fetchInitialRain();
+      if (respone.data && respone.data.data) {
+        setRain(respone.data.data);
+      }
+    } catch (error) {
+      // console.error("Failed to fetch initial rain:", error);
     }
   };
 
