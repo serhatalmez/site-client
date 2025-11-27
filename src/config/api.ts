@@ -19,12 +19,13 @@ api.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    const { message, notify } = error.response.data.error as {
-      message: string;
-      notify: boolean;
+    const errorData = error.response?.data?.error || {};
+    const { message, notify } = errorData as {
+      message?: string;
+      notify?: boolean;
     };
 
-    if (!error.response.data.success && notify) {
+    if (!error.response?.data?.success && notify) {
       if (message) {
         toast.error(message);
       }

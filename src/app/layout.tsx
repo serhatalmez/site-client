@@ -152,6 +152,7 @@ export default async function RootLayout({
       <body
         className={`${euclid.className} ${bungee.variable} relative min-h-screen bg-dark-4`}
         data-mode="dark"
+        suppressHydrationWarning
       >
         <Providers locale={locale}>
           <GoogleTagManager
