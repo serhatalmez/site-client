@@ -1,0 +1,67 @@
+"use client";
+
+import { domAnimation, LazyMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { usePathname } from "next/navigation";
+import { type ReactNode, useEffect, useRef } from "react";
+
+import { cn } from "@/lib/utils";
+
+import DebugPanel from "./debug-panel";
+import Footer from "./footer";
+import { Header } from "./header/header";
+
+import { IUser } from "@/features/user/types";
+
+const PageWrapper = ({ children, user }: { children: ReactNode; user: IUser | null }) => {
+  const pathname = usePathname();
+
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const isMatchBetting =
+    pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
+  const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
+
+  useEffect(() => {
+    if (containerRef.current) {
+      containerRef.current.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  }, [pathname]);
+
+  return (
+    <div
+      ref={containerRef}
+      // mobile navbar pb-16
+      data-page-wrapper="true"
+      data-match-betting={isMatchBetting ? "true" : "false"}
+      className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
+    >
+      <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
+        <Header />
+      </div>
+      <div className="w-full">
+        <LazyMotion features={domAnimation}>
+          <m.div
+            key={pathname} // Add key to trigger animation on route change
+            animate={{ opacity: 1, translateY: 0 }}
+            initial={{ opacity: 0, translateY: 30 }}
+            transition={{ duration: 0.5 }}
+            className={cn(
+              "hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center",
+              paddingYClass,
+            )}
+          >
+            {children}
+            <DebugPanel />
+          </m.div>
+        </LazyMotion>
+      </div>
+      <Footer user={user} />
+    </div>
+  );
+};
+
+export { PageWrapper };

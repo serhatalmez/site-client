@@ -16,9 +16,18 @@ import { LogoArea } from "./app-siderbar-logo-area";
 import { Imgproxy } from "./imgproxy";
 import { LanguageSelector } from "./language-selector";
 
-const Footer = React.memo(() => {
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+import { IUser } from "@/features/user/types";
+
+const Footer = React.memo(({ user }: { user: IUser | null }) => {
+  const { me: storeMe } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { toggle } = useDebug();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const me = mounted ? storeMe : user;
 
   // Only use clipboard and toggle on client
   const copySupportEmail = () => {

@@ -2,6 +2,7 @@ import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Bungee } from "next/font/google";
 import localFont from "next/font/local";
@@ -9,24 +10,46 @@ import { Suspense } from "react";
 
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
-import Footer from "@/components/footer";
-import { Header } from "@/components/header/header";
 import { AppSidebar } from "@/components/main-sidebar/main-sidebar";
 import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { NotVerified } from "@/components/not-verified";
+import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getServerLocale } from "@/utils/locale";
-import axios from "axios";
-import { PAGE_BY_SLUG_QUERY } from "@/config/sanity/queries";
-import { client } from "@/config/sanity/client";
-import { PageFooter } from "@/components/page-footer";
-import { GetStaticProps } from "next";
-import { headers } from "next/headers";
-import { i18n } from "@lingui/core";
+import { getMeServer } from "@/features/user/server-domain";
+import { UserHydrator } from "@/components/user-hydrator";
+
+async function AppContent({ children }: { children: React.ReactNode }) {
+  const user = await getMeServer().catch(() => null);
+  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
+
+  return (
+    <>
+      <UserHydrator user={user} />
+      <CrispWithNoSSR />
+
+      <div className="max-w-screen relative z-10 flex min-h-screen">
+        <AppSidebar />
+
+        <Suspense fallback={null}>
+          <ModalsWrapper />
+        </Suspense>
+        <Toaster />
+        <main className="relative flex min-w-0 flex-1 flex-col">
+          <PageWrapper user={user}>{children}</PageWrapper>
+        </main>
+
+        <AppChat />
+
+        <AppMobileNavbar />
+      </div>
+    </>
+  );
+}
 
 const bungee = Bungee({
   subsets: ["latin"],
@@ -61,14 +84,64 @@ const euclid = localFont({
   display: "swap",
 });
 
+export const metadata: Metadata = {
+  metadataBase: new URL("https://csgold.gg"),
+  title: "CSGOLD - Premium Unboxing & Trading Platform",
+  description:
+    "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted community.",
+  keywords:
+    "CSGOLD, CSGO skins, CS2 skins, skins unboxing website, cs CSGO skins unboxing, skin unboxing platform, provably fair, instant withdrawals, trading platform, CS rewards, trusted",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    images: [
+      {
+        url: "/opengraph/csg-opengraph.png",
+        width: 1200,
+        height: 630,
+        alt: "CSGOLD - Premium Unboxing & Trading Platform",
+      },
+    ],
+    siteName: "CSGOLD",
+    title: "CSGOLD - Premium Unboxing & Trading Platform",
+    description:
+      "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join our trusted community today.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CSGOLD - Premium Unboxing & Trading Platform",
+    description:
+      "Experience the future of CS unboxing at CSGOLD. Provably fair games, instant withdrawals, and the most rewarding bonuses await.",
+    creator: "@CSGOLD",
+    images: [
+      {
+        url: "/opengraph/csg-opengraph.png",
+        width: 1500,
+        height: 500,
+        alt: "CSGOLD - Premium Unboxing & Trading Platform",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "https://csgold.gg",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+};
+
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
   const locale = await getServerLocale();
-  i18n.activate(locale);
 
   return (
     <html lang={locale}>
@@ -89,30 +162,10 @@ export default async function RootLayout({
             {/* <WDYRWrapper> */}
             <BlockedPage />
             <NotVerified />
-            <SiteLoader />
-            <CrispWithNoSSR />
 
-            <div className="max-w-screen relative z-10 flex min-h-screen">
-              <AppSidebar />
-              <Suspense fallback={null}>
-                <ModalsWrapper />
-              </Suspense>
-              <Toaster />
-              <main className="relative flex min-w-0 flex-1 flex-col">
-                <div className={`relative flex w-full flex-col max-md:pb-16`}>
-                  <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
-                    <Header />
-                  </div>
-                  <div className="flex min-h-[calc(100vh-60px)] w-full max-w-full justify-center py-8">
-                    {children}
-                    {/* <PageFooter /> */}
-                  </div>
-                  <Footer />
-                </div>
-              </main>
-              <AppChat />
-              <AppMobileNavbar />
-            </div>
+            <Suspense fallback={<SiteLoader />}>
+              <AppContent>{children}</AppContent>
+            </Suspense>
             {/* </WDYRWrapper> */}
           </SkinsbackContextProvider>
         </Providers>

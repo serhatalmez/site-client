@@ -57,9 +57,7 @@ const Header = () => {
     queryFn: getServerInfo,
   });
 
-  useEffect(() => {
-    useAppStore.setState({ isSiteLoading: getMeQuery.isPending });
-  }, [getMeQuery.isPending]);
+
 
   useEffect(() => {
     const response = getServerInfoQuery.data;
