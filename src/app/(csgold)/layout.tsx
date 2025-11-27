@@ -20,6 +20,7 @@ import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getServerLocale } from "@/utils/locale";
+import { getPageBySlug } from "@/lib/sanity/getPage";
 
 const bungee = Bungee({
   subsets: ["latin"],
@@ -54,57 +55,203 @@ const euclid = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://csgold.gg"),
+
+const defaultMetadata = {
   title: "CSGOLD - Premium Unboxing & Trading Platform",
-  description:
-    "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted community.",
-  keywords:
-    "CSGOLD, CSGO skins, CS2 skins, skins unboxing website, cs CSGO skins unboxing, skin unboxing platform, provably fair, instant withdrawals, trading platform, CS rewards, trusted",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    images: [
-      {
-        url: "/opengraph/csg-opengraph.png",
-        width: 1200,
-        height: 630,
-        alt: "CSGOLD - Premium Unboxing & Trading Platform",
-      },
-    ],
-    siteName: "CSGOLD",
-    title: "CSGOLD - Premium Unboxing & Trading Platform",
-    description:
-      "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join our trusted community today.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CSGOLD - Premium Unboxing & Trading Platform",
-    description:
-      "Experience the future of CS unboxing at CSGOLD. Provably fair games, instant withdrawals, and the most rewarding bonuses await.",
-    creator: "@CSGOLD",
-    images: [
-      {
-        url: "/opengraph/csg-opengraph.png",
-        width: 1500,
-        height: 500,
-        alt: "CSGOLD - Premium Unboxing & Trading Platform",
-      },
-    ],
-  },
-  alternates: {
-    canonical: "https://csgold.gg",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
+  description: "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted community.",
+  keywords: "CSGOLD, CSGO skins, CS2 skins, skins unboxing website, cs CSGO skins unboxing, skin unboxing platform, provably fair, instant withdrawals, trading platform, CS rewards, trusted",
+  image: "/opengraph/csg-opengraph.png",
 };
+
+type Props = {
+  params: Promise<{ slug?: string[] }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  try {
+    // Await the params
+    const resolvedParams = await params;
+    
+    // Get slug from params - handle both array and single slug
+    const slugArray = resolvedParams.slug || [];
+    const slug = slugArray.length > 0 ? `/${slugArray.join('/')}` : '/';
+    
+    console.log("🔍 Generating metadata for slug:", slug);
+
+    // Fetch page data from Sanity
+    const page = await getPageBySlug(slug);
+
+    // If no page found, use default metadata
+    if (!page) {
+      console.warn(`⚠️ No page data found for slug: ${slug}, using defaults`);
+      return {
+        metadataBase: new URL("https://csgold.gg"),
+        title: defaultMetadata.title,
+        description: defaultMetadata.description,
+        keywords: defaultMetadata.keywords,
+        openGraph: {
+          type: "website",
+          locale: "en_US",
+          url: "/",
+          images: [
+            {
+              url: defaultMetadata.image,
+              width: 1200,
+              height: 630,
+              alt: defaultMetadata.title,
+            },
+          ],
+          siteName: "CSGOLD",
+          title: defaultMetadata.title,
+          description: defaultMetadata.description,
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: defaultMetadata.title,
+          description: defaultMetadata.description,
+          creator: "@CSGOLD",
+          images: [defaultMetadata.image],
+        },
+        alternates: {
+          canonical: "https://csgold.gg",
+        },
+        robots: {
+          index: true,
+          follow: true,
+        },
+      };
+    }
+
+    console.log("✅ Page data found:", {
+      title: page.title,
+      hasSeo: !!page.seo,
+      hasOgImage: !!page.ogImage,
+    });
+
+    // Extract metadata from Sanity with fallbacks
+    const metaTitle = page.seo?.metaTitle || page.title || defaultMetadata.title;
+    const metaDescription = page.seo?.metaDescription || 
+                           page.pageDescription?.descriptionTitle || 
+                           defaultMetadata.description;
+    const metaKeywords = page.seo?.metaKeywords || defaultMetadata.keywords;
+    
+    // Get Open Graph image
+    const ogImageUrl = page.ogImage?.asset?.url || defaultMetadata.image;
+    const ogImageWidth = page.ogImage?.asset?.metadata?.dimensions?.width || 1200;
+    const ogImageHeight = page.ogImage?.asset?.metadata?.dimensions?.height || 630;
+    const ogImageAlt = page.ogImage?.alt || metaTitle;
+
+    // Check if page should be indexed
+    const shouldIndex = !page.seo?.noIndex;
+
+    // Build the full metadata object
+    const metadata: Metadata = {
+      metadataBase: new URL("https://csgold.gg"),
+      title: metaTitle,
+      description: metaDescription,
+      keywords: metaKeywords,
+      
+      // Robots meta tag
+      robots: shouldIndex ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+        },
+      } : {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+        },
+      },
+
+      // Open Graph metadata
+      openGraph: {
+        type: "website",
+        locale: "en_US",
+        url: slug === '/' ? '/' : slug,
+        images: [
+          {
+            url: ogImageUrl,
+            width: ogImageWidth,
+            height: ogImageHeight,
+            alt: ogImageAlt,
+          },
+        ],
+        siteName: "CSGOLD",
+        title: metaTitle,
+        description: metaDescription,
+      },
+
+      // Twitter Card metadata
+      twitter: {
+        card: "summary_large_image",
+        title: metaTitle,
+        description: metaDescription,
+        creator: "@CSGOLD",
+        images: [ogImageUrl],
+      },
+
+      // Canonical URL
+      alternates: {
+        canonical: slug === '/' ? 'https://csgold.gg' : `https://csgold.gg${slug}`,
+      },
+    };
+
+    console.log("📄 Generated metadata:", {
+      title: metaTitle,
+      description: metaDescription.substring(0, 50) + "...",
+      shouldIndex,
+      ogImage: ogImageUrl,
+    });
+
+    return metadata;
+  } catch (error) {
+    console.error("❌ Error generating metadata:", error);
+    
+    // Return default metadata on error
+    return {
+      metadataBase: new URL("https://csgold.gg"),
+      title: defaultMetadata.title,
+      description: defaultMetadata.description,
+      keywords: defaultMetadata.keywords,
+      openGraph: {
+        type: "website",
+        locale: "en_US",
+        url: "/",
+        images: [
+          {
+            url: defaultMetadata.image,
+            width: 1200,
+            height: 630,
+            alt: defaultMetadata.title,
+          },
+        ],
+        siteName: "CSGOLD",
+        title: defaultMetadata.title,
+        description: defaultMetadata.description,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: defaultMetadata.title,
+        description: defaultMetadata.description,
+        creator: "@CSGOLD",
+        images: [defaultMetadata.image],
+      },
+      alternates: {
+        canonical: "https://csgold.gg",
+      },
+      robots: {
+        index: true,
+        follow: true,
+      },
+    };
+  }
+}
 
 export default async function RootLayout({
   children,
@@ -113,7 +260,6 @@ export default async function RootLayout({
 }) {
   const CrispWithNoSSR = dynamic(() => import("../../components/crisp"));
   const locale = await getServerLocale();
-
   return (
     <html lang={locale}>
       <head>
