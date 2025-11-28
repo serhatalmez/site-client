@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 
-import { PageSettings } from "@/features/sanity/types/sanity";
+import { PageSettings } from "@/lib/sanity/sanity";
 import { i18n } from "@lingui/core";
 
 const PageDescription = ({

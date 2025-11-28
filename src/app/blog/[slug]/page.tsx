@@ -3,15 +3,16 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
-import { sanityFetch } from "@/config/sanity/client";
+
 import {
   BLOG_POST_BY_SLUG_QUERY,
   BLOG_POST_SLUGS_QUERY,
-} from "@/config/sanity/queries";
-import { BlogPost } from "@/features/sanity/types/sanity";
+} from "@/lib/sanity/queries";
+import { BlogPost } from "@/lib/sanity/sanity";
 import { urlForImage } from "@/lib/sanity/image";
 import { formatDate } from "@/lib/utils";
 import { portableTextComponents } from "@/components/portable-text";
+import { client } from "@/lib/sanity/client";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -19,24 +20,13 @@ interface BlogPostPageProps {
   }>;
 }
 
-export async function generateStaticParams() {
-  const slugs = await sanityFetch<{ slug: string }[]>({
-    query: BLOG_POST_SLUGS_QUERY,
-  });
-
-  return slugs.map((item: { slug: string }) => ({
-    slug: item.slug,
-  }));
-}
-
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const blogPost = await sanityFetch<BlogPost>({
-    query: BLOG_POST_BY_SLUG_QUERY,
-    params: { slug },
-  });
+  const blogPost = (await client.fetch(BLOG_POST_BY_SLUG_QUERY, {
+    slug,
+  })) as unknown as BlogPost;
 
   if (!blogPost) {
     return {
@@ -83,10 +73,9 @@ export async function generateMetadata({
 
 async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const blogPost = await sanityFetch<BlogPost>({
-    query: BLOG_POST_BY_SLUG_QUERY,
-    params: { slug },
-  });
+  const blogPost = (await client.fetch(BLOG_POST_BY_SLUG_QUERY, {
+    slug,
+  })) as unknown as BlogPost;
 
   if (!blogPost) {
     notFound();

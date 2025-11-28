@@ -1,8 +1,9 @@
 import { Metadata } from "next";
-import { sanityFetch } from "@/config/sanity/client";
-import { ALL_BLOG_POSTS_QUERY } from "@/config/sanity/queries";
-import { BlogPost } from "@/features/sanity/types/sanity";
+
+import { BlogPost } from "@/lib/sanity/sanity";
 import { BlogCard } from "@/components/blog-card";
+import { ALL_BLOG_POSTS_QUERY } from "@/lib/sanity/queries";
+import { client } from "@/lib/sanity/client";
 
 export const metadata: Metadata = {
   title: "Blog - CSGold",
@@ -10,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 async function BlogListPage() {
-  const blogPosts = await sanityFetch<BlogPost[]>({
-    query: ALL_BLOG_POSTS_QUERY,
-  });
+  const blogPosts = (await client.fetch(
+    ALL_BLOG_POSTS_QUERY,
+  )) as unknown as BlogPost[];
 
   return (
     <div className="main-padding">

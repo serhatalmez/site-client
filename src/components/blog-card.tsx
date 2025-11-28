@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BlogPost } from "@/features/sanity/types/sanity";
+import { BlogPost } from "@/lib/sanity/sanity";
 import { urlForImage } from "@/lib/sanity/image";
 import { formatDate } from "@/lib/utils";
 

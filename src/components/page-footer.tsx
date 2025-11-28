@@ -1,4 +1,4 @@
-import { PageSettings } from "@/features/sanity/types/sanity";
+import { PageSettings } from "@/lib/sanity/sanity";
 import PageDescription from "./page-description";
 import { PAGE_BY_SLUG_QUERY } from "@/config/sanity/queries";
 import { GetStaticProps } from "next";
