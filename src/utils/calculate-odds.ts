@@ -1,14 +1,17 @@
-import { roundToPrecision } from "./round-to-precision";
+import { MAX_TICKET } from "@/features/upgrader/constants";
 
-const calculateOdds = (price: number, wager: number) => {
-  const multiplier = roundToPrecision(price / wager, 4);
-  const chance = roundToPrecision(1 / multiplier, 4);
-  const chanceWithHouseEdge = roundToPrecision(
-    chance * (1 - (price > 15_000 ? 0.13 : 0.1)),
-    4,
+import getHouseEdge from "./get-house-edge";
+
+const calculateOdds = (targetPrice: number, betAmount: number): number => {
+  if (betAmount <= 0 || targetPrice <= 0) return 0;
+
+  const edge = getHouseEdge(targetPrice);
+
+  const winningTickets = Math.floor(
+    (betAmount * (1 - edge) * MAX_TICKET) / targetPrice,
   );
 
-  return chanceWithHouseEdge;
+  return winningTickets / MAX_TICKET;
 };
 
 export { calculateOdds };

@@ -1,5 +1,6 @@
 import type { UpgraderResultType } from "./types";
 
+const MAX_TICKET = 100_000;
 const SPIN_DURATION = 8000; // Duration of the wheel spin in milliseconds
 const FAST_SPIN_DURATION = 3000; // Duration of the fast spin in milliseconds
 const resultCircleStyles = (type: UpgraderResultType) => {
@@ -51,4 +52,4 @@ export const UPGRADER_QUERY_KEYS = {
   SKINS: "UPGRADER_SKINS",
 };
 
-export { FAST_SPIN_DURATION, resultCircleStyles, SPIN_DURATION, WheelColorset };
+export { FAST_SPIN_DURATION, resultCircleStyles, SPIN_DURATION, WheelColorset, MAX_TICKET };
