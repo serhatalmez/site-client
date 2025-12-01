@@ -35,10 +35,12 @@ const UpgraderRollChanger = ({
   const correctTempOdds = (value: number) => {
     const newAmount = calculateWager(skinValue || 0, value / 100);
     if (newAmount > maxBet) {
+      toast.error("Invalid win percentage for this item, maximum play amount of " + maxBet + " coins exceeded.");
       return true;
     }
 
     if (newAmount < minBet) {
+      toast.error("Invalid win percentage for this item, minimum play amount of " + minBet + " coins not reached.");
       return true;
     }
 
@@ -82,7 +84,7 @@ const UpgraderRollChanger = ({
             <div className="relative">
               <div
                 ref={inputRef}
-                contentEditable
+                contentEditable={!disabled}
                 suppressContentEditableWarning={true}
                 style={{ textAlign: "left" }}
                 className="z-20 -ml-3 min-h-8 w-full min-w-[10px] rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-3 outline-none"
@@ -104,7 +106,6 @@ const UpgraderRollChanger = ({
                     if (correctTempOdds(numValue)) {
                       inputRef.current!.textContent = (odds * 100).toFixed(2);
                       setTempOdds((odds * 100).toFixed(2) as unknown as number);
-                      toast.error("Invalid bet percentage for this item.");
                       return;
                     }
 
@@ -140,7 +141,6 @@ const UpgraderRollChanger = ({
             size={"sm"}
             onClick={() => {
               if (correctTempOdds(20)) {
-                toast.error("Invalid bet percentage for this item.");
                 return;
               }
 

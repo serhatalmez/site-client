@@ -11,22 +11,22 @@ const calculateWager = (targetPrice: number, desiredChance: number): number => {
     Math.max(1_000, Math.round(desiredChance * MAX_TICKET)),
   );
 
+
   let amount = (targetTickets * targetPrice) / ((1 - edge) * MAX_TICKET);
   amount = Math.round(amount * 100) / 100;
   let actualTickets = Math.floor(
-    calculateOdds(amount, targetPrice) * MAX_TICKET,
+    calculateOdds(targetPrice, amount) * MAX_TICKET,
   );
-
   while (actualTickets < 1_000) {
     amount += 0.01;
-    actualTickets = Math.floor(calculateOdds(amount, targetPrice) * MAX_TICKET);
+    actualTickets = Math.floor(calculateOdds(targetPrice, amount) * MAX_TICKET);
   }
 
   if (actualTickets > 80_000) {
     while (actualTickets > 80_000 && amount > 0) {
       amount -= 0.01;
       actualTickets = Math.floor(
-        calculateOdds(amount, targetPrice) * MAX_TICKET,
+        calculateOdds(targetPrice, amount) * MAX_TICKET,
       );
     }
   }
