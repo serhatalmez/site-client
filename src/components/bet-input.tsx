@@ -13,6 +13,7 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 
 import { Input } from "./ui/input";
+import { toast } from "react-hot-toast";
 
 interface BetInputProps {
   variant?: "default" | "seperated" | "no-extra-buttons";
@@ -84,7 +85,18 @@ const BetInput = ({
     if (!useBlur) return;
     const amount = tempValue;
     setAmount(isNaN(amount) ? minAmount : amount);
-    setTempValue(isNaN(amount) ? 0 : amount);
+    if (amount < minAmount) {
+      toast.error(`Minimum play amount for this item is ${minAmount} coins.`);
+      setTempValue(minAmount);
+      return;
+    }
+
+    if (amount > maxAmount) {
+      toast.error(`Maximum play amount for this item is ${maxAmount} coins.`);
+      setTempValue(maxAmount);
+      return;
+    }
+    setTempValue(amount);
   };
 
   // Clear input
