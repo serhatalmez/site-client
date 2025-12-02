@@ -1,30 +1,29 @@
-import { PageSettings } from "@/lib/sanity/sanity";
-import PageDescription from "./page-description";
-import { PAGE_BY_SLUG_QUERY } from "@/config/sanity/queries";
-import { GetStaticProps } from "next";
-import { headers } from "next/headers";
-import { client } from "@/config/sanity/client";
+// import { headers } from "next/headers";
 
-export const PageFooter = async () => {
-  const headerList = await headers();
+// import { PAGE_BY_SLUG_QUERY } from "@/lib/sanity/queries";
 
-  const slug = headerList.get("x-original-pathname") || "/";
-  // console.log("Fetching page settings for slug:", slug.));
-  const data = (
-    await client.fetch(
-      PAGE_BY_SLUG_QUERY,
-      { slug },
-      {
-        cache: "no-store",
-      },
-    )
-  )[0];
+// import PageDescription from "./page-description";
 
-  console.log("Fetched page description data:", data);
+// export const PageFooter = async () => {
+//   const headerList = await headers();
 
-  if (!data) return null;
+//   const slug = headerList.get("x-original-pathname") || "/";
+//   // console.log("Fetching page settings for slug:", slug.));
+//   const data = (
+//     await client.fetch(
+//       PAGE_BY_SLUG_QUERY,
+//       { slug },
+//       {
+//         cache: "no-store",
+//       },
+//     )
+//   )[0];
 
-  return <PageDescription data={data.pageDescription} />;
-};
+//   console.log("Fetched page description data:", data);
 
-export const dynamic = "force-dynamic";
+//   if (!data) return null;
+
+//   return <PageDescription data={data.pageDescription} />;
+// };
+
+// export const dynamic = "force-dynamic";
