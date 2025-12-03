@@ -79,10 +79,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const resolvedParams = await params;
 
     // Get slug from params - handle both array and single slug
-    const slugArray = resolvedParams.slug || [];
-    const slug = slugArray.length > 0 ? `/${slugArray.join("/")}` : "/";
-
-    console.log("🔍 Generating metadata for slug:", slug);
+    const slugArray = resolvedParams?.slug || [];
+    // Normalize slug: ensure it starts with / for root, but handle other cases consistent with Sanity
+    // If Sanity stores slugs as "about" (no leading slash), we might need to adjust this.
+    // For now, we ensure it's a string and handle the root case.
+    let slug = "/";
+    if (Array.isArray(slugArray) && slugArray.length > 0) {
+      slug = `/${slugArray.join("/")}`;
+    } else if (typeof slugArray === 'string') {
+      slug = `/${slugArray}`;
+    }
 
     // Fetch page data from Sanity
     const page = await getPageBySlug(slug);
@@ -168,21 +174,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // Robots meta tag
       robots: shouldIndex
         ? {
+          index: true,
+          follow: true,
+          googleBot: {
             index: true,
             follow: true,
-            googleBot: {
-              index: true,
-              follow: true,
-            },
-          }
+          },
+        }
         : {
+          index: false,
+          follow: false,
+          googleBot: {
             index: false,
             follow: false,
-            googleBot: {
-              index: false,
-              follow: false,
-            },
           },
+        },
 
       // Open Graph metadata
       openGraph: {

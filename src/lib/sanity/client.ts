@@ -1,10 +1,8 @@
-import {createClient} from 'next-sanity'
-
-import {apiVersion, dataset, projectId} from './env'
+import { dataset, projectId, apiVersion } from './env'
 
 export const client = createClient({
   projectId,
   dataset,
-  apiVersion, 
+  apiVersion,
   useCdn: false,
 })
