@@ -122,7 +122,7 @@ export function AppSidebar() {
                 !pathname?.startsWith("/match-betting") ? "flat" : "ghost"
               }
               onClick={() => router.push("/")}
-              className="h-9 w-full gap-1.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 rounded-md"
+              className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
               size="xs"
             >
               <Spin />
@@ -135,7 +135,7 @@ export function AppSidebar() {
                 pathname?.startsWith("/match-betting") ? "flat" : "ghost"
               }
               onClick={() => router.push("/match-betting")}
-              className="h-9 w-full gap-1.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 rounded-md"
+              className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
               size="xs"
               disabled
             >
@@ -301,6 +301,12 @@ export function AppSidebar() {
                 setStates((prev) => ({ ...prev, platform: open }))
               }
             />
+            <div
+              onClick={() => router.push("/advent-calendar")}
+              className="flex h-12 w-full cursor-pointer select-none items-center justify-center rounded-md border-2 border-red-2  bg-dark-2"
+            >
+              <span className="text-sm font-semibold">Advent Calendar</span>
+            </div>
           </div>
         </SidebarContent>
       </Sidebar>
