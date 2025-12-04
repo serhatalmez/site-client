@@ -5,15 +5,21 @@ import * as m from "motion/react-m";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
+import CalendarDecorations from "@/app/advent-calendar/components/calendar-decorations";
+import type { IUser } from "@/features/user/types";
 import { cn } from "@/lib/utils";
 
 import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
-import { IUser } from "@/features/user/types";
-
-const PageWrapper = ({ children, user }: { children: ReactNode; user: IUser | null }) => {
+const PageWrapper = ({
+  children,
+  user,
+}: {
+  children: ReactNode;
+  user: IUser | null;
+}) => {
   const pathname = usePathname();
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -39,6 +45,8 @@ const PageWrapper = ({ children, user }: { children: ReactNode; user: IUser | nu
       data-match-betting={isMatchBetting ? "true" : "false"}
       className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
     >
+      <CalendarDecorations />
+
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>

@@ -291,7 +291,7 @@ const UpgraderWheel = ({
                       Upgrade Chance
                     </p>
 
-                    <p className="transition-all">
+                    <div className="transition-all">
                       <AnimatedNumber
                         value={oddsShown}
                         className="text-4xl font-bold text-light-1 2xl:text-5xl"
@@ -300,7 +300,7 @@ const UpgraderWheel = ({
                         }
                         duration={500}
                       />
-                    </p>
+                    </div>
 
                     <p className="text-sm text-light-3">
                       {rollType === "OVER"

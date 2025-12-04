@@ -1580,6 +1580,16 @@ msgstr " & start farming rewards"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
+msgid "landing.christmas.label"
+msgstr "Now Live"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+msgid "landing.christmas.name"
+msgstr "Cozy Christmas"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
 msgid "landing.leaderboard"
 msgstr "Leaderboard"
 
@@ -1590,14 +1600,13 @@ msgstr "Bonus"
 
 #. js-lingui-explicit-id
 #: src/app/mines/game/header/mines-header.tsx
-#: src/app/landing/components/landing-page.tsx
 msgid "landing.mines"
 msgstr "Mines"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.mines.label"
-msgstr "New"
+#~ msgid "landing.mines.label"
+#~ msgstr "New"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx

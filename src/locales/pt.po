@@ -217,7 +217,7 @@ msgstr "O prazo para receber a recompensa pode variar dependendo da complexidade
 
 #: src/features/battles/constants.ts
 msgid "Extreme Risk"
-msgstr ""
+msgstr  "Risco extremo"
 
 #: src/app/faq/constants/questions.ts
 msgid ""
@@ -1580,6 +1580,16 @@ msgstr "& comece a farmar recompensas"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
+msgid "landing.christmas.label"
+msgstr "Cozy Christmas"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+msgid "landing.christmas.name"
+msgstr "Ao Vivo"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
 msgid "landing.leaderboard"
 msgstr "Ranking"
 
@@ -1590,14 +1600,13 @@ msgstr "Bônus"
 
 #. js-lingui-explicit-id
 #: src/app/mines/game/header/mines-header.tsx
-#: src/app/landing/components/landing-page.tsx
 msgid "landing.mines"
 msgstr "Minas"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.mines.label"
-msgstr "Novo"
+#~ msgid "landing.mines.label"
+#~ msgstr "Novo"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx
@@ -1709,7 +1718,7 @@ msgstr "Valor da jogada"
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/event-card.tsx
 msgid "navbar.event.enter"
-msgstr ""
+msgstr "Enter"
 
 #. js-lingui-explicit-id
 #: src/components/header/notification-dropdown.tsx
@@ -2483,7 +2492,7 @@ msgstr "Upgrader"
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
 msgid "sidebar.header.casino"
-msgstr ""
+msgstr "Casino"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
