@@ -3,6 +3,7 @@
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useRef } from "react";
+import { toast } from "react-hot-toast";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 
 import { Input } from "./ui/input";
-import { toast } from "react-hot-toast";
 
 interface BetInputProps {
   variant?: "default" | "seperated" | "no-extra-buttons";
@@ -198,7 +198,7 @@ const BetInput = ({
             </div>
             <Button
               variant="ghost"
-              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              className="h-9 w-12 max-[1738px]:w-fit max-[1738px]:px-2  max-md:w-10 max-md:px-0"
               onClick={handleHalf}
               disabled={disabled}
             >
@@ -206,7 +206,7 @@ const BetInput = ({
             </Button>
             <Button
               variant="ghost"
-              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              className="h-9 w-12 max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-10 max-md:px-0"
               onClick={handleDouble}
               disabled={disabled}
             >
@@ -214,7 +214,7 @@ const BetInput = ({
             </Button>
             <Button
               variant="ghost"
-              className="h-9 w-12 max-md:w-12 max-md:px-0"
+              className="h-9 w-12 max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-12 max-md:px-0"
               onClick={handleMax}
               disabled={disabled}
             >
