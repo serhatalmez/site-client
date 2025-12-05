@@ -36,6 +36,7 @@ import {
 import { Loader } from "../loader";
 import { Button } from "../ui/button";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
+import EventCardNew from "./event-card-new";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 
 export function AppSidebar() {
@@ -301,12 +302,23 @@ export function AppSidebar() {
                 setStates((prev) => ({ ...prev, platform: open }))
               }
             />
-            <div
-              onClick={() => router.push("/advent-calendar")}
-              className="flex h-12 w-full cursor-pointer select-none items-center justify-center rounded-md border-2 border-red-2  bg-dark-2"
-            >
-              <span className="text-sm font-semibold">Advent Calendar</span>
-            </div>
+
+            <EventCardNew
+              prizePool={300000}
+              route="/advent-calendar"
+              iconScale={1.2}
+              icon="https://cdn.csgold.bet/assets/v2/advent-2025/cozy_christmas.webp"
+              background="https://cdn.csgold.bet/assets/v2/event/christmas_event_card.webp"
+              enterButtonVariant="green"
+            />
+
+            <EventCardNew
+              prizePool={300000}
+              route="/advent-calendar"
+              icon="https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp"
+              background="https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp"
+              enterButtonVariant="red"
+            />
           </div>
         </SidebarContent>
       </Sidebar>
