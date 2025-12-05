@@ -1,29 +1,18 @@
-import { PageSettings } from "@/lib/sanity/sanity";
+
+import { getPageDescriptionBySlug } from "@/lib/sanity/getPage";
 import PageDescription from "./page-description";
-import { PAGE_BY_SLUG_QUERY } from "@/config/sanity/queries";
-import { GetStaticProps } from "next";
 import { headers } from "next/headers";
-import { client } from "@/config/sanity/client";
 
 export const PageFooter = async () => {
-  const headerList = await headers();
+  
+  const h = headers();
+  const pathname = (await h).get("x-invoke-path") || ""; 
 
-  const slug = headerList.get("x-original-pathname") || "/";
-  // console.log("Fetching page settings for slug:", slug.));
-  const data = (
-    await client.fetch(
-      PAGE_BY_SLUG_QUERY,
-      { slug },
-      {
-        cache: "no-store",
-      },
-    )
-  )[0];
+  const slug = pathname.replace("/", "") || "home";
 
-  console.log("Fetched page description data:", data);
+  const data = await getPageDescriptionBySlug(slug);
 
   if (!data) return null;
-
   return <PageDescription data={data.pageDescription} />;
 };
 

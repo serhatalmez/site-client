@@ -442,3 +442,13 @@ declare module "@sanity/client" {
     '\n  *[_type == "blogPost" && defined(slug.current) && defined(publishedAt)] {\n    "slug": slug.current\n  }\n': BLOG_POST_SLUGS_QUERYResult;
   }
 }
+
+export type PageDescriptionData = {
+  pageDescription: {
+    descriptionTitle: string;
+    descriptionContentList: Array<{
+      _key: string;
+      contentItem: Array<any>; 
+    }>;
+  };
+} | null;
