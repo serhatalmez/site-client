@@ -16,4 +16,4 @@ export const PageFooter = async () => {
   return <PageDescription data={data.pageDescription} />;
 };
 
-export const dynamic = "force-dynamic";
+// export const dynamic = "force-dynamic";

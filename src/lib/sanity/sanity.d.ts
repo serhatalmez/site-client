@@ -319,47 +319,170 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint;
 export declare const internalGroqTypeReferenceTo: unique symbol;
-// Source: ./src/config/sanity/queries.ts
-// Variable: PAGE_BY_SLUG_QUERY
-// Query: *[_type == "pageSettings" && slug.current == $slug]  // ||   // *[  //   _type == "pageSettings" &&  //   $slug match slug.current  // ]
-export type PAGE_BY_SLUG_QUERYResult = Array<{
+// Source: ./src/lib/sanity/queries.ts
+// Variable: PAGE_QUERY
+// Query: *[_type == "pageSettings" && slug.current == $slug][0]{    _id,    title,    "slug": slug.current,        // Page Type (stored as 'type' in schema)    type,    pageType,    gameMode,    platform,        // SEO FIELDS - correct field names from your schema    seo {      metaTitle,      metaDescription,      metaKeywords,      noIndex    },        // OPEN GRAPH IMAGE    ogImage {      asset->{        url,        metadata {          dimensions {            width,            height          }        }      },      alt    },        // PAGE DESCRIPTION FIELDS - nested structure    pageDescription {      descriptionTitle,      descriptionContentList[] {        _key,        contentItem[] {          ...,          children[]{            ...,            marks,            text,            _type,            _key          },          markDefs[]{            ...          },          _type,          _key,          style,          listItem,          level        }      }    },        // FAQ SECTION    faq {      faqTitle,      faqItems[] {        _key,        question,        answer      }    },        // SITEMAP SETTINGS - nested object    siteMapSettings {      includeInSitemap,      changeFrequency,      priority    }  }
+export type PAGE_QUERYResult = {
   _id: string;
-  _type: "pageSettings";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title?: string;
-  slug?: Slug;
-  type?: "game_mode" | "platform";
-  seo?: Meta;
-  pageDescription?: {
-    descriptionTitle?: string;
-    descriptionContentList?: Array<{
-      contentItem?: PortableText;
+  title: string | null;
+  slug: string | null;
+  type: "game_mode" | "platform" | null;
+  pageType: null;
+  gameMode: null;
+  platform: null;
+  seo: {
+    metaTitle: string | null;
+    metaDescription: string | null;
+    metaKeywords: Array<string> | null;
+    noIndex: boolean | null;
+  } | null;
+  ogImage: null;
+  pageDescription: {
+    descriptionTitle: string | null;
+    descriptionContentList: Array<{
       _key: string;
-    }>;
-  };
-  faq?: {
-    faqTitle?: string;
-    faqItems?: Array<{
-      question?: string;
-      answer?: PortableText;
+      contentItem: Array<
+        | {
+            children: Array<{
+              marks: Array<string> | null;
+              text: string | null;
+              _type: "span";
+              _key: string;
+            }> | null;
+            style:
+              | "blockquote"
+              | "h1"
+              | "h2"
+              | "h3"
+              | "h4"
+              | "h5"
+              | "h6"
+              | "normal"
+              | null;
+            listItem: "bullet" | "number" | null;
+            markDefs: Array<
+              | {
+                  reference?: {
+                    _ref: string;
+                    _type: "reference";
+                    _weak?: boolean;
+                    [internalGroqTypeReferenceTo]?: "blogPost";
+                  };
+                  _type: "internalLink";
+                  _key: string;
+                }
+              | {
+                  href?: string;
+                  blank?: boolean;
+                  _type: "link";
+                  _key: string;
+                }
+            > | null;
+            level: number | null;
+            _type: "block";
+            _key: string;
+          }
+        | {
+            type?: "error" | "info" | "note" | "success" | "warning";
+            title?: string;
+            content?: string;
+            _type: "callout";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+        | {
+            language?:
+              | "bash"
+              | "cpp"
+              | "csharp"
+              | "css"
+              | "html"
+              | "java"
+              | "javascript"
+              | "json"
+              | "php"
+              | "python"
+              | "sql"
+              | "text"
+              | "typescript"
+              | "yaml";
+            code?: string;
+            filename?: string;
+            _type: "codeBlock";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+        | {
+            asset?: {
+              _ref: string;
+              _type: "reference";
+              _weak?: boolean;
+              [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+            };
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            caption?: string;
+            attribution?: string;
+            _type: "imageBlock";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+        | {
+            url?: string;
+            title?: string;
+            _type: "youtube";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+      > | null;
+    }> | null;
+  } | null;
+  faq: {
+    faqTitle: string | null;
+    faqItems: Array<{
       _key: string;
-    }>;
-  };
-  siteMapSettings?: {
-    includeInSitemap?: boolean;
-    changeFrequency?:
+      question: string | null;
+      answer: PortableText | null;
+    }> | null;
+  } | null;
+  siteMapSettings: {
+    includeInSitemap: boolean | null;
+    changeFrequency:
       | "always"
       | "daily"
       | "hourly"
       | "monthly"
       | "never"
       | "weekly"
-      | "yearly";
-    priority?: number;
-  };
-}>;
+      | "yearly"
+      | null;
+    priority: number | null;
+  } | null;
+} | null;
+// Variable: ALL_PAGES_QUERY
+// Query: *[_type == "page" && includeInSitemap == true]{    "slug": slug.current,    title,    changeFrequency,    priority,    _updatedAt  }
+export type ALL_PAGES_QUERYResult = Array<never>;
+// Variable: HOMEPAGE_QUERY
+// Query: *[_type == "page" && slug.current == "/"][0]{    _id,    title,    seo {      title,      description,      keywords    },    ogImage {      asset->{        url,        metadata {          dimensions {            width,            height          }        }      },      alt    },    noIndex  }
+export type HOMEPAGE_QUERYResult = null;
 // Variable: ALL_BLOG_POSTS_QUERY
 // Query: *[_type == "blogPost" && defined(publishedAt)] | order(publishedAt desc) {    _id,    title,    slug,    excerpt,    image {      asset->{        _id,        url,        metadata {          dimensions {            width,            height          }        }      },      alt,      hotspot,      crop    },    publishedAt,    _createdAt,    _updatedAt  }
 export type ALL_BLOG_POSTS_QUERYResult = Array<{
@@ -436,7 +559,9 @@ export type BLOG_POST_SLUGS_QUERYResult = Array<{
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '\n *[_type == "pageSettings" && slug.current == $slug]\n  // || \n  // *[\n  //   _type == "pageSettings" &&\n  //   $slug match slug.current\n  // ]\n': PAGE_BY_SLUG_QUERYResult;
+    '\n  *[_type == "pageSettings" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    \n    // Page Type (stored as \'type\' in schema)\n    type,\n    pageType,\n    gameMode,\n    platform,\n    \n    // SEO FIELDS - correct field names from your schema\n    seo {\n      metaTitle,\n      metaDescription,\n      metaKeywords,\n      noIndex\n    },\n    \n    // OPEN GRAPH IMAGE\n    ogImage {\n      asset->{\n        url,\n        metadata {\n          dimensions {\n            width,\n            height\n          }\n        }\n      },\n      alt\n    },\n    \n    // PAGE DESCRIPTION FIELDS - nested structure\n    pageDescription {\n      descriptionTitle,\n      descriptionContentList[] {\n        _key,\n        contentItem[] {\n          ...,\n          children[]{\n            ...,\n            marks,\n            text,\n            _type,\n            _key\n          },\n          markDefs[]{\n            ...\n          },\n          _type,\n          _key,\n          style,\n          listItem,\n          level\n        }\n      }\n    },\n    \n    // FAQ SECTION\n    faq {\n      faqTitle,\n      faqItems[] {\n        _key,\n        question,\n        answer\n      }\n    },\n    \n    // SITEMAP SETTINGS - nested object\n    siteMapSettings {\n      includeInSitemap,\n      changeFrequency,\n      priority\n    }\n  }\n': PAGE_QUERYResult;
+    '\n  *[_type == "page" && includeInSitemap == true]{\n    "slug": slug.current,\n    title,\n    changeFrequency,\n    priority,\n    _updatedAt\n  }\n': ALL_PAGES_QUERYResult;
+    '\n  *[_type == "page" && slug.current == "/"][0]{\n    _id,\n    title,\n    seo {\n      title,\n      description,\n      keywords\n    },\n    ogImage {\n      asset->{\n        url,\n        metadata {\n          dimensions {\n            width,\n            height\n          }\n        }\n      },\n      alt\n    },\n    noIndex\n  }\n': HOMEPAGE_QUERYResult;
     '\n  *[_type == "blogPost" && defined(publishedAt)] | order(publishedAt desc) {\n    _id,\n    title,\n    slug,\n    excerpt,\n    image {\n      asset->{\n        _id,\n        url,\n        metadata {\n          dimensions {\n            width,\n            height\n          }\n        }\n      },\n      alt,\n      hotspot,\n      crop\n    },\n    publishedAt,\n    _createdAt,\n    _updatedAt\n  }\n': ALL_BLOG_POSTS_QUERYResult;
     '\n  *[_type == "blogPost" && slug.current == $slug][0] {\n    _id,\n    title,\n    slug,\n    excerpt,\n    image {\n      asset->{\n        _id,\n        url,\n        metadata {\n          dimensions {\n            width,\n            height\n          }\n        }\n      },\n      alt,\n      hotspot,\n      crop\n    },\n    content,\n    seo {\n      metaTitle,\n      metaDescription,\n      metaKeywords,\n      ogImage {\n        asset->{\n          _id,\n          url\n        },\n        alt\n      },\n      noIndex\n    },\n    publishedAt,\n    _createdAt,\n    _updatedAt\n  }\n': BLOG_POST_BY_SLUG_QUERYResult;
     '\n  *[_type == "blogPost" && defined(slug.current) && defined(publishedAt)] {\n    "slug": slug.current\n  }\n': BLOG_POST_SLUGS_QUERYResult;

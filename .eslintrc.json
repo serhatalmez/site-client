@@ -70,10 +70,6 @@
       }
     ]
   },
-  "ignorePatterns": [
-    "node_modules",
-    "out",
-    "src/locales",
-  ],
+  "ignorePatterns": ["node_modules", "out", "src/locales"],
   "root": true
 }

@@ -29,15 +29,6 @@ const UpgraderInput = ({
 }: UpgraderInputProps) => {
   const [tempValue, setTempValue] = useState(amount);
 
-  const correctTempValue = (value: number) => {
-    if (value < minBet) {
-      setTempValue(minBet);
-      toast.error(`Minimum play amount for this item is ${minBet} coins.`);
-      return;
-    }
-    setTempValue(value);
-  };
-
   useEffect(() => {
     setTempValue(amount);
   }, [amount]);
@@ -59,7 +50,7 @@ const UpgraderInput = ({
           disabled={inputDisabled}
           useBlur={true}
           tempValue={tempValue}
-          setTempValue={correctTempValue}
+          setTempValue={setTempValue}
         />
       </div>
       <div className="flex w-full gap-3">

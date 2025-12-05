@@ -28,3 +28,11 @@ export const ButtonContexts = {
 
 type ButtonType = (typeof ButtonTypes)[keyof typeof ButtonTypes];
 type ButtonContext = (typeof ButtonContexts)[keyof typeof ButtonContexts];
+
+export interface DepositData {
+  id: string;
+  userId: string;
+  amount: number;
+  methodId: string;
+  timestamp: string;
+}

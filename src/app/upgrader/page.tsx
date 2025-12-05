@@ -84,13 +84,6 @@ export default function Upgrader() {
     queryFn: getUpgraderSkins,
   });
 
-  useEffect(() => {
-    if (!selectedSkin) {
-      setPlayAmount(0);
-      return;
-    }
-  }, [selectedSkin]);
-
   const handleSetOdds = (newOdds: number) => {
     if (newOdds < 0 || newOdds > 100) return; // Validate odds
     let newAmount = calculateWager(selectedSkin?.price || 0, newOdds);
@@ -126,7 +119,6 @@ export default function Upgrader() {
       return;
     }
     setSelectedSkin(skin);
-    setPlayAmount(calculateWager(value, 0.01));
     setResultType("selected");
   };
 

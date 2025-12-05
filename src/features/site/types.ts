@@ -1,3 +1,4 @@
+import { DepositData } from "@/types/google";
 import type { EBattlePlayerMode } from "../battles/constants";
 
 enum GameType {
@@ -74,6 +75,7 @@ interface IServerInfo {
   region: string;
   houseEdge: Record<GameType, number>;
   cloudflare_siteKey: string;
+  depositNotifications: DepositData[];
 }
 
 export type { CaseTimingsInterface, IServerInfo };
