@@ -124,7 +124,6 @@ export const PAGE_FAQ_QUERY = defineQuery(`
   }
 `);
 
-
 // Query for getting all pages (useful for sitemap generation)
 export const ALL_PAGES_QUERY = defineQuery(`
   *[_type == "page" && includeInSitemap == true]{

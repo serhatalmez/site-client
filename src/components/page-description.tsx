@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { i18n } from "@lingui/core";
-import { PageSettings } from "@/lib/sanity/sanity";
+
+import type { PageSettings } from "@/lib/sanity/sanity";
 
 interface Props {
   data: PageSettings["pageDescription"];
@@ -14,20 +16,16 @@ const PageDescription = ({ data }: Props) => {
 
     switch (block.style) {
       case "h1":
-        return <h1 className="text-xl font-bold mb-2">{text}</h1>;
+        return <h1 className="mb-2 text-xl font-bold">{text}</h1>;
       case "h2":
-        return <h2 className="text-lg font-semibold mb-2">{text}</h2>;
+        return <h2 className="mb-2 text-lg font-semibold">{text}</h2>;
       case "h3":
-        return <h3 className="text-base font-semibold mb-2">{text}</h3>;
+        return <h3 className="mb-2 text-base font-semibold">{text}</h3>;
       default:
         if (block.listItem) {
-          return (
-            <li className="ml-6 list-disc text-light-2 mb-1">
-              {text}
-            </li>
-          );
+          return <li className="mb-1 ml-6 list-disc text-light-2">{text}</li>;
         }
-        return <p className="text-light-2 mb-2">{text}</p>;
+        return <p className="mb-2 text-light-2">{text}</p>;
     }
   };
 
@@ -44,7 +42,7 @@ const PageDescription = ({ data }: Props) => {
           </h1>
 
           {/* Content List */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {data.descriptionContentList.map((group) => (
               <div key={group._key} className="space-y-3">
                 {group.contentItem?.map((block: any) => (
@@ -57,10 +55,10 @@ const PageDescription = ({ data }: Props) => {
       </div>
 
       {/* SHOW MORE / LESS */}
-      <div className="absolute bottom-0 left-0 w-full z-10 pb-3 peer-checked:relative peer-checked:pb-6">
+      <div className="absolute bottom-0 left-0 z-10 w-full pb-3 peer-checked:relative peer-checked:pb-6">
         {/* Gradient Fade */}
         <div
-          className="absolute bottom-0 left-0 h-60 w-full pointer-events-none transition-opacity duration-300 ease-in-out peer-checked:opacity-0"
+          className="pointer-events-none absolute bottom-0 left-0 h-60 w-full transition-opacity duration-300 ease-in-out peer-checked:opacity-0"
           style={{
             background: "linear-gradient(transparent, rgb(15, 15, 15))",
           }}
@@ -70,7 +68,7 @@ const PageDescription = ({ data }: Props) => {
         <div className="relative z-10 flex justify-center px-6">
           <label
             htmlFor="expand-toggle"
-            className="cursor-pointer inline-flex h-10 items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             {/* Show More */}
             <span className="peer-checked:hidden">

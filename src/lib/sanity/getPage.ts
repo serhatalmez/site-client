@@ -1,22 +1,20 @@
 import { client } from "@/lib/sanity/client";
+
 import { PAGE_DESCRIPTION_QUERY, PAGE_FAQ_QUERY, PAGE_QUERY } from "./queries";
-import { PageDescriptionData } from "./sanity";
+import type { PageSettings } from "./sanity";
 
 export async function getPageBySlug(slug: string) {
- 
-  console.log("SLUG RECEIVED:", slug);
-
   const page = await client.fetch(PAGE_QUERY, { slug });
-
-  console.log("FETCHED PAGE:", page);
 
   return page;
 }
 
-
-export async function getPageDescriptionBySlug(slug: string): Promise<PageDescriptionData> {
-
-  const page = await client.fetch<PageDescriptionData>(PAGE_DESCRIPTION_QUERY, { slug });
+export async function getPageDescriptionBySlug(
+  slug: string,
+): Promise<PageSettings> {
+  const page = await client.fetch<PageSettings>(PAGE_DESCRIPTION_QUERY, {
+    slug,
+  });
 
   return page;
 }

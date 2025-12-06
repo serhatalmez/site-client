@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import { AccordionItem } from "@/components/accordion";
 import { getFaqBySlug } from "@/lib/sanity/getPage";
@@ -29,6 +29,9 @@ export default function FAQSection() {
     async function loadFaq() {
       setLoading(true);
       const data = await getFaqBySlug(slug);
+
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       setFaq(data);
       setLoading(false);
     }
