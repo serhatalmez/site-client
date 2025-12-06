@@ -29,18 +29,29 @@ const UpgraderRollChanger = ({
   const inputRef = createRef<HTMLDivElement>();
   useEffect(() => {
     const rounded = Math.round(odds * 10000) / 100;
-    setTempOdds(rounded);
+    const wholeNumber = Math.round(rounded);
+    const diff = Math.abs(rounded - wholeNumber);
+    // Round to nearest integer if within 0.04
+    setTempOdds(diff <= 0.04 ? wholeNumber : rounded);
   }, [odds]);
 
   const correctTempOdds = (value: number) => {
     const newAmount = calculateWager(skinValue || 0, value / 100);
     if (newAmount > maxBet) {
-      toast.error("Invalid win percentage for this item, maximum play amount of " + maxBet + " coins exceeded.");
+      toast.error(
+        "Invalid win percentage for this item, maximum play amount of " +
+          maxBet +
+          " coins exceeded.",
+      );
       return true;
     }
 
     if (newAmount < minBet) {
-      toast.error("Invalid win percentage for this item, minimum play amount of " + minBet + " coins not reached.");
+      toast.error(
+        "Invalid win percentage for this item, minimum play amount of " +
+          minBet +
+          " coins not reached.",
+      );
       return true;
     }
 
@@ -87,7 +98,7 @@ const UpgraderRollChanger = ({
                 contentEditable={!disabled}
                 suppressContentEditableWarning={true}
                 style={{ textAlign: "left" }}
-                className="z-20 -ml-3 min-h-8 w-full min-w-[10px] rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-3 outline-none"
+                className="z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-3 outline-none"
                 onBlur={(e) => {
                   const value = e.currentTarget.textContent || "";
                   const numValue = parseFloat(value);
@@ -129,7 +140,15 @@ const UpgraderRollChanger = ({
                   }
                 }}
               >
-                {tempOdds}
+                {(() => {
+                  const wholeNumber = Math.round(tempOdds);
+                  const diff = Math.abs(tempOdds - wholeNumber);
+                  return diff <= 0.04
+                    ? wholeNumber
+                    : typeof tempOdds === "number"
+                      ? tempOdds.toFixed(2)
+                      : tempOdds;
+                })()}
               </div>
               <div className="absolute right-0 top-0 z-10 flex h-full items-center justify-end px-2">
                 <span className="text-sm font-semibold text-light-3">%</span>

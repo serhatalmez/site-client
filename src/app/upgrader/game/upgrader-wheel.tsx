@@ -135,7 +135,7 @@ const UpgraderWheel = ({
         wheel.style.transform = `rotate(${currentRotation}deg)`;
         if (gameInfo.rolled === null) return;
 
-        const rolled = gameInfo.rolled;
+        const rolled = gameInfo.rolled / 100000;
         let effectiveRolled = rolled;
         // AI GEN - PROLLY BETTER THAN MY OLD CODE
         if (rollType === "OVER") {
@@ -295,9 +295,16 @@ const UpgraderWheel = ({
                       <AnimatedNumber
                         value={oddsShown}
                         className="text-4xl font-bold text-light-1 2xl:text-5xl"
-                        formatter={(value) =>
-                          isNaN(value) ? "0.00%" : value.toFixed(2) + "%"
-                        }
+                        formatter={(value) => {
+                          if (isNaN(value)) return "0.00%";
+                          const rounded = Math.round(value);
+                          const diff = Math.abs(value - rounded);
+                          // Round to nearest integer if within 0.04
+                          if (diff <= 0.04) {
+                            return rounded + "%";
+                          }
+                          return value.toFixed(2) + "%";
+                        }}
                         duration={500}
                       />
                     </p>
