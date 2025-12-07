@@ -29,8 +29,7 @@ export default function FAQSection() {
     async function loadFaq() {
       setLoading(true);
       const data = await getFaqBySlug(slug);
-
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      
       // @ts-ignore
       setFaq(data);
       setLoading(false);

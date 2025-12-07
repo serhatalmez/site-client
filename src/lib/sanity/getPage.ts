@@ -5,7 +5,6 @@ import type { PageSettings } from "./sanity";
 
 export async function getPageBySlug(slug: string) {
   const page = await client.fetch(PAGE_QUERY, { slug });
-
   return page;
 }
 

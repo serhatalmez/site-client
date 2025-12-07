@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     // If no page found, use default metadata
     if (!page) {
-      console.warn(`⚠️ No page data found for slug: ${slug}, using defaults`);
+      // console.warn(`⚠️ No page data found for slug: ${slug}, using defaults`);
       return {
         metadataBase: new URL("https://csgold.gg"),
         title: defaultMetadata.title,
@@ -134,11 +134,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       };
     }
 
-    console.log("✅ Page data found:", {
-      title: page.title,
-      hasSeo: !!page.seo,
-      hasOgImage: !!page.ogImage,
-    });
+    // console.log("✅ Page data found:", {
+    //   title: page.title,
+    //   hasSeo: !!page.seo,
+    //   hasOgImage: !!page.ogImage,
+    // });
 
     // Extract metadata from Sanity with fallbacks
     const metaTitle =
@@ -224,16 +224,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     };
 
-    console.log("📄 Generated metadata:", {
-      title: metaTitle,
-      description: metaDescription.substring(0, 50) + "...",
-      shouldIndex,
-      ogImage: ogImageUrl,
-    });
+    // console.log("📄 Generated metadata:", {
+    //   title: metaTitle,
+    //   description: metaDescription.substring(0, 50) + "...",
+    //   shouldIndex,
+    //   ogImage: ogImageUrl,
+    // });
 
     return metadata;
   } catch (error) {
-    console.error("❌ Error generating metadata:", error);
+    // console.error("❌ Error generating metadata:", error);
 
     // Return default metadata on error
     return {
