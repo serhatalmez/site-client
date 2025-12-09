@@ -137,6 +137,10 @@ const UpgraderRollChanger = ({
                       setOdds(0.8);
                       return;
                     }
+                  } else {
+                    inputRef.current!.textContent = "";
+                    setTempOdds(0);
+                    setOdds(0);
                   }
                 }}
               >

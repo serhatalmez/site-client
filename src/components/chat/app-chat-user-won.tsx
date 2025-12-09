@@ -73,31 +73,20 @@ const chatGameMessages = {
       "%GAME%",
     ],
   },
-};
-
-const GameNameToType = ({ gameName }: { gameName: string }) => {
-  const gameMode = chatGameMessages[gameName as keyof typeof chatGameMessages];
-  if (!gameMode) return gameName;
-
-  const parsed = gameMode.message.map((part) =>
-    part === "%GAME%" ? gameMode.displayName : part,
-  );
-
-  return (
-    <>
-      {parsed.map((part, i) =>
-        part === gameMode.displayName ? (
-          <div key={i} className="break-words text-white">
-            {part}!
-          </div>
-        ) : (
-          <span key={i} className="break-words text-white/50">
-            {part}
-          </span>
-        ),
-      )}
-    </>
-  );
+  UPGRADER: {
+    displayName: <Trans id="chat.game.upgrader">Upgrader</Trans>,
+    icon: CasesIcon,
+    routes: ["/upgrader"],
+    message: [
+      <Trans key="during" id="chat.game.upgrader.during">
+        during
+      </Trans>,
+      <Trans key="spinning" id="chat.game.upgrader.spinning">
+        spinning
+      </Trans>,
+      "%GAME%",
+    ],
+  },
 };
 
 interface IChatUserWon {
@@ -175,3 +164,5 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
 };
 
 export { ChatUserWon };
+
+export default ChatUserWon;

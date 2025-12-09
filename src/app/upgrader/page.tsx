@@ -189,7 +189,7 @@ export default function Upgrader() {
       // Adjusting play amount if it exceeds new max bet after skin changed
       if (odds > 0.8) {
         const adjustedAmount = calculateWager(selectedSkin.price, 80);
-        setPlayAmount(adjustedAmount);
+        setPlayAmount(Math.min(adjustedAmount, minMaxBet.max));
       }
     }
   }, [selectedSkin, odds]);
