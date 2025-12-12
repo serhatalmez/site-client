@@ -12,9 +12,14 @@ import Footer from "./footer";
 import { Header } from "./header/header";
 
 import { IUser } from "@/features/user/types";
-import FAQSection from "./faq-section";
 
-const PageWrapper = ({ children, user }: { children: ReactNode; user: IUser | null }) => {
+const PageWrapper = ({
+  children,
+  user,
+}: {
+  children: ReactNode;
+  user: IUser | null;
+}) => {
   const pathname = usePathname();
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -60,8 +65,6 @@ const PageWrapper = ({ children, user }: { children: ReactNode; user: IUser | nu
           </m.div>
         </LazyMotion>
       </div>
-      {/* faq section with sanity's data */}
-      <FAQSection />
       <Footer user={user} />
     </div>
   );

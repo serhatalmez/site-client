@@ -28,19 +28,7 @@ const CaseHeader = ({ caseData }: CaseHeaderProps) => {
         </Link>
       </div>
       {/* center case */}
-      <div className="absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1 pr-6">
-        <Image
-          src={caseData.imageUrl}
-          alt={caseData.name}
-          width={110}
-          height={100}
-          className="object-cover pb-4"
-          draggable={false}
-          unoptimized
-          loading="eager"
-        />
-        <h1 className="font-semibold text-light-1">{caseData.name}</h1>
-      </div>
+
       <div className="flex gap-2">
         <VolumeSlider className="relative w-max" buttonSize="sm-icon" left />
         <Button

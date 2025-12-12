@@ -157,7 +157,6 @@ const BetContainer = ({
                     ),
                 )}
                 disabled={round.state !== RouletteStatesEnum.PREPARATION}
-                requiresAuth
               >
                 <div className="flex size-full flex-col items-center justify-center lg:flex-row lg:justify-between">
                   <div className="flex w-auto flex-col items-center gap-4 text-base md:flex-row lg:mt-0 ">

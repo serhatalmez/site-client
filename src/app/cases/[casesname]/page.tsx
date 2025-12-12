@@ -29,6 +29,8 @@ import { PRICE_COLORS } from "@/utils/price-to-color";
 
 import CaseContain from "./case-contain";
 import CaseHeader from "./case-header";
+import GameHeader from "@/components/game-header";
+import Image from "next/image";
 
 const CasePage = () => {
   const [caseAmount, setCaseAmount] = useState(1);
@@ -169,8 +171,23 @@ const CasePage = () => {
 
   if (!caseData || !serverInfo) return null;
   return (
-    <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
-      <CaseHeader caseData={caseData} />
+    <div className="flex w-full flex-col items-center gap-4 text-white">
+      <GameHeader game={GameType.CASES} hideTitle>
+        <div className="absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center pr-3">
+          <Image
+            src={caseData.imageUrl}
+            alt={caseData.name}
+            width={100}
+            height={90}
+            className="object-cover pb-3"
+            draggable={false}
+            unoptimized
+            loading="eager"
+          />
+          <h1 className="font-semibold text-light-1">{caseData.name}</h1>
+        </div>
+      </GameHeader>
+
       <div className="flex size-full flex-col items-stretch gap-4">
         <CaseSpinner isSpinning>
           <div
@@ -243,7 +260,6 @@ const CasePage = () => {
               });
             }}
             disabled={isSpinning || !caseData.id}
-            requiresAuth
             loading={isPending}
           >
             <div className="flex items-center gap-3">
@@ -262,7 +278,6 @@ const CasePage = () => {
             className="max-md:w-full"
             onClick={handleOpenDemoCase}
             disabled={isSpinning}
-            requiresAuth
           >
             <Demo className="size-4" />
             <Trans id="case.buttons.demo">Demo Spin</Trans>

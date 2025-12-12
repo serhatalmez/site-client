@@ -16,6 +16,7 @@ import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+import { getVolatilityLevel } from "@/app/cases/utils/volatility";
 
 interface CreationCaseProps {
   content: CaseWithSkinsInterface;
@@ -33,6 +34,8 @@ const CreationCase = ({
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
 
   const volatility = content.volatility ?? 0;
+
+  const volatilityLevel = getVolatilityLevel(volatility);
 
   const amount = useMemo(() => {
     return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
@@ -120,55 +123,55 @@ const CreationCase = ({
             <div className="relative flex h-1 w-full gap-1">
               <div
                 className={cn("w-full rounded-l-lg bg-light-5", {
-                  "bg-green-1": volatility < 25,
+                  "bg-green-1": volatilityLevel === "L",
                 })}
               />
               <div
                 className={cn("w-full bg-light-5", {
-                  "bg-yellow-1": volatility >= 25 && volatility < 50,
+                  "bg-yellow-1": volatilityLevel === "M",
                 })}
               />
               <div
                 className={cn("w-full bg-light-5", {
-                  "bg-yellow-3": volatility >= 50 && volatility < 75,
+                  "bg-yellow-3": volatilityLevel === "H",
                 })}
               />
               <div
                 className={cn("w-full bg-light-5 rounded-r-lg", {
-                  "bg-red-1": volatility >= 75,
+                  "bg-red-1": volatilityLevel === "E",
                 })}
               />
 
               <div
                 className="absolute -bottom-0.5 h-2 w-0.5 bg-white"
-                style={{ left: `${volatility}%` }}
+                style={{ left: `${volatility * 100}%` }}
               />
             </div>
             <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
               <span
                 className={cn({
-                  "!text-light-1": volatility < 25,
+                  "!text-light-1": volatilityLevel === "L",
                 })}
               >
                 L
               </span>
               <span
                 className={cn({
-                  "!text-light-1": volatility >= 25 && volatility < 50,
+                  "!text-light-1": volatilityLevel === "M",
                 })}
               >
                 M
               </span>
               <span
                 className={cn({
-                  "!text-light-1": volatility >= 50 && volatility < 75,
+                  "!text-light-1": volatilityLevel === "H",
                 })}
               >
                 H
               </span>
               <span
                 className={cn({
-                  "!text-light-1": volatility >= 75,
+                  "!text-light-1": volatilityLevel === "E",
                 })}
               >
                 E

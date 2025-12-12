@@ -194,7 +194,7 @@ const RankCard = ({ rank }: RankCardProps) => {
 // Main Component
 const RewardsLoggedOut = () => {
   return (
-    <div className=" main-padding size-full min-h-screen w-full items-center justify-center">
+    <div className="size-full min-h-screen w-full items-center justify-center">
       <div className=" my-2 flex size-full w-full flex-col gap-12 text-white">
         <div className="flex flex-col gap-12 text-white">
           <LoggedOutBanner />

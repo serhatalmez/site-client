@@ -63,7 +63,7 @@ msgstr "Probabilidades"
 msgid "Cases"
 msgstr "Caixas"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/page.tsx
 msgid "Weekly"
 msgstr "Semanal"
 
@@ -116,7 +116,7 @@ msgstr "Ativado em"
 msgid "Price Descending"
 msgstr "Preço decrescente"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/page.tsx
 msgid "Raffle"
 msgstr "Sorteio"
 
@@ -1565,13 +1565,13 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 
 #. js-lingui-explicit-id
 #: src/components/page-description.tsx
-msgid "info_more.show_less"
-msgstr "Mostrar menos"
+#~ msgid "info_more.show_less"
+#~ msgstr "Mostrar menos"
 
 #. js-lingui-explicit-id
 #: src/components/page-description.tsx
-msgid "info_more.show_more"
-msgstr "Mostrar mais"
+#~ msgid "info_more.show_more"
+#~ msgstr "Mostrar mais"
 
 #: src/features/battles/constants.ts
 #: src/features/battles/constants.ts

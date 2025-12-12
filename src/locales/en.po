@@ -63,7 +63,7 @@ msgstr "Odds"
 msgid "Cases"
 msgstr "Cases"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/page.tsx
 msgid "Weekly"
 msgstr "Weekly"
 
@@ -116,7 +116,7 @@ msgstr "Activated At"
 msgid "Price Descending"
 msgstr "Price Descending"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/page.tsx
 msgid "Raffle"
 msgstr "Raffle"
 
@@ -1570,13 +1570,13 @@ msgstr "The following information is regarding the current game as of opening of
 
 #. js-lingui-explicit-id
 #: src/components/page-description.tsx
-msgid "info_more.show_less"
-msgstr "Show Less"
+#~ msgid "info_more.show_less"
+#~ msgstr "Show Less"
 
 #. js-lingui-explicit-id
 #: src/components/page-description.tsx
-msgid "info_more.show_more"
-msgstr "Show More"
+#~ msgid "info_more.show_more"
+#~ msgstr "Show More"
 
 #: src/features/battles/constants.ts
 #: src/features/battles/constants.ts

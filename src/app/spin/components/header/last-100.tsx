@@ -84,7 +84,7 @@ const Last100 = ({ counts, isLoading = false }: Last100Props) => {
 
   return (
     <div className="z-50 flex items-center gap-4 rounded-md">
-      <div className="text-sm font-semibold text-light-2">
+      <div className="text-sm font-semibold text-light-3">
         {" "}
         <Trans id="spin.history.last100">Last 100</Trans>
       </div>

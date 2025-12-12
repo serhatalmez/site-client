@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,7 @@ interface TabsProps {
   tabs: TabItem[];
   defaultIndex?: number;
   currentIndex?: number;
-  isInsideModal?: boolean;
+  isInsideModal?: boolean; // Artık kullanılmıyor ama API için bıraktım
   animatedBackgroundClassName?: string;
   containerClassName?: string;
   tabNameClassName?: string;
@@ -26,10 +26,10 @@ interface TabsProps {
   showContent?: boolean;
   renderContent?: (index: number) => React.ReactNode;
   disabled?: boolean;
-  mode?: "horizontal" | "vertical" | "forced-vertical"; // "horizontal" (default), "vertical" (desktop only), "forced-vertical" (always vertical)
+  mode?: "horizontal" | "vertical" | "forced-vertical";
 }
 
-// Mode-based variants outside the component for performance and clarity
+// Mode-based variants
 const containerVariants = {
   horizontal: "flex flex-col items-start gap-4",
   vertical: "flex flex-col items-start gap-4 md:flex-row",
@@ -60,7 +60,7 @@ const Tabs = ({
   renderContent,
   tabNameClassName,
   animatedBackgroundClassName,
-  isInsideModal = false,
+  isInsideModal = false, // kullanılmıyor
   showContent = true,
   disabled = false,
   mode = "horizontal",
@@ -69,58 +69,11 @@ const Tabs = ({
   const [selectedIndex, setSelectedIndex] = useState(
     currentIndex ?? defaultIndex,
   );
-  // Refs for container and tab elements
-  const containerRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLDivElement | null)[]>([]);
-  // State for tab positions (for animated background)
-  const [tabRects, setTabRects] = useState<
-    { left: number; top: number; width: number; height: number }[]
-  >([]);
 
   // Controlled mode: keep selectedIndex in sync with currentIndex
   useEffect(() => {
     if (currentIndex !== undefined) setSelectedIndex(currentIndex);
   }, [currentIndex]);
-
-  // Helper to recalculate tab positions for animated background
-  const recalculateTabRects = () => {
-    if (!containerRef.current) return;
-    setTabRects(
-      tabRefs.current.map((btn) => {
-        if (!btn || !containerRef.current)
-          return { left: 0, top: 0, width: 0, height: 0 };
-
-        // Use offsetLeft/offsetTop instead of getBoundingClientRect for better transform handling
-        const left = btn.offsetLeft;
-        const top = btn.offsetTop;
-        const width = btn.offsetWidth;
-        const height = btn.offsetHeight;
-
-        return { left, top, width, height };
-      }),
-    );
-  };
-
-  // Calculate tab positions for animated background on mount, tab change, and window resize
-  useEffect(() => {
-    if (isInsideModal) {
-      const timeouts = [50, 150, 300, 500];
-      timeouts.forEach((delay) => {
-        setTimeout(() => {
-          requestAnimationFrame(recalculateTabRects);
-        }, delay);
-      });
-    } else {
-      recalculateTabRects();
-    }
-
-    window.addEventListener("resize", recalculateTabRects);
-
-    return () => {
-      window.removeEventListener("resize", recalculateTabRects);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tabs.length, selectedIndex]);
 
   // Tab change handler
   const handleTabChange = (index: number) => {
@@ -129,80 +82,74 @@ const Tabs = ({
     else setSelectedIndex(index);
   };
 
-  // Orientation logic
   const isForcedVertical = mode === "forced-vertical";
   const isVertical = mode === "vertical" || isForcedVertical;
 
   return (
     <div className={cn(containerVariants[mode], containerClassName)}>
       <div
-        ref={containerRef}
         className={cn(
           "relative flex overflow-hidden rounded-xl bg-dark-2 p-1.5",
           tabListVariants[mode],
           tabsClassName,
         )}
-        style={{ position: "relative" }}
       >
-        {/* Animated background */}
+        {tabs.map((tab, index) => {
+          const isSelected = selectedIndex === index;
 
-        <div
-          className={cn(
-            "absolute z-0 rounded-md bg-dark-1 transition-all duration-150 origin-top-right",
-            animatedBackgroundClassName,
-          )}
-          style={{
-            transitionTimingFunction: "cubic-bezier(0.77, 0, 0.175, 1)",
-            left: tabRects[selectedIndex]?.left ?? 0,
-            top: tabRects[selectedIndex]?.top ?? 0,
-            width: tabRects[selectedIndex]?.width ?? 0,
-            height: tabRects[selectedIndex]?.height ?? 0,
-          }}
-        />
-
-        {tabs.map((tab, index) => (
-          <div
-            key={"tab.name" + index}
-            ref={(el) => {
-              tabRefs.current[index] = el;
-            }}
-            className={cn(
-              "flex-grow z-10 text-light-4 *:transition-all *:ease-in-out *:duration-200 relative cursor-pointer group select-none py-2 px-3 text-sm font-semibold rounded-md transition-colors duration-150 flex items-center justify-center gap-2",
-              tabButtonVariants[mode],
-              buttonClassName,
-              disabled && "opacity-50 pointer-events-none",
-            )}
-            tabIndex={disabled ? -1 : 0}
-            role="tab"
-            aria-selected={selectedIndex === index}
-            aria-disabled={disabled}
-            aria-controls={tab.id ? `tabpanel-${tab.id}` : `tabpanel-${index}`}
-            id={tab.id ? `tab-${tab.id}` : `tab-${index}`}
-            onClick={() => !disabled && handleTabChange(index)}
-            onKeyDown={(e) => {
-              if (!disabled && (e.key === "Enter" || e.key === " ")) {
-                handleTabChange(index);
+          return (
+            <button
+              key={"tab.name" + index}
+              className={cn(
+                "flex-grow relative cursor-pointer select-none py-2 px-3 text-sm font-semibold rounded-md flex items-center justify-center gap-2 outline-none",
+                "transition-colors duration-150",
+                "text-light-4",
+                "group",
+                tabButtonVariants[mode],
+                buttonClassName,
+                disabled && "opacity-50 pointer-events-none",
+                isSelected &&
+                  cn("bg-dark-1 text-white", animatedBackgroundClassName),
+                !isSelected && "hover:bg-dark-1/50 hover:text-white",
+              )}
+              tabIndex={disabled ? -1 : 0}
+              role="tab"
+              aria-selected={isSelected}
+              aria-disabled={disabled}
+              aria-controls={
+                tab.id ? `tabpanel-${tab.id}` : `tabpanel-${index}`
               }
-            }}
-          >
-            {tab.icon && (
-              <tab.icon
+              id={tab.id ? `tab-${tab.id}` : `tab-${index}`}
+              onClick={() => !disabled && handleTabChange(index)}
+              onKeyDown={(e) => {
+                if (!disabled && (e.key === "Enter" || e.key === " ")) {
+                  handleTabChange(index);
+                }
+              }}
+              type="button"
+            >
+              {tab.icon && (
+                <tab.icon
+                  className={cn(
+                    "!size-4 group-hover:!text-yellow-2",
+                    isSelected && "text-yellow-2",
+                    tabNameClassName,
+                  )}
+                />
+              )}
+              <span
                 className={cn(
-                  "!size-4 group-hover:!text-yellow-2 group-aria-[selected=true]:text-yellow-2",
+                  "transition-colors duration-150",
+                  "group-hover:text-white",
+                  isSelected && "text-white",
                   tabNameClassName,
                 )}
-              />
-            )}
-            <span
-              className={cn(
-                "group-hover:text-white group-aria-[selected=true]:text-white",
-                tabNameClassName,
-              )}
-            >
-              {tab.name}
-            </span>
-          </div>
-        ))}
+              >
+                {tab.name}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {showContent && (

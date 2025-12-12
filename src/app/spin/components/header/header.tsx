@@ -32,7 +32,7 @@ const HistorySection = memo(
     return (
       <>
         <div className="flex w-full items-center justify-center gap-4">
-          <div className="text-sm font-semibold text-light-2">
+          <div className="text-sm font-semibold text-light-3">
             <Trans id="spin.history.previousRolls">Previous Rolls</Trans>
           </div>
           <div className="flex items-center justify-center gap-1">

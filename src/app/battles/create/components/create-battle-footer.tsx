@@ -206,7 +206,6 @@ export function CreateBattleFooter() {
             className="h-10 w-32 gap-0.5 md:inline-flex"
             size="sm"
             onClick={onCreateBattle}
-            requiresAuth
             loading={loading}
           >
             <Trans id="battle.footer.create">Create Battle</Trans>

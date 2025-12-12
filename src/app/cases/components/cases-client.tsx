@@ -104,7 +104,7 @@ const CasesClient = () => {
   }, [filteredAndSortedCases]);
 
   return (
-    <div className="main-padding relative w-full">
+    <div className="relative w-full">
       <CasesHeader filter={filter} setFilter={setFilter} />
 
       <div className="mt-6 w-full">

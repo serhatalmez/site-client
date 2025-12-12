@@ -8,16 +8,6 @@ export async function getPageBySlug(slug: string) {
   return page;
 }
 
-export async function getPageDescriptionBySlug(
-  slug: string,
-): Promise<PageSettings> {
-  const page = await client.fetch<PageSettings>(PAGE_DESCRIPTION_QUERY, {
-    slug,
-  });
-
-  return page;
-}
-
 export async function getFaqBySlug(slug: string) {
   const faqData = await client.fetch(PAGE_FAQ_QUERY, { slug });
   return faqData?.faq || null;

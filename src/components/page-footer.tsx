@@ -1,19 +1,23 @@
-import { headers } from "next/headers";
-
-import { getPageDescriptionBySlug } from "@/lib/sanity/getPage";
+import { getPageBySlug } from "@/lib/sanity/getPage";
 
 import PageDescription from "./page-description";
+import { PageSettings } from "@/lib/sanity/sanity";
 
-export const PageFooter = async () => {
-  const h = headers();
-  const pathname = (await h).get("x-invoke-path") || "";
+import PageFAQ from "./page-faq";
 
-  const slug = pathname.replace("/", "") || "home";
+export default async function PageFooter({ page }: { page: string }) {
+  const data = await getPageBySlug(page);
 
-  const data = await getPageDescriptionBySlug(slug);
-  console.log(data);
-  if (!data) return null;
-  return <PageDescription data={data.pageDescription} />;
-};
+  return (
+    <>
+      {data?.pageDescription && (
+        <PageDescription
+          data={data.pageDescription as PageSettings["pageDescription"]}
+        />
+      )}
+      {data?.faq && <PageFAQ data={data?.faq as PageSettings["faq"]} />}
+    </>
+  );
+}
 
-// export const dynamic = "force-dynamic";
+export const dynamic = "force-dynamic";

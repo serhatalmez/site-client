@@ -75,7 +75,6 @@ const UpgraderInput = ({
             Boolean(odds && (odds < 0.01 || odds > 80))
           }
           onClick={handlePlay}
-          sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
         >
           <div className="flex items-center gap-2">
             <UpgradeIcon className="size-4" />

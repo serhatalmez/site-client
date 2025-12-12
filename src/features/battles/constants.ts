@@ -62,33 +62,33 @@ export const RISK_OPTIONS = {
     label: msg`Any Risk`,
     selectClassName: "",
     min: 0,
-    max: 100,
+    max: 1,
   },
   LOW: {
     label: msg`Low Risk`,
     selectClassName: "focus:bg-green-4 !text-green-1",
 
     min: 0,
-    max: 25,
+    max: 0.25,
   },
   MEDIUM: {
     label: msg`Medium Risk`,
     //yelow
     selectClassName: "focus:bg-yellow-4  !text-yellow-1",
-    min: 26,
-    max: 66,
+    min: 0.26,
+    max: 0.5,
   },
   HIGH: {
     label: msg`High Risk`,
     selectClassName: "focus:bg-orange-700 !text-orange-300",
-    min: 67,
-    max: 84,
+    min: 0.51,
+    max: 0.75,
   },
   EXTREME: {
     label: msg`Extreme Risk`,
     selectClassName: "focus:bg-red-4 !text-red-2",
-    min: 85,
-    max: 100,
+    min: 0.76,
+    max: 1,
   },
 };
 

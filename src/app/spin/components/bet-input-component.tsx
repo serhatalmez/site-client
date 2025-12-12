@@ -10,7 +10,7 @@ export const BetComponent = ({ round }: { round: RouletteRound }) => {
   const [localBetAmount, setLocalBetAmount] = useState<number>(0);
 
   return (
-    <div className="w-full">
+    <div className="w-full z-10">
       <BetInput
         localBetAmount={localBetAmount}
         setLocalBetAmount={setLocalBetAmount}
