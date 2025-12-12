@@ -129,16 +129,37 @@ const UpgraderRollChanger = ({
                 }}
                 onInput={(e) => {
                   const value = e.currentTarget.textContent || "";
-                  const numValue = parseFloat(value);
+                  // Remove any non-numeric characters except decimal point
+                  const cleanedValue = value.replace(/[^\d.]/g, "");
+
+                  if (cleanedValue !== value) {
+                    e.currentTarget.textContent = cleanedValue;
+                    // Move cursor to end
+                    const range = document.createRange();
+                    const sel = window.getSelection();
+                    if (e.currentTarget.childNodes.length > 0) {
+                      range.setStart(
+                        e.currentTarget.childNodes[0],
+                        cleanedValue.length,
+                      );
+                    } else {
+                      range.setStart(e.currentTarget, 0);
+                    }
+                    range.collapse(true);
+                    sel?.removeAllRanges();
+                    sel?.addRange(range);
+                  }
+
+                  const numValue = parseFloat(cleanedValue);
                   if (!isNaN(numValue)) {
                     if (numValue > 80) {
-                      inputRef.current!.textContent = "80";
+                      e.currentTarget.textContent = "80";
                       setTempOdds(80);
                       setOdds(0.8);
                       return;
                     }
                   } else {
-                    inputRef.current!.textContent = "";
+                    e.currentTarget.textContent = "";
                     setTempOdds(0);
                     setOdds(0);
                   }

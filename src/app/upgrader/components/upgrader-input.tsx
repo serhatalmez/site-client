@@ -72,7 +72,7 @@ const UpgraderInput = ({
             disabled ||
             skinValue === null ||
             amount <= 0 ||
-            Boolean(odds && (odds < 0.01 || odds > 80))
+            Boolean(!odds || odds < 0.01 || odds > 80)
           }
           onClick={handlePlay}
         >
