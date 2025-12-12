@@ -3,12 +3,11 @@ import { generateLayoutMetadata } from "@/lib/generate-layout";
 import { Suspense } from "react";
 
 export async function generateMetadata() {
-  const data = await generateLayoutMetadata("/battles/*");
-
+  const data = await generateLayoutMetadata("/affiliates");
   return data;
 }
 
-export default function BattlesLayout({
+export default function AffiliatesLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -17,7 +16,7 @@ export default function BattlesLayout({
     <div className="flex flex-col gap-4 main-padding w-full">
       {children}
       <Suspense>
-        <PageFooter page="/battles/*" />
+        <PageFooter page="/affiliates" />
       </Suspense>
     </div>
   );
