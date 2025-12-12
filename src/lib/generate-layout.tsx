@@ -24,7 +24,7 @@ const generateLayoutMetadata = async (page: string): Promise<Metadata> => {
       url: "https://csgold.gg/",
       images: [
         {
-          url: data?.ogImage || "https://csgold.gg/og-image.jpg",
+          url: data?.ogImage || "https://csgold.gg/og-image.png",
           width: 1200,
           height: 630,
           alt: "CSGOLD.gg - Play CS2 (CS:GO) Cases and Spin",
@@ -43,7 +43,7 @@ const generateLayoutMetadata = async (page: string): Promise<Metadata> => {
         data?.seo?.metaDescription ||
         "CSGOLD.gg is the ultimate destination for CS2 case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
       creator: "@csgoldbet",
-      images: [data?.ogImage || "https://csgold.gg/og-image.jpg"],
+      images: [data?.ogImage || "https://csgold.gg/og-image.png"],
     },
     alternates: {
       canonical: "https://csgold.gg",
