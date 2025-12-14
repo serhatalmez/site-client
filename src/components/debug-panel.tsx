@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useModalStore } from "@/features/modal/store";
+import { GameType } from "@/features/site/types";
 import { DEBUG_EVENTS, useDebug } from "@/hooks/useDebug";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
+import {
+  trackBet,
+  trackButtonClick,
+  trackDeposit,
+  trackSignup,
+} from "@/utils/google";
 
 import DebugContainer, { type DebugTab } from "./debug-container";
 import ModalDebugger from "./modal-debugger";
@@ -34,6 +42,70 @@ const generateColorFromService = (serviceName: string): string => {
   const lightness = 60 + (finalHash % 15); // 60-75% lightness
 
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+};
+
+const GoogleEventsTest = () => {
+  const testButtonClick = () => {
+    trackButtonClick({
+      button_type: ButtonTypes.PLAY_GAME,
+      button_context: ButtonContexts.HOMEPAGE_HERO,
+      isKYC: true,
+    });
+  };
+
+  const testBetEvent = () => {
+    const randomTxId = Math.floor(Math.random() * 100000);
+    trackBet(randomTxId, 0.05, GameType.ROULETTE, 100);
+  };
+
+  const testDepositEvent = () => {
+    const randomId = Math.random().toString(36).substring(7);
+    trackDeposit({
+      id: randomId,
+      userId: "test-user-123",
+      amount: 50,
+      methodId: "null",
+      timestamp: new Date().toISOString(),
+    });
+  };
+
+  const testSignupEvent = () => {
+    trackSignup("email");
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="space-y-2">
+        <button
+          onClick={testButtonClick}
+          className="w-full px-3 py-2 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+        >
+          Test Button Click Event
+        </button>
+
+        <button
+          onClick={testBetEvent}
+          className="w-full px-3 py-2 text-xs bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
+        >
+          Test Bet Event (Roulette)
+        </button>
+
+        <button
+          onClick={testDepositEvent}
+          className="w-full px-3 py-2 text-xs bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors"
+        >
+          Test Deposit Event
+        </button>
+
+        <button
+          onClick={testSignupEvent}
+          className="w-full px-3 py-2 text-xs bg-orange-600 text-white rounded hover:bg-orange-700 transition-colors"
+        >
+          Test Signup Event
+        </button>
+      </div>
+    </div>
+  );
 };
 
 const DebugPanel = () => {
@@ -111,6 +183,9 @@ const DebugPanel = () => {
   // Modal debugger content
   const modalDebugContent = useMemo(() => <ModalDebugger />, []);
 
+  // Google events test content
+  const googleEventsContent = useMemo(() => <GoogleEventsTest />, []);
+
   // Tab system
   const tabs: DebugTab[] = useMemo(
     () => [
@@ -128,8 +203,19 @@ const DebugPanel = () => {
         label: `Modals (${Object.values(modals).filter(Boolean).length})`,
         content: modalDebugContent,
       },
+      {
+        id: "google",
+        label: "Google Events",
+        content: googleEventsContent,
+      },
     ],
-    [logStream.length, logDisplay, modals, modalDebugContent],
+    [
+      logStream.length,
+      logDisplay,
+      modals,
+      modalDebugContent,
+      googleEventsContent,
+    ],
   );
 
   const handleTabChange = useCallback((tabId: string) => {
