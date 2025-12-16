@@ -1,13 +1,30 @@
 "use client";
+import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useMemo, useRef } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
+import { ADVENT_QUERY_KEYS } from "@/features/advent/constants";
+import { getAdventCase } from "@/features/advent/domain";
+import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import Locked from "@/icons/tier_locked.svg";
 import { getTimeRemaining } from "@/utils/get-time-remaining";
-const AdventCalendarHeader = () => {
+import { transformAdventCaseForModal } from "@/utils/rewards-data-transform";
+
+const AdventCalendarHeader = ({
+  hasRedeemedToday,
+  day,
+}: {
+  hasRedeemedToday: boolean;
+  day: number;
+}) => {
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+
   const endTime = new Date("2025-12-26T00:00:00Z").getTime();
   const nextDayTime = useMemo(() => {
     const date = new Date();
@@ -17,6 +34,8 @@ const AdventCalendarHeader = () => {
 
   const eventTimerRef = useRef<HTMLDivElement>(null);
   const nextDayTimerRef = useRef<HTMLSpanElement>(null);
+
+  const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
   useEffect(() => {
     const updateTimers = () => {
@@ -40,6 +59,12 @@ const AdventCalendarHeader = () => {
 
     return () => clearInterval(interval);
   }, [endTime, nextDayTime]);
+
+  const { data: adventCase, isLoading } = useQuery({
+    queryKey: [ADVENT_QUERY_KEYS.GET_CASE],
+    queryFn: getAdventCase,
+    enabled: !!me,
+  });
 
   return (
     <div className="z-10 -mt-3.5 flex w-full flex-col items-center gap-6 p-8 pt-0">
@@ -88,7 +113,17 @@ const AdventCalendarHeader = () => {
         Comeback each day throughout December and discover a new daily reward
         ready to claim.
       </div>
-      <Button size="sm" className="w-fit rounded px-4 py-2" disabled>
+      <Button
+        size="sm"
+        className="w-fit rounded px-4 py-2"
+        // disabled={hasRedeemedToday || isLoading || !adventCase?.data}
+        disabled={isLoading || !adventCase?.data}
+        onClick={() =>
+          inspectRewardCaseModal.openModal(
+            transformAdventCaseForModal(adventCase?.data || [], day),
+          )
+        }
+      >
         <Locked className="size-[14px]" />
         <span ref={nextDayTimerRef}>0h 0m 0s</span>
       </Button>

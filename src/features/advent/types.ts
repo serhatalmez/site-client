@@ -1,11 +1,19 @@
-type CalendarItemState = "LOCKED" | "UNLOCKED" | "CLAIMED";
+type AdventPrizeType = "COINS" | "RAFFLE_TICKETS" | "DEPOSIT_BONUS" | "MYSTERY";
 
-interface CalendarItem {
-  id: number;
-  state: CalendarItemState;
+interface AdventItemInterface {
+  odds: number;
+  imageUrl: string;
+  ticketStart: number;
+  ticketEnd: number;
+  prize: number;
+  type: AdventPrizeType;
+  name: string;
 }
 
-interface CalendarItemsProps {
-  items: CalendarItem[];
+interface AdventDayInterface {
+  prize: number;
+  prizeType: AdventPrizeType;
+  date: string;
 }
-export type { CalendarItem, CalendarItemsProps };
+
+export type { AdventDayInterface, AdventItemInterface, AdventPrizeType };

@@ -1,3 +1,4 @@
+import type { AdventItemInterface } from "@/features/advent/types";
 import type {
   Info,
   PrizePoolInfo,
@@ -53,7 +54,22 @@ const transformDepositCaseForModal = (
   inspecting,
 });
 
+const transformAdventCaseForModal = (
+  items: AdventItemInterface[],
+  day: number,
+) => ({
+  id: day,
+  name: `Day  ${day}`,
+  imageUrl: `https://cdn.csgold.bet/assets/v2/advent-2025/days/day_${day}.webp`,
+  price: 0.2,
+  items: items,
+  keys: 1,
+  isDepositCase: true, // TODO: change to a type: RANK,RAKE,ADVENT
+  inspecting: true,
+});
+
 export {
+  transformAdventCaseForModal,
   transformDepositCaseForModal,
   transformRakeCaseForModal,
   transformRankCaseForModal,
