@@ -370,7 +370,7 @@ msgstr "Junte-se à comunidade da CSGOLD ao se cadastrar em CSGOLD.gg. Acesse o 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.3"
-msgstr "Junte-se à comunidade CSGOLD cadastrando-se em CSGOLD.bet. Acesse o Painel de Afiliados da CSGOLD e crie seu código de indicação exclusivo para começar sua jornada."
+msgstr "Junte-se à comunidade CSGOLD cadastrando-se em CSGOLD.gg. Acesse o Painel de Afiliados da CSGOLD e crie seu código de indicação exclusivo para começar sua jornada."
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
@@ -1486,7 +1486,7 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.description.2"
-#~ msgstr "Cadastre-se em csgold.bet para criar seu código de indicação exclusivo e acompanhar seu progresso pelo painel de afiliados. Você ganhará comissões começando em 5% como Rookie, sem requisito de desbloqueio, aumentando para 10% como High Roller após atingir 2,000, 15% como Ace ao atingir 15,000, 20% como Pit Boss ao atingir 50,000, 25% como Jackpot ao atingir 250,000 e até 30% como Legend of Luck ao atingir 1 milhão. Cada nível requer no mínimo 10 indicações."
+#~ msgstr "Cadastre-se em csgold.gg para criar seu código de indicação exclusivo e acompanhar seu progresso pelo painel de afiliados. Você ganhará comissões começando em 5% como Rookie, sem requisito de desbloqueio, aumentando para 10% como High Roller após atingir 2,000, 15% como Ace ao atingir 15,000, 20% como Pit Boss ao atingir 50,000, 25% como Jackpot ao atingir 250,000 e até 30% como Legend of Luck ao atingir 1 milhão. Cada nível requer no mínimo 10 indicações."
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx

@@ -111,7 +111,7 @@ function SignedoutWelcome() {
               </div>
               <div className="text-sm font-light leading-relaxed text-white/50">
                 <Trans id="affiliates.logged_out.description.3">
-                  Join the CSGOLD community by signing up at CSGOLD.bet Access
+                  Join the CSGOLD community by signing up at CSGOLD.gg Access
                   the CSGOLD Affiliate Dashboard and create your unique referral
                   code to start your journey.
                 </Trans>
