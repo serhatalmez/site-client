@@ -97,7 +97,7 @@ const Leaderboard = () => {
   }, []);
   return (
     <div className="relative flex w-full flex-col">
-      <div className="relative -mt-20 flex w-full flex-col items-center justify-center gap-6 max-md:mt-0">
+      <div className="relative -mt-20 flex w-full pointer-events-none flex-col items-center justify-center gap-6 max-md:mt-0">
         <div className="absolute top-4 z-0 h-40 w-[400px]">
           <Image
             src="https://cdn.csgold.bet/assets/v2/lb/coin_tilted.webp"
@@ -143,3 +143,4 @@ const Leaderboard = () => {
 };
 
 export { Leaderboard };
+

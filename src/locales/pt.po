@@ -217,7 +217,7 @@ msgstr "O prazo para receber a recompensa pode variar dependendo da complexidade
 
 #: src/features/battles/constants.ts
 msgid "Extreme Risk"
-msgstr  "Risco extremo"
+msgstr "Risco extremo"
 
 #: src/app/faq/constants/questions.ts
 msgid ""
@@ -1595,13 +1595,13 @@ msgstr "& comece a farmar recompensas"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.christmas.label"
-msgstr "Cozy Christmas"
+#~ msgid "landing.christmas.label"
+#~ msgstr "Cozy Christmas"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.christmas.name"
-msgstr "Ao Vivo"
+#~ msgid "landing.christmas.name"
+#~ msgstr "Ao Vivo"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
@@ -1615,13 +1615,14 @@ msgstr "Bônus"
 
 #. js-lingui-explicit-id
 #: src/app/mines/game/header/mines-header.tsx
+#: src/app/landing/components/landing-page.tsx
 msgid "landing.mines"
 msgstr "Minas"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-#~ msgid "landing.mines.label"
-#~ msgstr "Novo"
+msgid "landing.mines.label"
+msgstr "Novo"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx
@@ -2533,6 +2534,11 @@ msgstr "Afiliados"
 #: src/features/app/constants/sidebar.ts
 #~ msgid "sidebar.more.golden_kings"
 #~ msgstr "Reis Dourados"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar.ts
+msgid "sidebar.more.leaderboard"
+msgstr "Ranking"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts

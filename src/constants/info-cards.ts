@@ -328,6 +328,12 @@ const getGameInfoCards = () => ({
         default: "Multiple tickets increase winning chances",
         key: "raffle-rule-4",
       },
+      {
+        id: "gameInfoCards.raffle.rules.5",
+        default:
+          "Patterns of wager abuse will get users excluded from the leaderboard",
+        key: "raffle-rule-5",
+      },
     ],
     keyInfo: [
       {
@@ -534,3 +540,4 @@ const getGameInfoCards = () => ({
 });
 
 export { getGameInfoCards };
+
