@@ -291,6 +291,15 @@ export function AppSidebar() {
               />
             </div> */}
 
+            <EventCardNew
+              prizePool={300000}
+              route="/leaderboard"
+              icon="https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp"
+              background="https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp"
+              enterButtonVariant="red"
+              size={open ? "default" : "icon"}
+            />
+
             <SidebarMenuSection
               title={defineMessage({
                 id: "sidebar.section.platform",
@@ -303,22 +312,14 @@ export function AppSidebar() {
               }
             />
 
-            <EventCardNew
+            {/* <EventCardNew
               prizePool={300000}
               route="/advent-calendar"
               iconScale={1.2}
               icon="https://cdn.csgold.bet/assets/v2/advent-2025/cozy_christmas.webp"
               background="https://cdn.csgold.bet/assets/v2/event/christmas_event_card.webp"
               enterButtonVariant="green"
-            />
-
-            <EventCardNew
-              prizePool={300000}
-              route="/advent-calendar"
-              icon="https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp"
-              background="https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp"
-              enterButtonVariant="red"
-            />
+            /> */}
           </div>
         </SidebarContent>
       </Sidebar>

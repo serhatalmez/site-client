@@ -3,7 +3,6 @@
 import { Trans } from "@lingui/react/macro";
 import Autoplay from "embla-carousel-autoplay";
 import { useRouter } from "next/navigation";
-import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -16,8 +15,8 @@ import {
 import { Imgproxy } from "@/components/imgproxy";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-import ChristmasTree from "@/icons/christmas_tree.svg";
 import GiftFilled from "@/icons/gift_filled.svg";
+import Sparkle from "@/icons/sparkle.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
@@ -54,21 +53,13 @@ const annoucementData = [
     link: "/leaderboard",
   },
   {
-    name: <Trans id="landing.christmas.name">Cozy Christmas</Trans>,
-    icon: <ChristmasTree />,
-    label: <Trans id="landing.christmas.label">Now Live</Trans>,
-    image: "cozy_christmas.webp",
+    name: <Trans id="landing.mines">Mines</Trans>,
+    icon: <Sparkle />,
+    image: "mines.webp",
+    label: <Trans id="landing.mines.label">Now live</Trans>,
     colors: "bg-green-1/20 text-green-1",
-    link: "/advent-calendar",
+    link: "/mines",
   },
-  // {
-  //   name: <Trans id="landing.mines">Mines</Trans>,
-  //   icon: <Sparkle />,
-  //   image: "mines.webp",
-  //   label: <Trans id="landing.mines.label">Now live</Trans>,
-  //   colors: "bg-green-1/20 text-green-1",
-  //   link: "/mines",
-  // },
 ];
 
 const gameLinks = [

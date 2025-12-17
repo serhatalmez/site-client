@@ -5,10 +5,10 @@ import * as m from "motion/react-m";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
-import CalendarDecorations from "@/app/advent-calendar/components/calendar-decorations";
 import type { IUser } from "@/features/user/types";
 import { cn } from "@/lib/utils";
 
+import ChristmasDecorations from "./christmas-decorations";
 import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
@@ -45,7 +45,7 @@ const PageWrapper = ({
       data-match-betting={isMatchBetting ? "true" : "false"}
       className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
     >
-      <CalendarDecorations />
+      <ChristmasDecorations />
 
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
@@ -73,3 +73,4 @@ const PageWrapper = ({
 };
 
 export { PageWrapper };
+

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const CalendarDecorations = () => {
+const ChristmasDecorations = () => {
   return (
     <>
       <div className="absolute left-0 top-0 -z-0 h-[50vh] w-full overflow-hidden">
@@ -61,4 +61,4 @@ const CalendarDecorations = () => {
   );
 };
 
-export default CalendarDecorations;
+export default ChristmasDecorations;
