@@ -2,14 +2,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import * as React from "react";
-import { useShallow } from "zustand/react/shallow";
 
-import type { SoundKey } from "@/features/app/constants/sounds";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
-import { useAppStore } from "@/features/app/store";
-import { EModalType } from "@/features/modal/types";
-import { soundManager } from "@/features/sound/sound-manager";
-import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
@@ -29,7 +22,7 @@ const buttonVariants = cva(
         ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
-        dark: "bg-dark-2 text-white hover:bg-dark-3",
+        dark: "bg-dark-2 text-light-4 hover:bg-dark-1",
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
         link: "!size-auto bg-transparent !p-0 text-light-4 underline-offset-4 hover:text-yellow-1",
@@ -57,13 +50,20 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   loading?: boolean;
-  requiresAuth?: boolean;
-  mobileSize?: VariantProps<typeof buttonVariants>["size"];
-  sound?: SoundKey;
+  mobileSize?:
+    | "xs"
+    | "sm"
+    | "md"
+    | "lg"
+    | "default"
+    | "sm-icon"
+    | "xs-icon"
+    | "icon";
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -73,64 +73,30 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant,
       size,
       asChild = false,
-      loading = false,
       disabled = false,
-      requiresAuth = false,
-      mobileSize,
-      onClick,
+      loading = false,
       ...props
     },
     ref,
   ) => {
     const Comp = asChild ? Slot : "button";
     const isDisabled = loading || disabled;
-    const isIcon = size === "icon" || size === "sm-icon" || size === "xs-icon";
-    const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-    const ssoModal = useModal(EModalType.SSO_MODAL);
-    const { isMobile } = useDeviceSize();
-
-    // Memoize onClick handler to avoid unnecessary re-renders
-    const handleClick = React.useCallback(
-      (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-        if (isDisabled) {
-          e.preventDefault();
-          e.stopPropagation();
-          return;
-        }
-
-        if (requiresAuth && !me) {
-          e.preventDefault();
-          e.stopPropagation();
-          ssoModal.openModal();
-          return;
-        }
-
-        if (onClick) {
-          onClick(e);
-          if (props.sound) {
-            soundManager.play(props.sound);
-          }
-        }
-      },
-      [isDisabled, requiresAuth, me, ssoModal, onClick, props.sound],
-    );
 
     return (
       <Comp
         className={cn(
           buttonVariants({
             variant,
-            size: mobileSize && isMobile ? mobileSize : size,
+            size,
             className,
           }),
         )}
         ref={ref}
-        {...props}
         disabled={isDisabled}
-        onClick={onClick ? handleClick : undefined}
+        {...props}
       >
-        {loading && <Loader2 className="mr-1 size-3 animate-spin" />}
-        {loading && isIcon ? null : props.children}
+        {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
+        {props.children}
       </Comp>
     );
   },

@@ -22,7 +22,7 @@ import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
-import { trackButtonClick } from "@/utils/google";
+import { trackButtonClick, trackDeposit } from "@/utils/google";
 
 import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
@@ -57,8 +57,6 @@ const Header = () => {
     queryFn: getServerInfo,
   });
 
-
-
   useEffect(() => {
     const response = getServerInfoQuery.data;
 
@@ -69,6 +67,10 @@ const Header = () => {
         onlines: {
           chat: response.data.onlineCount,
         },
+      });
+
+      response.data.depositNotifications.forEach((notification) => {
+        trackDeposit(notification);
       });
     }
   }, [getServerInfoQuery.data]);

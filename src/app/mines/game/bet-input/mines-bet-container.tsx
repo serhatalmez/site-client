@@ -132,7 +132,7 @@ function MinesBetContainer({
         className="w-full rounded-lg"
         loading={isCashoutLoading || isPlaceBetLoading}
         onClick={() => handleClick()}
-        sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
+
         disabled={
           isActiveGame
             ? isCashoutLoading || !round.betAmount || !round.currentMultiplier

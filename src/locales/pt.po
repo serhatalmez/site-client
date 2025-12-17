@@ -63,7 +63,7 @@ msgstr "Probabilidades"
 msgid "Cases"
 msgstr "Caixas"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/page.tsx
 msgid "Weekly"
 msgstr "Semanal"
 
@@ -116,7 +116,7 @@ msgstr "Ativado em"
 msgid "Price Descending"
 msgstr "Preço decrescente"
 
-#: src/app/leaderboard/components/leaderboard-wrapper.tsx
+#: src/app/leaderboard/page.tsx
 msgid "Raffle"
 msgstr "Sorteio"
 
@@ -1153,6 +1153,21 @@ msgid "chat.game.roulette.while"
 msgstr "enquanto"
 
 #. js-lingui-explicit-id
+#: src/components/chat/app-chat-user-won.tsx
+msgid "chat.game.upgrader"
+msgstr "Aprimorador"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-chat-user-won.tsx
+msgid "chat.game.upgrader.during"
+msgstr "durante"
+
+#. js-lingui-explicit-id
+#: src/components/chat/app-chat-user-won.tsx
+msgid "chat.game.upgrader.spinning"
+msgstr "girando"
+
+#. js-lingui-explicit-id
 #: src/components/chat/app-chat-rain-tip.tsx
 msgid "chat.message.rain.tip.1"
 msgstr "Chuva"
@@ -1550,13 +1565,13 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 
 #. js-lingui-explicit-id
 #: src/components/page-description.tsx
-msgid "info_more.show_less"
-msgstr "Mostrar menos"
+#~ msgid "info_more.show_less"
+#~ msgstr "Mostrar menos"
 
 #. js-lingui-explicit-id
 #: src/components/page-description.tsx
-msgid "info_more.show_more"
-msgstr "Mostrar mais"
+#~ msgid "info_more.show_more"
+#~ msgstr "Mostrar mais"
 
 #: src/features/battles/constants.ts
 #: src/features/battles/constants.ts

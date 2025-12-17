@@ -9,6 +9,7 @@ import { Modal } from "@/components/modal";
 import { csgoldLogin, csgoldRegister } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { trackSignup } from "@/utils/google";
 
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -90,6 +91,7 @@ const SSOModal: React.FC = () => {
                 success = (await csgoldLogin(inputs.email, inputs.password))
                   .success;
               } else {
+                trackSignup("email");
                 success = (
                   await csgoldRegister(
                     inputs.username!,
@@ -115,23 +117,25 @@ const SSOModal: React.FC = () => {
           <div className="flex gap-2 [&_button]:w-full">
             <Button
               variant="secondary"
-              onClick={() =>
+              onClick={() => {
                 navigateTo(
                   `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=GOOGLE&redirect=${window.location.origin}`,
                   false,
-                )
-              }
+                );
+                if (!isLogin) trackSignup("google");
+              }}
             >
               <FaGoogle /> Google
             </Button>
             <Button
               variant="secondary"
-              onClick={() =>
+              onClick={() => {
                 navigateTo(
                   `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM&redirect=${window.location.origin}`,
                   false,
-                )
-              }
+                );
+                if (!isLogin) trackSignup("steam");
+              }}
             >
               <FaSteam /> Steam
             </Button>

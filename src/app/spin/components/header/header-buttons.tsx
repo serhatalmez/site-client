@@ -53,15 +53,15 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
         <div className="group relative flex cursor-pointer items-center gap-2 px-3">
           {soundOn ? (
             <>
-              <Volume2 className="size-4 text-light-2" onClick={handleMute} />
+              <Volume2 className="size-4 text-light-3" onClick={handleMute} />
               <div className="absolute left-0 top-full mt-1  opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                <VolumeSliderSimple className="flex w-[114px] text-light-2" />
+                <VolumeSliderSimple className="flex w-[114px] text-light-3" />
               </div>
             </>
           ) : (
-            <VolumeOff className="size-4 text-light-2" onClick={handleUnmute} />
+            <VolumeOff className="size-4 text-light-3" onClick={handleUnmute} />
           )}
-          <div className="text-sm font-semibold text-light-2">
+          <div className="text-sm font-semibold text-light-3">
             {soundOn ? (
               <Trans id="spin.header.button.soundOn">Sound On</Trans>
             ) : (
@@ -76,8 +76,8 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
         className="flex cursor-pointer items-center gap-1 px-3"
         onClick={handleOpenModal}
       >
-        <Info className="size-5 text-light-2" />
-        <div className="text-sm font-semibold text-light-2">
+        <Info className="size-5 text-light-3" />
+        <div className="text-sm font-semibold text-light-3">
           <Trans id="spin.header.button.fairness">Fairness</Trans>
         </div>
       </div>

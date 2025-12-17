@@ -39,7 +39,7 @@ function BetListItem({
     <div className="flex h-fit w-full flex-col items-start rounded-lg p-0">
       <div
         className={cn(
-          "z-20 flex h-16 lg:h-12 flex-col justify-center lg:flex-row w-full items-center lg:justify-between gap-3 rounded-lg border border-b-0 border-dark-1 bg-dark-2 p-4",
+          "z-20 flex h-16 lg:h-12 flex-col justify-center lg:flex-row w-full items-center lg:justify-between gap-3 rounded-lg bg-dark-2 p-4",
           betsWithColor.length > 0 && "rounded-b-none",
           index === 0 && "max-lg:rounded-tl-lg",
           index === 3 && "max-lg:rounded-tr-lg",
@@ -47,7 +47,7 @@ function BetListItem({
           index === 3 && betsWithColor.length === 0 && "max-lg:rounded-br-lg",
         )}
       >
-        <div className="text-nowrap text-[10px] font-semibold text-light-5 lg:text-xs">
+        <div className="text-nowrap text-[10px] font-semibold text-light-4 lg:text-xs">
           {betsWithColor.length} <Trans id="spin.players_count">Players</Trans>
         </div>
         <div className="flex items-center gap-1">

@@ -117,7 +117,7 @@ export function AppSidebar() {
             "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0",
           )}
         >
-          <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-lg bg-dark-1 p-1 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
+          <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-lg bg-dark-2 p-1 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
             <Button
               variant={
                 !pathname?.startsWith("/match-betting") ? "flat" : "ghost"

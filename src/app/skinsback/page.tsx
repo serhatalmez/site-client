@@ -7,7 +7,7 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 const Skinsback = () => {
   const { isMobile } = useDeviceSize();
   return (
-    <div className="main-padding flex flex-col md:flex-row">
+    <div className="flex flex-col md:flex-row">
       {isMobile && (
         <div className="mb-4 w-full">
           <Cart />

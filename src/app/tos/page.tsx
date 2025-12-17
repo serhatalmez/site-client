@@ -9,7 +9,7 @@ export default function TOSPage() {
     .join("<br/><br/>");
 
   return (
-    <div className="main-padding max-w-screen-md flex w-full flex-col gap-6">
+    <div className="max-w-screen-md flex w-full flex-col gap-6">
       <h1 className="text-3xl font-bold text-white">
         {/* {t({
             id: "tos.title.1",

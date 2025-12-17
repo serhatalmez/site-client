@@ -3,6 +3,7 @@
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useRef } from "react";
+import { toast } from "react-hot-toast";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 
 import { Input } from "./ui/input";
-import { toast } from "react-hot-toast";
 
 interface BetInputProps {
   variant?: "default" | "seperated" | "no-extra-buttons";
@@ -144,7 +144,7 @@ const BetInput = ({
           <Input
             type="number"
             className={cn(
-              "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 !bg-transparent font-semibold text-sm",
+              "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 !border-0 !bg-transparent font-semibold text-sm",
             )}
             onChange={useBlur ? handleInputWithBlur : handleInput}
             onBlur={useBlur ? handleBlur : undefined}
@@ -166,11 +166,11 @@ const BetInput = ({
           />
         </div>
         {variant !== "seperated" && (
-          <div className="flex items-center gap-2 max-md:pr-px">
-            <div className="flex gap-2 max-md:hidden">
+          <div className="flex items-center gap-6 pr-3">
+            <div className="flex gap-6 max-md:hidden">
               {variant !== "no-extra-buttons" && (
                 <Button
-                  variant="ghost"
+                  variant="link"
                   className="h-9 px-2"
                   onClick={clear}
                   disabled={disabled}
@@ -186,7 +186,7 @@ const BetInput = ({
                     <Button
                       className="h-9 w-12"
                       key={amount}
-                      variant="ghost"
+                      variant="link"
                       onClick={() => handleAddAmount(amount)}
                       disabled={disabled}
                     >
@@ -197,24 +197,24 @@ const BetInput = ({
               )}
             </div>
             <Button
-              variant="ghost"
-              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              variant="link"
+              className="max-[1738px]:w-fit max-[1738px]:px-2  max-md:w-10 max-md:px-0"
               onClick={handleHalf}
               disabled={disabled}
             >
               <span>1/2</span>
             </Button>
             <Button
-              variant="ghost"
-              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              variant="link"
+              className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-10 max-md:px-0"
               onClick={handleDouble}
               disabled={disabled}
             >
               <span>x2</span>
             </Button>
             <Button
-              variant="ghost"
-              className="h-9 w-12 max-md:w-12 max-md:px-0"
+              variant="link"
+              className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-12 max-md:px-0"
               onClick={handleMax}
               disabled={disabled}
             >

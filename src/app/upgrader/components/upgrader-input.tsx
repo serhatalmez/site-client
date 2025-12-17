@@ -1,6 +1,5 @@
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
@@ -69,9 +68,13 @@ const UpgraderInput = ({
         <Button
           variant="flat"
           className="w-full"
-          disabled={disabled || skinValue === null || amount <= 0}
+          disabled={
+            disabled ||
+            skinValue === null ||
+            amount <= 0 ||
+            Boolean(!odds || odds < 0.01 || odds > 80)
+          }
           onClick={handlePlay}
-          sound={SOUND_KEYS.BATTLE_BUTTON_CLICK}
         >
           <div className="flex items-center gap-2">
             <UpgradeIcon className="size-4" />

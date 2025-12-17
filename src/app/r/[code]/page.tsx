@@ -156,7 +156,6 @@ const AffiliateCodePage = () => {
         <Button
           onClick={handleRedeemCode}
           disabled={!affiliateCode.trim() || isSubmitting}
-          requiresAuth
           loading={isSubmitting}
           className="mt-2 w-full sm:mt-0 sm:w-auto"
         >

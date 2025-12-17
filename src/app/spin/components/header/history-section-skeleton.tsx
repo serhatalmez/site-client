@@ -22,7 +22,7 @@ export const HistorySectionSkeleton = memo(
     return (
       <>
         <div className="flex w-full items-center justify-center gap-4">
-          <div className="text-sm font-semibold text-light-2">
+          <div className="text-sm font-semibold text-light-3">
             Previous Rolls
           </div>
           <div className="flex items-center justify-center gap-1">

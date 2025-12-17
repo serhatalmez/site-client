@@ -184,9 +184,19 @@ export default function Upgrader() {
     serverInfo?.maxBet.UPGRADER,
   ]);
 
+  useEffect(() => {
+    if (selectedSkin?.price) {
+      // Adjusting play amount if it exceeds new max bet after skin changed
+      if (odds > 0.8) {
+        const adjustedAmount = calculateWager(selectedSkin.price, 80);
+        setPlayAmount(Math.min(adjustedAmount, minMaxBet.max));
+      }
+    }
+  }, [selectedSkin, odds]);
+
   return (
     <>
-      <div className="main-padding relative z-10 flex size-full items-center justify-center px-2">
+      <div className="relative z-10 flex w-full items-center justify-center">
         <div className="relative flex w-full flex-col gap-4">
           <GameHeader game={GameType.UPGRADER} />
           <div className="grid w-full 2xl:mb-12 2xl:mt-8 2xl:grid-cols-3">

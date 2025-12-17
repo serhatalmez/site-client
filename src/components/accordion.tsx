@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-merge";
 interface AccordionItemProps {
   id: string;
   title: string;
-  content: string;
+  content: string | React.ReactNode;
   className?: string;
   titleClassName?: string;
   contentClassName?: string;
@@ -38,13 +38,24 @@ export function AccordionItem({
         <ChevronDownIcon className="size-5 peer-checked:rotate-90" />
       </label>
       <div className="max-h-0 overflow-hidden peer-checked:max-h-[2000px]">
-        <div
-          className={twMerge(
-            "px-6 pb-4 text-sm font-medium text-light-2",
-            contentClassName,
-          )}
-          dangerouslySetInnerHTML={{ __html: content }}
-        />
+        {typeof content === "string" ? (
+          <div
+            className={twMerge(
+              "px-6 pb-4 text-sm font-medium text-light-2",
+              contentClassName,
+            )}
+            dangerouslySetInnerHTML={{ __html: content }}
+          />
+        ) : (
+          <div
+            className={twMerge(
+              "px-6 pb-4 text-sm font-medium text-light-2",
+              contentClassName,
+            )}
+          >
+            {content}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -120,7 +120,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
   const { isMobile } = useDeviceSize();
 
   return (
-    <div className="main-padding relative mt-[-16px] flex w-full flex-col gap-8">
+    <div className="relative flex w-full flex-col gap-8">
       <div className="overflow-x-hidden pt-4">
         <Carousel
           opts={{

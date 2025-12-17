@@ -225,7 +225,7 @@ function SpinClient() {
   const isLoading = isHistoryLoading || isCountsLoading;
 
   return (
-    <div className="main-padding -mt-4 flex w-full flex-col items-center lg:-mt-8">
+    <div className="-mt-4 flex w-full flex-col items-center lg:-mt-8 min-h-[calc(100vh-60px)]">
       <Game
         round={round}
         startingAt={startingAt}

@@ -477,6 +477,140 @@ export type PAGE_QUERYResult = {
     priority: number | null;
   } | null;
 } | null;
+// Variable: PAGE_DESCRIPTION_QUERY
+// Query: *[_type == "pageSettings" && slug.current == $slug][0]{    // Only fetch the pageDescription field and its contents    pageDescription {      descriptionTitle,      descriptionContentList[] {        _key,        contentItem[] {          ...,          children[]{            ...,            marks,            text,            _type,            _key          },          markDefs[]{            ...          },          _type,          _key,          style,          listItem,          level        }      }    }  }
+export type PAGE_DESCRIPTION_QUERYResult = {
+  pageDescription: {
+    descriptionTitle: string | null;
+    descriptionContentList: Array<{
+      _key: string;
+      contentItem: Array<
+        | {
+            children: Array<{
+              marks: Array<string> | null;
+              text: string | null;
+              _type: "span";
+              _key: string;
+            }> | null;
+            style:
+              | "blockquote"
+              | "h1"
+              | "h2"
+              | "h3"
+              | "h4"
+              | "h5"
+              | "h6"
+              | "normal"
+              | null;
+            listItem: "bullet" | "number" | null;
+            markDefs: Array<
+              | {
+                  reference?: {
+                    _ref: string;
+                    _type: "reference";
+                    _weak?: boolean;
+                    [internalGroqTypeReferenceTo]?: "blogPost";
+                  };
+                  _type: "internalLink";
+                  _key: string;
+                }
+              | {
+                  href?: string;
+                  blank?: boolean;
+                  _type: "link";
+                  _key: string;
+                }
+            > | null;
+            level: number | null;
+            _type: "block";
+            _key: string;
+          }
+        | {
+            type?: "error" | "info" | "note" | "success" | "warning";
+            title?: string;
+            content?: string;
+            _type: "callout";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+        | {
+            language?:
+              | "bash"
+              | "cpp"
+              | "csharp"
+              | "css"
+              | "html"
+              | "java"
+              | "javascript"
+              | "json"
+              | "php"
+              | "python"
+              | "sql"
+              | "text"
+              | "typescript"
+              | "yaml";
+            code?: string;
+            filename?: string;
+            _type: "codeBlock";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+        | {
+            asset?: {
+              _ref: string;
+              _type: "reference";
+              _weak?: boolean;
+              [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+            };
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            caption?: string;
+            attribution?: string;
+            _type: "imageBlock";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+        | {
+            url?: string;
+            title?: string;
+            _type: "youtube";
+            _key: string;
+            children: null;
+            markDefs: null;
+            style: null;
+            listItem: null;
+            level: null;
+          }
+      > | null;
+    }> | null;
+  } | null;
+} | null;
+// Variable: PAGE_FAQ_QUERY
+// Query: *[_type == "pageSettings" && slug.current == $slug][0]{    faq {      faqTitle,      faqItems[] {        _key,        question,        answer      }    }  }
+export type PAGE_FAQ_QUERYResult = {
+  faq: {
+    faqTitle: string | null;
+    faqItems: Array<{
+      _key: string;
+      question: string | null;
+      answer: PortableText | null;
+    }> | null;
+  } | null;
+} | null;
 // Variable: ALL_PAGES_QUERY
 // Query: *[_type == "page" && includeInSitemap == true]{    "slug": slug.current,    title,    changeFrequency,    priority,    _updatedAt  }
 export type ALL_PAGES_QUERYResult = Array<never>;
@@ -560,6 +694,8 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  *[_type == "pageSettings" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    \n    // Page Type (stored as \'type\' in schema)\n    type,\n    pageType,\n    gameMode,\n    platform,\n    \n    // SEO FIELDS - correct field names from your schema\n    seo {\n      metaTitle,\n      metaDescription,\n      metaKeywords,\n      noIndex\n    },\n    \n    // OPEN GRAPH IMAGE\n    ogImage {\n      asset->{\n        url,\n        metadata {\n          dimensions {\n            width,\n            height\n          }\n        }\n      },\n      alt\n    },\n    \n    // PAGE DESCRIPTION FIELDS - nested structure\n    pageDescription {\n      descriptionTitle,\n      descriptionContentList[] {\n        _key,\n        contentItem[] {\n          ...,\n          children[]{\n            ...,\n            marks,\n            text,\n            _type,\n            _key\n          },\n          markDefs[]{\n            ...\n          },\n          _type,\n          _key,\n          style,\n          listItem,\n          level\n        }\n      }\n    },\n    \n    // FAQ SECTION\n    faq {\n      faqTitle,\n      faqItems[] {\n        _key,\n        question,\n        answer\n      }\n    },\n    \n    // SITEMAP SETTINGS - nested object\n    siteMapSettings {\n      includeInSitemap,\n      changeFrequency,\n      priority\n    }\n  }\n': PAGE_QUERYResult;
+    '\n  *[_type == "pageSettings" && slug.current == $slug][0]{\n    // Only fetch the pageDescription field and its contents\n    pageDescription {\n      descriptionTitle,\n      descriptionContentList[] {\n        _key,\n        contentItem[] {\n          ...,\n          children[]{\n            ...,\n            marks,\n            text,\n            _type,\n            _key\n          },\n          markDefs[]{\n            ...\n          },\n          _type,\n          _key,\n          style,\n          listItem,\n          level\n        }\n      }\n    }\n  }\n': PAGE_DESCRIPTION_QUERYResult;
+    '\n  *[_type == "pageSettings" && slug.current == $slug][0]{\n    faq {\n      faqTitle,\n      faqItems[] {\n        _key,\n        question,\n        answer\n      }\n    }\n  }\n': PAGE_FAQ_QUERYResult;
     '\n  *[_type == "page" && includeInSitemap == true]{\n    "slug": slug.current,\n    title,\n    changeFrequency,\n    priority,\n    _updatedAt\n  }\n': ALL_PAGES_QUERYResult;
     '\n  *[_type == "page" && slug.current == "/"][0]{\n    _id,\n    title,\n    seo {\n      title,\n      description,\n      keywords\n    },\n    ogImage {\n      asset->{\n        url,\n        metadata {\n          dimensions {\n            width,\n            height\n          }\n        }\n      },\n      alt\n    },\n    noIndex\n  }\n': HOMEPAGE_QUERYResult;
     '\n  *[_type == "blogPost" && defined(publishedAt)] | order(publishedAt desc) {\n    _id,\n    title,\n    slug,\n    excerpt,\n    image {\n      asset->{\n        _id,\n        url,\n        metadata {\n          dimensions {\n            width,\n            height\n          }\n        }\n      },\n      alt,\n      hotspot,\n      crop\n    },\n    publishedAt,\n    _createdAt,\n    _updatedAt\n  }\n': ALL_BLOG_POSTS_QUERYResult;
