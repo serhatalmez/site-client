@@ -20,6 +20,8 @@ import Sparkle from "@/icons/sparkle.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
+import { ConfigurableSnow } from "@/components/snow-assets";
+import { settings } from "@/utils/settings";
 import GameCard from "./gamecard";
 import { CreatorLeaderboard } from "./landing-leaderboard";
 import WelcomeBanner from "./welcome-banner";
@@ -121,7 +123,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
 
   return (
     <div className="relative flex w-full flex-col gap-8">
-      <div className="overflow-x-hidden pt-4">
+      <div className="pt-4">
         <Carousel
           opts={{
             align: "start",
@@ -137,6 +139,17 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                 className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
                 onClick={() => router.push(data.link)}
               >
+                {settings.eventMode === "xmas" && (
+                  <>
+                    {index === 0 && (
+                      <ConfigurableSnow
+                        variant="left"
+                        size="small"
+                        className="absolute top-1 left-3 z-0 -translate-y-1/2"
+                      />
+                    )}
+                  </>
+                )}
                 <Imgproxy
                   src={CDN_URL + data.image}
                   alt={index.toString()}

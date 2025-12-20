@@ -293,7 +293,7 @@ export function AppSidebar() {
 
             <EventCardNew
               prizePool={300000}
-              route="/leaderboard"
+              route="/leaderboard?tab=raffle"
               icon="https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp"
               background="https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp"
               enterButtonVariant="red"
