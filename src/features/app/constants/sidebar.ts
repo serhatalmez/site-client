@@ -4,6 +4,7 @@ import { Crisp } from "crisp-sdk-web";
 import Affiliates from "@/icons/affiliates.svg";
 import CaseBattles from "@/icons/battles.svg";
 import Cases from "@/icons/cases.svg";
+import Leaderboard from "@/icons/leaderboard.svg";
 import Mines from "@/icons/mines.svg";
 import RedeemCode from "@/icons/redeem.svg";
 import Rewards from "@/icons/rewards.svg";
@@ -63,6 +64,14 @@ const More: SidebarMenuItemType[] = [
   },
   {
     name: defineMessage({
+      id: "sidebar.more.leaderboard",
+      message: "Leaderboard",
+    }),
+    href: "/leaderboard",
+    icon: Leaderboard,
+  },
+  {
+    name: defineMessage({
       id: "sidebar.more.vault",
       message: "Vault",
     }),
@@ -100,3 +109,4 @@ const More: SidebarMenuItemType[] = [
 ];
 
 export { Games, More };
+
