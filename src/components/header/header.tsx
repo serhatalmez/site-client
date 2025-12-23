@@ -227,9 +227,9 @@ const Header = () => {
               >
                 {settings.eventMode === "xmas" && (
                   <ConfigurableSnow
-                    variant="left"
+                    variant="2" // center
                     size="small"
-                    className="absolute !w-14 top-1 left-0 z-0 -translate-y-1/2"
+                    className="absolute !w-16 top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
                   />
                 )}
                 <Trans id="header.button.deposit">Deposit</Trans>

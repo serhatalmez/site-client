@@ -41,9 +41,9 @@ const GameCard: React.FC<GameCardProps> = ({
         <>
           {path === "/battles" && (
             <ConfigurableSnow
-              variant="center"
+              variant="4"
               size="small"
-              className="absolute top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+              className="absolute !w-16 top-1.5 left-0 z-0 -translate-y-1/2"
             />
           )}
         </>

@@ -13,6 +13,8 @@ import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
+const hasChristmasDecorations = ["/", "/battles", "/match-betting", "/upgrader", "/minesweeper", "/cases"];
+
 const PageWrapper = ({
   children,
   user,
@@ -36,7 +38,7 @@ const PageWrapper = ({
       });
     }
   }, [pathname]);
-
+  
   return (
     <div
       ref={containerRef}
@@ -45,8 +47,8 @@ const PageWrapper = ({
       data-match-betting={isMatchBetting ? "true" : "false"}
       className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
     >
-      <ChristmasDecorations />
-
+      {hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
+      
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>

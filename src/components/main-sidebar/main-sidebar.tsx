@@ -257,6 +257,7 @@ export function AppSidebar() {
               })}
               items={Games}
               open={states.games}
+              hasSnow={true}
               setOpen={(open) =>
                 setStates((prev) => ({ ...prev, games: open }))
               }

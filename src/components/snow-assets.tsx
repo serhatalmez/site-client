@@ -1,10 +1,10 @@
 import Image from "next/image";
 
-type SnowVariant = "left" | "center" | "right" | "right-big" | "left-big";
+type SnowVariant = "1" | "2" | "3" | "4";
 type SnowSize = "small" | "medium" | "large";
 
 // BASE_URL/${variant}.webp
-const BASE_URL = "https://cdn.csgold.bet/assets/v2/xmas/new_assets";
+const BASE_URL = "/snow";
 
 interface SnowAssetProps {
   variant: SnowVariant;

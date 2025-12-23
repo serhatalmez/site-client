@@ -13,14 +13,14 @@ import {
   CarouselPrevious,
 } from "@/components/carousel";
 import { Imgproxy } from "@/components/imgproxy";
+import { ConfigurableSnow } from "@/components/snow-assets";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import GiftFilled from "@/icons/gift_filled.svg";
+import CsgoldVector from "@/icons/logo.svg";
 import Sparkle from "@/icons/sparkle.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
-
-import { ConfigurableSnow } from "@/components/snow-assets";
 import { settings } from "@/utils/settings";
 import GameCard from "./gamecard";
 import { CreatorLeaderboard } from "./landing-leaderboard";
@@ -143,7 +143,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                   <>
                     {index === 0 && (
                       <ConfigurableSnow
-                        variant="left"
+                        variant="4"
                         size="small"
                         className="absolute top-1 left-3 z-0 -translate-y-1/2"
                       />
@@ -199,7 +199,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
 
       <div className="relative flex h-max flex-col gap-6">
         <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
-          {/* <CsgoldVector className="size-[18px] text-yellow-2" /> */}
+          <CsgoldVector className="size-[14px]" />
           <span className="uppercase">
             <Trans id="landing.title.1">House Games</Trans>
           </span>
