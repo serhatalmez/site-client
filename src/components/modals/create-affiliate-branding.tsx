@@ -1,7 +1,6 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import React from "react";
 import toast from "react-hot-toast";
 
 import { Modal } from "@/components/modal";
