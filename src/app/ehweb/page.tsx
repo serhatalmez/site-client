@@ -64,7 +64,7 @@ export default function MatchBettingCatchAll() {
         loginModal.openModal();
       },
       onRegister: () => {
-        loginModal.openModal();
+        loginModal.openModal({ mode: "register" });
       },
       onSessionRefresh: () => {
         btRef.current?.kill?.();
@@ -82,6 +82,10 @@ export default function MatchBettingCatchAll() {
   };
 
   useEffect(() => {
+    // Important: when a tab is duplicated/restored, some browsers can clone/restore JS state.
+    // Reset init state on mount so the new tab always fetches a fresh token.
+    isInitializedRef.current = false;
+
     const initializeOnce = () => {
       if ((window as Window).BTRenderer && !isInitializedRef.current) {
         void init();
@@ -90,7 +94,23 @@ export default function MatchBettingCatchAll() {
 
     initializeOnce();
 
+    const onPageShow = (event: PageTransitionEvent) => {
+      // If the page was restored from BFCache, re-init to ensure token refresh + renderer sync.
+      if (event.persisted) {
+        isInitializedRef.current = false;
+        try {
+          btRef.current?.kill?.();
+        } catch {}
+        btRef.current = null;
+        (window as Window).bt = null;
+        initializeOnce();
+      }
+    };
+
+    window.addEventListener("pageshow", onPageShow);
+
     return () => {
+      window.removeEventListener("pageshow", onPageShow);
       isInitializedRef.current = false;
       shadowContainerRef.current = null;
       if (btRef.current?.kill) {

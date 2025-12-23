@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { FaGoogle, FaSteam } from "react-icons/fa";
 
 import { Modal } from "@/components/modal";
@@ -24,9 +24,13 @@ type SSOInputs = {
   isSubscribed?: boolean;
 };
 
-const SSOModal: React.FC = () => {
+type SSOModalProps = {
+  mode?: "login" | "register";
+};
+
+const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
   const { isOpen, closeModal } = useModal(EModalType.SSO_MODAL);
-  const [isLogin, setIsLogin] = useState<boolean>(true);
+  const [isLogin, setIsLogin] = useState<boolean>(mode !== "register");
 
   const [inputs, setInputs] = useState<SSOInputs>({
     email: "",
@@ -35,6 +39,26 @@ const SSOModal: React.FC = () => {
     passwordR: "",
     isSubscribed: true,
   });
+
+  const isSubmitDisabled = useMemo(() => {
+    if (isLogin) {
+      return !inputs.email || !inputs.password;
+    }
+
+    return (
+      !inputs.email ||
+      !inputs.username ||
+      !inputs.password ||
+      !inputs.passwordR ||
+      inputs.password !== inputs.passwordR
+    );
+  }, [
+    inputs.email,
+    inputs.password,
+    inputs.passwordR,
+    inputs.username,
+    isLogin,
+  ]);
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {
@@ -83,7 +107,7 @@ const SSOModal: React.FC = () => {
           </p>
           <Button
             className="w-full"
-            disabled={!isLogin}
+            disabled={isSubmitDisabled}
             onClick={async () => {
               let success = false;
 
