@@ -1,3 +1,5 @@
+import { ConfigurableSnow } from "@/components/snow-assets";
+import { settings } from "@/utils/settings";
 import { useEffect, useRef } from "react";
 
 interface LBHeaderTimerProps {
@@ -49,7 +51,14 @@ const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
     return () => clearInterval(timer);
   }, [endDate]);
   return (
-    <div className="pointer-events-none flex w-fit select-none items-center justify-center gap-4 rounded-full bg-dark-1 px-6 py-3">
+    <div className="relative pointer-events-none flex w-fit select-none items-center justify-center gap-4 rounded-full bg-dark-1 px-6 py-3">
+      {settings.eventMode === "xmas" && (
+        <ConfigurableSnow
+          variant="2" // center
+          size="small"
+          className="absolute !w-20 top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+        />
+      )}
       <div className="flex items-center gap-2 uppercase">
         <span
           className="text-lg font-bold tabular-nums text-light-2"
@@ -87,3 +96,4 @@ const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
 };
 
 export { LBHeaderTimer };
+
