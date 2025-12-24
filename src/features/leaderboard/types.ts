@@ -107,5 +107,6 @@ export type {
   LeaderboardRaffle,
   LeaderboardRaffleEntry,
   LeaderboardRaffleMinDetails,
-  TicketInfo,
+  TicketInfo
 };
+

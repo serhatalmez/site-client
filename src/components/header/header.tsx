@@ -24,8 +24,10 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
 
+import { settings } from "@/utils/settings";
 import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
+import { ConfigurableSnow } from "../snow-assets";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
 
@@ -219,10 +221,17 @@ const Header = () => {
               </Button>
               <Button
                 variant="green"
-                className="mb-0.5 hidden px-6 md:flex"
+                className="mb-0.5 hidden relative px-6 md:flex"
                 size="sm"
                 onClick={handleDepositPress}
               >
+                {settings.eventMode === "xmas" && (
+                  <ConfigurableSnow
+                    variant="2" // center
+                    size="small"
+                    className="absolute !w-16 top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+                  />
+                )}
                 <Trans id="header.button.deposit">Deposit</Trans>
               </Button>
               <Button
@@ -285,3 +294,4 @@ const Header = () => {
 };
 
 export { Header };
+

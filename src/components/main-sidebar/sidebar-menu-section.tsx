@@ -12,6 +12,8 @@ import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
+import { settings } from "@/utils/settings";
+import { ConfigurableSnow } from "../snow-assets";
 
 interface SidebarMenuSectionProps {
   title: MessageDescriptor | React.ReactNode;
@@ -19,6 +21,7 @@ interface SidebarMenuSectionProps {
   open: boolean;
   setOpen: (open: boolean) => void;
   needsAuth?: boolean;
+  hasSnow?: boolean;
 }
 
 function isMessageDescriptor(obj: unknown): obj is MessageDescriptor {
@@ -31,6 +34,7 @@ export function SidebarMenuSection({
   open,
   setOpen,
   needsAuth,
+  hasSnow,
 }: SidebarMenuSectionProps) {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const pathname = usePathname();
@@ -42,7 +46,14 @@ export function SidebarMenuSection({
   const isMessageDescriptorTitle = isMessageDescriptor(title);
 
   return (
-    <div className={"rounded-md bg-dark-2"}>
+    <div className={"relative rounded-md bg-dark-2"}>
+      {(settings.eventMode === "xmas" && hasSnow) && (
+        <ConfigurableSnow
+          variant="1" // center
+          size="small"
+          className="absolute !w-10 top-1 left-1.5 z-0 -translate-y-1/2"
+        />
+      )}
       <div
         className="flex cursor-pointer items-center justify-between p-4 text-light-3 transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
         onClick={() => {

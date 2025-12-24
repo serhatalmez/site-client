@@ -36,6 +36,7 @@ import {
 import { Loader } from "../loader";
 import { Button } from "../ui/button";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
+import EventCardNew from "./event-card-new";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 
 export function AppSidebar() {
@@ -122,7 +123,7 @@ export function AppSidebar() {
                 !pathname?.startsWith("/match-betting") ? "flat" : "ghost"
               }
               onClick={() => router.push("/")}
-              className="h-9 w-full gap-1.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 rounded-md"
+              className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
               size="xs"
             >
               <Spin />
@@ -135,7 +136,7 @@ export function AppSidebar() {
                 pathname?.startsWith("/match-betting") ? "flat" : "ghost"
               }
               onClick={() => router.push("/match-betting")}
-              className="h-9 w-full gap-1.5 text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 rounded-md"
+              className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
               size="xs"
               disabled
             >
@@ -256,6 +257,7 @@ export function AppSidebar() {
               })}
               items={Games}
               open={states.games}
+              hasSnow={true}
               setOpen={(open) =>
                 setStates((prev) => ({ ...prev, games: open }))
               }
@@ -290,6 +292,15 @@ export function AppSidebar() {
               />
             </div> */}
 
+            <EventCardNew
+              prizePool={300000}
+              route="/leaderboard?tab=raffle"
+              icon="https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp"
+              background="https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp"
+              enterButtonVariant="red"
+              size={open ? "default" : "icon"}
+            />
+
             <SidebarMenuSection
               title={defineMessage({
                 id: "sidebar.section.platform",
@@ -301,6 +312,15 @@ export function AppSidebar() {
                 setStates((prev) => ({ ...prev, platform: open }))
               }
             />
+
+            {/* <EventCardNew
+              prizePool={300000}
+              route="/advent-calendar"
+              iconScale={1.2}
+              icon="https://cdn.csgold.bet/assets/v2/advent-2025/cozy_christmas.webp"
+              background="https://cdn.csgold.bet/assets/v2/event/christmas_event_card.webp"
+              enterButtonVariant="green"
+            /> */}
           </div>
         </SidebarContent>
       </Sidebar>

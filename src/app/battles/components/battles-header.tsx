@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { ConfigurableSnow } from "@/components/snow-assets";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,6 +19,7 @@ import {
 import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
 import type { SortOption } from "@/features/battles/types";
+import { settings } from "@/utils/settings";
 
 enum BattleTab {
   ACTIVE = 0,
@@ -63,6 +65,13 @@ const BattlesHeader = ({
           !me && "max-md:hidden",
         )}
       >
+        {settings.eventMode === "xmas" && (
+          <ConfigurableSnow
+            variant="2" // center
+            size="small"
+            className="hidden 2xl:block absolute !w-16 top-1 left-28 z-50 -translate-y-1/2"
+          />
+        )}
         {me && (
           <Tabs
             tabs={[
@@ -86,7 +95,6 @@ const BattlesHeader = ({
             showContent={false}
           />
         )}
-
         <div className="hidden items-center gap-2 font-medium text-foreground md:flex">
           {currentIndex === BattleTab.ACTIVE && (
             <>

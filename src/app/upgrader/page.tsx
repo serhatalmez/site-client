@@ -22,6 +22,8 @@ import type {
 import { calculateOdds } from "@/utils/calculate-odds";
 import { calculateWager } from "@/utils/calculate-wager";
 
+import { ConfigurableSnow } from "@/components/snow-assets";
+import { settings } from "@/utils/settings";
 import UpgraderInput from "./components/upgrader-input";
 import UpgraderItemsList from "./game/upgrader-items-list";
 import UpgraderResult from "./game/upgrader-result";
@@ -212,7 +214,14 @@ export default function Upgrader() {
               />
             </div>
 
-            <div className="order-2 2xl:order-1">
+            <div className="relative order-2 2xl:order-1">
+              {settings.eventMode === "xmas" && (
+                <ConfigurableSnow
+                  variant="2" // center
+                  size="small"
+                  className="hidden 2xl:block absolute !w-20 top-1 left-20 z-0 -translate-y-1/2"
+                />
+              )}
               <UpgraderInput
                 amount={playAmount}
                 setAmount={setPlayAmount}

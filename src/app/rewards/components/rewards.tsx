@@ -26,6 +26,7 @@ import {
   transformRakeCaseForModal,
   transformRankCaseForModal,
 } from "@/utils/rewards-data-transform";
+import { settings } from "@/utils/settings";
 
 import { fetchInfoUser, fetchRankcaseForUser } from "../api/rewards-api";
 import CaseDisplay from "./case-display";
@@ -180,11 +181,13 @@ const Rewards = () => {
 
   return (
     <div className="flex w-full flex-col items-center justify-center">
-      <div
-        className={cn(
-          `fixed top-0 z-[-1] h-full w-full overflow-hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
-        )}
-      />
+      {settings.eventMode !== "xmas" && (
+        <div
+          className={cn(
+            `fixed top-0 z-[-1] h-full w-full overflow-hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
+          )}
+        />
+      )}
 
       <div className="main-padding w-full bg-transparent ">
         <RewardsBanner

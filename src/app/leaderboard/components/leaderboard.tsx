@@ -7,6 +7,7 @@ import { getLeaderboard } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 
+import { settings } from "@/utils/settings";
 import { LBHeaderTimer } from "./lb-header-timer";
 import { TopThree } from "./leaderboard-top-three";
 
@@ -122,7 +123,11 @@ const Leaderboard = () => {
           />
         </div>
         <Image
-          src="https://cdn.csgold.bet/assets/v2/lb/golden_kings_fullsize.webp"
+          src={
+            settings.eventMode === "xmas"
+              ? "https://cdn.csgold.bet/assets/v2/lb/christmas_kings_fullsize.webp"
+              : "https://cdn.csgold.bet/assets/v2/lb/golden_kings_fullsize.webp"
+          }
           alt="Golden Kings"
           width={246}
           height={130}
@@ -143,4 +148,3 @@ const Leaderboard = () => {
 };
 
 export { Leaderboard };
-
