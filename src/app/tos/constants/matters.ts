@@ -88,7 +88,7 @@ const tosMatters = [
       exchanged for real money. The purpose of purchasing virtual items is exclusively for gaming on the
       Website. We do not provide refunds for virtual items once the purchase has been finalized and the
       item delivered. Should you encounter any difficulties in receiving or accessing products bought on
-      the Website, please reach out to us at support@csgold.bet.
+      the Website, please reach out to us at support@csgold.gg.
       <br /><br />
       Please note that the Website does not operate as a financial institution. Adding funds to your Wallet
       is processed via an external payment service, which is not under our control. Your dealings with
@@ -324,7 +324,7 @@ const tosMatters = [
       discretion to withhold funds to cover the costs related to the administration and enforcement of the
       Terms. Should your Account face suspension or termination, you are expected to comply with any
       imposed restrictions or limitations as a result of the suspension or termination process. If you decide
-      to terminate your account, you may reach out to us at support@csgold.bet.
+      to terminate your account, you may reach out to us at support@csgold.gg.
     `,
   },
   {
@@ -372,7 +372,7 @@ const tosMatters = [
       <br />
       • Mailing address: Kalymnou 1, 6037, Larnaca, Cyprus.
       <br />
-      • Email address: support@csgold.bet.
+      • Email address: support@csgold.gg.
       <br /><br />
       <strong>Copyright Details and Restrictions on Personal & Commercial Use</strong><br />
       The content found on CSGOLD, including but not limited to, technology, software products,
@@ -436,7 +436,7 @@ const tosMatters = [
     explanation: `
       Once an order is finalized and the digital product has been dispatched, we do not offer refunds. If
       you encounter difficulties in receiving or downloading our products, we encourage you to get in
-      touch with us for support. You can contact us at support@csgold.bet.
+      touch with us for support. You can contact us at support@csgold.gg.
     `,
   },
   {
@@ -567,7 +567,7 @@ const tosMatters = [
       parts or the entirety of the platform, with or without notice, and shall not be liable to Users or any
       third party for such actions. Any issues encountered during the use of CSGOLD, including those
       related to User Accounts and more, should be communicated to CSGOLD at
-      support@csgold.bet.
+      support@csgold.gg.
     `,
   },
   {
@@ -587,7 +587,7 @@ const tosMatters = [
       Should any dispute arise between CSGOLD and you, the party initiating the dispute must send a
       written notice to the other party. If the notice is addressed to you, sending it to your registered email
       address with CSGOLD will be considered proper delivery. A notice meant for CSGOLD
-      should be sent to support@csgold.bet.
+      should be sent to support@csgold.gg.
       <br /><br />
       Upon receiving such notice, both parties shall attempt to resolve the dispute amicably through
       discussions. If the dispute is not resolved within thirty (30) days following the notice, it will then be
@@ -717,7 +717,7 @@ const tosMatters = [
       The Complaint Assistance Unit of the Division of Consumer Services of the California Department
       of Consumer Affairs is reachable at 1625 North Market Blvd., Suite N 112, Sacramento, CA 95834,
       or via telephone at (916) 445-1254 or (800) 952-5210. CSGOLD can be contacted via email at
-      support@csgold.bet.
+      support@csgold.gg.
     `,
   },
   {
@@ -744,7 +744,7 @@ const tosMatters = [
   {
     title: "Any questions or concerns?",
     explanation: `
-      Please contact us at support@csgold.bet to report any violations of these Terms of Service or to
+      Please contact us at support@csgold.gg to report any violations of these Terms of Service or to
       pose any questions regarding this Terms of Service or the Service.
     `,
   },
@@ -767,7 +767,7 @@ const introContent = [
     content: `We guarantee that all outcomes on our Site are generated through a system that is provably fair, and rewards are distributed in line with those results. You accept that the system's decision is final, and any interface errors do not entitle you to any items displayed on the Site.`,
   },
   {
-    content: `Before creating a CSGOLD account ("Account"), accessing the Website, or engaging with CSGOLD in any way, we encourage you to carefully read this Agreement. If you have any questions regarding the Terms or the Privacy Policy, please contact us at support@csgold.bet.`,
+    content: `Before creating a CSGOLD account ("Account"), accessing the Website, or engaging with CSGOLD in any way, we encourage you to carefully read this Agreement. If you have any questions regarding the Terms or the Privacy Policy, please contact us at support@csgold.gg.`,
   },
   {
     content: `Using CSGOLD as a trading platform may result in your account being locked.`,
@@ -775,3 +775,4 @@ const introContent = [
 ];
 
 export { introContent, tosMatters };
+

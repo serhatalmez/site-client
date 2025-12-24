@@ -89,12 +89,18 @@ const LeaderboardEntryComponent = ({
           wagered={entry.totalWager ?? 0}
         />
       </div>
-      <div className="flex items-center justify-end gap-1.5 text-sm font-semibold text-light-1">
-        <>
-          <Coin className="size-3.5" />
-          <span>{formatNumberToReadable(entry.prize ?? 0)}</span>
-        </>
-      </div>
+      {entry.prize !== undefined ? (
+        <div className="flex items-center justify-end gap-1.5 text-sm font-semibold text-light-1">
+          <>
+            <Coin className="size-3.5" />
+            <span>{formatNumberToReadable(entry.prize ?? 0)}</span>
+          </>
+        </div>
+      ) : (
+        <div className="flex items-center justify-end gap-1.5 text-sm font-semibold text-light-4">
+          <div>No Prize</div>
+        </div>
+      )}
     </div>
   );
 };
@@ -125,3 +131,4 @@ const LeaderboardEntriesTable = ({
 };
 
 export { LeaderboardEntriesTable };
+

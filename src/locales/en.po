@@ -370,7 +370,7 @@ msgstr "Join the CSGOLD community by signing up at CSGOLD.gg Access the CSGOLD A
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.3"
-msgstr "Join the CSGOLD community by signing up at CSGOLD.bet Access the CSGOLD Affiliate Dashboard and create your unique referral code to start your journey."
+msgstr "Join the CSGOLD community by signing up at CSGOLD.gg Access the CSGOLD Affiliate Dashboard and create your unique referral code to start your journey."
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
@@ -1491,7 +1491,7 @@ msgstr "The following information is regarding the current game as of opening of
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.description.2"
-#~ msgstr "Sign up at csgold.bet to create your unique referral code and track your progress through the affiliate dashboard. You'll earn commissions starting at 5% as a Rookie with no unlock threshold, increasing to 10% as a High Roller after reaching 2,000, 15% as an Ace at 15,000, 20% as a Pit Boss at 50,000, 25% as a Jackpot at 250,000, and up to 30% as a Legend of Luck at 1 million. Each tier requires a minimum of 10 referrals."
+#~ msgstr "Sign up at csgold.gg to create your unique referral code and track your progress through the affiliate dashboard. You'll earn commissions starting at 5% as a Rookie with no unlock threshold, increasing to 10% as a High Roller after reaching 2,000, 15% as an Ace at 15,000, 20% as a Pit Boss at 50,000, 25% as a Jackpot at 250,000, and up to 30% as a Legend of Luck at 1 million. Each tier requires a minimum of 10 referrals."
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -1597,6 +1597,16 @@ msgstr "Sign Up / Login"
 #: src/app/landing/components/welcome-banner.tsx
 msgid "landing.auth.start"
 msgstr " & start farming rewards"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+#~ msgid "landing.christmas.label"
+#~ msgstr "Now Live"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+#~ msgid "landing.christmas.name"
+#~ msgstr "Cozy Christmas"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
@@ -2529,6 +2539,11 @@ msgstr "Affiliates"
 #: src/features/app/constants/sidebar.ts
 #~ msgid "sidebar.more.golden_kings"
 #~ msgstr "Golden Kings"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar.ts
+msgid "sidebar.more.leaderboard"
+msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts

@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 
-import { settings } from "@/utils/settings";
-
 import { getImagePath } from "../helpers/utils";
 
 export default function HeaderHistoryTile({ entry }: { entry: number }) {
@@ -13,10 +11,7 @@ export default function HeaderHistoryTile({ entry }: { entry: number }) {
     if (roll == 15 || roll == 16) return "bait";
     return "gold";
   };
-  const imagePath =
-    settings.eventMode === "xmas"
-      ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
-      : `${getImagePath(entry)}`;
+  const imagePath = `${getImagePath(entry)}`;
 
   return (
     <Image

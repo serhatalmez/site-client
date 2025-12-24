@@ -56,5 +56,6 @@ const transformDepositCaseForModal = (
 export {
   transformDepositCaseForModal,
   transformRakeCaseForModal,
-  transformRankCaseForModal,
+  transformRankCaseForModal
 };
+
