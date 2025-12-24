@@ -32,7 +32,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
   // Only use clipboard and toggle on client
   const copySupportEmail = () => {
     if (typeof window !== "undefined" && navigator?.clipboard) {
-      navigator.clipboard.writeText("support@csgold.bet");
+      navigator.clipboard.writeText("support@csgold.gg");
     }
   };
 
@@ -57,7 +57,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
                 className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-2 hover:text-yellow-2"
                 onClick={() => copySupportEmail()}
               >
-                <p className="uppercase">support@csgold.bet</p>
+                <p className="uppercase">support@csgold.gg</p>
                 <Copy className="size-4" />
               </div>
             </div>

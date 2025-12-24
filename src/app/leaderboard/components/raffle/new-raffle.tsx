@@ -5,15 +5,16 @@ import { useEffect, useRef } from "react";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 
+import { RAFFLE_PRIZE_DISTRIBUTION } from "@/features/leaderboard/constants";
 import { LBHeaderTimer } from "../lb-header-timer";
 import { LeaderboardEntriesTable } from "../leaderboard-entries";
 import PastRaffle from "./past-raffle";
 
 export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
-  const { leaderboard, prizeDistribution } = useLeaderboardStore();
+  const { leaderboard } = useLeaderboardStore();
 
   const getPrize = (index: number) =>
-    leaderboard && prizeDistribution ? prizeDistribution[index] : 0;
+    leaderboard && RAFFLE_PRIZE_DISTRIBUTION ? RAFFLE_PRIZE_DISTRIBUTION[index] : 0;
 
   let entries = leaderboard?.entries.map((entry, index) => ({
     ...entry,
@@ -85,7 +86,7 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
   return (
     <div className="flex size-full flex-col items-center justify-center gap-12 text-white">
       <Image
-        src="https://media.discordapp.net/attachments/1345929085175599185/1436016322885718179/mafia-raffle-fullsize.webp?ex=690e11eb&is=690cc06b&hm=63680fb1e65e28364ce784948f4fecf5244c3d4a3148fdec22d7322df29024a4&=&format=webp&width=1215&height=842"
+        src="https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp"
         alt="Mafia Raffle"
         width={246}
         height={130}

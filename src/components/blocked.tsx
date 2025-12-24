@@ -50,10 +50,10 @@ const BlockedPage = () => {
             connections and attempt again. If the issue persists, feel free to
             reach out to our support team at{" "}
             <a
-              href="mailto:support@csgold.bet"
+              href="mailto:support@csgold.gg"
               className="text-white underline"
             >
-              support@csgold.bet
+              support@csgold.gg
             </a>{" "}
             for assistance.
           </div>
@@ -64,3 +64,4 @@ const BlockedPage = () => {
 };
 
 export { BlockedPage };
+

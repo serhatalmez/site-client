@@ -18,7 +18,9 @@ import Coin from "@/icons/coin.svg";
 import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
 
+import { settings } from "@/utils/settings";
 import AnimatedNumber from "../animated-number";
+import { ConfigurableSnow } from "../snow-assets";
 import { TurnstileComponent } from "../turnstile";
 import { Button } from "../ui/button";
 
@@ -153,6 +155,13 @@ const RainPopup = () => {
 
   return (
     <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg border-light-2 bg-dark-2">
+      {settings.eventMode === "xmas" && (
+        <ConfigurableSnow
+          variant="3" // center
+          size="small"
+          className="absolute !w-24 top-1 right-4 z-50 -translate-y-1/2"
+        />
+      )}
       <div className="relative flex h-14 w-full items-center justify-between rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold px-3 py-2 ">
         <div className="absolute size-full overflow-hidden rounded-t-lg">
           <Image
@@ -250,3 +259,4 @@ const RainPopup = () => {
 };
 
 export { RainPopup };
+

@@ -15,6 +15,8 @@ import type {
 import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 
+import { ConfigurableSnow } from "@/components/snow-assets";
+import { settings } from "@/utils/settings";
 import MinesBetContainer from "./bet-input/mines-bet-container";
 import MinesGameContainer from "./mines-game-container";
 
@@ -106,7 +108,14 @@ function MinesClient() {
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <GameHeader game={GameType.MINES} />
-      <div className="flex w-full flex-1 flex-col-reverse items-center justify-center rounded-lg bg-dark-2 md:flex-row md:items-start">
+      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-lg bg-dark-2 md:flex-row md:items-start">
+        {settings.eventMode === "xmas" && (
+          <ConfigurableSnow
+            variant="2" // center
+            size="small"
+            className="hidden 2xl:block absolute !w-20 top-1 left-6 z-0 -translate-y-1/2"
+          />
+        )}
         <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[460px]">
           <MinesBetContainer
             round={round}

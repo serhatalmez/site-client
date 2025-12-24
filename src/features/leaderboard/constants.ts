@@ -1,0 +1,4 @@
+const RAFFLE_PRIZE_DISTRIBUTION = Array(10).fill(10);
+
+export { RAFFLE_PRIZE_DISTRIBUTION };
+
