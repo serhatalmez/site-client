@@ -7,7 +7,7 @@ import { commafyNoDecimal } from "@/utils/commafy";
 
 import { Button } from "../ui/button";
 interface EventCardNewProps {
-  prizePool: number;
+  prizePool?: number;
   route: string;
   icon: string;
   background: string;
@@ -64,14 +64,16 @@ const EventCardNew = (eventData: EventCardNewProps) => {
       </div>
       {size === "default" && (
         <div className="flex h-full flex-col items-center justify-center gap-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            className="h-8 gap-1 rounded font-bold text-white"
-          >
-            <ValueIcon className="size-[14px]" />
-            {commafyNoDecimal(prizePool)}
-          </Button>
+          {prizePool !== undefined && (
+            <Button
+              variant="secondary"
+              size="sm"
+              className="h-8 gap-1 rounded font-bold text-white"
+            >
+              <ValueIcon className="size-[14px]" />
+              {commafyNoDecimal(prizePool)}
+            </Button>
+          )}
           <Button
             variant={enterButtonVariant}
             size="sm"
