@@ -67,6 +67,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.VERIFY_TWO_FACTOR]: dynamic(() =>
       import("./verify-two-factor").then((m) => m.default),
     ),
+    [EModalType.CREATE_AFFILIATE_BRANDING]: dynamic(() =>
+      import("./create-affiliate-branding").then((m) => m.default),
+    ),
   };
 
 export default function ModalsWrapper() {

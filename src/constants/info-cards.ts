@@ -405,6 +405,17 @@ const getGameInfoCards = () => ({
         default: "Winner determined by total points accumulated",
         key: "leaderboard-rule-3",
       },
+      {
+        id: "gameInfoCards.raffle.rules.5",
+        default:
+          "Patterns of wager abuse will get users excluded from the leaderboard",
+        key: "raffle-rule-5",
+      },
+      {
+        id: "gameInfoCards.raffle.rules.6",
+        default: "Multiple tickets increase winning chances",
+        key: "raffle-rule-6",
+      },
     ],
     pointSystem: [
       {
