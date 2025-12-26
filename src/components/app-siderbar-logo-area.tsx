@@ -14,6 +14,8 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
     router.push("/");
   };
 
+  const theme = getTheme();
+
   return (
     <Link
       href="/"
@@ -25,17 +27,11 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
     >
       <Image
         src={
-          getTheme() === "siteA"
-            ? locale === "pt"
-              ? "/shared/brazil-logo.webp"
-              : settings.eventMode === "xmas"
-                ? "/shared/xmas-logo.svg"
-                : "/shared/logo.svg"
-            : locale === "pt"
-              ? "/shared/site-b/brazil-logo.webp"
-              : settings.eventMode === "xmas"
-                ? "/shared/site-b/xmas-logo.webp"
-                : "/shared/site-b/logo.webp"
+          locale === "pt"
+            ? `/shared/${theme}/brazil-logo.webp`
+            : settings.eventMode === "xmas"
+              ? `/shared/${theme}/xmas-logo.webp`
+              : `/shared/${theme}/logo.webp`
         }
         alt="CSGOLD"
         width={footer ? 220 : 166}
