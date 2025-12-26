@@ -74,11 +74,13 @@ npm run dev -- -p 3001
 
 ## Adding Custom Colors
 
-To add or modify theme colors:
+To add or modify theme colors, boxShadows, backgroundImages, or sidebar configuration:
 
 1. Open `theme.config.js`
-2. Edit the color values in the desired theme (siteA or siteB)
+2. Edit the color values, shadows, backgrounds, or sidebar items in the desired theme (siteA or siteB)
 3. Restart your development server
+
+### Customizing Colors
 
 Example:
 \`\`\`javascript
@@ -92,6 +94,71 @@ siteA: {
   },
 }
 \`\`\`
+
+### Customizing Fonts
+
+Each theme can use different font families:
+
+\`\`\`javascript
+siteA: {
+  fonts: {
+    primary: "euclid",    // Euclid Circular A (default)
+    secondary: "bungee",  // Bungee
+  },
+}
+
+siteB: {
+  fonts: {
+    primary: "hype1800",  // Hype 1800
+    secondary: "bungee",  // Bungee
+  },
+}
+\`\`\`
+
+**Adding new fonts:**
+1. Place font files in `src/assets/fonts/`
+2. Add font definition in `src/app/layout.tsx` using `localFont()` or Google Fonts
+3. Add CSS variable in layout body className
+4. Update `tailwind.config.js` fontFamily section
+5. Configure font in theme.config.js
+
+**Note:** Hype 1800 font files are placeholders. Replace `Hype1800-Regular.woff2` and `Hype1800-Bold.woff2` with actual font files.
+
+### Customizing Sidebar Menu Order
+
+Each theme can have different sidebar menu items and ordering:
+
+\`\`\`javascript
+siteA: {
+  sidebar: {
+    games: [
+      { id: "spin", href: "/spin", isGambling: true },
+      { id: "cases", href: "/cases" },
+      { id: "battles", href: "/battles" },
+      { id: "mines", href: "/mines" },
+      { id: "upgrader", href: "/upgrader" },
+    ],
+    platform: [
+      { id: "affiliates", href: "/affiliates" },
+      { id: "rewards", href: "/rewards" },
+      // ... more items
+    ],
+    events: {
+      showRaffleCard: true,
+      raffleIcon: "https://example.com/icon.webp",
+      raffleBackground: "https://example.com/bg.webp",
+      raffleRoute: "/leaderboard?tab=raffle",
+    },
+  },
+}
+\`\`\`
+
+**Available menu item IDs:**
+- Games: `spin`, `cases`, `battles`, `mines`, `upgrader`
+- Platform: `affiliates`, `rewards`, `leaderboard`, `vault`, `redeem_code`, `support`
+
+Simply reorder the array items to change the menu order for each site!
+
 
 ## Adding New Themes
 

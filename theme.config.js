@@ -13,9 +13,42 @@ const themes = {
       companyName: "Opuline LTD",
       companyAddress: "Kalymnou 1, 6037, Larnaca, Cyprus",
       tagline: "The Fastest Growing CS2 (CS:GO) Unboxing Site",
-      description: "CSGOLD.gg is the ultimate destination for CS2 case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
-      disclaimer: "CSGOLD.gg is independent and not affiliated with, endorsed by, or connected to Counter-Strike, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
+      description:
+        "CSGOLD.gg is the ultimate destination for CS2 case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
+      disclaimer:
+        "CSGOLD.gg is independent and not affiliated with, endorsed by, or connected to Counter-Strike, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
       ogImage: "https://csgold.gg/og-image.png",
+    },
+    fonts: {
+      primary: "euclid", // Euclid Circular A
+      secondary: "bungee", // Bungee
+    },
+    sidebarTheme: "themeA",
+    sidebar: {
+      // Sidebar menu items configuration for siteA
+      games: [
+        { id: "spin", href: "/spin", isGambling: true },
+        { id: "cases", href: "/cases" },
+        { id: "battles", href: "/battles" },
+        { id: "mines", href: "/mines" },
+        { id: "upgrader", href: "/upgrader" },
+      ],
+      platform: [
+        { id: "affiliates", href: "/affiliates" },
+        { id: "rewards", href: "/rewards" },
+        { id: "leaderboard", href: "/leaderboard" },
+        { id: "vault", href: "?m=vault" },
+        { id: "redeem_code", href: "?m=redeem_affiliate" },
+        { id: "support", href: "?a=support", hasAction: true },
+      ],
+      // Event cards configuration
+      events: {
+        showRaffleCard: true,
+        raffleIcon: "https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp",
+        raffleBackground:
+          "https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp",
+        raffleRoute: "/leaderboard?tab=raffle",
+      },
     },
     colors: {
       yellow: {
@@ -70,8 +103,7 @@ const themes = {
         "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(228, 165, 12, 1)",
       "buttons-primary-hover":
         "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(218, 172, 62, 1)",
-      "buttons-primary-active":
-        "0px 1px 0px 0px rgba(253, 216, 105, 1) inset",
+      "buttons-primary-active": "0px 1px 0px 0px rgba(253, 216, 105, 1) inset",
       // SWITCH PRIMARY
       "switch-primary":
         "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
@@ -102,9 +134,36 @@ const themes = {
       companyName: "Opuline LTD",
       companyAddress: "Kalymnou 1, 6037, Larnaca, Cyprus",
       tagline: "The Hottest Rust Unboxing Experience",
-      description: "RUSTSILO.com is the ultimate destination for rust case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
-      disclaimer: "RUSTSILO.com is independent and not affiliated with, endorsed by, or connected to Rust, Facepunch Studios, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
+      description:
+        "RUSTSILO.com is the ultimate destination for rust case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
+      disclaimer:
+        "RUSTSILO.com is independent and not affiliated with, endorsed by, or connected to Rust, Facepunch Studios, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
       ogImage: "https://rustsilo.com/og-image.png",
+    },
+    fonts: {
+      primary: "euclid", // Hype 1800
+      secondary: "bungee", // Bungee
+    },
+    sidebarTheme: "themeB",
+    sidebar: {
+      // Sidebar menu items configuration for siteB - Different order
+      games: [
+        { id: "cases", href: "/cases" },
+        { id: "battles", href: "/battles" },
+        { id: "upgrader", href: "/upgrader" },
+      ],
+      platform: [
+        { id: "rewards", href: "/rewards" },
+        { id: "affiliates", href: "/affiliates" },
+        { id: "leaderboard", href: "/leaderboard" },
+        { id: "vault", href: "?m=vault" },
+        { id: "redeem_code", href: "?m=redeem_affiliate" },
+        { id: "support", href: "?a=support", hasAction: true },
+      ],
+      // Event cards configuration
+      events: {
+        showRaffleCard: false,
+      },
     },
     colors: {
       yellow: {
@@ -159,8 +218,7 @@ const themes = {
         "0px 1px 0px 0px rgba(253, 128, 105, 1) inset, 0px 2px 0px 0px rgba(228, 50, 12, 1)",
       "buttons-primary-hover":
         "0px 1px 0px 0px rgba(253, 128, 105, 1) inset, 0px 2px 0px 0px rgba(218, 72, 62, 1)",
-      "buttons-primary-active":
-        "0px 1px 0px 0px rgba(253, 128, 105, 1) inset",
+      "buttons-primary-active": "0px 1px 0px 0px rgba(253, 128, 105, 1) inset",
       // SWITCH PRIMARY - Red theme
       "switch-primary":
         "0px 0px 6px 0px rgba(255, 77, 26, 0.40), 0px 1.2px 0px 0px #E4320C, 0px 0.6px 0px 0px #FD8069 inset",

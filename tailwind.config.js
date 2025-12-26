@@ -4,6 +4,15 @@
 const { getTheme } = require('./theme.config.js');
 const currentTheme = getTheme();
 
+// Map font names to CSS variables
+const fontVariableMap = {
+  euclid: "--font-euclid",
+  hype1800: "--font-hype1800",
+  bungee: "--font-bungee",
+};
+
+const primaryFontVar = fontVariableMap[currentTheme.fonts.primary] || "--font-euclid";
+
 module.exports = {
   darkMode: true,
   content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
@@ -12,6 +21,8 @@ module.exports = {
       fontFamily: {
         bungee: ["var(--font-bungee)"],
         euclid: ["var(--font-euclid)"],
+        hype1800: ["var(--font-hype1800)"],
+        primary: [`var(${primaryFontVar})`], // Dynamic primary font from theme
       },
       colors: {
         // Dynamic theme colors from theme.config.js
@@ -46,10 +57,7 @@ module.exports = {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
+        primary: currentTheme.colors.primary,
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",

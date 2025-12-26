@@ -28,6 +28,8 @@ import { getServerLocale } from "@/utils/locale";
 import { i18n } from "@lingui/core";
 import { Metadata } from "next";
 
+const { getTheme } = require('../../theme.config.js');
+const currentTheme = getTheme();
 const siteConfig = getSiteConfig();
 
 const bungee = Bungee({
@@ -62,6 +64,27 @@ const euclid = localFont({
   variable: "--font-euclid",
   display: "swap",
 });
+
+// TODO: Replace placeholder font files with actual Hype 1800 fonts
+// const hype1800 = localFont({
+//   src: [
+//     {
+//       path: "../assets/fonts/Hype1800-Regular.woff2",
+//       weight: "400",
+//     },
+//     {
+//       path: "../assets/fonts/Hype1800-Bold.woff2",
+//       weight: "700",
+//     },
+//   ],
+//   variable: "--font-hype1800",
+//   display: "swap",
+// });
+
+// Select primary font based on theme configuration
+// Temporarily using euclid for hype1800 until actual font files are added
+const fontMap = { euclid, hype1800: euclid, bungee };
+const primaryFont = fontMap[currentTheme.fonts.primary as keyof typeof fontMap] || euclid;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -140,7 +163,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${euclid.className} ${bungee.variable} relative min-h-screen bg-dark-4`}
+        className={`${primaryFont.className} ${bungee.variable} ${primaryFont.variable} relative min-h-screen bg-dark-4`}
         data-mode="dark"
       >
         <Providers locale={locale}>

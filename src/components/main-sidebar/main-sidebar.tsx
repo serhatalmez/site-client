@@ -10,7 +10,11 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
-import { Games, More } from "@/features/app/constants/sidebar";
+import {
+  getGames,
+  getMore,
+  getSidebarEvents,
+} from "@/features/app/constants/sidebar-dynamic";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { LIVE_QUERY_KEYS } from "@/features/landing/constants";
@@ -23,6 +27,7 @@ import {
   REWARDS_QUERY_KEYS,
 } from "@/features/rewards/constants";
 import { useModal } from "@/hooks/useModal";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 import GiftIcon from "@/icons/gift_filled.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import Spin from "@/icons/spin.svg";
@@ -37,9 +42,19 @@ import { Loader } from "../loader";
 import { Button } from "../ui/button";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
 import EventCardNew from "./event-card-new";
+import { AppSidebarThemeB } from "./main-sidebar-themeb";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 
+const { getTheme } = require("../../../theme.config.js");
+
 export function AppSidebar() {
+  const currentTheme = getTheme();
+
+  // If theme is themeB, render the alternative sidebar
+  if (currentTheme.sidebarTheme === "themeB") {
+    return <AppSidebarThemeB />;
+  }
+
   const { data: events } = useQuery({
     queryKey: [LIVE_QUERY_KEYS.EVENTS],
     queryFn: getEvents,
@@ -55,6 +70,11 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
+
+  // Get dynamic sidebar configuration
+  const Games = useMemo(() => getGames(), []);
+  const More = useMemo(() => getMore(), []);
+  const sidebarEventsConfig = useMemo(() => getSidebarEvents(), []);
 
   const { data: rewardsResponse, isLoading } = useQuery({
     queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
@@ -262,43 +282,16 @@ export function AppSidebar() {
                 setStates((prev) => ({ ...prev, games: open }))
               }
             />
-            {/* <div className="flex flex-col gap-2">
-              <EventCard
-                prizePool={
-                  events?.data?.leaderboard?.prizeDistribution?.reduce(
-                    (acc, curr) => acc + curr,
-                    0,
-                  ) ?? 0
-                }
-                endDate={events?.data?.leaderboard?.endDate ?? ""}
-                icon={
-                  "https://cdn.csgold.bet/assets/v2/lb/golden_kings_fullsize.webp"
-                }
-                route={"/leaderboard?tab=leaderboard"}
-                color={"#F0B90B"}
-                variant="gold"
-                svgIcon={Coin}
-              />
-              <EventCard
-                prizePool={events?.data?.raffle?.prize ?? 0}
-                endDate={events?.data?.raffle?.endDate ?? ""}
-                icon={
-                  "https://media.discordapp.net/attachments/1345929085175599185/1436016322885718179/mafia-raffle-fullsize.webp?ex=690e11eb&is=690cc06b&hm=63680fb1e65e28364ce784948f4fecf5244c3d4a3148fdec22d7322df29024a4&=&format=webp&width=1215&height=842"
-                }
-                route={"/leaderboard?tab=raffle"}
-                color={"#B03535"}
-                variant="red"
-                svgIcon={Ticket}
-              />
-            </div> */}
 
-            <EventCardNew
-              route="/leaderboard?tab=raffle"
-              icon="https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp"
-              background="https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp"
-              enterButtonVariant="red"
-              size={open ? "default" : "icon"}
-            />
+            {sidebarEventsConfig.showRaffleCard && (
+              <EventCardNew
+                route={sidebarEventsConfig.raffleRoute}
+                icon={sidebarEventsConfig.raffleIcon}
+                background={sidebarEventsConfig.raffleBackground}
+                enterButtonVariant="red"
+                size={open ? "default" : "icon"}
+              />
+            )}
 
             <SidebarMenuSection
               title={defineMessage({
