@@ -1,23 +1,4 @@
 {
-  "name": "csgold-client-v1",
-  "version": "0.1.1",
-  "private": true,
-  "scripts": {
-    "prebuild": "yarn typegen && yarn lextract && yarn lcompile",
-    "build": "next build",
-    "dev": "next dev",
-    "format": "next lint --fix && prettier '**/*.{json,yaml}' --write --ignore-path .gitignore",
-    "knip": "knip",
-    "lint": "next lint",
-    "prepare": "husky install",
-    "start": "next start",
-    "deploy:prod": "npx sst deploy --stage production",
-    "deploy:dev": "npx sst deploy --stage dev",
-    "sso": "aws sso login --sso-session=csgold",
-    "lextract": "lingui extract",
-    "lcompile": "lingui compile",
-    "typegen": "sanity typegen generate"
-  },
   "dependencies": {
     "@headlessui/react": "^2.1.2",
     "@imgproxy/imgproxy-js-core": "^1.4.0",
@@ -114,5 +95,24 @@
     "tsconfig-paths-webpack-plugin": "^4.2.0",
     "twglow": "^0.0.10",
     "typescript": "^5.8.3"
-  }
+  },
+  "name": "csgold-client-v1",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "deploy:dev": "npx sst deploy --stage dev",
+    "deploy:prod": "npx sst deploy --stage production",
+    "dev": "next dev",
+    "format": "next lint --fix && prettier '**/*.{json,yaml}' --write --ignore-path .gitignore",
+    "knip": "knip",
+    "lcompile": "lingui compile",
+    "lextract": "lingui extract",
+    "lint": "next lint",
+    "prebuild": "yarn typegen && yarn lextract && yarn lcompile",
+    "prepare": "husky install",
+    "sso": "aws sso login --sso-session=csgold",
+    "start": "next start",
+    "typegen": "sanity typegen generate"
+  },
+  "version": "0.1.1"
 }
