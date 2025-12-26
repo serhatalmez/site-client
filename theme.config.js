@@ -51,29 +51,55 @@ const themes = {
         light: "#9C7BFF",
       },
     },
+    boxShadow: {
+      // PRIMARY BUTTON
+      "buttons-primary-default":
+        "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(228, 165, 12, 1)",
+      "buttons-primary-hover":
+        "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(218, 172, 62, 1)",
+      "buttons-primary-active":
+        "0px 1px 0px 0px rgba(253, 216, 105, 1) inset",
+      // SWITCH PRIMARY
+      "switch-primary":
+        "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
+      // GOLD GLOW
+      "gold-glow": "0px 0px 10px 0px rgba(255, 201, 26, 0.5)",
+    },
+    backgroundImage: {
+      "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
+      "gold-stripe":
+        "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
+      "gold-stripe-announcement":
+        "repeating-linear-gradient(45deg, #F4B62010 0px, #0d0d0d 1px, #0d0d0d 5px)",
+      "qr-secret":
+        "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
+      "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
+      "battle-border-yellow":
+        "linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)",
+    },
   },
   siteB: {
-    name: "Site B - Blue Theme",
+    name: "Site B - Red Theme",
     colors: {
       yellow: {
-        1: "#69D4FD",
-        2: "#1AA8FF",
-        3: "#0C8AE4",
-        4: "#133E4A",
+        1: "#FD8069",
+        2: "#FF4D1A",
+        3: "#E4320C",
+        4: "#4A1913",
       },
       dark: {
-        1: "#1A2332",
-        2: "#141822",
-        3: "#111520",
-        4: "#0E121B",
-        5: "#0C0F17",
+        1: "#202430",
+        2: "#181A22",
+        3: "#15171E",
+        4: "#13141B",
+        5: "#101117",
       },
       light: {
         1: "#FFFFFF",
-        2: "#9DB5C0",
-        3: "#708489",
-        4: "#5A6A71",
-        5: "#314043",
+        2: "#9DA6C0",
+        3: "#707689",
+        4: "#5A6071",
+        5: "#313643",
       },
       red: {
         1: "#FF7676",
@@ -88,18 +114,44 @@ const themes = {
         4: "#21482C",
       },
       purple: {
-        1: "#1AA8FF",
-        2: "#69D4FD",
+        1: "#FF4D1A",
+        2: "#FD8069",
       },
       primary: {
-        DEFAULT: "#1AA8FF", // Blue
-        hover: "#0C8AE4",
-        light: "#69D4FD",
+        DEFAULT: "#FF4D1A", // Red
+        hover: "#E4320C",
+        light: "#FD8069",
       },
       accent: {
-        DEFAULT: "#1AA8FF", // Blue
-        light: "#69D4FD",
+        DEFAULT: "#FF4D1A", // Red
+        light: "#FD8069",
       },
+    },
+    boxShadow: {
+      // PRIMARY BUTTON - Red theme
+      "buttons-primary-default":
+        "0px 1px 0px 0px rgba(253, 128, 105, 1) inset, 0px 2px 0px 0px rgba(228, 50, 12, 1)",
+      "buttons-primary-hover":
+        "0px 1px 0px 0px rgba(253, 128, 105, 1) inset, 0px 2px 0px 0px rgba(218, 72, 62, 1)",
+      "buttons-primary-active":
+        "0px 1px 0px 0px rgba(253, 128, 105, 1) inset",
+      // SWITCH PRIMARY - Red theme
+      "switch-primary":
+        "0px 0px 6px 0px rgba(255, 77, 26, 0.40), 0px 1.2px 0px 0px #E4320C, 0px 0.6px 0px 0px #FD8069 inset",
+      // RED GLOW
+      "gold-glow": "0px 0px 10px 0px rgba(255, 77, 26, 0.5)",
+    },
+    backgroundImage: {
+      "gold-card": "linear-gradient(180deg, #FF4D1A 0%, #FF4D1A 100%)",
+      "gold-stripe":
+        "repeating-linear-gradient(-65deg, #F88D7C, #F88D7C 10px, #F55039 10px, #F55039 20px)",
+      "gold-stripe-announcement":
+        "repeating-linear-gradient(45deg, #F4462010 0px, #0d0d0d 1px, #0d0d0d 5px)",
+      "qr-secret":
+        "linear-gradient(180deg, rgba(255, 77, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
+      "rain-popup-gold": "linear-gradient(0deg, #CB2102 0%, #522010 100%)",
+      "battle-border-yellow":
+        "linear-gradient(to right, #E4320C 0%, transparent 10%, transparent 90%, #E4320C 100%)",
     },
   },
 };

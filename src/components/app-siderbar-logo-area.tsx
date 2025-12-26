@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { getClientLocale } from "@/utils/locale";
 import { settings } from "@/utils/settings";
+import { getTheme } from "@/utils/site-theme";
 
 const LogoArea = ({ footer }: { footer?: boolean }) => {
   const router = useRouter();
@@ -24,11 +25,17 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
     >
       <Image
         src={
-          locale === "pt"
-            ? "/shared/brazil-logo.webp"
-            : settings.eventMode === "xmas"
-              ? "/shared/xmas-logo.svg"
-              : "/shared/logo.svg"
+          getTheme() === "siteA"
+            ? locale === "pt"
+              ? "/shared/brazil-logo.webp"
+              : settings.eventMode === "xmas"
+                ? "/shared/xmas-logo.svg"
+                : "/shared/logo.svg"
+            : locale === "pt"
+              ? "/shared/site-b/brazil-logo.webp"
+              : settings.eventMode === "xmas"
+                ? "/shared/site-b/xmas-logo.webp"
+                : "/shared/site-b/logo.webp"
         }
         alt="CSGOLD"
         width={footer ? 220 : 166}

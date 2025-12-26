@@ -84,14 +84,10 @@ module.exports = {
         },
       },
       boxShadow: {
-        // PRIMARY BUTTON
-        "buttons-primary-default":
-          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(228, 165, 12, 1)",
-        "buttons-primary-hover":
-          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(218, 172, 62, 1)",
-        "buttons-primary-active":
-          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset",
-        // SECONDARY BUTTON
+        // Theme-aware shadows (primary button, switch, glow)
+        ...currentTheme.boxShadow,
+        
+        // SECONDARY BUTTON (theme-neutral)
         "buttons-secondary-default":
           "0px 1px 0px 0px rgba(39, 44, 58, 1) inset",
         "buttons-secondary-hover": "0px 1px 0px 0px rgba(46, 52, 70, 1) inset",
@@ -111,14 +107,11 @@ module.exports = {
         // SWITCH DEFAULT
         "switch-default":
           "0px 1.2px 0px 0px #444958, 0px 0.6px 0px 0px #7D859E inset",
-        "switch-primary":
-          "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
 
-        // ADDITIONAL SHADOWS
+        // ADDITIONAL SHADOWS (theme-neutral)
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         "dark-2-box":
           "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
-        "gold-glow": "0px 0px 10px 0px rgba(255, 201, 26, 0.5)",
         "top-three":
           "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
         "lb-entries": "0px 2px 0px #1B1E28, inset 0px 1.5px 0px #272C3A",
@@ -128,26 +121,23 @@ module.exports = {
         "item-shadow": "0px 13px 8px #00000075",
       },
       backgroundImage: {
+        // Theme-aware backgrounds
+        ...currentTheme.backgroundImage,
+        
+        // Theme-neutral backgrounds
         "maintenance-artwork":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
         "maintenance-bg":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
         "roulette-gradient":
           "linear-gradient(90deg, #11100F 0%, transparent 20%)",
-        "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
         "bait-card": "linear-gradient(180deg, #D32F2F 0%, #D32F2F 100%)",
         "white-card": "linear-gradient(180deg, #ffffff 0%, #ffffff 100%)",
         "dark-card": "linear-gradient(180deg, #212631 0%, #212631 100%)",
-        "gold-stripe":
-          "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
-        "gold-stripe-announcement":
-          "repeating-linear-gradient(45deg, #F4B62010 0px, #0d0d0d 1px, #0d0d0d 5px)",
         "fade-to-background":
           "linear-gradient(180deg, rgba(19, 20, 27, 0) 0%, #121319 100%)",
         "white-fade-to-background":
           "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0) 100%)",
-        "qr-secret":
-          "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
         "affiliates-banner":
           "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
         "landing-banner":
@@ -156,13 +146,10 @@ module.exports = {
           "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
         "battle-border-green":
           "linear-gradient(to right, #71E42A 0%, transparent 10%, transparent 90%, #71E42A 100%)",
-        "battle-border-yellow":
-          "linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)",
         "battle-border-red":
           "linear-gradient(to right, #FF4D4D 0%, transparent 10%, transparent 90%, #FF4D4D 100%)",
         "spin-card-ct":
           "radial-gradient(192.92% 192.92% at -55.42% -98.33%, #657597 0%, #212631 100%)",
-        "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
         "spin-overlay":
           "linear-gradient(90deg, #13141B 0%, transparent 30%, transparent 70%, #13141B 100%)",
         "profile-progress":
