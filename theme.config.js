@@ -23,6 +23,7 @@ const themes = {
       primary: "euclid", // Euclid Circular A
       secondary: "bungee", // Bungee
     },
+    eventMode: "xmas",
     sidebarTheme: "themeA",
     sidebar: {
       // Sidebar menu items configuration for siteA
@@ -144,6 +145,7 @@ const themes = {
       primary: "euclid", // Hype 1800
       secondary: "bungee", // Bungee
     },
+    eventMode: "",
     sidebarTheme: "themeB",
     sidebar: {
       // Sidebar menu items configuration for siteB - Different order
