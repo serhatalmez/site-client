@@ -22,10 +22,13 @@ import { Toaster } from "@/components/toaster";
 import { UserHydrator } from "@/components/user-hydrator";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getMeServer } from "@/features/user/server-domain";
-import { getServerLocale } from "@/utils/locale";
 import { generateLayoutMetadata } from "@/lib/generate-layout";
+import { getSiteConfig } from "@/lib/site-config";
+import { getServerLocale } from "@/utils/locale";
 import { i18n } from "@lingui/core";
 import { Metadata } from "next";
+
+const siteConfig = getSiteConfig();
 
 const bungee = Bungee({
   subsets: ["latin"],
@@ -61,38 +64,35 @@ const euclid = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://csgold.gg"),
-  title: "CSGOLD.gg — Play CS2 (CS:GO) Cases, Spin",
-  description:
-    "CSGOLD.gg is the ultimate destination for CS2 case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
-  keywords: ["cs2", "cases", "skins", "csgold", "gaming", "csgo"],
+  metadataBase: new URL(siteConfig.url),
+  title: `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
+  description: siteConfig.description,
+  keywords: ["cs2", "cases", "skins", siteConfig.brandName.toLowerCase(), "gaming", "csgo"],
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://csgold.gg/",
+    url: `${siteConfig.url}/`,
     images: [
       {
-        url: "https://csgold.gg/og-image.png",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "CSGOLD.gg - Play CS2 (CS:GO) Cases and Spin",
+        alt: `${siteConfig.siteName} - Play CS2 (CS:GO) Cases and Spin`,
       },
     ],
-    siteName: "CSGOLD.gg",
-    title: "CSGOLD.gg — Play CS2 (CS:GO) Cases, Spin",
-    description:
-      "CSGOLD.gg is the ultimate destination for CS2 case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
+    siteName: siteConfig.siteName,
+    title: `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
+    description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSGOLD.gg — Play CS2 (CS:GO) Cases, Spin",
-    description:
-      "CSGOLD.gg is the ultimate destination for CS2 case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
+    title: `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
+    description: siteConfig.description,
     creator: "@csgoldbet",
-    images: ["https://csgold.gg/og-image.png"],
+    images: [siteConfig.ogImage],
   },
   alternates: {
-    canonical: "https://csgold.gg",
+    canonical: siteConfig.url,
   },
   robots: {
     index: true,

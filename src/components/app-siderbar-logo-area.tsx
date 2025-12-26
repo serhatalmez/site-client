@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 
 import { getClientLocale } from "@/utils/locale";
 import { settings } from "@/utils/settings";
-import { getTheme } from "@/utils/site-theme";
 
 const LogoArea = ({ footer }: { footer?: boolean }) => {
   const router = useRouter();
@@ -14,7 +13,7 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
     router.push("/");
   };
 
-  const theme = getTheme();
+  const theme = settings.siteTheme;
 
   return (
     <Link

@@ -17,11 +17,13 @@ import { Imgproxy } from "./imgproxy";
 import { LanguageSelector } from "./language-selector";
 
 import { IUser } from "@/features/user/types";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const Footer = React.memo(({ user }: { user: IUser | null }) => {
   const { me: storeMe } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { toggle } = useDebug();
   const [mounted, setMounted] = React.useState(false);
+  const siteConfig = useSiteConfig();
 
   React.useEffect(() => {
     setMounted(true);
@@ -32,7 +34,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
   // Only use clipboard and toggle on client
   const copySupportEmail = () => {
     if (typeof window !== "undefined" && navigator?.clipboard) {
-      navigator.clipboard.writeText("support@csgold.gg");
+      navigator.clipboard.writeText(siteConfig.supportEmail);
     }
   };
 
@@ -44,12 +46,10 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
             <LogoArea footer />
             <div className="flex flex-col gap-6">
               <div className="text-sm font-medium  text-light-2">
-                The Fastest Growing CS2 (CS:GO) Unboxing Site. <br />
+                {siteConfig.tagline} <br />
                 <br />{" "}
                 <span className="text-light-3">
-                  CSGOLD.gg is independent and not affiliated with, endorsed by,
-                  or connected to Counter-Strike, Valve LLC, Steam, or any of
-                  its subsidiaries or affiliates.
+                  {siteConfig.disclaimer}
                 </span>
               </div>
 
@@ -57,7 +57,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
                 className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-2 hover:text-yellow-2"
                 onClick={() => copySupportEmail()}
               >
-                <p className="uppercase">support@csgold.gg</p>
+                <p className="uppercase">{siteConfig.supportEmail}</p>
                 <Copy className="size-4" />
               </div>
             </div>
@@ -119,13 +119,13 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
         <div className="mt-3 h-px w-full bg-dark-1" />
         <div className="flex w-full justify-between gap-3 max-lg:flex-col">
           <p className="text-xs font-semibold">
-            &copy; 2025 <span onDoubleClick={toggle}>CSGOLD.gg</span> |{" "}
+            &copy; 2025 <span onDoubleClick={toggle}>{siteConfig.siteName}</span> |{" "}
             <Trans id="footer.description.3">All rights reserved.</Trans>
           </p>
           <p className="text-xs font-medium">
-            CSGOLD{" "}
+            {siteConfig.brandName}{" "}
             <Trans id="footer.description.2">is owned and operated by </Trans>
-            Opuline LTD located at Kalymnou 1, 6037, Larnaca, Cyprus.
+            {siteConfig.companyName} located at {siteConfig.companyAddress}.
           </p>
         </div>
       </div>

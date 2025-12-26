@@ -4,6 +4,19 @@
 const themes = {
   siteA: {
     name: "Site A - Gold Theme",
+    siteInfo: {
+      siteName: "CSGOLD.gg",
+      brandName: "CSGOLD",
+      domain: "csgold.gg",
+      url: "https://csgold.gg",
+      supportEmail: "support@csgold.gg",
+      companyName: "Opuline LTD",
+      companyAddress: "Kalymnou 1, 6037, Larnaca, Cyprus",
+      tagline: "The Fastest Growing CS2 (CS:GO) Unboxing Site",
+      description: "CSGOLD.gg is the ultimate destination for CS2 case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
+      disclaimer: "CSGOLD.gg is independent and not affiliated with, endorsed by, or connected to Counter-Strike, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
+      ogImage: "https://csgold.gg/og-image.png",
+    },
     colors: {
       yellow: {
         1: "#FDD869",
@@ -80,6 +93,19 @@ const themes = {
   },
   siteB: {
     name: "Site B - Red Theme",
+    siteInfo: {
+      siteName: "RUSTSILO.com",
+      brandName: "RUSTSILO",
+      domain: "rustsilo.com",
+      url: "https://rustsilo.com",
+      supportEmail: "support@rustsilo.com",
+      companyName: "Opuline LTD",
+      companyAddress: "Kalymnou 1, 6037, Larnaca, Cyprus",
+      tagline: "The Hottest Rust Unboxing Experience",
+      description: "RUSTSILO.com is the ultimate destination for rust case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
+      disclaimer: "RUSTSILO.com is independent and not affiliated with, endorsed by, or connected to Rust, Facepunch Studios, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
+      ogImage: "https://rustsilo.com/og-image.png",
+    },
     colors: {
       yellow: {
         1: "#FD8069",
@@ -162,7 +188,14 @@ const getTheme = () => {
   return themes[themeName] || themes.siteA;
 };
 
+// Get site configuration info only
+const getSiteConfig = () => {
+  const theme = getTheme();
+  return theme.siteInfo;
+};
+
 module.exports = {
   themes,
   getTheme,
+  getSiteConfig,
 };

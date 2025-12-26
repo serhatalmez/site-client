@@ -4,10 +4,12 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { useAppStore } from "@/features/app/store";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const BlockedPage = () => {
   const { serverInfo } = useAppStore();
   const [blockedCountry, setBlockedCountry] = useState<string | null>(null);
+  const siteConfig = useSiteConfig();
 
   useEffect(() => {
     if (serverInfo?.blockedCountry) {
@@ -33,7 +35,7 @@ const BlockedPage = () => {
 
         <div className="my-7 flex flex-col gap-2 border border-error-toast bg-gradient-to-t from-transparent to-error-toast/10 px-1 py-2">
           <div className="text-xl text-white">
-            CSGold is not available in your country.
+            {siteConfig.brandName} is not available in your country.
           </div>
           <div className="text-sm text-foreground">{blockedCountry}</div>
         </div>
@@ -50,10 +52,10 @@ const BlockedPage = () => {
             connections and attempt again. If the issue persists, feel free to
             reach out to our support team at{" "}
             <a
-              href="mailto:support@csgold.gg"
+              href={`mailto:${siteConfig.supportEmail}`}
               className="text-white underline"
             >
-              support@csgold.gg
+              {siteConfig.supportEmail}
             </a>{" "}
             for assistance.
           </div>
