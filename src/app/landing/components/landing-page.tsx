@@ -230,7 +230,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                   key={index}
                   path={game.path}
                   imagePath={game.imagePath}
-                  isComingSoon={game.isComingSoon}
+                  // isComingSoon={game.isComingSoon}
                 />
               ),
             )}
