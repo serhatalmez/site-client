@@ -213,7 +213,6 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                     <GameCard
                       path={game.path}
                       imagePath={game.imagePath}
-                      isComingSoon={game.isComingSoon}
                     />
                   </CarouselItem>
                 ),
