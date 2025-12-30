@@ -90,12 +90,6 @@ const gameLinks = [
     imagePath: "/assets/house_games/upgrader.webp",
     path: "/upgrader",
   },
-  {
-    name: "Coming Soon",
-    imagePath: "/assets/house_games/coming-soon.webp",
-    path: "#",
-    isComingSoon: true,
-  },
 ];
 
 const alternativeGameLinks = [
