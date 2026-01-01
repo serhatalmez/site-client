@@ -32,7 +32,8 @@ module.exports = {
         red: currentTheme.colors.red,
         green: currentTheme.colors.green,
         purple: currentTheme.colors.purple,
-        
+        header: currentTheme.colors.header,
+        chat: currentTheme.colors.chat,
         // Theme-aware primary and accent colors
         "gold-light": currentTheme.colors.primary.light,
         "gold-light-1": currentTheme.colors.primary.hover,

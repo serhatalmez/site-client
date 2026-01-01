@@ -25,6 +25,7 @@ const themes = {
     },
     eventMode: "xmas",
     sidebarTheme: "themeA",
+    disabledGames: ["spin", "mines"],
     sidebar: {
       // Sidebar menu items configuration for siteA
       games: [
@@ -88,6 +89,15 @@ const themes = {
         1: "#6B39FF",
         2: "#9C7BFF",
       },
+      header: {
+        background: "#13141b",
+      },
+      chat: {
+        background: "#101117",
+        userColor: "#FFFFFF",
+        messageColor: "#9da6c0",
+        messageBackground: "transparent",
+      },
       primary: {
         DEFAULT: "#FFC91A", // Gold
         hover: "#E4A50C",
@@ -147,6 +157,7 @@ const themes = {
     },
     eventMode: "",
     sidebarTheme: "themeB",
+    disabledGames: ["spin", "mines"],
     sidebar: {
       // Sidebar menu items configuration for siteB - Different order
       games: [
@@ -203,6 +214,15 @@ const themes = {
       purple: {
         1: "#FF4D1A",
         2: "#FD8069",
+      },
+      header: {
+        background: "#111318",
+      },
+      chat: {
+        background: "#111318",
+        userColor: "#FFFFFF",
+        messageColor: "#FFFFFF",
+        messageBackground: "#1B1F25",
       },
       primary: {
         DEFAULT: "#FF4D1A", // Red

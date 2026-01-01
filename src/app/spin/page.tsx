@@ -16,6 +16,8 @@ import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
 import { getTimeOffset } from "@/utils/get-time-offset";
 
+import { getSiteTheme } from "@/utils/get-theme";
+import { useRouter } from "next/navigation";
 import { BetComponent } from "./components/bet-input-component";
 import { Game } from "./components/game";
 import { Header } from "./components/header/header";
@@ -223,6 +225,9 @@ function SpinClient() {
   const isHistoryLoading = history.length === 0;
   const isCountsLoading = Object.values(counts).every((count) => count === 0);
   const isLoading = isHistoryLoading || isCountsLoading;
+  const router = useRouter();
+  const currentTheme = getSiteTheme();
+  if (currentTheme.disabledGames.includes("spin")) return router.push("/");
 
   return (
     <div className="-mt-4 flex w-full flex-col items-center lg:-mt-8 min-h-[calc(100vh-60px)]">

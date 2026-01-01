@@ -4,6 +4,8 @@ import React, { useCallback, useMemo } from "react";
 import { emojis } from "@/features/chat/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
+import { cn } from "@/lib/utils";
+import { getSiteTheme } from "@/utils/get-theme";
 
 const emojiMap = new Map(emojis.map((emoji) => [emoji.key, emoji.path]));
 
@@ -92,13 +94,17 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
       [message, parseMessageWithEmojisAndMentions, readerName],
     );
 
+    const currentTheme = getSiteTheme();
+
     return (
       <div
-        className={`w-full text-left text-sm font-medium leading-6 text-light-2  ${
+        className={cn(
+          "w-full text-left text-sm font-medium leading-6 text-chat-messageColor bg-chat-messageBackground",
           containsMention
             ? "bg-gradient-to-r from-yellow-2/10 to-yellow-2/0"
-            : ""
-        }`}
+            : "",
+          currentTheme.sidebarTheme === "themeB" && "p-2 !font-normal",
+        )}
         style={{
           wordBreak: "break-word",
         }}
@@ -112,3 +118,4 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
 MessageContent.displayName = "MessageContent";
 
 export { MessageContent };
+

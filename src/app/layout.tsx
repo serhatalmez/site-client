@@ -24,12 +24,12 @@ import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getMeServer } from "@/features/user/server-domain";
 import { generateLayoutMetadata } from "@/lib/generate-layout";
 import { getSiteConfig } from "@/lib/site-config";
+import { getSiteTheme } from "@/utils/get-theme";
 import { getServerLocale } from "@/utils/locale";
 import { i18n } from "@lingui/core";
 import { Metadata } from "next";
 
-const { getTheme } = require('../../theme.config.js');
-const currentTheme = getTheme();
+const currentTheme = getSiteTheme();
 const siteConfig = getSiteConfig();
 
 const bungee = Bungee({

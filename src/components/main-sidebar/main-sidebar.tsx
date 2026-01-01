@@ -38,6 +38,7 @@ import {
   transformRakeCaseForModal,
 } from "@/utils/rewards-data-transform";
 
+import { getSiteTheme } from "@/utils/get-theme";
 import { Loader } from "../loader";
 import { Button } from "../ui/button";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
@@ -45,10 +46,8 @@ import EventCardNew from "./event-card-new";
 import { AppSidebarThemeB } from "./main-sidebar-themeb";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 
-const { getTheme } = require("../../../theme.config.js");
-
 export function AppSidebar() {
-  const currentTheme = getTheme();
+  const currentTheme = getSiteTheme();
 
   // If theme is themeB, render the alternative sidebar
   if (currentTheme.sidebarTheme === "themeB") {

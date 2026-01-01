@@ -17,6 +17,7 @@ import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
 import { cn } from "@/lib/utils";
 
+import { getSiteTheme } from "@/utils/get-theme";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent } from "../ui/popover";
 import { ChatEmbeddedBattle } from "./app-chat-embedded-battle";
@@ -66,13 +67,16 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
       );
     }, [message]);
 
+    const currentTheme = getSiteTheme();
+
     return (
       <Popover>
         <PopoverTrigger className={messageClassNames}>
           <div
-            className={
-              "break-word relative size-full grow whitespace-pre-wrap break-all"
-            }
+            className={cn(
+              "break-word relative size-full grow whitespace-pre-wrap break-all",
+              currentTheme.sidebarTheme === "themeB" && "flex flex-col gap-1",
+            )}
           >
             {isMessageUserOrSystem && (
               <div
@@ -182,3 +186,4 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 ChatMessage.displayName = "ChatMessage";
 
 export { ChatMessage };
+

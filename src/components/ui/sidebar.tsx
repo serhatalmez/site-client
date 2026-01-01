@@ -122,7 +122,7 @@ const Sidebar = React.forwardRef<
         >
           <div
             data-sidebar="sidebar"
-            className="flex size-full flex-col bg-dark-5"
+            className="flex size-full flex-col bg-chat-background"
           >
             {children}
           </div>
@@ -346,5 +346,6 @@ export {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
+  SidebarSeparator
 };
+

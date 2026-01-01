@@ -23,10 +23,12 @@ import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
 
+import { getSiteTheme } from "@/utils/get-theme";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
+import { RainPopupSecondary } from "./app-rain-secondary";
 import { ChatInput } from "./chat-input";
 
 export function AppChat() {
@@ -139,6 +141,8 @@ export function AppChat() {
     }
   };
 
+  const currentTheme = getSiteTheme();
+
   return (
     <div
       style={
@@ -150,7 +154,7 @@ export function AppChat() {
       className={"group/sidebar-wrapper flex min-h-svh"}
     >
       <Sidebar
-        className="overflow-hidden !bg-dark-5"
+        className="overflow-hidden bg-chat-background"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -170,7 +174,8 @@ export function AppChat() {
         >
           <div className="relative flex w-full items-center justify-between text-sm">
             <ChatOverlay />
-            <RainPopup />
+            {currentTheme.sidebarTheme === "themeA" && <RainPopup />}
+            {currentTheme.sidebarTheme === "themeB" && <RainPopupSecondary />}
             <span className="pl-3 text-base font-semibold text-white">
               Chat
             </span>

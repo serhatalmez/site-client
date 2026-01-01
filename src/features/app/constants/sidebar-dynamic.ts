@@ -13,11 +13,9 @@ import SupportIcon from "@/icons/support.svg";
 import Upgrader from "@/icons/upgrader.svg";
 import Vault from "@/icons/vault.svg";
 
+import { getSiteTheme } from "@/utils/get-theme";
 import { useAppStore } from "../store";
 import type { SidebarMenuItemType } from "../types/sidebar";
-
-// Import theme configuration
-const { getTheme } = require('../../../../theme.config.js');
 
 // Icon mapping
 const iconMap: Record<string, any> = {
@@ -66,13 +64,13 @@ const descriptionMap: Record<string, any> = {
 
 // Get current theme's sidebar config
 const getSidebarConfig = () => {
-  const theme = getTheme();
+  const theme = getSiteTheme();
   return theme.sidebar;
 };
 
 // Build menu items from theme config
 const buildMenuItems = (items: any[]): SidebarMenuItemType[] => {
-  const theme = getTheme();
+  const theme = getSiteTheme();
   
   return items.map(item => {
     const menuItem: SidebarMenuItemType = {

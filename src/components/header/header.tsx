@@ -174,7 +174,7 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="relative top-0 mb-0 flex w-full justify-center border-b border-dark-1 bg-dark-4 bg-clip-padding">
+    <div className="relative top-0 mb-0 flex w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding">
       <div className="main-padding flex h-[60px] w-full flex-row items-center justify-between">
         <div className="flex items-center gap-3">
           <Button
