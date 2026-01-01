@@ -39,7 +39,7 @@ const UpgraderRollChanger = ({
     const newAmount = calculateWager(skinValue || 0, value / 100);
     if (newAmount > maxBet) {
       toast.error(
-        "Invalid win percentage for this item, maximum play amount of " +
+        "Invalid win percentage for this item, maximum bet amount of " +
           maxBet +
           " coins exceeded.",
       );
@@ -48,7 +48,7 @@ const UpgraderRollChanger = ({
 
     if (newAmount < minBet) {
       toast.error(
-        "Invalid win percentage for this item, minimum play amount of " +
+        "Invalid win percentage for this item, minimum bet amount of " +
           minBet +
           " coins not reached.",
       );

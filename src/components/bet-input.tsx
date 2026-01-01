@@ -86,13 +86,13 @@ const BetInput = ({
     const amount = tempValue;
     setAmount(isNaN(amount) ? minAmount : amount);
     if (amount < minAmount) {
-      toast.error(`Minimum play amount for this item is ${minAmount} coins.`);
+      toast.error(`Minimum bet amount for this item is ${minAmount} coins.`);
       setTempValue(minAmount);
       return;
     }
 
     if (amount > maxAmount) {
-      toast.error(`Maximum play amount for this item is ${maxAmount} coins.`);
+      toast.error(`Maximum bet amount for this item is ${maxAmount} coins.`);
       setTempValue(maxAmount);
       return;
     }
@@ -150,7 +150,7 @@ const BetInput = ({
             onBlur={useBlur ? handleBlur : undefined}
             placeholder={i18n._({
               id: "enter.play.amount",
-              message: "Enter play amount",
+              message: "Enter bet amount",
             })}
             value={
               useBlur

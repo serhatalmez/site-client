@@ -132,7 +132,7 @@ function MinesBetContainer({
       </div>
       <div className="flex w-full flex-col gap-3">
         <p className="text-sm font-medium text-light-2">
-          <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
+          <Trans id="minesBetContainer.playAmount">Bet Amount</Trans>
         </p>
 
         <BetInput

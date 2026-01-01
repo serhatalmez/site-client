@@ -38,6 +38,7 @@ const PageWrapper = ({
 
   const isMatchBetting =
     pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
+
   const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
 
   useEffect(() => {
@@ -55,7 +56,7 @@ const PageWrapper = ({
       // mobile navbar pb-16
       data-page-wrapper="true"
       data-match-betting={isMatchBetting ? "true" : "false"}
-      className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
+      className={`hide-scrollbar relative flex min-w-0 flex-1 flex-col max-md:pb-16`}
     >
       {settings.eventMode === "xmas" &&
         hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
@@ -91,11 +92,10 @@ const PageWrapper = ({
             <DebugPanel />
           </m.div>
         </LazyMotion>
+        <Footer user={user} />
       </div>
-      <Footer user={user} />
     </div>
   );
 };
 
 export { PageWrapper };
-

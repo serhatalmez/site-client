@@ -43,6 +43,7 @@ import ItemCard from "@/components/item-card";
 import type { UpgraderSkinInterface } from "@/features/upgrader/types";
 import SearchIcon from "@/icons/search.svg";
 import { getPriceColorKey } from "@/utils/price-to-color";
+import { Search } from "lucide-react";
 const UpgraderItemsList = ({
   handleSelectSkin,
   currentPlayAmount,
@@ -95,20 +96,18 @@ const UpgraderItemsList = ({
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex w-full justify-between gap-3 max-md:flex-col">
-        <div className="flex w-full items-center gap-2 rounded bg-dark-2 px-4 py-3">
-          <SearchIcon className="size-4 text-light-4" />
-          <Input
-            type="text"
-            placeholder={i18n._({
-              id: "upgrade.search.items",
-              message: "Search items...",
-            })}
-            className="h-fit w-full bg-transparent p-0 text-light-3 placeholder:text-light-5 focus:outline-none"
-            variant="transparent"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
+        <Input
+          type="text"
+          placeholder={i18n._({
+            id: "upgrade.search.items",
+            message: "Search items...",
+          })}
+          className="h-fit w-full bg-themeC-4 text-themeC-2 placeholder:text-themeC-5 focus:outline-none"
+          icon={<Search className="size-4 text-themeC-5" />}
+          variant={"secondary"}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
         <div className="flex w-2/4 items-center gap-3 max-md:w-full">
           <Select
             value={filters.priceRange.toString() || "All"}
@@ -116,7 +115,10 @@ const UpgraderItemsList = ({
               setFilters((prev) => ({ ...prev, priceRange: Number(value) }));
             }}
           >
-            <SelectTrigger className="size-full rounded bg-dark-2 text-xs max-md:h-10 max-md:w-full">
+            <SelectTrigger
+              variant="secondary"
+              className="size-full text-xs max-md:h-10 max-md:w-full"
+            >
               <SelectValue
                 placeholder={<Trans id="price.range.all">All</Trans>}
               />
@@ -145,7 +147,10 @@ const UpgraderItemsList = ({
               }))
             }
           >
-            <SelectTrigger className="size-full truncate rounded bg-dark-2 text-xs max-md:h-10 max-md:w-full">
+            <SelectTrigger
+              variant="secondary"
+              className="size-full truncate text-xs max-md:h-10 max-md:w-full"
+            >
               <SelectValue placeholder={i18n._(msg`Price Descending`)} />
             </SelectTrigger>
             <SelectContent>

@@ -128,7 +128,7 @@ export function AppSidebarThemeC() {
       >
         <div
           className={cn(
-            "flex h-[80px] flex-row items-center justify-between gap-3 mb-1 px-6 border-b border-header-border group-data-[collapsible=icon]:mb-3 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
+            "flex h-[80px] flex-row items-center justify-between gap-3 mb-1 px-4 border-b border-header-border group-data-[collapsible=icon]:mb-3 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
             "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0",
           )}
         >
@@ -165,7 +165,7 @@ export function AppSidebarThemeC() {
             </Button>
           </div>
         </div>
-        <SidebarContent className="px-6 pt-4 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
+        <SidebarContent className="px-4 pt-4 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
           <div
             className={cn(
               "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-2 pb-4",

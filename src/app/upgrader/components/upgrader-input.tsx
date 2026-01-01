@@ -36,7 +36,7 @@ const UpgraderInput = ({
     <div className="bg-themeC-4 z-50 flex h-full flex-col items-center justify-center gap-3 rounded-b-xl p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
       <div className="flex flex-col gap-3">
         <div className="text-sm font-medium text-light-2">
-          <Trans id="upgrader.playAmount">Play Amount</Trans>
+          <Trans id="upgrader.playAmount">Bet Amount</Trans>
         </div>
         <BetInput
           variant="no-extra-buttons"
