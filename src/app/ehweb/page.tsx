@@ -166,7 +166,7 @@ export default function MatchBettingCatchAll() {
   }, [chatOpen]);
 
   return (
-    <div className="max-w-full">
+    <div className="max-w-full w-full">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

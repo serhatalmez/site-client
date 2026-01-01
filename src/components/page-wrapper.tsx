@@ -14,7 +14,15 @@ import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
-const hasChristmasDecorations = ["/", "/battles", "/match-betting", "/upgrader", "/mines", "/cases", "/spin"];
+const hasChristmasDecorations = [
+  "/",
+  "/battles",
+  "/match-betting",
+  "/upgrader",
+  "/mines",
+  "/cases",
+  "/spin",
+];
 
 const PageWrapper = ({
   children,
@@ -29,6 +37,7 @@ const PageWrapper = ({
 
   const isMatchBetting =
     pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
+
   const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
 
   useEffect(() => {
@@ -39,17 +48,18 @@ const PageWrapper = ({
       });
     }
   }, [pathname]);
-  
+
   return (
     <div
       ref={containerRef}
       // mobile navbar pb-16
       data-page-wrapper="true"
       data-match-betting={isMatchBetting ? "true" : "false"}
-      className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
+      className={`hide-scrollbar relative flex min-w-0 flex-1 flex-col max-md:pb-16`}
     >
-      {settings.eventMode === "xmas" && hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
-      
+      {settings.eventMode === "xmas" &&
+        hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
+
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>
@@ -69,11 +79,10 @@ const PageWrapper = ({
             <DebugPanel />
           </m.div>
         </LazyMotion>
+        <Footer user={user} />
       </div>
-      <Footer user={user} />
     </div>
   );
 };
 
 export { PageWrapper };
-

@@ -116,9 +116,7 @@ async function AppContent({ children }: { children: React.ReactNode }) {
           <ModalsWrapper />
         </Suspense>
         <Toaster />
-        <main className="relative flex min-w-0 flex-1 flex-col">
-          <PageWrapper user={user}>{children}</PageWrapper>
-        </main>
+        <PageWrapper user={user}>{children}</PageWrapper>
 
         <AppChat />
 

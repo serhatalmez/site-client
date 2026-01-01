@@ -298,7 +298,7 @@ msgid "affiliate.banners.title"
 msgstr "Banners de Afiliados"
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/create-affiliate-branding.tsx
+#: src/components/modals/create-affiliate-branding.tsx
 msgid "affiliate.branding.download_all"
 msgstr "Baixar tudo"
 
