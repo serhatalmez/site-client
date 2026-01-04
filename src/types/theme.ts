@@ -25,10 +25,12 @@ export interface SidebarMenuItem {
 }
 
 export interface SidebarEvents {
-  showRaffleCard: boolean;
-  raffleIcon?: string;
-  raffleBackground?: string;
-  raffleRoute?: string;
+  raffle?: {
+    showRaffleCard: boolean;
+    raffleIcon: string;
+    raffleBackground: string;
+    raffleRoute: string;
+  }
 }
 
 export interface Sidebar {

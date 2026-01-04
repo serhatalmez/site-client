@@ -18,6 +18,7 @@ module.exports = {
   content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      borderRadius: currentTheme.borderRadius || {}, // Theme-specific border radius
       fontFamily: {
         bungee: ["var(--font-bungee)"],
         euclid: ["var(--font-euclid)"],

@@ -120,10 +120,11 @@ export function AppSidebarThemeB() {
             "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0",
           )}
         >
-          <div className="flex h-[64px] items-center justify-center group-data-[collapsible=icon]:order-1">
+          <div className="flex h-[64px] gap-3 w-full items-center px-3 group-data-[collapsible=icon]:order-1">
             <Button variant="link" size="icon" onClick={() => toggleSidebar()}>
               <SidebarIcon className="!size-5" />
             </Button>
+            <span className="text-sm text-light-2 group-data-[collapsible=icon]:hidden">Menu</span>
           </div>
         </div>
         <SidebarContent className="px-6 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
@@ -136,11 +137,11 @@ export function AppSidebarThemeB() {
               items={Games}
             />
 
-            {sidebarEventsConfig.showRaffleCard && (
+            {sidebarEventsConfig.raffle && (
               <EventCardNew
-                route={sidebarEventsConfig.raffleRoute}
-                icon={sidebarEventsConfig.raffleIcon}
-                background={sidebarEventsConfig.raffleBackground}
+                route={sidebarEventsConfig.raffle.raffleRoute}
+                icon={sidebarEventsConfig.raffle.raffleIcon}
+                background={sidebarEventsConfig.raffle.raffleBackground}
                 enterButtonVariant="red"
                 size={open ? "default" : "icon"}
               />

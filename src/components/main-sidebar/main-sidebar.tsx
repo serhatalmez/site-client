@@ -282,11 +282,11 @@ export function AppSidebar() {
               }
             />
 
-            {sidebarEventsConfig.showRaffleCard && (
+            {sidebarEventsConfig.raffle && (
               <EventCardNew
-                route={sidebarEventsConfig.raffleRoute}
-                icon={sidebarEventsConfig.raffleIcon}
-                background={sidebarEventsConfig.raffleBackground}
+                route={sidebarEventsConfig.raffle.raffleRoute}
+                icon={sidebarEventsConfig.raffle.raffleIcon}
+                background={sidebarEventsConfig.raffle.raffleBackground}
                 enterButtonVariant="red"
                 size={open ? "default" : "icon"}
               />

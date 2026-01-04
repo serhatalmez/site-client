@@ -45,11 +45,13 @@ const themes = {
       ],
       // Event cards configuration
       events: {
-        showRaffleCard: true,
-        raffleIcon: "https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp",
-        raffleBackground:
-          "https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp",
-        raffleRoute: "/leaderboard?tab=raffle",
+        raffle: {
+          raffleIcon:
+            "https://cdn.csgold.bet/assets/v2/event/raffle_mafia.webp",
+          raffleBackground:
+            "https://cdn.csgold.bet/assets/v2/event/raffle_mafia_event_card.webp",
+          raffleRoute: "/leaderboard?tab=raffle",
+        },
       },
     },
     colors: {
@@ -258,6 +260,17 @@ const themes = {
       "rain-popup-gold": "linear-gradient(0deg, #CB2102 0%, #522010 100%)",
       "battle-border-yellow":
         "linear-gradient(to right, #E4320C 0%, transparent 10%, transparent 90%, #E4320C 100%)",
+    },
+    borderRadius: {
+      none: "0px",
+      sm: "2px",
+      DEFAULT: "2px",
+      md: "2px",
+      lg: "2px",
+      xl: "2px",
+      "2xl": "2px",
+      "3xl": "2px",
+      full: "9999px",
     },
   },
 };
