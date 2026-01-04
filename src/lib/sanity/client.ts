@@ -1,10 +1,10 @@
-import { createClient } from 'next-sanity'
+import { createClient } from "next-sanity";
 
-import { dataset, projectId, apiVersion } from './env'
+import { dataset, projectId, apiVersion } from "./env";
 
 export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: false,
-})
+  useCdn: process.env.NODE_ENV === "production",
+});
