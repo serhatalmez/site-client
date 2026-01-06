@@ -68,11 +68,11 @@ export function SidebarMenuSectionThemeB({
                     "group/section flex items-center gap-3 border-l border-transparent rounded-r-lg p-4 transition-all duration-200",
                     "hover:bg-dark-2 hover:shadow-lg hover:border-primary",
                     "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:p-3",
-                    pathname.startsWith(item.href) &&
+                    (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) &&
                       "shadow-md border border-light-5",
                   )}
                   aria-current={
-                    pathname.startsWith(item.href) ? "true" : "false"
+                    (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) ? "true" : "false"
                   }
                   onClick={(e) => {
                     if (needsAuth && !me) {

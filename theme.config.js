@@ -163,6 +163,8 @@ const themes = {
     sidebar: {
       // Sidebar menu items configuration for siteB - Different order
       games: [
+        { id: "homepage", href: "/" },
+        { id: "marketplace", href: "/marketplace" },
         { id: "cases", href: "/cases" },
         { id: "battles", href: "/battles" },
         { id: "upgrader", href: "/upgrader" },
@@ -188,10 +190,10 @@ const themes = {
         4: "#4A1913",
       },
       dark: {
-        1: "#202430",
-        2: "#181A22",
+        1: "#292b2f",
+        2: "#1B1F25",
         3: "#15171E",
-        4: "#13141B",
+        4: "#0D1218",
         5: "#101117",
       },
       light: {

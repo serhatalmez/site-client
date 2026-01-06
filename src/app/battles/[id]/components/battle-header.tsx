@@ -13,11 +13,11 @@ import type {
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
 import LinkIcon from "@/icons/link.svg";
 import Safety from "@/icons/safety.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-
 import BattleBadges from "../../components/battle-badges";
 import { getBattleMode } from "../../utils/get-battle-mode";
 import CaseCounter from "./case-counter";
@@ -114,13 +114,7 @@ export function BattleHeader({
           </div>
 
           <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <Image
-              src="/icons/coin.svg"
-              alt=""
-              className="size-3.5"
-              width={16}
-              height={16}
-            />
+            <Coin className="size-3.5" />
             {battle.percentPaid < 1 && (
               <div className="text-light-3 line-through">
                 {battle.percentPaid < 1 &&
