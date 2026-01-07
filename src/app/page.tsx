@@ -1,7 +1,9 @@
-import { Suspense } from "react";
-import LandingPage from "./landing/components/landing-page";
 import PageFooter from "@/components/page-footer";
 import { generateLayoutMetadata } from "@/lib/generate-layout";
+import { getSiteTheme } from "@/utils/get-theme";
+import { Suspense } from "react";
+import LandingPage from "./landing/page";
+import Marketplace from "./marketplace/page";
 
 export async function generateMetadata() {
   const data = await generateLayoutMetadata("/");
@@ -10,9 +12,12 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
+  const currentTheme = getSiteTheme();
+
   return (
     <div className="flex flex-col gap-4 main-padding w-full">
-      <LandingPage />
+      {currentTheme.homeRoute === "landing" && <LandingPage />}
+      {currentTheme.homeRoute === "marketplace" && (<Marketplace />)}
       <Suspense>
         <PageFooter page="/" />
       </Suspense>

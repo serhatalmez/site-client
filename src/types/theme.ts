@@ -52,6 +52,7 @@ export interface Colors {
 
 export interface Theme {
   name: string;
+  homeRoute: string;
   siteInfo: SiteInfo;
   fonts: Fonts;
   eventMode: string;

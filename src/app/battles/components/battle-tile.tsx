@@ -164,13 +164,18 @@ const BattleTile = ({
     mode as keyof typeof GradientColorsForBattleMode
   ] || ["#2B2822", "#191B22"];
 
+  const siteTheme = process.env.NEXT_PUBLIC_SITE_THEME;
+
   const tileStyle = isHistory
     ? {
-        background: "#191B22",
+        background: siteTheme === "siteA" ? "#191B22" : "#1B1F25B2",
         boxShadow: "inset 0px 0px 0px 1px #202430",
       }
     : {
-        background: `linear-gradient(90deg, ${gradientStart} 0%, ${gradientEnd} 19.88%)`,
+        background:
+          siteTheme === "siteA"
+            ? `linear-gradient(90deg, ${gradientStart} 0%, ${gradientEnd} 19.88%)`
+            : "#1B1F25B2",
         boxShadow: "inset 0px 0px 0px 1px #202430",
         borderLeft: `2px solid ${borderColor}`,
       };
@@ -204,7 +209,12 @@ const BattleTile = ({
               isHistory={isHistory}
             />
           </div>
-          <div className="flex h-[96px] w-full items-start justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4">
+          <div
+            className={cn(
+              "flex h-[96px] w-full items-start justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4",
+              siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10"
+            )}
+          >
             <Cases
               flatCases={flatCases}
               currentRound={currentRound - 1}
