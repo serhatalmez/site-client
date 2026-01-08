@@ -70,7 +70,7 @@ export default function MatchBettingCatchAll() {
         btRef.current?.kill?.();
         void init();
       },
-      OnRecharge: () => {
+      onRecharge: () => {
         cashierModal.openModal({
           type: "DEPOSIT",
         });
