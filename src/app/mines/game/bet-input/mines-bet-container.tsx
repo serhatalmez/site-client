@@ -18,9 +18,12 @@ import { EModalType } from "@/features/modal/types";
 import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
+import Auto from "@/icons/auto.svg";
 import Coin from "@/icons/coin.svg";
+import Manual from "@/icons/manual.svg";
+import { cn } from "@/lib/utils";
 import { trackBet } from "@/utils/google";
-
+import { Trans as TransMacro } from "@lingui/react/macro";
 import MinesAmountInput from "./mines-amount-input";
 
 function MinesBetContainer({
@@ -99,8 +102,34 @@ function MinesBetContainer({
     setMinesAmount(amount);
   }
 
+  const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
+
   return (
     <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
+      <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] bg-themeC-3 p-0.5">
+        <Button
+          variant={selectedTab === "manual" ? "white" : "ghost"}
+          onClick={() => setSelectedTab("manual")}
+          className="h-10 w-full gap-1.5 rounded-lg font-semibold text-xs"
+          size="xs"
+        >
+          <Manual className="size-4" />
+          <span>
+            <TransMacro id="sidebar.mines.tab.manual">Manual</TransMacro>
+          </span>
+        </Button>
+        <Button
+          variant={selectedTab === "auto" ? "white" : "ghost"}
+          onClick={() => setSelectedTab("auto")}
+          className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold"
+          size="xs"
+        >
+          <Auto className="size-4" />
+          <span>
+            <TransMacro id="sidebar.mines.tab.auto">Auto</TransMacro>
+          </span>
+        </Button>
+      </div>
       <div className="flex w-full flex-col gap-3">
         <p className="text-sm font-medium text-light-2">
           <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
@@ -109,7 +138,7 @@ function MinesBetContainer({
         <BetInput
           betAmount={localBetAmount}
           onBetAmountChange={setLocalBetAmount}
-          variant="seperated"
+          variant="no-extra-buttons"
           maxAmount={maxBet}
           minAmount={minBet}
           inputClassName="w-full flex items-center justify-center py-1.5 md:py-3"
@@ -128,11 +157,10 @@ function MinesBetContainer({
       </div>
 
       <Button
-        variant={isActiveGame ? "green" : "default"}
-        className="w-full rounded-lg"
+        variant={isActiveGame ? "green" : "white"}
+        className={cn("w-full rounded-lg !bg-green-5")}
         loading={isCashoutLoading || isPlaceBetLoading}
         onClick={() => handleClick()}
-
         disabled={
           isActiveGame
             ? isCashoutLoading || !round.betAmount || !round.currentMultiplier

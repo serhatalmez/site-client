@@ -18,14 +18,14 @@ import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
+import MatchBetting from "@/icons/match-betting.svg";
 import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
+import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
-import { trackButtonClick, trackDeposit } from "@/utils/google";
-
-import { cn } from "@/lib/utils";
 import { getSiteTheme } from "@/utils/get-theme";
+import { trackButtonClick, trackDeposit } from "@/utils/google";
 import { settings } from "@/utils/settings";
 import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
@@ -206,8 +206,8 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex flex-row items-center gap-1.5 rounded-md bg-dark-1 px-4 py-2">
-                <Coin className="!size-3.5" />
+              <div className="flex flex-row items-center gap-1.5 rounded-md bg-[#1a1f24] px-4 py-2">
+                <MatchBetting className="!size-3.5" />
                 <AnimatedNumber
                   value={userBalance}
                   className="text-sm font-semibold text-white"
@@ -258,13 +258,13 @@ const Header = () => {
           {me ? (
             <div className="flex flex-row items-center gap-2">
               <NotificationsContainer />
-              <Button
+              {/* <Button
                 onClick={handleChatBarChange}
                 variant="ghost"
                 className="size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
               >
                 <Chat />
-              </Button>
+              </Button> */}
               <div
                 onClick={() => {
                   router.push("/profile");

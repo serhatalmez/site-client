@@ -16,6 +16,7 @@ import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 
 import { ConfigurableSnow } from "@/components/snow-assets";
+import { getSiteTheme } from "@/utils/get-theme";
 import { settings } from "@/utils/settings";
 import MinesBetContainer from "./bet-input/mines-bet-container";
 import MinesGameContainer from "./mines-game-container";
@@ -26,7 +27,7 @@ function MinesClient() {
       me: state.me,
     })),
   );
-
+  const currentTheme = getSiteTheme();
   const [round, setRound] = useState<RoundStateInterface>({
     betAmount: 0,
     minesCount: 1,
@@ -108,7 +109,7 @@ function MinesClient() {
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <GameHeader game={GameType.MINES} />
-      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-lg bg-dark-2 md:flex-row md:items-start">
+      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-lg bg-[#1a1f24] md:flex-row md:items-start">
         {settings.eventMode === "xmas" && (
           <ConfigurableSnow
             variant="2" // center
@@ -116,7 +117,7 @@ function MinesClient() {
             className="hidden 2xl:block absolute !w-20 top-1 left-6 z-0 -translate-y-1/2"
           />
         )}
-        <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[460px]">
+        <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[41.5%]">
           <MinesBetContainer
             round={round}
             onCashout={(data: MinesInterface) => {
@@ -128,7 +129,7 @@ function MinesClient() {
           />
         </div>
 
-        <div className="relative z-10 w-full overflow-hidden rounded-lg rounded-l-none bg-dark-3">
+        <div className="relative z-10 w-full overflow-hidden rounded-l-xl p-6 bg-[#11141a]">
           <MinesGameContainer
             tileClickHandler={(index: number) => {
               setRound((prev) => ({

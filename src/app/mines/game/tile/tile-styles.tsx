@@ -1,15 +1,15 @@
 const iconMap: { [key: string]: React.ReactElement } = {
   logo: (
     <img
-      src="/icons/logo-simple.svg"
-      className="size-full object-contain text-white opacity-70 mix-blend-overlay 2xl:size-[60px]"
+      src="/icons/diamonds_shadow.svg"
+      className="size-full object-contain text-white opacity-100 2xl:size-[87px]"
       draggable={false}
     />
   ),
   fish: (
     <img
-      src="/icons/logo-simple.svg"
-      className="size-full object-contain opacity-70 mix-blend-overlay 2xl:size-[60px]"
+      src="/icons/diamonds_shadow.svg"
+      className="size-full object-contain text-white opacity-100 2xl:size-[87px]"
       draggable={false}
     />
   ),
@@ -35,3 +35,4 @@ const edgeStyleMap: { [key: string]: string } = {
 };
 
 export { edgeStyleMap, iconMap, innerStyleMap };
+

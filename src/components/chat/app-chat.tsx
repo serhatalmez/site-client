@@ -29,6 +29,7 @@ import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
 import { RainPopupSecondary } from "./app-rain-secondary";
+import { RainPopupThemeC } from "./app-rain-themeC";
 import { ChatInput } from "./chat-input";
 
 export function AppChat() {
@@ -176,6 +177,7 @@ export function AppChat() {
             <ChatOverlay />
             {currentTheme.sidebarTheme === "themeA" && <RainPopup />}
             {currentTheme.sidebarTheme === "themeB" && <RainPopupSecondary />}
+            {currentTheme.sidebarTheme === "themeC" && <RainPopupThemeC />}
             <span className="pl-3 text-base font-semibold text-white">
               Chat
             </span>
@@ -188,7 +190,7 @@ export function AppChat() {
             </span>
           </div>
         </div>
-        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden px-6 pb-6">
+        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden px-4 pb-4">
           <div className="relative flex w-full flex-col items-center gap-3 px-0">
             <div
               ref={chatContainerRef}

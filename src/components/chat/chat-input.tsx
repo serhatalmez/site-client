@@ -190,7 +190,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
 
     return (
       <div className="flex w-full flex-col gap-2">
-        <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
+        <div className="relative flex h-auto w-full items-center gap-1 rounded-lg bg-[#0F1112] p-1 pl-4">
           <div className="relative flex-1">
             <div
               aria-hidden
@@ -202,7 +202,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             <textarea
               placeholder={placeHolderText}
               className={cn(
-                "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3 text-transparent caret-light-2",
+                "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-none placeholder:text-[#383C44] text-themeC-2",
                 !me && "placeholder:text-light-5 caret-light-5",
               )}
               onChange={(e) => handleInputChange(e.target.value)}
@@ -215,7 +215,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           </div>
 
           {inputLength > 120 && (
-            <div className="absolute bottom-1 right-24 text-xs text-light-5">
+            <div className="absolute bottom-1 right-24 text-xs text-themeC-2">
               {inputLength}/160
             </div>
           )}
@@ -223,8 +223,8 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           <Popover>
             <PopoverTrigger
               className={cn(
-                "flex !h-full items-center justify-center p-2 text-light-5",
-                me && "hover:text-yellow-2 text-light-3",
+                "flex !h-full items-center justify-center p-2 text-themeC-2",
+                me && "hover:text-yellow-2 text-themeC-2",
               )}
               disabled={!me}
             >
@@ -238,7 +238,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             </PopoverContent>
           </Popover>
           <Button
-            variant={"secondary"}
+            variant={"ghost"}
             className={cn(
               "!h-full min-w-[34px] p-2",
               hasUrl &&
@@ -298,3 +298,4 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
 
 ChatInput.displayName = "ChatInput";
 export { ChatInput };
+

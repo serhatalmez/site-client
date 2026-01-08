@@ -11,8 +11,8 @@ import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
 import Coin from "@/icons/coin.svg";
+import MatchBetting from "@/icons/match-betting.svg";
 import { cn } from "@/lib/utils";
-
 import { Input } from "./ui/input";
 
 interface BetInputProps {
@@ -134,13 +134,13 @@ const BetInput = ({
     <div className="flex flex-col gap-1">
       <div
         className={cn(
-          "flex justify-between rounded-lg p-2 gap-2 bg-dark-1",
+          "flex justify-between rounded-lg p-2 gap-2 bg-themeC-3",
           inputClassName,
           variant === "seperated" && "rounded-b-none",
         )}
       >
         <div className="flex w-full items-center gap-3 pl-2">
-          <Coin className="size-4" />
+          <MatchBetting className="size-4" />
           <Input
             type="number"
             className={cn(
@@ -168,18 +168,16 @@ const BetInput = ({
         {variant !== "seperated" && (
           <div className="flex items-center gap-6 pr-3">
             <div className="flex gap-6 max-md:hidden">
-              {variant !== "no-extra-buttons" && (
-                <Button
-                  variant="link"
-                  className="h-9 px-2"
-                  onClick={clear}
-                  disabled={disabled}
-                >
-                  <span>
-                    <Trans id="bet.input.clear">CLEAR</Trans>
-                  </span>
-                </Button>
-              )}
+              <Button
+                variant="link"
+                className="h-9 px-2"
+                onClick={clear}
+                disabled={disabled}
+              >
+                <span>
+                  <Trans id="bet.input.clear">CLEAR</Trans>
+                </span>
+              </Button>
               {variant !== "no-extra-buttons" && (
                 <>
                   {[0.1, 0.5, 1, 5, 10].map((amount) => (
@@ -228,7 +226,7 @@ const BetInput = ({
           <Button
             variant="ghost"
             className={
-              "w-full rounded-none rounded-bl-lg bg-dark-1 text-light-4"
+              "w-full rounded-none rounded-bl-lg bg-themeC-3 text-light-4"
             }
             size="sm-icon"
             onClick={clear}
@@ -240,7 +238,7 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-none bg-dark-1 text-light-4"}
+            className={"w-full rounded-none bg-themeC-3 text-light-4"}
             size="sm-icon"
             onClick={handleHalf}
             disabled={disabled}
@@ -249,7 +247,7 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-none bg-dark-1 text-light-4"}
+            className={"w-full rounded-none bg-themeC-3 text-light-4"}
             size="sm-icon"
             onClick={handleDouble}
             disabled={disabled}
@@ -259,7 +257,7 @@ const BetInput = ({
           <Button
             variant="ghost"
             className={
-              "w-full rounded-none rounded-br-lg bg-dark-1 text-light-4"
+              "w-full rounded-none rounded-br-lg bg-themeC-3 text-light-4"
             }
             size="sm-icon"
             onClick={handleMax}
@@ -274,3 +272,4 @@ const BetInput = ({
 };
 
 export { BetInput };
+

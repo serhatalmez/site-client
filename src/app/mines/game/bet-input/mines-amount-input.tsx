@@ -16,7 +16,7 @@ function MinesAmountInput({
 }) {
   return (
     <div className="flex w-full flex-col gap-1">
-      <div className="relative flex w-full items-center justify-between gap-3 rounded-t-lg bg-dark-1 px-4 py-1.5 md:py-3">
+      <div className="relative flex w-full items-center justify-between gap-3 rounded-t-lg bg-themeC-3 px-4 py-1.5 md:py-3">
         <div className="flex items-center gap-3">
           <MinesIcon className="size-4 text-red-2" />
           <input
@@ -70,7 +70,7 @@ function MinesAmountInput({
             variant="secondary"
             size="sm-icon"
             className={cn(
-              "w-full rounded-none bg-dark-1 text-light-4",
+              "w-full rounded-none bg-themeC-3 text-themeC-2",
               amount === betAmount && "bg-light-5",
               index === 0 && "rounded-bl-lg",
               index === 5 && "rounded-br-lg",

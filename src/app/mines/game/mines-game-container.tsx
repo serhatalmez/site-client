@@ -65,7 +65,7 @@ export default function MinesGameContainer({
   return (
     <div
       className={cn(
-        "relative flex flex-col text-center items-center justify-center px-6 py-12",
+        "relative flex flex-col text-center items-center justify-center rounded-xl",
       )}
       onClick={handleClick}
     >

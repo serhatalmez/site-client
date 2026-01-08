@@ -24,7 +24,7 @@ const VolumeSlider = ({
   sliderClassName?: string;
   left?: boolean;
   iconColor?: string;
-  variant?: "ghost" | "secondary" | "dark" | "default";
+  variant?: "ghost" | "secondary" | "dark" | "default" | "grayNew";
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
@@ -109,3 +109,4 @@ const VolumeSlider = ({
 };
 
 export { VolumeSlider };
+

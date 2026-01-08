@@ -19,14 +19,15 @@ const buttonVariants = cva(
         red: "active:shadow-buttons-red-active bg-red-2 text-light-1 shadow-buttons-red-default hover:bg-red-1 hover:shadow-buttons-red-hover active:translate-y-0.5",
         secondary: "bg-dark-1 text-light-4 hover:bg-light-5",
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
-        ghost: "bg-transparent text-light-4 hover:bg-light-5",
+        ghost: "bg-transparent text-themeC-2 hover:bg-light-5",
         ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
         dark: "bg-dark-2 text-light-4 hover:bg-dark-1",
+        grayNew: "text-[#929EB7] bg-[#242b32] hover:bg-[#2c333b]",
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
-        link: "!size-auto bg-transparent !p-0 text-light-4 underline-offset-4 hover:text-yellow-1",
+        link: "!size-auto bg-transparent !p-0 text-themeC-2 underline-offset-4 hover:text-light-1",
         gray: "bg-transparent text-light-4 hover:bg-light-4 hover:text-light-2 data-[active=true]:bg-light-4 data-[active=true]:text-light-2",
       },
       size: {

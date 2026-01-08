@@ -1,7 +1,7 @@
 import React from "react";
 
+import DiamondsShadow from "@/icons/diamonds_shadow.svg";
 import { cn } from "@/lib/utils";
-
 import { edgeStyleMap, iconMap, innerStyleMap } from "./tile-styles";
 
 type MinesTileProps = {
