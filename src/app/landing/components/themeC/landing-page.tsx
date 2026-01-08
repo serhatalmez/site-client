@@ -30,25 +30,6 @@ import WelcomeBannerAlternative from "../welcome-banner-alternative";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
-const annoucementData = [
-  {
-    name: <Trans id="landing.vip_rewards">Leader Platform in Trading & Unboxing</Trans>,
-    icon: <StarFolder />,
-    image: "vip-rewards.webp",
-    label: <Trans id="landing.login">Welcome</Trans>,
-    colors: "bg-yellow-2/20 text-yellow-2",
-    link: "/rewards",
-  },
-  {
-    name: <Trans id="landing.mines">Mines</Trans>,
-    icon: <Sparkle />,
-    image: "mines.webp",
-    label: <Trans id="landing.mines.label">Now live</Trans>,
-    colors: "bg-green-1/20 text-green-1",
-    link: "/mines",
-  },
-];
-
 const gameLinks = [
   {
     name: "Spin",
@@ -128,45 +109,16 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
           plugins={[Autoplay({ delay: 20000 })]}
         >
           <CarouselContent>
-            {annoucementData.map((data, index) => (
-              <CarouselItem
-                key={index}
-                className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
-                onClick={() => router.push(data.link)}
-              >
-                {settings.eventMode === "xmas" && (
-                  <>
-                    {index === 0 && (
-                      <ConfigurableSnow
-                        variant="4"
-                        size="small"
-                        className="absolute top-1 left-3 z-0 -translate-y-1/2"
-                      />
-                    )}
-                  </>
-                )}
-                <Imgproxy
-                  src={CDN_URL + data.image}
-                  alt={index.toString()}
-                  width={418}
-                  height={195}
-                  className="w-full object-contain"
+            <CarouselItem className="relative basis-full p-6 py-8 w-full h-[162px] bg-[#3D4853] cursor-pointer text-white transition-transform duration-300 md:basis-1/1 md:hover:-translate-y-3 lg:basis-1/2">
+              {settings.eventMode === "xmas" && (
+                <ConfigurableSnow
+                  variant="4"
+                  size="small"
+                  className="absolute top-1 left-3 z-0 -translate-y-1/2"
                 />
-
-                <div
-                  className={cn(
-                    "flex items-center gap-2 text-base font-semibold py-2 px-4 rounded-md w-max absolute z-10 top-5 left-10",
-                    data.colors,
-                  )}
-                >
-                  {data.icon}
-                  <span>{data.label}</span>
-                </div>
-                <span className="absolute bottom-5 left-10 text-2xl font-bold">
-                  {data.name}
-                </span>
-              </CarouselItem>
-            ))}
+              )}
+              <span className="py-1 px-3 bg-[#BACEFF]/10 shadow-[inset_0px_1px_0_rgba(186,206,255,0.1)] rounded-xl text-[#BACEFF]">Welcome</span>
+            </CarouselItem>
           </CarouselContent>
           <CarouselPrevious />
           <CarouselNext />

@@ -24,6 +24,8 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
 
+import { cn } from "@/lib/utils";
+import { getSiteTheme } from "@/utils/get-theme";
 import { settings } from "@/utils/settings";
 import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
@@ -36,7 +38,7 @@ const Header = () => {
 
   useSocketListeners();
   const router = useRouter();
-
+  const currentTheme = getSiteTheme();
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
   const twoFactorVerifyModal = useModal(EModalType.VERIFY_TWO_FACTOR);
@@ -174,8 +176,13 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="relative top-0 mb-0 flex w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding">
-      <div className="main-padding flex h-[60px] w-full flex-row items-center justify-between">
+    <div className="relative top-0 mb-0 flex w-full justify-center border-b border-header-border bg-header-background bg-clip-padding">
+      <div
+        className={cn(
+          "main-padding flex h-[60px] w-full flex-row items-center justify-between",
+          currentTheme.sidebarTheme === "themeC" && "h-[80px]",
+        )}
+      >
         <div className="flex items-center gap-3">
           <Button
             variant="link"

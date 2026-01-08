@@ -47,13 +47,6 @@ import { AppSidebarThemeB } from "./main-sidebar-themeb";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 
 export function AppSidebar() {
-  const currentTheme = getSiteTheme();
-
-  // If theme is themeB, render the alternative sidebar
-  if (currentTheme.sidebarTheme === "themeB") {
-    return <AppSidebarThemeB />;
-  }
-
   const { data: events } = useQuery({
     queryKey: [LIVE_QUERY_KEYS.EVENTS],
     queryFn: getEvents,

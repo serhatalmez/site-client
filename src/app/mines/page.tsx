@@ -1,3 +1,4 @@
+'use client';
 import MinesClient from "@/app/mines/game/mines-client";
 import { getSiteTheme } from "@/utils/get-theme";
 import { useRouter } from "next/navigation";

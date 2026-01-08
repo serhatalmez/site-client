@@ -92,8 +92,12 @@ const themes = {
         1: "#6B39FF",
         2: "#9C7BFF",
       },
+      site: {
+        background: "#13141B",
+      },
       header: {
         background: "#13141b",
+        border: "#202430",
       },
       chat: {
         background: "#101117",
@@ -221,8 +225,12 @@ const themes = {
         1: "#FF4D1A",
         2: "#FD8069",
       },
+      site: {
+        background: "#0D1218",
+      },
       header: {
         background: "#111318",
+        border: "#202430",
       },
       chat: {
         background: "#111318",
@@ -300,16 +308,17 @@ const themes = {
       secondary: "bungee", // Bungee
     },
     eventMode: "", // Only "xmas" or none
-    sidebarTheme: "themeA",
-    disabledGames: ["spin", "mines"],
+    sidebarTheme: "themeC",
+    disabledGames: [],
     sidebar: {
       // Sidebar menu items configuration for siteB - Different order
       games: [
         // { id: "homepage", href: "/" },
-        { id: "marketplace", href: "/marketplace" },
+        { id: "spin", href: "/spin" },
         { id: "cases", href: "/cases" },
         { id: "battles", href: "/battles" },
         { id: "upgrader", href: "/upgrader" },
+        { id: "mines", href: "/mines" },
       ],
       platform: [
         { id: "rewards", href: "/rewards" },
@@ -326,16 +335,16 @@ const themes = {
     },
     colors: {
       yellow: {
-        1: "#FD8069",
-        2: "#FF4D1A",
-        3: "#E4320C",
-        4: "#4A1913",
+        1: "#FDD869",
+        2: "#FFC91A",
+        3: "#E4A50C",
+        4: "#4A3D13",
       },
       dark: {
-        1: "#292b2f",
-        2: "#1B1F25",
+        1: "#202430",
+        2: "#181A22",
         3: "#15171E",
-        4: "#121518",
+        4: "#13141B",
         5: "#101117",
       },
       light: {
@@ -356,16 +365,21 @@ const themes = {
         2: "#71E42A",
         3: "#51D600",
         4: "#21482C",
+        5: "#00FF6A",
       },
       purple: {
-        1: "#FF4D1A",
-        2: "#FD8069",
+        1: "#6B39FF",
+        2: "#9C7BFF",
+      },
+      site: {
+        background: "#14171a",
       },
       header: {
-        background: "#1c1f26",
+        background: "#14171a",
+        border: "#33353C",
       },
       chat: {
-        background: "#16191b",
+        background: "#101315",
         userColor: "#FFFFFF",
         messageColor: "#929EB7",
         messageBackground: "transparent",
@@ -378,6 +392,11 @@ const themes = {
       accent: {
         DEFAULT: "#FF4D1A", // Red
         light: "#FD8069",
+      },
+      themeC: {
+        1: "#BACEFF",
+        2: "#929EB7",
+        3: "#242b32",
       },
     },
     boxShadow: {

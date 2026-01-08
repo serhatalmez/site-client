@@ -56,7 +56,7 @@ export interface Theme {
   siteInfo: SiteInfo;
   fonts: Fonts;
   eventMode: string;
-  sidebarTheme: string;
+  sidebarTheme: "themeA" | "themeB" | "themeC";
   disabledGames: string[];
   sidebar: Sidebar;
   colors: Colors;

@@ -12,6 +12,8 @@ import { Suspense } from "react";
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
 import { AppSidebar } from "@/components/main-sidebar/main-sidebar";
+import { AppSidebarThemeB } from "@/components/main-sidebar/main-sidebar-themeb";
+import { AppSidebarThemeC } from "@/components/main-sidebar/main-sidebar-themec";
 import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { NotVerified } from "@/components/not-verified";
@@ -126,14 +128,16 @@ export const metadata: Metadata = {
 async function AppContent({ children }: { children: React.ReactNode }) {
   const user = await getMeServer().catch(() => null);
   const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
-
+  const currentTheme = getSiteTheme();
   return (
     <>
       <UserHydrator user={user} />
       <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen">
-        <AppSidebar />
+        {currentTheme.sidebarTheme === "themeC" && <AppSidebarThemeC />}
+        {currentTheme.sidebarTheme === "themeB" && <AppSidebarThemeB />}
+        {currentTheme.sidebarTheme === "themeA" && <AppSidebar />}
 
         <Suspense fallback={null}>
           <ModalsWrapper />
@@ -163,7 +167,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${primaryFont.className} ${bungee.variable} ${primaryFont.variable} relative min-h-screen bg-dark-4`}
+        className={`${primaryFont.className} ${bungee.variable} ${primaryFont.variable} relative min-h-screen bg-site-background`}
         data-mode="dark"
       >
         <Providers locale={locale}>
