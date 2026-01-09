@@ -68,13 +68,13 @@ const DisplayUser = ({
   return (
     <div
       className={twMerge(
-        "flex items-center gap-2",
+        "flex items-center gap-1",
         type === "vertical" && "flex-col",
         mobileBreak && "max-lg:flex-col",
         className,
       )}
     >
-      <div className={twMerge("flex items-center gap-2", className)}>
+      <div className={twMerge("flex items-center gap-1", className)}>
         {user.avatar && user.username && !isAnon && (
           <Image
             src={
@@ -100,6 +100,7 @@ const DisplayUser = ({
             role={user.role}
             size={levelSize}
             showLevel={showLevel}
+            className="!bg-transparent !bg-[linear-gradient(180deg,_rgba(0%,_0%,_0%,_0%)_0%,_rgba(0%,_0%,_0%,_0%)_100%)] !p-0"
           />
         )}
         {isAnon && (

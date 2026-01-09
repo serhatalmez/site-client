@@ -7,16 +7,16 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { getVolatilityLevel } from "@/app/cases/utils/volatility";
 import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Coin from "@/icons/coin.svg";
+import MatchBetting from "@/icons/match-betting.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { getVolatilityLevel } from "@/app/cases/utils/volatility";
 
 interface CreationCaseProps {
   content: CaseWithSkinsInterface;
@@ -78,11 +78,12 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full sm:w-full md:w-full flex-col hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
-        items-center cursor-pointer bg-dark-2 justify-center rounded-lg`,
+        `z-5 relative flex w-full sm:w-full md:w-full flex-col overflow-hidden hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
+        items-center cursor-pointer bg-themeC-4 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}
     >
+      {/* <div className="absolute bg-red-1 opacity-100 blur-2xl size-12 translate-x-1/2 -translate-y-1/2 rounded-full mb-12 -ml-8" /> */}
       <div className="relative flex size-full flex-col items-center pb-4">
         <div
           className="pb-6"
@@ -114,30 +115,30 @@ const CreationCase = ({
           <span className="max-w-full truncate text-center text-sm font-medium leading-tight text-light-2">
             {content.name}
           </span>
-          <span className="mt-2 flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white">
-            <Coin className="size-[18px]" />
+          <span className="mt-3 flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white">
+            <MatchBetting className="size-[18px]" />
             {commafy(content.price)}
           </span>
 
           <div className="mt-4 flex w-full flex-col">
-            <div className="relative flex h-1 w-full gap-1">
+            <div className="relative flex h-1 w-full gap-0.5">
               <div
-                className={cn("w-full rounded-l-lg bg-light-5", {
+                className={cn("w-full rounded-l-lg bg-themeC-3", {
                   "bg-green-1": volatilityLevel === "L",
                 })}
               />
               <div
-                className={cn("w-full bg-light-5", {
+                className={cn("w-full bg-themeC-3", {
                   "bg-yellow-1": volatilityLevel === "M",
                 })}
               />
               <div
-                className={cn("w-full bg-light-5", {
+                className={cn("w-full bg-themeC-3", {
                   "bg-yellow-3": volatilityLevel === "H",
                 })}
               />
               <div
-                className={cn("w-full bg-light-5 rounded-r-lg", {
+                className={cn("w-full bg-themeC-3 rounded-r-lg", {
                   "bg-red-1": volatilityLevel === "E",
                 })}
               />
@@ -147,7 +148,7 @@ const CreationCase = ({
                 style={{ left: `${volatility * 100}%` }}
               />
             </div>
-            <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
+            <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-[#383C44]">
               <span
                 className={cn({
                   "!text-light-1": volatilityLevel === "L",
@@ -241,3 +242,4 @@ const CreationCase = ({
 };
 
 export { CreationCase };
+

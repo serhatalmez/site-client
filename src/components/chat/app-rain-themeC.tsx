@@ -15,9 +15,10 @@ import { useSocket } from "@/hooks/useSocket";
 import { useTurnstile } from "@/hooks/useTurnstile";
 import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
+import InfoFilled from "@/icons/info_filled.svg";
+import TipRain from "@/icons/tip-rain.svg";
 import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
-
 import { settings } from "@/utils/settings";
 import AnimatedNumber from "../animated-number";
 import { ConfigurableSnow } from "../snow-assets";
@@ -146,7 +147,7 @@ const RainPopupThemeC = () => {
       const time = calculateTimeLeft();
 
       if (timeLeftRef.current) {
-        timeLeftRef.current.textContent = `${time.timeString}`;
+        timeLeftRef.current.style.width = `${time.progress}%`;
       }
     }, 1000);
 
@@ -154,45 +155,62 @@ const RainPopupThemeC = () => {
   }, [rain]);
 
   return (
-    // box-shadow: 2px 0px 0px 0px #F33235 inset;
-    <div className="absolute top-14 z-20 flex w-full flex-col items-start border-light-2 bg-[#0A0D12] shadow-[2px_0px_0px_0px_#F33235_inset] bg-[linear-gradient(0deg,_rgba(243,_50,_53,_0.15)_20%,_rgba(152,_158,_167,_0.1)_90.44%)]">
-      {settings.eventMode === "xmas" && (
-        <ConfigurableSnow
-          variant="3" // center
-          size="small"
-          className="absolute !w-24 top-1 right-4 z-50 -translate-y-1/2"
-        />
-      )}
-      <div className="relative flex w-full items-start px-3 py-2">
-        <div className="flex items-center gap-2">
-          <span className="font-bungee text-xl leading-tight text-light-1">
-            Rain
-          </span>
-          <div className="flex items-center justify-start gap-1 font-medium text-primary">
-            <User className="size-4" />
-            {rain.entries && rain.entries.length > 0 ? (
-              <span className="text-xs font-medium">{rain.entries.length}</span>
-            ) : (
-              <span className="text-xs font-medium">0</span>
-            )}
+    <div className="absolute top-4 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-[linear-gradient(270deg,_#1C1F26_0%,_#283F31_100%)]">
+      {/* Timer progress bar */}
+      <div className="absolute bottom-0 flex items-start w-full h-px bg-light-4 rounded-4xl">
+        <div
+          ref={timeLeftRef}
+          className="h-full bg-green-5 rounded-4xl transition-all duration-500"
+        ></div>
+      </div>
+      <div className="relative flex w-full items-center justify-between">
+        <div className="flex flex-col items-center gap-1">
+          <div className="flex items-center gap-1">
+            <InfoFilled className="size-[10px] text-themeC-2 mt-px" />
+            <span className="font-semibold text-xs text-themeC-2">RAIN</span>
           </div>
-        </div>
-        <div className="flex w-full items-end flex-col">
-          <div className="flex items-center gap-1 font-medium text-light-3">
-            <Clock className="size-3.5 text-primary" />
-            <span className="text-xs text-primary" ref={timeLeftRef}></span>
-          </div>
-          <div className="flex items-center justify-start gap-1 font-medium text-primary">
-            <Coin />
+          <div className="flex items-center gap-1 text-white">
+            <Coin className="size-3" />
             <AnimatedNumber
               value={rain.updatedPrize}
-              className="!mx-0 !text-sm"
+              className="!mx-0 !text-sm font-bold"
             />
           </div>
         </div>
+        {me ? (
+          <div className="flex gap-1.5">
+            <Button
+              variant="darkNew"
+              className="!h-8"
+              size={"sm-icon"}
+              onClick={() => {
+                if (rainTipModal) {
+                  rainTipModal.openModal();
+                }
+              }}
+            >
+              <TipRain className="size-4" />
+            </Button>
+            <Button
+              variant={"green"}
+              size={"sm"}
+              className="!px-4 !bg-green-5 !h-8 !shadow-none"
+              onClick={handleJoinRain}
+              disabled={!me || playerJoined}
+            >
+              {playerJoined ? (
+                <Trans id="chat.rain.joined">Joined</Trans>
+              ) : (
+                <Trans id="chat.rain.join">Join</Trans>
+              )}
+            </Button>
+          </div>
+        ) : (
+          <div>&nbsp;</div>
+        )}
       </div>
-      <div className="flex w-full flex-col items-center justify-center gap-3 p-1 px-3 pb-1.5 transition-all">
-        {showCaptcha ? (
+      {showCaptcha && (
+        <div className="flex w-full flex-col items-center justify-center gap-3 p-1 px-3 pb-1.5 transition-all">
           <div className="flex w-full flex-col items-center justify-center">
             <div className="origin-center scale-[0.85]">
               <TurnstileComponent
@@ -206,40 +224,8 @@ const RainPopupThemeC = () => {
               />
             </div>
           </div>
-        ) : (
-          <>
-            {me && (
-              <div className="flex w-full gap-1.5">
-                <Button
-                  variant="ghost"
-                  size={"sm"}
-                  className="w-full text-white"
-                  onClick={() => {
-                    if (rainTipModal) {
-                      rainTipModal.openModal();
-                    }
-                  }}
-                >
-                  <Trans id="chat.rain.tip">Tip Rain</Trans>
-                </Button>
-                <Button
-                  className="w-full"
-                  variant={"flat"}
-                  size={"sm"}
-                  onClick={handleJoinRain}
-                  disabled={!me || playerJoined}
-                >
-                  {playerJoined ? (
-                    <Trans id="chat.rain.joined">Joined</Trans>
-                  ) : (
-                    <Trans id="chat.rain.join">Join</Trans>
-                  )}
-                </Button>
-              </div>
-            )}
-          </>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

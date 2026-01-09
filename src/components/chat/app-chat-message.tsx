@@ -81,13 +81,14 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             {isMessageUserOrSystem && (
               <div
                 className={cn(
-                  "mr-2 flex items-center gap-2 text-xs",
+                  "mr-2 flex items-center text-xs",
                   isThereMessage && "float-left",
                 )}
               >
                 {message.type === EMessageType.USER && (
                   <DisplayUser
                     user={message.user}
+                    avatarRounded="full"
                     avatarSize={24}
                     truncateAt={176}
                   />

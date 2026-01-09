@@ -27,10 +27,10 @@ import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
-import CaseContain from "./case-contain";
-import CaseHeader from "./case-header";
 import GameHeader from "@/components/game-header";
 import Image from "next/image";
+import CaseContain from "./case-contain";
+import CaseHeader from "./case-header";
 
 const CasePage = () => {
   const [caseAmount, setCaseAmount] = useState(1);

@@ -176,7 +176,7 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="relative top-0 mb-0 flex w-full justify-center border-b border-header-border bg-header-background bg-clip-padding">
+    <div className="top-0 mb-0 flex w-full justify-center border-b z-0 border-header-border bg-header-background bg-clip-padding">
       <div
         className={cn(
           "main-padding flex h-[60px] w-full flex-row items-center justify-between",
@@ -206,7 +206,7 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex flex-row items-center gap-1.5 rounded-md bg-[#1a1f24] px-4 py-2">
+              <div className="flex flex-row items-center gap-1.5 rounded-md bg-themeC-4 px-4 py-2">
                 <MatchBetting className="!size-3.5" />
                 <AnimatedNumber
                   value={userBalance}
@@ -271,7 +271,7 @@ const Header = () => {
                 }}
                 className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
               >
-                <DisplayUser user={me} className="gap-2" avatarOnly noLevel />
+                <DisplayUser user={me} className="gap-2" avatarRounded="full" avatarOnly noLevel />
               </div>
             </div>
           ) : (

@@ -86,7 +86,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
             <>
               <Image
                 className={cn(
-                  "h-[14px] scale-[0.8]",
+                  "h-[14px] scale-[1]",
                   size === "sm" && "scale-[0.7]",
                   !showLevel &&
                     "opacity-100 group-hover/rank:opacity-0 transition-opacity",
@@ -131,3 +131,4 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
 LevelArea.displayName = "LevelArea";
 
 export { LevelArea };
+

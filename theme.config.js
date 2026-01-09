@@ -385,8 +385,8 @@ const themes = {
         messageBackground: "transparent",
       },
       primary: {
-        DEFAULT: "#FF4D1A", // Red
-        hover: "#E4320C",
+        DEFAULT: "#FFF", // Red
+        hover: "#E6E6E6",
         light: "#FD8069",
       },
       accent: {
@@ -394,9 +394,11 @@ const themes = {
         light: "#FD8069",
       },
       themeC: {
-        1: "#BACEFF",
-        2: "#929EB7",
-        3: "#242b32",
+        1: "#BACEFF", // icon color & light text
+        2: "#929EB7", 
+        3: "#242b32", // sidebar color
+        4: "#1a1f24", // card backgrounds
+        5: "#383C44", // placeholder text
       },
     },
     boxShadow: {

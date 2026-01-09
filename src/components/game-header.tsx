@@ -36,7 +36,7 @@ export default function GameHeader({
     <div className="flex w-full items-center justify-between relative">
       <div className="flex items-center gap-3">
         {selectedTheme === "siteC" ? (
-          <Mines className="text-light-1" />
+          <gameProps.icon className="text-light-1" />
         ) : (
           <Button
             onClick={() => router.back()}

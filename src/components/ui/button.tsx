@@ -13,9 +13,9 @@ const buttonVariants = cva(
         default:
           "bg-yellow-2 text-black shadow-buttons-primary-default hover:bg-yellow-1 hover:shadow-buttons-primary-hover active:translate-y-0.5 active:shadow-buttons-primary-active",
         flat: "bg-yellow-2 text-black hover:bg-yellow-1",
-        white: "bg-light-1 text-black hover:bg-light-2",
+        white: "bg-light-1 text-black hover:bg-[#E6E6E6]",
         green:
-          "bg-green-2 text-black shadow-buttons-green-default hover:bg-green-1 hover:shadow-buttons-green-hover active:translate-y-0.5 active:shadow-buttons-green-active",
+          "bg-green-5 text-black hover:bg-[#26FF80] active:translate-y-0.5",
         red: "active:shadow-buttons-red-active bg-red-2 text-light-1 shadow-buttons-red-default hover:bg-red-1 hover:shadow-buttons-red-hover active:translate-y-0.5",
         secondary: "bg-dark-1 text-light-4 hover:bg-light-5",
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
@@ -25,6 +25,8 @@ const buttonVariants = cva(
         toggleEnabled: "bg-yellow-4 text-yellow-2 hover:text-yellow-1",
         dark: "bg-dark-2 text-light-4 hover:bg-dark-1",
         grayNew: "text-[#929EB7] bg-[#242b32] hover:bg-[#2c333b]",
+        darkNew: "bg-[#11141A] text-light-3 hover:bg-dark-1",
+        secondaryNew: "text-themeC-2 bg-themeC-4 hover:bg-themeC-3",
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
         link: "!size-auto bg-transparent !p-0 text-themeC-2 underline-offset-4 hover:text-light-1",

@@ -96,8 +96,8 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
             message: "Search for cases...",
           })}
           onChange={(e) => handleSearchChange(e.target.value)}
-          className="h-10 pl-9"
-          icon={<Search className="size-4 text-light-4" />}
+          className="h-10 pl-9 bg-themeC-4 text-themeC-2 placeholder:text-themeC-5"
+          icon={<Search className="size-4 text-themeC-5" />}
           variant={"secondary"}
         />
       </div>
