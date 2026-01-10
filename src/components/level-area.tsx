@@ -76,7 +76,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
       >
         <div
           className={cn(
-            "relative flex size-4 items-center justify-center",
+            "relative flex size-5 items-center justify-center",
             size === "sm" && "size-3",
             showLevel && "w-auto gap-1 px-1.5",
             size === "sm" && showLevel && "px-1",
@@ -86,15 +86,13 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
             <>
               <Image
                 className={cn(
-                  "h-[14px] scale-[1]",
-                  size === "sm" && "scale-[0.7]",
                   !showLevel &&
                     "opacity-100 group-hover/rank:opacity-0 transition-opacity",
                 )}
                 src={`/assets/${rank.toLowerCase()}.webp`}
                 alt={rank}
-                width={12}
-                height={14}
+                width={20}
+                height={24}
                 objectFit="contain"
               />
               {(!showLevel && (

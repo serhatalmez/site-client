@@ -192,7 +192,7 @@ NEXT_PUBLIC_SITE_THEME=siteC
 All standard Tailwind color classes work with the active theme:
 
 \`\`\`jsx
-<div className="bg-yellow-2 text-dark-1">
+<div className="bg-primary text-dark-1">
   This uses the active theme's yellow-2 and dark-1 colors
 </div>
 

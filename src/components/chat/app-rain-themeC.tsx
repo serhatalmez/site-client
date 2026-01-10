@@ -16,6 +16,7 @@ import { useTurnstile } from "@/hooks/useTurnstile";
 import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import InfoFilled from "@/icons/info_filled.svg";
+import MatchBetting from "@/icons/match-betting.svg";
 import TipRain from "@/icons/tip-rain.svg";
 import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
@@ -24,7 +25,6 @@ import AnimatedNumber from "../animated-number";
 import { ConfigurableSnow } from "../snow-assets";
 import { TurnstileComponent } from "../turnstile";
 import { Button } from "../ui/button";
-
 const RainPopupThemeC = () => {
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -170,7 +170,7 @@ const RainPopupThemeC = () => {
             <span className="font-semibold text-xs text-themeC-2">RAIN</span>
           </div>
           <div className="flex items-center gap-1 text-white">
-            <Coin className="size-3" />
+            <MatchBetting className="size-3" />
             <AnimatedNumber
               value={rain.updatedPrize}
               className="!mx-0 !text-sm font-bold"

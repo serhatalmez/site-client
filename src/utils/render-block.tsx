@@ -40,7 +40,7 @@ const renderBlock = (block: any) => {
               <a
                 key={span._key}
                 href={linkDef.href}
-                className="text-yellow-2 hover:text-yellow-1 underline"
+                className="text-primary hover:text-yellow-1 underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -52,7 +52,7 @@ const renderBlock = (block: any) => {
               <Link
                 key={span._key}
                 href={linkDef.href}
-                className="text-yellow-2 hover:text-yellow-1 underline"
+                className="text-primary hover:text-yellow-1 underline"
               >
                 {content}
               </Link>

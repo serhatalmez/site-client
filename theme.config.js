@@ -387,44 +387,44 @@ const themes = {
       primary: {
         DEFAULT: "#FFF", // Red
         hover: "#E6E6E6",
-        light: "#FD8069",
+        light: "#B9B9B9",
       },
       accent: {
-        DEFAULT: "#FF4D1A", // Red
-        light: "#FD8069",
+        DEFAULT: "#fff", // Red
+        light: "#B9B9B9",
       },
       themeC: {
         1: "#BACEFF", // icon color & light text
-        2: "#929EB7", 
+        2: "#929EB7",
         3: "#242b32", // sidebar color
         4: "#1a1f24", // card backgrounds
         5: "#383C44", // placeholder text
       },
     },
     boxShadow: {
-      // PRIMARY BUTTON - Red theme
+      // PRIMARY BUTTON
       "buttons-primary-default":
-        "0px 1px 0px 0px rgba(253, 128, 105, 1) inset, 0px 2px 0px 0px rgba(228, 50, 12, 1)",
+        "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(228, 165, 12, 1)",
       "buttons-primary-hover":
-        "0px 1px 0px 0px rgba(253, 128, 105, 1) inset, 0px 2px 0px 0px rgba(218, 72, 62, 1)",
-      "buttons-primary-active": "0px 1px 0px 0px rgba(253, 128, 105, 1) inset",
-      // SWITCH PRIMARY - Red theme
+        "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(218, 172, 62, 1)",
+      "buttons-primary-active": "0px 1px 0px 0px rgba(253, 216, 105, 1) inset",
+      // SWITCH PRIMARY
       "switch-primary":
-        "0px 0px 6px 0px rgba(255, 77, 26, 0.40), 0px 1.2px 0px 0px #E4320C, 0px 0.6px 0px 0px #FD8069 inset",
-      // RED GLOW
-      "gold-glow": "0px 0px 10px 0px rgba(255, 77, 26, 0.5)",
+        "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
+      // GOLD GLOW
+      "gold-glow": "0px 0px 10px 0px rgba(255, 201, 26, 0.5)",
     },
     backgroundImage: {
-      "gold-card": "linear-gradient(180deg, #FF4D1A 0%, #FF4D1A 100%)",
+      "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
       "gold-stripe":
-        "repeating-linear-gradient(-65deg, #F88D7C, #F88D7C 10px, #F55039 10px, #F55039 20px)",
+        "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
       "gold-stripe-announcement":
-        "repeating-linear-gradient(45deg, #F4462010 0px, #0d0d0d 1px, #0d0d0d 5px)",
+        "repeating-linear-gradient(45deg, #F4B62010 0px, #0d0d0d 1px, #0d0d0d 5px)",
       "qr-secret":
-        "linear-gradient(180deg, rgba(255, 77, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
-      "rain-popup-gold": "linear-gradient(0deg, #CB2102 0%, #522010 100%)",
+        "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
+      "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
       "battle-border-yellow":
-        "linear-gradient(to right, #E4320C 0%, transparent 10%, transparent 90%, #E4320C 100%)",
+        "linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)",
     },
   },
 };

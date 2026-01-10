@@ -51,7 +51,7 @@ const SelectTrigger = React.forwardRef<
         className={cn(!size.includes("icon") && "w-full", className)}
       >
         {(icon && icon) || (
-          <div className="&:last-child:text-yellow-2 flex w-full items-center justify-between gap-2 truncate">
+          <div className="&:last-child:text-primary flex w-full items-center justify-between gap-2 truncate">
             {children}
             <SelectPrimitive.Icon asChild>
               <ChevronDown className="size-4 " />
@@ -160,13 +160,13 @@ const SelectItem = React.forwardRef<
   >
     <span className="absolute right-3 flex size-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        {/* <Check className="size-5 text-yellow-2" /> */}
+        {/* <Check className="size-5 text-primary" /> */}
       </SelectPrimitive.ItemIndicator>
     </span>
 
     <SelectPrimitive.ItemText>
       <div className="flex flex-row items-center gap-2">
-        <div className=" group-data-[state=checked]:text-yellow-2">{icon}</div>
+        <div className=" group-data-[state=checked]:text-primary">{icon}</div>
         <span className="truncate font-semibold">{children}</span>
       </div>
     </SelectPrimitive.ItemText>

@@ -87,89 +87,78 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
   }, [searchTerm, filter, setFilter]);
 
   return (
-    <div className="flex w-full flex-col items-center gap-2 lg:flex-row">
-      <div className="relative w-full">
-        <Input
-          type="text"
-          placeholder={i18n._({
-            id: "case.search.placeholder",
-            message: "Search for cases...",
-          })}
-          onChange={(e) => handleSearchChange(e.target.value)}
-          className="h-10 pl-9 bg-themeC-4 text-themeC-2 placeholder:text-themeC-5"
-          icon={<Search className="size-4 text-themeC-5" />}
-          variant={"secondary"}
-        />
-      </div>
-      <div className="flex w-full gap-3 max-md:flex-col">
-        <div className="flex flex-row gap-3 md:w-2/3">
-          <Select
-            onValueChange={(value) =>
-              setFilter({ ...filter, priceRange: value })
-            }
-            value={filter.priceRange}
-          >
-            <SelectTrigger variant="secondary">
-              <SelectValue
-                placeholder={<Trans id="any.price">All</Trans>}
-                className="truncate"
-              />
-            </SelectTrigger>
-            <SelectContent>
-              {PRICE_RANGES.map((range) => (
-                <SelectItem key={range} value={range}>
-                  {range}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select
-            onValueChange={(value) =>
-              setFilter({ ...filter, sortOption: value })
-            }
-            value={filter.sortOption.toString()}
-          >
-            <SelectTrigger variant="secondary">
-              <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
-            </SelectTrigger>
-            <SelectContent>
-              {SORT_OPTIONS.map((option, index) => (
-                <SelectItem
-                  key={index}
-                  value={index.toString()}
-                  icon={option.icon}
-                  disabled={option.disabled}
-                >
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <Select
-          onValueChange={(value) =>
-            setFilter({
-              ...filter,
-              selectedRisk: value as keyof typeof RISK_OPTIONS,
-            })
-          }
-          value={filter.selectedRisk || "ALL"}
-        >
-          <SelectTrigger variant="secondary" className="w-full md:w-1/3">
-            <SelectValue placeholder={i18n._(RISK_OPTIONS["ALL"].label)} />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(RISK_OPTIONS).map(([key, tag]) => (
-              <SelectItem key={key} value={key} className={tag.selectClassName}>
-                <div className="flex flex-row items-center gap-2 ">
-                  <span className="truncate">{i18n._(tag.label)}</span>
-                </div>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+    <div className="grid w-full grid-cols-6 gap-3">
+      <Input
+        type="text"
+        placeholder={i18n._({
+          id: "case.search.placeholder",
+          message: "Search for cases...",
+        })}
+        onChange={(e) => handleSearchChange(e.target.value)}
+        className="h-10 pl-9 bg-themeC-4 text-themeC-2 placeholder:text-themeC-5 !col-span-3 !row-span-3"
+        icon={<Search className="size-4 text-themeC-5" />}
+        variant={"secondary"}
+      />
+      <Select
+        onValueChange={(value) => setFilter({ ...filter, priceRange: value })}
+        value={filter.priceRange}
+      >
+        <SelectTrigger variant="secondary" className="col-span-1">
+          <SelectValue
+            placeholder={<Trans id="any.price">All</Trans>}
+            className="truncate"
+          />
+        </SelectTrigger>
+        <SelectContent>
+          {PRICE_RANGES.map((range) => (
+            <SelectItem key={range} value={range}>
+              {range}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select
+        onValueChange={(value) => setFilter({ ...filter, sortOption: value })}
+        value={filter.sortOption.toString()}
+      >
+        <SelectTrigger variant="secondary">
+          <SelectValue placeholder={<Trans id="sort.by">Sort By</Trans>} />
+        </SelectTrigger>
+        <SelectContent>
+          {SORT_OPTIONS.map((option, index) => (
+            <SelectItem
+              key={index}
+              value={index.toString()}
+              icon={option.icon}
+              disabled={option.disabled}
+            >
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select
+        onValueChange={(value) =>
+          setFilter({
+            ...filter,
+            selectedRisk: value as keyof typeof RISK_OPTIONS,
+          })
+        }
+        value={filter.selectedRisk || "ALL"}
+      >
+        <SelectTrigger variant="secondary" className="w-full md:w-1/3">
+          <SelectValue placeholder={i18n._(RISK_OPTIONS["ALL"].label)} />
+        </SelectTrigger>
+        <SelectContent>
+          {Object.entries(RISK_OPTIONS).map(([key, tag]) => (
+            <SelectItem key={key} value={key} className={tag.selectClassName}>
+              <div className="flex flex-row items-center gap-2 ">
+                <span className="truncate">{i18n._(tag.label)}</span>
+              </div>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 };

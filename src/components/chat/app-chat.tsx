@@ -154,7 +154,7 @@ export function AppChat() {
       }
       className={"group/sidebar-wrapper relative flex z-50 min-h-svh"}
     >
-      <div className="absolute -left-[36px] rounded-l-lg w-[36px] h-[44px] top-[60vh] bg-[#101315] text-light-4 z-50 cursor-pointer flex items-center justify-center">
+      <div className="fixed -left-[36px] rounded-l-lg w-[36px] h-[44px] top-0 bg-[#101315] text-light-4 z-50 cursor-pointer flex items-center justify-center">
         <Chat className="size-[14px]" />
       </div>
       <Sidebar
