@@ -17,7 +17,6 @@ import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
-import Coin from "@/icons/coin.svg";
 import MatchBetting from "@/icons/match-betting.svg";
 import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
@@ -27,6 +26,7 @@ import { commafy } from "@/utils/commafy";
 import { getSiteTheme } from "@/utils/get-theme";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
 import { settings } from "@/utils/settings";
+
 import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
 import { ConfigurableSnow } from "../snow-assets";
@@ -176,7 +176,7 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="top-0 mb-0 flex w-full justify-center border-b z-0 border-header-border bg-header-background bg-clip-padding">
+    <div className="top-0 z-0 mb-0 flex w-full justify-center border-b border-header-border bg-header-background bg-clip-padding">
       <div
         className={cn(
           "main-padding flex h-[60px] w-full flex-row items-center justify-between",
@@ -206,7 +206,7 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex flex-row items-center gap-1.5 rounded-md bg-themeC-4 px-4 py-2">
+              <div className="bg-themeC-4 flex flex-row items-center gap-1.5 rounded-md px-4 py-2">
                 <MatchBetting className="!size-3.5" />
                 <AnimatedNumber
                   value={userBalance}
@@ -228,7 +228,7 @@ const Header = () => {
               </Button>
               <Button
                 variant="green"
-                className="mb-0.5 hidden relative px-6 md:flex"
+                className="relative mb-0.5 hidden px-6 md:flex"
                 size="sm"
                 onClick={handleDepositPress}
               >
@@ -236,7 +236,7 @@ const Header = () => {
                   <ConfigurableSnow
                     variant="2" // center
                     size="small"
-                    className="absolute !w-16 top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+                    className="absolute left-1/2 top-1 z-0 !w-16 -translate-x-1/2 -translate-y-1/2"
                   />
                 )}
                 <Trans id="header.button.deposit">Deposit</Trans>
@@ -271,7 +271,13 @@ const Header = () => {
                 }}
                 className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
               >
-                <DisplayUser user={me} className="gap-2" avatarRounded="full" avatarOnly noLevel />
+                <DisplayUser
+                  user={me}
+                  className="gap-2"
+                  avatarRounded="full"
+                  avatarOnly
+                  noLevel
+                />
               </div>
             </div>
           ) : (

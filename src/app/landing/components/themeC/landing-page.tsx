@@ -1,7 +1,7 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import Autoplay from "embla-carousel-autoplay";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
@@ -13,26 +13,21 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/carousel";
-import { Imgproxy } from "@/components/imgproxy";
-import { ConfigurableSnow } from "@/components/snow-assets";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getActiveBattles } from "@/features/battles/domain";
-import { SortOption } from "@/features/battles/types";
+import type { SortOption } from "@/features/battles/types";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import DiamondsLogo from "@/icons/diamonds.svg";
-import GiftFilled from "@/icons/gift_filled.svg";
-import CsgoldVector from "@/icons/logo.svg";
-import Sparkle from "@/icons/sparkle.svg";
-import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
-import { settings } from "@/utils/settings";
-import { useQuery } from "@tanstack/react-query";
+
 import GameCard from "../gamecard";
 import GameCardThemeC from "../gamecard-themeC";
 import { CreatorLeaderboard } from "../landing-leaderboard";
-import WelcomeBanner from "../welcome-banner";
-import WelcomeBannerAlternative from "../welcome-banner-alternative";
+import WinsFeed from "../wins-feed";
+import CarouselCard from "./carousal-card";
+import EventCard from "./event-card";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -116,7 +111,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
 
   const sortParams = getSortParams("LATEST");
 
-  const { data, isFetching: loadingActive } = useQuery({
+  const { data } = useQuery({
     queryKey: [
       BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
       sortParams.sortBy,
@@ -127,27 +122,31 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
     },
   });
 
+  const { leaderboardEndDate } = useLeaderboardStore(
+    useShallow((state) => ({
+      leaderboardEndDate: state.leaderboardEndDate,
+    })),
+  );
+
   const battles = data?.data?.slice(0, 3) || [];
   return (
     <div className="relative flex w-full flex-col gap-8">
-      <div className="flex w-full pt-6 pb-8 gap-6 items-center justify-center flex-col">
+      <div className="flex w-full flex-col items-center justify-center gap-6 pb-4">
         <DiamondsLogo className="size-16 md:size-20 lg:size-24" />
-        <span className="text-light-1 font-bold text-3xl">
+        <span className="text-3xl font-bold text-light-1">
           New Times, Different Odds
         </span>
-        <span className="text-themeC-2 font-semibold text-base">
+        <span className="text-themeC-2 text-base font-semibold">
           CSGODiamonds is back! New ownership merging nostalgia with the best
           playing experience.
         </span>
       </div>
+      <WinsFeed />
       <div className="pt-4">
-        <div className="flex items-center gap-2.5 w-full h-[183px]">
-          <div className="bg-[#3D4853] border border-white/10 flex flex-col justify-between rounded-lg px-6 py-5 gap-6 w-full h-full">
-            <div className="text-2xl text-themeC-2">Welcome</div>
-          </div>
-          <div className="bg-[#3D4853] border border-white/10 flex flex-col justify-between rounded-lg px-6 py-5 gap-6 w-full h-full">
-            <div className="text-2xl text-themeC-2">Welcome</div>
-          </div>
+        <div className="flex h-[183px] w-full items-center gap-2.5">
+          <CarouselCard variant="welcome" />
+          <CarouselCard variant="sportsBetting" />
+          {/* <CarouselCard mode="carousel" carouselContent={["sportsBetting"]} /> */}
         </div>
 
         <div className="mt-4 flex h-2 w-full justify-center gap-2 md:hidden">
@@ -161,7 +160,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
       </div>
 
       <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-xs text-light-2">
+        <div className="relative z-10 flex items-center gap-1.5 text-xs font-semibold text-light-2">
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </div>
         {isMobile ? (
@@ -204,7 +203,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         )}
       </div>
       <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2 text-xs">
+        <div className="relative z-10 flex items-center gap-1.5 text-xs font-semibold text-light-2">
           <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
         </div>
         <div className="flex w-full flex-col gap-3">
@@ -216,19 +215,18 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
       <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2 text-xs">
+        <div className="relative z-10 flex items-center gap-1.5 text-xs font-semibold text-light-2">
           <Trans id="landing.title.2.theme-c">Events</Trans>
         </div>
-        <div className="flex items-center gap-2.5 w-full h-[186px]">
-          <div className="bg-[#3D4853] border border-white/10 flex flex-col justify-between rounded-lg px-6 py-5 gap-6 w-full h-full">
-            <div className="text-2xl text-themeC-2">Welcome</div>
-          </div>
-          <div className="bg-[#3D4853] border border-white/10 flex flex-col justify-between rounded-lg px-6 py-5 gap-6 w-full h-full">
-            <div className="text-2xl text-themeC-2">Welcome</div>
-          </div>
-          <div className="bg-[#3D4853] border border-white/10 flex flex-col justify-between rounded-lg px-6 py-5 gap-6 w-full h-full">
-            <div className="text-2xl text-themeC-2">Welcome</div>
-          </div>
+        <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5">
+          <EventCard
+            cardVariant="daily"
+            leaderboardEndDate={leaderboardEndDate}
+          />
+          <EventCard
+            cardVariant="weekly"
+            leaderboardEndDate={leaderboardEndDate}
+          />
         </div>
       </div>
       <CreatorLeaderboard />

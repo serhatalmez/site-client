@@ -157,7 +157,7 @@ const WinsFeed: React.FC = () => {
               />
               <div
                 className={cn(
-                  "absolute size-4 bg-white blur z-10",
+                  "absolute size-3 opacity-75 bg-white blur z-10",
                   SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
                 )}
               ></div>

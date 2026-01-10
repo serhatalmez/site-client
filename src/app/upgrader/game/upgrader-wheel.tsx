@@ -184,12 +184,12 @@ const UpgraderWheel = ({
   }, [oddsShown, rollType]);
 
   return (
-    <div className="flex justify-center rounded-t-2xl bg-dark-2 p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
+    <div className="bg-themeC-4 flex justify-center rounded-t-2xl p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
       <div className="relative aspect-square w-full max-w-96 2xl:size-72">
         <div className="mx-auto aspect-square 2xl:absolute 2xl:left-1/2 2xl:top-1/2 2xl:size-[130%] 2xl:-translate-x-1/2 2xl:-translate-y-1/2">
           <div
             className={cn(
-              "size-full rounded-full bg-dark-4 p-2",
+              "size-full rounded-full bg-chat-background p-2",
               isRolling
                 ? "cursor-not-allowed"
                 : isDragging
@@ -205,7 +205,7 @@ const UpgraderWheel = ({
             <div className="pointer-events-none absolute inset-0 z-10 rounded-full"></div>
 
             {/* Outer ring with progress circle */}
-            <div className="relative size-full overflow-hidden rounded-full bg-dark-2 p-4">
+            <div className="relative size-full overflow-hidden rounded-full bg-[#1a1f24] p-4">
               <svg
                 viewBox="0 0 120 120"
                 className={cn(
@@ -222,10 +222,12 @@ const UpgraderWheel = ({
                   id="percent-bar"
                   className={cn(
                     "percent transition-all duration-300 opacity-0",
-                    resultType === "selected" && "stroke-primary opacity-100",
-                    resultType === "success" && "stroke-green-2 opacity-100",
+                    resultType === "selected" &&
+                      "stroke-primary-hover opacity-100",
+                    resultType === "success" && "stroke-green-5 opacity-100",
                     resultType === "fail" && "stroke-red-2 opacity-100",
-                    resultType === "empty" && "stroke-light-1 opacity-100",
+                    resultType === "empty" &&
+                      "stroke-primary-hover opacity-100",
                   )}
                   cx="60"
                   cy="60"
@@ -243,7 +245,7 @@ const UpgraderWheel = ({
               </svg>
 
               {/* Inner wheel container */}
-              <div className="relative size-full rounded-full bg-dark-4 p-2">
+              <div className="relative size-full rounded-full bg-chat-background p-2">
                 {/* Wheel pointer */}
                 <div className="absolute left-0 top-0 size-full">
                   <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent border-b-black blur-sm"></div>
@@ -264,7 +266,7 @@ const UpgraderWheel = ({
                       }}
                     >
                       {/* 3D effect overlay */}
-                      <div className="absolute z-10 size-full bg-gradient-to-t from-dark-2/50 via-dark-1/50 to-dark-1"></div>
+                      <div className="absolute z-10 size-full bg-gradient-to-t from-[#1a1f24] to-[#242b32]"></div>
                     </div>
                   </div>
 
@@ -272,7 +274,7 @@ const UpgraderWheel = ({
                   <div
                     className={cn(
                       "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-2/3 bg-gradient-radial rounded-full blur-2xl transition-all from-blue-500/30",
-                      resultType === "success" && "from-green-500/30",
+                      resultType === "success" && "from-green-5/30",
                       resultType === "fail" && "from-red-500/30",
                     )}
                   ></div>
@@ -283,18 +285,25 @@ const UpgraderWheel = ({
                       className={cn(
                         "font-medium transition-all duration-300",
                         resultType === "selected" && "text-primary",
-                        resultType === "success" && "text-green-2",
+                        resultType === "success" && "text-green-5",
                         resultType === "fail" && "text-red-2",
                         resultType === "empty" && "text-primary",
                       )}
                     >
-                      Upgrade Chance
+                      {(resultType === "selected" || resultType === "empty") &&
+                        "Upgrade Chance"}
+                      {resultType === "success" && "Upgrade Successful"}
+                      {resultType === "fail" && "Upgrade Failed"}
                     </p>
 
                     <div className="transition-all">
                       <AnimatedNumber
                         value={oddsShown}
-                        className="text-4xl font-bold text-light-1 2xl:text-5xl"
+                        className={cn(
+                          "text-4xl font-bold text-light-1 2xl:text-5xl",
+                          resultType === "success" && "text-green-5",
+                          resultType === "fail" && "text-red-2",
+                        )}
                         formatter={(value) => {
                           if (isNaN(value)) return "0.00%";
                           const rounded = Math.round(value);
@@ -309,7 +318,7 @@ const UpgraderWheel = ({
                       />
                     </div>
 
-                    <p className="text-sm text-light-3">
+                    <p className="text-themeC-2 text-sm font-medium">
                       {rollType === "OVER"
                         ? `${oddsShown.toFixed(4)} - 100.0000`
                         : `0.0000 - ${oddsShown.toFixed(4)}`}
@@ -320,7 +329,7 @@ const UpgraderWheel = ({
                         className={cn(
                           "transition-all flex items-center gap-1.5 font-bold",
                           resultType === "success"
-                            ? "opacity-100 text-green-500"
+                            ? "opacity-100 text-green-5"
                             : "opacity-0",
                         )}
                       >

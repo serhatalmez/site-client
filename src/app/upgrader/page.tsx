@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import GameHeader from "@/components/game-header";
+import { ConfigurableSnow } from "@/components/snow-assets";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { GameType } from "@/features/site/types";
@@ -21,9 +22,8 @@ import type {
 } from "@/features/upgrader/types";
 import { calculateOdds } from "@/utils/calculate-odds";
 import { calculateWager } from "@/utils/calculate-wager";
-
-import { ConfigurableSnow } from "@/components/snow-assets";
 import { settings } from "@/utils/settings";
+
 import UpgraderInput from "./components/upgrader-input";
 import UpgraderItemsList from "./game/upgrader-items-list";
 import UpgraderResult from "./game/upgrader-result";
@@ -219,7 +219,7 @@ export default function Upgrader() {
                 <ConfigurableSnow
                   variant="2" // center
                   size="small"
-                  className="hidden 2xl:block absolute !w-20 top-1 left-20 z-0 -translate-y-1/2"
+                  className="absolute left-20 top-1 z-0 hidden !w-20 -translate-y-1/2 2xl:block"
                 />
               )}
               <UpgraderInput

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { getGameIcon } from "@/app/profile/components/bets";
@@ -9,10 +8,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Games } from "@/features/app/constants/games";
-import {
-  ItemTypeToClass,
-  SkinColorToClass,
-} from "@/features/landing/constants";
+import { SkinColorToClass } from "@/features/landing/constants";
 import type { FeedItem } from "@/features/landing/types";
 import type { GameType } from "@/features/site/types";
 import Coin from "@/icons/coin.svg";
@@ -55,14 +51,9 @@ const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
         >
           <div
             className={cn(
-              "flex gap-2.5 h-[70px] min-w-52 items-center rounded-lg border-2 p-3 duration-300 ease-in-out animate-slide-in-bottom",
-              item.kind !== "SKINS"
-                ? ItemTypeToClass[
-                    item.additionalInfo.gameType === "ROULETTE"
-                      ? item.additionalInfo.color || "RED"
-                      : item.gameType || "COINS"
-                  ]
-                : SkinColorToClass[item.items[0].colorKey || "GRAY"].background,
+              "flex gap-3 h-[70px] max-w-[157px] min-w-[157px] items-center bg-themeC-3 rounded-lg p-3 duration-300 ease-in-out animate-slide-in-bottom",
+              item.kind === "SKINS" &&
+                SkinColorToClass[item.items[0].colorKey || "GRAY"].background,
             )}
             style={{
               animationDelay: `${index * 50}ms`,
@@ -71,17 +62,6 @@ const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
             <div className="flex items-center justify-center">{children}</div>
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-1">
-                <Image
-                  className={"h-[9px] min-w-[7px]"}
-                  src={
-                    item.user.username === "Bot"
-                      ? `/assets/gladiator.webp`
-                      : `/assets/${item.user.currentTier.toLowerCase()}.webp`
-                  }
-                  alt={item.user.currentTier}
-                  width={8}
-                  height={9}
-                />
                 <span className="text-xs font-semibold text-light-2">
                   {item.user.username}
                 </span>

@@ -2,19 +2,28 @@
 
 import { domAnimation, LazyMotion } from "motion/react";
 import * as m from "motion/react-m";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
 import type { IUser } from "@/features/user/types";
 import { cn } from "@/lib/utils";
-
 import { settings } from "@/utils/settings";
+
 import ChristmasDecorations from "./christmas-decorations";
 import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
 
-const hasChristmasDecorations = ["/", "/battles", "/match-betting", "/upgrader", "/mines", "/cases", "/spin"];
+const hasChristmasDecorations = [
+  // "/",
+  "/battles",
+  "/match-betting",
+  "/upgrader",
+  "/mines",
+  "/cases",
+  "/spin",
+];
 
 const PageWrapper = ({
   children,
@@ -39,7 +48,7 @@ const PageWrapper = ({
       });
     }
   }, [pathname]);
-  
+
   return (
     <div
       ref={containerRef}
@@ -48,8 +57,21 @@ const PageWrapper = ({
       data-match-betting={isMatchBetting ? "true" : "false"}
       className={`hide-scrollbar relative flex size-full flex-col overflow-x-hidden max-md:pb-16`}
     >
-      {settings.eventMode === "xmas" && hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
-      
+      {settings.eventMode === "xmas" &&
+        hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
+
+      {pathname === "/" && (
+        <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20">
+          <Image
+            src="/assets/landing-bg.png"
+            alt="Landing Background"
+            layout="fill"
+            objectFit="cover"
+            objectPosition="top"
+          />
+        </div>
+      )}
+
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>

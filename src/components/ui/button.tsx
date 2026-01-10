@@ -11,29 +11,30 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-black shadow-buttons-primary-default hover:bg-yellow-1 hover:shadow-buttons-primary-hover active:translate-y-0.5 active:shadow-buttons-primary-active",
+          "bg-primary text-black hover:bg-primary-hover active:translate-y-0.5",
         flat: "bg-primary text-black hover:bg-yellow-1",
         white: "bg-light-1 text-black hover:bg-[#E6E6E6]",
+        brokenWhite: "bg-primary-hover text-black hover:bg-primary",
         green:
           "bg-green-5 text-black hover:bg-[#26FF80] active:translate-y-0.5",
-        red: "active:shadow-buttons-red-active bg-red-2 text-light-1 shadow-buttons-red-default hover:bg-red-1 hover:shadow-buttons-red-hover active:translate-y-0.5",
+        red: "bg-red-2 text-light-1 hover:bg-red-1 active:translate-y-0.5",
         secondary: "bg-dark-1 text-light-4 hover:bg-light-5",
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
-        ghost: "bg-transparent text-themeC-2 hover:bg-light-5",
+        ghost: "text-themeC-2 bg-transparent hover:bg-light-5",
         ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-primary hover:text-yellow-1",
         dark: "bg-dark-2 text-light-4 hover:bg-dark-1",
-        grayNew: "text-[#929EB7] bg-[#242b32] hover:bg-[#2c333b]",
+        grayNew: "bg-[#242b32] text-[#929EB7] hover:bg-[#2c333b]",
         darkNew: "bg-[#11141A] text-light-3 hover:bg-dark-1",
         secondaryNew: "text-themeC-2 bg-themeC-4 hover:bg-themeC-3",
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
-        link: "!size-auto bg-transparent !p-0 text-themeC-2 underline-offset-4 hover:text-light-1",
+        link: "text-themeC-2 !size-auto bg-transparent !p-0 underline-offset-4 hover:text-light-1",
         gray: "bg-transparent text-light-4 hover:bg-light-4 hover:text-light-2 data-[active=true]:bg-light-4 data-[active=true]:text-light-2",
       },
       size: {
-        default: "h-10 px-4",
+        default: "h-10 px-4 py-2.5",
         xs: "h-8 p-3 text-xs",
         sm: "h-8 px-3 py-2 text-sm",
         md: "h-10 px-4",

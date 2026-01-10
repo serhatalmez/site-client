@@ -17,8 +17,8 @@ import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
-
 import { settings } from "@/utils/settings";
+
 import AnimatedNumber from "../animated-number";
 import { ConfigurableSnow } from "../snow-assets";
 import { TurnstileComponent } from "../turnstile";
@@ -107,13 +107,12 @@ const RainPopup = () => {
   }, [me, rain]);
 
   useEffect(() => {
-    // i wanna show like 40m 10s like this
-
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
       const difference = endDate.getTime() - new Date().getTime();
 
       if (difference > 0) {
+        const days = Math.floor(difference / 1000 / 60 / 60 / 24);
         const hours = Math.floor(difference / 1000 / 60 / 60);
         const minutes = Math.floor((difference / 1000 / 60) % 60);
         const seconds = Math.floor((difference / 1000) % 60);
@@ -123,11 +122,10 @@ const RainPopup = () => {
         const progress = (remainingMinutes / totalMinutes) * 100;
 
         let timeString;
-
-        if (hours > 0) {
-          timeString = `${hours < 10 ? "0" : ""}${hours}m ${minutes < 10 ? "0" : ""}${minutes}s`;
+        if (days > 0) {
+          timeString = `${days < 10 ? "0" : ""}${days}d ${hours < 10 ? "0" : ""}${hours}h`;
         } else {
-          timeString = `${minutes < 10 ? "0" : ""}${minutes}m ${seconds < 10 ? "0" : ""}${seconds}s`;
+          timeString = `${hours < 10 ? "0" : ""}${hours}h ${minutes < 10 ? "0" : ""}${minutes}m`;
         }
 
         return {
@@ -137,7 +135,7 @@ const RainPopup = () => {
       }
 
       return {
-        timeString: "00m 00s",
+        timeString: "00d 00m",
         progress: 100,
       };
     };
@@ -159,7 +157,7 @@ const RainPopup = () => {
         <ConfigurableSnow
           variant="3" // center
           size="small"
-          className="absolute !w-24 top-1 right-4 z-50 -translate-y-1/2"
+          className="absolute right-4 top-1 z-50 !w-24 -translate-y-1/2"
         />
       )}
       <div className="relative flex h-14 w-full items-center justify-between rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold px-3 py-2 ">

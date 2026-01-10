@@ -61,12 +61,12 @@ const UpgraderRollChanger = ({
   return (
     <>
       <div className="flex w-full flex-col gap-3">
-        <div className="text-sm font-medium text-light-2">
+        <div className="text-themeC-2 text-sm font-medium">
           <Trans id="upgrader.rolltype">Roll Type</Trans>
         </div>
-        <div className="flex w-full items-center justify-between gap-2 rounded-xl bg-dark-1 p-2 pl-4 max-md:justify-between">
+        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-xl p-2 pl-4 max-md:justify-between">
           <div className="flex w-full items-center justify-between gap-4">
-            <div className="pointer-events-none w-12 select-none text-xs font-semibold text-light-2">
+            <div className="text-themeC-2 pointer-events-none w-12 select-none text-xs font-semibold">
               {rollType === "UNDER" ? (
                 <Trans id="upgrader.roll.under">UNDER</Trans>
               ) : (
@@ -75,22 +75,22 @@ const UpgraderRollChanger = ({
             </div>
           </div>
           <Button
-            variant={"secondary"}
+            variant={"grayNew"}
             size={"md-icon"}
             onClick={() => setRollType(rollType === "UNDER" ? "OVER" : "UNDER")}
             className="shrink-0"
             disabled={disabled}
           >
-            <Rounds className="size-4 text-light-3" />
+            <Rounds className="size-4" />
           </Button>
         </div>
       </div>
 
       <div className="flex w-full flex-col gap-3">
-        <div className="text-sm font-medium text-light-2">
+        <div className="text-themeC-2 text-sm font-medium">
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
-        <div className="flex w-full items-center justify-between gap-2 rounded-xl bg-dark-1 p-2 pl-4 max-md:justify-between">
+        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-xl p-2 pl-4 max-md:justify-between">
           <div className="flex w-full items-center justify-between gap-4 ">
             <div className="relative">
               <div
@@ -98,7 +98,7 @@ const UpgraderRollChanger = ({
                 contentEditable={!disabled}
                 suppressContentEditableWarning={true}
                 style={{ textAlign: "left" }}
-                className="z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-3 outline-none"
+                className="text-themeC-2 z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold outline-none"
                 onBlur={(e) => {
                   const value = e.currentTarget.textContent || "";
                   const numValue = parseFloat(value);
@@ -176,25 +176,25 @@ const UpgraderRollChanger = ({
                 })()}
               </div>
               <div className="absolute right-0 top-0 z-10 flex h-full items-center justify-end px-2">
-                <span className="text-sm font-semibold text-light-3">%</span>
+                <span className="text-themeC-2 text-sm font-semibold">%</span>
               </div>
             </div>
           </div>
-          <Button
-            variant={"ghost"}
+          {/* <Button
+            variant={"grayNew"}
             size={"sm"}
             onClick={() => {
-              if (correctTempOdds(20)) {
+              if (correctTempOdds(50)) {
                 return;
               }
 
-              setOdds(0.2);
+              setOdds(0.5);
             }}
-            className="bg-dark-2 px-2"
+            className="bg-[#1a1f24] px-2"
             disabled={disabled}
           >
-            20%
-          </Button>
+            50%
+          </Button> */}
         </div>
       </div>
     </>

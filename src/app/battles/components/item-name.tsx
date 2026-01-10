@@ -112,7 +112,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
             <div className="truncate font-medium text-yellow-3">SV</div>
           )}
 
-          <div className={"truncate font-medium text-foreground"}>
+          <div className={"text-themeC-2 truncate font-medium"}>
             {components.weaponName}
           </div>
         </div>
@@ -123,9 +123,6 @@ export const ItemName: React.FC<ItemNameProps> = ({
           "w-full truncate text-ellipsis px-2 text-center font-semibold text-white !leading-tight",
           spinItem ? "max-md:text-sm text-base" : "text-sm",
         )}
-        style={{
-          color: colorSet?.main || "white",
-        }}
       >
         {components.skinName}
       </span>

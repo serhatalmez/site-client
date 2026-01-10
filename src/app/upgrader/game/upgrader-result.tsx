@@ -39,7 +39,7 @@ const UpgraderResult = ({
 
   return (
     <div
-      className="h-full min-h-72 cursor-pointer rounded-xl bg-dark-2 p-6 2xl:min-h-0 2xl:rounded-l-none 2xl:rounded-r-xl"
+      className="bg-themeC-4 h-full min-h-72 cursor-pointer rounded-xl p-6 2xl:min-h-0 2xl:rounded-l-none 2xl:rounded-r-xl"
       // style={{ background: mainBackground }}
       onClick={clearSkin}
     >
@@ -56,7 +56,7 @@ const UpgraderResult = ({
                   name={selectedSkin.name || ""}
                   className="w-full text-center text-white"
                 />
-                <div className="flex flex-col gap-1.5 items-center">
+                <div className="flex flex-col items-center gap-1.5">
                   <div className="flex items-center justify-center gap-1.5">
                     <Coin className="size-3.5" />
                     <div className="font-bold text-light-1">
@@ -67,7 +67,7 @@ const UpgraderResult = ({
                   {/* Multiplier display */}
                   <p
                     className={
-                      "font-medium text-sm text-light-2 transition-all"
+                      "text-themeC-2 text-sm font-medium transition-all"
                     }
                   >
                     {playMultiplier}x
@@ -79,7 +79,7 @@ const UpgraderResult = ({
         </div>
 
         <div
-          className="relative flex aspect-square size-36 items-center justify-center rounded-full bg-dark-2"
+          className="bg-themeC-4 relative flex aspect-square size-36 items-center justify-center rounded-full"
           style={{ background: middleCircleBackground }}
         >
           {selectedSkin ? (
