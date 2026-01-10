@@ -28,7 +28,7 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
         />
       </div>
       <div className="z-10 flex items-center gap-1">
-        <Coin className="size-3.5 text-yellow-2" />
+        <Coin className="size-3.5 text-primary" />
         <span className="text-xs font-semibold text-light-1">
           {" "}
           <Trans id="chat.message.rain.tip.1">Rain</Trans>
@@ -71,3 +71,4 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
 };
 
 export { ChatRainTipMessage };
+

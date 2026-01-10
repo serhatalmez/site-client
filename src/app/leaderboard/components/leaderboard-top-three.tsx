@@ -141,7 +141,7 @@ const TopThree = ({
               >
                 <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
                   <Coin />
-                  <div className="font-bold text-yellow-2 max-md:text-xs">
+                  <div className="font-bold text-primary max-md:text-xs">
                     {isMobile && prizeDistribution
                       ? (prizeDistribution[orderIndex] ?? 0)
                       : entry.prize}
@@ -175,3 +175,4 @@ const TopThree = ({
 };
 
 export { TopThree };
+

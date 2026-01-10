@@ -31,7 +31,7 @@ const BattleBadges = ({
           <Tooltip>
             <TooltipTrigger>
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Bolt className="size-3.5 fill-yellow-2 text-yellow-2" />
+                <Bolt className="size-3.5 fill-primary text-primary" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
@@ -75,7 +75,7 @@ const BattleBadges = ({
           <Tooltip>
             <TooltipTrigger>
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Warning className="size-3.5 text-yellow-2" />
+                <Warning className="size-3.5 text-primary" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
@@ -103,7 +103,7 @@ const BattleBadges = ({
           <Tooltip>
             <TooltipTrigger>
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Logo className="size-3.5 text-yellow-2" />
+                <Logo className="size-3.5 text-primary" />
               </div>
             </TooltipTrigger>
             <TooltipContent>

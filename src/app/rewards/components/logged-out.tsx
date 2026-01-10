@@ -202,7 +202,7 @@ const RewardsLoggedOut = () => {
         <div className="flex flex-col gap-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xl font-semibold">
-              <Rank className="mt-1 text-yellow-2" />
+              <Rank className="mt-1 text-primary" />
               <div>
                 <Trans id="rewards.ranks.title.1">Ranking System</Trans>
               </div>
@@ -242,7 +242,7 @@ const RewardsLoggedOut = () => {
         </div>
         <div className="flex flex-col gap-8">
           <div className="flex items-center gap-2 text-xl font-semibold">
-            <Advantages className="mt-1 text-yellow-2" />
+            <Advantages className="mt-1 text-primary" />
             <div>
               <Trans id="rewards.ranks.title.2">The Advantages</Trans>
             </div>
@@ -251,7 +251,7 @@ const RewardsLoggedOut = () => {
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <RewardsHere className="size-6 text-yellow-2" />
+                  <RewardsHere className="size-6 text-primary" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.3">
                       Always Here For You
@@ -270,7 +270,7 @@ const RewardsLoggedOut = () => {
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <RewardsMedal className="size-6 text-yellow-2" />
+                  <RewardsMedal className="size-6 text-primary" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.4">
                       Personal Concierge Service
@@ -289,7 +289,7 @@ const RewardsLoggedOut = () => {
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <RewardsSparks className="size-6 text-yellow-2" />
+                  <RewardsSparks className="size-6 text-primary" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.5">
                       Hassle-Free Benefits
@@ -308,7 +308,7 @@ const RewardsLoggedOut = () => {
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <RewardsBonuses className="size-6 text-yellow-2" />
+                  <RewardsBonuses className="size-6 text-primary" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.6">Bonuses</Trans>
                   </div>

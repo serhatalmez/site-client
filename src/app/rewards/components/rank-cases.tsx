@@ -204,7 +204,7 @@ const RankCases: React.FC<RankCasesProps> = ({
                     className={`h-[5px] w-[200px] grow rounded-full ${
                       ranks[index + visibleStartIndex].unlockXP > userXP
                         ? "bg-[#272C3A]"
-                        : "bg-yellow-2"
+                        : "bg-primary"
                     }`}
                   ></div>
                 )}

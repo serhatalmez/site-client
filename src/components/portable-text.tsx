@@ -1,6 +1,6 @@
+import { urlForImage } from "@/lib/sanity/image";
 import { PortableTextComponents } from "@portabletext/react";
 import Image from "next/image";
-import { urlForImage } from "@/lib/sanity/image";
 
 export const portableTextComponents: PortableTextComponents = {
   types: {
@@ -191,7 +191,7 @@ export const portableTextComponents: PortableTextComponents = {
           href={value?.href}
           rel={rel}
           target={rel ? "_blank" : undefined}
-          className="text-yellow-1 hover:text-yellow-2 underline transition-colors"
+          className="text-yellow-1 hover:text-primary underline transition-colors"
         >
           {children}
         </a>
@@ -201,7 +201,7 @@ export const portableTextComponents: PortableTextComponents = {
     internalLink: ({ children, value }) => {
       // For internal links, you'd want to use Next.js Link component
       return (
-        <span className="text-yellow-1 hover:text-yellow-2 underline cursor-pointer transition-colors">
+        <span className="text-yellow-1 hover:text-primary underline cursor-pointer transition-colors">
           {children}
         </span>
       );

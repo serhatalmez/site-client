@@ -22,7 +22,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
           <Trans id="affiliate.earnings.total">TOTAL EARNINGS</Trans>
         </div>
         <div className="flex items-center gap-1">
-          <CoinIcon className="size-3 text-yellow-2" />
+          <CoinIcon className="size-3 text-primary" />
           <div className="text-sm text-white">{affiliate.totalEarnings}</div>
         </div>
       </div>
@@ -32,7 +32,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
             <Trans id="affiliate.earnings.claimable">CLAIMABLE EARNINGS</Trans>
           </div>
           <div className="flex items-center gap-1">
-            <CoinIcon className="size-4 text-yellow-2" />
+            <CoinIcon className="size-4 text-primary" />
             <div className="font-semibold text-white">
               {affiliate.waitingClaimAmount}
             </div>

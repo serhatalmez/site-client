@@ -113,7 +113,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
       <div className="z-10 flex items-center gap-1.5">
         {gameMode && (
           <>
-            <gameMode.icon className="size-3 text-yellow-2" />
+            <gameMode.icon className="size-3 text-primary" />
             <span className="text-xs font-semibold text-light-1">
               {gameMode.displayName}
             </span>

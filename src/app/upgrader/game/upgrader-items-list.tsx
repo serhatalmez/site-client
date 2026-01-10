@@ -25,12 +25,12 @@ const SORT_OPTIONS = [
   {
     value: "asc",
     label: msg`Price Ascending`,
-    icon: <LowestPrice className="size-[14px] text-yellow-2" />,
+    icon: <LowestPrice className="size-[14px] text-primary" />,
   },
   {
     value: "desc",
     label: msg`Price Descending`,
-    icon: <HighestPrice className="size-[14px] text-yellow-2" />,
+    icon: <HighestPrice className="size-[14px] text-primary" />,
   },
 ] as const;
 

@@ -17,7 +17,7 @@ const WarningBanner: React.FC<WarningBannerProps> = ({
   return (
     <div className="flex w-full flex-col gap-3 overflow-hidden rounded-lg border border-dashed border-light-5 bg-dark-1 p-4">
       <div className="flex items-center gap-2">
-        <Warning className="size-3.5 text-yellow-2" />
+        <Warning className="size-3.5 text-primary" />
         <span className="text-sm font-bold">Warning</span>
       </div>
 

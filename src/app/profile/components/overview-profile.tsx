@@ -32,9 +32,9 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
         <div className="col-span-2 flex items-center gap-4 lg:flex lg:items-center lg:gap-4">
           <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">
             <div className="relative flex size-16 items-center justify-center">
-              <div className="absolute left-0 top-0 size-16 rounded-full border border-yellow-2 opacity-10"></div>
-              <div className="relative z-50 flex size-14 items-center justify-center rounded-xl border-2 border-yellow-2">
-                <div className="absolute left-3.5 top-2.5 size-8 rounded-full bg-yellow-2 blur-md"></div>
+              <div className="absolute left-0 top-0 size-16 rounded-full border border-primary opacity-10"></div>
+              <div className="relative z-50 flex size-14 items-center justify-center rounded-xl border-2 border-primary">
+                <div className="absolute left-3.5 top-2.5 size-8 rounded-full bg-primary blur-md"></div>
                 <Image
                   width={48}
                   height={48}

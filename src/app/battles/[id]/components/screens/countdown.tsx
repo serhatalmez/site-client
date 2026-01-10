@@ -52,7 +52,7 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
     >
       <div
         className={cn(
-          "z-20 text-[56px] font-bold text-yellow-2 text-countdown-small-shadow  font-bungee",
+          "z-20 text-[56px] font-bold text-primary text-countdown-small-shadow  font-bungee",
         )}
       >
         {count}
@@ -60,7 +60,7 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
       <div
         className={cn(
           (count || 0) % 2 === 1 ? "rotate-12" : "-rotate-12",
-          "mask-down absolute text-[268px] font-bold text-yellow-2 opacity-5 text-countdown-big-shadow !font-bungee",
+          "mask-down absolute text-[268px] font-bold text-primary opacity-5 text-countdown-big-shadow !font-bungee",
         )}
         key={count + "countdown"}
       >

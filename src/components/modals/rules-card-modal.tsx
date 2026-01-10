@@ -48,7 +48,7 @@ const RulesCardModal = () => {
               {i18n._(gameInfo.title)}
             </span>
             <div
-              className="cursor-pointer text-light-5 transition-colors hover:text-yellow-2"
+              className="cursor-pointer text-light-5 transition-colors hover:text-primary"
               onClick={() => {
                 closeModal();
                 setGameInfo(null);
@@ -73,7 +73,7 @@ const RulesCardModal = () => {
                   key={index}
                   className="flex items-center justify-center gap-2 rounded-3xl border border-light-5 px-4 py-2"
                 >
-                  <feature.icon className="size-3.5 text-yellow-2" />
+                  <feature.icon className="size-3.5 text-primary" />
                   <span className="text-xs font-medium leading-none text-light-1">
                     {i18n._(feature.text)}
                   </span>

@@ -96,7 +96,7 @@ const CreatorLeaderboardPage = ({
             </TextBoxComponent>
           )}
         </div>
-        <div className="size-32 rounded-full bg-yellow-2 max-md:order-1">
+        <div className="size-32 rounded-full bg-primary max-md:order-1">
           <Image
             src={creatorData.affiliate.avatar || ""}
             alt={creatorData.affiliate.username || "Creator Avatar"}

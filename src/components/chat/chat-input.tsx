@@ -224,7 +224,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             <PopoverTrigger
               className={cn(
                 "flex !h-full items-center justify-center p-2 text-themeC-2",
-                me && "hover:text-yellow-2 text-themeC-2",
+                me && "hover:text-primary text-themeC-2",
               )}
               disabled={!me}
             >

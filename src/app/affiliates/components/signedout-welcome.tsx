@@ -70,7 +70,7 @@ function SignedoutWelcome() {
           </Button>
         </div>
         <div className="flex w-full flex-col gap-4">
-          <div className="flex items-center gap-2 text-yellow-2">
+          <div className="flex items-center gap-2 text-primary">
             <div className="mt-0.5 flex size-5 items-center justify-center">
               <GetStarted className="size-4" />
             </div>
@@ -82,7 +82,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <User className="text-yellow-2" />
+                  <User className="text-primary" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   <Trans id="affiliates.logged_out.tittle.4">
@@ -101,7 +101,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <ShareCode className="text-yellow-2" />
+                  <ShareCode className="text-primary" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   <Trans id="affiliates.logged_out.tittle.5">
@@ -120,7 +120,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <EarnCashout className="text-yellow-2" />
+                  <EarnCashout className="text-primary" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   <Trans id="affiliates.logged_out.tittle.6">
@@ -139,7 +139,7 @@ function SignedoutWelcome() {
           </div>
         </div>
         <div className="flex w-full flex-col gap-5">
-          <div className="flex items-center gap-2 text-yellow-2">
+          <div className="flex items-center gap-2 text-primary">
             <div className="mt-0.5 flex size-5 items-center justify-center">
               <AffiliateRewards />
             </div>

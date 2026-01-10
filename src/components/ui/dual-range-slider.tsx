@@ -29,11 +29,11 @@ const DualRangeSlider = React.forwardRef<
       {...props}
     >
       <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full border border-gray-b bg-dark-1">
-        <SliderPrimitive.Range className="absolute h-full bg-yellow-2" />
+        <SliderPrimitive.Range className="absolute h-full bg-primary" />
       </SliderPrimitive.Track>
       {initialValue.map((value, index) => (
         <React.Fragment key={index}>
-          <SliderPrimitive.Thumb className="relative block size-4 rounded-full border-2 border-yellow-2 bg-dark-4 ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+          <SliderPrimitive.Thumb className="relative block size-4 rounded-full border-2 border-primary bg-dark-4 ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
             {label && (
               <span
                 className={cn(
@@ -54,3 +54,4 @@ const DualRangeSlider = React.forwardRef<
 DualRangeSlider.displayName = "DualRangeSlider";
 
 export { DualRangeSlider };
+

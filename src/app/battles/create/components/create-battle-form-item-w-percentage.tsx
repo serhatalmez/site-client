@@ -213,7 +213,7 @@ const CreateBattleFormItemWPercentage = ({
                   <Trans id="battle.create.on_win_you_receive">
                     On win, you receive{" "}
                   </Trans>
-                  <span className="font-semibold tabular-nums text-yellow-2">
+                  <span className="font-semibold tabular-nums text-primary">
                     {percentage >= 0 && (
                       <>{((1 - percentage) * 100).toFixed(0)}%</>
                     )}

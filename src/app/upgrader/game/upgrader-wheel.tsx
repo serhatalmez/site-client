@@ -222,7 +222,7 @@ const UpgraderWheel = ({
                   id="percent-bar"
                   className={cn(
                     "percent transition-all duration-300 opacity-0",
-                    resultType === "selected" && "stroke-yellow-2 opacity-100",
+                    resultType === "selected" && "stroke-primary opacity-100",
                     resultType === "success" && "stroke-green-2 opacity-100",
                     resultType === "fail" && "stroke-red-2 opacity-100",
                     resultType === "empty" && "stroke-light-1 opacity-100",
@@ -282,10 +282,10 @@ const UpgraderWheel = ({
                     <p
                       className={cn(
                         "font-medium transition-all duration-300",
-                        resultType === "selected" && "text-yellow-2",
+                        resultType === "selected" && "text-primary",
                         resultType === "success" && "text-green-2",
                         resultType === "fail" && "text-red-2",
-                        resultType === "empty" && "text-yellow-2",
+                        resultType === "empty" && "text-primary",
                       )}
                     >
                       Upgrade Chance

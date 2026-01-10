@@ -60,7 +60,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
               <span key={index}>
                 {textParts.map((textPart, textIndex) =>
                   textPart.toLowerCase() === `@${readerName}`.toLowerCase() ? (
-                    <span key={textIndex} className="text-yellow-2">
+                    <span key={textIndex} className="text-primary">
                       {textPart}
                     </span>
                   ) : (
@@ -101,7 +101,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
         className={cn(
           "w-full text-left text-sm font-medium leading-6 text-chat-messageColor bg-chat-messageBackground",
           containsMention
-            ? "bg-gradient-to-r from-yellow-2/10 to-yellow-2/0"
+            ? "bg-gradient-to-r from-primary/10 to-primary/0"
             : "",
           currentTheme.sidebarTheme === "themeB" && "p-2 !font-normal",
         )}

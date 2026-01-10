@@ -178,8 +178,8 @@ const RainPopup = () => {
             RAIN
           </span>
           <div className="flex items-center justify-start gap-1">
-            <Circle className="size-1.5 fill-yellow-2 text-yellow-2" />
-            <span className="font-bungee text-xs text-yellow-2">LIVE</span>
+            <Circle className="size-1.5 fill-primary text-primary" />
+            <span className="font-bungee text-xs text-primary">LIVE</span>
           </div>
         </div>
         <div className="flex items-center justify-start gap-1 rounded-md bg-white/30 px-3 py-1.5 font-medium text-light-1 backdrop-blur-md">
@@ -193,8 +193,8 @@ const RainPopup = () => {
       <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5 transition-all">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-1 font-medium text-light-3">
-            <Clock className="size-3.5 text-yellow-2" />
-            <span className="text-xs text-yellow-2" ref={timeLeftRef}></span>
+            <Clock className="size-3.5 text-primary" />
+            <span className="text-xs text-primary" ref={timeLeftRef}></span>
           </div>
           <div className="flex items-center gap-1 font-medium text-light-3">
             <User className="size-4" />

@@ -53,7 +53,7 @@ const RewardsBanner = ({
           <span className=" text-xs font-bold text-light-3">{username}</span>
         </div>
         <div className="mb-6 flex items-center gap-2">
-          <GiftFilled className="size-8 text-yellow-2" />
+          <GiftFilled className="size-8 text-primary" />
 
           <h1 className="text-3xl font-bold text-white">
             <Trans id="rewards.banner.title">Rewards</Trans>
@@ -73,7 +73,7 @@ const RewardsBanner = ({
             {/* Progress Bar */}
             <div className="mx-4 flex h-2 w-48 rounded-lg bg-light-5 text-base">
               <div
-                className="h-2 rounded-lg bg-yellow-2 shadow-gold-glow"
+                className="h-2 rounded-lg bg-primary shadow-gold-glow"
                 style={{ width: `${progressPercentage}%` }}
               ></div>
             </div>

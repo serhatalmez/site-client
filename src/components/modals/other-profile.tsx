@@ -199,7 +199,7 @@ const OtherProfile = () => {
                       id="tip-amount"
                       className={cn(
                         "size-3 cursor-pointer rounded flex items-center justify-center bg-light-3",
-                        tipCheckboxChecked && "bg-yellow-2",
+                        tipCheckboxChecked && "bg-primary",
                       )}
                       checked={tipCheckboxChecked}
                       onChange={setTipCheckboxChecked}

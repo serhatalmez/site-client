@@ -1,18 +1,18 @@
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Link from "next/link";
-import Image from "next/image";
 import { PortableText } from "@portabletext/react";
+import { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
+import { portableTextComponents } from "@/components/portable-text";
+import { client } from "@/lib/sanity/client";
+import { urlForImage } from "@/lib/sanity/image";
 import {
   BLOG_POST_BY_SLUG_QUERY,
   BLOG_POST_SLUGS_QUERY,
 } from "@/lib/sanity/queries";
 import { BlogPost } from "@/lib/sanity/sanity";
-import { urlForImage } from "@/lib/sanity/image";
 import { formatDate } from "@/lib/utils";
-import { portableTextComponents } from "@/components/portable-text";
-import { client } from "@/lib/sanity/client";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -89,7 +89,7 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
         <nav className="mb-4">
           <Link
             href="/blog"
-            className="text-light-1 hover:text-yellow-2 text-sm font-medium transition-colors"
+            className="text-light-1 hover:text-primary text-sm font-medium transition-colors"
           >
             Back to Blog
           </Link>

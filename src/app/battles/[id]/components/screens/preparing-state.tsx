@@ -167,7 +167,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-3 md:gap-6">
-            <Loader2 className=" size-10 animate-spin text-yellow-2 md:size-[72px]" />
+            <Loader2 className=" size-10 animate-spin text-primary md:size-[72px]" />
             <div className="text-center text-xs font-medium text-light-3 md:text-base">
               <Trans id="battles.awaiting.player">Awaiting player</Trans>
             </div>

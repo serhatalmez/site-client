@@ -32,13 +32,13 @@ interface CreateBattleGamemodeItemProps {
 }
 
 const BorderColorsForTitleType = {
-  Normal: "border-yellow-2",
+  Normal: "border-primary",
   Group: "border-[#71E42A]",
   Team: "border-[#FF4D4D]",
 };
 
 const IconColorsForTitleType = {
-  Normal: "text-yellow-2",
+  Normal: "text-primary",
   Group: "text-[#71E42A]",
   Team: "text-[#FF4D4D]",
 };

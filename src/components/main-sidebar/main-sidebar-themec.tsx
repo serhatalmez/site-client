@@ -213,7 +213,7 @@ export function AppSidebarThemeC() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <Key className="!size-3 text-yellow-2" />
+                            <Key className="!size-3 text-primary" />
                             <span className="text-sm font-bold">
                               {case_.keysAmount ?? 0}{" "}
                             </span>

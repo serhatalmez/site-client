@@ -95,7 +95,7 @@ const Verification: React.FC = () => {
 
   const benefits = [
     {
-      icon: <Rewards className="size-8 text-yellow-2" />,
+      icon: <Rewards className="size-8 text-primary" />,
       title: <Trans id="profile.kyc.unlockRain">Unlock Rain</Trans>,
       description: (
         <Trans id="profile.kyc.joinRain">
@@ -104,7 +104,7 @@ const Verification: React.FC = () => {
       ),
     },
     {
-      icon: <TicketYellow className="size-8 text-yellow-2" />,
+      icon: <TicketYellow className="size-8 text-primary" />,
       title: (
         <Trans id="profile.kyc.freeRaffleTickets">Free raffle tickets</Trans>
       ),
@@ -115,7 +115,7 @@ const Verification: React.FC = () => {
       ),
     },
     {
-      icon: <TipRain className="size-8 text-yellow-2" />,
+      icon: <TipRain className="size-8 text-primary" />,
       title: <Trans id="profile.kyc.vipRewards">VIP Rewards</Trans>,
       description: (
         <Trans id="profile.kyc.vipRewardsDescription">

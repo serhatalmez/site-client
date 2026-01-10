@@ -54,7 +54,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
               </div>
 
               <div
-                className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-2 hover:text-yellow-2"
+                className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-2 hover:text-primary"
                 onClick={() => copySupportEmail()}
               >
                 <p className="uppercase">{siteConfig.supportEmail}</p>
@@ -96,7 +96,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
                         href={item.href}
                         target={item.external ? "_blank" : undefined}
                         rel={item.external ? "noopener noreferrer" : undefined}
-                        className="max-w-fit transition-colors duration-200 ease-in-out hover:text-yellow-2"
+                        className="max-w-fit transition-colors duration-200 ease-in-out hover:text-primary"
                       >
                         <div
                           key={item.href}

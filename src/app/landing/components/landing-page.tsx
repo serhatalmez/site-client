@@ -43,7 +43,7 @@ const annoucementData = [
     icon: <StarFolder />,
     image: "vip-rewards.webp",
     label: <Trans id="landing.vip_rewards.label">Exclusive</Trans>,
-    colors: "bg-yellow-2/20 text-yellow-2",
+    colors: "bg-primary/20 text-primary",
     link: "/rewards",
   },
   {

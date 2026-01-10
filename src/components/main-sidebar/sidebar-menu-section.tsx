@@ -121,7 +121,7 @@ export function SidebarMenuSection({
                     }}
                   >
                     {item.icon && (
-                      <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-yellow-2" />
+                      <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-primary" />
                     )}
                     <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
                       {item.href === "?a=support"

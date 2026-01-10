@@ -62,7 +62,7 @@ const LeaderboardEntryComponent = ({
       <div
         className={cn(
           "w-fit justify-center rounded-full bg-light-5 px-2 py-0.5 font-semibold text-light-3",
-          entry.rank === 1 && "bg-yellow-4 text-yellow-2",
+          entry.rank === 1 && "bg-yellow-4 text-primary",
           entry.rank === 2 && "text-light-2",
           entry.rank === 3 && "bg-[#5B3A1E] text-[#FF8433]",
         )}

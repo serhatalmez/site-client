@@ -31,7 +31,7 @@ const WelcomeBanner = () => {
             className="rounded-lg border border-white/20"
           />
           <div className="flex flex-col gap-1">
-            <span className="text-sm text-yellow-2">
+            <span className="text-sm text-primary">
               <Trans id="landing.user.section.tittle.1">Welcome back,</Trans>
             </span>
             <div className="flex items-center gap-2 text-balance font-bold text-white">
@@ -54,7 +54,7 @@ const WelcomeBanner = () => {
           <span className="font-bold text-white">
             <Trans id="landing.auth.options">Sign Up / Login</Trans>
           </span>
-          <span className="text-sm text-yellow-2">
+          <span className="text-sm text-primary">
             <Trans id="landing.auth.start"> & start farming rewards</Trans>
           </span>
         </div>
@@ -78,7 +78,7 @@ const WelcomeBanner = () => {
       {/* Glow */}
       <div className="absolute z-10 grid size-full grid-cols-3 overflow-hidden">
         <div className="ml-16 size-16 bg-white blur-3xl"></div>
-        <div className="-mb-24 size-32 self-end justify-self-center text-yellow-2 blur-3xl max-md:hidden"></div>
+        <div className="-mb-24 size-32 self-end justify-self-center text-primary blur-3xl max-md:hidden"></div>
         <div className="-mb-24 ml-16 size-32 self-end justify-self-center bg-green-2 blur-3xl max-md:-mr-24 max-md:ml-auto"></div>
       </div>
 
@@ -107,7 +107,7 @@ const WelcomeBanner = () => {
             />
             <div className="flex h-2 w-full place-self-center rounded-full bg-dark-2  ">
               <div
-                className="h-full rounded-full bg-yellow-2 shadow-gold-glow"
+                className="h-full rounded-full bg-primary shadow-gold-glow"
                 style={{ width: xpProgress }}
               ></div>
             </div>
@@ -126,7 +126,7 @@ const WelcomeBanner = () => {
               {me ? me.currentLevel.Tier : "centurion"}
             </span>
             <span className="font-semibold text-white/30">
-              <span className="text-yellow-2">{currentXP}</span> /{" "}
+              <span className="text-primary">{currentXP}</span> /{" "}
               <span className="text-white">{nextXP} XP</span>
             </span>
             <span className="font-medium">

@@ -48,7 +48,7 @@ function TipModalConfirm({
               className="size-6 rounded-md"
             />
           ) : (
-            <div className="relative flex size-10 items-center justify-center rounded-xl border-2 border-yellow-2 bg-dark-3 text-sm font-bold uppercase text-yellow-2">
+            <div className="relative flex size-10 items-center justify-center rounded-xl border-2 border-primary bg-dark-3 text-sm font-bold uppercase text-primary">
               {receiverProfile.username?.charAt(0) ?? "?"}
             </div>
           )}
@@ -93,7 +93,7 @@ function TipModalConfirm({
           id="tip.confirmation.checkbox"
           className={cn(
             "size-3 cursor-pointer rounded flex items-center justify-center bg-light-3",
-            tipCheckboxChecked && "bg-yellow-2",
+            tipCheckboxChecked && "bg-primary",
           )}
           checked={tipCheckboxChecked}
           onChange={setTipCheckboxChecked}

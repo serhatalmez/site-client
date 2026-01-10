@@ -211,7 +211,7 @@ const Rewards = () => {
         <div className={cn("flex w-full flex-col items-center justify-center")}>
           <Loader2
             className={cn(
-              "absolute z-30 text-yellow-2 h-10 w-10 animate-spin hidden",
+              "absolute z-30 text-primary h-10 w-10 animate-spin hidden",
               isLoading && "pointer-events-none block",
             )}
           />
@@ -232,7 +232,7 @@ const Rewards = () => {
         <div className={cn("flex w-full flex-col items-center justify-center")}>
           <Loader2
             className={cn(
-              "absolute z-30 text-yellow-2 h-10 w-10 animate-spin hidden",
+              "absolute z-30 text-primary h-10 w-10 animate-spin hidden",
               isLoading && "pointer-events-none block",
             )}
           />

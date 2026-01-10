@@ -131,8 +131,8 @@ const Tabs = ({
               {tab.icon && (
                 <tab.icon
                   className={cn(
-                    "!size-4 group-hover:!text-yellow-2",
-                    isSelected && "text-yellow-2",
+                    "!size-4 group-hover:!text-primary",
+                    isSelected && "text-primary",
                     tabNameClassName,
                   )}
                 />
@@ -183,3 +183,4 @@ const Tabs = ({
 };
 
 export { Tabs };
+

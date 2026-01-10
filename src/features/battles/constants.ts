@@ -185,7 +185,7 @@ export const BattleTeamColors: {
   [key: number]: string;
 } = {
   0: "border-green-2",
-  1: "border-yellow-2",
+  1: "border-primary",
   2: "border-purple-1",
   3: "border-red-2",
 };

@@ -129,7 +129,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray flex items-center justify-center gap-1.5 rounded bg-dark-1 p-3"
                     >
-                      <feature.icon className="size-3.5 text-yellow-2" />
+                      <feature.icon className="size-3.5 text-primary" />
                       <span className="text-xs leading-none text-light-2">
                         <Trans
                           id={feature.textId}
@@ -174,7 +174,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
                     >
-                      <p className="mb-1 text-sm font-bold text-yellow-2">
+                      <p className="mb-1 text-sm font-bold text-primary">
                         <Trans id={info.nameId} message={info.nameDefault} />
                       </p>
                       <p className="text-gray-t mb-2 text-xs">
@@ -265,7 +265,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
                     >
-                      <p className="mb-1 text-sm font-bold text-yellow-2">
+                      <p className="mb-1 text-sm font-bold text-primary">
                         <Trans id={info.nameId} message={info.nameDefault} />
                       </p>
                       <p className="text-gray-t mb-2 text-xs">
@@ -289,8 +289,8 @@ const InfoCardModal = () => {
                         deposited
                       </span>
                       <div className="flex items-center gap-2">
-                        <Clock className="size-3.5 text-yellow-2" />
-                        <span className="text-xs font-normal text-yellow-2">
+                        <Clock className="size-3.5 text-primary" />
+                        <span className="text-xs font-normal text-primary">
                           {tip.descriptionId && tip.descriptionDefault ? (
                             <Trans
                               id={tip.descriptionId}
@@ -330,9 +330,9 @@ const InfoCardModal = () => {
                   {gameInfo.gameStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="rounded bg-dark-4 p-3 text-center transition-colors duration-200 hover:border-yellow-2"
+                      className="rounded bg-dark-4 p-3 text-center transition-colors duration-200 hover:border-primary"
                     >
-                      <stat.icon className="mx-auto mb-2 size-5 text-yellow-2" />
+                      <stat.icon className="mx-auto mb-2 size-5 text-primary" />
                       <p className="text-sm font-medium text-light-2">
                         <Trans id={stat.titleId} message={stat.titleDefault} />
                       </p>

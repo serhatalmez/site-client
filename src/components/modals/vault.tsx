@@ -197,7 +197,7 @@ const Vault = () => {
 
                     <div className="flex flex-row gap-3">
                       <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
-                        <Coin className="mr-1 size-8 text-yellow-2" />
+                        <Coin className="mr-1 size-8 text-primary" />
                         <Input
                           value={amount}
                           onChange={(e) => setAmount(e.target.value)}
@@ -322,7 +322,7 @@ const Vault = () => {
 
                     <div className="flex flex-row gap-3">
                       <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
-                        <Coin className="mr-1 size-8 text-yellow-2" />
+                        <Coin className="mr-1 size-8 text-primary" />
                         <Input
                           value={amount}
                           onChange={(e) => setAmount(e.target.value)}

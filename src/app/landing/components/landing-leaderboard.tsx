@@ -173,7 +173,7 @@ export const CreatorLeaderboard = () => {
           <div className="text-gray-4 flex h-9 items-center gap-4 rounded bg-dark-1 px-3 py-2 text-xs font-bold max-md:w-full max-md:justify-center max-md:gap-1 max-md:text-xs">
             <span className="text-light-2">Total Value</span>
 
-            <span className="flex items-center gap-1.5 text-yellow-2 max-md:gap-1">
+            <span className="flex items-center gap-1.5 text-primary max-md:gap-1">
               <Coin className="size-4 max-md:size-3" />
               {commafy(
                 currentTab === "general"
