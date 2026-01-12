@@ -36,7 +36,7 @@ export default function GameHeader({
     <div className="flex w-full items-center justify-between relative">
       <div className="flex items-center gap-3">
         {selectedTheme === "siteC" ? (
-          <gameProps.icon className="text-light-1" />
+          <gameProps.icon className="text-themeC-1" />
         ) : (
           <Button
             onClick={() => router.back()}
@@ -48,9 +48,8 @@ export default function GameHeader({
         )}
 
         <div className="flex gap-1.5 items-center">
-          {/* <gameProps.icon className="!size-5 text-white" /> */}
           {!hideTitle && (
-            <p className="font-semibold text-lg text-white">
+            <p className="font-semibold text-lg text-themeC-1">
               {gameProps?.name.message}
             </p>
           )}
@@ -58,16 +57,21 @@ export default function GameHeader({
       </div>
       {children}
       <div className="flex items-center gap-1.5">
-        <Button variant="grayNew" size="sm" className="text-xs" onClick={handleOpenModal}>
-          <Safety className="text-green-5" />
-          <span>Verify Odds</span>
-        </Button>
         <VolumeSlider
           className="relative w-max"
           buttonSize="sm-icon"
           variant="ghost"
           left
         />
+        <Button
+          variant="grayNew"
+          size="sm"
+          className="text-xs"
+          onClick={handleOpenModal}
+        >
+          <Safety className="text-green-5" />
+          <span>Verify Odds</span>
+        </Button>
       </div>
     </div>
   );

@@ -176,7 +176,7 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="top-0 z-0 mb-0 flex w-full justify-center border-b border-header-border bg-header-background bg-clip-padding">
+    <div className="top-0 z-0 mb-0 flex h-[80px] !max-h-[80px] w-full justify-center border-b border-header-border bg-header-background bg-clip-padding">
       <div
         className={cn(
           "main-padding flex h-[60px] w-full flex-row items-center justify-between",

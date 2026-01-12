@@ -3,13 +3,13 @@ import { RouletteColorsEnum } from "@/features/spin/types";
 const getMultiplierColor = (color: RouletteColorsEnum) => {
   switch (color) {
     case RouletteColorsEnum.GOLD:
-      return "text-[#FFC178]";
+      return "text-[#00FF6A]";
     case RouletteColorsEnum.RED:
       return "text-[#EBEBEB]";
     case RouletteColorsEnum.BLACK:
-      return "text-[#8A9BFF]";
+      return "text-[#78797A]";
     case RouletteColorsEnum.BAIT:
-      return "text-[#E25D5D]";
+      return "text-[#843DDD]";
   }
 };
 
@@ -24,28 +24,17 @@ const getGlowColor = (
 
   switch (color) {
     case RouletteColorsEnum.RED:
-      return "bg-light-3";
+      return "bg-light-1";
     case RouletteColorsEnum.BLACK:
-      if (isMobile) {
-        return "bg-[#444BB2]";
-      } else {
-        return "bg-[#5059B0]";
-      }
+      return "bg-[#505050]";
     case RouletteColorsEnum.BAIT:
-      if (isMobile) {
-        return "bg-[#8B4646]";
-      } else {
-        return "bg-red-3";
-      }
+      return "bg-[#A65BFF]";
     case RouletteColorsEnum.GOLD:
-      if (isMobile) {
-        return "bg-[#82642D]";
-      } else {
-        return "bg-[#AF792D]";
-      }
+      return "bg-[#00FFAE]";
     default:
-      return "bg-light-3";
+      return "bg-light-1";
   }
 };
 
 export { getGlowColor, getMultiplierColor };
+

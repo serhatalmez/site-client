@@ -173,7 +173,7 @@ export function AppChat() {
       >
         <div
           className={
-            "relative z-20 flex border-b border-header-border flex-col items-center justify-between px-4"
+            "relative z-20 h-20 max-h-20 flex border-b border-header-border flex-col items-center justify-between px-4"
           }
         >
           <div className="flex items-center w-full justify-between h-20 px-1">

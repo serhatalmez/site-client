@@ -146,7 +146,7 @@ export const CasesHeader = ({ filter, setFilter }: CasesHeaderProps) => {
         }
         value={filter.selectedRisk || "ALL"}
       >
-        <SelectTrigger variant="secondary" className="w-full md:w-1/3">
+        <SelectTrigger variant="secondary" className="w-full">
           <SelectValue placeholder={i18n._(RISK_OPTIONS["ALL"].label)} />
         </SelectTrigger>
         <SelectContent>

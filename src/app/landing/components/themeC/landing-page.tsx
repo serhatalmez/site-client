@@ -145,8 +145,11 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
       <div className="pt-4">
         <div className="flex h-[183px] w-full items-center gap-2.5">
           <CarouselCard variant="welcome" />
-          <CarouselCard variant="sportsBetting" />
-          {/* <CarouselCard mode="carousel" carouselContent={["sportsBetting"]} /> */}
+          {/* <CarouselCard variant="sportsBetting" /> */}
+          <CarouselCard
+            mode="carousel"
+            carouselContent={["welcome", "sportsBetting"]}
+          />
         </div>
 
         <div className="mt-4 flex h-2 w-full justify-center gap-2 md:hidden">
@@ -159,10 +162,10 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
 
-      <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 text-xs font-semibold text-light-2">
+      <div className="relative flex h-max flex-col gap-4">
+        <p className="font-semibold text-light-2 text-sm">
           <Trans id="landing.title.1.theme-c">Games</Trans>
-        </div>
+        </p>
         {isMobile ? (
           <Carousel
             opts={{
@@ -202,10 +205,10 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
           </div>
         )}
       </div>
-      <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 text-xs font-semibold text-light-2">
+      <div className="relative flex h-max flex-col gap-4">
+        <p className="font-semibold text-light-2 text-sm">
           <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
-        </div>
+        </p>
         <div className="flex w-full flex-col gap-3">
           {battles.map((battle, index) => (
             <div key={`battle-${battle.id}-${index}`}>
@@ -215,9 +218,9 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
       <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 text-xs font-semibold text-light-2">
+        <p className="font-semibold text-light-2 text-sm">
           <Trans id="landing.title.2.theme-c">Events</Trans>
-        </div>
+        </p>
         <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5">
           <EventCard
             cardVariant="daily"

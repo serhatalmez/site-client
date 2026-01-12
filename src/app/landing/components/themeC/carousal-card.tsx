@@ -49,7 +49,6 @@ const CarouselCard = ({
       title: "Sports Betting",
       button: {
         variant: "green" as const,
-        icon: <Play className="!size-[14px]" />,
         text: "Play Now",
       },
       hasBlur: false,
@@ -95,7 +94,7 @@ const CarouselCard = ({
           <div className="text-xl font-bold text-light-1">{config.title}</div>
         </div>
         <Button variant={config.button.variant} className="w-fit gap-3">
-          {config.button.icon}
+          {config.button.icon && config.button.icon}
           <span className="text-base">{config.button.text}</span>
         </Button>
       </div>
