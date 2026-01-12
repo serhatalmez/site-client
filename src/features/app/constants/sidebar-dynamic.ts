@@ -4,6 +4,7 @@ import { Crisp } from "crisp-sdk-web";
 import Affiliates from "@/icons/affiliates.svg";
 import CaseBattles from "@/icons/battles.svg";
 import Cases from "@/icons/cases.svg";
+import Dice from "@/icons/dice.svg";
 import Leaderboard from "@/icons/leaderboard.svg";
 import Marketplace from "@/icons/marketplace.svg";
 import Mines from "@/icons/mines.svg";
@@ -17,11 +18,11 @@ import Vault from "@/icons/vault.svg";
 import { getSiteTheme } from "@/utils/get-theme";
 import { useAppStore } from "../store";
 import type { SidebarMenuItemType } from "../types/sidebar";
-
 // Icon mapping
 const iconMap: Record<string, any> = {
   homepage: Trophy,
   marketplace: Marketplace,
+  dice: Dice,
   spin: Spin,
   cases: Cases,
   battles: CaseBattles,
@@ -39,6 +40,7 @@ const iconMap: Record<string, any> = {
 const labelMap: Record<string, any> = {
   homepage: defineMessage({ id: "sidebar.games.home", message: "Home" }),
   marketplace: defineMessage({ id: "sidebar.games.marketplace", message: "Marketplace" }),
+  dice: defineMessage({ id: "sidebar.games.dice", message: "Dice" }),
   spin: defineMessage({ id: "sidebar.games.spin", message: "Spin" }),
   cases: defineMessage({ id: "sidebar.games.cases", message: "Cases" }),
   battles: defineMessage({
@@ -72,6 +74,10 @@ const descriptionMap: Record<string, any> = {
   homepage: defineMessage({
     id: "sidebar.games.home.desc",
     message: "Return to homepage",
+  }),
+  dice: defineMessage({
+    id: "sidebar.games.dice.desc",
+    message: "Try your luck",
   }),
   marketplace: defineMessage({
     id: "sidebar.games.marketplace.desc",

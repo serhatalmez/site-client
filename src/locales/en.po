@@ -1283,7 +1283,7 @@ msgstr "Enabled"
 #. js-lingui-explicit-id
 #: src/components/bet-input.tsx
 msgid "enter.play.amount"
-msgstr "Enter play amount"
+msgstr "Enter bet amount"
 
 #. js-lingui-explicit-id
 #: src/components/mobile-navbar/navbar-browse.tsx
@@ -1714,7 +1714,7 @@ msgstr "Place Bet"
 #. js-lingui-explicit-id
 #: src/app/mines/game/bet-input/mines-bet-container.tsx
 msgid "minesBetContainer.playAmount"
-msgstr "Play Amount"
+msgstr "Bet Amount"
 
 #. js-lingui-explicit-id
 #: src/components/modals/xp-breakdown.tsx
@@ -2854,7 +2854,7 @@ msgstr "Upgrade"
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-input.tsx
 msgid "upgrader.playAmount"
-msgstr "Play Amount"
+msgstr "Bet Amount"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx

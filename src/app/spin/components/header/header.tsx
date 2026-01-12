@@ -32,7 +32,7 @@ const HistorySection = memo(
     return (
       <>
         <div className="flex w-full items-center justify-center gap-4">
-          <div className="text-sm font-semibold text-light-3">
+          <div className="text-sm font-medium text-themeC-1">
             <Trans id="spin.history.previousRolls">Previous Rolls</Trans>
           </div>
           <div className="flex items-center justify-center gap-1">
@@ -96,9 +96,10 @@ const Header = ({
         />
       </div>
 
-      <SpinHeaderButtons round={round} />
+      {/* <SpinHeaderButtons round={round} /> */}
     </div>
   );
 };
 
 export { Header, HistorySection };
+

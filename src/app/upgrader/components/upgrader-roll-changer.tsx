@@ -64,7 +64,7 @@ const UpgraderRollChanger = ({
         <div className="text-themeC-2 text-sm font-medium">
           <Trans id="upgrader.rolltype">Roll Type</Trans>
         </div>
-        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-xl p-2 pl-4 max-md:justify-between">
+        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
           <div className="flex w-full items-center justify-between gap-4">
             <div className="text-themeC-2 pointer-events-none w-12 select-none text-xs font-semibold">
               {rollType === "UNDER" ? (
@@ -90,7 +90,7 @@ const UpgraderRollChanger = ({
         <div className="text-themeC-2 text-sm font-medium">
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
-        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-xl p-2 pl-4 max-md:justify-between">
+        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
           <div className="flex w-full items-center justify-between gap-4 ">
             <div className="relative">
               <div

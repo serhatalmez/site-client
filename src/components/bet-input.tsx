@@ -131,7 +131,7 @@ const BetInput = ({
   };
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className={cn("flex flex-col gap-1", variant === "seperated" && "gap-0.5")}>
       <div
         className={cn(
           "flex justify-between rounded-lg p-2 gap-2 bg-themeC-3",
@@ -222,7 +222,7 @@ const BetInput = ({
         )}
       </div>
       {variant === "seperated" && (
-        <div className="flex items-center justify-between gap-1">
+        <div className="flex items-center justify-between gap-0.5">
           <Button
             variant="ghost"
             className={

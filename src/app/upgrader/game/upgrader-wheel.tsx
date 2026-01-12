@@ -189,7 +189,7 @@ const UpgraderWheel = ({
         <div className="mx-auto aspect-square 2xl:absolute 2xl:left-1/2 2xl:top-1/2 2xl:size-[130%] 2xl:-translate-x-1/2 2xl:-translate-y-1/2">
           <div
             className={cn(
-              "size-full rounded-full bg-chat-background p-2",
+              "size-full rounded-full bg-chat-background p-0",
               isRolling
                 ? "cursor-not-allowed"
                 : isDragging
@@ -205,11 +205,11 @@ const UpgraderWheel = ({
             <div className="pointer-events-none absolute inset-0 z-10 rounded-full"></div>
 
             {/* Outer ring with progress circle */}
-            <div className="relative size-full overflow-hidden rounded-full bg-[#1a1f24] p-4">
+            <div className="relative size-full rounded-full bg-themeC-3 p-4 overflow-visible">
               <svg
                 viewBox="0 0 120 120"
                 className={cn(
-                  "absolute left-0 top-0 size-full transition-transform duration-1000 ease-out",
+                  "absolute left-0 top-0 size-full transition-transform duration-1000 ease-out overflow-visible",
                 )}
                 style={{
                   rotate: `-90deg`,
@@ -218,17 +218,146 @@ const UpgraderWheel = ({
                 }}
                 ref={wheelRef}
               >
+                <defs>
+                  <linearGradient
+                    id="gradient-selected"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#fff" />
+                    <stop offset="50%" stopColor="#607c8e" />
+                    <stop offset="100%" stopColor="#7a98ab" />
+                  </linearGradient>
+                  <linearGradient
+                    id="gradient-success"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#10b981" />
+                    <stop offset="50%" stopColor="#26FF80" />
+                    <stop offset="100%" stopColor="#00FF6A" />
+                  </linearGradient>
+                  <linearGradient
+                    id="gradient-fail"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#dc2626" />
+                    <stop offset="50%" stopColor="#ef4444" />
+                    <stop offset="100%" stopColor="#f87171" />
+                  </linearGradient>
+                  <linearGradient
+                    id="gradient-empty"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#4a6270" />
+                    <stop offset="50%" stopColor="#607c8e" />
+                    <stop offset="100%" stopColor="#7a98ab" />
+                  </linearGradient>
+
+                  <filter
+                    id="glow-selected"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                  >
+                    <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                    <feComponentTransfer in="coloredBlur" result="fadedBlur">
+                      <feFuncA type="linear" slope="0.65" />
+                    </feComponentTransfer>
+                    <feMerge>
+                      <feMergeNode in="fadedBlur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter
+                    id="glow-success"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                  >
+                    <feFlood floodColor="#10b981" floodOpacity="0.52" />
+                    <feComposite in2="SourceAlpha" operator="in" />
+                    <feGaussianBlur stdDeviation="4" />
+                    <feMerge>
+                      <feMergeNode />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter
+                    id="glow-fail"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                  >
+                    <feFlood floodColor="#dc2626" floodOpacity="0.52" />
+                    <feComposite in2="SourceAlpha" operator="in" />
+                    <feGaussianBlur stdDeviation="4" />
+                    <feMerge>
+                      <feMergeNode />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter
+                    id="glow-empty"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                  >
+                    <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                    <feComponentTransfer in="coloredBlur" result="fadedBlur">
+                      <feFuncA type="linear" slope="0.65" />
+                    </feComponentTransfer>
+                    <feMerge>
+                      <feMergeNode in="fadedBlur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
                 <circle
                   id="percent-bar"
                   className={cn(
                     "percent transition-all duration-300 opacity-0",
-                    resultType === "selected" &&
-                      "stroke-primary-hover opacity-100",
-                    resultType === "success" && "stroke-green-5 opacity-100",
-                    resultType === "fail" && "stroke-red-2 opacity-100",
-                    resultType === "empty" &&
-                      "stroke-primary-hover opacity-100",
+                    resultType === "selected" && "opacity-100",
+                    resultType === "success" && "opacity-100",
+                    resultType === "fail" && "opacity-100",
+                    resultType === "empty" && "opacity-100",
                   )}
+                  stroke={
+                    resultType === "selected"
+                      ? "url(#gradient-selected)"
+                      : resultType === "success"
+                        ? "url(#gradient-success)"
+                        : resultType === "fail"
+                          ? "url(#gradient-fail)"
+                          : resultType === "empty"
+                            ? "url(#gradient-empty)"
+                            : "transparent"
+                  }
+                  filter={
+                    resultType === "selected"
+                      ? "url(#glow-selected)"
+                      : resultType === "success"
+                        ? "url(#glow-success)"
+                        : resultType === "fail"
+                          ? "url(#glow-fail)"
+                          : resultType === "empty"
+                            ? "url(#glow-empty)"
+                            : "none"
+                  }
                   cx="60"
                   cy="60"
                   r="57"
@@ -245,11 +374,11 @@ const UpgraderWheel = ({
               </svg>
 
               {/* Inner wheel container */}
-              <div className="relative size-full rounded-full bg-chat-background p-2">
+              <div className="relative size-full rounded-full bg-chat-background p-1.5">
                 {/* Wheel pointer */}
                 <div className="absolute left-0 top-0 size-full">
-                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent border-b-black blur-sm"></div>
-                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent border-b-white"></div>
+                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-t-full border-x-[14px] border-b-[24px] rounded-lg border-x-transparent border-b-black blur-sm"></div>
+                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent rounded-xl border-b-white"></div>
                 </div>
 
                 {/* Spinning wheel */}
@@ -266,7 +395,16 @@ const UpgraderWheel = ({
                       }}
                     >
                       {/* 3D effect overlay */}
-                      <div className="absolute z-10 size-full bg-gradient-to-t from-[#1a1f24] to-[#242b32]"></div>
+                      <div className="absolute z-10 size-full bg-[#0E1212] flex items-center justify-center">
+                        <div
+                          className={cn("size-24 blur-3xl",
+                            resultType === "success" && "bg-[#00FF90] opacity-30",
+                            resultType === "fail" && "bg-red-500 opacity-30",
+                            resultType === "selected" && "bg-[#607c8e] opacity-70",
+                            resultType === "empty" && "bg-[#607c8e] opacity-70",
+                          )}
+                        ></div>
+                      </div>
                     </div>
                   </div>
 
@@ -280,14 +418,14 @@ const UpgraderWheel = ({
                   ></div>
 
                   {/* Center content */}
-                  <div className="relative flex size-full translate-y-3 select-none flex-col items-center justify-center gap-2 rounded-full p-4 text-center">
+                  <div className="relative flex size-full translate-y-3 select-none flex-col items-center justify-center gap-4 rounded-full p-4 text-center">
                     <p
                       className={cn(
-                        "font-medium transition-all duration-300",
-                        resultType === "selected" && "text-primary",
+                        "font-medium text-xs uppercase transition-all duration-300",
+                        resultType === "selected" && "text-themeC-2",
                         resultType === "success" && "text-green-5",
                         resultType === "fail" && "text-red-2",
-                        resultType === "empty" && "text-primary",
+                        resultType === "empty" && "text-themeC-2",
                       )}
                     >
                       {(resultType === "selected" || resultType === "empty") &&
@@ -318,7 +456,7 @@ const UpgraderWheel = ({
                       />
                     </div>
 
-                    <p className="text-themeC-2 text-sm font-medium">
+                    <p className="text-themeC-2 text-sm font-bold">
                       {rollType === "OVER"
                         ? `${oddsShown.toFixed(4)} - 100.0000`
                         : `0.0000 - ${oddsShown.toFixed(4)}`}

@@ -136,7 +136,7 @@ const BetContainer = ({
 
   return (
     <div className="mt-3 flex w-full flex-col gap-3 lg:mt-8">
-      <div className="grid grid-cols-4 justify-normal gap-2 lg:gap-3">
+      <div className="grid grid-cols-4 justify-normal gap-2">
         {Object.values(RouletteColorsEnum).map((color, index) => {
           return (
             <div
@@ -241,7 +241,7 @@ const BetContainer = ({
                   </div>
                 </div>
               </Button>
-              <div className="mt-3 flex w-full justify-center">
+              <div className="mt-2 flex w-full justify-center">
                 <BetListItem
                   key={color}
                   color={color}

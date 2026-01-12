@@ -3,12 +3,19 @@ import { msg } from "@lingui/core/macro";
 import { GameType } from "@/features/site/types";
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
+import DiceIcon from "@/icons/dice.svg";
 import MatchBettingIcon from "@/icons/match-betting.svg";
 import MinesIcon from "@/icons/mines.svg";
 import RouletteIcon from "@/icons/spin.svg";
 import UpgraderIcon from "@/icons/upgrader.svg";
 
 const Games = {
+  [GameType.DICE]: {
+    name: msg`Dice`,
+    labelDefault: "Dice",
+    icon: DiceIcon,
+    routes: ["/dice"],
+  },
   [GameType.ROULETTE]: {
     name: msg`Spin`,
     labelDefault: "Spin",
@@ -48,3 +55,4 @@ const Games = {
 };
 
 export { Games };
+

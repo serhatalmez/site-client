@@ -16,6 +16,8 @@ import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
 import { getTimeOffset } from "@/utils/get-time-offset";
 
+import GameHeader from "@/components/game-header";
+import { GameType } from "@/features/site/types";
 import { getSiteTheme } from "@/utils/get-theme";
 import { useRouter } from "next/navigation";
 import { BetComponent } from "./components/bet-input-component";
@@ -230,7 +232,8 @@ function SpinClient() {
   if (currentTheme.disabledGames.includes("spin")) return router.push("/");
 
   return (
-    <div className="-mt-4 flex w-full flex-col items-center lg:-mt-8 min-h-[calc(100vh-60px)]">
+    <div className="flex w-full flex-col items-center min-h-[calc(100vh-60px)]">
+      <GameHeader game={GameType.ROULETTE} />
       <Game
         round={round}
         startingAt={startingAt}

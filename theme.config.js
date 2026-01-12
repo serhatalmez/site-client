@@ -314,6 +314,7 @@ const themes = {
       // Sidebar menu items configuration for siteB - Different order
       games: [
         // { id: "homepage", href: "/" },
+        { id: "dice", href: "/dice" },
         { id: "spin", href: "/spin" },
         { id: "cases", href: "/cases" },
         { id: "battles", href: "/battles" },

@@ -26,7 +26,7 @@ const BetInput = ({
   }, [serverInfo]);
 
   return (
-    <div className="mt-8 w-full transition-all lg:px-32">
+    <div className="mt-8 w-full transition-all lg:px-52">
       <BetInputInside
         betAmount={localBetAmount}
         onBetAmountChange={setLocalBetAmount}

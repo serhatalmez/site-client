@@ -1,7 +1,9 @@
-import { DepositData } from "@/types/google";
+import type { DepositData } from "@/types/google";
+
 import type { EBattlePlayerMode } from "../battles/constants";
 
 enum GameType {
+  DICE = "DICE",
   ROULETTE = "ROULETTE",
   CASE_BATTLES = "CASE_BATTLES",
   MINES = "MINES",
@@ -43,8 +45,10 @@ interface IServerInfo {
     ROULETTE: number;
     UPGRADER: number;
     MINES: number;
+    DICE: number;
   };
   maxBet: {
+    DICE: number;
     MINES: number;
     UPGRADER: number;
     ROULETTE: {
@@ -80,4 +84,5 @@ interface IServerInfo {
 
 export type { CaseTimingsInterface, IServerInfo };
 
-export { GameType };
+  export { GameType };
+
