@@ -462,7 +462,7 @@ const UpgraderWheel = ({
                         : `0.0000 - ${oddsShown.toFixed(4)}`}
                     </p>
 
-                    {skinValue !== null && skinValue !== undefined && (
+                    {/* {skinValue !== null && skinValue !== undefined && (
                       <div
                         className={cn(
                           "transition-all flex items-center gap-1.5 font-bold",
@@ -474,7 +474,7 @@ const UpgraderWheel = ({
                         <Coin className="size-3.5" />
                         <span>{commafy(skinValue)}</span>
                       </div>
-                    )}
+                    )} */}
                   </div>
                 </div>
               </div>

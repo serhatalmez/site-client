@@ -1,9 +1,16 @@
-import { Input } from "@/components/ui/input";
-import Dice from "@/icons/dice.svg";
-import { cn } from "@/lib/utils";
-import { commafy } from "@/utils/commafy";
 import Image from "next/image";
-import { useState } from "react";
+
+import { Input } from "@/components/ui/input";
+import { DiceGameData, RollType } from "@/features/dice/types";
+import XMarkFull from "@/icons/XmarkFull.svg";
+import Dice from "@/icons/dice.svg";
+import DownArrow from "@/icons/down_arrow.svg";
+import Percentage from "@/icons/percentage.svg";
+import Triangle from "@/icons/triangle.svg";
+import { cn } from "@/lib/utils";
+import { useEffect, useRef } from "react";
+import toast from "react-hot-toast";
+import DiceResultItem from "./dice-result-item";
 const PreviousResultsItem = ({
   variant,
   result,
@@ -47,32 +54,56 @@ const DummyPreviousResults = [
 const DiceGame = ({
   percentage,
   setPercentage,
-  winChance,
-  setWinChance,
   multiplier,
   setMultiplier,
-  onRoll,
+  roll,
+  setRoll,
+  gameData,
 }: {
   percentage: number;
   setPercentage: (value: number) => void;
-  winChance: number;
-  setWinChance: (value: number) => void;
   multiplier: number;
   setMultiplier: (value: number) => void;
-  onRoll?: (rollType: "over" | "under") => void;
+  roll: RollType;
+  setRoll: (value: RollType) => void;
+  gameData: DiceGameData;
 }) => {
+  const multiplierRef = useRef<HTMLInputElement>(null);
+  const winChanceRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (multiplierRef.current) {
+      multiplierRef.current.value = multiplier.toFixed(2);
+    }
+  }, [multiplier, roll]);
+
+  useEffect(() => {
+    if (winChanceRef.current) {
+      if (roll === "over") {
+        winChanceRef.current.value = (100 - percentage).toFixed(2);
+      } else {
+        winChanceRef.current.value = percentage.toFixed(2);
+      }
+    }
+  }, [percentage, roll]);
+
+  const handlePercentageChange = (value: number) => {
+    setPercentage(value);
+    setMultiplier(99 / value);
+  };
+
   return (
-    <div className="relative w-full bg-[#11141A] rounded-l-xl flex flex-col justify-between overflow-hidden">
-      <div className="absolute size-full left-0 top-0">
+    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-l-xl p-6 bg-[#11141A]">
+      <div className="absolute left-0 top-0 size-full">
         <Image
           src={"/assets/dice/board-bg.png"}
           alt="Dice Board Background"
-          className="w-full h-full object-cover"
+          className="size-full object-cover"
           width={0}
           height={0}
         />
       </div>
-      <div className="flex items-center gap-2 overflow-hidden p-4 max-w-full">
+      <div className="flex max-w-full items-center gap-2 overflow-hidden">
         {DummyPreviousResults.map((item, index) => (
           <PreviousResultsItem
             key={index}
@@ -83,18 +114,18 @@ const DiceGame = ({
       </div>
 
       {/* Main Dice Game Area */}
-      <div className="relative flex-1 flex flex-col items-center justify-center z-10 px-4">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center">
         <div className="w-full">
-          <div className="relative h-16 bg-themeC-4 rounded-lg px-3">
-            <div className="flex items-center justify-center h-full">
+          <div className="bg-themeC-4 border border-[#262A2F] relative h-16 rounded-3xl px-4">
+            <div className="flex h-full items-center justify-center">
               <div
-                className="rounded-l-2xl h-2.5 bg-green-5"
-                style={{ width: `${winChance}%` }}
+                className="bg-green-5 h-2.5 rounded-l-2xl"
+                style={{ width: `${percentage}%` }}
               />
 
               <div
-                className="rounded-r-2xl h-2.5 bg-[#451212]"
-                style={{ width: `${100 - winChance}%` }}
+                className="h-2.5 rounded-r-2xl bg-[#451212]"
+                style={{ width: `${100 - percentage}%` }}
               />
             </div>
 
@@ -107,87 +138,141 @@ const DiceGame = ({
               onChange={(e) => {
                 const value = parseFloat(e.target.value);
                 setPercentage(value);
-                setWinChance(value);
                 setMultiplier(99 / value);
               }}
-              className="absolute top-0 left-0 w-full h-full appearance-none bg-transparent cursor-pointer z-10"
+              className="absolute left-0 top-0 z-20 size-full cursor-grab appearance-none bg-transparent"
               style={{
                 background: "transparent",
               }}
             />
 
-            {/* Current Position Indicator */}
+            <DiceResultItem resultType={gameData.gameState === "rolling" ? "rolling" : gameData.result?.win ? "win" : "lose"} rolled={parseFloat((gameData.result?.rng ?? 0).toFixed(2))} />
+
             <div
-              className="absolute top-1/2 z-50 -translate-y-1/2 rounded-lg size-9 flex items-center justify-center rotate-45 bg-[#444E56] border-2 border-light-1/10 pointer-events-none"
+              className="pointer-events-none absolute top-1/2 z-50 flex size-9 -translate-y-1/2 rotate-45 items-center justify-center rounded-lg border-2 border-light-1/10 bg-[#444E56]"
               style={{
                 left: `calc(${percentage}% - 18px)`,
                 boxShadow:
                   "inset 0px -9.64286px 9.64286px rgba(255, 255, 255, 0.15), inset 0px 9.64286px 9.64286px rgba(0, 0, 0, 0.15)",
               }}
             >
-              <Dice className="size-6 text-[#929EB7] rotate-45" />
+              <Dice className="size-6 rotate-45 text-[#929EB7]" />
             </div>
 
-            {/* Scale Markers */}
-            <div className="absolute -top-8 left-0 w-full flex justify-between px-3 text-xs text-gray-500 pointer-events-none">
-              <span>0</span>
-              <span>25</span>
-              <span>50</span>
-              <span>75</span>
-              <span>100</span>
+            <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-xs font-medium text-themeC-2">
+              <div
+                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+                onClick={() => handlePercentageChange(1)}
+              >
+                <span>0</span>
+                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              </div>
+              <div
+                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+                onClick={() => handlePercentageChange(25)}
+              >
+                <span>25</span>
+                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              </div>
+              <div
+                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+                onClick={() => handlePercentageChange(50)}
+              >
+                <span>50</span>
+                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              </div>
+              <div
+                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+                onClick={() => handlePercentageChange(75)}
+              >
+                <span>75</span>
+                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              </div>
+              <div
+                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+                onClick={() => handlePercentageChange(99)}
+              >
+                <span>99</span>
+                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="relative z-10 flex w-full justify-between gap-2.5">
-        <div className="flex gap-6 w-full">
-          <div>
-            <div className="text-xs text-gray-400 mb-1">Payout</div>
-            <div className="flex items-center gap-1">
-              <Input
-                type="number"
-                step="0.01"
-                min="1.01"
-                max="99"
-                defaultValue={multiplier.toFixed(4)}
-                onBlur={(e) => {
-                  const newMultiplier = parseFloat(e.target.value);
-                  if (newMultiplier >= 1.01 && newMultiplier <= 99) {
-                    setMultiplier(newMultiplier);
-                    const newWinChance = 99 / newMultiplier;
-                    setWinChance(newWinChance);
-                    setPercentage(newWinChance);
-                  }
-                }}
-                variant="transparent"
-                className="text-lg font-bold text-white border-b border-white/20 focus-visible:border-white/60 w-24 h-8 px-2"
-              />
-              <span className="text-lg font-bold text-white">x</span>
+      <div className="relative z-10 flex w-full items-end justify-between gap-2.5">
+        <div className="flex flex-col gap-3 w-full">
+          <div className="text-xs text-light-3 font-semibold">Multiplier</div>
+          <div className="flex items-center gap-1 p-2 rounded-lg bg-themeC-3 hover:bg-themeC-6">
+            <Input
+              type="number"
+              step="0.01"
+              min="1.01"
+              max="99"
+              onBlur={(e) => {
+                const newMultiplier = parseFloat(e.target.value);
+                if (newMultiplier >= 1.0 && newMultiplier <= 99) {
+                  setMultiplier(newMultiplier);
+                  const newPercentage = 99 / newMultiplier;
+                  setPercentage(newPercentage);
+                } else {
+                  toast.error(
+                    "Multiplier must be higher than 1.00 and less than 99.",
+                  );
+                  setMultiplier(99 / percentage);
+                  e.target.value = multiplier.toFixed(2);
+                }
+              }}
+              ref={multiplierRef}
+              variant="transparent"
+              icon={<XMarkFull className="text-[#727D96] size-[14px]" />}
+              iconClassName="left-2.5"
+              className="text-sm font-bold text-light-1 p-0 px-9"
+            />
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 w-full select-none">
+          <div className="text-xs text-light-3 font-semibold">Roll</div>
+          <div
+            className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-themeC-3 hover:bg-themeC-6"
+            onClick={() => {
+              const newRoll = roll === ("over" as RollType) ? "under" : "over";
+              setRoll(newRoll as RollType);
+            }}
+          >
+            <div className="flex h-8 px-2.5 items-center gap-3">
+              <DownArrow className={cn("text-[#68E699] size-[14px]", roll === ("over" as RollType) && "rotate-180")} />
+              <span className="capitalize font-bold text-sm text-light-1">
+                {roll}
+              </span>
             </div>
           </div>
-          <div className="w-full flex-col bg-themeC-3 flex">
-            <div className="text-xs text-gray-400 mb-1">Win Chance</div>
-            <div className="flex items-center gap-1">
-              <Input
-                type="number"
-                step="0.01"
-                min="1"
-                max="99"
-                value={winChance.toFixed(2)}
-                onBlur={(e) => {
-                  const newWinChance = parseFloat(e.target.value);
-                  if (newWinChance >= 1 && newWinChance <= 99) {
-                    setWinChance(newWinChance);
-                    setPercentage(newWinChance);
-                    setMultiplier(99 / newWinChance);
-                  }
-                }}
-                variant="transparent"
-                className="text-lg w-20 h-8 px-2"
-              />
-              <span className="text-lg font-bold text-green-5">%</span>
-            </div>
+        </div>
+        <div className="flex flex-col gap-3 w-full">
+          <div className="text-xs text-light-3 font-semibold">Win Chance</div>
+          <div className="flex items-center gap-1 p-2 rounded-lg bg-themeC-3 hover:bg-themeC-6">
+            <Input
+              type="number"
+              step="0.01"
+              min="1"
+              max="99"
+              onBlur={(e) => {
+                const newWinChance = parseFloat(e.target.value);
+                if (newWinChance >= 1 && newWinChance <= 99) {
+                  setPercentage(newWinChance);
+                  setMultiplier(99 / newWinChance);
+                } else {
+                  toast.error("Win Chance must be between 1 and 99.");
+                  setPercentage(percentage);
+                  e.target.value = percentage.toFixed(2);
+                }
+              }}
+              ref={winChanceRef}
+              variant="transparent"
+              icon={<Percentage className="text-[#727D96] size-[14px]" />}
+              iconClassName="left-2.5"
+              className="text-sm font-bold text-light-1 p-0 px-9"
+            />
           </div>
         </div>
       </div>

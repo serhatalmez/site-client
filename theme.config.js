@@ -400,6 +400,7 @@ const themes = {
         3: "#242b32", // sidebar color
         4: "#1a1f24", // card backgrounds
         5: "#383C44", // placeholder text
+        6: "#313B45", // sidebar color hover state
       },
     },
     boxShadow: {

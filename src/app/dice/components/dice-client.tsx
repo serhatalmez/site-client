@@ -1,18 +1,27 @@
+import { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
+
 import GameHeader from "@/components/game-header";
 import { useAppStore } from "@/features/app/store";
 import { GameType } from "@/features/site/types";
 
-import { useMemo, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
+import { placeDiceBet } from "@/features/dice/domains";
+import { DiceBetInterface, DiceBetResult, DiceGameData, GameState, RollType } from "@/features/dice/types";
+import { trackBet } from "@/utils/google";
+import { useMutation } from "@tanstack/react-query";
 import { DiceBetContainer } from "./dice-bet-container";
 import DiceGame from "./dice-game";
 
 const DiceClient = () => {
-  const [localBetAmount, setLocalBetAmount] = useState<number>(0);
-  const [isActiveGame, setIsActiveGame] = useState<boolean>(false);
-  const [percentage, setPercentage] = useState<number>(50);
-  const [multiplier, setMultiplier] = useState<number>(2);
-  const [winChance, setWinChance] = useState<number>(49.5);
+  const [gameData, setGameData] = useState<DiceGameData>({
+    amount: 0,
+    percentage: 50,
+    multiplier: 2,
+    rollType: "over" as RollType,
+    gameState: "idle" as GameState,
+    result: null,
+  });
+
   const { serverInfo, houseEdge, me } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
@@ -21,37 +30,92 @@ const DiceClient = () => {
     })),
   );
 
-  const inputDisabled = useMemo(() => {
-    return !me || !serverInfo || isActiveGame;
-  }, [me, serverInfo, isActiveGame]);
+  useEffect(() => {
+    if (gameData.percentage) {
+      setGameData((prev) => ({ ...prev, multiplier: 99 / gameData.percentage }));
+    }
+  }, [gameData.percentage]);
 
-  const handleRoll = (rollType: 'over' | 'under') => {
-    console.log(`Rolling ${rollType} ${percentage.toFixed(2)}`);
-    // TODO: Implement dice roll logic here
-    // This should trigger the actual game logic/API call
+  const inputDisabled = useMemo(() => {
+    return !me || !serverInfo || gameData.gameState !== "idle";
+  }, [me, serverInfo, gameData.gameState]);
+
+  const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
+    mutationFn: placeDiceBet,
+    onSuccess(res) {
+      if (res?.success && res.data) {
+        // onPlaceBet(res.data);
+
+        trackBet(
+          res.data.transactionId,
+          houseEdge.DICE,
+          GameType.DICE,
+          res.data.amount,
+        );
+      }
+    },
+  });
+
+  const handlePlaceBet = () => {
+    // dummy dice logic 0-100
+    const rng = Math.random() * 1000 / 10;
+    let win = false;
+    if (gameData.rollType === "over") {
+      win = rng > 100 - gameData.percentage;
+    } else {
+      win = rng < gameData.percentage;
+    }
+    setGameData((prev) => ({ ...prev, gameState: "rolling" }));
+    const betData = {
+      amount: gameData.amount,
+      rollType: gameData.rollType,
+      percentage: gameData.percentage,
+      win,
+      rng,
+    } as DiceBetResult;
+    handleBetResult(betData);
+  };
+
+  const handleBetResult = (betResult: DiceBetResult) => {
+    console.log("Bet Result:", betResult);
+    setTimeout(() => {
+      setGameData((prev) => ({
+        ...prev,
+        gameState: "result",
+        result: betResult,
+      }));
+
+    }, 500); // Simulate rolling delay
+    setTimeout(() => {
+      setGameData((prev) => ({
+        ...prev,
+        gameState: "idle",
+      }));
+    }, 1000);
   };
 
   return (
     <div className="relative flex w-full flex-col gap-3 transition-all">
       <GameHeader game={GameType.DICE} />
 
-      <div className="flex w-full bg-themeC-4 h-[500px] rounded-xl overflow-hidden">
+      <div className="bg-themeC-4 flex h-[500px] w-full overflow-hidden rounded-xl">
         <DiceBetContainer
-          onPlaceBet={() => {}}
+          placeBet={handlePlaceBet}
+          isPlaceBetLoading={isPlaceBetLoading}
           inputDisabled={inputDisabled}
-          placeBetDisabled={isActiveGame}
-          localBetAmount={localBetAmount}
-          setLocalBetAmount={setLocalBetAmount}
-          percentage={percentage}
+          localBetAmount={gameData.amount}
+          setLocalBetAmount={(amount) => setGameData((prev) => ({ ...prev, amount: amount }))}
+          percentage={gameData.percentage}
+          multiplier={gameData.multiplier}
         />
         <DiceGame
-          percentage={percentage}
-          setPercentage={setPercentage}
-          winChance={winChance}
-          setWinChance={setWinChance}
-          multiplier={multiplier}
-          setMultiplier={setMultiplier}
-          onRoll={handleRoll}
+          percentage={gameData.percentage}
+          setPercentage={(percentage) => setGameData((prev) => ({ ...prev, percentage }))}
+          multiplier={gameData.multiplier}
+          setMultiplier={(multiplier) => setGameData((prev) => ({ ...prev, multiplier }))}
+          roll={gameData.rollType}
+          setRoll={(rollType) => setGameData((prev) => ({ ...prev, rollType }))}
+          gameData={gameData}
         />
       </div>
     </div>

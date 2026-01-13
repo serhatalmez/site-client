@@ -1,33 +1,32 @@
-import { BetInput } from "@/components/bet-input";
-import { Button } from "@/components/ui/button";
-import { useAppStore } from "@/features/app/store";
-import { placeDiceBet } from "@/features/dice/domains";
-import { DiceInterface } from "@/features/dice/types";
-import { GameType } from "@/features/site/types";
-import Auto from "@/icons/auto.svg";
-import Manual from "@/icons/manual.svg";
-import MatchBetting from "@/icons/match-betting.svg";
-import { commafy } from "@/utils/commafy";
-import { trackBet } from "@/utils/google";
 import { Trans, Trans as TransMacro } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { BetInput } from "@/components/bet-input";
+import { Button } from "@/components/ui/button";
+import { useAppStore } from "@/features/app/store";
+import Auto from "@/icons/auto.svg";
+import Manual from "@/icons/manual.svg";
+import MatchBetting from "@/icons/match-betting.svg";
+import { commafy } from "@/utils/commafy";
+
 const DiceBetContainer = ({
-  onPlaceBet = () => {},
   inputDisabled = false,
-  placeBetDisabled = false,
   localBetAmount,
   setLocalBetAmount,
   percentage = 50,
+  multiplier,
+  placeBet,
+  isPlaceBetLoading,
 }: {
-  onPlaceBet: (data: DiceInterface) => void;
   inputDisabled: boolean;
-  placeBetDisabled: boolean;
   localBetAmount: number;
   setLocalBetAmount: (amount: number) => void;
   percentage: number;
+  multiplier: number;
+  placeBet: () => void;
+  isPlaceBetLoading: boolean;
 }) => {
   const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
   const { serverInfo, houseEdge } = useAppStore(
@@ -41,29 +40,14 @@ const DiceBetContainer = ({
   const maxBet = serverInfo?.maxBet.DICE || 1000;
   const minBet = 0.1;
 
-  const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
-    mutationFn: placeDiceBet,
-    onSuccess(res) {
-      if (res?.success && res.data) {
-        onPlaceBet(res.data);
-
-        trackBet(
-          res.data.transactionId,
-          houseEdge.DICE,
-          GameType.DICE,
-          res.data.amount,
-        );
-      }
-    },
-  });
 
   return (
-    <div className="flex flex-col max-w-[347px] min-w-[347px] w-full p-4 gap-6">
-      <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] bg-themeC-3 p-0.5">
+    <div className="flex w-full min-w-[347px] max-w-[347px] flex-col gap-6 p-6">
+      <div className="bg-themeC-3 flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] p-0.5">
         <Button
           variant={selectedTab === "manual" ? "white" : "ghost"}
           onClick={() => setSelectedTab("manual")}
-          className="h-10 w-full gap-1.5 rounded-lg font-semibold text-xs"
+          className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold"
           size="xs"
         >
           <Manual className="size-4" />
@@ -103,18 +87,20 @@ const DiceBetContainer = ({
           <Trans id="diceBetContainer.profitOnWin">Profit on Win</Trans>
         </p>
 
-        <div className="rounded-lg w-full flex items-center gap-2 px-4 py-3 bg-themeC-3">
+        <div className="bg-themeC-3 flex w-full items-center gap-2 rounded-lg px-4 py-3">
           <MatchBetting className="size-4" />
-          <span className="text-green-5 font-semibold text-sm">{commafy(250.85)}</span>
+          <span className="text-green-5 text-sm font-semibold">
+            {commafy(localBetAmount * multiplier)}
+          </span>
         </div>
       </div>
       <Button
         variant={"green"}
-        className={"w-full rounded-lg !bg-green-5"}
+        className={"!bg-green-5 w-full rounded-lg"}
         loading={isPlaceBetLoading}
-        onClick={() => placeBet({ amount: localBetAmount, percentage })}
+        onClick={placeBet}
         disabled={
-          placeBetDisabled ||
+          inputDisabled ||
           isPlaceBetLoading ||
           localBetAmount < minBet ||
           localBetAmount > maxBet

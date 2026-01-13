@@ -1,9 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import GameHeader from "@/components/game-header";
 import { useAppStore } from "@/features/app/store";
+import { GameType } from "@/features/site/types";
 import {
   type RouletteBet,
   RouletteColorsEnum,
@@ -14,12 +17,9 @@ import {
 } from "@/features/spin/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
+import { getSiteTheme } from "@/utils/get-theme";
 import { getTimeOffset } from "@/utils/get-time-offset";
 
-import GameHeader from "@/components/game-header";
-import { GameType } from "@/features/site/types";
-import { getSiteTheme } from "@/utils/get-theme";
-import { useRouter } from "next/navigation";
 import { BetComponent } from "./components/bet-input-component";
 import { Game } from "./components/game";
 import { Header } from "./components/header/header";
@@ -232,7 +232,7 @@ function SpinClient() {
   if (currentTheme.disabledGames.includes("spin")) return router.push("/");
 
   return (
-    <div className="flex w-full flex-col items-center min-h-[calc(100vh-60px)]">
+    <div className="flex min-h-[calc(100vh-60px)] w-full flex-col items-center">
       <GameHeader game={GameType.ROULETTE} />
       <Game
         round={round}

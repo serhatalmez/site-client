@@ -33,10 +33,10 @@ export default function GameHeader({
   };
 
   return (
-    <div className="flex w-full items-center justify-between relative">
+    <div className="flex w-full items-center justify-between relative mb-2">
       <div className="flex items-center gap-3">
         {selectedTheme === "siteC" ? (
-          <gameProps.icon className="text-themeC-1" />
+          <gameProps.icon className="text-light-1" />
         ) : (
           <Button
             onClick={() => router.back()}
@@ -49,7 +49,7 @@ export default function GameHeader({
 
         <div className="flex gap-1.5 items-center">
           {!hideTitle && (
-            <p className="font-semibold text-lg text-themeC-1">
+            <p className="font-semibold text-lg text-light-1">
               {gameProps?.name.message}
             </p>
           )}
