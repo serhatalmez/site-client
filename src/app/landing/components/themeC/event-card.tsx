@@ -219,12 +219,12 @@ const EventCard = ({
       </div>
       <div className="flex justify-between h-10 px-6 py-1">
         <div className="flex items-center gap-2">
-          <Trophy className="!size-4 text-themeC-2" />
-          <span className="font-semibold text-sm text-themeC-2">N/A</span>
+          <Trophy className="!size-[14px] text-themeC-2" />
+          <span className="font-medium text-xs text-themeC-2">Not entered yet</span>
         </div>
         <div className="flex items-center gap-2">
-          <MatchBetting className="!size-4 text-themeC-2" />
-          <span className="font-semibold text-sm text-themeC-2">{commafy(0)}</span>
+          <MatchBetting className="!size-[14px] text-themeC-2" />
+          <span className="font-semibold text-xs text-themeC-2">{commafy(0)}</span>
         </div>
       </div>
     </div>

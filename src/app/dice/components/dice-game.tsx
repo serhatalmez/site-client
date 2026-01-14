@@ -79,11 +79,7 @@ const DiceGame = ({
 
   useEffect(() => {
     if (winChanceRef.current) {
-      if (roll === "over") {
-        winChanceRef.current.value = (100 - percentage).toFixed(2);
-      } else {
-        winChanceRef.current.value = percentage.toFixed(2);
-      }
+      winChanceRef.current.value = percentage.toFixed(2);
     }
   }, [percentage, roll]);
 
@@ -119,13 +115,23 @@ const DiceGame = ({
           <div className="bg-themeC-4 border border-[#262A2F] relative h-16 rounded-3xl px-4">
             <div className="flex h-full items-center justify-center">
               <div
-                className="bg-green-5 h-2.5 rounded-l-2xl"
-                style={{ width: `${percentage}%` }}
+                className={cn(
+                  "h-2.5 rounded-l-2xl",
+                  roll === "over" ? "bg-[#451212]" : "bg-green-5",
+                )}
+                style={{
+                  width: `${roll === "over" ? 100 - percentage : percentage}%`,
+                }}
               />
 
               <div
-                className="h-2.5 rounded-r-2xl bg-[#451212]"
-                style={{ width: `${100 - percentage}%` }}
+                className={cn(
+                  "h-2.5 rounded-r-2xl",
+                  roll === "over" ? "bg-green-5" : "bg-[#451212]",
+                )}
+                style={{
+                  width: `${roll === "over" ? percentage : 100 - percentage}%`,
+                }}
               />
             </div>
 
@@ -134,11 +140,16 @@ const DiceGame = ({
               min="1"
               max="99"
               step="0.01"
-              value={percentage}
+              value={roll === "over" ? 100 - percentage : percentage}
               onChange={(e) => {
                 const value = parseFloat(e.target.value);
-                setPercentage(value);
-                setMultiplier(99 / value);
+                if (roll === "over") {
+                  setPercentage(100 - value);
+                  setMultiplier(99 / (100 - value));
+                } else {
+                  setPercentage(value);
+                  setMultiplier(99 / value);
+                }
               }}
               className="absolute left-0 top-0 z-20 size-full cursor-grab appearance-none bg-transparent"
               style={{
@@ -146,12 +157,23 @@ const DiceGame = ({
               }}
             />
 
-            <DiceResultItem resultType={gameData.gameState === "rolling" ? "rolling" : gameData.result?.win ? "win" : "lose"} rolled={parseFloat((gameData.result?.rng ?? 0).toFixed(2))} />
+            {gameData.showDice && (
+              <DiceResultItem
+                resultType={
+                  gameData.gameState === "rolling"
+                    ? "rolling"
+                    : gameData.result?.win
+                      ? "win"
+                      : "lose"
+                }
+                rolled={parseFloat((gameData.result?.rng ?? 0).toFixed(2))}
+              />
+            )}
 
             <div
               className="pointer-events-none absolute top-1/2 z-50 flex size-9 -translate-y-1/2 rotate-45 items-center justify-center rounded-lg border-2 border-light-1/10 bg-[#444E56]"
               style={{
-                left: `calc(${percentage}% - 18px)`,
+                left: `calc(${roll === "over" ? 100 - percentage : percentage}% - 18px)`,
                 boxShadow:
                   "inset 0px -9.64286px 9.64286px rgba(255, 255, 255, 0.15), inset 0px 9.64286px 9.64286px rgba(0, 0, 0, 0.15)",
               }}
@@ -241,9 +263,14 @@ const DiceGame = ({
             }}
           >
             <div className="flex h-8 px-2.5 items-center gap-3">
-              <DownArrow className={cn("text-[#68E699] size-[14px]", roll === ("over" as RollType) && "rotate-180")} />
+              <DownArrow
+                className={cn(
+                  "text-[#68E699] size-[14px]",
+                  roll === ("over" as RollType) && "rotate-180",
+                )}
+              />
               <span className="capitalize font-bold text-sm text-light-1">
-                {roll}
+                {roll} {roll === ("over" as RollType) ? (100 - percentage).toFixed(2) : percentage.toFixed(2)}
               </span>
             </div>
           </div>

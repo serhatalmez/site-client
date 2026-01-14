@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import GameHeader from "@/components/game-header";
@@ -13,12 +13,14 @@ import { DiceBetContainer } from "./dice-bet-container";
 import DiceGame from "./dice-game";
 
 const DiceClient = () => {
+  const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
   const [gameData, setGameData] = useState<DiceGameData>({
     amount: 0,
     percentage: 50,
     multiplier: 2,
     rollType: "over" as RollType,
     gameState: "idle" as GameState,
+    showDice: false,
     result: null,
   });
 
@@ -32,7 +34,7 @@ const DiceClient = () => {
 
   useEffect(() => {
     if (gameData.percentage) {
-      setGameData((prev) => ({ ...prev, multiplier: 99 / gameData.percentage }));
+      setGameData((prev) => ({ ...prev, multiplier: 99 / gameData.percentage, result: null, showDice: false }) );
     }
   }, [gameData.percentage]);
 
@@ -65,7 +67,11 @@ const DiceClient = () => {
     } else {
       win = rng < gameData.percentage;
     }
-    setGameData((prev) => ({ ...prev, gameState: "rolling" }));
+    if (timeoutIdsRef.current.length > 0) {
+      timeoutIdsRef.current.forEach((id) => clearTimeout(id));
+      timeoutIdsRef.current = [];
+    }
+    setGameData((prev) => ({ ...prev, gameState: "rolling", showDice: true }));
     const betData = {
       amount: gameData.amount,
       rollType: gameData.rollType,
@@ -77,21 +83,27 @@ const DiceClient = () => {
   };
 
   const handleBetResult = (betResult: DiceBetResult) => {
-    console.log("Bet Result:", betResult);
     setTimeout(() => {
       setGameData((prev) => ({
         ...prev,
         gameState: "result",
         result: betResult,
       }));
-
-    }, 500); // Simulate rolling delay
+    }, 500);
     setTimeout(() => {
       setGameData((prev) => ({
         ...prev,
         gameState: "idle",
       }));
     }, 1000);
+
+    const timeoutId = setTimeout(() => {
+      setGameData((prev) => ({
+        ...prev,
+        showDice: false,
+      }));
+    }, 4500);
+    timeoutIdsRef.current.push(timeoutId);
   };
 
   return (

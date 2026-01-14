@@ -17,7 +17,19 @@ interface DiceGameData {
   multiplier: number;
   rollType: RollType;
   gameState: GameState;
+  showDice: boolean;
   result: DiceBetResult | null;
+}
+
+interface DiceAutobetSettings {
+  onWin: {
+    increaseBy: number;
+    type: "reset" | "increase" | "none";
+  };
+  onLoss: {
+    increaseBy: number;
+    type: "reset" | "increase" | "none";
+  };
 }
 
 interface DiceBetResult extends DiceBetInterface {
@@ -29,7 +41,7 @@ type RollType = "over" | "under";
 type GameState = "idle" | "rolling" | "result";
 
 export type {
-  DiceBetInterface,
+  DiceAutobetSettings, DiceBetInterface,
   DiceBetResult, DiceGameData, DiceInterface,
   GameState, RollType
 };

@@ -89,7 +89,7 @@ const Tabs = ({
     <div className={cn(containerVariants[mode], containerClassName)}>
       <div
         className={cn(
-          "relative flex overflow-hidden rounded-xl bg-dark-2 p-1.5",
+          "relative flex overflow-hidden rounded-[10px] gap-1.5 bg-themeC-3 p-0.5",
           tabListVariants[mode],
           tabsClassName,
         )}
@@ -101,16 +101,16 @@ const Tabs = ({
             <button
               key={"tab.name" + index}
               className={cn(
-                "flex-grow relative cursor-pointer select-none py-2 px-3 text-sm font-semibold rounded-md flex items-center justify-center gap-2 outline-none",
+                "flex-grow relative cursor-pointer select-none h-10 p-3 font-semibold rounded-lg flex items-center justify-center gap-1.5 outline-none",
                 "transition-colors duration-150",
-                "text-light-4",
+                "text-black",
                 "group",
                 tabButtonVariants[mode],
                 buttonClassName,
                 disabled && "opacity-50 pointer-events-none",
                 isSelected &&
-                  cn("bg-dark-1 text-white", animatedBackgroundClassName),
-                !isSelected && "hover:bg-dark-1/50 hover:text-white",
+                  cn("bg-light-1 text-black hover:bg-primary-hover", animatedBackgroundClassName),
+                !isSelected && "hover:bg-[#30393D] text-themeC-2",
               )}
               tabIndex={disabled ? -1 : 0}
               role="tab"
@@ -131,17 +131,14 @@ const Tabs = ({
               {tab.icon && (
                 <tab.icon
                   className={cn(
-                    "!size-4 group-hover:!text-primary",
-                    isSelected && "text-primary",
+                    "!size-4",
                     tabNameClassName,
                   )}
                 />
               )}
               <span
                 className={cn(
-                  "transition-colors duration-150",
-                  "group-hover:text-white",
-                  isSelected && "text-white",
+                  "transition-colors text-xs duration-150",
                   tabNameClassName,
                 )}
               >

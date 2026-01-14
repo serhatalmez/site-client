@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
+import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
@@ -106,30 +107,22 @@ function MinesBetContainer({
 
   return (
     <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
-      <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] bg-themeC-3 p-0.5">
-        <Button
-          variant={selectedTab === "manual" ? "white" : "ghost"}
-          onClick={() => setSelectedTab("manual")}
-          className="h-10 w-full gap-1.5 rounded-lg font-semibold text-xs"
-          size="xs"
-        >
-          <Manual className="size-4" />
-          <span>
-            <TransMacro id="sidebar.mines.tab.manual">Manual</TransMacro>
-          </span>
-        </Button>
-        <Button
-          variant={selectedTab === "auto" ? "white" : "ghost"}
-          onClick={() => setSelectedTab("auto")}
-          className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold"
-          size="xs"
-        >
-          <Auto className="size-4" />
-          <span>
-            <TransMacro id="sidebar.mines.tab.auto">Auto</TransMacro>
-          </span>
-        </Button>
-      </div>
+      <Tabs
+        tabs={[
+          {
+            name: <TransMacro id="sidebar.mines.tab.manual">Manual</TransMacro>,
+            icon: Manual,
+          },
+          {
+            name: <TransMacro id="sidebar.mines.tab.auto">Auto</TransMacro>,
+            icon: Auto,
+          },
+        ]}
+        containerClassName="w-full"
+        disabled={isActiveGame}
+        currentIndex={0}
+        showContent={false}
+      />
       <div className="flex w-full flex-col gap-3">
         <p className="text-sm font-medium text-light-2">
           <Trans id="minesBetContainer.playAmount">Bet Amount</Trans>

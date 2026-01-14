@@ -4,11 +4,16 @@ import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
+import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useAppStore } from "@/features/app/store";
+import { DiceAutobetDefaultSettings } from "@/features/dice/const";
+import { DiceAutobetSettings } from "@/features/dice/types";
 import Auto from "@/icons/auto.svg";
 import Manual from "@/icons/manual.svg";
 import MatchBetting from "@/icons/match-betting.svg";
+import Percentage from "@/icons/percentage.svg";
 import { commafy } from "@/utils/commafy";
 
 const DiceBetContainer = ({
@@ -29,6 +34,9 @@ const DiceBetContainer = ({
   isPlaceBetLoading: boolean;
 }) => {
   const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
+  const [autoBetSettings, setAutoBetSettings] = useState<DiceAutobetSettings>(
+    DiceAutobetDefaultSettings,
+  );
   const { serverInfo, houseEdge } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
@@ -40,33 +48,27 @@ const DiceBetContainer = ({
   const maxBet = serverInfo?.maxBet.DICE || 1000;
   const minBet = 0.1;
 
-
   return (
     <div className="flex w-full min-w-[347px] max-w-[347px] flex-col gap-6 p-6">
-      <div className="bg-themeC-3 flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] p-0.5">
-        <Button
-          variant={selectedTab === "manual" ? "white" : "ghost"}
-          onClick={() => setSelectedTab("manual")}
-          className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold"
-          size="xs"
-        >
-          <Manual className="size-4" />
-          <span>
-            <TransMacro id="sidebar.mines.tab.manual">Manual</TransMacro>
-          </span>
-        </Button>
-        <Button
-          variant={selectedTab === "auto" ? "white" : "ghost"}
-          onClick={() => setSelectedTab("auto")}
-          className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold"
-          size="xs"
-        >
-          <Auto className="size-4" />
-          <span>
-            <TransMacro id="sidebar.mines.tab.auto">Auto</TransMacro>
-          </span>
-        </Button>
-      </div>
+      <Tabs
+        tabs={[
+          {
+            name: <TransMacro id="sidebar.mines.tab.manual">Manual</TransMacro>,
+            icon: Manual,
+          },
+          {
+            name: <TransMacro id="sidebar.mines.tab.auto">Auto</TransMacro>,
+            icon: Auto,
+          },
+        ]}
+        disabled={inputDisabled}
+        currentIndex={selectedTab === "manual" ? 0 : 1}
+        onTabChange={(index: number) => {
+          console.log(index);
+          setSelectedTab(index === 0 ? "manual" : "auto");
+        }}
+        showContent={false}
+      />
       <div className="flex w-full flex-col gap-3">
         <p className="text-sm font-medium text-light-2">
           <Trans id="diceBetContainer.playAmount">Bet Amount</Trans>
@@ -82,6 +84,67 @@ const DiceBetContainer = ({
           disabled={inputDisabled}
         />
       </div>
+      {selectedTab === "auto" && (
+        <div className="flex w-full flex-col gap-3">
+          <p className="text-sm font-medium text-light-2">
+            <Trans id="diceBetContainer.onWin">On Win</Trans>
+          </p>
+
+          <div className="bg-themeC-3 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+            <Tabs
+              tabs={[
+                {
+                  name: (
+                    <TransMacro id="diceBetContainer.reset">
+                      Reset
+                    </TransMacro>
+                  ),
+                },
+                {
+                  name: (
+                    <TransMacro id="diceBetContainer.increase">
+                      Increase
+                    </TransMacro>
+                  ),
+                },
+              ]}
+              containerClassName="w-full"
+              tabsClassName="h-fit"
+              buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
+              currentIndex={autoBetSettings.onWin.type === "reset" ? 0 : 1}
+              onTabChange={(index: number) => {
+                setAutoBetSettings((prev) => ({
+                  ...prev,
+                  onWin: {
+                    ...prev.onWin,
+                    action: index === 0 ? "reset" : "increase",
+                  },
+                }));
+              }}
+              showContent={false}
+            />
+            <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
+              <Input
+                icon={<Percentage className="size-3" />}
+                type="number"
+                value={autoBetSettings.onWin.increaseBy}
+                onChange={(e) => {
+                  const value = Math.max(0, Number(e.target.value));
+                  setAutoBetSettings((prev) => ({
+                    ...prev,
+                    onWin: {
+                      ...prev.onWin,
+                      amount: value,
+                    },
+                  }));
+                }}
+                className="w-full bg-themeC-4  !p-0 text-center"
+                disabled={inputDisabled}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       <div className="flex w-full flex-col gap-3">
         <p className="text-sm font-medium text-light-2">
           <Trans id="diceBetContainer.profitOnWin">Profit on Win</Trans>
@@ -106,7 +169,11 @@ const DiceBetContainer = ({
           localBetAmount > maxBet
         }
       >
-        <Trans id="diceBetContainer.placeBet">Place Bet</Trans>
+        {selectedTab === "auto" ? (
+          <Trans id="diceBetContainer.startAutobet">Start Autobet</Trans>
+        ) : (
+          <Trans id="diceBetContainer.placeBet">Place Bet</Trans>
+        )}
       </Button>
     </div>
   );
