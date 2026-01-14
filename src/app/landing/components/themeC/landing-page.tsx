@@ -63,10 +63,9 @@ const gameLinks = [
     path: "/upgrader",
   },
   {
-    name: "Coming Soon",
-    imagePath: "/assets/house_games/coming-soon.webp",
-    path: "#",
-    isComingSoon: true,
+    name: "Dice",
+    imagePath: "/assets/house_games/upgrader.webp",
+    path: "/dice",
   },
 ];
 
@@ -143,22 +142,13 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
       </div>
       <WinsFeed />
       <div className="pt-4">
-        <div className="flex h-[183px] w-full items-center gap-2.5">
+        <div className="flex h-[183px] w-full items-center gap-2.5 max-md:flex-col max-md:h-max">
           <CarouselCard variant="welcome" />
-          {/* <CarouselCard variant="sportsBetting" /> */}
-          <CarouselCard
+          <CarouselCard variant="sportsBetting" />
+          {/* <CarouselCard
             mode="carousel"
             carouselContent={["welcome", "sportsBetting"]}
-          />
-        </div>
-
-        <div className="mt-4 flex h-2 w-full justify-center gap-2 md:hidden">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <button
-              key={index}
-              className={cn("h-2 w-2 rounded-full bg-gray-500 opacity-50")}
-            />
-          ))}
+          /> */}
         </div>
       </div>
 
@@ -166,44 +156,18 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         <p className="font-semibold text-light-2 text-sm">
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
-        {isMobile ? (
-          <Carousel
-            opts={{
-              align: "start",
-              containScroll: "trimSnaps",
-              skipSnaps: true,
-            }}
-          >
-            <CarouselContent>
-              {(useAlternative ? alternativeGameLinks : gameLinks).map(
-                (game, index) => (
-                  <CarouselItem key={index} className="basis-6/6 sm:basis-1/3">
-                    <GameCard
-                      path={game.path}
-                      imagePath={game.imagePath}
-                      isComingSoon={game.isComingSoon}
-                    />
-                  </CarouselItem>
-                ),
-              )}
-            </CarouselContent>
-            <CarouselPrevious className="left-0" />
-            <CarouselNext className="right-0" />
-          </Carousel>
-        ) : (
-          <div className="flex flex-col gap-3 rounded md:flex-row">
-            {(useAlternative ? alternativeGameLinks : gameLinks).map(
-              (game, index) => (
-                <GameCardThemeC
-                  key={index}
-                  path={game.path}
-                  imagePath={game.imagePath}
-                  isComingSoon={game.isComingSoon}
-                />
-              ),
-            )}
-          </div>
-        )}
+
+        <div className="flex gap-3 rounded flex-row max-md:overflow-x-auto">
+          {(useAlternative ? alternativeGameLinks : gameLinks).map(
+            (game, index) => (
+              <GameCardThemeC
+                key={index}
+                path={game.path}
+                imagePath={game.imagePath}
+              />
+            ),
+          )}
+        </div>
       </div>
       <div className="relative flex h-max flex-col gap-4">
         <p className="font-semibold text-light-2 text-sm">
@@ -221,7 +185,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         <p className="font-semibold text-light-2 text-sm">
           <Trans id="landing.title.2.theme-c">Events</Trans>
         </p>
-        <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5">
+        <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5 max-md:grid-cols-1 max-md:h-max">
           <EventCard
             cardVariant="daily"
             leaderboardEndDate={leaderboardEndDate}

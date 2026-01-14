@@ -29,7 +29,7 @@ const GameCardThemeC: React.FC<GameCardProps> = ({
   return (
     <div
       className={cn(
-        `relative h-[214px] w-full rounded-lg transition-transform duration-200 ease-in-out`,
+        `relative h-[214px] w-full rounded-lg transition-transform duration-200 ease-in-out max-md:min-w-[146px] max-md:max-w-[146px] max-md:h-[190px]`,
         settings.eventMode !== "xmas" && "overflow-hidden",
         isComingSoon
           ? "cursor-default"

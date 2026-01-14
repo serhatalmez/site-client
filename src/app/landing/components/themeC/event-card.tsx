@@ -1,8 +1,10 @@
+import { Button } from "@/components/ui/button";
+import MatchBetting from "@/icons/match-betting.svg";
+import Trophy from "@/icons/trophy.svg";
+import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
 import Image from "next/image";
 import React, { useEffect } from "react";
-
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 type EventVariant = "weekly" | "daily";
 
 interface VariantConfig {
@@ -213,6 +215,16 @@ const EventCard = ({
               className="transition-all duration-300"
             />
           </svg>
+        </div>
+      </div>
+      <div className="flex justify-between h-10 px-6 py-1">
+        <div className="flex items-center gap-2">
+          <Trophy className="!size-4 text-themeC-2" />
+          <span className="font-semibold text-sm text-themeC-2">N/A</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <MatchBetting className="!size-4 text-themeC-2" />
+          <span className="font-semibold text-sm text-themeC-2">{commafy(0)}</span>
         </div>
       </div>
     </div>

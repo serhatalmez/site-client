@@ -32,7 +32,7 @@ const CarouselCard = ({
       title: "Leader Platform in Trading & Unboxing",
       button: {
         variant: "brokenWhite" as const,
-        icon: <Steam className="!size-[14px]" />,
+        icon: <Steam className="!size-[18px] -mr-1" />,
         text: "Login",
       },
       hasBlur: true,
@@ -79,6 +79,7 @@ const CarouselCard = ({
               alt="Sports Betting"
               layout="fill"
               objectFit="cover"
+              className="max-md:object-right"
             />
           </div>
         )}
