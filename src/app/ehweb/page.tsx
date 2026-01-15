@@ -171,7 +171,7 @@ export default function MatchBettingCatchAll() {
         <div ref={mountRef} />
       </root.div>
       <Script
-        src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/bet/renderer`}
+        src={`https://sports.csgold.gg/sportsbook.min.js`}
         strategy="afterInteractive"
         onLoad={() => {
           if (!isInitializedRef.current) void init();
