@@ -167,6 +167,10 @@ export default function MatchBettingCatchAll() {
     requestAnimationFrame(animate);
   }, [chatOpen]);
 
+  if (typeof appStore.region !== "string") {
+    return null;
+  }
+
   return (
     <div className="max-w-full w-full">
       <root.div ref={shadowContainerRef}>
