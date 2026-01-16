@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import root from "react-shadow";
 import { useShallow } from "zustand/react/shallow";
 
@@ -10,6 +10,7 @@ import { useAppStore } from "@/features/app/store";
 import { getToken } from "@/features/match-betting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import axios from "axios";
 
 export default function MatchBettingCatchAll() {
   const btRef = useRef<{ kill?: () => void } | null>(null);
@@ -17,6 +18,7 @@ export default function MatchBettingCatchAll() {
   const shadowContainerRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
+  const [isFromUS, setIsFromUS] = useState<boolean | null>(null);
 
   const { isMobile } = useDeviceSize();
 
@@ -165,18 +167,52 @@ export default function MatchBettingCatchAll() {
     requestAnimationFrame(animate);
   }, [chatOpen]);
 
+  useEffect(() => {
+    let isMounted = true;
+
+    const checkLocation = async () => {
+      try {
+        const geoRes = await axios.get("https://ipapi.co/json/", {
+          timeout: 5000,
+        });
+
+        if (isMounted) {
+          const countryCode = geoRes.data.country_code;
+          setIsFromUS(countryCode === "US");
+        }
+      } catch (error) {
+        console.error("Geo-location failed, using fallback:", error);
+        if (isMounted) setIsFromUS(true);
+      }
+    };
+
+    checkLocation();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="max-w-full w-full">
-      <root.div ref={shadowContainerRef}>
-        <div ref={mountRef} />
-      </root.div>
-      <Script
-        src={`https://sports.csgold.gg/sportsbook.min.js`}
-        strategy="afterInteractive"
-        onLoad={() => {
-          if (!isInitializedRef.current) void init();
-        }}
-      />
+      {typeof isFromUS === "boolean" && (
+        <>
+          <root.div ref={shadowContainerRef}>
+            <div ref={mountRef} />
+          </root.div>
+          <Script
+            src={
+              isFromUS
+                ? `https://sports.csgold.gg/sportsbook.min.js`
+                : `https://csgold.sptpub.com/bt-renderer.min.js`
+            }
+            strategy="afterInteractive"
+            onLoad={() => {
+              if (!isInitializedRef.current) void init();
+            }}
+          />
+        </>
+      )}
     </div>
   );
 }
