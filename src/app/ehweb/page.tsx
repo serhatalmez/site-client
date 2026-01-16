@@ -167,7 +167,7 @@ export default function MatchBettingCatchAll() {
     requestAnimationFrame(animate);
   }, [chatOpen]);
 
-  if (typeof appStore.region !== "string") {
+  if (typeof appStore.region !== "string" || appStore.region === "") {
     return null;
   }
 
