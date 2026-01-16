@@ -64,29 +64,27 @@ const NotificationDropDown = ({
     <>
       <div
         className={twMerge(
-          "lg:-left-[370px] absolute lg:w-[400px] top-12 mt-1 z-[1000] flex max-h-[20rem] w-full max-w-[420px] flex-col rounded-md gap-6 border border-light-5 bg-dark-1 pl-6 pt-6 pr-3 text-white max-[1200px]:w-[90%]",
+          "lg:-left-[370px] absolute lg:w-[400px] top-12 mt-1 z-[1000] flex max-h-[20rem] w-full max-w-[420px] flex-col rounded gap-3 border border-light-5 bg-themeC-3 text-white max-[1200px]:w-[90%]",
           navbar &&
             "!w-full !max-w-full top-0 max-h-80 relative bg-dark-2 border-none",
           className,
         )}
       >
-        <div className="relative flex w-full justify-between pr-3">
+        <div className="relative flex w-full justify-between pl-4 p-2 border-b border-[#303942]">
           <div className="flex items-center gap-2 font-semibold text-white">
-            <Notification className="size-3.5 text-light-3" />
             <Trans id="navbar.notifications">Notifications</Trans>
           </div>
           {onClose && (
             <Button
-              className="absolute -top-2 right-0"
               variant="ghost"
               size={"sm-icon"}
               onClick={onClose}
             >
-              <CloseIcon className="!size-3.5" />
+              <CloseIcon className="!size-4" />
             </Button>
           )}
         </div>
-        <div className="flex flex-col gap-2 overflow-x-hidden overflow-y-scroll pb-6 pr-3">
+        <div className="flex flex-col gap-1 overflow-x-hidden overflow-y-scroll px-4">
           {notifications.map((notification) => (
             <NotificationCard
               key={notification.id}
@@ -120,3 +118,4 @@ const NotificationDropDown = ({
 };
 
 export { NotificationDropDown };
+
