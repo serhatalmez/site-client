@@ -13,12 +13,12 @@ import { useModal } from "@/hooks/useModal";
 import axios from "axios";
 
 export default function MatchBettingCatchAll() {
+  const appStore = useAppStore();
   const btRef = useRef<{ kill?: () => void } | null>(null);
   const isInitializedRef = useRef(false);
   const shadowContainerRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const loginModal = useModal(EModalType.SSO_MODAL);
-  const [isFromUS, setIsFromUS] = useState<boolean | null>(null);
 
   const { isMobile } = useDeviceSize();
 
@@ -167,52 +167,22 @@ export default function MatchBettingCatchAll() {
     requestAnimationFrame(animate);
   }, [chatOpen]);
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const checkLocation = async () => {
-      try {
-        const geoRes = await axios.get("https://ipwho.is/", {
-          timeout: 5000,
-        });
-
-        if (isMounted) {
-          const countryCode = geoRes.data.continent_code;
-          setIsFromUS(countryCode === "US");
-        }
-      } catch (error) {
-        console.error("Geo-location failed, using fallback:", error);
-        if (isMounted) setIsFromUS(true);
-      }
-    };
-
-    checkLocation();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
   return (
     <div className="max-w-full w-full">
-      {typeof isFromUS === "boolean" && (
-        <>
-          <root.div ref={shadowContainerRef}>
-            <div ref={mountRef} />
-          </root.div>
-          <Script
-            src={
-              isFromUS
-                ? `https://sports.csgold.gg/sportsbook.min.js`
-                : `https://csgold.sptpub.com/bt-renderer.min.js`
-            }
-            strategy="afterInteractive"
-            onLoad={() => {
-              if (!isInitializedRef.current) void init();
-            }}
-          />
-        </>
-      )}
+      <root.div ref={shadowContainerRef}>
+        <div ref={mountRef} />
+      </root.div>
+      <Script
+        src={
+          appStore.region === "US"
+            ? `https://sports.csgold.gg/sportsbook.min.js`
+            : `https://csgold.sptpub.com/bt-renderer.min.js`
+        }
+        strategy="afterInteractive"
+        onLoad={() => {
+          if (!isInitializedRef.current) void init();
+        }}
+      />
     </div>
   );
 }
