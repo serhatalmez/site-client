@@ -172,12 +172,12 @@ export default function MatchBettingCatchAll() {
 
     const checkLocation = async () => {
       try {
-        const geoRes = await axios.get("https://ipapi.co/json/", {
+        const geoRes = await axios.get("https://ipwho.is/", {
           timeout: 5000,
         });
 
         if (isMounted) {
-          const countryCode = geoRes.data.country_code;
+          const countryCode = geoRes.data.continent_code;
           setIsFromUS(countryCode === "US");
         }
       } catch (error) {
