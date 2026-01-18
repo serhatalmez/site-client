@@ -17,7 +17,6 @@ interface TabsProps {
   defaultIndex?: number;
   currentIndex?: number;
   isInsideModal?: boolean; // Artık kullanılmıyor ama API için bıraktım
-  animatedBackgroundClassName?: string;
   containerClassName?: string;
   tabNameClassName?: string;
   buttonClassName?: string;
@@ -27,6 +26,7 @@ interface TabsProps {
   renderContent?: (index: number) => React.ReactNode;
   disabled?: boolean;
   mode?: "horizontal" | "vertical" | "forced-vertical";
+  variant?: "default" | "dark";
 }
 
 // Mode-based variants
@@ -41,6 +41,17 @@ const tabListVariants = {
   vertical:
     "flex-wrap gap-2 w-full pb-1.5 md:flex-col md:min-w-[185px] md:w-auto",
   "forced-vertical": "flex-col gap-2 min-w-[160px] w-auto",
+};
+
+const tabVariants = {
+  default: {
+    tabList: "bg-themeC-3 text-black",
+    selectedTabButton: "text-black ",
+  },
+  dark: {
+    tabList: "bg-themeC-3",
+    tabButton: "text-white",
+  },
 };
 
 const tabButtonVariants = {
@@ -59,11 +70,11 @@ const Tabs = ({
   tabsClassName,
   renderContent,
   tabNameClassName,
-  animatedBackgroundClassName,
   isInsideModal = false, // kullanılmıyor
   showContent = true,
   disabled = false,
   mode = "horizontal",
+  variant = "default",
 }: TabsProps) => {
   // State for selected tab
   const [selectedIndex, setSelectedIndex] = useState(
@@ -92,6 +103,7 @@ const Tabs = ({
           "relative flex overflow-hidden rounded-[10px] gap-1.5 bg-themeC-3 p-0.5",
           tabListVariants[mode],
           tabsClassName,
+          tabVariants[variant],
         )}
       >
         {tabs.map((tab, index) => {
@@ -109,7 +121,7 @@ const Tabs = ({
                 buttonClassName,
                 disabled && "opacity-50 pointer-events-none",
                 isSelected &&
-                  cn("bg-light-1 text-black hover:bg-primary-hover", animatedBackgroundClassName),
+                  cn("bg-light-1 text-black hover:bg-primary-hover"),
                 !isSelected && "hover:bg-[#30393D] text-themeC-2",
               )}
               tabIndex={disabled ? -1 : 0}

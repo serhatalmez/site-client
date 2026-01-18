@@ -71,7 +71,7 @@ const NotificationDropDown = ({
         )}
       >
         <div className="relative flex w-full justify-between pl-4 p-2 border-b border-[#303942]">
-          <div className="flex items-center gap-2 font-semibold text-white">
+          <div className="flex items-center gap-2 font-semibold text-light-1">
             <Trans id="navbar.notifications">Notifications</Trans>
           </div>
           {onClose && (

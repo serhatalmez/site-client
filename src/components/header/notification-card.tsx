@@ -31,11 +31,11 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
       )}
       style={{ direction: "ltr" }}
     >
-      <div className="relative flex w-[66px] min-w-[66px] grow aspect-square items-center justify-center overflow-hidden rounded-l-lg p-3">
+      <div className="relative flex w-[64px] grow aspect-square items-center justify-center overflow-hidden rounded-l-lg p-3">
         {IconComponent && (
           <IconComponent
             className={cn(
-              "size-[18px]",
+              "size-6",
               getTextColorByCode(notification.code, notification.type),
             )}
           />

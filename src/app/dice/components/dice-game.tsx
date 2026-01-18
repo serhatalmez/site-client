@@ -1,7 +1,9 @@
 import Image from "next/image";
 
 import { Input } from "@/components/ui/input";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { DiceGameData, RollType } from "@/features/dice/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import XMarkFull from "@/icons/XmarkFull.svg";
 import Dice from "@/icons/dice.svg";
 import DownArrow from "@/icons/down_arrow.svg";
@@ -143,6 +145,7 @@ const DiceGame = ({
               value={roll === "over" ? 100 - percentage : percentage}
               onChange={(e) => {
                 const value = parseFloat(e.target.value);
+                soundManager.play(SOUND_KEYS.DICE_SLIDER_TICK);
                 if (roll === "over") {
                   setPercentage(100 - value);
                   setMultiplier(99 / (100 - value));
@@ -270,7 +273,10 @@ const DiceGame = ({
                 )}
               />
               <span className="capitalize font-bold text-sm text-light-1">
-                {roll} {roll === ("over" as RollType) ? (100 - percentage).toFixed(2) : percentage.toFixed(2)}
+                {roll}{" "}
+                {roll === ("over" as RollType)
+                  ? (100 - percentage).toFixed(2)
+                  : percentage.toFixed(2)}
               </span>
             </div>
           </div>

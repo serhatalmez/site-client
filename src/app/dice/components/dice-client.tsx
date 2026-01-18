@@ -5,8 +5,16 @@ import GameHeader from "@/components/game-header";
 import { useAppStore } from "@/features/app/store";
 import { GameType } from "@/features/site/types";
 
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { placeDiceBet } from "@/features/dice/domains";
-import { DiceBetInterface, DiceBetResult, DiceGameData, GameState, RollType } from "@/features/dice/types";
+import {
+  DiceBetInterface,
+  DiceBetResult,
+  DiceGameData,
+  GameState,
+  RollType,
+} from "@/features/dice/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { trackBet } from "@/utils/google";
 import { useMutation } from "@tanstack/react-query";
 import { DiceBetContainer } from "./dice-bet-container";
@@ -34,7 +42,12 @@ const DiceClient = () => {
 
   useEffect(() => {
     if (gameData.percentage) {
-      setGameData((prev) => ({ ...prev, multiplier: 99 / gameData.percentage, result: null, showDice: false }) );
+      setGameData((prev) => ({
+        ...prev,
+        multiplier: 99 / gameData.percentage,
+        result: null,
+        showDice: false,
+      }));
     }
   }, [gameData.percentage]);
 
@@ -59,8 +72,11 @@ const DiceClient = () => {
   });
 
   const handlePlaceBet = () => {
+    soundManager.play(SOUND_KEYS.DICE_PLACE_BET);
+    if (!me || !serverInfo) return;
+    if (gameData.amount <= 0) return;
     // dummy dice logic 0-100
-    const rng = Math.random() * 1000 / 10;
+    const rng = (Math.random() * 1000) / 10;
     let win = false;
     if (gameData.rollType === "over") {
       win = rng > 100 - gameData.percentage;
@@ -80,6 +96,9 @@ const DiceClient = () => {
       rng,
     } as DiceBetResult;
     handleBetResult(betData);
+    setTimeout(() => {
+      soundManager.play(SOUND_KEYS.DICE_ROLL_TICK);
+    }, 500);
   };
 
   const handleBetResult = (betResult: DiceBetResult) => {
@@ -90,6 +109,11 @@ const DiceClient = () => {
         result: betResult,
       }));
     }, 500);
+    setTimeout(() => {
+      if (betResult.win) {
+        soundManager.play(SOUND_KEYS.DICE_WIN);
+      }
+    }, 750);
     setTimeout(() => {
       setGameData((prev) => ({
         ...prev,
@@ -116,15 +140,21 @@ const DiceClient = () => {
           isPlaceBetLoading={isPlaceBetLoading}
           inputDisabled={inputDisabled}
           localBetAmount={gameData.amount}
-          setLocalBetAmount={(amount) => setGameData((prev) => ({ ...prev, amount: amount }))}
+          setLocalBetAmount={(amount) =>
+            setGameData((prev) => ({ ...prev, amount: amount }))
+          }
           percentage={gameData.percentage}
           multiplier={gameData.multiplier}
         />
         <DiceGame
           percentage={gameData.percentage}
-          setPercentage={(percentage) => setGameData((prev) => ({ ...prev, percentage }))}
+          setPercentage={(percentage) =>
+            setGameData((prev) => ({ ...prev, percentage }))
+          }
           multiplier={gameData.multiplier}
-          setMultiplier={(multiplier) => setGameData((prev) => ({ ...prev, multiplier }))}
+          setMultiplier={(multiplier) =>
+            setGameData((prev) => ({ ...prev, multiplier }))
+          }
           roll={gameData.rollType}
           setRoll={(rollType) => setGameData((prev) => ({ ...prev, rollType }))}
           gameData={gameData}

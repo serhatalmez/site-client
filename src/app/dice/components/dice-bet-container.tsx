@@ -86,124 +86,120 @@ const DiceBetContainer = ({
       </div>
       {selectedTab === "auto" && (
         <>
-        <div className="flex w-full flex-col gap-3">
-          <p className="text-sm font-medium text-light-2">
-            <Trans id="diceBetContainer.onWin">On Win</Trans>
-          </p>
+          <div className="flex w-full flex-col gap-3">
+            <p className="text-sm font-medium text-light-2">
+              <Trans id="diceBetContainer.onWin">On Win</Trans>
+            </p>
 
-          <div className="bg-themeC-3 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
-            <Tabs
-              tabs={[
-                {
-                  name: (
-                    <TransMacro id="diceBetContainer.reset">
-                      Reset
-                    </TransMacro>
-                  ),
-                },
-                {
-                  name: (
-                    <TransMacro id="diceBetContainer.increase">
-                      Increase
-                    </TransMacro>
-                  ),
-                },
-              ]}
-              containerClassName="w-full"
-              tabsClassName="h-fit"
-              buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
-              currentIndex={autoBetSettings.onWin.type === "reset" ? 0 : 1}
-              onTabChange={(index: number) => {
-                setAutoBetSettings((prev) => ({
-                  ...prev,
-                  onWin: {
-                    ...prev.onWin,
-                    action: index === 0 ? "reset" : "increase",
+            <div className="bg-themeC-3 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+              <Tabs
+                tabs={[
+                  {
+                    name: (
+                      <TransMacro id="diceBetContainer.reset">Reset</TransMacro>
+                    ),
                   },
-                }));
-              }}
-              showContent={false}
-            />
-            <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
-              <Input
-                icon={<Percentage className="size-3" />}
-                type="number"
-                value={autoBetSettings.onWin.increaseBy}
-                onChange={(e) => {
-                  const value = Math.max(0, Number(e.target.value));
+                  {
+                    name: (
+                      <TransMacro id="diceBetContainer.increase">
+                        Increase
+                      </TransMacro>
+                    ),
+                  },
+                ]}
+                containerClassName="w-full"
+                tabsClassName="h-fit"
+                buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
+                currentIndex={autoBetSettings.onWin.type === "reset" ? 0 : 1}
+                onTabChange={(index: number) => {
                   setAutoBetSettings((prev) => ({
                     ...prev,
                     onWin: {
                       ...prev.onWin,
-                      amount: value,
+                      action: index === 0 ? "reset" : "increase",
                     },
                   }));
                 }}
-                className="w-full bg-themeC-4  !p-0 text-center"
-                disabled={inputDisabled}
+                showContent={false}
               />
+              <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
+                <Input
+                  icon={<Percentage className="size-3" />}
+                  type="number"
+                  value={autoBetSettings.onWin.increaseBy}
+                  onChange={(e) => {
+                    const value = Math.max(0, Number(e.target.value));
+                    setAutoBetSettings((prev) => ({
+                      ...prev,
+                      onWin: {
+                        ...prev.onWin,
+                        amount: value,
+                      },
+                    }));
+                  }}
+                  className="w-full bg-themeC-4  !p-0 text-center"
+                  disabled={inputDisabled}
+                />
+              </div>
             </div>
           </div>
-        </div>
-        <div className="flex w-full flex-col gap-3">
-          <p className="text-sm font-medium text-light-2">
-            <Trans id="diceBetContainer.onWin">On Win</Trans>
-          </p>
+          <div className="flex w-full flex-col gap-3">
+            <p className="text-sm font-medium text-light-2">
+              <Trans id="diceBetContainer.onWin">On Lose</Trans>
+            </p>
 
-          <div className="bg-themeC-3 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
-            <Tabs
-              tabs={[
-                {
-                  name: (
-                    <TransMacro id="diceBetContainer.reset">
-                      Reset
-                    </TransMacro>
-                  ),
-                },
-                {
-                  name: (
-                    <TransMacro id="diceBetContainer.increase">
-                      Increase
-                    </TransMacro>
-                  ),
-                },
-              ]}
-              containerClassName="w-full"
-              tabsClassName="h-fit"
-              buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
-              currentIndex={autoBetSettings.onWin.type === "reset" ? 0 : 1}
-              onTabChange={(index: number) => {
-                setAutoBetSettings((prev) => ({
-                  ...prev,
-                  onWin: {
-                    ...prev.onWin,
-                    action: index === 0 ? "reset" : "increase",
+            <div className="bg-themeC-3 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+              <Tabs
+                tabs={[
+                  {
+                    name: (
+                      <TransMacro id="diceBetContainer.reset">Reset</TransMacro>
+                    ),
                   },
-                }));
-              }}
-              showContent={false}
-            />
-            <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
-              <Input
-                icon={<Percentage className="size-3" />}
-                type="number"
-                value={autoBetSettings.onWin.increaseBy}
-                onChange={(e) => {
-                  const value = Math.max(0, Number(e.target.value));
+                  {
+                    name: (
+                      <TransMacro id="diceBetContainer.increase">
+                        Increase
+                      </TransMacro>
+                    ),
+                  },
+                ]}
+                containerClassName="w-full"
+                tabsClassName="h-fit"
+                buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
+                currentIndex={autoBetSettings.onWin.type === "reset" ? 0 : 1}
+                onTabChange={(index: number) => {
                   setAutoBetSettings((prev) => ({
                     ...prev,
                     onWin: {
                       ...prev.onWin,
-                      amount: value,
+                      action: index === 0 ? "reset" : "increase",
                     },
                   }));
                 }}
-                className="w-full bg-themeC-4  !p-0 text-center"
-                disabled={inputDisabled}
+                showContent={false}
               />
+              <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
+                <Input
+                  icon={<Percentage className="size-3" />}
+                  type="number"
+                  value={autoBetSettings.onWin.increaseBy}
+                  onChange={(e) => {
+                    const value = Math.max(0, Number(e.target.value));
+                    setAutoBetSettings((prev) => ({
+                      ...prev,
+                      onWin: {
+                        ...prev.onWin,
+                        amount: value,
+                      },
+                    }));
+                  }}
+                  className="w-full bg-themeC-4  !p-0 text-center"
+                  disabled={inputDisabled}
+                />
+              </div>
             </div>
           </div>
-        </div>
         </>
       )}
       {/* <div className="flex w-full flex-col gap-3">

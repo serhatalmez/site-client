@@ -35,6 +35,12 @@ const SOUND_KEYS = {
   UPGRADER_SPIN: "UPGRADER_SPIN",
   UPGRADER_SPARKLE: "UPGRADER_SPARKLE",
   BATTLE_BUTTON_CLICK: "BATTLE_BUTTON_CLICK",
+
+  DICE_PLACE_BET: "DICE_PLACE_BET",
+  DICE_ROLL_TICK: "DICE_ROLL_TICK",
+  DICE_ROLL_TICK_SINGLE: "DICE_ROLL_TICK_SINGLE",
+  DICE_SLIDER_TICK: "DICE_SLIDER_TICK",
+  DICE_WIN: "DICE_WIN",
 } as const;
 
 const SOUND_PATHS = {
@@ -74,8 +80,14 @@ const SOUND_PATHS = {
   [SOUND_KEYS.MINES_POSTGAME_BUST]: "/sound/mines/stake-mine.mp3",
   [SOUND_KEYS.UPGRADER_SPIN]: "/sound/upgrader-spin.mp3",
   [SOUND_KEYS.UPGRADER_SPARKLE]: "/sound/upgrader-sparkle.mp3",
+  [SOUND_KEYS.DICE_PLACE_BET]: "/sound/dice/place-bet.ogg",
+  [SOUND_KEYS.DICE_ROLL_TICK]: "/sound/dice/roll-tick.ogg",
+  [SOUND_KEYS.DICE_ROLL_TICK_SINGLE]: "/sound/dice/roll-tick-single.ogg",
+  [SOUND_KEYS.DICE_SLIDER_TICK]: "/sound/dice/slider-tick.ogg",
+  [SOUND_KEYS.DICE_WIN]: "/sound/dice/win.ogg",
 } as const;
 
 export type SoundKey = keyof typeof SOUND_KEYS;
 
 export { SOUND_KEYS, SOUND_PATHS };
+
