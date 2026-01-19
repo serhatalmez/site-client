@@ -16,6 +16,8 @@ import { trackBet } from "@/utils/google";
 
 import { DiceBetContainer } from "./dice-bet-container";
 import DiceGame from "./dice-game";
+import { soundManager } from "@/features/sound/sound-manager";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 
 const DiceClient = () => {
   const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
@@ -69,6 +71,9 @@ const DiceClient = () => {
   });
 
   const handlePlaceBet = () => {
+    soundManager.play(SOUND_KEYS.DICE_PLACE_BET);
+    if (!me || !serverInfo) return;
+    if (gameData.amount <= 0) return;
     // dummy dice logic 0-100
     const rng = (Math.random() * 1000) / 10;
     let win = false;
@@ -90,6 +95,9 @@ const DiceClient = () => {
       rng,
     } as DiceBetResult;
     handleBetResult(betData);
+    setTimeout(() => {
+      soundManager.play(SOUND_KEYS.DICE_ROLL_TICK);
+    }, 500);
   };
 
   const handleBetResult = (betResult: DiceBetResult) => {
@@ -100,6 +108,11 @@ const DiceClient = () => {
         result: betResult,
       }));
     }, 500);
+    setTimeout(() => {
+      if (betResult.win) {
+        soundManager.play(SOUND_KEYS.DICE_WIN);
+      }
+    }, 750);
     setTimeout(() => {
       setGameData((prev) => ({
         ...prev,

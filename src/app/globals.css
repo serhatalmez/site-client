@@ -203,13 +203,18 @@ img {
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: #202430;
+  background: #161B20;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #5a6071;
+  background: #303942;
   border-radius: 4px;
+}
+
+/* scrollbar firefox */
+* {
+  scrollbar-color: #303942 #161B20;
 }
 
 /* Handle on hover */

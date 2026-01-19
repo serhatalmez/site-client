@@ -27,38 +27,23 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
   return (
     <div
       className={twMerge(
-        // idk why but any height set this component to full (dont change it to full since it brokes the icon component weird ahhh)
-        "relative flex h-full rounded items-stretch text-light-3 text-xs font-medium bg-dark-2 border border-light-5",
-        getBgColorByCode(notification.code),
+        "relative flex h-full rounded-lg text-light-3 text-xs font-medium bg-[#161B20]",
       )}
       style={{ direction: "ltr" }}
     >
-      <div className="relative flex w-[66px] min-w-[66px] grow items-center justify-center overflow-hidden rounded-l">
+      <div className="relative flex w-[64px] grow aspect-square items-center justify-center overflow-hidden rounded-l-lg p-3">
         {IconComponent && (
           <IconComponent
             className={cn(
-              "size-[18px]",
+              "size-6",
               getTextColorByCode(notification.code, notification.type),
             )}
           />
         )}
-
-        <Image
-          src={"https://cdn.csgold.bet/assets/v2/halftone.webp"}
-          alt="Polkadot"
-          priority
-          loading="eager"
-          width={121}
-          height={121}
-          className="absolute -bottom-24 -left-14 z-10 min-w-36 rotate-[174deg] select-none opacity-40"
-          draggable={false}
-        />
       </div>
       <div
         className={cn(
-          "z-10 flex w-full flex-col gap-1.5 rounded-r bg-dark-2 p-3 px-4",
-          navbar && "bg-dark-1",
-        )}
+          "z-10 flex w-full flex-col gap-1.5 rounded-r bg-[#161B20] p-3 pl-0")}
       >
         <div className="text-sm font-bold capitalize text-light-1">
           {notification.additionalData && "way" in notification.additionalData
@@ -76,3 +61,4 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
 };
 
 export { NotificationCard };
+

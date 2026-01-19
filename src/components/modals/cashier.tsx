@@ -362,9 +362,6 @@ const Cashier = () => {
             ]}
             containerClassName="w-full bg-dark-2"
             tabsClassName="bg-dark-3 w-full !p-1"
-            animatedBackgroundClassName={
-              cashierType === "DEPOSIT" ? "bg-green-2" : "bg-dark-1"
-            }
             tabNameClassName={
               cashierType === "DEPOSIT"
                 ? "group-hover:!text-white group-aria-[selected=true]:!text-black"
