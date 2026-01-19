@@ -16,6 +16,7 @@ import type {
 import Coin from "@/icons/coin.svg";
 import Loss from "@/icons/loss.svg";
 import Trophy from "@/icons/trophy.svg";
+import Sports from "@/icons/sports.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
@@ -28,52 +29,25 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
       <Label className="text-sm font-medium text-light-3">
         <Trans id="battle.component.cost">Battle Cost</Trans>
       </Label>
-      <div className="relative flex items-center gap-1.5">
-        <Coin className="size-3.5" />
-        <span
-          className={cn(
-            "font-bold text-white",
-            battle.isFunded
-              ? "text-green-1"
-              : battle.percentPaid < 1 && "text-green-1",
-          )}
-        >
-          {commafy(
-            battle.joinCost *
-              (1 - (battle.isFunded ? battle.percentFunded : 0)),
-          )}
-        </span>
-        {battle.isFunded || battle.percentPaid < 1 ? (
-          <div className="absolute top-4 size-full text-center text-xs font-bold text-light-4 line-through">
-            {commafy(battle.joinCost / battle.percentPaid)}
-          </div>
-        ) : null}
-      </div>
+
+      <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
+        <Sports className="size-3.5" />
+        {commafy(
+          battle.joinCost * (1 - (battle.isFunded ? battle.percentFunded : 0)),
+        )}
+      </span>
     </div>
 
-    <Link href={`/battles/${battle.id}`} className="w-24 md:w-auto">
-      <Button
-        className="w-full md:w-28"
-        variant={
-          battle.state === BattleStates.FINISHED
-            ? "secondary"
-            : battle.battleMode === "GROUP"
-              ? "green"
-              : battle.userMode === "TWO_V_TWO" ||
-                  battle.userMode === "THREE_V_THREE"
-                ? "red"
-                : "default"
-        }
-      >
-        {battle.state === BattleStates.FINISHED ? (
-          <Trans id="battle.finished.view">View Battle</Trans>
-        ) : battle.state === BattleStates.PREPARING ? (
-          <Trans id="battle.preparing.join">Join Battle</Trans>
-        ) : (
-          <Trans id="battle.view">View Battle</Trans>
-        )}
-      </Button>
-    </Link>
+    <Button
+      href={`/battles/${battle.id}`}
+      variant={battle.state === BattleStates.FINISHED ? "secondary" : "default"}
+    >
+      {battle.state === BattleStates.FINISHED ? (
+        <Trans id="battle.finished.view">View Battle</Trans>
+      ) : (
+        <Trans id="battle.open">Open Battle</Trans>
+      )}
+    </Button>
   </div>
 ));
 
@@ -87,14 +61,6 @@ const BorderColorsForBattleMode = {
   TERMINAL: "#FF4D4D",
 };
 
-const GradientColorsForBattleMode = {
-  NORMAL: ["#2B2822", "#191B22"],
-  GROUP: ["#1E2E19", "#191B22"],
-  TEAM: ["#2E1919", "#191B22"],
-  CURSED: ["#261930", "#191B22"],
-  TERMINAL: ["#2E1919", "#191B22"],
-};
-
 const WinLossIndicator = memo(({ isWinner }: { isWinner: boolean }) => (
   <div
     className={cn(
@@ -104,9 +70,9 @@ const WinLossIndicator = memo(({ isWinner }: { isWinner: boolean }) => (
   >
     <div className="flex w-8 items-center justify-center">
       {isWinner ? (
-        <Trophy className="size-4 text-green-400" />
+        <Trophy className="size-3.5 text-green-2" />
       ) : (
-        <Loss className="size-4 text-red-400" />
+        <Loss className="size-3.5 text-red-2" />
       )}
     </div>
   </div>
@@ -171,55 +137,48 @@ const BattleTile = ({
   }, [battle.winners, me]);
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex h-full flex-row gap-2">
-        {isHistory && (
-          <div className="hidden md:flex">
-            <WinLossIndicator isWinner={isWinner} />
-          </div>
-        )}
-
-        <div
-          className={cn(
-            "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg bg-dark-1",
-            "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8",
-          )}
-          style={tileStyle}
-        >
-          <div className="max-md:w-full shrink-0 w-52">
-            <BattleUsers
-              battle={battle}
-              users={users}
-              newSlots={newSlots}
-              isHistory={isHistory}
-            />
-          </div>
-          <div
-            className={cn(
-              "flex w-full items-start justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
-              siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10",
-            )}
-          >
-            <Cases
-              flatCases={flatCases}
-              currentRound={currentRound - 1}
-              battle={battle}
-              isHistory={isHistory}
-              isTile
-            />
-          </div>
-
-          <div className="shrink-0">
-            <BattleInfo battle={battle} />
-          </div>
-        </div>
-      </div>
-
+    <div className="flex h-full flex-row gap-2">
       {isHistory && (
-        <div className="flex justify-center md:hidden">
+        <div className="hidden md:flex">
           <WinLossIndicator isWinner={isWinner} />
         </div>
       )}
+
+      <div
+        className={cn(
+          "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg bg-dark-1",
+          "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8",
+          isHistory && "bg-dark-2",
+        )}
+        style={tileStyle}
+      >
+        <div className="max-md:w-full shrink-0 w-52">
+          <BattleUsers
+            battle={battle}
+            users={users}
+            newSlots={newSlots}
+            isHistory={isHistory}
+          />
+        </div>
+        <div
+          className={cn(
+            "flex w-full items-start justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
+            siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10",
+          )}
+        >
+          <Cases
+            flatCases={flatCases}
+            currentRound={currentRound - 1}
+            battle={battle}
+            isHistory={isHistory}
+            isTile
+          />
+        </div>
+
+        <div className="shrink-0">
+          <BattleInfo battle={battle} />
+        </div>
+      </div>
     </div>
   );
 };

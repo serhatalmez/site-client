@@ -169,7 +169,7 @@ const SelectItem = React.forwardRef<
         {icon && (
           <div className=" group-data-[state=checked]:text-primary">{icon}</div>
         )}
-        <span className="truncate font-medium">{children}</span>
+        <span className="truncate font-semibold">{children}</span>
       </div>
     </SelectPrimitive.ItemText>
   </SelectPrimitive.Item>

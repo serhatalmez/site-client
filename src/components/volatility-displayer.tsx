@@ -12,24 +12,24 @@ const VolatilityDisplayer = ({
 
   return (
     <div className={cn("flex w-full flex-col", className)}>
-      <div className="relative flex h-1 w-full gap-1">
+      <div className="relative flex h-1 w-full gap-0.5">
         <div
-          className={cn("w-full rounded-l-lg bg-light-5", {
+          className={cn("w-full rounded-l-lg bg-dark-2", {
             "bg-green-1": level === "L",
           })}
         />
         <div
-          className={cn("w-full bg-light-5", {
+          className={cn("w-full bg-dark-2", {
             "bg-yellow-1": level === "M",
           })}
         />
         <div
-          className={cn("w-full bg-light-5", {
+          className={cn("w-full bg-dark-2", {
             "bg-yellow-3": level === "H",
           })}
         />
         <div
-          className={cn("w-full bg-light-5 rounded-r-lg", {
+          className={cn("w-full bg-dark-2 rounded-r-lg", {
             "bg-red-1": level === "E",
           })}
         />
@@ -39,7 +39,7 @@ const VolatilityDisplayer = ({
           style={{ left: `${volatility * 100}%` }}
         />
       </div>
-      <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
+      <div className="mt-2 flex w-full gap-0.5 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
         <span
           className={cn({
             "!text-light-1": level === "L",

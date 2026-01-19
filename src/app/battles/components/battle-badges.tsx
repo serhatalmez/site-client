@@ -18,7 +18,7 @@ import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
 import { cn } from "@/lib/utils";
 
-const baseClass = "flex items-center justify-center rounded-full p-1.5";
+const baseClass = "flex items-center justify-center rounded-full p-1";
 
 const BattleBadges = ({
   battle,
@@ -118,11 +118,8 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center gap-1.5 rounded-full bg-[#15324D] p-1.5">
-                <PortionIcon className="size-full text-[#47A6FF]" />
-                <div className="text-xs font-medium text-[#47A6FF]">
-                  {(battle.percentFunded * 100).toFixed(0)}%
-                </div>
+              <div className={cn(baseClass, "bg-[#15324D]")}>
+                <PortionIcon className="size-3.5 text-[#47A6FF]" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
@@ -139,13 +136,8 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center gap-1.5 rounded-full bg-[#15324D] p-1.5">
+              <div className={cn(baseClass, "bg-[#15324D]")}>
                 <DiscountIcon className="size-3.5 text-[#47A6FF]" />
-                <span className="text-xs font-semibold text-[#47A6FF]">
-                  {battle.percentPaid < 1
-                    ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
-                    : "No Discount"}
-                </span>
               </div>
             </TooltipTrigger>
             <TooltipContent>

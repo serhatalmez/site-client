@@ -121,10 +121,7 @@ const Tabs = ({
                 buttonClassName,
                 disabled && "opacity-50 pointer-events-none",
                 isSelected &&
-                  cn(
-                    "bg-light-1 text-black hover:bg-primary-hover",
-                    animatedBackgroundClassName,
-                  ),
+                  cn("bg-light-1 text-black hover:bg-primary-hover"),
                 !isSelected && "hover:bg-[#30393D] text-light-2",
               )}
               tabIndex={disabled ? -1 : 0}
