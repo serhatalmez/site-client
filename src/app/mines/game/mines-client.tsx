@@ -16,7 +16,6 @@ import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 
 import { ConfigurableSnow } from "@/components/snow-assets";
-import { getSiteTheme } from "@/utils/get-theme";
 import { settings } from "@/utils/settings";
 import MinesBetContainer from "./bet-input/mines-bet-container";
 import MinesGameContainer from "./mines-game-container";
@@ -27,7 +26,7 @@ function MinesClient() {
       me: state.me,
     })),
   );
-  const currentTheme = getSiteTheme();
+  const currentTheme = settings.themeName;
   const [round, setRound] = useState<RoundStateInterface>({
     betAmount: 0,
     minesCount: 1,
@@ -109,7 +108,7 @@ function MinesClient() {
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <GameHeader game={GameType.MINES} />
-      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-xl bg-themeC-4 overflow-hidden md:flex-row md:items-start">
+      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-xl bg-dark-2 md:flex-row md:items-start">
         {settings.eventMode === "xmas" && (
           <ConfigurableSnow
             variant="2" // center

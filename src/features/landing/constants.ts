@@ -1,26 +1,26 @@
 const SkinColorToClass: Record<string, { background: string; glow: string }> = {
   GRAY: {
-    background: "bg-themeC-3",
+    background: "bg-dark-1",
     glow: "bg-[#B0C4D8]",
   },
   LIGHT_BLUE: {
-    background: "bg-themeC-3",
+    background: "bg-dark-1",
     glow: "bg-[#4BBCFE]",
   },
   BLUE: {
-    background: "bg-themeC-3",
+    background: "bg-dark-1",
     glow: "bg-[#354CFF]",
   },
   PINK: {
-    background: "bg-themeC-3",
+    background: "bg-dark-1",
     glow: "bg-[#B12FC1]",
   },
   RED: {
-    background: "bg-themeC-3",
+    background: "bg-dark-1",
     glow: "bg-[#EB4C4B]",
   },
   GOLD: {
-    background: "bg-themeC-3",
+    background: "bg-dark-1",
     glow: "bg-[#CAAC05]",
   },
 };
@@ -37,4 +37,3 @@ const LIVE_QUERY_KEYS = {
 };
 
 export { LIVE_QUERY_KEYS, RouletteColorToImage, SkinColorToClass };
-

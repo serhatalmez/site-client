@@ -1,11 +1,11 @@
-'use client';
+"use client";
 import MinesClient from "@/app/mines/game/mines-client";
-import { getSiteTheme } from "@/utils/get-theme";
+import { settings } from "@/utils/settings";
 import { useRouter } from "next/navigation";
 
 export default function Mines() {
   const router = useRouter();
-  const currentTheme = getSiteTheme();
+  const currentTheme = settings.theme;
   if (currentTheme.disabledGames.includes("mines")) return router.push("/");
 
   return (

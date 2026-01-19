@@ -6,19 +6,21 @@ import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Games } from "@/features/app/constants/games";
 import { EModalType } from "@/features/modal/types";
-import type { GameType } from "@/features/site/types";
+import { GameType } from "@/features/site/types";
 import { useModal } from "@/hooks/useModal";
-import Mines from "@/icons/mines.svg";
+import Link from "@/icons/link.svg";
 import Safety from "@/icons/safety.svg";
-import { Theme } from "@/types/theme";
+import { Trans } from "@lingui/react/macro";
 
 export default function GameHeader({
   game,
   hideTitle = false,
+  hideRight,
   children,
 }: {
   game: GameType;
   hideTitle?: boolean;
+  hideRight?: boolean;
   children?: React.ReactNode;
 }) {
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
@@ -33,9 +35,9 @@ export default function GameHeader({
   };
 
   return (
-    <div className="flex w-full items-center justify-between relative mb-2">
-      <div className="flex items-center gap-3">
-        {selectedTheme === "siteC" ? (
+    <div className="flex w-full items-center justify-between relative gap-3">
+      <div className="flex items-center gap-2">
+        {selectedTheme === "diamonds" ? (
           <gameProps.icon className="text-light-1" />
         ) : (
           <Button
@@ -47,32 +49,38 @@ export default function GameHeader({
           </Button>
         )}
 
-        <div className="flex gap-1.5 items-center">
-          {!hideTitle && (
+        {!hideTitle && (
+          <div className="flex gap-1.5 items-center">
             <p className="font-semibold text-lg text-light-1">
               {gameProps?.name.message}
             </p>
-          )}
-        </div>
+          </div>
+        )}
       </div>
+
       {children}
-      <div className="flex items-center gap-1.5">
-        <VolumeSlider
-          className="relative w-max"
-          buttonSize="sm-icon"
-          variant="ghost"
-          left
-        />
-        <Button
-          variant="grayNew"
-          size="sm"
-          className="text-xs"
-          onClick={handleOpenModal}
-        >
-          <Safety className="text-green-5" />
-          <span>Verify Odds</span>
-        </Button>
-      </div>
+      {!hideRight && (
+        <div className="flex items-center gap-2 ml-auto">
+          <Button variant="ghost" size="sm-icon" onClick={handleOpenModal}>
+            <Link className="size-5" />
+          </Button>
+          <VolumeSlider
+            className="relative w-max"
+            buttonSize="sm-icon"
+            variant="ghost"
+            left
+          />
+          <Button
+            variant="grayNew"
+            size="sm"
+            className="text-xs"
+            onClick={handleOpenModal}
+          >
+            <Safety className="text-green-5" />
+            <span>Verify Odds</span>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

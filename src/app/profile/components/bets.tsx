@@ -10,7 +10,7 @@ import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
 import { Games } from "@/features/app/constants/games";
-import { getCase } from "@/features/battles/domain";
+import { getCaseBySlug } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
 import {
   PROFILE_QUERY_KEYS,
@@ -45,7 +45,7 @@ const formatTransactionTime = (time: number): string => {
 
 const Bets: React.FC = () => {
   const handleClickCase = async (caseOpened: string) => {
-    const caseData = await getCase(caseOpened);
+    const caseData = await getCaseBySlug(caseOpened);
     openCaseInspectorModal({ content: caseData.data });
   };
   const [page, setPage] = React.useState(1);

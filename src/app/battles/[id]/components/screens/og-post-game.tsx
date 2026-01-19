@@ -6,7 +6,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { getPlayerModeTileColor } from "@/app/battles/utils/color-utils";
 import { useAppStore } from "@/features/app/store";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
+import type { BattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
 import Arrow from "@/icons/arrow.svg";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ import TieBreakerUser from "./tie-breaker-user";
 interface PostGameSpinnerProps {
   users: TieBreakerUserInterface[];
   winners: string[];
-  mode: EBattlePlayerMode;
+  mode: BattlePlayerMode;
   seed: string | undefined;
   userChances?: { id: string; chance: number }[];
   isJackpot?: boolean;

@@ -5,10 +5,11 @@ import type { EUserRoles } from "../user/types";
 import type {
   BattleGamemodeForm,
   BattleStates,
-  CASE_TAGS,
-  EBattleMode,
-  EBattlePlayerMode,
+  BattleMode,
+  BattlePlayerMode,
 } from "./constants";
+
+type VolatilityLevel = "L" | "M" | "H" | "E";
 
 interface RakeCaseInterface {
   id: string;
@@ -73,11 +74,12 @@ interface CaseSkinAdditionalData {
 interface CaseInterface {
   id: number;
   name: string;
+  slug: string;
   createdAt: Date;
   updatedAt: Date;
   price: number;
   imageUrl: string;
-  tags: (keyof typeof CASE_TAGS)[];
+  tags: string[];
   isRankCase: boolean;
 }
 
@@ -112,8 +114,8 @@ interface CaseBattleInterface {
   id: string;
   createdBy: string;
   gameId: number;
-  userMode: EBattlePlayerMode;
-  battleMode: EBattleMode;
+  userMode: BattlePlayerMode;
+  battleMode: BattleMode;
   state: BattleStates;
   joinCost: number;
   eosBlockId: number | null;
@@ -149,9 +151,9 @@ interface RakeCaseResponse {
 
 interface BattlesStore {
   selectedCases: CaseWithSkinsInterface[];
-  selectedVersus: EBattlePlayerMode;
-  previousMode: EBattleMode;
-  selectedMode: EBattleMode;
+  selectedVersus: BattlePlayerMode;
+  previousMode: BattleMode;
+  selectedMode: BattleMode;
   isPrivate: boolean;
   isGoldenSpin: boolean;
   isFastSpin: boolean;
@@ -160,15 +162,6 @@ interface BattlesStore {
   isCrazy: boolean;
   discountPercentage?: number;
   fundedPercentage?: number;
-}
-
-export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
-
-export interface SortOptionConfig {
-  nameDefault: string;
-  nameId: string;
-  sortFunction: (a: CaseBattleInterface, b: CaseBattleInterface) => number;
-  icon: React.ElementType;
 }
 
 interface OpenCaseResponse {
@@ -220,16 +213,17 @@ type BattleGamemodeFormType = {
   titleDefault: string;
   type: BattleGamemodeForm;
   icon: React.FC<React.SVGProps<SVGSVGElement>>;
-  gamemode: EBattleMode;
+  gamemode: BattleMode;
   descriptionId: string;
   descriptionDefault: string;
   data: {
     label: string;
-    value: EBattlePlayerMode;
+    value: BattlePlayerMode;
   }[];
 };
 
 export type {
+  VolatilityLevel,
   BattleGamemodeFormType,
   BattlesStore,
   BattleWinnersInterface,

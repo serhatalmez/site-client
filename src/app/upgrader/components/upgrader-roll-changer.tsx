@@ -61,12 +61,12 @@ const UpgraderRollChanger = ({
   return (
     <>
       <div className="flex w-full flex-col gap-3">
-        <div className="text-themeC-2 text-sm font-medium">
+        <div className="text-light-2 text-sm font-medium">
           <Trans id="upgrader.rolltype">Roll Type</Trans>
         </div>
-        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
+        <div className="bg-dark-1 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
           <div className="flex w-full items-center justify-between gap-4">
-            <div className="text-themeC-2 pointer-events-none w-12 select-none text-xs font-semibold">
+            <div className="text-light-2 pointer-events-none w-12 select-none text-xs font-semibold">
               {rollType === "UNDER" ? (
                 <Trans id="upgrader.roll.under">UNDER</Trans>
               ) : (
@@ -87,10 +87,10 @@ const UpgraderRollChanger = ({
       </div>
 
       <div className="flex w-full flex-col gap-3">
-        <div className="text-themeC-2 text-sm font-medium">
+        <div className="text-light-2 text-sm font-medium">
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
-        <div className="bg-themeC-3 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
+        <div className="bg-dark-1 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
           <div className="flex w-full items-center justify-between gap-4 ">
             <div className="relative">
               <div
@@ -98,7 +98,7 @@ const UpgraderRollChanger = ({
                 contentEditable={!disabled}
                 suppressContentEditableWarning={true}
                 style={{ textAlign: "left" }}
-                className="text-themeC-2 z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold outline-none"
+                className="text-light-2 z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold outline-none"
                 onBlur={(e) => {
                   const value = e.currentTarget.textContent || "";
                   const numValue = parseFloat(value);
@@ -176,7 +176,7 @@ const UpgraderRollChanger = ({
                 })()}
               </div>
               <div className="absolute right-0 top-0 z-10 flex h-full items-center justify-end px-2">
-                <span className="text-themeC-2 text-sm font-semibold">%</span>
+                <span className="text-light-2 text-sm font-semibold">%</span>
               </div>
             </div>
           </div>

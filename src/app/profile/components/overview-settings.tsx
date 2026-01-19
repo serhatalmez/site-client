@@ -173,7 +173,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
               </span> */}
               <div className="flex items-center gap-2.5">
                 <Input
-                  className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
+                  className="h-12 w-full font-semibold text-light-3 placeholder:text-light-4"
                   onChange={(e) => setUsernameToSet(e.target.value)}
                   value={usernameToSet}
                   placeholder={i18n._(
@@ -216,7 +216,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
               </span>
             </div>
             <span
-              className="cursor-pointer text-xs font-semibold text-light-5 underline transition-colors hover:text-light-4"
+              className="cursor-pointer text-xs font-semibold text-light-4 underline transition-colors hover:text-light-4"
               onClick={findMyTradeUrl}
             >
               <Trans id="trade.link.find">FIND YOUR TRADE LINK HERE</Trans>
@@ -225,7 +225,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
           <div className="flex w-full items-center gap-4">
             <div className="flex w-full items-center gap-3">
               <Input
-                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
+                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-4"
                 onChange={(e) => setTradeLink(e.target.value)}
                 value={tradeLink}
                 placeholder={i18n._(
@@ -256,7 +256,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
           <div className="flex w-full items-center gap-4">
             <div className="flex w-full items-center gap-3">
               <Input
-                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
+                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-4"
                 onChange={(e) => setClientSeed(e.target.value)}
                 value={clientSeed}
                 placeholder={i18n._(

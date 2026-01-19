@@ -1,6 +1,5 @@
-import type { DepositData } from "@/types/google";
-
-import type { EBattlePlayerMode } from "../battles/constants";
+import { DepositData } from "@/types/google";
+import type { BattlePlayerMode } from "../battles/constants";
 
 enum GameType {
   DICE = "DICE",
@@ -58,11 +57,11 @@ interface IServerInfo {
       BAIT: number;
     };
     CASES: {
-      [EBattlePlayerMode.ONE_V_ONE]: number;
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: number;
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: number;
-      [EBattlePlayerMode.TWO_V_TWO]: number;
-      [EBattlePlayerMode.THREE_V_THREE]: number;
+      [BattlePlayerMode.ONE_V_ONE]: number;
+      [BattlePlayerMode.ONE_V_ONE_V_ONE]: number;
+      [BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: number;
+      [BattlePlayerMode.TWO_V_TWO]: number;
+      [BattlePlayerMode.THREE_V_THREE]: number;
     };
   };
   maxPayout: {

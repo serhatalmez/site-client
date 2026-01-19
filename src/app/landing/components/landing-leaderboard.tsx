@@ -125,7 +125,7 @@ export const CreatorLeaderboard = () => {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="bg-themeC-4 w-full flex-col rounded-lg py-3">
+      <div className="bg-dark-2 w-full flex-col rounded-lg py-3">
         {currentTab === "creator" && (
           <div className="flex flex-col gap-3 md:px-3">
             <LeaderboardEntriesTable entries={cLbEntries} />

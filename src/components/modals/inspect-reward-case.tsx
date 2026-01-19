@@ -4,7 +4,6 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
@@ -172,7 +171,7 @@ const InspectRewardCard = () => {
         <div className="relative rounded-2xl bg-dark-4 p-2">
           <div className="relative rounded-lg bg-dark-2 p-px">
             <div className="relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26]">
-              <CaseSpinner
+              {/* <CaseSpinner
                 drops={drops}
                 currentCase={formatCaseData()}
                 seat={1}
@@ -180,7 +179,7 @@ const InspectRewardCard = () => {
                 serverInfo={serverInfo}
                 orientation="horizontal"
                 spinnerIndex={0}
-              />
+              /> */}
             </div>
           </div>
         </div>

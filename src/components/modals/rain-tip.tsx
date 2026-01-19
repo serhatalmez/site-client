@@ -76,7 +76,7 @@ const RainTip = () => {
                 placeholder={i18n._({
                   id: "tip.amount",
                 })}
-                className="h-[44px] w-full rounded-md bg-transparent px-2 text-sm font-semibold placeholder:text-light-5"
+                className="h-[44px] w-full rounded-md bg-transparent px-2 text-sm font-semibold placeholder:text-light-4"
               />
             </div>
             <div>

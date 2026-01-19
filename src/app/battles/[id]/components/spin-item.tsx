@@ -90,6 +90,7 @@ const SpinItem = ({
         />
 
         <Imgproxy
+          q={75}
           id={itemImgDivId}
           src={item.imageUrl}
           alt={`${item.name} skin`}

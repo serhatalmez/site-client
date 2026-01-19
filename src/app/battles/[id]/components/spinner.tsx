@@ -13,7 +13,7 @@ import AnimatedNumber from "@/components/animated-number";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleStates, BattlePlayerMode } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   CaseSkinInterface,
@@ -428,7 +428,7 @@ export default function Spinner({
         ref={spinnerMarkerRef}
       />
 
-      {battle?.userMode === EBattlePlayerMode.THREE_V_THREE && (
+      {battle?.userMode === BattlePlayerMode.THREE_V_THREE && (
         <div
           className="pointer-events-none absolute inset-0 z-20"
           style={{

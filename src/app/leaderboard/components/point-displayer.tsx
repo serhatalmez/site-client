@@ -24,7 +24,7 @@ const PointDisplayer = ({
           {trigger ?? (
             <div>
               <div className="flex items-center gap-1.5 text-light-1">
-                <PointsIcon className="text-themeC-2 size-4" />
+                <PointsIcon className="text-light-2 size-4" />
                 <span className="text-sm font-semibold leading-tight">
                   {commafy(points)}
                 </span>

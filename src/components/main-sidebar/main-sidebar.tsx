@@ -38,15 +38,16 @@ import {
   transformRakeCaseForModal,
 } from "@/utils/rewards-data-transform";
 
-import { getSiteTheme } from "@/utils/get-theme";
+import { settings } from "@/utils/settings";
 import { Loader } from "../loader";
 import { Button } from "../ui/button";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
 import EventCardNew from "./event-card-new";
-import { AppSidebarThemeB } from "./main-sidebar-themeb";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 
 export function AppSidebar() {
+  const currentTheme = settings.themeName;
+
   const { data: events } = useQuery({
     queryKey: [LIVE_QUERY_KEYS.EVENTS],
     queryFn: getEvents,
@@ -125,56 +126,54 @@ export function AppSidebar() {
       >
         <div
           className={cn(
-            "flex h-[60px] flex-row items-center justify-between gap-3 mb-1 px-6 group-data-[collapsible=icon]:mb-3 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
+            "flex h-[80px] flex-row items-center justify-between gap-3 mb-1 px-4 border-b border-dark-1 group-data-[collapsible=icon]:mb-3 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
             "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0",
           )}
         >
-          <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-lg bg-dark-2 p-1 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
+          <div className="flex h-[80px] items-center justify-center group-data-[collapsible=icon]:order-1">
+            <Button variant="link" size="icon" onClick={() => toggleSidebar()}>
+              <SidebarIcon className="!size-4 text-light-2" />
+            </Button>
+          </div>
+          <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] bg-dark-1 p-0.5 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
             <Button
               variant={
-                !pathname?.startsWith("/match-betting") ? "flat" : "ghost"
+                !pathname?.startsWith("/match-betting") ? "white" : "ghost"
               }
               onClick={() => router.push("/")}
-              className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
+              className="h-10 w-full gap-1.5 rounded-lg font-semibold group-data-[collapsible=icon]:w-full text-xs group-data-[collapsible=icon]:px-3"
               size="xs"
             >
-              <Spin />
               <span className="group-data-[collapsible=icon]:hidden">
                 <TransMacro id="sidebar.header.casino">Casino</TransMacro>
               </span>
             </Button>
             <Button
               variant={
-                pathname?.startsWith("/match-betting") ? "flat" : "ghost"
+                pathname?.startsWith("/match-betting") ? "white" : "ghost"
               }
               onClick={() => router.push("/match-betting")}
-              className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
+              className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 text-light-2"
               size="xs"
-              disabled
+              // disabled
             >
-              <Sports />
               <span className="group-data-[collapsible=icon]:hidden">
                 <TransMacro id="sidebar.header.sports">Sports</TransMacro>
               </span>
             </Button>
           </div>
-          <div className="flex h-[60px] items-center justify-center group-data-[collapsible=icon]:order-1">
-            <Button variant="link" size="icon" onClick={() => toggleSidebar()}>
-              <SidebarIcon className="!size-4" />
-            </Button>
-          </div>
         </div>
-        <SidebarContent className="px-6 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
+        <SidebarContent className="px-4 pt-4 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
           <div
             className={cn(
-              "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-3 pb-4",
+              "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-2 pb-4",
             )}
           >
             <SidebarMenuSection
               title={
                 <div className="left-0 flex w-full items-center justify-start gap-2 overflow-hidden group-data-[collapsible=icon]:gap-0">
-                  <GiftIcon className="!size-3.5 text-green-2" />
-                  <span className="text-green-2 transition-all duration-300 ease-in-out group-data-[collapsible=icon]:max-w-0">
+                  <GiftIcon className="!size-3.5 text-green-5" />
+                  <span className="text-green-5 transition-all duration-300 capitalize ease-in-out group-data-[collapsible=icon]:max-w-0">
                     <TransMacro id="navbar.rewards">Rewards</TransMacro>
                   </span>
                 </div>
@@ -296,15 +295,6 @@ export function AppSidebar() {
                 setStates((prev) => ({ ...prev, platform: open }))
               }
             />
-
-            {/* <EventCardNew
-              prizePool={300000}
-              route="/advent-calendar"
-              iconScale={1.2}
-              icon="https://cdn.csgold.bet/assets/v2/advent-2025/cozy_christmas.webp"
-              background="https://cdn.csgold.bet/assets/v2/event/christmas_event_card.webp"
-              enterButtonVariant="green"
-            /> */}
           </div>
         </SidebarContent>
       </Sidebar>

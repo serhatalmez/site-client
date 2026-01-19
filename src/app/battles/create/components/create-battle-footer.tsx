@@ -9,7 +9,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleMode, BattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { GameType } from "@/features/site/types";
@@ -60,11 +60,11 @@ export function CreateBattleFooter() {
 
   const totalMaxPayout = useMemo(() => {
     const versusModeToMultiplier = {
-      [EBattlePlayerMode.ONE_V_ONE]: 2,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
-      [EBattlePlayerMode.TWO_V_TWO]: 4,
-      [EBattlePlayerMode.THREE_V_THREE]: 6,
+      [BattlePlayerMode.ONE_V_ONE]: 2,
+      [BattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
+      [BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
+      [BattlePlayerMode.TWO_V_TWO]: 4,
+      [BattlePlayerMode.THREE_V_THREE]: 6,
     };
 
     return selectedCases.reduce((total, currentCase) => {
@@ -95,8 +95,8 @@ export function CreateBattleFooter() {
       if (res && res.data && res.data.id) {
         useBattlesStore.setState({
           selectedCases: [],
-          selectedVersus: EBattlePlayerMode.ONE_V_ONE,
-          selectedMode: EBattleMode.NORMAL,
+          selectedVersus: BattlePlayerMode.ONE_V_ONE,
+          selectedMode: BattleMode.NORMAL,
           isPrivate: false,
           isGoldenSpin: false,
           isFastSpin: false,

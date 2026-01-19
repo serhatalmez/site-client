@@ -12,25 +12,16 @@ const levelAreaVariants = cva(
     variants: {
       variant: {
         default: "border border-gray-b bg-dark-1 text-white",
-        gladiator:
-          "bg-[linear-gradient(90deg,_#554530_0%,_#3a3021_100%)] text-[#EFBB6F]",
-        archer:
-          "bg-[linear-gradient(90deg,_#562F1F_0%,_#371e13_100%)] text-[#B0532E]",
-        centurion:
-          "bg-[linear-gradient(90deg,_#384521_0%,_#1a2110_100%)] text-[#ABCC79]",
-        senator:
-          "bg-[linear-gradient(90deg,_#1B2950_0%,_#141d39_100%)] text-[#1C4BCE]",
-        amethyst:
-          "bg-[linear-gradient(90deg,_#63181B_0%,_#411617_100%)] text-[#D33F44]",
-        emperor:
-          "bg-[linear-gradient(90deg,_#5B585B_0%,_#363536_100%)] text-[#BBBBBB]",
-        moderator:
-          "bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-[#00B2FF]",
-        administrator:
-          "bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-gold-light-1",
-        owner:
-          "bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-gold-light-1",
-        bot: "bg-[linear-gradient(90deg,_rgba(255,255,255,0.1)_0%,_rgba(255,255,255,0.05)_100%)] text-gold-light-1",
+        gladiator: "text-[#EFBB6F]",
+        archer: "text-[#B0532E]",
+        centurion: "text-[#ABCC79]",
+        senator: "text-[#1C4BCE]",
+        amethyst: "text-[#D33F44]",
+        emperor: "text-[#BBBBBB]",
+        moderator: "text-[#00B2FF]",
+        administrator: "text-gold-light-1",
+        owner: "text-gold-light-1",
+        bot: "text-gold-light-1",
       },
       size: {
         default: "rounded-lg p-1",
@@ -43,7 +34,8 @@ const levelAreaVariants = cva(
   },
 );
 interface LevelAreaProps
-  extends React.ButtonHTMLAttributes<HTMLDivElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLDivElement>,
     VariantProps<typeof levelAreaVariants> {
   level: number;
   rank?: LevelTier;
@@ -129,4 +121,3 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
 LevelArea.displayName = "LevelArea";
 
 export { LevelArea };
-

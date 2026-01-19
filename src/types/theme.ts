@@ -30,7 +30,7 @@ export interface SidebarEvents {
     raffleIcon: string;
     raffleBackground: string;
     raffleRoute: string;
-  }
+  };
 }
 
 export interface Sidebar {
@@ -56,7 +56,6 @@ export interface Theme {
   siteInfo: SiteInfo;
   fonts: Fonts;
   eventMode: string;
-  sidebarTheme: "themeA" | "themeB" | "themeC";
   disabledGames: string[];
   sidebar: Sidebar;
   colors: Colors;

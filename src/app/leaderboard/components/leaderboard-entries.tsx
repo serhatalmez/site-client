@@ -42,7 +42,7 @@ const LeaderboardEntryComponent = ({
           />
           <div className="font-semibold text-light-1">{entry.rank}</div>
         </div>
-        <div className="bg-themeC-3 flex size-full items-center justify-between p-3">
+        <div className="bg-dark-1 flex size-full items-center justify-between p-3">
           <PointDisplayer
             points={entry.totalPoints ?? 0}
             wagered={entry.totalWager ?? 0}
@@ -58,7 +58,7 @@ const LeaderboardEntryComponent = ({
   }
 
   return (
-    <div className="bg-themeC-3 hover:bg-themeC-3/50 z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg p-3 text-sm transition-colors [&>div]:flex [&>div]:items-center">
+    <div className="bg-dark-1 hover:bg-dark-1/50 z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg p-3 text-sm transition-colors [&>div]:flex [&>div]:items-center">
       <div
         className={cn(
           "w-fit justify-center rounded-full bg-light-5 flex items-center h-full px-2.5 font-semibold text-light-3",
@@ -114,7 +114,7 @@ const LeaderboardEntriesTable = ({
   return (
     <>
       <div className="z-10 flex w-full flex-col gap-1.5">
-        <div className="text-themeC-2 grid-cols-leaderboard flex-row-reverse justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold max-md:flex md:grid">
+        <div className="text-light-2 grid-cols-leaderboard flex-row-reverse justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold max-md:flex md:grid">
           <div className="ml-2 flex items-center justify-start">#</div>
 
           <div className="uppercase">User</div>
@@ -132,4 +132,3 @@ const LeaderboardEntriesTable = ({
 };
 
 export { LeaderboardEntriesTable };
-

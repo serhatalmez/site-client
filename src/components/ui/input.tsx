@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-9 w-full rounded-lg px-4 py-3 text-sm font-medium text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-5 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex h-9 w-full rounded-lg px-4 py-3 text-sm font-medium text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-4 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -33,7 +33,8 @@ const inputVariants = cva(
 );
 
 export interface InputProps
-  extends React.InputHTMLAttributes<HTMLInputElement>,
+  extends
+    React.InputHTMLAttributes<HTMLInputElement>,
     VariantProps<typeof inputVariants> {
   icon?: React.ReactNode;
   error?: string | React.ReactNode;
@@ -71,7 +72,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {icon && (
             <div
               className={cn(
-                "absolute left-3 top-1/2 -translate-y-1/2 text-light-5",
+                "absolute left-3 top-1/2 -translate-y-1/2 text-light-4",
                 iconClassName,
               )}
             >
@@ -79,7 +80,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             </div>
           )}
           {right && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-light-5">
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-light-4">
               {right}
             </div>
           )}

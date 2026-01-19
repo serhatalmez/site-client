@@ -18,11 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAppStore } from "@/features/app/store";
-import {
-  BATTLES_QUERY_KEYS,
-  RISK_OPTIONS,
-  TAG_OPTIONS,
-} from "@/features/battles/constants";
+import { BATTLES_QUERY_KEYS, RISK_OPTIONS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
@@ -38,7 +34,7 @@ import Search from "@/icons/search.svg";
 import { CreationCase } from "./creation-case";
 import filterCases from "./filter-cases";
 
-const SORT_OPTIONS = [
+const CASE_SORT_OPTIONS = [
   {
     label: (
       <Trans id="battles.case.selector.sort.price.asc">Lowest Price</Trans>
@@ -236,7 +232,7 @@ const CaseSelector = () => {
                     />
                   </SelectTrigger>
                   <SelectContent>
-                    {SORT_OPTIONS.map((option, index) => (
+                    {CASE_SORT_OPTIONS.map((option, index) => (
                       <SelectItem
                         key={index}
                         value={index.toString()}
@@ -252,7 +248,7 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full flex-1 overflow-y-scroll rounded-md bg-dark-5 p-2">
+        <div className="w-full flex-1 overflow-y-scroll rounded-md bg-dark-4 p-2">
           <div
             className="grid grid-cols-2 gap-3 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[640px] 
           sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))]"

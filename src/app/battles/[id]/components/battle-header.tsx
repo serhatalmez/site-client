@@ -6,22 +6,27 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
-import { BattleModeIcons } from "@/features/battles/constants";
+import {
+  BattleModeColors,
+  BattleModeIcons,
+  BattleModeTexts,
+} from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   CaseWithSkinsInterface,
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Coin from "@/icons/coin.svg";
-import LinkIcon from "@/icons/link.svg";
-import Safety from "@/icons/safety.svg";
+import Sports from "@/icons/sports.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import BattleBadges from "../../components/battle-badges";
 import { getBattleMode } from "../../utils/get-battle-mode";
 import CaseCounter from "./case-counter";
 import Cases from "./cases";
+import GameHeader from "@/components/game-header";
+import { GameType } from "@/features/site/types";
+import { i18n } from "@lingui/core";
 
 interface BattleHeaderProps {
   battle: CaseBattleInterface;
@@ -39,112 +44,59 @@ export function BattleHeader({
   const mode = getBattleMode(battle);
 
   const Icon = BattleModeIcons[mode as keyof typeof BattleModeIcons];
+  const colorText = BattleModeColors[mode as keyof typeof BattleModeColors];
 
-  const { openModal } = useModal(EModalType.PROVABLY_FAIR);
-
-  function handleCopyLink() {
-    navigator.clipboard.writeText(window.location.href);
-  }
+  const modeTextConfig = BattleModeTexts[mode as keyof typeof BattleModeTexts];
 
   return (
-    <div className="relative flex w-full flex-col">
-      <div className="relative flex w-full items-center justify-between">
-        <div className="relative z-10 flex items-center justify-between">
-          <Link href="/battles/" className="relative">
-            <Button
-              variant="ghost"
-              className="relative px-0 font-semibold transition-all duration-300 ease-in-out hover:px-3"
-              mobileSize="sm"
-            >
-              <ChevronLeft className="size-5" />
-              <Trans id="battle.back">Back</Trans>
-            </Button>
-          </Link>
-        </div>
-        <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-          <CaseCounter totalRounds={totalRounds} currentRound={currentRound} />
-        </div>
+    <div className="relative flex w-full flex-col gap-4">
+      <GameHeader game={GameType.CASE_BATTLES} />
 
-        <div className="right-0 flex w-full items-center justify-end gap-1">
-          <div className="relative">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleCopyLink}
-              mobileSize={"sm-icon"}
-            >
-              <LinkIcon className="size-5" />
-            </Button>
-          </div>
-          <VolumeSlider
-            className="!relative !w-auto"
-            sliderClassName="right-0"
-            variant="ghost"
-            mobileSize={"sm-icon"}
-            left
-          />
-          <Button
-            variant="ghost"
-            size="icon"
-            mobileSize={"sm-icon"}
-            className="relative !px-0 duration-300 ease-in-out hover:px-3"
-            onClick={() =>
-              openModal({
-                id: battle.id,
-                game: t`Case Battle`,
-                eosBlockId: battle.eosBlockId,
-                serverSeed: battle.serverSeed,
-                timestampCreatedAt: battle.createdAt,
-              })
-            }
-          >
-            <Safety className="" />
-          </Button>
-        </div>
-      </div>
-      <div className="relative mt-5 flex w-full items-center justify-between">
-        <div className="flex w-max flex-col justify-center gap-3">
-          <div className={"flex items-center gap-2 text-sm"}>
-            <Icon className={"size-3.5 text-light-3"} />
-            <span className="flex items-center gap-2 text-sm font-semibold leading-none text-light-3">
-              <span>
-                <Trans id="battle.cost">Battle Cost</Trans>
-              </span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <Coin className="size-3.5" />
-            {battle.percentPaid < 1 && (
-              <div className="text-light-3 line-through">
-                {battle.percentPaid < 1 &&
-                  commafy(battle.joinCost / battle.percentPaid)}
-              </div>
-            )}
-            <span
-              className={cn(
-                "font-bold text-white",
-                battle.isFunded
-                  ? "text-green-1"
-                  : battle.percentPaid < 1 && "text-green-1 ml-1",
-              )}
-            >
-              {commafy(
-                battle.joinCost *
-                  (1 - (battle.isFunded ? battle.percentFunded : 0)),
-              )}
-            </span>
-          </div>
-        </div>
-        <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+      <div className="relative bg-dark-1 px-6 py-1 rounded-lg flex w-full items-center justify-between h-[72px]">
+        <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 bg-dark-4 p-1 rounded-xl md:w-[550px] flex gap-2  ">
           <Cases
             flatCases={flatCases}
             currentRound={currentRound}
-            noBorder
             isTile={false}
           />
         </div>
+        <div className="flex items-center gap-4 justify-center">
+          <div className={cn("inline-flex items-center gap-1.5", colorText)}>
+            <Icon className="size-3.5" />
+            <span className="font-bold text-sm capitalize text-white">
+              {i18n._(modeTextConfig.label)}
+            </span>
+          </div>
+          <div className="inline-block my-1 w-0.5 self-stretch bg-light-4" />
+          <div className="inline-flex gap-2 items-center">
+            <span className="text-sm font-medium text-light-3">
+              <Trans id="battle.cost">Battle Cost</Trans>
+            </span>
 
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-white">
+              <Sports className="size-3.5" />
+              {battle.percentPaid < 1 && (
+                <span className="text-light-3 line-through">
+                  {battle.percentPaid < 1 &&
+                    commafy(battle.joinCost / battle.percentPaid)}
+                </span>
+              )}
+              <span
+                className={cn(
+                  "font-bold text-white",
+                  battle.isFunded
+                    ? "text-green-1"
+                    : battle.percentPaid < 1 && "text-green-1 ml-1",
+                )}
+              >
+                {commafy(
+                  battle.joinCost *
+                    (1 - (battle.isFunded ? battle.percentFunded : 0)),
+                )}
+              </span>
+            </span>
+          </div>
+        </div>
         <BattleBadges
           battle={battle}
           className="flex items-center justify-end gap-2 text-sm font-medium"

@@ -5,7 +5,7 @@ import { emojis } from "@/features/chat/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 import { cn } from "@/lib/utils";
-import { getSiteTheme } from "@/utils/get-theme";
+import { settings } from "@/utils/settings";
 
 const emojiMap = new Map(emojis.map((emoji) => [emoji.key, emoji.path]));
 
@@ -94,7 +94,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
       [message, parseMessageWithEmojisAndMentions, readerName],
     );
 
-    const currentTheme = getSiteTheme();
+    const currentTheme = settings.themeName;
 
     return (
       <div
@@ -118,4 +118,3 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
 MessageContent.displayName = "MessageContent";
 
 export { MessageContent };
-

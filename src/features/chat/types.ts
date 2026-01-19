@@ -1,6 +1,6 @@
 import type {
-  EBattleMode,
-  EBattlePlayerMode,
+  BattleMode,
+  BattlePlayerMode,
 } from "@/features/battles/constants";
 import type { IMinUser } from "@/features/user/types";
 
@@ -60,8 +60,8 @@ type MessageAdditionalData =
       type: "EMBEDDED_BATTLE";
       battleData: {
         battleID: string;
-        userMode: EBattlePlayerMode;
-        gameMode: EBattleMode;
+        userMode: BattlePlayerMode;
+        gameMode: BattleMode;
         joinCost: number;
       };
     }
@@ -77,8 +77,8 @@ type MessageAdditionalData =
     };
 
 type EmbeddedBattleSummary = {
-  userMode: EBattlePlayerMode;
-  gameMode: EBattleMode;
+  userMode: BattlePlayerMode;
+  gameMode: BattleMode;
   joinCost: number;
 };
 

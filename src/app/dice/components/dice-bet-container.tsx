@@ -64,7 +64,6 @@ const DiceBetContainer = ({
         disabled={inputDisabled}
         currentIndex={selectedTab === "manual" ? 0 : 1}
         onTabChange={(index: number) => {
-          console.log(index);
           setSelectedTab(index === 0 ? "manual" : "auto");
         }}
         showContent={false}
@@ -95,9 +94,7 @@ const DiceBetContainer = ({
               tabs={[
                 {
                   name: (
-                    <TransMacro id="diceBetContainer.reset">
-                      Reset
-                    </TransMacro>
+                    <TransMacro id="diceBetContainer.reset">Reset</TransMacro>
                   ),
                 },
                 {
@@ -150,7 +147,7 @@ const DiceBetContainer = ({
           <Trans id="diceBetContainer.profitOnWin">Profit on Win</Trans>
         </p>
 
-        <div className="bg-themeC-3 flex w-full items-center gap-2 rounded-lg px-4 py-3">
+        <div className="bg-dark-1 flex w-full items-center gap-2 rounded-lg px-4 py-3">
           <MatchBetting className="size-4" />
           <span className="text-green-5 text-sm font-semibold">
             {commafy(localBetAmount * multiplier)}
@@ -180,4 +177,3 @@ const DiceBetContainer = ({
 };
 
 export { DiceBetContainer };
-

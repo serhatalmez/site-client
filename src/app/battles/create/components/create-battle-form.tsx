@@ -13,8 +13,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
-import { BATTLE_GAMEMODES, EBattleMode } from "@/features/battles/constants";
+import type { BattlePlayerMode } from "@/features/battles/constants";
+import { BATTLE_GAMEMODES, BattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
@@ -58,8 +58,8 @@ export function CreateBattleForm() {
   );
 
   const [selectedGamePlayerMode, setSelectedGamePlayerMode] = useState<
-    EBattleMode.NORMAL | EBattleMode.GROUP | EBattleMode.TEAM
-  >(EBattleMode.NORMAL);
+    BattleMode.NORMAL | BattleMode.GROUP | BattleMode.TEAM
+  >(BattleMode.NORMAL);
 
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -95,17 +95,17 @@ export function CreateBattleForm() {
               onSelect={(value, playerMode) => {
                 setSelectedGamePlayerMode(
                   value as
-                    | EBattleMode.NORMAL
-                    | EBattleMode.GROUP
-                    | EBattleMode.TEAM,
+                    | BattleMode.NORMAL
+                    | BattleMode.GROUP
+                    | BattleMode.TEAM,
                 );
                 const isSpecialMode =
-                  selectedMode === EBattleMode.JACKPOT ||
-                  selectedMode === EBattleMode.TERMINAL;
+                  selectedMode === BattleMode.JACKPOT ||
+                  selectedMode === BattleMode.TERMINAL;
 
                 useBattlesStore.setState({
-                  ...(!isSpecialMode && { selectedMode: value as EBattleMode }),
-                  selectedVersus: playerMode as EBattlePlayerMode,
+                  ...(!isSpecialMode && { selectedMode: value as BattleMode }),
+                  selectedVersus: playerMode as BattlePlayerMode,
                 });
               }}
             />
@@ -220,9 +220,9 @@ export function CreateBattleForm() {
             hoverBorder="border-[#473C68]"
             hoverText="text-[#9C7BFF]"
             Icon={BattleCursed}
-            disabled={selectedMode === EBattleMode.GROUP}
+            disabled={selectedMode === BattleMode.GROUP}
             setState={() => {
-              if (selectedMode !== EBattleMode.GROUP) {
+              if (selectedMode !== BattleMode.GROUP) {
                 useBattlesStore.setState({
                   isCrazy: !isCrazy,
                 });
@@ -240,19 +240,19 @@ export function CreateBattleForm() {
                 Whoever wins the last round wins the entire battle.
               </Trans>
             }
-            state={selectedMode === EBattleMode.TERMINAL}
+            state={selectedMode === BattleMode.TERMINAL}
             hoverBg="bg-[#292418]"
             hoverBorder="border-[#614A11]"
             hoverText="text-[#E4A50C]"
             Icon={Warning}
-            disabled={selectedMode === EBattleMode.GROUP}
+            disabled={selectedMode === BattleMode.GROUP}
             setState={() => {
-              if (selectedMode !== EBattleMode.GROUP) {
+              if (selectedMode !== BattleMode.GROUP) {
                 useBattlesStore.setState({
                   selectedMode:
-                    selectedMode === EBattleMode.TERMINAL
+                    selectedMode === BattleMode.TERMINAL
                       ? selectedGamePlayerMode
-                      : EBattleMode.TERMINAL,
+                      : BattleMode.TERMINAL,
                 });
               }
             }}
@@ -267,19 +267,19 @@ export function CreateBattleForm() {
                 Compete for the jackpot prize pool.
               </Trans>
             }
-            state={selectedMode === EBattleMode.JACKPOT}
+            state={selectedMode === BattleMode.JACKPOT}
             hoverBg="bg-[#1E302B]"
             hoverBorder="border-[#21482C]"
             hoverText="text-[#58F67B]"
             Icon={Clover}
-            disabled={selectedMode === EBattleMode.GROUP}
+            disabled={selectedMode === BattleMode.GROUP}
             setState={() => {
-              if (selectedMode !== EBattleMode.GROUP) {
+              if (selectedMode !== BattleMode.GROUP) {
                 useBattlesStore.setState({
                   selectedMode:
-                    selectedMode === EBattleMode.JACKPOT
+                    selectedMode === BattleMode.JACKPOT
                       ? selectedGamePlayerMode
-                      : EBattleMode.JACKPOT,
+                      : BattleMode.JACKPOT,
                 });
               }
             }}

@@ -7,7 +7,6 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { getVolatilityLevel } from "@/app/cases/utils/volatility";
 import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
 import { useBattlesStore } from "@/features/battles/store";
@@ -17,6 +16,7 @@ import { useModal } from "@/hooks/useModal";
 import MatchBetting from "@/icons/match-betting.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+import VolatilityDisplayer from "@/components/volatility-displayer";
 
 interface CreationCaseProps {
   content: CaseWithSkinsInterface;
@@ -34,8 +34,6 @@ const CreationCase = ({
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
 
   const volatility = content.volatility ?? 0;
-
-  const volatilityLevel = getVolatilityLevel(volatility);
 
   const amount = useMemo(() => {
     return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
@@ -79,7 +77,7 @@ const CreationCase = ({
       }}
       className={cn(
         `z-5 relative flex w-full sm:w-full md:w-full flex-col overflow-hidden hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
-        items-center cursor-pointer bg-themeC-4 justify-center rounded-lg`,
+        items-center cursor-pointer bg-dark-2 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}
     >
@@ -119,67 +117,12 @@ const CreationCase = ({
             <MatchBetting className="size-[18px]" />
             {commafy(content.price)}
           </span>
-
-          <div className="mt-4 flex w-full flex-col">
-            <div className="relative flex h-1 w-full gap-0.5">
-              <div
-                className={cn("w-full rounded-l-lg bg-themeC-3", {
-                  "bg-green-1": volatilityLevel === "L",
-                })}
-              />
-              <div
-                className={cn("w-full bg-themeC-3", {
-                  "bg-yellow-1": volatilityLevel === "M",
-                })}
-              />
-              <div
-                className={cn("w-full bg-themeC-3", {
-                  "bg-yellow-3": volatilityLevel === "H",
-                })}
-              />
-              <div
-                className={cn("w-full bg-themeC-3 rounded-r-lg", {
-                  "bg-red-1": volatilityLevel === "E",
-                })}
-              />
-
-              <div
-                className="absolute -bottom-0.5 h-2 w-0.5 bg-white"
-                style={{ left: `${volatility * 100}%` }}
-              />
-            </div>
-            <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-[#383C44]">
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "L",
-                })}
-              >
-                L
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "M",
-                })}
-              >
-                M
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "H",
-                })}
-              >
-                H
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "E",
-                })}
-              >
-                E
-              </span>
-            </div>
-          </div>
         </div>
+
+        <VolatilityDisplayer
+          volatility={content.volatility}
+          className="mt-4 px-4"
+        />
       </div>
 
       {haveAmount && (
@@ -242,4 +185,3 @@ const CreationCase = ({
 };
 
 export { CreationCase };
-

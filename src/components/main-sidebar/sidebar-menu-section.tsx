@@ -46,8 +46,8 @@ export function SidebarMenuSection({
   const isMessageDescriptorTitle = isMessageDescriptor(title);
 
   return (
-    <div className={"relative rounded-md bg-dark-2"}>
-      {(settings.eventMode === "xmas" && hasSnow) && (
+    <div className={"relative rounded-lg bg-dark-1"}>
+      {settings.eventMode === "xmas" && hasSnow && (
         <ConfigurableSnow
           variant="1" // center
           size="small"
@@ -65,7 +65,7 @@ export function SidebarMenuSection({
         }}
       >
         <div
-          className={cn("text-xs font-semibold udivpercase", {
+          className={cn("text-xs font-semibold uppercase", {
             truncate: isMessageDescriptorTitle,
           })}
         >
@@ -74,7 +74,7 @@ export function SidebarMenuSection({
         {(!needsAuth || me) && (
           <ChevronDown
             className={cn(
-              "size-3.5 min-w-max transition-all duration-200 ease-in-out",
+              "size-4 min-w-max transition-all text-light-3 duration-200 ease-in-out",
               {
                 "rotate-180": open,
                 "group-data-[collapsible=icon]:hidden":
@@ -99,7 +99,7 @@ export function SidebarMenuSection({
                 >
                   <Link
                     href={item.href}
-                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-3 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
+                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-2 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
                     aria-current={
                       pathname.startsWith(item.href) ? "true" : "false"
                     }
@@ -121,7 +121,7 @@ export function SidebarMenuSection({
                     }}
                   >
                     {item.icon && (
-                      <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-primary" />
+                      <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1" />
                     )}
                     <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
                       {item.href === "?a=support"

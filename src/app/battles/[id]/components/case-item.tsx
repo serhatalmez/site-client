@@ -7,25 +7,25 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
+import { tr } from "motion/react-m";
 
 const CaseItem = ({
   index,
   battleCase,
   currentRound,
-  details,
   isTile,
   isBattleFinished,
 }: {
   index: number;
   battleCase: CaseWithSkinsInterface;
   currentRound: number;
-  details?: boolean;
   isTile: boolean;
   isBattleFinished?: boolean;
 }) => {
   const caseInspectorModal = useModal(EModalType.CASE_INSPECTOR);
 
-  const isActive = index === currentRound;
+  const isActive = index === currentRound && !isBattleFinished;
+  // const isActive = true;
 
   const handleViewCase = (crate: CaseWithSkinsInterface) => {
     caseInspectorModal.openModal({
@@ -36,47 +36,30 @@ const CaseItem = ({
   return (
     <div
       className={twMerge(
-        "flex h-[60px] items-center justify-start gap-1 transition-all hover:cursor-pointer px-3 opacity-40 group",
-        isActive && isTile === false && "z-20 px-2",
-        isActive && "opacity-100",
+        "relative transition-all hover:cursor-pointer group hover:bg-dark-2 rounded-lg",
+        isActive && isTile === false && "z-20",
+        isActive && "bg-dark-1",
+        !isTile ? "w-[56px] h-[56px]" : "w-[90px] h-[90px]",
       )}
       onClick={() => handleViewCase(battleCase)}
     >
       <div
         className={cn(
-          "flex w-[74px] h-[43px] items-center justify-center  transition-all -mx-[22px]",
-          isActive &&
-            isTile === false &&
-            " justify-start w-[118px] h-[60px] mb-2",
-          isActive && isTile !== false && "scale-[1.6] mb-2 px-2",
+          "absolute transition-all duration-300 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 group-hover:brightness-[1.2]",
+          !isTile ? "w-[70px]" : "w-[100px]",
         )}
       >
+        {" "}
         <Image
           src={battleCase.imageUrl}
-          alt=""
-          className="relative object-contain transition-all duration-300 group-hover:brightness-[1.2]"
-          width={100}
-          height={100}
+          alt="case"
+          className={cn("mb-3", !isTile ? "w-[70px]" : "w-[100px]")}
+          width={90}
+          height={90}
           unoptimized
           priority
           draggable={false}
         />
-      </div>
-
-      <div
-        className={cn(
-          "relative left-[-6px] flex-col gap-1 hidden ",
-          isActive && isTile === false && "flex",
-        )}
-      >
-        <div className="mt-1 w-full truncate text-xs font-medium text-light-2">
-          {battleCase.name}
-        </div>
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
-          <Coin className="size-3.5" />
-
-          <div>{battleCase.price}</div>
-        </div>
       </div>
     </div>
   );

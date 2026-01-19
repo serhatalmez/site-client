@@ -342,7 +342,7 @@ const Cashier = () => {
                 </SelectContent>
               </Select>
               <div
-                className="cursor-pointer text-light-5 transition-colors hover:text-light-4"
+                className="cursor-pointer text-light-4 transition-colors hover:text-light-4"
                 onClick={cashierModal.closeModal}
               >
                 <CloseIcon className="size-3" />
@@ -515,7 +515,7 @@ const Cashier = () => {
             )}
           {(wagerLockLoading || methodsLoading) && (
             <div className="flex h-full items-center justify-center py-16">
-              <Loader2 className="size-12 animate-spin text-light-5" />
+              <Loader2 className="size-12 animate-spin text-light-4" />
             </div>
           )}
           {wagerLock?.data && wagerLockEnabled && (

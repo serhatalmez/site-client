@@ -193,12 +193,12 @@ const BetContainer = ({
                       {colorsThatPlayed.some((bet) => bet.color === color) ? (
                         <div className="flex flex-col items-center gap-4 md:flex-row">
                           <div className="flex flex-col items-center gap-1 md:flex-row">
-                            <span className="flex text-themeC-1">BET</span>
-                            <span className="flex text-themeC-1">PLACED</span>
+                            <span className="flex text-light-1">BET</span>
+                            <span className="flex text-light-1">PLACED</span>
                           </div>
                         </div>
                       ) : (
-                        <span className="flex flex-col items-center font-semibold gap-1 text-themeC-1 md:flex-row md:items-start">
+                        <span className="flex flex-col items-center font-semibold gap-1 text-light-1 md:flex-row md:items-start">
                           <Trans id="spin.colors.bet">BET</Trans>
                           <span>
                             {
@@ -263,4 +263,3 @@ const BetContainer = ({
 };
 
 export { BetContainer };
-

@@ -89,7 +89,7 @@ const UpgraderInput = ({
           disabled={disabled}
         >
           <Bolt
-            className={cn("text-themeC-2 size-4", fastMode && "text-green-5")}
+            className={cn("text-light-2 size-4", fastMode && "text-green-5")}
           />
         </Button>
       </div>

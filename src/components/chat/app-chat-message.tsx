@@ -17,7 +17,7 @@ import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
 import { cn } from "@/lib/utils";
 
-import { getSiteTheme } from "@/utils/get-theme";
+import { settings } from "@/utils/settings";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent } from "../ui/popover";
 import { ChatEmbeddedBattle } from "./app-chat-embedded-battle";
@@ -67,7 +67,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
       );
     }, [message]);
 
-    const currentTheme = getSiteTheme();
+    const currentTheme = settings.themeName;
 
     return (
       <Popover>
@@ -187,4 +187,3 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 ChatMessage.displayName = "ChatMessage";
 
 export { ChatMessage };
-

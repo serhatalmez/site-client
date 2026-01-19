@@ -39,7 +39,7 @@ const PageWrapper = ({
   const isMatchBetting =
     pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
 
-  const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
+  const paddingYClass = isMatchBetting ? "!p-0" : "";
 
   useEffect(() => {
     if (containerRef.current) {

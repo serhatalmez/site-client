@@ -39,7 +39,7 @@ const UpgraderResult = ({
 
   return (
     <div
-      className="bg-themeC-4 h-full min-h-72 cursor-pointer rounded-xl py-6 2xl:min-h-0 2xl:rounded-l-none 2xl:rounded-r-xl"
+      className="bg-dark-2 h-full min-h-72 cursor-pointer rounded-xl py-6 2xl:min-h-0 2xl:rounded-l-none 2xl:rounded-r-xl"
       onClick={clearSkin}
     >
       <div
@@ -47,36 +47,34 @@ const UpgraderResult = ({
         // style={{ background: circleBackground }}
       >
         <div className="absolute flex h-full items-center justify-center">
-            {selectedSkin && (
-              <div className="flex h-full flex-col justify-between">
-                <ItemName
-                  breakLine
-                  name={selectedSkin.name || ""}
-                  className="w-full text-center text-white gap-2"
-                />
-                <div className="flex flex-col items-center gap-3 mt-4 z-50">
-                  <div className="flex items-center justify-center gap-1.5">
-                    <Coin className="size-3.5" />
-                    <div className="text-lg font-bold text-light-1">
-                      {commafy(selectedSkin?.price || 0)}
-                    </div>
+          {selectedSkin && (
+            <div className="flex h-full flex-col justify-between">
+              <ItemName
+                breakLine
+                name={selectedSkin.name || ""}
+                className="w-full text-center text-white gap-2"
+              />
+              <div className="flex flex-col items-center gap-3 mt-4 z-50">
+                <div className="flex items-center justify-center gap-1.5">
+                  <Coin className="size-3.5" />
+                  <div className="text-lg font-bold text-light-1">
+                    {commafy(selectedSkin?.price || 0)}
                   </div>
-
-                  {/* Multiplier display */}
-                  <p
-                    className={
-                      "text-themeC-2 text-sm font-medium transition-all"
-                    }
-                  >
-                    {playMultiplier}x
-                  </p>
                 </div>
+
+                {/* Multiplier display */}
+                <p
+                  className={"text-light-2 text-sm font-medium transition-all"}
+                >
+                  {playMultiplier}x
+                </p>
               </div>
-            )}
+            </div>
+          )}
         </div>
 
         <div
-          className="bg-themeC-4 relative flex aspect-square size-36 items-center justify-center rounded-full"
+          className="bg-dark-2 relative flex aspect-square size-36 items-center justify-center rounded-full"
           style={{ background: middleCircleBackground }}
         >
           {selectedSkin ? (
@@ -99,7 +97,7 @@ const UpgraderResult = ({
               />
             </>
           ) : (
-            <div className="text-[64px] font-bold text-themeC-3">?</div>
+            <div className="text-[64px] font-bold text-dark-1">?</div>
           )}
         </div>
       </div>

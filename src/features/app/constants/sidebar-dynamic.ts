@@ -15,7 +15,7 @@ import SupportIcon from "@/icons/support.svg";
 import Trophy from "@/icons/trophy.svg";
 import Upgrader from "@/icons/upgrader.svg";
 import Vault from "@/icons/vault.svg";
-import { getSiteTheme } from "@/utils/get-theme";
+import { settings } from "@/utils/settings";
 import { useAppStore } from "../store";
 import type { SidebarMenuItemType } from "../types/sidebar";
 // Icon mapping
@@ -39,7 +39,10 @@ const iconMap: Record<string, any> = {
 // Label mapping
 const labelMap: Record<string, any> = {
   homepage: defineMessage({ id: "sidebar.games.home", message: "Home" }),
-  marketplace: defineMessage({ id: "sidebar.games.marketplace", message: "Marketplace" }),
+  marketplace: defineMessage({
+    id: "sidebar.games.marketplace",
+    message: "Marketplace",
+  }),
   dice: defineMessage({ id: "sidebar.games.dice", message: "Dice" }),
   spin: defineMessage({ id: "sidebar.games.spin", message: "Spin" }),
   cases: defineMessage({ id: "sidebar.games.cases", message: "Cases" }),
@@ -131,13 +134,13 @@ const descriptionMap: Record<string, any> = {
 
 // Get current theme's sidebar config
 const getSidebarConfig = () => {
-  const theme = getSiteTheme();
+  const theme = settings.theme;
   return theme.sidebar;
 };
 
 // Build menu items from theme config
 const buildMenuItems = (items: any[]): SidebarMenuItemType[] => {
-  const theme = getSiteTheme();
+  const theme = settings.theme;
 
   return items.map((item) => {
     const menuItem: SidebarMenuItemType = {

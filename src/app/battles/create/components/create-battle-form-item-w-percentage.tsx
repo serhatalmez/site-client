@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { EBattlePlayerMode } from "@/features/battles/constants";
+import { BattlePlayerMode } from "@/features/battles/constants";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
@@ -19,7 +19,7 @@ interface CreateBattleFormItemWPercentageProps {
   currentPrice?: number;
   disabled?: boolean;
   percentage?: number;
-  selectedVersus?: EBattlePlayerMode; // Adjust type as needed
+  selectedVersus?: BattlePlayerMode; // Adjust type as needed
   setPercentage: (value: number) => void;
   isFunded?: boolean;
   minPercentage: number; // Optional minimum percentage
@@ -38,7 +38,7 @@ const CreateBattleFormItemWPercentage = ({
   Icon,
   currentPrice = 0,
   setState,
-  selectedVersus = EBattlePlayerMode.ONE_V_ONE,
+  selectedVersus = BattlePlayerMode.ONE_V_ONE,
   disabled = false,
   percentage = 0,
   setPercentage,
@@ -52,12 +52,12 @@ const CreateBattleFormItemWPercentage = ({
   const [costForYou, setCostForYou] = useState(0);
 
   useEffect(() => {
-    const playerModeToUserCount: Record<EBattlePlayerMode, number> = {
-      [EBattlePlayerMode.ONE_V_ONE]: 2,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
-      [EBattlePlayerMode.TWO_V_TWO]: 4,
-      [EBattlePlayerMode.THREE_V_THREE]: 6,
+    const playerModeToUserCount: Record<BattlePlayerMode, number> = {
+      [BattlePlayerMode.ONE_V_ONE]: 2,
+      [BattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
+      [BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
+      [BattlePlayerMode.TWO_V_TWO]: 4,
+      [BattlePlayerMode.THREE_V_THREE]: 6,
     };
 
     if (discountData?.isDiscounted) {

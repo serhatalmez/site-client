@@ -23,7 +23,6 @@ import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
-import { getSiteTheme } from "@/utils/get-theme";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
@@ -38,7 +37,7 @@ const Header = () => {
 
   useSocketListeners();
   const router = useRouter();
-  const currentTheme = getSiteTheme();
+  const currentTheme = settings.themeName;
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
   const twoFactorVerifyModal = useModal(EModalType.VERIFY_TWO_FACTOR);
@@ -176,12 +175,11 @@ const Header = () => {
   }, [me]);
 
   return (
-    <div className="top-0 z-0 mb-0 flex h-[80px] !max-h-[80px] w-full justify-center border-b border-header-border bg-header-background bg-clip-padding">
+    <div className="top-0 z-0 mb-0 flex h-[80px] !max-h-[80px] w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding">
       <div
-        className={cn(
-          "main-padding flex h-[60px] w-full flex-row items-center justify-between",
-          currentTheme.sidebarTheme === "themeC" && "h-[80px]",
-        )}
+        className={
+          "main-padding flex h-[80px] w-full flex-row items-center justify-between"
+        }
       >
         <div className="flex items-center gap-3">
           <Button
@@ -206,7 +204,7 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="bg-themeC-4 flex flex-row items-center gap-1.5 rounded-md px-4 py-2">
+              <div className="bg-dark-1 flex flex-row items-center gap-1.5 rounded-md px-4 h-10">
                 <MatchBetting className="!size-3.5" />
                 <AnimatedNumber
                   value={userBalance}
@@ -229,7 +227,6 @@ const Header = () => {
               <Button
                 variant="green"
                 className="relative mb-0.5 hidden px-6 md:flex"
-                size="sm"
                 onClick={handleDepositPress}
               >
                 {settings.eventMode === "xmas" && (
@@ -244,7 +241,6 @@ const Header = () => {
               <Button
                 variant="ghost"
                 className="hidden px-4 md:flex"
-                size="sm"
                 onClick={handleWithdrawPress}
               >
                 <Trans id="header.button.withdraw">Withdraw</Trans>
@@ -307,4 +303,3 @@ const Header = () => {
 };
 
 export { Header };
-

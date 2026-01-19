@@ -184,7 +184,7 @@ const UpgraderWheel = ({
   }, [oddsShown, rollType]);
 
   return (
-    <div className="bg-themeC-4 flex justify-center rounded-t-2xl p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
+    <div className="bg-dark-2 flex justify-center rounded-t-2xl p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
       <div className="relative aspect-square w-full max-w-96 2xl:size-72">
         <div className="mx-auto aspect-square 2xl:absolute 2xl:left-1/2 2xl:top-1/2 2xl:size-[130%] 2xl:-translate-x-1/2 2xl:-translate-y-1/2">
           <div
@@ -205,7 +205,7 @@ const UpgraderWheel = ({
             <div className="pointer-events-none absolute inset-0 z-10 rounded-full"></div>
 
             {/* Outer ring with progress circle */}
-            <div className="relative size-full rounded-full bg-themeC-3 p-4 overflow-visible">
+            <div className="relative size-full rounded-full bg-dark-1 p-4 overflow-visible">
               <svg
                 viewBox="0 0 120 120"
                 className={cn(
@@ -397,10 +397,13 @@ const UpgraderWheel = ({
                       {/* 3D effect overlay */}
                       <div className="absolute z-10 size-full bg-[#0E1212] flex items-center justify-center">
                         <div
-                          className={cn("size-24 blur-3xl",
-                            resultType === "success" && "bg-[#00FF90] opacity-30",
+                          className={cn(
+                            "size-24 blur-3xl",
+                            resultType === "success" &&
+                              "bg-[#00FF90] opacity-30",
                             resultType === "fail" && "bg-red-500 opacity-30",
-                            resultType === "selected" && "bg-[#607c8e] opacity-70",
+                            resultType === "selected" &&
+                              "bg-[#607c8e] opacity-70",
                             resultType === "empty" && "bg-[#607c8e] opacity-70",
                           )}
                         ></div>
@@ -422,10 +425,10 @@ const UpgraderWheel = ({
                     <p
                       className={cn(
                         "font-medium text-xs uppercase transition-all duration-300",
-                        resultType === "selected" && "text-themeC-2",
+                        resultType === "selected" && "text-light-2",
                         resultType === "success" && "text-green-5",
                         resultType === "fail" && "text-red-2",
-                        resultType === "empty" && "text-themeC-2",
+                        resultType === "empty" && "text-light-2",
                       )}
                     >
                       {(resultType === "selected" || resultType === "empty") &&
@@ -456,7 +459,7 @@ const UpgraderWheel = ({
                       />
                     </div>
 
-                    <p className="text-themeC-2 text-sm font-bold">
+                    <p className="text-light-2 text-sm font-bold">
                       {rollType === "OVER"
                         ? `${oddsShown.toFixed(4)} - 100.0000`
                         : `0.0000 - ${oddsShown.toFixed(4)}`}

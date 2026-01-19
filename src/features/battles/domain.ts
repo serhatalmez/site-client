@@ -1,6 +1,6 @@
 import { api } from "@/config/api";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
-import { EBattleMode } from "@/features/battles/constants";
+import type { BattlePlayerMode } from "@/features/battles/constants";
+import { BattleMode } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   CaseWithSkinsInterface,
@@ -11,6 +11,19 @@ import type { APIResponse } from "@/types/api";
 
 const getCases = async () => {
   return (await api.get<APIResponse<CaseWithSkinsInterface[]>>("/case")).data;
+};
+
+const getCaseBySlug = async (slug: string) => {
+  return (await api.get<APIResponse<CaseWithSkinsInterface>>(`/case/${slug}`))
+    .data;
+};
+
+const getCaseById = async (caseId: string) => {
+  return (
+    await api.get<APIResponse<CaseWithSkinsInterface>>(`/case`, {
+      params: { caseId },
+    })
+  ).data;
 };
 
 const getActiveBattles = async (sortBy?: string, sortType?: "asc" | "desc") => {
@@ -118,8 +131,8 @@ const createBattle = async ({
   fundedPercentage,
 }: {
   cases: CreateBattleCaseInterface[];
-  playerMode: EBattlePlayerMode;
-  mode: EBattleMode;
+  playerMode: BattlePlayerMode;
+  mode: BattleMode;
   isGoldenSpin: boolean;
   isPrivate: boolean;
   isFunded: boolean;
@@ -129,8 +142,8 @@ const createBattle = async ({
   discountPercentage: number;
   fundedPercentage: number;
 }) => {
-  if (mode === EBattleMode.TEAM) {
-    mode = EBattleMode.NORMAL;
+  if (mode === BattleMode.TEAM) {
+    mode = BattleMode.NORMAL;
   }
   if (isFunded) {
     return (
@@ -193,14 +206,6 @@ const callBot = async ({ id, seat }: { id: string; seat?: number }) => {
   ).data;
 };
 
-const getCase = async (caseId: string) => {
-  return (
-    await api.get<APIResponse<CaseWithSkinsInterface>>(`/case`, {
-      params: { caseId },
-    })
-  ).data;
-};
-
 const cancelBattle = async (id: string) => {
   try {
     return (await api.delete<APIResponse<null>>(`/case/battle/${id}`)).data;
@@ -218,10 +223,11 @@ export {
   createBattle,
   getActiveBattles,
   getBattleWithId,
-  getCase,
+  getCaseById,
+  getCaseBySlug,
   getCases,
   getMeBattles,
   joinBattle,
-  openDemoCase as openDemoCaseDomain,
-  openSoloCase as openSoloCaseDomain,
+  openDemoCase,
+  openSoloCase,
 };

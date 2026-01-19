@@ -131,10 +131,15 @@ const BetInput = ({
   };
 
   return (
-    <div className={cn("flex flex-col gap-1", variant === "seperated" && "gap-0.5")}>
+    <div
+      className={cn(
+        "flex flex-col gap-1",
+        variant === "seperated" && "gap-0.5",
+      )}
+    >
       <div
         className={cn(
-          "flex justify-between rounded-lg p-2 gap-2 bg-themeC-3",
+          "flex justify-between rounded-lg p-2 gap-2 bg-dark-1",
           inputClassName,
           variant === "seperated" && "rounded-b-none",
         )}
@@ -226,7 +231,7 @@ const BetInput = ({
           <Button
             variant="ghost"
             className={
-              "w-full rounded-none rounded-bl-lg bg-themeC-3 text-themeC-2 text-xs"
+              "w-full rounded-none rounded-bl-lg bg-dark-1 text-light-2 text-xs"
             }
             size="sm-icon"
             onClick={clear}
@@ -238,7 +243,7 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-none bg-themeC-3 text-themeC-2 text-xs"}
+            className={"w-full rounded-none bg-dark-1 text-light-2 text-xs"}
             size="sm-icon"
             onClick={handleHalf}
             disabled={disabled}
@@ -247,7 +252,7 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-none bg-themeC-3 text-themeC-2 text-xs"}
+            className={"w-full rounded-none bg-dark-1 text-light-2 text-xs"}
             size="sm-icon"
             onClick={handleDouble}
             disabled={disabled}
@@ -257,7 +262,7 @@ const BetInput = ({
           <Button
             variant="ghost"
             className={
-              "w-full rounded-none rounded-br-lg bg-themeC-3 text-themeC-2 text-xs"
+              "w-full rounded-none rounded-br-lg bg-dark-1 text-light-2 text-xs"
             }
             size="sm-icon"
             onClick={handleMax}
@@ -272,4 +277,3 @@ const BetInput = ({
 };
 
 export { BetInput };
-

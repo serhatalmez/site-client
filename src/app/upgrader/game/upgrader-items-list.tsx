@@ -21,7 +21,7 @@ const PRICE_RANGES = [
   { label: "0.50 - 5.00", min: 0.5, max: 5 },
 ] as const;
 
-const SORT_OPTIONS = [
+const CASE_SORT_OPTIONS = [
   {
     value: "asc",
     label: msg`Price Ascending`,
@@ -102,8 +102,8 @@ const UpgraderItemsList = ({
             id: "upgrade.search.items",
             message: "Search items...",
           })}
-          className="h-fit w-full bg-themeC-4 text-themeC-2 placeholder:text-themeC-5 focus:outline-none"
-          icon={<Search className="size-4 text-themeC-5" />}
+          className="h-fit w-full bg-dark-2 text-light-2 placeholder:text-dark-1 focus:outline-none"
+          icon={<Search className="size-4 text-dark-1" />}
           variant={"secondary"}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -154,7 +154,7 @@ const UpgraderItemsList = ({
               <SelectValue placeholder={i18n._(msg`Price Descending`)} />
             </SelectTrigger>
             <SelectContent>
-              {SORT_OPTIONS.map((option, index) => (
+              {CASE_SORT_OPTIONS.map((option, index) => (
                 <SelectItem
                   key={index}
                   value={option.value}

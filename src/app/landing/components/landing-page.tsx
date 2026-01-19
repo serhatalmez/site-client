@@ -1,10 +1,11 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import Autoplay from "embla-carousel-autoplay";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
+import BattleTile from "@/app/battles/components/battle-tile";
 import {
   Carousel,
   CarouselContent,
@@ -12,59 +13,30 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/carousel";
-import { Imgproxy } from "@/components/imgproxy";
-import { ConfigurableSnow } from "@/components/snow-assets";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-import GiftFilled from "@/icons/gift_filled.svg";
-import CsgoldVector from "@/icons/logo.svg";
-import Sparkle from "@/icons/sparkle.svg";
-import StarFolder from "@/icons/star_folder.svg";
+import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
+import { getActiveBattles } from "@/features/battles/domain";
+import type { SortOption } from "@/features/battles/types";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
+import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
-import { settings } from "@/utils/settings";
+
 import GameCard from "./gamecard";
+import GameCardThemeC from "./gamecard";
 import { CreatorLeaderboard } from "./landing-leaderboard";
-import WelcomeBanner from "./welcome-banner";
-import WelcomeBannerAlternative from "./welcome-banner-alternative";
+import WinsFeed from "./wins-feed";
+import CarouselCard from "./carousal-card";
+import EventCard from "./event-card";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
-const annoucementData = [
-  // {
-  //   name: <Trans id="landing.sports_betting">Sports Betting</Trans>,
-  //   icon: <Sports />,
-  //   image: "sports-betting.webp",
-  //   label: <Trans id="landing.sports_betting.label">Now Live</Trans>,
-  //   colors: "bg-light-blue/20 text-light-blue",
-  //   link: "/sports-betting",
-  // },
-  {
-    name: <Trans id="landing.vip_rewards">VIP Rewards</Trans>,
-    icon: <StarFolder />,
-    image: "vip-rewards.webp",
-    label: <Trans id="landing.vip_rewards.label">Exclusive</Trans>,
-    colors: "bg-primary/20 text-primary",
-    link: "/rewards",
-  },
-  {
-    name: <Trans id="landing.leaderboard">Leaderboard</Trans>,
-    icon: <GiftFilled />,
-    label: <Trans id="landing.leaderboard.label">Bonus</Trans>,
-    image: "leaderboard.webp",
-    colors: "bg-light-blue/20 text-light-blue",
-    link: "/leaderboard",
-  },
-  {
-    name: <Trans id="landing.mines">Mines</Trans>,
-    icon: <Sparkle />,
-    image: "mines.webp",
-    label: <Trans id="landing.mines.label">Now live</Trans>,
-    colors: "bg-green-1/20 text-green-1",
-    link: "/mines",
-  },
-];
-
 const gameLinks = [
+  {
+    name: "Spin",
+    imagePath: "/assets/house_games/spin.webp",
+    path: "/spin",
+  },
   {
     name: "Spin",
     imagePath: "/assets/house_games/spin.webp",
@@ -116,66 +88,69 @@ interface LandingProps {
   useAlternative?: boolean;
 }
 
-const Landing = ({ useAlternative = false }: LandingProps) => {
+const LandingTheme = ({ useAlternative = false }: LandingProps) => {
   const router = useRouter();
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { isMobile } = useDeviceSize();
+  const getSortParams = (
+    sortOption: SortOption,
+  ): { sortBy: string; sortType: "asc" | "desc" } => {
+    switch (sortOption) {
+      case "LATEST":
+        return { sortBy: "createdAt", sortType: "desc" };
+      case "OLDEST":
+        return { sortBy: "createdAt", sortType: "asc" };
+      case "PRICE_DESC":
+        return { sortBy: "joinCost", sortType: "desc" };
+      case "PRICE_ASC":
+        return { sortBy: "joinCost", sortType: "asc" };
+      default:
+        return { sortBy: "createdAt", sortType: "desc" };
+    }
+  };
 
+  const sortParams = getSortParams("LATEST");
+
+  const { data } = useQuery({
+    queryKey: [
+      BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+      sortParams.sortBy,
+      sortParams.sortType,
+    ],
+    queryFn: async () => {
+      return await getActiveBattles(sortParams.sortBy, sortParams.sortType);
+    },
+  });
+
+  const { leaderboardEndDate } = useLeaderboardStore(
+    useShallow((state) => ({
+      leaderboardEndDate: state.leaderboardEndDate,
+    })),
+  );
+
+  const battles = data?.data?.slice(0, 3) || [];
   return (
     <div className="relative flex w-full flex-col gap-8">
+      <div className="flex w-full flex-col items-center justify-center gap-6 pb-4">
+        <DiamondsLogo className="size-16 md:size-20 lg:size-24" />
+        <span className="text-3xl font-bold text-light-1">
+          New Times, Different Odds
+        </span>
+        <span className="text-light-2 text-base font-semibold">
+          CSGODiamonds is back! New ownership merging nostalgia with the best
+          playing experience.
+        </span>
+      </div>
+      <WinsFeed />
       <div className="pt-4">
-        <Carousel
-          opts={{
-            align: "start",
-            containScroll: "trimSnaps",
-            skipSnaps: true,
-          }}
-          plugins={[Autoplay({ delay: 20000 })]}
-        >
-          <CarouselContent>
-            {annoucementData.map((data, index) => (
-              <CarouselItem
-                key={index}
-                className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
-                onClick={() => router.push(data.link)}
-              >
-                {settings.eventMode === "xmas" && (
-                  <>
-                    {index === 0 && (
-                      <ConfigurableSnow
-                        variant="4"
-                        size="small"
-                        className="absolute top-1 left-3 z-0 -translate-y-1/2"
-                      />
-                    )}
-                  </>
-                )}
-                <Imgproxy
-                  src={CDN_URL + data.image}
-                  alt={index.toString()}
-                  width={418}
-                  height={195}
-                  className="w-full object-contain"
-                />
-
-                <div
-                  className={cn(
-                    "flex items-center gap-2 text-base font-semibold py-2 px-4 rounded-md w-max absolute z-10 top-5 left-10",
-                    data.colors,
-                  )}
-                >
-                  {data.icon}
-                  <span>{data.label}</span>
-                </div>
-                <span className="absolute bottom-5 left-10 text-2xl font-bold">
-                  {data.name}
-                </span>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
+        <div className="flex h-[183px] w-full items-center gap-2.5">
+          <CarouselCard variant="welcome" />
+          {/* <CarouselCard variant="sportsBetting" /> */}
+          <CarouselCard
+            mode="carousel"
+            carouselContent={["welcome", "sportsBetting"]}
+          />
+        </div>
 
         <div className="mt-4 flex h-2 w-full justify-center gap-2 md:hidden">
           {Array.from({ length: 3 }).map((_, index) => (
@@ -187,23 +162,10 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
 
-      {useAlternative ? (
-        me ? (
-          <WelcomeBanner />
-        ) : (
-          <WelcomeBannerAlternative />
-        )
-      ) : (
-        <WelcomeBanner />
-      )}
-
-      <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
-          <CsgoldVector className="size-[14px]" />
-          <span className="uppercase">
-            <Trans id="landing.title.1">House Games</Trans>
-          </span>
-        </div>
+      <div className="relative flex h-max flex-col gap-4">
+        <p className="font-semibold text-light-2 text-sm">
+          <Trans id="landing.title.1.theme-c">Games</Trans>
+        </p>
         {isMobile ? (
           <Carousel
             opts={{
@@ -219,6 +181,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                     <GameCard
                       path={game.path}
                       imagePath={game.imagePath}
+                      isComingSoon={game.isComingSoon}
                     />
                   </CarouselItem>
                 ),
@@ -228,10 +191,10 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
             <CarouselNext className="right-0" />
           </Carousel>
         ) : (
-          <div className="flex flex-col gap-4 rounded md:flex-row">
+          <div className="flex flex-col gap-3 rounded md:flex-row">
             {(useAlternative ? alternativeGameLinks : gameLinks).map(
               (game, index) => (
-                <GameCard
+                <GameCardThemeC
                   key={index}
                   path={game.path}
                   imagePath={game.imagePath}
@@ -242,17 +205,36 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           </div>
         )}
       </div>
-      {/* <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
-          <span className="uppercase">
-            <Trans id="landing.live_drops.title">Live Drops</Trans>
-          </span>
+      <div className="relative flex h-max flex-col gap-4">
+        <p className="font-semibold text-light-2 text-sm">
+          <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
+        </p>
+        <div className="flex w-full flex-col gap-3">
+          {battles.map((battle, index) => (
+            <div key={`battle-${battle.id}-${index}`}>
+              <BattleTile battle={battle} isHistory={false} />
+            </div>
+          ))}
         </div>
-        <WinsFeed />
-      </div> */}
+      </div>
+      <div className="relative flex h-max flex-col gap-6">
+        <p className="font-semibold text-light-2 text-sm">
+          <Trans id="landing.title.2.theme-c">Events</Trans>
+        </p>
+        <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5">
+          <EventCard
+            cardVariant="daily"
+            leaderboardEndDate={leaderboardEndDate}
+          />
+          <EventCard
+            cardVariant="weekly"
+            leaderboardEndDate={leaderboardEndDate}
+          />
+        </div>
+      </div>
       <CreatorLeaderboard />
     </div>
   );
 };
 
-export default Landing;
+export default LandingTheme;

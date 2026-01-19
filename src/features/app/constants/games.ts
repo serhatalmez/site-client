@@ -32,7 +32,7 @@ const Games = {
     name: msg`Cases`,
     labelDefault: "Cases",
     icon: CasesIcon,
-    routes: ["/cases"],
+    routes: ["/cs2-cases"],
   },
   [GameType.MINES]: {
     name: msg`Mines`,

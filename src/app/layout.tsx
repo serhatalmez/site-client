@@ -13,7 +13,6 @@ import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
 import { AppSidebar } from "@/components/main-sidebar/main-sidebar";
 import { AppSidebarThemeB } from "@/components/main-sidebar/main-sidebar-themeb";
-import { AppSidebarThemeC } from "@/components/main-sidebar/main-sidebar-themec";
 import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { NotVerified } from "@/components/not-verified";
@@ -26,12 +25,11 @@ import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getMeServer } from "@/features/user/server-domain";
 import { generateLayoutMetadata } from "@/lib/generate-layout";
 import { getSiteConfig } from "@/lib/site-config";
-import { getSiteTheme } from "@/utils/get-theme";
 import { getServerLocale } from "@/utils/locale";
 import { i18n } from "@lingui/core";
 import { Metadata } from "next";
+import { settings } from "@/utils/settings";
 
-const currentTheme = getSiteTheme();
 const siteConfig = getSiteConfig();
 
 const bungee = Bungee({
@@ -86,13 +84,21 @@ const euclid = localFont({
 // Select primary font based on theme configuration
 // Temporarily using euclid for hype1800 until actual font files are added
 const fontMap = { euclid, hype1800: euclid, bungee };
-const primaryFont = fontMap[currentTheme.fonts.primary as keyof typeof fontMap] || euclid;
+const primaryFont =
+  fontMap[settings.theme.fonts.primary as keyof typeof fontMap] || euclid;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
   description: siteConfig.description,
-  keywords: ["cs2", "cases", "skins", siteConfig.brandName.toLowerCase(), "gaming", "csgo"],
+  keywords: [
+    "cs2",
+    "cases",
+    "skins",
+    siteConfig.brandName.toLowerCase(),
+    "gaming",
+    "csgo",
+  ],
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -128,16 +134,15 @@ export const metadata: Metadata = {
 async function AppContent({ children }: { children: React.ReactNode }) {
   const user = await getMeServer().catch(() => null);
   const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
-  const currentTheme = getSiteTheme();
+
   return (
     <>
       <UserHydrator user={user} />
       <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen">
-        {currentTheme.sidebarTheme === "themeC" && <AppSidebarThemeC />}
-        {currentTheme.sidebarTheme === "themeB" && <AppSidebarThemeB />}
-        {currentTheme.sidebarTheme === "themeA" && <AppSidebar />}
+        {settings.themeName === "silo" && <AppSidebarThemeB />}
+        {settings.themeName === "diamonds" && <AppSidebar />}
 
         <Suspense fallback={null}>
           <ModalsWrapper />

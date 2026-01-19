@@ -16,8 +16,8 @@ import { useAppStore } from "@/features/app/store";
 import {
   BattleSlots,
   BattleStates,
-  EBattleMode,
-  EBattlePlayerMode,
+  BattleMode,
+  BattlePlayerMode,
 } from "@/features/battles/constants";
 import { getBattleWithId } from "@/features/battles/domain";
 import type {
@@ -47,13 +47,15 @@ import Countdown from "./screens/countdown";
 import { GameTie } from "./screens/og-post-game";
 import PreparingState from "./screens/preparing-state";
 import Spinner from "./spinner";
+import { SpinnerOverlay } from "@/components/new-spinner/spinner-overlay";
+import GameSpinner from "@/components/new-spinner/unified-game-spinner";
 
 const DROP_COLUMNS = {
-  [EBattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-3 grid-cols-3",
-  [EBattlePlayerMode.TWO_V_TWO]: "md:grid-cols-4 grid-cols-4",
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "md:grid-cols-4 grid-cols-4",
-  [EBattlePlayerMode.THREE_V_THREE]: "grid-cols-3",
+  [BattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
+  [BattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-3 grid-cols-3",
+  [BattlePlayerMode.TWO_V_TWO]: "md:grid-cols-4 grid-cols-4",
+  [BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "md:grid-cols-4 grid-cols-4",
+  [BattlePlayerMode.THREE_V_THREE]: "grid-cols-3",
 };
 
 export default function BattleClient() {
@@ -124,7 +126,7 @@ export default function BattleClient() {
   >([]);
 
   const slots = useMemo(() => {
-    return BattleSlots[battle?.userMode || EBattlePlayerMode.ONE_V_ONE];
+    return BattleSlots[battle?.userMode || BattlePlayerMode.ONE_V_ONE];
   }, [battle?.userMode]);
 
   const totalRounds = useMemo(() => {
@@ -138,7 +140,7 @@ export default function BattleClient() {
   }, [battle?.cases]);
 
   const isTwoRows = useMemo(() => {
-    if (battle?.userMode === EBattlePlayerMode.THREE_V_THREE) {
+    if (battle?.userMode === BattlePlayerMode.THREE_V_THREE) {
       return true;
     }
 
@@ -146,13 +148,13 @@ export default function BattleClient() {
   }, [battle?.userMode]);
 
   const variant = useMemo(() => {
-    if (battle?.battleMode === EBattleMode.GROUP) {
+    if (battle?.battleMode === BattleMode.GROUP) {
       return "group";
     }
 
     if (
-      battle?.userMode === EBattlePlayerMode.TWO_V_TWO ||
-      battle?.userMode === EBattlePlayerMode.THREE_V_THREE
+      battle?.userMode === BattlePlayerMode.TWO_V_TWO ||
+      battle?.userMode === BattlePlayerMode.THREE_V_THREE
     ) {
       return "team";
     }
@@ -337,7 +339,7 @@ export default function BattleClient() {
     if (!battle) return;
     let replayIsTie = false;
 
-    if (isTie || battle.battleMode === EBattleMode.JACKPOT) {
+    if (isTie || battle.battleMode === BattleMode.JACKPOT) {
       replayIsTie = true;
       setIsTie(false);
     }
@@ -466,7 +468,7 @@ export default function BattleClient() {
     amount: number;
     type: "coins" | "percentage";
   } {
-    if (battle?.battleMode === EBattleMode.JACKPOT) {
+    if (battle?.battleMode === BattleMode.JACKPOT) {
       return {
         amount: calculateWinningPercentage(playerId),
         type: "percentage",
@@ -595,27 +597,24 @@ export default function BattleClient() {
   }
 
   return (
-    <div className="relative flex size-full flex-col items-center gap-3">
+    <div className="relative flex size-full flex-col items-center gap-2">
       {/* header */}
-      <div className="relative flex w-full flex-col items-center gap-3">
-        <div className="relative z-10 w-full md:mb-2">
-          <BattleHeader
-            battle={battle}
-            flatCases={flatCases as CaseWithSkinsInterface[]}
-            currentRound={activeRound - 1}
-            totalRounds={totalRounds || 0}
-          />
-        </div>
-      </div>
+
+      <BattleHeader
+        battle={battle}
+        flatCases={flatCases as CaseWithSkinsInterface[]}
+        currentRound={activeRound - 1}
+        totalRounds={totalRounds || 0}
+      />
 
       {/* main game */}
-      <CaseSpinner
+      <SpinnerOverlay
         variant={variant}
         twoRows={isTwoRows}
-        showSeparate={
-          (battle.state === BattleStates.PLAYING && !isTie) ||
-          battle.state === BattleStates.PREPARING
-        }
+        // showSeparate={
+        //   (battle.state === BattleStates.PLAYING && !isTie) ||
+        //   battle.state === BattleStates.PREPARING
+        // }
         isSpinning={battle.state === BattleStates.PLAYING && !isTie}
         overlay={
           <>
@@ -631,8 +630,8 @@ export default function BattleClient() {
                 const isEven = index % 2 === 0;
                 const isThird = index !== 2;
                 const isTeamMode =
-                  (isEven && battle.userMode === EBattlePlayerMode.TWO_V_TWO) ||
-                  battle.battleMode === EBattleMode.GROUP;
+                  (isEven && battle.userMode === BattlePlayerMode.TWO_V_TWO) ||
+                  battle.battleMode === BattleMode.GROUP;
 
                 let DesktopIcon = isTeamMode ? BattleDivider : Versus;
                 let MobileIcon = isTeamMode
@@ -699,7 +698,7 @@ export default function BattleClient() {
                       id: user.id,
                       chance: calculateWinningPercentage(user.id),
                     }))}
-                    isJackpot={battle.battleMode === EBattleMode.JACKPOT}
+                    isJackpot={battle.battleMode === BattleMode.JACKPOT}
                   />
                 )}
             </OverlayContainer>
@@ -707,25 +706,37 @@ export default function BattleClient() {
         }
       >
         {usersWithSlots.map((user) => (
-          <div
-            className="pointer-events-none relative z-20 flex size-full items-center justify-center"
-            key={user.id}
-          >
+          <>
             {battle.state === BattleStates.PLAYING && !isTie && (
-              <Spinner
+              // <Spinner
+              //   key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
+              //   battle={battle}
+              //   user={user}
+              //   drops={filledDrops[user.seat]}
+              //   seat={user.seat}
+              //   currentRound={activeRound - 1}
+              //   currentCase={currentCase as CaseWithSkinsInterface}
+              //   currentBattleState={battle.state}
+              //   localClientId={me?.id || ""}
+              //   isGoldenSpin={battle.isGoldenSpin}
+              //   isFastSpin={battle.isFastSpin}
+              // />
+
+              <GameSpinner
                 key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
-                battle={battle}
-                user={user}
-                drops={filledDrops[user.seat]}
+                state={{
+                  isGoldenSpin: battle.isGoldenSpin,
+                  isFastSpin: battle.isFastSpin,
+                  round: activeRound,
+                  drop: filledDrops[user.seat][activeRound - 1],
+                }}
                 seat={user.seat}
-                currentRound={activeRound - 1}
-                currentCase={currentCase as CaseWithSkinsInterface}
-                currentBattleState={battle.state}
-                localClientId={me?.id || ""}
-                isGoldenSpin={battle.isGoldenSpin}
-                isFastSpin={battle.isFastSpin}
+                crate={currentCase as CaseWithSkinsInterface}
+                orientation={"vertical"}
+                gameMode="case"
               />
             )}
+
             {battle.state === BattleStates.PREPARING && (
               <PreparingState
                 key={`preparing-state-${user.id}`}
@@ -742,12 +753,12 @@ export default function BattleClient() {
                 className="pointer-events-auto"
               />
             )}
-          </div>
+          </>
         ))}
-      </CaseSpinner>
+      </SpinnerOverlay>
 
       {/* player stats */}
-      {battle.userMode !== EBattlePlayerMode.THREE_V_THREE ? (
+      {battle.userMode !== BattlePlayerMode.THREE_V_THREE ? (
         <>
           <div
             className={cn(

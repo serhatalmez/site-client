@@ -8,7 +8,7 @@ import Cases from "@/app/battles/[id]/components/cases";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useAppStore } from "@/features/app/store";
-import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleStates, BattlePlayerMode } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   CaseWithSkinsInterface,
@@ -24,13 +24,12 @@ import BattleUsers from "./battle-users";
 
 const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
-    <div className="flex flex-col gap-1 md:items-center md:gap-2">
-      <Label className="text-sm font-medium text-light-2">
+    <div className="flex flex-col md:items-center gap-2">
+      <Label className="text-sm font-medium text-light-3">
         <Trans id="battle.component.cost">Battle Cost</Trans>
       </Label>
-      <div className="relative flex items-center gap-1.5 md:gap-2">
-        <Coin className="size-4" />
-        {/* {battle.percentPaid < 1 ? "adsf" : "qwe"} */}
+      <div className="relative flex items-center gap-1.5">
+        <Coin className="size-3.5" />
         <span
           className={cn(
             "font-bold text-white",
@@ -100,9 +99,7 @@ const WinLossIndicator = memo(({ isWinner }: { isWinner: boolean }) => (
   <div
     className={cn(
       "flex items-center justify-center rounded-lg w-full p-2 md:p-0",
-      isWinner
-        ? "bg-green-4 border border-green-3"
-        : "bg-red-4 border border-red-3",
+      isWinner ? "bg-green-4" : "bg-red-4",
     )}
   >
     <div className="flex w-8 items-center justify-center">
@@ -129,14 +126,14 @@ const BattleTile = ({
 
   const newSlots = useMemo(() => {
     switch (battle.userMode) {
-      case EBattlePlayerMode.ONE_V_ONE_V_ONE:
+      case BattlePlayerMode.ONE_V_ONE_V_ONE:
         return 3;
-      case EBattlePlayerMode.ONE_V_ONE:
+      case BattlePlayerMode.ONE_V_ONE:
         return 2;
-      case EBattlePlayerMode.TWO_V_TWO:
-      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+      case BattlePlayerMode.TWO_V_TWO:
+      case BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
         return 4;
-      case EBattlePlayerMode.THREE_V_THREE:
+      case BattlePlayerMode.THREE_V_THREE:
         return 6;
       default:
         return 2;
@@ -160,24 +157,12 @@ const BattleTile = ({
     BorderColorsForBattleMode[mode as keyof typeof BorderColorsForBattleMode] ||
     "#FFC91A";
 
-  const [gradientStart, gradientEnd] = GradientColorsForBattleMode[
-    mode as keyof typeof GradientColorsForBattleMode
-  ] || ["#2B2822", "#191B22"];
-
   const siteTheme = process.env.NEXT_PUBLIC_SITE_THEME;
 
   const tileStyle = isHistory
-    ? {
-        background: siteTheme === "siteA" ? "#191B22" : "#1B1F25B2",
-        boxShadow: "inset 0px 0px 0px 1px #202430",
-      }
+    ? {}
     : {
-        background:
-          siteTheme === "siteA"
-            ? `linear-gradient(90deg, ${gradientStart} 0%, ${gradientEnd} 19.88%)`
-            : "#1B1F25B2",
-        boxShadow: "inset 0px 0px 0px 1px #202430",
-        borderLeft: `2px solid ${borderColor}`,
+        borderLeft: `4px solid ${borderColor}`,
       };
 
   const isWinner = useMemo(() => {
@@ -196,12 +181,12 @@ const BattleTile = ({
 
         <div
           className={cn(
-            "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg",
-            "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8 md:h-32",
+            "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg bg-dark-1",
+            "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8",
           )}
           style={tileStyle}
         >
-          <div className="w-full shrink-0 md:w-80">
+          <div className="max-md:w-full shrink-0 w-52">
             <BattleUsers
               battle={battle}
               users={users}
@@ -211,8 +196,8 @@ const BattleTile = ({
           </div>
           <div
             className={cn(
-              "flex h-[96px] w-full items-start justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4",
-              siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10"
+              "flex w-full items-start justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
+              siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10",
             )}
           >
             <Cases
@@ -224,7 +209,7 @@ const BattleTile = ({
             />
           </div>
 
-          <div className="w-full shrink-0 md:w-56">
+          <div className="shrink-0">
             <BattleInfo battle={battle} />
           </div>
         </div>

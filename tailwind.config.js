@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
 // Import theme configuration
-const { getTheme } = require('./theme.config.js');
+const { getTheme } = require("./theme.config.js");
 const currentTheme = getTheme();
 
 // Map font names to CSS variables
@@ -11,7 +11,8 @@ const fontVariableMap = {
   bungee: "--font-bungee",
 };
 
-const primaryFontVar = fontVariableMap[currentTheme.fonts.primary] || "--font-euclid";
+const primaryFontVar =
+  fontVariableMap[currentTheme.fonts.primary] || "--font-euclid";
 
 module.exports = {
   darkMode: true,
@@ -35,70 +36,21 @@ module.exports = {
         purple: currentTheme.colors.purple,
         header: currentTheme.colors.header,
         chat: currentTheme.colors.chat,
+        primary: currentTheme.colors.primary,
+
         site: currentTheme.colors.site,
-        themeC: currentTheme.colors.themeC || {},
         // Theme-aware primary and accent colors
         "gold-light": currentTheme.colors.primary.light,
         "gold-light-1": currentTheme.colors.primary.hover,
         "light-blue": "#51A8FF",
         foreground: "#838593",
-        "gray-b": "#1D1E25",
-        "light-b": "#191B24",
-
-        "modal-b": "#1D202A",
-
         "success-toast": "#57f77a",
         "info-toast": "#ffc919",
         "error-toast": "#ff2d30",
-
-        transparent: "transparent",
-        background: "hsl(var(--background))",
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        primary: currentTheme.colors.primary,
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        chart: {
-          1: "hsl(var(--chart-1))",
-          2: "hsl(var(--chart-2))",
-          3: "hsl(var(--chart-3))",
-          4: "hsl(var(--chart-4))",
-          5: "hsl(var(--chart-5))",
-        },
-        sidebar: {
-          DEFAULT: "#15171E",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "#5a607135",
-          ring: "hsl(var(--sidebar-ring))",
-        },
       },
       boxShadow: {
         // Theme-aware shadows (primary button, switch, glow)
         ...currentTheme.boxShadow,
-        
         // SECONDARY BUTTON (theme-neutral)
         "buttons-secondary-default":
           "0px 1px 0px 0px rgba(39, 44, 58, 1) inset",
@@ -135,7 +87,6 @@ module.exports = {
       backgroundImage: {
         // Theme-aware backgrounds
         ...currentTheme.backgroundImage,
-        
         // Theme-neutral backgrounds
         "maintenance-artwork":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',

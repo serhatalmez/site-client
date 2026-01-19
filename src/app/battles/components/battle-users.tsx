@@ -5,6 +5,7 @@ import {
   BattleModeColors,
   BattleModeIcons,
   BattleModeTexts,
+  BattlePlayerMode,
 } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
@@ -50,20 +51,15 @@ const BattleUsers = memo(
     if (!battle) return null;
 
     return (
-      <div className="flex flex-col gap-4 md:gap-6">
-        <div className="flex items-center justify-start gap-2 md:gap-4">
-          <div className={cn("flex items-center gap-2", colorText)}>
-            <Icon className={cn("size-3.5", isHistory && "text-[#5A6071]")} />
-            <span
-              className={cn(
-                "text-sm font-semibold capitalize text-white md:text-base leading-none mb-0.5",
-                isHistory && "text-[#5A6071]",
-              )}
-            >
+      <div className="flex flex-col gap-4 items-center justify-center w-full">
+        <div className="flex items-center justify-center gap-2 md:gap-4">
+          <div className={cn("inline-flex items-center gap-1.5", colorText)}>
+            <Icon className="size-3.5" />
+            <span className="font-bold text-sm capitalize text-white">
               {i18n._(modeTextConfig.label)}
             </span>
           </div>
-
+          <div className="inline-block h-3 my-auto w-0.5 bg-light-4 shrink-0" />
           <BattleBadges
             battle={battle}
             className="flex items-center gap-1 md:gap-2"
@@ -71,7 +67,13 @@ const BattleUsers = memo(
         </div>
 
         {/* Players section */}
-        <div className="flex items-center gap-3">
+        <div
+          className={cn("flex items-center justify-center", {
+            "[&>div]:-mx-1 [&>span]:mx-3":
+              battle.userMode === BattlePlayerMode.THREE_V_THREE,
+            "gap-2": battle.userMode !== BattlePlayerMode.THREE_V_THREE,
+          })}
+        >
           {formattedUsers.map((user, index) => (
             <BattleUser
               key={`battle-${battle.id}-avatar-${index}`}

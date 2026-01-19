@@ -202,8 +202,8 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             <textarea
               placeholder={placeHolderText}
               className={cn(
-                "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-none placeholder:text-[#383C44] text-themeC-2",
-                !me && "placeholder:text-light-5 caret-light-5",
+                "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-none placeholder:text-[#383C44] text-light-2",
+                !me && "placeholder:text-light-4 caret-light-5",
               )}
               onChange={(e) => handleInputChange(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -215,7 +215,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           </div>
 
           {inputLength > 120 && (
-            <div className="absolute bottom-1 right-24 text-xs text-themeC-2">
+            <div className="absolute bottom-1 right-24 text-xs text-light-2">
               {inputLength}/160
             </div>
           )}
@@ -223,8 +223,8 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           <Popover>
             <PopoverTrigger
               className={cn(
-                "flex !h-full items-center justify-center p-2 text-themeC-2",
-                me && "hover:text-primary text-themeC-2",
+                "flex !h-full items-center justify-center p-2 text-light-2",
+                me && "hover:text-primary text-light-2",
               )}
               disabled={!me}
             >
@@ -269,7 +269,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
         <div className="flex w-full justify-between px-0.5">
           <div
             className={cn(
-              "flex cursor-not-allowed items-center gap-1 text-light-5",
+              "flex cursor-not-allowed items-center gap-1 text-light-4",
               me && "hover:text-light-2 cursor-pointer",
             )}
             onClick={handleSendTipButtonClick}
@@ -282,7 +282,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           </div>
 
           <div
-            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
+            className="flex cursor-pointer items-center gap-1 text-light-4 hover:text-light-2"
             onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
           >
             <ChatRules className="size-4" />
@@ -298,4 +298,3 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
 
 ChatInput.displayName = "ChatInput";
 export { ChatInput };
-

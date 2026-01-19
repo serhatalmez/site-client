@@ -105,18 +105,18 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   return (
     <div
       className={cn(
-        "absolute z-30 flex size-full items-center justify-center",
+        "z-30 flex size-full items-center justify-center",
         className,
       )}
     >
       <div className="relative flex size-full items-center justify-center">
         {user.username ? (
-          <div className="relative flex flex-col items-center gap-3 md:gap-6">
+          <div className="relative flex flex-col items-center gap-2 md:gap-4">
             {localClientId === user.id && isSelf && playerCount === 1 && (
               <Button
                 variant="ghost"
                 size="hug-sm"
-                className="absolute -bottom-14 !font-medium"
+                className="absolute -bottom-12 !font-medium"
                 onClick={handleCancelBattle}
               >
                 <Trans id="battles.cancel.battle">Cancel Battle</Trans>
@@ -131,32 +131,21 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               }
               loading="eager"
               alt="user avatar"
-              className="size-12 rounded-2xl border-2 border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)] md:size-[72px]"
+              className="size-12 rounded-full border-2 border-green-2 shadow-[0px_0px_48px_-8px_rgba(88,246,123,0.5)] md:size-24"
               width={72}
               height={72}
             />
 
-            <div className="text-balance text-center font-bold text-white max-md:text-xs md:text-base">
+            <div className="text-center font-medium text-white max-md:text-xs md:text-base -mt-2">
               {formatName(user.seat, user.id, user.username)}
             </div>
-
-            {(!isSelf ||
-              !(
-                localClientId === user.id &&
-                isSelf &&
-                playerCount !== slots
-              )) && (
-              <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
-                <Checkbox className="size-4" />{" "}
-                <Trans id="battles.ready">Ready</Trans>
-              </div>
-            )}
 
             {localClientId === user.id && isSelf && playerCount !== slots && (
               <Button
                 loading={loading}
                 onClick={handleFillBots}
                 mobileSize={"sm"}
+                variant={"green"}
                 className="max-md:!text-xs"
                 size="hug-sm"
               >

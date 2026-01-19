@@ -23,40 +23,38 @@ const MotionImage = motion(Image);
 // Animation variants for item image
 const IMAGE_VARIANTS: Variants = {
   inactive: {
-    scale: 0.95,
-    opacity: 0.7,
+    scale: 1.05,
+    opacity: 0.6,
     y: 0,
-    filter: "brightness(0.85)",
+    filter: "brightness(0.5)",
     transition: {
-      duration: 0.1,
+      duration: 0.2,
     },
   },
   active: {
-    scale: 1.05,
+    scale: 1.2,
     opacity: 1,
     y: 0,
     filter: "brightness(1)",
     transition: {
-      duration: 0.1,
+      duration: 0.2,
     },
   },
   winning: {
-    scale: 1.1,
+    scale: 1.2,
     opacity: 1,
-    y: [0, -8, 0],
-    filter: ["brightness(1)", "brightness(1.5)", "brightness(1)"],
+    filter: ["brightness(1)", "brightness(1.1)", "brightness(1)"],
     transition: {
       duration: 0.25,
-      ease: "easeInOut",
+      ease: "easeOut",
       y: {
-        duration: 2.5,
+        duration: 2,
         repeat: Infinity,
-        ease: "easeInOut",
+        ease: "easeOut",
       },
       filter: {
-        duration: 2.5,
+        duration: 2,
         repeat: Infinity,
-        ease: "easeInOut",
       },
     },
   },
@@ -81,7 +79,6 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
 
     const divRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement | null>(null);
-
     const colorSet = item
       ? GRADE_TO_COLORS[
           (item.color as keyof typeof GRADE_TO_COLORS) || "unknown"
@@ -137,26 +134,30 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
 
     return (
       <div
-        className={cn(className, "spin-item relative")}
+        className={cn(
+          className,
+          active && "opacity-100",
+          "spin-item relative before:content-[''] before:block before:pb-[75%]",
+        )}
         ref={divRef}
         style={
           !isGoldItem
             ? isWinning
               ? ({
                   "--item-color": colorSet.main,
-                  "--gradient-size": "40%",
-                  "--gradient-opacity": "0.6",
+                  "--gradient-size": "45%",
+                  "--gradient-opacity": "0.75",
                 } as React.CSSProperties)
               : active
                 ? ({
                     "--item-color": colorSet.main,
-                    "--gradient-size": "40%",
-                    "--gradient-opacity": "0.6",
+                    "--gradient-size": "45%",
+                    "--gradient-opacity": "0.5",
                   } as React.CSSProperties)
                 : ({
                     "--item-color": colorSet.main,
                     "--gradient-size": "40%",
-                    "--gradient-opacity": "0.1",
+                    "--gradient-opacity": "0.05",
                   } as React.CSSProperties)
             : undefined
         }
@@ -190,7 +191,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
                 src={item.imageUrl}
                 alt={`${item.name} skin`}
                 fill
-                className="absolute object-contain drop-shadow-lg"
+                className="absolute object-contain drop-shadow-lg aspect-square"
                 draggable={false}
                 variants={IMAGE_VARIANTS}
                 animate={currentVariant}

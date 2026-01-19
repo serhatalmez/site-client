@@ -11,7 +11,7 @@ import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
-import { getSiteTheme } from "@/utils/get-theme";
+import { settings } from "@/utils/settings";
 
 interface SidebarMenuSectionThemeBProps {
   title?: MessageDescriptor | React.ReactNode;
@@ -30,7 +30,7 @@ export function SidebarMenuSectionThemeB({
 }: SidebarMenuSectionThemeBProps) {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const pathname = usePathname();
-  const currentTheme = getSiteTheme();
+  const currentTheme = settings.themeName;
   const { openModal } = useModal(EModalType.SSO_MODAL);
 
   const { isDesktop } = useDeviceSize();
@@ -69,11 +69,19 @@ export function SidebarMenuSectionThemeB({
                     "group/section flex items-center gap-3 border-l border-transparent rounded-r-lg p-4 transition-all duration-200",
                     "hover:bg-dark-2 hover:shadow-lg hover:border-primary",
                     "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:p-3",
-                    (pathname === "/" ? item.href === `/${currentTheme.homeRoute}` : pathname.startsWith(item.href)) &&
+                    (pathname === "/"
+                      ? item.href === `/${currentTheme.homeRoute}`
+                      : pathname.startsWith(item.href)) &&
                       "shadow-md border border-light-5",
                   )}
                   aria-current={
-                    (pathname === "/" ? item.href === `/${currentTheme.homeRoute}` : pathname.startsWith(item.href)) ? "true" : "false"
+                    (
+                      pathname === "/"
+                        ? item.href === `/${currentTheme.homeRoute}`
+                        : pathname.startsWith(item.href)
+                    )
+                      ? "true"
+                      : "false"
                   }
                   onClick={(e) => {
                     if (needsAuth && !me) {

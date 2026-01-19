@@ -5,7 +5,7 @@ import { ItemName } from "@/app/battles/components/item-name";
 import { Imgproxy } from "@/components/imgproxy";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
-import DiceNoBorder from "@/icons/dice_no_border.svg";
+import Logo from "@/icons/logo.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatOdds } from "@/utils/format-odds";
@@ -98,15 +98,11 @@ const ItemCard = React.memo<ItemCardProps>(
       return (
         <div
           className={cn(
-            "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
+            "group relative z-10 bg-dark-2 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
             className,
           )}
-          style={{
-            background: GRADE_TO_COLORS.unknown.background,
-            border: `1px solid ${GRADE_TO_COLORS.unknown.stroke}`,
-          }}
         >
-          <DiceNoBorder className="size-11 text-dark-2 md:size-20" />
+          <Logo className="size-11 text-dark-1 md:size-20" />
         </div>
       );
     }
@@ -114,7 +110,7 @@ const ItemCard = React.memo<ItemCardProps>(
     return (
       <div
         className={cn(
-          "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-themeC-4 py-3 transition-all hover:brightness-110 border-b-2 border-[var(--main-color)]",
+          "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-2 py-3 transition-all hover:brightness-110 border-b border-[var(--main-color)]",
           className,
         )}
         style={customStyles}

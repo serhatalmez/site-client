@@ -37,10 +37,10 @@ const containerVariants = {
 };
 
 const tabListVariants = {
-  horizontal: "flex-wrap md:flex-nowrap gap-2 w-full",
+  horizontal: "flex-wrap md:flex-nowrap gap-1 w-full",
   vertical:
-    "flex-wrap gap-2 w-full pb-1.5 md:flex-col md:min-w-[185px] md:w-auto",
-  "forced-vertical": "flex-col gap-2 min-w-[160px] w-auto",
+    "flex-wrap gap-1 w-full pb-1.5 md:flex-col md:min-w-[185px] md:w-auto",
+  "forced-vertical": "flex-col gap-1 min-w-[160px] w-auto",
 };
 
 const tabButtonVariants = {
@@ -89,7 +89,7 @@ const Tabs = ({
     <div className={cn(containerVariants[mode], containerClassName)}>
       <div
         className={cn(
-          "relative flex overflow-hidden rounded-[10px] gap-1.5 bg-themeC-3 p-0.5",
+          "relative flex overflow-hidden rounded-[10px] gap-1 bg-dark-1 p-1",
           tabListVariants[mode],
           tabsClassName,
         )}
@@ -109,8 +109,11 @@ const Tabs = ({
                 buttonClassName,
                 disabled && "opacity-50 pointer-events-none",
                 isSelected &&
-                  cn("bg-light-1 text-black hover:bg-primary-hover", animatedBackgroundClassName),
-                !isSelected && "hover:bg-[#30393D] text-themeC-2",
+                  cn(
+                    "bg-light-1 text-black hover:bg-primary-hover",
+                    animatedBackgroundClassName,
+                  ),
+                !isSelected && "hover:bg-[#30393D] text-light-2",
               )}
               tabIndex={disabled ? -1 : 0}
               role="tab"
@@ -129,12 +132,7 @@ const Tabs = ({
               type="button"
             >
               {tab.icon && (
-                <tab.icon
-                  className={cn(
-                    "!size-4",
-                    tabNameClassName,
-                  )}
-                />
+                <tab.icon className={cn("!size-4", tabNameClassName)} />
               )}
               <span
                 className={cn(
@@ -180,4 +178,3 @@ const Tabs = ({
 };
 
 export { Tabs };
-

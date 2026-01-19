@@ -10,25 +10,25 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { BattleGamemodeForm } from "@/features/battles/constants";
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleMode, BattlePlayerMode } from "@/features/battles/constants";
 import InfoFilled from "@/icons/info_filled.svg";
 
 interface CreateBattleGamemodeItemProps {
   itemType: BattleGamemodeForm;
   itemTitleId: string;
   itemTitleDefault: string;
-  itemGamemode: EBattleMode | string;
+  itemGamemode: BattleMode | string;
   itemDescriptionId: string;
   itemDescriptionDefault: string;
   itemIcon: React.FC<React.SVGProps<SVGSVGElement>>;
-  selectedMode: EBattleMode;
-  selectedVersus: EBattlePlayerMode;
+  selectedMode: BattleMode;
+  selectedVersus: BattlePlayerMode;
   isCrazy?: boolean;
   data: {
     label: string;
     value: string;
   }[];
-  onSelect: (value: string, playerMode: EBattlePlayerMode) => void;
+  onSelect: (value: string, playerMode: BattlePlayerMode) => void;
 }
 
 const BorderColorsForTitleType = {
@@ -65,28 +65,27 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
 }) => {
   const isSelectable = useMemo(() => {
     if (
-      itemGamemode === EBattleMode.TERMINAL &&
-      selectedMode === EBattleMode.GROUP
+      itemGamemode === BattleMode.TERMINAL &&
+      selectedMode === BattleMode.GROUP
     ) {
       return false;
     }
 
-    if (isCrazy && itemGamemode === EBattleMode.GROUP) {
+    if (isCrazy && itemGamemode === BattleMode.GROUP) {
       return false;
     }
 
     if (
-      itemGamemode === EBattleMode.GROUP &&
-      selectedMode === EBattleMode.TERMINAL
+      itemGamemode === BattleMode.GROUP &&
+      selectedMode === BattleMode.TERMINAL
     ) {
       return false;
     }
 
     if (
-      (itemGamemode === EBattleMode.JACKPOT &&
-        selectedMode === EBattleMode.GROUP) ||
-      (itemGamemode === EBattleMode.GROUP &&
-        selectedMode === EBattleMode.JACKPOT)
+      (itemGamemode === BattleMode.JACKPOT &&
+        selectedMode === BattleMode.GROUP) ||
+      (itemGamemode === BattleMode.GROUP && selectedMode === BattleMode.JACKPOT)
     ) {
       return false;
     }
@@ -97,8 +96,8 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   const hasSelectedVersus = data.some((item) => item.value === selectedVersus);
 
   const isSpecialMode =
-    selectedMode === EBattleMode.TERMINAL ||
-    selectedMode === EBattleMode.JACKPOT ||
+    selectedMode === BattleMode.TERMINAL ||
+    selectedMode === BattleMode.JACKPOT ||
     isCrazy;
 
   const shouldHighlight =
@@ -108,7 +107,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   const isValidPlayerMode = (playerMode: string) => {
     if (
       itemTitleDefault === "Group" &&
-      playerMode === EBattlePlayerMode.TWO_V_TWO
+      playerMode === BattlePlayerMode.TWO_V_TWO
     ) {
       return false;
     }
@@ -151,7 +150,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <InfoFilled className="size-5 text-light-5" />
+              <InfoFilled className="size-5 text-light-4" />
             </TooltipTrigger>
             <TooltipContent>
               <Trans id={itemDescriptionId} message={itemDescriptionDefault} />
@@ -182,7 +181,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
               }
               onClick={() => {
                 if (isSelectable && isValid) {
-                  onSelect(itemGamemode, item.value as EBattlePlayerMode);
+                  onSelect(itemGamemode, item.value as BattlePlayerMode);
                 }
               }}
               className={twMerge(

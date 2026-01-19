@@ -18,7 +18,7 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
 
-import { getSiteTheme } from "@/utils/get-theme";
+import { settings } from "@/utils/settings";
 import { Sheet, SheetContent } from "./sheet";
 
 const SIDEBAR_WIDTH_MOBILE = "16rem";
@@ -47,7 +47,6 @@ const Sidebar = React.forwardRef<
     ref,
   ) => {
     const { isDesktop } = useDeviceSize();
-    const currentTheme = getSiteTheme();
     const [state, setState] = React.useState<"expanded" | "collapsed">(
       "expanded",
     );
@@ -75,7 +74,7 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="z-[200] mt-[60px] max-h-[calc(100vh-60px)] max-w-[--sidebar-width] bg-dark-5 p-0 text-sidebar-foreground max-lg:mt-[61px] max-lg:max-h-[calc(100vh-124px)]"
+            className="z-[200] mt-[60px] max-h-[calc(100vh-60px)] max-w-[--sidebar-width] bg-dark-4 p-0 text-sidebar-foreground max-lg:mt-[61px] max-lg:max-h-[calc(100vh-124px)]"
             style={
               {
                 "--sidebar-width": "100%",
@@ -116,9 +115,8 @@ const Sidebar = React.forwardRef<
             side === "left"
               ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
               : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
-            "group-data-[collapsible=icon]:w-[--sidebar-width-icon] border-dark-1  group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            "group-data-[collapsible=icon]:w-[--sidebar-width-icon] border-dark-1 group-data-[side=left]:border-r group-data-[side=right]:border-l",
             className,
-            currentTheme.sidebarTheme === "themeC" && "border-header-border",
           )}
           {...props}
         >
@@ -348,6 +346,5 @@ export {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator
+  SidebarSeparator,
 };
-

@@ -51,7 +51,7 @@ const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
         >
           <div
             className={cn(
-              "flex gap-3 h-[70px] max-w-[157px] min-w-[157px] items-center bg-themeC-3 rounded-lg p-3 duration-300 ease-in-out animate-slide-in-bottom",
+              "flex gap-3 h-[70px] max-w-[157px] min-w-[157px] items-center bg-dark-1 rounded-lg p-3 duration-300 ease-in-out animate-slide-in-bottom",
               item.kind === "SKINS" &&
                 SkinColorToClass[item.items[0].colorKey || "GRAY"].background,
             )}

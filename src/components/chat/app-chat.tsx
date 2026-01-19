@@ -24,14 +24,14 @@ import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
 
 import Chat from "@/icons/chat.svg";
-import { getSiteTheme } from "@/utils/get-theme";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
 import { RainPopupSecondary } from "./app-rain-secondary";
-import { RainPopupThemeC } from "./app-rain-themeC";
 import { ChatInput } from "./chat-input";
+import { settings } from "@/utils/settings";
+
 export function AppChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [messages, setMessages] = useState<IChatMessage[]>([]);
@@ -142,7 +142,7 @@ export function AppChat() {
     }
   };
 
-  const currentTheme = getSiteTheme();
+  const currentTheme = settings.themeName;
 
   return (
     <div
@@ -173,7 +173,7 @@ export function AppChat() {
       >
         <div
           className={
-            "relative z-20 h-20 max-h-20 flex border-b border-header-border flex-col items-center justify-between px-4"
+            "relative z-20 h-20 max-h-20 flex border-b border-dark-1 flex-col items-center justify-between px-4"
           }
         >
           <div className="flex items-center w-full justify-between h-20 px-1">
@@ -190,9 +190,8 @@ export function AppChat() {
           </div>
           <div className="relative flex w-full items-center justify-between text-sm">
             <ChatOverlay />
-            {currentTheme.sidebarTheme === "themeA" && <RainPopup />}
-            {currentTheme.sidebarTheme === "themeB" && <RainPopupSecondary />}
-            {currentTheme.sidebarTheme === "themeC" && <RainPopupThemeC />}
+            {currentTheme === "diamonds" && <RainPopup />}
+            {currentTheme === "silo" && <RainPopupSecondary />}
           </div>
         </div>
         <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden px-4 pb-4">
