@@ -121,8 +121,11 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
               : "linear-gradient(to right, #15181F, transparent 10%, transparent 90%, #15181F)",
           }}
         /> */}
-        <div className={cn(contentClasses, "z-40")}>{children}</div>
-        <div className={cn("absolute inset-0 z-30")}>{overlay}</div>
+        <div className={cn(contentClasses, "z-40")}>
+          {children}
+
+          <div className={cn("absolute inset-0")}>{overlay}</div>
+        </div>
       </div>
     );
   },

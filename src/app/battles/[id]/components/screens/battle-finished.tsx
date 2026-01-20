@@ -9,9 +9,8 @@ import { BattleStates } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseBattleInterface } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
-import Cases from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
-import Refresh from "@/icons/refresh.svg";
+import View from "@/icons/eye.svg";
 
 import Winners from "./winners";
 
@@ -68,10 +67,10 @@ function BattleFinished({
   return (
     <div
       ref={containerRef}
-      className={`absolute z-20 flex size-full  flex-col items-center justify-center gap-4 overflow-hidden`}
+      className={`absolute z-20 flex size-full bg-[#162722] flex-col items-center justify-center gap-4 overflow-hidden animate-in`}
     >
-      <div className="flex animate-fade-in-up flex-col items-center gap-4 opacity-0">
-        <div className="text-xs font-semibold text-primary">
+      <div className="flex animate-fade-in-up flex-col items-center gap-5 opacity-0">
+        <div className="text-xs font-semibold text-light-3">
           <Trans id="battle.finished.winners">WINNERS</Trans>
         </div>
 
@@ -80,32 +79,46 @@ function BattleFinished({
         )}
       </div>
 
-      <div className="flex animate-fade-in-up items-center gap-2  opacity-0 delay-150">
-        <Coin className="z-[999] size-12" />
+      <div className="flex items-center gap-2 mb-0.5">
+        <Coin className="z-[999] size-8" />
         <AnimatedNumber
           animate
-          className="text-5xl font-bold leading-none text-green-1"
+          className="text-4xl font-bold leading-none text-green-1"
           value={amountWonPerUser * amountOfUsers}
           duration={2000}
         />
       </div>
-      <Button
-        size="hug-sm"
-        onClick={createSameBattle}
-        className="animate-fade-in-up opacity-0 delay-300"
-      >
-        <Cases />
-        <Trans id="battle.finished.recreate">Recreate Battle</Trans>
+      <Button onClick={createSameBattle} variant="green">
+        <Trans id="battle.finished.recreate">Recreate Battle for</Trans>
+
+        <span className="inline-flex items-center gap-1">
+          <Coin className="size-4" />
+          <AnimatedNumber
+            animate
+            className="font-bold text-sm"
+            value={battle.joinCost}
+            duration={1000}
+          />
+        </span>
       </Button>
       <Button
-        size="hug-sm"
         onClick={handleReplayBattle}
+        variant="link"
         className="animate-fade-in-up opacity-0 delay-300"
       >
-        <Refresh />
+        <View className="size-4" />
         <Trans id="battle.finished.replay">Replay</Trans>
       </Button>
-      <div className="absolute -z-10 size-[160px] animate-fade-in rounded-full bg-green-1/60 blur-[80px]" />
+      <div
+        className={
+          "size-[36rem] bg-radient-circle-c to-transparent absolute rounded-full from-green-1/60 -top-[26rem]"
+        }
+        style={{
+          WebkitMask:
+            "radial-gradient(circle at 50% 50%, black -25%, transparent 60%)",
+          mask: "radial-gradient(circle at 50% 50%, black -25%, transparent 60%)",
+        }}
+      />
     </div>
   );
 }

@@ -22,12 +22,11 @@ import { useLeaderboardStore } from "@/features/leaderboard/store";
 import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
 
-import GameCard from "./gamecard";
-import GameCardThemeC from "./gamecard";
-import { CreatorLeaderboard } from "./landing-leaderboard";
-import WinsFeed from "./wins-feed";
 import CarouselCard from "./carousal-card";
 import EventCard from "./event-card";
+import { default as GameCard, default as GameCardThemeC } from "./gamecard";
+import { CreatorLeaderboard } from "./landing-leaderboard";
+import WinsFeed from "./wins-feed";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -136,7 +135,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         <span className="text-3xl font-bold text-light-1">
           New Times, Different Odds
         </span>
-        <span className="text-light-2 text-base font-semibold">
+        <span className="text-light-3 text-base font-semibold">
           CSGODiamonds is back! New ownership merging nostalgia with the best
           playing experience.
         </span>
@@ -163,7 +162,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       </div>
 
       <div className="relative flex h-max flex-col gap-4">
-        <p className="font-semibold text-light-2 text-sm">
+        <p className="font-semibold text-light-3 text-sm">
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
         {isMobile ? (
@@ -206,7 +205,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         )}
       </div>
       <div className="relative flex h-max flex-col gap-4">
-        <p className="font-semibold text-light-2 text-sm">
+        <p className="font-semibold text-light-3 text-sm">
           <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
         </p>
         <div className="flex w-full flex-col gap-3">
@@ -218,7 +217,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
       <div className="relative flex h-max flex-col gap-6">
-        <p className="font-semibold text-light-2 text-sm">
+        <p className="font-semibold text-light-3 text-sm">
           <Trans id="landing.title.2.theme-c">Events</Trans>
         </p>
         <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5">

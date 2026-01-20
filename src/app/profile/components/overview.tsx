@@ -28,11 +28,11 @@ const Overview = () => {
   return (
     <>
       {me && (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-8">
           <OverviewProfile me={me} />
           <OverviewStatistics />
-          <OverviewConnectAccounts me={me} />
           <OverviewSettings me={me} />
+          <OverviewConnectAccounts me={me} />
         </div>
       )}
     </>

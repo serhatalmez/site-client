@@ -114,7 +114,7 @@ const DiceGame = ({
       {/* Main Dice Game Area */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center">
         <div className="w-full">
-          <div className="bg-themeC-4 border border-[#262A2F] relative h-16 rounded-3xl px-4">
+          <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl px-4">
             <div className="flex h-full items-center justify-center">
               <div
                 className={cn(
@@ -184,7 +184,7 @@ const DiceGame = ({
               <Dice className="size-6 rotate-45 text-[#929EB7]" />
             </div>
 
-            <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-xs font-medium text-themeC-2">
+            <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-xs font-medium text-light-3">
               <div
                 className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
                 onClick={() => handlePercentageChange(1)}
@@ -228,7 +228,7 @@ const DiceGame = ({
       <div className="relative z-10 flex w-full items-end justify-between gap-2.5">
         <div className="flex flex-col gap-3 w-full">
           <div className="text-xs text-light-3 font-semibold">Multiplier</div>
-          <div className="flex items-center gap-1 p-2 rounded-lg bg-themeC-3 hover:bg-themeC-6">
+          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6">
             <Input
               type="number"
               step="0.01"
@@ -259,7 +259,7 @@ const DiceGame = ({
         <div className="flex flex-col gap-3 w-full select-none">
           <div className="text-xs text-light-3 font-semibold">Roll</div>
           <div
-            className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-themeC-3 hover:bg-themeC-6"
+            className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6"
             onClick={() => {
               const newRoll = roll === ("over" as RollType) ? "under" : "over";
               setRoll(newRoll as RollType);
@@ -283,7 +283,7 @@ const DiceGame = ({
         </div>
         <div className="flex flex-col gap-3 w-full">
           <div className="text-xs text-light-3 font-semibold">Win Chance</div>
-          <div className="flex items-center gap-1 p-2 rounded-lg bg-themeC-3 hover:bg-themeC-6">
+          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6">
             <Input
               type="number"
               step="0.01"

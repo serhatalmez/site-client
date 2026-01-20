@@ -1,8 +1,8 @@
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
-import * as React from "react";
 import Link from "next/link";
+import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -19,20 +19,20 @@ const buttonVariants = cva(
         green:
           "bg-green-5 text-black hover:bg-[#26FF80] active:translate-y-0.5",
         red: "bg-red-2 text-light-1 hover:bg-red-1 active:translate-y-0.5",
-        secondary: "bg-dark-1 text-light-2 hover:bg-light-5",
+        secondary: "bg-dark-1 text-light-3 hover:bg-light-5",
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
         ghost: "text-light-3 bg-transparent hover:bg-light-5",
-        ghostLight: "bg-transparent text-light-2 hover:bg-light-4",
+        ghostLight: "bg-transparent text-light-3 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-primary hover:text-yellow-1",
         dark: "bg-dark-2 text-light-4 hover:bg-dark-1",
         grayNew: "bg-[#242b32] text-[#929EB7] hover:bg-[#2c333b]",
         darkNew: "bg-[#11141A] text-light-3 hover:bg-dark-1",
-        secondaryNew: "text-light-2 bg-dark-2 hover:bg-dark-1",
+        secondaryNew: "text-light-3 bg-dark-2 hover:bg-dark-1",
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
-        link: "text-light-2 !size-auto bg-transparent !p-0 underline-offset-4 hover:text-light-1",
-        gray: "bg-transparent text-light-4 hover:bg-light-4 hover:text-light-2 data-[active=true]:bg-light-4 data-[active=true]:text-light-2",
+        link: "text-light-3 !size-auto bg-transparent !p-0 underline-offset-4 hover:text-light-1",
+        gray: "bg-transparent text-light-4 hover:bg-light-4 hover:text-light-3 data-[active=true]:bg-light-4 data-[active=true]:text-light-3",
       },
       size: {
         default: "h-10 px-4 py-2.5",
@@ -132,3 +132,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export { Button, buttonVariants };
+

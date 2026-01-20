@@ -78,7 +78,7 @@ const Bets: React.FC = () => {
   const columns: ColumnDef<IGameTransaction>[] = [
     {
       cell: ({ row }) => (
-        <span className="flex w-full justify-start text-sm font-semibold text-light-2">
+        <span className="flex w-full justify-start text-sm text-light-3">
           {row.original.gameId}
         </span>
       ),
@@ -87,10 +87,10 @@ const Bets: React.FC = () => {
     {
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <span className="size-3 text-light-2">
+          <span className="size-3 text-light-3">
             {getGameIcon(row.original.gameType as GameType)}
           </span>
-          <span className="text-sm font-semibold text-light-2">
+          <span className="text-sm text-light-3">
             {stringCleaner(row.original.gameType)}
           </span>
         </div>
@@ -103,7 +103,7 @@ const Bets: React.FC = () => {
           <span>
             <Coin />
           </span>
-          <span className="text-sm font-bold text-light-1">
+          <span className="text-sm text-light-3">
             {commafy(row.original.betAmount)}
           </span>
         </div>
@@ -116,7 +116,7 @@ const Bets: React.FC = () => {
       cell: ({ row }) => (
         <span
           className={cn(
-            "text-light-2 text-sm font-semibold",
+            "text-light-4 text-sm",
             row.original.profit > 0
               ? STATUS_COLORS.COMPLETED
               : STATUS_COLORS.FAILED,
@@ -139,9 +139,9 @@ const Bets: React.FC = () => {
           </span>
           <span
             className={cn(
-              "text-sm font-bold",
+              "text-sm",
               row.original.profit <= 0
-                ? "text-light-1"
+                ? "text-light-4"
                 : STATUS_COLORS.COMPLETED,
             )}
           >
@@ -155,7 +155,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <span className="text-sm font-semibold text-light-2">
+        <span className="text-sm text-light-3">
           {formatTransactionTime(row.original.createdAt)}
         </span>
       ),
@@ -172,7 +172,7 @@ const Bets: React.FC = () => {
             onClick={() => handleClickCase(row.original.caseOpened!)}
             size={"xs-icon"}
             variant={"ghost"}
-            className="text-sm font-semibold text-light-2"
+            className="text-sm text-light-3"
           >
             <Cases /> Case
           </Button>
@@ -192,7 +192,7 @@ const Bets: React.FC = () => {
 
         return (
           <div className="w-28">
-            <span className="truncate pr-2 text-sm font-semibold text-light-2">
+            <span className="truncate pr-2 text-sm text-light-3">
               {row.original.result.name}
             </span>
           </div>
@@ -221,13 +221,10 @@ const Bets: React.FC = () => {
   ];
 
   return (
-    <div className="size-full gap-6 rounded-lg bg-dark-1 p-4 pb-6">
-      <Tabs
-        tabsClassName="w-full bg-dark-2 p-1 gap-1"
-        buttonClassName="gap-2"
-        tabs={playsTabs}
-      />
-      <div className="size-full">
+    <div className="size-full">
+      <Tabs variant="dark" buttonClassName="gap-2" tabs={playsTabs} />
+
+      <div className="size-full px-4">
         <DataTable
           data={data?.data?.transactions || []}
           columns={columns}

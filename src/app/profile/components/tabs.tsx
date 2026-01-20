@@ -42,17 +42,20 @@ const ProfileTabs = () => {
   }, [tabParam]);
 
   const renderTabContent = (index: number) => {
-    return <div className="mt-4 w-full">{tabContents[index]}</div>;
+    return <div className="w-full">{tabContents[index]}</div>;
   };
 
   return (
     <Tabs
       tabs={tabs}
       showContent={false}
+      mode="vertical"
       tabsClassName="w-full"
       buttonClassName="text-sm"
+      containerClassName="gap-6"
       defaultIndex={defaultIndex}
       renderContent={renderTabContent}
+      variant="dark"
     />
   );
 };

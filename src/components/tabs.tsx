@@ -45,12 +45,14 @@ const tabListVariants = {
 
 const tabVariants = {
   default: {
-    tabList: "bg-themeC-3 text-black",
-    selectedTabButton: "text-black ",
+    tabList: "bg-dark-1 text-black",
+    tabButton: "hover:bg-[#30393D] hover:text-[#A4B1CE] text-light-2",
+    selectedTabButton: "bg-light-1 text-black",
   },
   dark: {
-    tabList: "bg-themeC-3",
-    tabButton: "text-white",
+    tabList: "bg-dark-2",
+    tabButton: "hover:bg-[#30393D] hover:text-[#A4B1CE] text-light-4",
+    selectedTabButton: "bg-dark-1 text-light-2 ",
   },
 };
 
@@ -100,10 +102,10 @@ const Tabs = ({
     <div className={cn(containerVariants[mode], containerClassName)}>
       <div
         className={cn(
-          "relative flex overflow-hidden rounded-[10px] gap-1 bg-dark-1 p-1",
+          "relative flex overflow-hidden rounded-[10px] gap-1 p-1",
           tabListVariants[mode],
           tabsClassName,
-          tabVariants[variant],
+          tabVariants[variant].tabList,
         )}
       >
         {tabs.map((tab, index) => {
@@ -120,9 +122,8 @@ const Tabs = ({
                 tabButtonVariants[mode],
                 buttonClassName,
                 disabled && "opacity-50 pointer-events-none",
-                isSelected &&
-                  cn("bg-light-1 text-black hover:bg-primary-hover"),
-                !isSelected && "hover:bg-[#30393D] text-light-2",
+                isSelected && tabVariants[variant].selectedTabButton,
+                !isSelected && tabVariants[variant].tabButton,
               )}
               tabIndex={disabled ? -1 : 0}
               role="tab"
@@ -187,3 +188,4 @@ const Tabs = ({
 };
 
 export { Tabs };
+

@@ -135,7 +135,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         <span className="text-3xl font-bold text-light-1">
           New Times, Different Odds
         </span>
-        <span className="text-themeC-2 text-base font-semibold">
+        <span className="text-light-3 text-base font-semibold">
           CSGODiamonds is back! New ownership merging nostalgia with the best
           playing experience.
         </span>
@@ -153,7 +153,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
       </div>
 
       <div className="relative flex h-max flex-col gap-4">
-        <p className="font-semibold text-light-2 text-sm">
+        <p className="font-semibold text-light-3 text-sm">
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
 
@@ -170,7 +170,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
       <div className="relative flex h-max flex-col gap-4">
-        <p className="font-semibold text-light-2 text-sm">
+        <p className="font-semibold text-light-3 text-sm">
           <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
         </p>
         <div className="flex w-full flex-col gap-3">
@@ -182,7 +182,7 @@ const LandingThemeC = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
       <div className="relative flex h-max flex-col gap-6">
-        <p className="font-semibold text-light-2 text-sm">
+        <p className="font-semibold text-light-3 text-sm">
           <Trans id="landing.title.2.theme-c">Events</Trans>
         </p>
         <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5 max-md:grid-cols-1 max-md:h-max">

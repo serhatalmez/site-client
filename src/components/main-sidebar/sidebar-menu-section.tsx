@@ -55,7 +55,7 @@ export function SidebarMenuSection({
         />
       )}
       <div
-        className="flex cursor-pointer items-center justify-between p-4 text-light-3 transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
+        className="flex cursor-pointer items-center justify-between p-4 text-light-4 transition-all ease-in-out hover:text-light-3 group-data-[collapsible=icon]:justify-center"
         onClick={() => {
           if (needsAuth && !me) {
             openModal();
@@ -74,7 +74,7 @@ export function SidebarMenuSection({
         {(!needsAuth || me) && (
           <ChevronDown
             className={cn(
-              "size-4 min-w-max transition-all text-light-3 duration-200 ease-in-out",
+              "size-4 min-w-max transition-all text-light-4 duration-200 ease-in-out",
               {
                 "rotate-180": open,
                 "group-data-[collapsible=icon]:hidden":
@@ -99,7 +99,7 @@ export function SidebarMenuSection({
                 >
                   <Link
                     href={item.href}
-                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-2 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
+                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-3 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
                     aria-current={
                       pathname.startsWith(item.href) ? "true" : "false"
                     }

@@ -126,7 +126,7 @@ const Verification: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-6 rounded-lg bg-dark-2 p-6">
+    <div className="flex flex-col gap-6">
       <div className="flex w-full items-center justify-between">
         <span className="text-sm font-semibold text-light-3">
           <Trans id="profile.verification">Verification</Trans>
@@ -164,7 +164,7 @@ const Verification: React.FC = () => {
         {benefits.map((item, index) => (
           <div
             key={index}
-            className="flex size-full items-center gap-6 rounded-xl border-2 border-dashed border-dark-1 bg-dark-3 p-6"
+            className="flex w-full items-center gap-6 rounded-xl border-2 border-dashed border-dark-1 bg-dark-3 p-6"
           >
             <span className="size-8">{item.icon}</span>
             <div className="flex flex-col gap-2">

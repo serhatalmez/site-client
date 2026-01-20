@@ -120,21 +120,20 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   };
 
   return (
-    <div className="flex size-full flex-col gap-8 rounded-lg bg-dark-2 p-6 pb-12">
-      <span className="text-sm font-semibold text-light-3">
+    <div className="flex size-full flex-col gap-4">
+      <span className="text-xs font-semibold text-light-4">
         <Trans id="account.settings">Account Settings</Trans>
       </span>
-      <div className="flex w-full flex-col gap-8">
+      <div className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <User className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">
+            <span className="text-sm font-semibold text-light-3">
               <Trans id="username">Username</Trans>
             </span>
             <TooltipProvider delayDuration={0}>
               <Tooltip>
                 <TooltipTrigger>
-                  <InfoFilled className="size-5 text-light-4" />
+                  <InfoFilled className="size-3 text-light-4" />
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>
@@ -173,7 +172,8 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
               </span> */}
               <div className="flex items-center gap-2.5">
                 <Input
-                  className="h-12 w-full font-semibold text-light-3 placeholder:text-light-4"
+                  variant={"secondary"}
+                  className="h-12 w-full font-semibold"
                   onChange={(e) => setUsernameToSet(e.target.value)}
                   value={usernameToSet}
                   placeholder={i18n._(
@@ -189,9 +189,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                   }
                 />
                 <Button
-                  variant="green"
+                  variant="white"
                   size="sm"
-                  className="h-full px-6 py-3 max-md:w-full"
+                  className="h-full px-6 py-3 font-semibold max-md:w-full"
                   onClick={updateUsername}
                 >
                   <Trans id="username.change">Change Username</Trans>
@@ -210,8 +210,8 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Link className="size-5 text-light-2" />
-              <span className="text-sm font-semibold text-light-2">
+              <Link className="size-4 text-light-3" />
+              <span className="text-sm font-semibold text-light-3">
                 <Trans id="trade.url">Trade URL</Trans>
               </span>
             </div>
@@ -225,7 +225,8 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
           <div className="flex w-full items-center gap-4">
             <div className="flex w-full items-center gap-3">
               <Input
-                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-4"
+                variant={"secondary"}
+                className="h-12 w-full font-semibold text-light-3"
                 onChange={(e) => setTradeLink(e.target.value)}
                 value={tradeLink}
                 placeholder={i18n._(
@@ -236,9 +237,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 )}
               />
               <Button
-                variant="secondary"
+                variant="white"
                 size="sm"
-                className="h-full px-6 py-3"
+                className="h-full px-6 py-3 font-semibold"
                 onClick={updateTradeUrl}
               >
                 <Trans id="trade.link.save">Save</Trans>
@@ -248,15 +249,15 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <Link className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">
+            <span className="text-sm font-semibold text-light-3">
               <Trans id="client.seed">Client Seed</Trans>
             </span>
           </div>
           <div className="flex w-full items-center gap-4">
             <div className="flex w-full items-center gap-3">
               <Input
-                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-4"
+                variant={"secondary"}
+                className="h-12 w-full font-semibold"
                 onChange={(e) => setClientSeed(e.target.value)}
                 value={clientSeed}
                 placeholder={i18n._(
@@ -267,9 +268,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 )}
               />
               <Button
-                variant="secondary"
+                variant="white"
                 size="sm"
-                className="h-full px-6 py-3"
+                className="h-full px-6 py-3 font-semibold"
                 onClick={() => {
                   changeClientSeed.mutate(clientSeed);
                 }}
@@ -279,91 +280,98 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-2">
-          <ProfileButtonItem
-            title={<Trans id="volume.overall">Overall Volume</Trans>}
-            description={
-              <Trans id="volume.overall.description">
-                Adjust the overall volume of the site
-              </Trans>
-            }
-            icon={<Volume className="size-5 text-light-2" />}
-            content={
-              <>
-                <MuteIcon className="!size-4 text-light-2" />
-                <VolumeSliderSimple className="!h-px" />
-                <span className="text-sm font-semibold tabular-nums text-light-2">
-                  {Math.round(volume * 100)}%
-                </span>
-              </>
-            }
-            isActive={false}
-          />
-          <ProfileButtonItem
-            title={<Trans id="anonymous.mode">Anonymous Mode</Trans>}
-            description={
-              <Trans id="anonymous.mode.description">
-                Hide your site activity from other users
-              </Trans>
-            }
-            icon={<Anonymous className="size-5 text-light-2" />}
-            content={
-              <Switch
-                checked={me?.isAnon}
-                size={"sm"}
-                onCheckedChange={() => updateIsAnon(!me?.isAnon)}
-              />
-            }
-            isActive={me?.isAnon}
-          />
-          <ProfileButtonItem
-            title={<Trans id="hidden.numbers.mode">Hidden Numbers Mode</Trans>}
-            description={
-              <Trans id="hidden.numbers.mode.description">
-                Hide your site activity from other users
-              </Trans>
-            }
-            icon={<Hidden className="size-5 text-light-2" />}
-            content={
-              <Switch
-                checked={me?.isPrivate}
-                size={"sm"}
-                onCheckedChange={() => updateIsPrivate(!me?.isPrivate)}
-              />
-            }
-            isActive={me?.isPrivate}
-          />
-          <ProfileButtonItem
-            title={
-              <Trans id="two.factor.authentication">
-                Two Factor Authentication
-              </Trans>
-            }
-            description={
-              <Trans id="two.factor.authentication.description">
-                Increase your accounts security by enabling 2FA
-              </Trans>
-            }
-            icon={<FaLock className="size-5 text-light-2" />}
-            contentClassName="max-md:w-full"
-            className="max-md:flex-col max-md:items-start"
-            content={
-              <Button
-                variant="green"
-                size="sm"
-                className="size-full px-6 py-3"
-                onClick={enableTwoFactorModal.openModal}
-                disabled={me?.twoFactorEnabled}
-              >
-                {me?.twoFactorEnabled ? (
-                  <Trans id="enabled">Enabled</Trans>
-                ) : (
-                  <Trans id="enable">Enable</Trans>
-                )}
-              </Button>
-            }
-            isActive={false}
-          />
+        <div className="flex flex-col gap-4 mt-4">
+          <span className="text-xs font-semibold text-light-4">
+            <Trans id="account.platform.settings">Platform Settings</Trans>
+          </span>
+          <div className="flex flex-col gap-2">
+            <ProfileButtonItem
+              title={<Trans id="volume.overall">Overall Volume</Trans>}
+              description={
+                <Trans id="volume.overall.description">
+                  Adjust the overall volume of the site
+                </Trans>
+              }
+              icon={<Volume className="size-4 text-light-2" />}
+              content={
+                <div className="flex items-center w-full gap-3">
+                  <MuteIcon className="!size-[18px] text-light-3" />
+                  <VolumeSliderSimple className="!h-px" />
+                  <span className="text-sm font-semibold tabular-nums text-light-3">
+                    {Math.round(volume * 100)}%
+                  </span>
+                </div>
+              }
+              isActive={false}
+            />
+            <ProfileButtonItem
+              title={<Trans id="anonymous.mode">Anonymous Mode</Trans>}
+              description={
+                <Trans id="anonymous.mode.description">
+                  Hide your site activity from other users
+                </Trans>
+              }
+              icon={<Anonymous className="size-4 text-light-2" />}
+              content={
+                <Switch
+                  checked={me?.isAnon}
+                  size={"sm"}
+                  onCheckedChange={() => updateIsAnon(!me?.isAnon)}
+                />
+              }
+              isActive={me?.isAnon}
+            />
+            <ProfileButtonItem
+              title={
+                <Trans id="hidden.numbers.mode">Hidden Numbers Mode</Trans>
+              }
+              description={
+                <Trans id="hidden.numbers.mode.description">
+                  Hide your site activity from other users
+                </Trans>
+              }
+              icon={<Hidden className="size-4 text-light-2" />}
+              content={
+                <Switch
+                  checked={me?.isPrivate}
+                  size={"sm"}
+                  onCheckedChange={() => updateIsPrivate(!me?.isPrivate)}
+                />
+              }
+              isActive={me?.isPrivate}
+            />
+            <ProfileButtonItem
+              title={
+                <Trans id="two.factor.authentication">
+                  Two Factor Authentication
+                </Trans>
+              }
+              description={
+                <Trans id="two.factor.authentication.description">
+                  Increase your accounts security by enabling 2FA
+                </Trans>
+              }
+              icon={<FaLock className="size-4 text-light-2" />}
+              contentClassName="max-md:w-full"
+              className="max-md:flex-col max-md:items-start"
+              content={
+                <Button
+                  variant="green"
+                  size="sm"
+                  className="px-6 py-5 font-semibold"
+                  onClick={enableTwoFactorModal.openModal}
+                  disabled={me?.twoFactorEnabled}
+                >
+                  {me?.twoFactorEnabled ? (
+                    <Trans id="2fa-enabled">2FA Enabled</Trans>
+                  ) : (
+                    <Trans id="enable-2fa">Enable 2FA</Trans>
+                  )}
+                </Button>
+              }
+              isActive={false}
+            />
+          </div>
         </div>
       </div>
     </div>

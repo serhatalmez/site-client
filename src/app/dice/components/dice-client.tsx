@@ -14,10 +14,10 @@ import type {
 import { GameType } from "@/features/site/types";
 import { trackBet } from "@/utils/google";
 
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
+import { soundManager } from "@/features/sound/sound-manager";
 import { DiceBetContainer } from "./dice-bet-container";
 import DiceGame from "./dice-game";
-import { soundManager } from "@/features/sound/sound-manager";
-import { SOUND_KEYS } from "@/features/app/constants/sounds";
 
 const DiceClient = () => {
   const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
@@ -133,7 +133,7 @@ const DiceClient = () => {
     <div className="relative flex w-full flex-col gap-3 transition-all">
       <GameHeader game={GameType.DICE} />
 
-      <div className="flex h-[500px] w-full overflow-hidden rounded-xl bg-dark-1">
+      <div className="flex h-[500px] w-full overflow-hidden rounded-xl bg-dark-2">
         <DiceBetContainer
           placeBet={handlePlaceBet}
           isPlaceBetLoading={isPlaceBetLoading}

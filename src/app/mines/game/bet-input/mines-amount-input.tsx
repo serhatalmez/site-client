@@ -70,8 +70,8 @@ function MinesAmountInput({
             variant="secondary"
             size="sm-icon"
             className={cn(
-              "w-full rounded-none bg-dark-1 text-light-2",
-              amount === betAmount && "bg-light-5",
+              "w-full rounded-none bg-dark-1 text-light-3 font-bold",
+              amount === betAmount && "bg-light-1 text-black",
               index === 0 && "rounded-bl-lg",
               index === 5 && "rounded-br-lg",
             )}

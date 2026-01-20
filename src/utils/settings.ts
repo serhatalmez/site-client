@@ -6,9 +6,10 @@ const siteTheme = process.env.NEXT_PUBLIC_SITE_THEME;
 
 const settings = {
   theme: currentTheme,
-themeName: themeName,
+  themeName: themeName,
   siteTheme: siteTheme,
   eventMode: eventMode,
 };
 
 export { settings };
+

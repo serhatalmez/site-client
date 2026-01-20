@@ -27,7 +27,7 @@ const CarouselCard = ({
       badge: {
         text: "Welcome",
         className:
-          "text-themeC-1 bg-themeC-1/10 shadow-[inset_0px_1px_0px_rgba(186,_206,_255,_0.1)]",
+          "text-light-2 bg-light-2/10 shadow-[inset_0px_1px_0px_rgba(186,_206,_255,_0.1)]",
       },
       title: "Leader Platform in Trading & Unboxing",
       button: {

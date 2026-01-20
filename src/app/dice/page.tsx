@@ -6,7 +6,7 @@ import DiceClient from "./components/dice-client";
 const Dice = () => {
   const router = useRouter();
   const currentTheme = settings.theme;
-  if (currentTheme.disabledGames.includes("mines")) return router.push("/");
+  if (currentTheme.disabledGames.includes("dice")) return router.push("/");
 
   return <DiceClient />;
 };
