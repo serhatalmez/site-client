@@ -69,7 +69,7 @@ const DiceBetContainer = ({
         showContent={false}
       />
       <div className="flex w-full flex-col gap-3">
-        <p className="text-sm font-medium text-light-2">
+        <p className="text-xs font-semibold text-light-2">
           <Trans id="diceBetContainer.playAmount">Bet Amount</Trans>
         </p>
 
@@ -86,11 +86,11 @@ const DiceBetContainer = ({
       {selectedTab === "auto" && (
         <>
           <div className="flex w-full flex-col gap-3">
-            <p className="text-sm font-medium text-light-2">
+            <p className="text-xs font-semibold text-light-2">
               <Trans id="diceBetContainer.onWin">On Win</Trans>
             </p>
 
-            <div className="bg-themeC-3 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+            <div className="bg-dark-1 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
               <Tabs
                 tabs={[
                   {
@@ -136,18 +136,18 @@ const DiceBetContainer = ({
                       },
                     }));
                   }}
-                  className="w-full bg-themeC-4  !p-0 text-center"
+                  className="w-full bg-dark-6  !p-0 text-center"
                   disabled={inputDisabled}
                 />
               </div>
             </div>
           </div>
           <div className="flex w-full flex-col gap-3">
-            <p className="text-sm font-medium text-light-2">
+            <p className="text-xs font-semibold text-light-2">
               <Trans id="diceBetContainer.onWin">On Lose</Trans>
             </p>
 
-            <div className="bg-themeC-3 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+            <div className="bg-dark-1 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
               <Tabs
                 tabs={[
                   {
@@ -193,7 +193,7 @@ const DiceBetContainer = ({
                       },
                     }));
                   }}
-                  className="w-full bg-themeC-4  !p-0 text-center"
+                  className="w-full bg-dark-6  !p-0 text-center"
                   disabled={inputDisabled}
                 />
               </div>
@@ -201,18 +201,21 @@ const DiceBetContainer = ({
           </div>
         </>
       )}
-      {/* <div className="flex w-full flex-col gap-3">
-        <p className="text-sm font-medium text-light-2">
-          <Trans id="diceBetContainer.profitOnWin">Profit on Win</Trans>
-        </p>
 
-        <div className="bg-dark-1 flex w-full items-center gap-2 rounded-lg px-4 py-3">
-          <MatchBetting className="size-4" />
-          <span className="text-green-5 text-sm font-semibold">
-            {commafy(localBetAmount * multiplier)}
-          </span>
+      {selectedTab === "manual" && (
+        <div className="flex w-full flex-col gap-3">
+          <p className="text-xs font-medium text-light-2">
+            <Trans id="diceBetContainer.profitOnWin">Profit on Win</Trans>
+          </p>
+
+          <div className="bg-dark-1 flex w-full items-center gap-2 rounded-lg px-4 py-3">
+            <MatchBetting className="size-4" />
+            <span className="text-green-5 text-sm font-semibold">
+              {commafy(localBetAmount * multiplier)}
+            </span>
+          </div>
         </div>
-      </div> */}
+      )}
       <Button
         variant={"green"}
         className={"!bg-green-5 w-full rounded-lg"}
@@ -236,3 +239,4 @@ const DiceBetContainer = ({
 };
 
 export { DiceBetContainer };
+

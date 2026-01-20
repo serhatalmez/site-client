@@ -19,7 +19,7 @@ const ProfileButtonItem: React.FC<ProfileButtonItemProps> = ({
       )}
     >
       <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 text-light-2">
           {icon}
           <span className="break-keep text-sm font-semibold text-light-2">
             {title}

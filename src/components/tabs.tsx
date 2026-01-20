@@ -45,11 +45,11 @@ const tabListVariants = {
 
 const tabVariants = {
   default: {
-    tabList: "bg-themeC-3 text-black",
+    tabList: "bg-dark-1 text-black",
     selectedTabButton: "text-black ",
   },
   dark: {
-    tabList: "bg-themeC-3",
+    tabList: "bg-dark-1",
     tabButton: "text-white",
   },
 };
@@ -121,10 +121,7 @@ const Tabs = ({
                 buttonClassName,
                 disabled && "opacity-50 pointer-events-none",
                 isSelected &&
-                  cn(
-                    "bg-light-1 text-black hover:bg-primary-hover",
-                    animatedBackgroundClassName,
-                  ),
+                  cn("bg-light-1 text-black hover:bg-primary-hover"),
                 !isSelected && "hover:bg-[#30393D] text-light-2",
               )}
               tabIndex={disabled ? -1 : 0}
@@ -190,3 +187,4 @@ const Tabs = ({
 };
 
 export { Tabs };
+

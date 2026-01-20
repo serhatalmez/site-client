@@ -132,7 +132,7 @@ export function AppSidebar() {
         >
           <div className="flex h-[80px] items-center justify-center group-data-[collapsible=icon]:order-1">
             <Button variant="link" size="icon" onClick={() => toggleSidebar()}>
-              <SidebarIcon className="!size-4 text-light-2" />
+              <SidebarIcon className="!size-4 text-light-3" />
             </Button>
           </div>
           <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] bg-dark-1 p-0.5 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
@@ -153,7 +153,7 @@ export function AppSidebar() {
                 pathname?.startsWith("/match-betting") ? "white" : "ghost"
               }
               onClick={() => router.push("/match-betting")}
-              className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 text-light-2"
+              className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 text-light-3"
               size="xs"
               // disabled
             >

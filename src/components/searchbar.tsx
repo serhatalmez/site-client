@@ -1,10 +1,10 @@
 "use client";
 
+import { Search } from "lucide-react";
+import { isBrowser } from "motion/react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Input, InputProps } from "./ui/input";
-import { Search } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { isBrowser } from "motion/react";
 
 interface SearchbarProps extends InputProps {
   debounceDelay?: number;
@@ -57,6 +57,7 @@ const Searchbar = ({
       type="text"
       onChange={(e) => handleInputChange(e)}
       icon={<Search className="size-4 text-light-4" />}
+      className="bg-dark-1"
       inputSize={"lg"}
       placeholder="Search..."
       {...props}
@@ -66,3 +67,4 @@ const Searchbar = ({
 };
 
 export { Searchbar };
+

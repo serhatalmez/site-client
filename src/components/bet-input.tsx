@@ -231,7 +231,7 @@ const BetInput = ({
           <Button
             variant="ghost"
             className={
-              "w-full rounded-none rounded-bl-lg bg-dark-1 text-light-2 text-xs"
+              "w-full rounded-none rounded-bl-lg bg-dark-1 font-bold text-light-3 text-xs"
             }
             size="sm-icon"
             onClick={clear}
@@ -243,7 +243,9 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-none bg-dark-1 text-light-2 text-xs"}
+            className={
+              "w-full rounded-none bg-dark-1 font-bold text-light-3 text-xs"
+            }
             size="sm-icon"
             onClick={handleHalf}
             disabled={disabled}
@@ -252,7 +254,9 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={"w-full rounded-none bg-dark-1 text-light-2 text-xs"}
+            className={
+              "w-full rounded-none bg-dark-1 font-bold text-light-3 text-xs"
+            }
             size="sm-icon"
             onClick={handleDouble}
             disabled={disabled}
@@ -262,7 +266,7 @@ const BetInput = ({
           <Button
             variant="ghost"
             className={
-              "w-full rounded-none rounded-br-lg bg-dark-1 text-light-2 text-xs"
+              "w-full rounded-none rounded-br-lg bg-dark-1 font-bold text-light-3 text-xs"
             }
             size="sm-icon"
             onClick={handleMax}
@@ -277,3 +281,4 @@ const BetInput = ({
 };
 
 export { BetInput };
+

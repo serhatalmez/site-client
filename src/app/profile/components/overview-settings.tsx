@@ -120,21 +120,20 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   };
 
   return (
-    <div className="flex size-full flex-col gap-8 rounded-lg bg-dark-2 p-6 pb-12">
+    <div className="flex size-full flex-col gap-8 p-6 pb-12">
       <span className="text-sm font-semibold text-light-3">
         <Trans id="account.settings">Account Settings</Trans>
       </span>
       <div className="flex w-full flex-col gap-8">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <User className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">
+            <span className="text-sm font-semibold text-light-3">
               <Trans id="username">Username</Trans>
             </span>
             <TooltipProvider delayDuration={0}>
               <Tooltip>
                 <TooltipTrigger>
-                  <InfoFilled className="size-5 text-light-4" />
+                  <InfoFilled className="size-3 text-light-4" />
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>
@@ -210,8 +209,8 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Link className="size-5 text-light-2" />
-              <span className="text-sm font-semibold text-light-2">
+              <Link className="size-4 text-light-3" />
+              <span className="text-sm font-semibold text-light-3">
                 <Trans id="trade.url">Trade URL</Trans>
               </span>
             </div>
@@ -248,8 +247,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <Link className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">
+            <span className="text-sm font-semibold text-light-3">
               <Trans id="client.seed">Client Seed</Trans>
             </span>
           </div>
@@ -287,12 +285,12 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Adjust the overall volume of the site
               </Trans>
             }
-            icon={<Volume className="size-5 text-light-2" />}
+            icon={<Volume className="size-4 text-light-2" />}
             content={
               <>
-                <MuteIcon className="!size-4 text-light-2" />
+                <MuteIcon className="!size-4 text-light-3" />
                 <VolumeSliderSimple className="!h-px" />
-                <span className="text-sm font-semibold tabular-nums text-light-2">
+                <span className="text-sm font-semibold tabular-nums text-light-3">
                   {Math.round(volume * 100)}%
                 </span>
               </>
@@ -306,7 +304,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Hide your site activity from other users
               </Trans>
             }
-            icon={<Anonymous className="size-5 text-light-2" />}
+            icon={<Anonymous className="size-4 text-light-2" />}
             content={
               <Switch
                 checked={me?.isAnon}
@@ -323,7 +321,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Hide your site activity from other users
               </Trans>
             }
-            icon={<Hidden className="size-5 text-light-2" />}
+            icon={<Hidden className="size-4 text-light-2" />}
             content={
               <Switch
                 checked={me?.isPrivate}
@@ -344,21 +342,21 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Increase your accounts security by enabling 2FA
               </Trans>
             }
-            icon={<FaLock className="size-5 text-light-2" />}
+            icon={<FaLock className="size-4 text-light-2" />}
             contentClassName="max-md:w-full"
             className="max-md:flex-col max-md:items-start"
             content={
               <Button
                 variant="green"
                 size="sm"
-                className="size-full px-6 py-3"
+                className="px-6 py-5 font-semibold"
                 onClick={enableTwoFactorModal.openModal}
                 disabled={me?.twoFactorEnabled}
               >
                 {me?.twoFactorEnabled ? (
-                  <Trans id="enabled">Enabled</Trans>
+                  <Trans id="2fa-enabled">2FA Enabled</Trans>
                 ) : (
-                  <Trans id="enable">Enable</Trans>
+                  <Trans id="enable-2fa">Enable 2FA</Trans>
                 )}
               </Button>
             }

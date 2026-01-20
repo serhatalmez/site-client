@@ -1,5 +1,4 @@
-import Landing from "./components/landing-page";
-import LandingThemeC from "./components/landing-page";
+import { default as Landing } from "./components/landing-page";
 
 const LandingPage = () => {
   return <Landing useAlternative={true} />;

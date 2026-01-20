@@ -168,7 +168,7 @@ const EventCard = ({
           <div className="text-[22px] font-bold text-light-1">
             {config.title}
           </div>
-          <div className="text-themeC-2 text-[10px] font-medium">
+          <div className="text-light-3 text-[10px] font-medium">
             {config.description}
           </div>
           <Button variant={config.button.variant} className="!h-8 w-fit py-2">
@@ -184,15 +184,15 @@ const EventCard = ({
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-0.5 font-bold">
                 <span className="text-sm text-white" ref={daysRef}></span>
-                <span className="text-themeC-2 text-xs">D</span>
+                <span className="text-light-3 text-xs">D</span>
               </div>
               <div className="flex items-center gap-0.5 font-bold">
                 <span className="text-sm text-white" ref={hoursRef}></span>
-                <span className="text-themeC-2 text-xs">H</span>
+                <span className="text-light-3 text-xs">H</span>
               </div>
             </div>
           </div>
-          <svg className="bg-themeC-4 size-full -rotate-90 rounded-full">
+          <svg className="bg-dark-6 size-full -rotate-90 rounded-full">
             <circle
               cx="55"
               cy="55"
@@ -219,12 +219,16 @@ const EventCard = ({
       </div>
       <div className="flex justify-between h-10 px-6 py-1">
         <div className="flex items-center gap-2">
-          <Trophy className="!size-[14px] text-themeC-2" />
-          <span className="font-medium text-xs text-themeC-2">Not entered yet</span>
+          <Trophy className="!size-[14px] text-light-3" />
+          <span className="font-medium text-xs text-light-3">
+            Not entered yet
+          </span>
         </div>
         <div className="flex items-center gap-2">
-          <MatchBetting className="!size-[14px] text-themeC-2" />
-          <span className="font-semibold text-xs text-themeC-2">{commafy(0)}</span>
+          <MatchBetting className="!size-[14px] text-light-3" />
+          <span className="font-semibold text-xs text-light-3">
+            {commafy(0)}
+          </span>
         </div>
       </div>
     </div>

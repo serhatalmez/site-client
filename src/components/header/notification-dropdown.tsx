@@ -64,7 +64,7 @@ const NotificationDropDown = ({
     <>
       <div
         className={twMerge(
-          "lg:-left-[370px] absolute lg:w-[400px] top-12 mt-1 z-[1000] flex max-h-[20rem] w-full max-w-[420px] flex-col rounded gap-3 border border-light-5 bg-themeC-3 text-white max-[1200px]:w-[90%]",
+          "lg:-left-[370px] absolute lg:w-[400px] top-12 mt-1 z-[1000] flex max-h-[20rem] w-full max-w-[420px] flex-col rounded gap-3 border border-light-5 bg-dark-1 text-white max-[1200px]:w-[90%]",
           navbar &&
             "!w-full !max-w-full top-0 max-h-80 relative bg-dark-2 border-none",
           className,
@@ -75,11 +75,7 @@ const NotificationDropDown = ({
             <Trans id="navbar.notifications">Notifications</Trans>
           </div>
           {onClose && (
-            <Button
-              variant="ghost"
-              size={"sm-icon"}
-              onClick={onClose}
-            >
+            <Button variant="ghost" size={"sm-icon"} onClick={onClose}>
               <CloseIcon className="!size-4" />
             </Button>
           )}
@@ -118,4 +114,3 @@ const NotificationDropDown = ({
 };
 
 export { NotificationDropDown };
-
