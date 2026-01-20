@@ -27,8 +27,8 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
   });
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-6 p-4">
-      <div className="grid w-full grid-cols-4 gap-4  lg:flex lg:items-center lg:justify-between lg:gap-6">
+    <div className="box-border flex size-full flex-col items-center gap-6">
+      <div className="grid w-full grid-cols-4 gap-4 lg:flex lg:justify-between lg:gap-6">
         <div className="flex items-center gap-6">
           <div className="col-span-2 flex items-center gap-4 lg:flex lg:items-center lg:gap-4">
             <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">
@@ -81,7 +81,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
           </div>
         </div>
 
-        <div className="col-span-2 flex items-center justify-end lg:order-last lg:col-span-3">
+        <div className="col-span-2 lg:order-last lg:col-span-3">
           <Button
             variant="ghost"
             className="flex items-center gap-2 hover:text-red-500"
@@ -91,7 +91,6 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
           >
             <Logout />
             <span className="text-sm font-semibold">
-              {" "}
               <Trans id="profile.overview.logout">Log Out</Trans>
             </span>
           </Button>

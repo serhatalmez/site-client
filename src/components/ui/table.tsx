@@ -22,7 +22,7 @@ const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn("[&_tr]:border-b [&_tr]:border-gray-b", className)}
+    className={cn("[&_tr]:border-b [&_tr]:border-dark-1", className)}
     {...props}
   />
 ));
@@ -35,7 +35,7 @@ const TableBody = React.forwardRef<
   <tbody
     ref={ref}
     className={cn(
-      "[&_tr:last-child]:border-0 [&_tr:last-child]:border-gray-b",
+      "[&_tr:last-child]:border-0 [&_tr:last-child]:border-dark-1",
       className,
     )}
     {...props}
@@ -50,7 +50,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t border-gray-b font-medium [&>tr]:last:border-b-0",
+      "border-t border-dark-1 font-medium [&>tr]:last:border-b-0",
       className,
     )}
     {...props}
@@ -65,7 +65,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-b border-gray-b transition-colors data-[state=selected]:bg-muted",
+      "border-b border-dark-1 transition-colors data-[state=selected]:bg-muted",
       className,
     )}
     {...props}
@@ -116,5 +116,6 @@ export {
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableRow
 };
+

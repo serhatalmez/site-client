@@ -9,8 +9,7 @@ import type { OverviewItemProps } from "@/features/profile/types";
 import { useModal } from "@/hooks/useModal";
 import DiscordIcon from "@/icons/discord.svg";
 import GoogleIcon from "@/icons/google.svg";
-import SteamIcon from "@/icons/steam.svg";
-
+import SteamNew from "@/icons/steam_new.svg";
 const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
   const csgoldLinkModal = useModal(EModalType.CSGOLD_LINK);
 
@@ -37,9 +36,9 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
     },
     {
       type: "Steam",
-      icon: SteamIcon,
+      icon: SteamNew,
       color: "#13141B",
-      secondaryColor: "#202430",
+      secondaryColor: "#FFF",
       buttonTextColor: "#5A6071",
       connected: Boolean(me.steamId),
       isActive: true,
@@ -58,34 +57,30 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
   ];
 
   return (
-    <div className="flex size-full flex-col gap-6 rounded-lg bg-dark-2 p-6">
-      <span className="text-sm font-semibold text-light-3">
-        <Trans id="profile.connectAccounts">Connect Accounts</Trans>
+    <div className="flex size-full flex-col gap-6">
+      <span className="text-xs font-semibold text-light-4">
+        <Trans id="profile.connectedAccounts">Connected Accounts</Trans>
       </span>
       <div className="flex w-full flex-col items-center justify-center gap-4">
         <div className="grid w-full grid-cols-1 gap-4 max-md:grid-cols-1">
           {accounts.map((account) => (
             <div
               className={twMerge(
-                "flex items-center justify-between rounded-lg p-4 gap-4 pl-6",
+                "flex items-center justify-between rounded-lg p-4 gap-4 pl-6 bg-dark-1",
               )}
               key={account.type}
-              style={{
-                background: account.color,
-              }}
             >
-              <div className="flex items-center gap-3 text-light-2">
-                <account.icon className="size-4" />
+              <div className="flex items-center gap-3 text-light-3">
+                <account.icon
+                  className="size-4"
+                  style={{ color: account.secondaryColor }}
+                />
                 <span className="text-sm font-semibold">{account.type}</span>
               </div>
               <Button
-                variant="secondary"
+                variant="white"
                 size="sm"
-                className="px-4 text-dark-4"
-                style={{
-                  backgroundColor: `${account.secondaryColor}`,
-                  color: `${account.buttonTextColor}`,
-                }}
+                className="px-4 py-5"
                 onClick={() => {
                   if (account.type !== "CSGold") {
                     window.open(account.url, "_self")?.focus();
