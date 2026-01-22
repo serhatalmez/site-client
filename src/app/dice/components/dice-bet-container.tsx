@@ -144,7 +144,7 @@ const DiceBetContainer = ({
           </div>
           <div className="flex w-full flex-col gap-3">
             <p className="text-xs font-semibold text-light-2">
-              <Trans id="diceBetContainer.onWin">On Lose</Trans>
+              <Trans id="diceBetContainer.onLose">On Lose</Trans>
             </p>
 
             <div className="bg-dark-1 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">

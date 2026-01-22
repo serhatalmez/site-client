@@ -22,7 +22,7 @@ export function AccordionItem({
   return (
     <div
       className={twMerge(
-        "group overflow-hidden rounded-lg bg-dark-2 transition-all duration-200 ease-in-out hover:bg-dark-3",
+        "group overflow-hidden rounded-lg bg-dark-4",
         className,
       )}
     >
@@ -30,18 +30,18 @@ export function AccordionItem({
       <label
         htmlFor={`accordion-${id}`}
         className={twMerge(
-          "flex w-full cursor-pointer items-center font-semibold justify-between px-6 py-4 text-white",
+          "flex w-full cursor-pointer items-center font-semibold justify-between p-6 bg-dark-1 text-light-2",
           titleClassName,
         )}
       >
         <span>{title}</span>
-        <ChevronDownIcon className="size-5 peer-checked:rotate-90" />
+        <ChevronDownIcon className="size-5 text-light-3 peer-checked:rotate-90" />
       </label>
       <div className="max-h-0 overflow-hidden peer-checked:max-h-[2000px]">
         {typeof content === "string" ? (
           <div
             className={twMerge(
-              "px-6 pb-4 text-sm font-medium text-light-2",
+              "p-6 text-sm font-semibold leading-relaxed text-light-4",
               contentClassName,
             )}
             dangerouslySetInnerHTML={{ __html: content }}

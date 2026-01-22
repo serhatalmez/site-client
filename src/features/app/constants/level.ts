@@ -44,7 +44,6 @@ const levelData: LevelInfo[] = [
   { Level: 18, Tier: "Gladiator", XP: 36600, Reward: 15 },
   { Level: 19, Tier: "Gladiator", XP: 42900, Reward: 20 },
   { Level: 20, Tier: "Gladiator", XP: 50000, Reward: 20 },
-
   { Level: 21, Tier: "Archer", XP: 58000, Reward: 1 },
   { Level: 22, Tier: "Archer", XP: 67000, Reward: 1 },
   { Level: 23, Tier: "Archer", XP: 77000, Reward: 2 },
@@ -129,3 +128,4 @@ const levelData: LevelInfo[] = [
 
 export { levelData };
 export type { IXPBreakdownItem, LevelInfo, LevelTier };
+

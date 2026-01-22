@@ -34,8 +34,8 @@ const nextConfig: NextConfig = {
       "community.cloudflare.steamstatic.com",
       "steamcdn-a.akamaihd.net",
     ],
-    loader: "custom",
-    loaderFile: "./src/lib/imageLoader.ts",
+    unoptimized: true,
+    dangerouslyAllowSVG: true,
     remotePatterns: [
       {
         protocol: "https",
