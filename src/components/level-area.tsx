@@ -81,7 +81,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
                   !showLevel &&
                     "opacity-100 group-hover/rank:opacity-0 transition-opacity",
                 )}
-                src={`/assets/${rank.toLowerCase()}.webp`}
+                src={`/assets/ranks/${level}.webp`}
                 alt={rank}
                 width={20}
                 height={24}
@@ -121,3 +121,4 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
 LevelArea.displayName = "LevelArea";
 
 export { LevelArea };
+
