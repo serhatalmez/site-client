@@ -191,6 +191,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
                 src={item.imageUrl}
                 alt={`${item.name} skin`}
                 fill
+                preload
                 className="absolute object-contain drop-shadow-lg aspect-square"
                 draggable={false}
                 variants={IMAGE_VARIANTS}

@@ -76,15 +76,15 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full sm:w-full md:w-full flex-col overflow-hidden hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
-        items-center cursor-pointer bg-dark-2 justify-center rounded-lg`,
+        `z-5 relative flex w-full sm:w-full md:w-full flex-col overflow-hidden hover:bg-dark-2 transition-colors duration-100 ease-in-out
+        items-center cursor-pointer bg-dark-1 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}
     >
       {/* <div className="absolute bg-red-1 opacity-100 blur-2xl size-12 translate-x-1/2 -translate-y-1/2 rounded-full mb-12 -ml-8" /> */}
       <div className="relative flex size-full flex-col items-center pb-4">
         <div
-          className="pb-6"
+          className="pb-4"
           onClick={(e) => {
             if (!haveAmount) return;
 
@@ -110,11 +110,11 @@ const CreationCase = ({
             "flex flex-col w-full items-center justify-center px-3",
           )}
         >
-          <span className="max-w-full truncate text-center text-sm font-medium leading-tight text-light-2">
+          <span className="max-w-full truncate text-center text-sm font-medium leading-tight text-light-3">
             {content.name}
           </span>
-          <span className="mt-3 flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white">
-            <MatchBetting className="size-[18px]" />
+          <span className="mt-2 flex items-center justify-center gap-1.5 text-sm font-bold leading-none text-white">
+            <MatchBetting className="size-3.5" />
             {commafy(content.price)}
           </span>
         </div>
@@ -126,7 +126,7 @@ const CreationCase = ({
       </div>
 
       {haveAmount && (
-        <div className="relative flex h-8 w-full items-center justify-center px-2 pb-6 pt-2">
+        <div className="relative flex h-8 w-full items-center justify-center px-2 pb-4 pt-2">
           {amount === undefined || amount <= 0 ? (
             <Button
               variant="green"

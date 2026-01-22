@@ -53,13 +53,13 @@ const BattleUsers = memo(
     return (
       <div className="flex flex-col gap-4 items-center justify-center w-full">
         <div className="flex items-center justify-center gap-2 md:gap-4">
-          <div className={cn("inline-flex items-center gap-1.5", colorText)}>
+          <div className={cn("inline-flex items-center gap-2", colorText)}>
             <Icon className="size-3.5" />
             <span className="font-bold text-sm capitalize text-white">
               {i18n._(modeTextConfig.label)}
             </span>
           </div>
-          <div className="inline-block h-3 my-auto w-0.5 bg-light-4 shrink-0" />
+
           <BattleBadges
             battle={battle}
             className="flex items-center gap-1 md:gap-2"

@@ -17,11 +17,13 @@ export default function GameHeader({
   hideTitle = false,
   hideRight,
   children,
+  left,
 }: {
   game: GameType;
   hideTitle?: boolean;
   hideRight?: boolean;
   children?: React.ReactNode;
+  left?: React.ReactNode;
 }) {
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const router = useRouter();
@@ -36,28 +38,31 @@ export default function GameHeader({
 
   return (
     <div className="flex w-full items-center justify-between relative gap-3">
-      <div className="flex items-center gap-2">
-        {selectedTheme === "diamonds" ? (
-          <gameProps.icon className="text-light-1" />
-        ) : (
-          <Button
-            onClick={() => router.back()}
-            variant={"dark"}
-            size={"sm-icon"}
-          >
-            <ChevronLeft />
-          </Button>
-        )}
+      {left ? (
+        left
+      ) : (
+        <div className="flex items-center gap-2">
+          {selectedTheme === "diamonds" ? (
+            <gameProps.icon className="text-light-1" />
+          ) : (
+            <Button
+              onClick={() => router.back()}
+              variant={"dark"}
+              size={"sm-icon"}
+            >
+              <ChevronLeft />
+            </Button>
+          )}
 
-        {!hideTitle && (
-          <div className="flex gap-1.5 items-center">
-            <p className="font-semibold text-lg text-light-1">
-              {gameProps?.name.message}
-            </p>
-          </div>
-        )}
-      </div>
-
+          {!hideTitle && (
+            <div className="flex gap-1.5 items-center">
+              <p className="font-semibold text-lg text-light-1">
+                {gameProps?.name.message}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
       {children}
       {!hideRight && (
         <div className="flex items-center gap-2 ml-auto">
