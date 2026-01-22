@@ -99,7 +99,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
           <p className="text-xs font-medium text-light-4">
             By accessing the site you confirm that you are at least 18 years old
             and accept the
-            <Link href="/tos" className="text-white">
+            <Link href="/legal?tab=tos" className="text-white">
               {" "}
               Terms of Service
             </Link>
