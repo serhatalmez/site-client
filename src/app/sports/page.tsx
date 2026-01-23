@@ -10,7 +10,6 @@ import { useAppStore } from "@/features/app/store";
 import { getToken } from "@/features/match-betting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import axios from "axios";
 
 export default function MatchBettingCatchAll() {
   const appStore = useAppStore();

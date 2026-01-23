@@ -36,7 +36,7 @@ const PageWrapper = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const isMatchBetting =
-    pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
+    pathname.startsWith("/match-betting") || pathname.startsWith("/sports");
 
   const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
 

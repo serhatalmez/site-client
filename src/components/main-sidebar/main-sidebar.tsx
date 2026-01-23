@@ -119,9 +119,7 @@ export function AppSidebar() {
         >
           <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-lg bg-dark-2 p-1 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
             <Button
-              variant={
-                !pathname?.startsWith("/match-betting") ? "flat" : "ghost"
-              }
+              variant={!pathname?.startsWith("/sports") ? "flat" : "ghost"}
               onClick={() => router.push("/")}
               className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
               size="xs"
@@ -132,13 +130,10 @@ export function AppSidebar() {
               </span>
             </Button>
             <Button
-              variant={
-                pathname?.startsWith("/match-betting") ? "flat" : "ghost"
-              }
-              onClick={() => router.push("/match-betting")}
+              variant={pathname?.startsWith("/sports") ? "flat" : "ghost"}
+              onClick={() => router.push("/sports")}
               className="h-9 w-full gap-1.5 rounded-md text-sm font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3"
               size="xs"
-              disabled
             >
               <Sports />
               <span className="group-data-[collapsible=icon]:hidden">
