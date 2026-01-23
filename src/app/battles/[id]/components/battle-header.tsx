@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import GameHeader from "@/components/game-header";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import {
@@ -17,17 +18,16 @@ import type {
   CaseWithSkinsInterface,
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
+import { GameType } from "@/features/site/types";
 import { useModal } from "@/hooks/useModal";
 import Sports from "@/icons/sports.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+import { i18n } from "@lingui/core";
 import BattleBadges from "../../components/battle-badges";
 import { getBattleMode } from "../../utils/get-battle-mode";
 import CaseCounter from "./case-counter";
 import Cases from "./cases";
-import GameHeader from "@/components/game-header";
-import { GameType } from "@/features/site/types";
-import { i18n } from "@lingui/core";
 
 interface BattleHeaderProps {
   battle: CaseBattleInterface;

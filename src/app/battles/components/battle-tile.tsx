@@ -8,15 +8,15 @@ import Cases from "@/app/battles/[id]/components/cases";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useAppStore } from "@/features/app/store";
-import { BattleStates, BattlePlayerMode } from "@/features/battles/constants";
+import { BattlePlayerMode, BattleStates } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
   CaseWithSkinsInterface,
 } from "@/features/battles/types";
 import Coin from "@/icons/coin.svg";
 import Loss from "@/icons/loss.svg";
-import Trophy from "@/icons/trophy.svg";
 import Sports from "@/icons/sports.svg";
+import Trophy from "@/icons/trophy.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
@@ -25,7 +25,7 @@ import BattleUsers from "./battle-users";
 
 const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
-    <div className="flex flex-col md:items-center gap-2">
+    <div className="flex md:flex-col md:items-center gap-2">
       <Label className="text-sm font-medium text-light-3">
         <Trans id="battle.component.cost">Battle Cost</Trans>
       </Label>
@@ -146,7 +146,7 @@ const BattleTile = ({
 
       <div
         className={cn(
-          "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg bg-dark-1",
+          "relative flex flex-col md:flex-row w-full max-md:items-center md:items-center justify-between rounded-lg bg-dark-1",
           "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8",
           isHistory && "bg-dark-2",
         )}
@@ -162,7 +162,7 @@ const BattleTile = ({
         </div>
         <div
           className={cn(
-            "flex w-full items-start justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
+            "flex w-[662px] md:min-w-[662px] max-md:w-[286px] items-start max-md:items-center justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
             siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10",
           )}
         >
@@ -175,7 +175,7 @@ const BattleTile = ({
           />
         </div>
 
-        <div className="shrink-0">
+        <div className="shrink-0 max-md:w-full">
           <BattleInfo battle={battle} />
         </div>
       </div>
