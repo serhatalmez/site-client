@@ -48,6 +48,8 @@ interface DataTableProps<TData, TValue> {
   onPageSizeChange: (pageSize: number) => void;
   onSortingChange: (sortFields: SortingState) => void;
   sortFields?: SortingState;
+  headerClassName?: string;
+  headClassName?: string;
 }
 
 export function DataTable<TData, TValue>({
@@ -62,6 +64,8 @@ export function DataTable<TData, TValue>({
   onSortingChange,
   isLoading = false,
   sortFields = [], // Default value for sortFields
+  headerClassName,
+  headClassName,
 }: DataTableProps<TData, TValue>) {
   const setPageSize = onPageSizeChange;
   const setCurrentPage = onCurrentPageChange;
@@ -118,11 +122,11 @@ export function DataTable<TData, TValue>({
     <div className="w-full space-y-4 text-light-3">
       <ScrollArea className="h-auto min-h-64">
         <Table className="relative">
-          <TableHeader>
+          <TableHeader className={headerClassName}>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className={headClassName}>
                     {header.isPlaceholder ? null : (
                       <div
                         {...{

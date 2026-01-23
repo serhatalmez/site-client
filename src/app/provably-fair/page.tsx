@@ -9,7 +9,7 @@ import { verifiers } from "@/app/provably-fair/constants/verifiers";
 import CopyableField from "@/components/copyable-field";
 import { Button } from "@/components/ui/button";
 import { BattlePlayerModeTexts } from "@/features/battles/constants";
-import { getCase } from "@/features/battles/domain";
+// import { getCase } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
@@ -376,3 +376,4 @@ const ProbablyFair: React.FC = () => {
 
 export default ProbablyFair;
 export type { GameHistory, ProvablyFair };
+

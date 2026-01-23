@@ -57,6 +57,11 @@ msgstr "Preço crescente"
 msgid "Battle not found"
 msgstr "Batalha não encontrada"
 
+#. js-lingui-explicit-id
+#: src/app/profile/components/overview-settings.tsx
+msgid "2fa-enabled"
+msgstr ""
+
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deactivated At"
 msgstr "Desativado em"
@@ -302,28 +307,33 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
+msgid "account.platform.settings"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/profile/components/overview-settings.tsx
 msgid "account.settings"
 msgstr "Configurações da conta"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
-msgid "affiliate.banners.create"
-msgstr "Criar"
+#~ msgid "affiliate.banners.create"
+#~ msgstr "Criar"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
-msgid "affiliate.banners.description"
-msgstr "Alcance um público maior com gráficos CSGOLD personalizados."
+#~ msgid "affiliate.banners.description"
+#~ msgstr "Alcance um público maior com gráficos CSGOLD personalizados."
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
-msgid "affiliate.banners.set_code"
-msgstr "Por favor, defina o código de afiliado"
+#~ msgid "affiliate.banners.set_code"
+#~ msgstr "Por favor, defina o código de afiliado"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
-msgid "affiliate.banners.title"
-msgstr "Banners de Afiliados"
+#~ msgid "affiliate.banners.title"
+#~ msgstr "Banners de Afiliados"
 
 #. js-lingui-explicit-id
 #: src/components/modals/create-affiliate-branding.tsx
@@ -332,8 +342,8 @@ msgstr "Baixar tudo"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/my-code.tsx
-msgid "affiliate.code"
-msgstr "Código"
+#~ msgid "affiliate.code"
+#~ msgstr "Código"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/my-code.tsx
@@ -347,8 +357,13 @@ msgstr "Copiado para a área de transferência!"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/my-code.tsx
-msgid "affiliate.copy"
-msgstr "Copiar"
+#~ msgid "affiliate.copy"
+#~ msgstr "Copiar"
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/affiliate-earnings.tsx
+msgid "affiliate.earnings.available"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-earnings.tsx
@@ -357,8 +372,8 @@ msgstr "Resgatar"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-earnings.tsx
-msgid "affiliate.earnings.claimable"
-msgstr "Ganhos resgatáveis"
+#~ msgid "affiliate.earnings.claimable"
+#~ msgstr "Ganhos resgatáveis"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-earnings.tsx
@@ -372,13 +387,18 @@ msgstr "Bloqueado"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/my-code.tsx
+msgid "affiliate.save_code"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/my-code.tsx
 msgid "affiliate.set"
 msgstr "Definir"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/my-code.tsx
-msgid "affiliate.set_code"
-msgstr "Definir código"
+#~ msgid "affiliate.set_code"
+#~ msgstr "Definir código"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/tier-card.tsx
@@ -436,6 +456,36 @@ msgid "affiliates.logged_out.tittle.6"
 msgstr "Ganhar & Sacar"
 
 #. js-lingui-explicit-id
+#: src/app/affiliates/components/overview-main.tsx
+msgid "affiliates.referredList"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/overview-main.tsx
+msgid "affiliates.statistics"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/affiliate-stats.tsx
+msgid "affiliates.stats.activereferrals"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/affiliate-stats.tsx
+msgid "affiliates.stats.totaldeposited"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/affiliate-stats.tsx
+msgid "affiliates.stats.totalplayed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/affiliate-stats.tsx
+msgid "affiliates.stats.totalreferrals"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/app/affiliates/components/tier-card.tsx
 msgid "affiliates.tiers.title.2"
 msgstr "Comissão"
@@ -452,18 +502,18 @@ msgstr "Apostado"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-stats.tsx
-msgid "affiliates.tittle.1"
-msgstr "AFILIADOS"
+#~ msgid "affiliates.tittle.1"
+#~ msgstr "AFILIADOS"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-stats.tsx
-msgid "affiliates.tittle.2"
-msgstr "TOTAL JOGADO"
+#~ msgid "affiliates.tittle.2"
+#~ msgstr "TOTAL JOGADO"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-stats.tsx
-msgid "affiliates.tittle.3"
-msgstr "TOTAL DEPOSITADO"
+#~ msgid "affiliates.tittle.3"
+#~ msgstr "TOTAL DEPOSITADO"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -685,11 +735,6 @@ msgid "battle.item.percentage.create.mode_not_available"
 msgstr "O modo não está disponível."
 
 #. js-lingui-explicit-id
-#: src/app/battles/components/battle-tile.tsx
-msgid "battle.open"
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
 msgid "battle.options"
 msgstr "Opções de batalha"
@@ -776,8 +821,8 @@ msgstr "Modo Terminal"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
-#~ msgid "battle.preparing.join"
-#~ msgstr "Entrar"
+msgid "battle.preparing.join"
+msgstr "Entrar"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
@@ -786,8 +831,8 @@ msgstr "Usuário desconhecido"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
-#~ msgid "battle.view"
-#~ msgstr "Ver"
+msgid "battle.view"
+msgstr "Ver"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
@@ -1308,12 +1353,12 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/dice/components/dice-bet-container.tsx
-msgid "diceBetContainer.onWin"
+msgid "diceBetContainer.onLose"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/dice/components/dice-bet-container.tsx
-msgid "diceBetContainer.on_lose"
+msgid "diceBetContainer.onWin"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1324,6 +1369,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/app/dice/components/dice-bet-container.tsx
 msgid "diceBetContainer.playAmount"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.profitOnWin"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1347,13 +1397,18 @@ msgstr "Política Antispam"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
-msgid "enable"
-msgstr "Ativar"
+#~ msgid "enable"
+#~ msgstr "Ativar"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
-msgid "enabled"
-msgstr "Ativado"
+msgid "enable-2fa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/profile/components/overview-settings.tsx
+#~ msgid "enabled"
+#~ msgstr "Ativado"
 
 #. js-lingui-explicit-id
 #: src/components/bet-input.tsx
@@ -2027,13 +2082,18 @@ msgstr "Conectar"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-connect-accounts.tsx
-msgid "profile.connectAccounts"
-msgstr "Conectar contas"
+#~ msgid "profile.connectAccounts"
+#~ msgstr "Conectar contas"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-connect-accounts.tsx
 msgid "profile.connected"
 msgstr "Conectado"
+
+#. js-lingui-explicit-id
+#: src/app/profile/components/overview-connect-accounts.tsx
+msgid "profile.connectedAccounts"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/verification.tsx
@@ -2188,8 +2248,8 @@ msgstr "Classificação"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/safety.tsx
-msgid "profile.statistics"
-msgstr "Estatísticas"
+#~ msgid "profile.statistics"
+#~ msgstr "Estatísticas"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-statistics.tsx
@@ -2369,8 +2429,8 @@ msgstr "Visão geral"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview.tsx
-msgid "referrals.referrals"
-msgstr "Indicações"
+#~ msgid "referrals.referrals"
+#~ msgstr "Indicações"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview.tsx

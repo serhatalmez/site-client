@@ -2,14 +2,30 @@ import Image from "next/image";
 import React from "react";
 
 import type { IAffiliate } from "@/features/affiliates/types";
-import { cn } from "@/lib/utils";
-
 import { TierList } from "./tiers";
 
 function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
+  const currentTier = TierList[affiliate.level ? affiliate.level - 1 : 0];
+  const nextTier = TierList[affiliate.level ? affiliate.level : 0];
   return (
-    <div className="flex w-full flex-col gap-3">
-      <div className="h-2 w-full rounded bg-dark-1">
+    <div className="flex w-full items-center gap-4">
+      <div className="flex items-center gap-1">
+        <Image
+          src={currentTier.icon}
+          alt="tier"
+          width={20}
+          height={24}
+          className="pt-0.5"
+          unoptimized
+        />
+        <div
+          className="text-sm font-semibold"
+          style={{ color: currentTier.color }}
+        >
+          {currentTier.name}
+        </div>
+      </div>
+      <div className="h-2 w-[200px] rounded bg-dark-1">
         <div
           className="h-2 rounded bg-primary"
           style={{
@@ -17,7 +33,23 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
           }}
         />
       </div>
-      {affiliate.level && (
+      <div className="flex items-center gap-1">
+        <Image
+          src={nextTier.icon}
+          alt="tier"
+          width={20}
+          height={24}
+          className="pt-0.5"
+          unoptimized
+        />
+        <div
+          className="text-sm font-semibold whitespace-nowrap"
+          style={{ color: nextTier.color }}
+        >
+          {nextTier.name}
+        </div>
+      </div>
+      {/* {affiliate.level && (
         <div className="flex items-center justify-stretch gap-2">
           {TierList.map((tier, i) => (
             <div
@@ -52,7 +84,7 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
             </div>
           ))}
         </div>
-      )}
+      )} */}
     </div>
   );
 }

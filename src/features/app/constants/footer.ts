@@ -52,12 +52,33 @@ const AboutUs: FooterMenuItemType[] = [
     href: "/provably-fair",
   },
   {
-    name: defineMessage({ id: "footer.links.tos", message: "TOS" }),
-    href: "/tos",
+    name: defineMessage({ id: "footer.links.faq", message: "FAQ" }),
+    href: "/legal?tab=faq",
   },
   {
-    name: defineMessage({ id: "footer.links.faq", message: "FAQ" }),
-    href: "/faq",
+    name: defineMessage({ id: "footer.links.tos", message: "TOS" }),
+    href: "/legal?tab=tos",
+  },
+  {
+    name: defineMessage({
+      id: "footer.links.privacypolicy",
+      message: "Privacy Policy",
+    }),
+    href: "/legal?tab=privacypolicy",
+  },
+  {
+    name: defineMessage({
+      id: "footer.links.refundpolicy",
+      message: "Refund Policy",
+    }),
+    href: "/legal?tab=refundpolicy",
+  },
+  {
+    name: defineMessage({
+      id: "footer.links.legalpolicy",
+      message: "Legal Policy",
+    }),
+    href: "/legal?tab=legalpolicy",
   },
 ];
 
@@ -158,3 +179,4 @@ const PaymentProviders = [
 ];
 
 export { FooterMenu, PaymentProviders };
+

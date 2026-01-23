@@ -83,7 +83,7 @@ export default function Tiers({ affiliate }: { affiliate: IAffiliate | null }) {
   // }
 
   return (
-    <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
+    <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
       {TierList.map((tier, i) => (
         <TierCard
           key={i}
@@ -97,3 +97,4 @@ export default function Tiers({ affiliate }: { affiliate: IAffiliate | null }) {
 
 export { TierList };
 export type { TierProps };
+

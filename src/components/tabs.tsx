@@ -115,7 +115,7 @@ const Tabs = ({
             <button
               key={"tab.name" + index}
               className={cn(
-                "flex-grow relative cursor-pointer select-none h-10 p-3 font-semibold rounded-lg flex items-center justify-center gap-1.5 outline-none",
+                "flex-grow relative cursor-pointer select-none h-10 p-3 font-semibold rounded-lg flex items-center justify-center gap-2 outline-none",
                 "transition-colors duration-150",
                 "text-black",
                 "group",

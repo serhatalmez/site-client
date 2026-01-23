@@ -14,7 +14,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-black hover:bg-primary-hover active:translate-y-0.5",
         flat: "bg-primary text-black hover:bg-yellow-1",
-        white: "bg-light-1 text-black hover:bg-[#E6E6E6]",
+        white: "bg-light-1 text-dark-3 hover:bg-[#E6E6E6]",
         brokenWhite: "bg-primary-hover text-black hover:bg-primary",
         green:
           "bg-green-5 text-black hover:bg-[#26FF80] active:translate-y-0.5",
