@@ -76,7 +76,7 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full sm:w-full md:w-full flex-col overflow-hidden hover:bg-dark-2 transition-colors duration-100 ease-in-out
+        `z-5 relative flex w-full sm:w-full md:w-full flex-col overflow-hidden hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
         items-center cursor-pointer bg-dark-1 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}

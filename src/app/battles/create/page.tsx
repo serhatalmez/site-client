@@ -5,10 +5,9 @@ import { CreateBattleHeader } from "./components/create-battle-header";
 
 export default function CreateBattlePage() {
   return (
-    <div className="main-padding flex w-full flex-col items-center gap-6">
+    <div className="main-padding flex w-full flex-col items-center gap-8">
       <CreateBattleHeader />
       <CreateBattleForm />
-      <CreateBattleCases />
       <CreateBattleFooter />
     </div>
   );

@@ -107,7 +107,12 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           </div>
         </div>
         {!isUserEmpty && (
-          <span className={cn("inline-flex gap-1.5 text-white")}>
+          <span
+            className={cn(
+              "inline-flex items-center text-medium gap-1 text-white",
+              priceColor,
+            )}
+          >
             <AnimatedNumber
               value={amount.amount}
               className="text-sm"

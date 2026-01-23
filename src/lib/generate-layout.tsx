@@ -5,14 +5,14 @@ import { getSiteConfig } from "./site-config";
 const siteConfig = getSiteConfig();
 
 const generateLayoutMetadata = async (page: string): Promise<Metadata> => {
-  const data = await getPageBySlug(page);
+  // const data = await getPageBySlug(page);
+  const data = {};
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title: data?.title || `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
-    description:
-      data?.seo?.metaDescription ||
-      siteConfig.description,
+    title:
+      data?.title || `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
+    description: data?.seo?.metaDescription || siteConfig.description,
     keywords: data?.seo?.metaKeywords || [
       "cs2",
       "cases",
@@ -34,17 +34,15 @@ const generateLayoutMetadata = async (page: string): Promise<Metadata> => {
         },
       ],
       siteName: siteConfig.siteName,
-      title: data?.title || `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
-      description:
-        data?.seo?.metaDescription ||
-        siteConfig.description,
+      title:
+        data?.title || `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
+      description: data?.seo?.metaDescription || siteConfig.description,
     },
     twitter: {
       card: "summary_large_image",
-      title: data?.title || `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
-      description:
-        data?.seo?.metaDescription ||
-        siteConfig.description,
+      title:
+        data?.title || `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
+      description: data?.seo?.metaDescription || siteConfig.description,
       creator: "@csgoldbet",
       images: [data?.ogImage || siteConfig.ogImage],
     },
@@ -59,4 +57,3 @@ const generateLayoutMetadata = async (page: string): Promise<Metadata> => {
 };
 
 export { generateLayoutMetadata };
-

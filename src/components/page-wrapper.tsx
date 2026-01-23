@@ -81,8 +81,8 @@ const PageWrapper = ({
           <m.div
             key={pathname} // Add key to trigger animation on route change
             animate={{ opacity: 1, translateY: 0 }}
-            initial={{ opacity: 0, translateY: 30 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, translateY: 20 }}
+            transition={{ duration: 0.35, ease: "easeInOut" }}
             className={cn(
               "hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center",
               paddingYClass,

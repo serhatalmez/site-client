@@ -11,7 +11,7 @@ const VolatilityDisplayer = ({
   const level = getVolatilityLevel(volatility);
 
   return (
-    <div className={cn("flex w-full flex-col", className)}>
+    <div className={cn("inline-flex w-full flex-col", className)}>
       <div className="relative flex h-1 w-full gap-0.5">
         <div
           className={cn("w-full rounded-l-lg bg-dark-2", {

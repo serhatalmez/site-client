@@ -7,26 +7,22 @@ export const getPriceColor = (playerMode: BattlePlayerMode, seat: number) => {
   if (!playerMode) return "";
 
   if (playerMode === BattlePlayerMode.TWO_V_TWO) {
-    return seat < 2
-      ? "bg-[#25392E] text-green-1"
-      : "bg-[#463124] text-[#FF9640]";
+    return seat < 2 ? "text-green-1" : "text-[#FF9640]";
   }
 
   if (playerMode === BattlePlayerMode.THREE_V_THREE) {
-    return seat < 3
-      ? "bg-[#25392E] text-green-1"
-      : "bg-[#463124] text-[#FF9640]";
+    return seat < 3 ? "text-green-1" : "text-[#FF9640]";
   }
 
   switch (seat) {
     case 0:
-      return "bg-[#25392E] text-green-1";
+      return "text-green-1";
     case 1:
-      return "bg-[#463124] text-[#FF9640]";
+      return "text-[#FF9640]";
     case 2:
-      return "bg-[#38325A] text-purple-2";
+      return "text-purple-2";
     case 3:
-      return "bg-red-4 text-red-2";
+      return "text-red-2";
     default:
       return "";
   }

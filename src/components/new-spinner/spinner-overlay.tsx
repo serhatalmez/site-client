@@ -40,11 +40,12 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const containerClasses = useMemo(
       () =>
         cn(
-          "relative h-[290px] w-full overflow-hidden rounded-lg border-2 border-dark-2 bg-dark-2 md:h-[430px]",
-          twoRows && "!h-[500px] md:!h-[600px]",
+          "relative h-[500px] w-full overflow-hidden rounded-lg border-2 border-dark-2 bg-dark-2 md:h-[430px] transition-all duration-300 ease-in-out",
+          twoRows && "h-[400px] md:h-[500px]",
+          twoRows && isSpinning && "!h-[500px] md:!h-[600px]",
           className,
         ),
-      [twoRows, className],
+      [twoRows, isSpinning, className],
     );
 
     const arrowContainerClasses = useMemo(
@@ -59,8 +60,9 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const contentClasses = useMemo(
       () =>
         cn(
-          "relative flex size-full items-center justify-center !overflow-hidden",
+          "relative flex size-full items-center justify-center !overflow-hidden max-md:grid max-md:grid-cols-2",
           "flex-row",
+          twoRows && "grid grid-cols-3",
         ),
       [],
     );
@@ -72,10 +74,10 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
         }
         className={containerClasses}
       >
-        {/* {twoRows ? (
+        {twoRows ? (
           <div
             className={cn(
-              isSpinning && "opacity-0",
+              !isSpinning && "opacity-0",
               "pointer-events-none absolute inset-0",
             )}
           >
@@ -101,7 +103,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
             />
           </div>
         ) : (
-          <div className={cn(isSpinning && "opacity-0", "absolute size-full")}>
+          <div className={cn(!isSpinning && "opacity-0", "absolute size-full")}>
             <span className={arrowContainerClasses}>
               <Arrow className={!vertical ? "z-[999] rotate-90" : "z-[999]"} />
               <Arrow
@@ -111,16 +113,8 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
               />
             </span>
           </div>
-        )} */}
-        {/* 
-        <div
-          className={cn("absolute inset-0 pointer-events-none")}
-          style={{
-            backgroundImage: vertical
-              ? "linear-gradient(to bottom, #15181F, transparent 10%, transparent 90%, #15181F)"
-              : "linear-gradient(to right, #15181F, transparent 10%, transparent 90%, #15181F)",
-          }}
-        /> */}
+        )}
+
         <div className={cn(contentClasses, "z-40")}>
           {children}
 

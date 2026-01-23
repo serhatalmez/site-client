@@ -60,9 +60,9 @@ export function CreateBattleCases() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="font-medium text-light-2">
+      <span className="font-medium text-light-3 text-sm">
         <Trans id="battle.create.cases">Cases</Trans>
-      </div>
+      </span>
       <CaseSelector />
       <div className="grid grid-cols-[repeat(auto-fill,_minmax(133px,_1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(141px,_1fr))]">
         <div

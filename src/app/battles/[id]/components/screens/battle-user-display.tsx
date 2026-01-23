@@ -19,7 +19,6 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
                 : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
             }
             loading="eager"
-           
             preload
             alt="user avatar"
             className="size-12 rounded-full shadow-[0px_0px_32px_0px_rgba(88,246,123,0.5)] ring-2 ring-offset-2 ring-offset-dark-2 ring-green-1"
@@ -35,14 +34,19 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
         </div>
       )}
       {user && (
-        <div className="flex items-center justify-center text-center font-semibold text-white text-sm truncate w-24 gap-1">
-          <LevelArea
-            level={user.currentLevel.Level}
-            rank={user.currentLevel.Tier}
-            role={user.role}
-            size={"sm"}
-          />
-          {formatName(user.seat, user.id, user.username)}
+        <div className="flex items-center justify-center font-semibold text-white gap-0.5">
+          {!user.isBot && (
+            <LevelArea
+              level={user.currentLevel.Level}
+              rank={user.currentLevel.Tier}
+              role={user.role}
+              size={"sm"}
+            />
+          )}
+
+          <span className="truncate w-full">
+            {formatName(user.seat, user.id, user.username)}
+          </span>
         </div>
       )}
     </div>

@@ -32,13 +32,13 @@ interface CreateBattleGamemodeItemProps {
 }
 
 const BorderColorsForTitleType = {
-  Normal: "border-primary",
+  Normal: "border-yellow-2",
   Group: "border-[#71E42A]",
   Team: "border-[#FF4D4D]",
 };
 
 const IconColorsForTitleType = {
-  Normal: "text-primary",
+  Normal: "text-yellow-2",
   Group: "text-[#71E42A]",
   Team: "text-[#FF4D4D]",
 };
@@ -117,83 +117,81 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   return (
     <div
       className={twMerge(
-        "flex flex-col gap-6 p-6 border-l-2 w-full bg-dark-3 rounded transition-colors duration-200 ease-out",
-        BorderColorsForTitleType[itemType],
-        !shouldHighlight && "border-transparent",
+        "flex items-center justify-center gap-4 p-4 border-l-2 w-full bg-dark-1 rounded-lg border-transparent transition-colors duration-200 ease-out",
+        shouldHighlight && BorderColorsForTitleType[itemType],
+        !shouldHighlight && "bg-dark-2",
         !isSelectable && "opacity-50 cursor-not-allowed",
       )}
-      style={
-        shouldHighlight && isSelectable
-          ? {
-              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemType]} 0%, #181A22 50%)`,
-            }
-          : {}
-      }
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <ItemIcon
+      <ItemIcon
+        className={twMerge(
+          "text-light-3 transition-colors duration-200 ease-out size-6 mx-3",
+          shouldHighlight && IconColorsForTitleType[itemType],
+        )}
+      />
+      <div className="flex flex-col gap-2 w-full">
+        <div className="flex items-center justify-between">
+          <span
             className={twMerge(
-              "text-[#707689] transition-colors duration-200 ease-out",
-              shouldHighlight && IconColorsForTitleType[itemType],
-            )}
-          />
-          <div
-            className={twMerge(
-              "font-bold text-white",
+              "font-bold text-white text-sm",
               !isSelectable && "text-gray-500",
             )}
           >
             <Trans id={itemTitleId} message={itemTitleDefault} />
-          </div>
+          </span>
+
+          <TooltipProvider delayDuration={0}>
+            <Tooltip>
+              <TooltipTrigger>
+                <InfoFilled className="size-4 text-light-4" />
+              </TooltipTrigger>
+              <TooltipContent>
+                <Trans
+                  id={itemDescriptionId}
+                  message={itemDescriptionDefault}
+                />
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </div>
-        <TooltipProvider delayDuration={0}>
-          <Tooltip>
-            <TooltipTrigger>
-              <InfoFilled className="size-5 text-light-4" />
-            </TooltipTrigger>
-            <TooltipContent>
-              <Trans id={itemDescriptionId} message={itemDescriptionDefault} />
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </div>
-      <div
-        className={twMerge(
-          "flex w-fit items-center gap-1 rounded-md bg-dark-1 p-1 pb-1.5",
-          !shouldHighlight && "bg-dark-2 border-none",
-        )}
-      >
-        {data.map((item) => {
-          const isValid = isValidPlayerMode(item.value);
-          return (
-            <Button
-              key={item.value}
-              size="sm"
-              variant={
-                (selectedMode === itemGamemode &&
-                  selectedVersus === item.value) ||
-                (isSpecialMode &&
-                  selectedVersus === item.value &&
-                  itemTitleDefault !== "Group")
-                  ? "default"
-                  : "ghost"
-              }
-              onClick={() => {
-                if (isSelectable && isValid) {
-                  onSelect(itemGamemode, item.value as BattlePlayerMode);
+        <div
+          className={twMerge(
+            "flex w-fit items-center gap-1 rounded-xl bg-dark-2 p-1 border border-transparent",
+            !shouldHighlight && "bg-dark-1",
+          )}
+        >
+          {data.map((item) => {
+            const isValid = isValidPlayerMode(item.value);
+            return (
+              <Button
+                key={item.value}
+                size="sm"
+                variant={
+                  (selectedMode === itemGamemode &&
+                    selectedVersus === item.value) ||
+                  (isSpecialMode &&
+                    selectedVersus === item.value &&
+                    itemTitleDefault !== "Group")
+                    ? "default"
+                    : "ghost"
                 }
-              }}
-              className={twMerge(
-                "font-semibold",
-                (!isValid || !isSelectable) && "opacity-50 cursor-not-allowed",
-              )}
-              disabled={!isValid || !isSelectable}
-            >
-              {item.label}
-            </Button>
-          );
-        })}
+                onClick={() => {
+                  if (isSelectable && isValid) {
+                    onSelect(itemGamemode, item.value as BattlePlayerMode);
+                  }
+                }}
+                className={twMerge(
+                  "font-semibold",
+                  (!isValid || !isSelectable) &&
+                    "opacity-50 cursor-not-allowed",
+                )}
+                disabled={!isValid || !isSelectable}
+              >
+                {item.label}
+              </Button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

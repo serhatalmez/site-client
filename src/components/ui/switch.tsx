@@ -5,12 +5,12 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const switchVariants = cva(
-  "peer inline-flex shrink-0 cursor-pointer items-center rounded bg-dark-3 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-yellow-4",
+  "peer inline-flex shrink-0 cursor-pointer items-center rounded-full bg-dark-1 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-green-4",
   {
     variants: {
       size: {
-        default: "h-8 w-16",
-        sm: "h-6 w-9",
+        default: "h-8 w-10",
+        sm: "h-6 w-10",
         lg: "h-10 w-20",
       },
     },
@@ -21,13 +21,13 @@ const switchVariants = cva(
 );
 
 const thumbVariants = cva(
-  "pointer-events-none ml-0.5 flex items-center justify-center rounded bg-light-2 text-foreground shadow-switch-default transition-all duration-300 ease-in-out data-[state=checked]:bg-primary data-[state=checked]:text-black/80 data-[state=checked]:shadow-switch-primary",
+  "pointer-events-none ml-0.5 flex items-center justify-center rounded-full bg-light-3 text-foreground shadow-switch-default transition-all duration-300 ease-in-out data-[state=checked]:bg-green-1 data-[state=checked]:text-black/80 data-[state=checked]:shadow-[0_0_6px_0_#00FF6A]",
   {
     variants: {
       size: {
         default:
-          "size-[18px] data-[state=checked]:translate-x-[28px] data-[state=unchecked]:translate-x-px",
-        sm: "size-[18px] data-[state=checked]:translate-x-[14px] data-[state=unchecked]:translate-x-0",
+          "size-[18px] data-[state=checked]:translate-x-[20px] data-[state=unchecked]:translate-x-px",
+        sm: "size-[18px] data-[state=checked]:translate-x-[17px] data-[state=unchecked]:translate-x-px",
         lg: "size-8 data-[state=checked]:translate-x-[35px] data-[state=unchecked]:translate-x-px",
       },
     },
@@ -38,7 +38,8 @@ const thumbVariants = cva(
 );
 
 interface SwitchProps
-  extends React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>,
+  extends
+    React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>,
     VariantProps<typeof switchVariants> {
   logo?: boolean;
 }
@@ -60,4 +61,3 @@ const Switch = React.forwardRef<
 Switch.displayName = SwitchPrimitives.Root.displayName;
 
 export { Switch, switchVariants };
-

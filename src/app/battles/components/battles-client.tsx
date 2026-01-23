@@ -6,7 +6,10 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useCallback, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
+import {
+  BATTLE_LIST_SORT_OPTIONS,
+  BATTLES_QUERY_KEYS,
+} from "@/features/battles/constants";
 import { getActiveBattles, getMeBattles } from "@/features/battles/domain";
 import type {
   CaseBattleInterface,
@@ -23,7 +26,8 @@ import Loading from "@/app/loading";
 export function BattlesClient() {
   const queryClient = useQueryClient();
 
-  const [currentSort, setCurrentSort] = useState<SortOption>("LATEST");
+  const [currentSort, setCurrentSort] =
+    useState<keyof typeof BATTLE_LIST_SORT_OPTIONS>("LATEST");
   const [activeTab, setActiveTab] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
@@ -31,7 +35,7 @@ export function BattlesClient() {
   useJoinRoom("case");
 
   const getSortParams = (
-    sortOption: SortOption,
+    sortOption: keyof typeof BATTLE_LIST_SORT_OPTIONS,
   ): { sortBy: string; sortType: "asc" | "desc" } => {
     switch (sortOption) {
       case "LATEST":

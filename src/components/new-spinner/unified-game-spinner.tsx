@@ -120,14 +120,31 @@ const GameSpinner = React.memo(function GameSpinner({
     [isGoldenSpin, debugForceGoldenSpin],
   );
 
+  // Helper function to check if item should be shown as gold
+  const shouldShowAsGold = useCallback(
+    (item: CaseSkinInterface): boolean => {
+      if (debugForceGoldenSpin) return true;
+      if (!crate?.price) return false;
+      return isGoldenSpin && item.price >= crate.price * 3;
+    },
+    [isGoldenSpin, crate?.price, debugForceGoldenSpin],
+  );
+
+  // Check if current winning item is eligible for golden spin
+  const isCurrentItemGolden = useMemo(() => {
+    return winningItem ? shouldShowAsGold(winningItem) : false;
+  }, [winningItem, shouldShowAsGold]);
+
   // Fast spin timing adjustments
   const spinTimings = useMemo(
     () => ({
       runningDuration: (() => {
-        const serverMs = isFastSpin
-          ? serverInfo?.caseTimings?.FAST_SPIN
-          : serverInfo?.caseTimings?.NORMAL_SPIN;
-        // server provides ms; we need seconds for framer-motion
+        const serverMs = serverInfo?.caseTimings?.NORMAL_SPIN;
+
+        return (serverMs as number) / 1000;
+      })(),
+      fastRunningDuration: (() => {
+        const serverMs = serverInfo?.caseTimings?.FAST_SPIN;
         return (serverMs as number) / 1000;
       })(),
       correctionDuration: isFastSpin
@@ -139,7 +156,7 @@ const GameSpinner = React.memo(function GameSpinner({
       goldenAnimationDuration: serverInfo?.caseTimings
         ?.GOLDEN_ANIMATION as number,
     }),
-    [isFastSpin],
+    [isFastSpin, items],
   );
 
   const itemSize = useMemo(
@@ -151,16 +168,6 @@ const GameSpinner = React.memo(function GameSpinner({
   );
 
   const gap = SPINNER_CONSTANTS.GAP;
-
-  // Helper function to check if item should be shown as gold
-  const shouldShowAsGold = useCallback(
-    (item: CaseSkinInterface): boolean => {
-      if (debugForceGoldenSpin) return true;
-      if (!crate?.price) return false;
-      return isGoldenSpin && item.price >= crate.price * 3;
-    },
-    [isGoldenSpin, crate?.price, debugForceGoldenSpin],
-  );
 
   // Generic animation function for switching items with smooth transitions
   const animateItemSwitch = useCallback(
@@ -233,11 +240,6 @@ const GameSpinner = React.memo(function GameSpinner({
     },
     [controls, orientation, itemSize, gap],
   );
-
-  // Check if current winning item is eligible for golden spin
-  const isCurrentItemGolden = useMemo(() => {
-    return winningItem ? shouldShowAsGold(winningItem) : false;
-  }, [winningItem, shouldShowAsGold]);
 
   // Debug information is now available through the DebugContainer component
 
@@ -370,7 +372,7 @@ const GameSpinner = React.memo(function GameSpinner({
   }, [items, orientation, itemSize]);
 
   const calculateRandomOffset = useCallback(() => {
-    const maxOffset = (itemSize / 2) * 0.95; // 95% of half item size
+    const maxOffset = (itemSize / 2) * 0.8; // 95% of half item size
     return Math.floor(Math.random() * (2 * maxOffset + 1)) - maxOffset;
   }, [itemSize]);
 
@@ -461,7 +463,7 @@ const GameSpinner = React.memo(function GameSpinner({
               animationStateRef.current = "running";
 
               // Start the second spin immediately
-              startRunningAnimation(items);
+              startRunningAnimation(items, winningItem as CaseSkinInterface);
             });
           }
         },
@@ -539,7 +541,13 @@ const GameSpinner = React.memo(function GameSpinner({
 
       log(`No winning drop - resetting spinner state`);
 
-      setWinningItem(drop);
+      setWinningItem({
+        ...drop,
+        additionalData: {
+          ...drop?.additionalData,
+          roundIndex: round,
+        },
+      });
 
       log(
         `New winning drop received: name="${drop.name}", price=${drop.price}, goldenEligible=${shouldShowAsGold(drop) ? "true" : "false"}`,
@@ -548,8 +556,11 @@ const GameSpinner = React.memo(function GameSpinner({
   }, [drop, round, log, shouldShowAsGold]);
 
   const startRunningAnimation = useCallback(
-    (generatedItems: CaseSkinInterface[]) => {
-      if (!winningItem || !spinnerContainer.current) return;
+    (
+      generatedItems: CaseSkinInterface[],
+      passedWinningItem: CaseSkinInterface,
+    ) => {
+      if (!passedWinningItem || !spinnerContainer.current) return;
 
       const containerCenter =
         orientation === "vertical"
@@ -557,20 +568,25 @@ const GameSpinner = React.memo(function GameSpinner({
           : spinnerContainer.current.offsetWidth / 2;
 
       // Use current center index + RUN_AHEAD_ITEMS for winning index (dynamic positioning)
+
+      const runningGoldenSpin =
+        isGoldenSpinActiveRef.current && isCurrentItemGolden;
+
       const winningIndex =
-        (SPINNER_CONSTANTS.START_INDEX + (isFastSpin ? 20  : 40)) %
+        (SPINNER_CONSTANTS.START_INDEX +
+          (isFastSpin && !runningGoldenSpin ? 20 : 40)) %
         SPINNER_CONSTANTS.NUMBER_OF_ITEMS;
 
       log(
-        `Start spinning: targetIndex=${winningIndex}, item="${winningItem.name}", duration=${spinTimings.runningDuration}s`,
+        `Start spinning: targetIndex=${winningIndex}, item="${passedWinningItem.name}", duration=${spinTimings.runningDuration}s`,
       );
 
       // Prepare items for spinning - golden dummy for first golden spin, actual item otherwise
       const newItems = [...generatedItems];
       newItems[winningIndex] =
-        isCurrentItemGolden && !isGoldenSpinActiveRef.current
+        isCurrentItemGolden && !runningGoldenSpin
           ? GOLD_DUMMY_ITEM
-          : winningItem;
+          : passedWinningItem;
 
       setItems(newItems);
 
@@ -591,7 +607,10 @@ const GameSpinner = React.memo(function GameSpinner({
           y: finalY,
           x: finalX,
           transition: {
-            duration: spinTimings.runningDuration,
+            duration:
+              !runningGoldenSpin && isFastSpin
+                ? spinTimings.fastRunningDuration
+                : spinTimings.runningDuration,
             ease: [0.1, -0.1, 0.25, 1],
           },
         })
@@ -601,7 +620,6 @@ const GameSpinner = React.memo(function GameSpinner({
         });
     },
     [
-      winningItem,
       orientation,
       items,
       calculateRandomOffset,
@@ -621,9 +639,9 @@ const GameSpinner = React.memo(function GameSpinner({
 
       log(`Triggering spin animation`);
       animationStateRef.current = "running";
-      startRunningAnimation(items);
+      startRunningAnimation(items, winningItem);
     }
-  }, [winningItem, round]);
+  }, [winningItem]);
 
   const containerStyle = useMemo(
     () =>
@@ -706,6 +724,15 @@ const GameSpinner = React.memo(function GameSpinner({
           />
         ))}
       </motion.div>
+      <div
+        className={cn("absolute inset-0 pointer-events-none size-full")}
+        style={{
+          backgroundImage:
+            orientation === "vertical"
+              ? "linear-gradient(to bottom, #161B20, transparent 20%, transparent 80%, #161B20)"
+              : "linear-gradient(to right, #161B20, transparent 20%, transparent 80%, #161B20)",
+        }}
+      />
     </div>
   );
 });

@@ -112,7 +112,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     >
       <div
         className={cn(
-          "size-96 bg-radient-circle-c to-transparent absolute rounded-full",
+          "size-64 bg-radient-circle-c to-transparent absolute rounded-full",
           user.username ? "from-green-1/10" : "from-light-3/10",
         )}
         style={{
@@ -147,7 +147,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           <Loader
             className={cn(
               user.username ? "text-green-1" : "text-light-3",
-              "size-8 mt-4 animate-spin",
+              "size-8 mt-4 animate-slow-spin",
             )}
           />
         )}

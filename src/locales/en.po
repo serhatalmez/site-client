@@ -17,15 +17,22 @@ msgstr ""
 msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
 msgstr "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
 
+#: src/features/battles/constants.ts
+msgid "10 .00 - 25.00"
+msgstr "10 .00 - 25.00"
+
 #: src/app/profile/components/transactions.tsx
 msgid "Type"
 msgstr "Type"
+
+#: src/features/battles/constants.ts
+msgid "100.00 - 250.00"
+msgstr "100.00 - 250.00"
 
 #: src/app/faq/constants/questions.ts
 msgid "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
 msgstr "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
 
-#: src/features/battles/constants.ts
 #: src/features/battles/constants.ts
 msgid "Medium Risk"
 msgstr "Medium Risk"
@@ -38,7 +45,6 @@ msgstr "Spin"
 #~ msgid "cases.header.price_range"
 #~ msgstr "Price"
 
-#: src/features/battles/constants.ts
 #: src/features/battles/constants.ts
 msgid "High Risk"
 msgstr "High Risk"
@@ -55,6 +61,10 @@ msgstr "Battle not found"
 msgid "Deactivated At"
 msgstr "Deactivated At"
 
+#: src/features/battles/constants.ts
+msgid "Lowest Prize"
+msgstr "Lowest Prize"
+
 #: src/app/battles/components/detail-overlay.tsx
 msgid "Odds"
 msgstr "Odds"
@@ -62,6 +72,10 @@ msgstr "Odds"
 #: src/features/app/constants/games.ts
 msgid "Cases"
 msgstr "Cases"
+
+#: src/features/battles/constants.ts
+msgid "25.00 - 100.00"
+msgstr "25.00 - 100.00"
 
 #: src/app/leaderboard/page.tsx
 msgid "Weekly"
@@ -88,8 +102,8 @@ msgid "To contact the CSGold staff / support. please join the CSGold discord (cl
 msgstr "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
 
 #: src/app/battles/[id]/components/battle-header.tsx
-msgid "Case Battle"
-msgstr "Case Battle"
+#~ msgid "Case Battle"
+#~ msgstr "Case Battle"
 
 #: src/app/cases/components/case-header.tsx
 #~ msgid "cases.header.volatility"
@@ -139,6 +153,10 @@ msgid ""
 msgstr ""
 "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
 "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
+
+#: src/features/battles/constants.ts
+msgid "Most Popular"
+msgstr "Most Popular"
 
 #: src/app/faq/constants/questions.ts
 msgid "How do we prove our games are fair?"
@@ -205,9 +223,8 @@ msgstr ""
 "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
 "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
 
+#: src/features/battles/constants.ts
 #: src/app/upgrader/game/upgrader-items-list.tsx
-#: src/app/cases/components/cases-client.tsx
-#: src/app/cases/components/case-header.tsx
 msgid "All"
 msgstr "All"
 
@@ -229,6 +246,10 @@ msgstr ""
 "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
 "No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
 
+#: src/features/battles/constants.ts
+msgid "0.50 - 5.00"
+msgstr "0.50 - 5.00"
+
 #: src/app/profile/components/transactions.tsx
 #: src/app/profile/components/bets.tsx
 #: src/app/profile/components/bets.tsx
@@ -243,7 +264,6 @@ msgstr "Result"
 msgid "Redeem Code"
 msgstr "Redeem Code"
 
-#: src/features/battles/constants.ts
 #: src/features/battles/constants.ts
 msgid "Any Risk"
 msgstr "Any Risk"
@@ -268,9 +288,17 @@ msgstr "What kind of bugs are eligible for a bounty?"
 msgid "Why can't I deposit?"
 msgstr "Why can't I deposit?"
 
+#: src/app/cs2-cases/page.tsx
+msgid "Try adjusting your filters"
+msgstr "Try adjusting your filters"
+
 #: src/app/battles/components/detail-overlay.tsx
 msgid "Ticket Range"
 msgstr "Ticket Range"
+
+#: src/features/battles/constants.ts
+msgid "Highest Price"
+msgstr "Highest Price"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -449,8 +477,8 @@ msgstr "Hide your site activity from other users"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "any.price"
-msgstr "All"
+#~ msgid "any.price"
+#~ msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/case-selector.tsx
@@ -463,8 +491,8 @@ msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/battle-header.tsx
-msgid "battle.back"
-msgstr "Back"
+#~ msgid "battle.back"
+#~ msgstr "Back"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
@@ -518,18 +546,18 @@ msgstr "Terminal Mode"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/cases.tsx
-msgid "battle.cases.finished"
-msgstr "Finished"
+#~ msgid "battle.cases.finished"
+#~ msgstr "Finished"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/cases.tsx
-msgid "battle.cases.rounds"
-msgstr "Rounds"
+#~ msgid "battle.cases.rounds"
+#~ msgstr "Rounds"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/cases.tsx
-msgid "battle.cases.starting"
-msgstr "Starting"
+#~ msgid "battle.cases.starting"
+#~ msgstr "Starting"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
@@ -633,8 +661,8 @@ msgstr "Rounds"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-header.tsx
-msgid "battle.header.active"
-msgstr "Active Battles"
+#~ msgid "battle.header.active"
+#~ msgstr "Active Battles"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-header.tsx
@@ -655,6 +683,11 @@ msgstr "History"
 #: src/app/battles/create/components/create-battle-form-item-w-percentage.tsx
 msgid "battle.item.percentage.create.mode_not_available"
 msgstr "mode is not available."
+
+#. js-lingui-explicit-id
+#: src/app/battles/components/battle-tile.tsx
+msgid "battle.open"
+msgstr "Open Battle"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
@@ -743,8 +776,8 @@ msgstr "Terminal Mode"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
-msgid "battle.preparing.join"
-msgstr "Join Battle"
+#~ msgid "battle.preparing.join"
+#~ msgstr "Join Battle"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
@@ -753,8 +786,8 @@ msgstr "Unknown User"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-tile.tsx
-msgid "battle.view"
-msgstr "View Battle"
+#~ msgid "battle.view"
+#~ msgstr "View Battle"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/player-stats/player-stats.tsx
@@ -819,8 +852,8 @@ msgstr "Fill Bots"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/preparing-state.tsx
-msgid "battles.ready"
-msgstr "Ready"
+#~ msgid "battles.ready"
+#~ msgstr "Ready"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-client.tsx
@@ -859,23 +892,23 @@ msgstr "Withdraw Skins"
 
 #. js-lingui-explicit-id
 #: src/app/cases/[casesname]/case-header.tsx
-msgid "case.back"
-msgstr "Back"
+#~ msgid "case.back"
+#~ msgstr "Back"
 
 #. js-lingui-explicit-id
-#: src/app/cases/[casesname]/page.tsx
+#: src/app/cs2-cases/[slug]/components/spinner-with-controls.tsx
 msgid "case.buttons.demo"
 msgstr "Demo Spin"
 
 #. js-lingui-explicit-id
-#: src/app/cases/[casesname]/page.tsx
+#: src/app/cs2-cases/[slug]/components/spinner-with-controls.tsx
 msgid "case.buttons.open"
 msgstr "Open Case"
 
 #. js-lingui-explicit-id
 #: src/app/cases/[casesname]/case-contain.tsx
-msgid "case.contains.items"
-msgstr "Items in this case"
+#~ msgid "case.contains.items"
+#~ msgstr "Items in this case"
 
 #. js-lingui-explicit-id
 #: src/components/modals/inspect-reward-case.tsx
@@ -899,8 +932,8 @@ msgstr "Items in this case"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "case.search.placeholder"
-msgstr "Search for cases..."
+#~ msgid "case.search.placeholder"
+#~ msgstr "Search for cases..."
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/case-selector.tsx
@@ -954,23 +987,23 @@ msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "cases.header.sort_most_popular"
-msgstr "Most Popular"
+#~ msgid "cases.header.sort_most_popular"
+#~ msgstr "Most Popular"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "cases.header.sort_newest"
-msgstr "Newest"
+#~ msgid "cases.header.sort_newest"
+#~ msgstr "Newest"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "cases.header.sort_price_asc"
-msgstr "Lowest Price"
+#~ msgid "cases.header.sort_price_asc"
+#~ msgstr "Lowest Price"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
-msgid "cases.header.sort_price_desc"
-msgstr "Highest Price"
+#~ msgid "cases.header.sort_price_desc"
+#~ msgstr "Highest Price"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/case-header.tsx
@@ -979,13 +1012,13 @@ msgstr "Highest Price"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/cases-client.tsx
-msgid "cases.no_cases_found"
-msgstr "No cases found"
+#~ msgid "cases.no_cases_found"
+#~ msgstr "No cases found"
 
 #. js-lingui-explicit-id
 #: src/app/cases/components/cases-client.tsx
-msgid "cases.try_adjusting_filters"
-msgstr "Try adjusting your filters"
+#~ msgid "cases.try_adjusting_filters"
+#~ msgstr "Try adjusting your filters"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
@@ -1188,17 +1221,19 @@ msgid "chat.players_count"
 msgstr "Online: "
 
 #. js-lingui-explicit-id
+#: src/components/chat/app-rain-secondary.tsx
 #: src/components/chat/app-rain-popup.tsx
 msgid "chat.rain.join"
 msgstr "Join"
 
 #. js-lingui-explicit-id
+#: src/components/chat/app-rain-secondary.tsx
 #: src/components/chat/app-rain-popup.tsx
 msgid "chat.rain.joined"
 msgstr "Joined"
 
 #. js-lingui-explicit-id
-#: src/components/chat/app-rain-popup.tsx
+#: src/components/chat/app-rain-secondary.tsx
 msgid "chat.rain.tip"
 msgstr "Tip Rain"
 
@@ -1252,6 +1287,14 @@ msgstr "Join our Discord for more info"
 msgid "creatorProgram.title"
 msgstr "Creator Program"
 
+#: src/features/battles/constants.ts
+msgid "250.00 - 500.00"
+msgstr "250.00 - 500.00"
+
+#: src/features/battles/constants.ts
+msgid "Newest"
+msgstr "Newest"
+
 #. js-lingui-explicit-id
 #: src/components/ui/datatable.tsx
 msgid "data.search.placeholder"
@@ -1261,6 +1304,43 @@ msgstr "Search..."
 #: src/components/ui/table/data-table-search.tsx
 msgid "data.table.search.placeholder"
 msgstr "Search {key}..."
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.increase"
+msgstr "Increase"
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.onWin"
+msgstr "On Win"
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.on_lose"
+msgstr "On Lose"
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.placeBet"
+msgstr "Place Bet"
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.playAmount"
+msgstr "Bet Amount"
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.reset"
+msgstr "Reset"
+
+#. js-lingui-explicit-id
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "diceBetContainer.startAutobet"
+msgstr "Start Autobet"
 
 #: src/constants/rules-cards.ts
 msgid "No-Spam Policy"
@@ -1579,9 +1659,12 @@ msgstr "The following information is regarding the current game as of opening of
 #~ msgstr "Show More"
 
 #: src/features/battles/constants.ts
-#: src/features/battles/constants.ts
 msgid "Low Risk"
 msgstr "Low Risk"
+
+#: src/features/battles/constants.ts
+msgid "Lowest Price"
+msgstr "Lowest Price"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx
@@ -1610,24 +1693,23 @@ msgstr " & start farming rewards"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.leaderboard"
-msgstr "Leaderboard"
+#~ msgid "landing.leaderboard"
+#~ msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.leaderboard.label"
-msgstr "Bonus"
+#~ msgid "landing.leaderboard.label"
+#~ msgstr "Bonus"
 
 #. js-lingui-explicit-id
 #: src/app/mines/game/header/mines-header.tsx
-#: src/app/landing/components/landing-page.tsx
 msgid "landing.mines"
 msgstr "Mines"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.mines.label"
-msgstr "New"
+#~ msgid "landing.mines.label"
+#~ msgstr "New"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx
@@ -1636,8 +1718,26 @@ msgstr "Rewards"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.title.1"
-msgstr "House Games"
+#~ msgid "landing.title.1"
+#~ msgstr "House Games"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+#: src/app/landing/components/themeC/landing-page.tsx
+msgid "landing.title.1.theme-c"
+msgstr "Games"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+#: src/app/landing/components/themeC/landing-page.tsx
+msgid "landing.title.2.theme-c"
+msgstr "Events"
+
+#. js-lingui-explicit-id
+#: src/app/landing/components/landing-page.tsx
+#: src/app/landing/components/themeC/landing-page.tsx
+msgid "landing.title.3.theme-c"
+msgstr "Battles Highlights"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/welcome-banner.tsx
@@ -1646,13 +1746,13 @@ msgstr "Welcome back,"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.vip_rewards"
-msgstr "VIP Rewards"
+#~ msgid "landing.vip_rewards"
+#~ msgstr "VIP Rewards"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
-msgid "landing.vip_rewards.label"
-msgstr "Exclusive"
+#~ msgid "landing.vip_rewards.label"
+#~ msgstr "Exclusive"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
@@ -1683,10 +1783,20 @@ msgstr "PNL"
 msgid "loading"
 msgstr "Loading..."
 
+#: src/features/battles/constants.ts
+msgid "5.00 - 10.00"
+msgstr "5.00 - 10.00"
+
 #. js-lingui-explicit-id
 #: src/app/skinsback/components/market.tsx
+#: src/app/marketplace/market-b.tsx
 msgid "market.search.items"
 msgstr "Search for items..."
+
+#. js-lingui-explicit-id
+#: src/app/marketplace/market-b.tsx
+msgid "marketplace.title"
+msgstr "Marketplace"
 
 #: src/app/faq/constants/questions.ts
 msgid "What is a bug bounty?"
@@ -2136,6 +2246,18 @@ msgstr "Verification"
 msgid "provably-fair-modal.title"
 msgstr "Information"
 
+#: src/features/battles/constants.ts
+msgid "500.00+"
+msgstr "500.00+"
+
+#: src/features/battles/constants.ts
+msgid "Highest Prize"
+msgstr "Highest Prize"
+
+#: src/app/cs2-cases/page.tsx
+msgid "No cases found"
+msgstr "No cases found"
+
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rank-cases.tsx
 msgid "rank_cases.claim"
@@ -2487,28 +2609,88 @@ msgstr "Select days"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.games.battles"
 msgstr "Case Battles"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.battles.desc"
+msgstr "Battle other players"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.games.cases"
 msgstr "Cases"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.cases.desc"
+msgstr "Open exciting cases"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.dice"
+msgstr "Dice"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.dice.desc"
+msgstr "Try your luck"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.home"
+msgstr "Home"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.home.desc"
+msgstr "Return to homepage"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.marketplace"
+msgstr "Marketplace"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.marketplace.desc"
+msgstr "Buy and sell items"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.games.mines"
 msgstr "Mines"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.mines.desc"
+msgstr "Test your luck"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.games.spin"
 msgstr "Spin"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.spin.desc"
+msgstr "Spin to win skins"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.games.upgrader"
 msgstr "Upgrader"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.games.upgrader.desc"
+msgstr "Upgrade your skins"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
@@ -2531,9 +2713,27 @@ msgid "sidebar.header.sports"
 msgstr "Sports"
 
 #. js-lingui-explicit-id
+#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "sidebar.mines.tab.auto"
+msgstr "Auto"
+
+#. js-lingui-explicit-id
+#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/dice/components/dice-bet-container.tsx
+msgid "sidebar.mines.tab.manual"
+msgstr "Manual"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.more.affiliates"
 msgstr "Affiliates"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.more.affiliates.desc"
+msgstr "Earn by referring"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
@@ -2542,28 +2742,58 @@ msgstr "Affiliates"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.more.leaderboard"
 msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.more.leaderboard.desc"
+msgstr "Top players"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.more.redeem_code"
 msgstr "Redeem Code"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.more.redeem_code.desc"
+msgstr "Enter promo code"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.more.rewards"
 msgstr "Rewards"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.more.rewards.desc"
+msgstr "Claim free rewards"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.more.support"
 msgstr "Support"
 
 #. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.more.support.desc"
+msgstr "Get help"
+
+#. js-lingui-explicit-id
 #: src/features/app/constants/sidebar.ts
+#: src/features/app/constants/sidebar-dynamic.ts
 msgid "sidebar.more.vault"
 msgstr "Vault"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/sidebar-dynamic.ts
+msgid "sidebar.more.vault.desc"
+msgstr "Store your items"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
@@ -2577,11 +2807,11 @@ msgstr "Games"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/main-sidebar.tsx
+#: src/components/main-sidebar/main-sidebar-themeb.tsx
 msgid "sidebar.section.platform"
 msgstr "Platform"
 
 #. js-lingui-explicit-id
-#: src/app/cases/components/case-header.tsx
 #: src/app/battles/create/components/case-selector.tsx
 #: src/app/battles/create/components/case-selector.tsx
 msgid "sort.by"
@@ -2590,13 +2820,20 @@ msgstr "Sort By"
 #. js-lingui-explicit-id
 #: src/app/skinsback/components/market.tsx
 #: src/app/skinsback/components/market.tsx
+#: src/app/marketplace/market-b.tsx
+#: src/app/marketplace/market-b.tsx
 msgid "sort.order"
 msgstr "Sort Order"
 
 #. js-lingui-explicit-id
 #: src/app/spin/components/bet-container.tsx
-msgid "spin.colors.play"
-msgstr "PLAY "
+msgid "spin.colors.bet"
+msgstr "BET"
+
+#. js-lingui-explicit-id
+#: src/app/spin/components/bet-container.tsx
+#~ msgid "spin.colors.play"
+#~ msgstr "PLAY "
 
 #. js-lingui-explicit-id
 #: src/app/spin/components/header/header-buttons.tsx
@@ -2832,6 +3069,10 @@ msgstr "Increase your accounts security by enabling 2FA"
 msgid "Case Battles"
 msgstr "Case Battles"
 
+#: src/features/app/constants/games.ts
+msgid "Dice"
+msgstr "Dice"
+
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Status"
 msgstr "Status"
@@ -2991,9 +3232,17 @@ msgstr "Overall Volume"
 msgid "volume.overall.description"
 msgstr "Adjust the overall volume of the site"
 
+#: src/features/battles/constants.ts
+msgid "Latest"
+msgstr "Latest"
+
 #: src/app/faq/constants/questions.ts
 msgid "Why can't I claim faucet or redeem a code?"
 msgstr "Why can't I claim faucet or redeem a code?"
+
+#: src/app/cs2-cases/[slug]/components/case-contains.tsx
+msgid "Case Contains"
+msgstr "Case Contains"
 
 #: src/constants/rules-cards.ts
 msgid "Safe Environment"
@@ -3006,3 +3255,7 @@ msgstr "Wagered"
 #: src/features/battles/constants.ts
 msgid "Jackpot"
 msgstr "Jackpot"
+
+#: src/features/battles/constants.ts
+msgid "Oldest"
+msgstr "Oldest"

@@ -6,7 +6,7 @@ import PageDescription from "./page-description";
 import PageFAQ from "./page-faq";
 
 export default async function PageFooter({ page }: { page: string }) {
-  const data = await getPageBySlug(page);
+  // const data = await getPageBySlug(page);
 
   return null;
 

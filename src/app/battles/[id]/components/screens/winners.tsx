@@ -22,8 +22,8 @@ export default function Winners({
   return (
     <div
       className={cn(
-        "z-[100] flex items-center gap-2 text-sm font-semibold text-white",
-        winnerUsers.length > 2 && "max-md:flex-col max-md:gap-0",
+        "z-[100] flex items-center gap-8 text-sm font-semibold text-white",
+        winnerUsers.length > 2 && "flex-wrap justify-center",
       )}
     >
       {winnerUsers.map((user, index) => (

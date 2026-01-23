@@ -203,7 +203,7 @@ img {
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: #161B20;
+  background: #161b20;
 }
 
 /* Handle */
@@ -214,7 +214,7 @@ img {
 
 /* scrollbar firefox */
 * {
-  scrollbar-color: #303942 #161B20;
+  scrollbar-color: #303942 #161b20;
 }
 
 /* Handle on hover */
@@ -747,12 +747,13 @@ input[type="number"] {
 
 .main-padding {
   max-width: 1024px;
-  padding: 32px;
+  padding: 16px;
 }
 
 @media (min-width: 1024px) {
   .main-padding {
     max-width: 1280px;
+    padding: 32px;
   }
 }
 

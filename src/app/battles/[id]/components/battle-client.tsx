@@ -611,6 +611,7 @@ export default function BattleClient() {
       <SpinnerOverlay
         variant={variant}
         twoRows={isTwoRows}
+        vertical
         // showSeparate={
         //   (battle.state === BattleStates.PLAYING && !isTie) ||
         //   battle.state === BattleStates.PREPARING
@@ -624,7 +625,15 @@ export default function BattleClient() {
               handleReplayBattle={handleReplayBattle}
             />
 
-            {battle.state === BattleStates.PLAYING &&
+            {battle.state === BattleStates.PLAYING && (
+              <div className="absolute top-0 text-center w-full pt-2 text-light-3">
+                <p className="font-semibold">{currentCase?.name}</p> <span>
+                  
+                </span>
+              </div>
+            )}
+
+            {battle.state !== BattleStates.FINISHED &&
               !isTie &&
               usersWithSlots.slice(0, -1).map((_, index) => {
                 const isEven = index % 2 === 0;
@@ -633,10 +642,8 @@ export default function BattleClient() {
                   (isEven && battle.userMode === BattlePlayerMode.TWO_V_TWO) ||
                   battle.battleMode === BattleMode.GROUP;
 
-                let DesktopIcon = isTeamMode ? BattleDivider : Versus;
-                let MobileIcon = isTeamMode
-                  ? BattleDividerMobile
-                  : VersusMobile;
+                let DesktopIcon = BattleDivider;
+                let MobileIcon = BattleDividerMobile;
 
                 if (isTwoRows) {
                   if (index !== 0) return null;
@@ -708,20 +715,6 @@ export default function BattleClient() {
         {usersWithSlots.map((user) => (
           <>
             {battle.state === BattleStates.PLAYING && !isTie && (
-              // <Spinner
-              //   key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
-              //   battle={battle}
-              //   user={user}
-              //   drops={filledDrops[user.seat]}
-              //   seat={user.seat}
-              //   currentRound={activeRound - 1}
-              //   currentCase={currentCase as CaseWithSkinsInterface}
-              //   currentBattleState={battle.state}
-              //   localClientId={me?.id || ""}
-              //   isGoldenSpin={battle.isGoldenSpin}
-              //   isFastSpin={battle.isFastSpin}
-              // />
-
               <GameSpinner
                 key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
                 state={{
@@ -733,7 +726,7 @@ export default function BattleClient() {
                 seat={user.seat}
                 crate={currentCase as CaseWithSkinsInterface}
                 orientation={"vertical"}
-                gameMode="case"
+                gameMode="battle"
               />
             )}
 

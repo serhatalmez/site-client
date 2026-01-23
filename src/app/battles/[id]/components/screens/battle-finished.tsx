@@ -10,7 +10,7 @@ import { useBattlesStore } from "@/features/battles/store";
 import type { CaseBattleInterface } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import Coin from "@/icons/coin.svg";
-import View from "@/icons/eye.svg";
+import Replay from "@/icons/refresh.svg";
 
 import Winners from "./winners";
 
@@ -106,8 +106,8 @@ function BattleFinished({
         variant="link"
         className="animate-fade-in-up opacity-0 delay-300"
       >
-        <View className="size-4" />
-        <Trans id="battle.finished.replay">Replay</Trans>
+        <Replay className="size-4" />
+        <Trans id="battle.finished.replay_battle">Replay Battle</Trans>
       </Button>
       <div
         className={

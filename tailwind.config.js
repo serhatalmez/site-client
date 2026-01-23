@@ -177,6 +177,7 @@ module.exports = {
         "mines-tile-icon-pending":
           "mines-tile-icon-pending 1s cubic-bezier(0.4, 0, 0.2, 1) forwards",
         "wiggle-y": "wiggleY 1s ease-in-out infinite",
+        "slow-spin": "spin 2s linear infinite",
       },
       keyframes: {
         "icon-transition": {

@@ -69,6 +69,7 @@ interface CaseSkinAdditionalData {
   stickers?: CaseSkinSticker[];
   pattern?: number;
   float?: number;
+  roundIndex?: number;
 }
 
 interface CaseInterface {

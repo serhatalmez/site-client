@@ -495,6 +495,14 @@ export default function Spinner({
           ))}
         </div>
       </div>
+      <div
+        className={cn("absolute inset-0 pointer-events-none size-full")}
+        style={{
+          backgroundImage: hori
+            ? "linear-gradient(to bottom, #15181F, transparent 10%, transparent 90%, #15181F)"
+            : "linear-gradient(to right, #15181F, transparent 10%, transparent 90%, #15181F)",
+        }}
+      />
     </div>
   );
 }

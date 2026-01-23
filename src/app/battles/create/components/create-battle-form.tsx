@@ -28,6 +28,7 @@ import Warning from "@/icons/warning.svg";
 import CreateBattleGamemodeItem from "./cb-gamemode-item";
 import CreateBattleFormItem from "./create-battle-form-item";
 import CreateBattleFormItemWPercentage from "./create-battle-form-item-w-percentage";
+import { CreateBattleCases } from "./create-battle-cases";
 export function CreateBattleForm() {
   const {
     selectedCases,
@@ -72,11 +73,11 @@ export function CreateBattleForm() {
     0,
   );
   return (
-    <div className="flex h-auto w-full flex-col items-center gap-6">
+    <div className="flex h-auto w-full flex-col items-center gap-8">
       <div className="flex w-full flex-col gap-4">
-        <div className="font-medium text-light-2">
+        <span className="font-medium text-sm text-light-3">
           <Trans id="battle.create.gamemode">Gamemode</Trans>
-        </div>
+        </span>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
           {BATTLE_GAMEMODES.map((mode, index) => (
             <CreateBattleGamemodeItem
@@ -112,11 +113,13 @@ export function CreateBattleForm() {
           ))}
         </div>
       </div>
+      <CreateBattleCases />
+
       <div className="flex w-full flex-col gap-4">
         <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
-          <div className="font-medium text-light-2">
+          <span className="font-medium text-sm text-light-3">
             <Trans id="battle.options">Battle Options</Trans>
-          </div>
+          </span>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
               <TooltipProvider delayDuration={0}>
@@ -201,7 +204,6 @@ export function CreateBattleForm() {
             }
             state={isPrivate}
             hoverBg="bg-[#29181D]"
-            hoverBorder="border-[#5D292B]"
             hoverText="text-[#FF7676]"
             Icon={TierLocked}
             setState={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
@@ -217,7 +219,6 @@ export function CreateBattleForm() {
             }
             state={isCrazy}
             hoverBg="bg-[#232034]"
-            hoverBorder="border-[#473C68]"
             hoverText="text-[#9C7BFF]"
             Icon={BattleCursed}
             disabled={selectedMode === BattleMode.GROUP}
@@ -242,7 +243,6 @@ export function CreateBattleForm() {
             }
             state={selectedMode === BattleMode.TERMINAL}
             hoverBg="bg-[#292418]"
-            hoverBorder="border-[#614A11]"
             hoverText="text-[#E4A50C]"
             Icon={Warning}
             disabled={selectedMode === BattleMode.GROUP}
@@ -269,7 +269,6 @@ export function CreateBattleForm() {
             }
             state={selectedMode === BattleMode.JACKPOT}
             hoverBg="bg-[#1E302B]"
-            hoverBorder="border-[#21482C]"
             hoverText="text-[#58F67B]"
             Icon={Clover}
             disabled={selectedMode === BattleMode.GROUP}

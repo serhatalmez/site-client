@@ -1,26 +1,15 @@
 "use client";
 
-import { Trans } from "@lingui/react";
 import { Trans as TransMacro } from "@lingui/react/macro";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { ConfigurableSnow } from "@/components/snow-assets";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select";
 import { useAppStore } from "@/features/app/store";
-import {
-  BATTLE_LIST_SORT_OPTIONS,
-  CASE_SORT_OPTIONS,
-} from "@/features/battles/constants";
+import { BATTLE_LIST_SORT_OPTIONS } from "@/features/battles/constants";
 import { settings } from "@/utils/settings";
 import { StaticOptionSelect } from "@/components/static-option-select";
 import GameHeader from "@/components/game-header";
@@ -39,8 +28,8 @@ const BattlesHeader = ({
   currentIndex = 0,
 }: {
   totalBattles: number;
-  currentSort: SortOption;
-  setCurrentSort: (sort: SortOption) => void;
+  currentSort: keyof typeof BATTLE_LIST_SORT_OPTIONS;
+  setCurrentSort: (sort: keyof typeof BATTLE_LIST_SORT_OPTIONS) => void;
   onTabChange?: (tabIndex: number) => void;
   currentIndex?: number;
 }) => {
