@@ -14,10 +14,10 @@ import { ERoomType } from "@/features/app/constants/rooms";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import {
-  BattleSlots,
-  BattleStates,
   BattleMode,
   BattlePlayerMode,
+  BattleSlots,
+  BattleStates,
 } from "@/features/battles/constants";
 import { getBattleWithId } from "@/features/battles/domain";
 import type {
@@ -32,12 +32,14 @@ import ChevronUp from "@/icons/arrow_up.svg";
 import BattleDivider from "@/icons/battle_divider.svg";
 import BattleDividerHorizontal from "@/icons/battle_divider_horizontal.svg";
 import BattleDividerMobile from "@/icons/battle_divider_mobile.svg";
-import Versus from "@/icons/versus.svg";
 import VersusMobile from "@/icons/versus-mobile.svg";
+import Versus from "@/icons/versus.svg";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
+import { SpinnerOverlay } from "@/components/new-spinner/spinner-overlay";
+import GameSpinner from "@/components/new-spinner/unified-game-spinner";
 import getRoundTiming from "../../utils/get-round-timing";
 import { BattleHeader } from "./battle-header";
 import PlayerStats from "./player-stats/player-stats";
@@ -47,8 +49,6 @@ import Countdown from "./screens/countdown";
 import { GameTie } from "./screens/og-post-game";
 import PreparingState from "./screens/preparing-state";
 import Spinner from "./spinner";
-import { SpinnerOverlay } from "@/components/new-spinner/spinner-overlay";
-import GameSpinner from "@/components/new-spinner/unified-game-spinner";
 
 const DROP_COLUMNS = {
   [BattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
@@ -627,9 +627,8 @@ export default function BattleClient() {
 
             {battle.state === BattleStates.PLAYING && (
               <div className="absolute top-0 text-center w-full pt-2 text-light-3">
-                <p className="font-semibold">{currentCase?.name}</p> <span>
-                  
-                </span>
+                <p className="font-semibold">{currentCase?.name}</p>{" "}
+                <span></span>
               </div>
             )}
 
@@ -755,17 +754,25 @@ export default function BattleClient() {
         <>
           <div
             className={cn(
-              "grid md:gap-2 w-full gap-2",
-              DROP_COLUMNS[battle.userMode],
+              "grid w-full gap-2.5",
+              battle.userMode === BattlePlayerMode.TWO_V_TWO && "gap-px flex",
+              battle.userMode !== BattlePlayerMode.TWO_V_TWO &&
+                DROP_COLUMNS[battle.userMode],
             )}
           >
-            {usersWithSlots.map((user) => (
+            {usersWithSlots.map((user, index) => (
               <PlayerStats
                 key={`player-stats-${user.id}`}
                 user={user}
                 playerMode={battle.userMode}
                 seat={user.seat}
                 amount={getPlayerAmountWon(user.id)}
+                className={cn(
+                  battle.userMode === BattlePlayerMode.TWO_V_TWO && "flex-1",
+                  battle.userMode === BattlePlayerMode.TWO_V_TWO &&
+                    user.seat === 1 &&
+                    "mr-[10px]",
+                )}
               />
             ))}
           </div>
@@ -796,10 +803,10 @@ export default function BattleClient() {
           {[0, 1].map((teamIndex) => (
             <div
               key={`team-${teamIndex}`}
-              className="flex w-full flex-col gap-1"
+              className="flex w-full flex-col gap-2.5"
             >
               <div
-                className="-mt-1 flex w-full cursor-pointer items-center justify-between gap-3 rounded bg-dark-1 p-3"
+                className="mt-0.5 flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg bg-dark-1 p-3"
                 onClick={() =>
                   setCollapsed((prev) =>
                     prev.map((val, idx) => (idx === teamIndex ? !val : val)),
@@ -848,7 +855,6 @@ export default function BattleClient() {
                       .join(", ")}{" "}
                   </div>
                 </div>
-                <div className=""></div>
               </div>
 
               {!collapsed[teamIndex] && (
@@ -856,7 +862,7 @@ export default function BattleClient() {
                   {/* team stats */}
                   <div
                     className={cn(
-                      "grid md:gap-1 w-full gap-1",
+                      "grid md:w-full gap-px",
                       DROP_COLUMNS[battle.userMode],
                     )}
                   >
@@ -876,7 +882,7 @@ export default function BattleClient() {
                   {/* team drops */}
                   <div
                     className={cn(
-                      "grid md:gap-1 w-full gap-1 overflow-y-auto max-h-[470px]",
+                      "grid w-full overflow-y-auto max-h-[470px]",
                       DROP_COLUMNS[battle.userMode],
                     )}
                   >

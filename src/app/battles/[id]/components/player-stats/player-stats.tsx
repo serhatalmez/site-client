@@ -6,7 +6,7 @@ import React, { useMemo } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
-import type { BattlePlayerMode } from "@/features/battles/constants";
+import { BattlePlayerMode } from "@/features/battles/constants";
 import type { DetailedBattleUserInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
@@ -30,6 +30,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   seat,
   amount,
   playerMode,
+  className,
 }) => {
   const [playerModeToColor, priceColor] = useMemo(() => {
     return [
@@ -45,11 +46,24 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
     <div
       className={cn(
         cn(
-          "flex size-full flex-col items-center gap-2 rounded-t-lg bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:justify-start md:px-4 py-3",
+          "relative flex size-full flex-col items-center gap-2 rounded-t-lg bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:justify-start md:px-4 py-3",
           isUserEmpty && "max-md:justify-start",
-          playerMode === "THREE_V_THREE" && "md:flex-col !py-0 !px-0",
+          playerMode === BattlePlayerMode.THREE_V_THREE &&
+            "md:flex-col !py-0 !pb-2",
           playerModeToColor,
+          playerMode === BattlePlayerMode.TWO_V_TWO &&
+            (seat === 0 || seat === 2 ? "rounded-r-none" : "rounded-l-none"),
+          playerMode === BattlePlayerMode.THREE_V_THREE &&
+            seat % 3 === 0 &&
+            "rounded-r-none",
+          playerMode === BattlePlayerMode.THREE_V_THREE &&
+            seat % 3 === 1 &&
+            "rounded-l-none rounded-r-none",
+          playerMode === BattlePlayerMode.THREE_V_THREE &&
+            seat % 3 === 2 &&
+            "rounded-l-none",
         ),
+        className,
       )}
     >
       <>
