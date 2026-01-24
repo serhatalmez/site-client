@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 
 import ItemCard from "@/components/item-card";
-import { BattleStates, BattlePlayerMode } from "@/features/battles/constants";
+import { BattlePlayerMode, BattleStates } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ const DROP_COLUMNS = {
   [BattlePlayerMode.ONE_V_ONE_V_ONE]: "md:grid-cols-1 grid-cols-2",
   [BattlePlayerMode.TWO_V_TWO]: "md:grid-cols-2 grid-cols-1",
   [BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "md:grid-cols-2 grid-cols-1",
-  [BattlePlayerMode.THREE_V_THREE]: "md:grid-cols-2 grid-cols-2 !gap-1",
+  [BattlePlayerMode.THREE_V_THREE]: "grid-cols-1",
 };
 
 const Drops: React.FC<DropsProps> = ({

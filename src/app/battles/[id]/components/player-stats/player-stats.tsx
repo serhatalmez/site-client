@@ -55,13 +55,13 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
             (seat === 0 || seat === 2 ? "rounded-r-none" : "rounded-l-none"),
           playerMode === BattlePlayerMode.THREE_V_THREE &&
             seat % 3 === 0 &&
-            "rounded-r-none",
+            "!rounded-r-none",
           playerMode === BattlePlayerMode.THREE_V_THREE &&
             seat % 3 === 1 &&
-            "rounded-l-none rounded-r-none",
+            "!rounded-l-none !rounded-r-none",
           playerMode === BattlePlayerMode.THREE_V_THREE &&
             seat % 3 === 2 &&
-            "rounded-l-none",
+            "!rounded-l-none",
         ),
         className,
       )}
@@ -69,9 +69,9 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
       <>
         <div
           className={cn(
-            "flex w-full gap-1 flex-col items-center md:flex-row",
+            "flex w-full flex-col items-center md:flex-row",
             playerMode === "THREE_V_THREE" &&
-              "justify-center items-center px-3 pt-3 pb-1",
+              "justify-center items-center px-3 py-2",
           )}
         >
           {!isUserEmpty && (
@@ -89,7 +89,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
           <div
             className={cn(
-              "flex flex-col items-center gap-1 truncate max-md:w-full md:flex-row",
+              "flex flex-col items-center truncate max-md:w-full md:flex-row",
               playerMode === "THREE_V_THREE" && "justify-between",
             )}
           >
@@ -98,7 +98,6 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
                 level={XpToLevel(user.xp || 0)}
                 rank={isBot ? "Gladiator" : user.currentLevel.Tier}
                 role={isBot ? "BOT" : user.role}
-                size={"sm"}
               />
             )}
 

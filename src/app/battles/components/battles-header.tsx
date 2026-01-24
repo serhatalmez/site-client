@@ -5,15 +5,15 @@ import { useRouter } from "next/navigation";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import GameHeader from "@/components/game-header";
 import { ConfigurableSnow } from "@/components/snow-assets";
+import { StaticOptionSelect } from "@/components/static-option-select";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
 import { BATTLE_LIST_SORT_OPTIONS } from "@/features/battles/constants";
-import { settings } from "@/utils/settings";
-import { StaticOptionSelect } from "@/components/static-option-select";
-import GameHeader from "@/components/game-header";
 import { GameType } from "@/features/site/types";
+import { settings } from "@/utils/settings";
 
 enum BattleTab {
   ACTIVE = 0,
@@ -60,29 +60,34 @@ const BattlesHeader = ({
               className="hidden 2xl:block absolute !w-16 top-1 left-28 z-50 -translate-y-1/2"
             />
           )}
-          {me && (
-            <Tabs
-              tabs={[
-                {
-                  name: (
-                    <TransMacro id="battle.header.battles">Battles</TransMacro>
-                  ),
-                },
-                {
-                  name: (
-                    <TransMacro id="battle.header.history">History</TransMacro>
-                  ),
-                },
-              ]}
-              defaultIndex={BattleTab.ACTIVE}
-              currentIndex={currentIndex}
-              onTabChange={handleTabChange}
-              buttonClassName="min-w-20"
-              containerClassName="max-md:w-full"
-              tabsClassName="max-md:w-full"
-              showContent={false}
-            />
-          )}
+
+          <Tabs
+            tabs={[
+              {
+                name: (
+                  <TransMacro id="battle.header.battles">Battles</TransMacro>
+                ),
+              },
+              ...(me
+                ? [
+                    {
+                      name: (
+                        <TransMacro id="battle.header.history">
+                          History
+                        </TransMacro>
+                      ),
+                    },
+                  ]
+                : []),
+            ]}
+            defaultIndex={BattleTab.ACTIVE}
+            currentIndex={currentIndex}
+            onTabChange={handleTabChange}
+            buttonClassName="min-w-20"
+            containerClassName="max-md:w-full"
+            tabsClassName="max-md:w-full"
+            showContent={false}
+          />
         </div>
 
         <div className="flex gap-2 max-md:w-full">
