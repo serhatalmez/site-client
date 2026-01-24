@@ -30,7 +30,7 @@ export function AccordionItem({
       <label
         htmlFor={`accordion-${id}`}
         className={twMerge(
-          "flex w-full cursor-pointer items-center font-semibold justify-between p-6 bg-dark-1 text-light-2",
+          "flex w-full cursor-pointer items-center font-semibold justify-between text-sm p-6 bg-dark-1 text-light-2",
           titleClassName,
         )}
       >

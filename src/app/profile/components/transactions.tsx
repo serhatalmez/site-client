@@ -19,6 +19,7 @@ import { getCashierTransactions } from "@/features/wallet/domain";
 import CasesIcon from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
 import LeaderboardIcon from "@/icons/leaderboard.svg";
+import { cn } from "@/lib/utils";
 import {
   formatTransactionTime,
   stringCleaner,
@@ -50,21 +51,35 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     header: t`Type`,
     cell: ({ row }) => {
       const type = row.getValue<string>("type");
-      return stringCleaner(type);
+      return <span className="font-semibold">{stringCleaner(type)}</span>;
     },
     enableSorting: false,
   },
   {
     accessorKey: "amount",
     header: t`Amount`,
-    cell: ({ row }) => <TransactionAmount amount={row.getValue("amount")} />,
+    cell: ({ row }) => (
+      <p className="font-bold text-light-1">
+        <TransactionAmount amount={row.getValue("amount")} />
+      </p>
+    ),
     enableSorting: true,
   },
   {
     accessorKey: "status",
     header: t`Result`,
     cell: ({ row }) => (
-      <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
+      <p
+        className={cn(
+          "text-light-3",
+          row.getValue<TransactionStatus>("status") === "COMPLETED" &&
+            "text-green-5",
+          row.getValue<TransactionStatus>("status") === "FAILED" &&
+            "text-red-2",
+        )}
+      >
+        <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
+      </p>
     ),
     enableSorting: false,
   },
@@ -151,8 +166,8 @@ const Transactions = () => {
   ];
 
   return (
-    <div className="size-full">
-      <Tabs variant="dark" buttonClassName="gap-2" tabs={CashierTabs} />
+    <div className="size-full bg-dark-1 p-4 pb-6 rounded-lg">
+      <Tabs variant="gray" buttonClassName="gap-2" tabs={CashierTabs} />
       <div className="size-full px-4">
         <DataTable
           data={data?.data?.transactions ?? []}

@@ -28,7 +28,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
 
   return (
     <div className="box-border flex size-full flex-col items-center gap-6">
-      <div className="grid w-full grid-cols-4 gap-4 lg:flex lg:justify-between lg:gap-6">
+      <div className="w-full lg:flex justify-between gap-6">
         <div className="flex items-center gap-6">
           <div className="col-span-2 flex items-center gap-4 lg:flex lg:items-center lg:gap-4">
             <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">
@@ -68,12 +68,6 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
               <Trans id="profile.overview.rank">Rank</Trans>
             </div>
             <div className="flex items-center gap-2">
-              <Image
-                src={`https://cdn.csgold.bet/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
-                alt=""
-                width={17}
-                height={21}
-              />
               <span className="text-sm font-semibold text-light-1">
                 {me.currentLevel.Tier}
               </span>
@@ -81,7 +75,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
           </div>
         </div>
 
-        <div className="col-span-2 lg:order-last lg:col-span-3">
+        <div className="max-md:mt-2">
           <Button
             variant="ghost"
             className="flex items-center gap-2 hover:text-red-500"

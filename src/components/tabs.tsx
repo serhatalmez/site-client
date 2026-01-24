@@ -26,7 +26,7 @@ interface TabsProps {
   renderContent?: (index: number) => React.ReactNode;
   disabled?: boolean;
   mode?: "horizontal" | "vertical" | "forced-vertical";
-  variant?: "default" | "dark";
+  variant?: "default" | "dark" | "gray";
 }
 
 // Mode-based variants
@@ -47,6 +47,11 @@ const tabVariants = {
   default: {
     tabList: "bg-dark-1 text-black",
     tabButton: "hover:bg-[#30393D] hover:text-[#A4B1CE] text-light-2",
+    selectedTabButton: "bg-light-1 text-black",
+  },
+  gray: {
+    tabList: "bg-dark-2 text-black",
+    tabButton: "hover:bg-[#30393D] hover:text-[#A4B1CE] text-light-3",
     selectedTabButton: "bg-light-1 text-black",
   },
   dark: {

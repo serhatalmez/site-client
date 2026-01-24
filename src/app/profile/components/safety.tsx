@@ -67,7 +67,7 @@ const Safety: React.FC = () => {
           className="max-md:flex-col max-md:items-start"
           content={
             <div className="flex items-center gap-2 max-md:w-full max-md:flex-col">
-              <div className="flex items-center gap-0.5 rounded-md bg-dark-2 p-0.5 max-md:w-full">
+              <div className="flex items-center gap-0.5 rounded-xl bg-[#14171E] p-0.5 max-md:w-full">
                 {PROFILE_WITHDRAW_LOCK_TIMES.map((item) => (
                   <Button
                     variant={selectedTime === item.value ? "default" : "ghost"}
@@ -82,7 +82,7 @@ const Safety: React.FC = () => {
               <Button
                 variant={"white"}
                 size="lg"
-                className="px-6 max-md:w-full"
+                className="px-4 max-md:w-full"
                 onClick={handleConfirm}
               >
                 <Trans id="profile.lock">Lock</Trans>

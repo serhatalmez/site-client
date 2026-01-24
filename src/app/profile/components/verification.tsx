@@ -126,13 +126,13 @@ const Verification: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 bg-dark-1 p-6 rounded-lg">
       <div className="flex w-full items-center justify-between">
-        <span className="text-sm font-semibold text-light-3">
+        <span className="text-sm font-medium text-light-3">
           <Trans id="profile.verification">Verification</Trans>
         </span>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] font-semibold text-light-4 lg:text-xs">
+          <span className="text-[10px] font-medium text-light-4 lg:text-xs">
             <Trans id="profile.kyc.status">Status:</Trans>
           </span>
           <div
@@ -164,7 +164,7 @@ const Verification: React.FC = () => {
         {benefits.map((item, index) => (
           <div
             key={index}
-            className="flex w-full items-center gap-6 rounded-xl border-2 border-dashed border-dark-1 bg-dark-3 p-6"
+            className="flex w-full items-center gap-6 rounded-xl border-2 border-dashed border-[#303942] bg-dark-2 p-6"
           >
             <span className="size-8">{item.icon}</span>
             <div className="flex flex-col gap-2">
@@ -178,7 +178,7 @@ const Verification: React.FC = () => {
           </div>
         ))}
       </div>
-      <div className="flex flex-col gap-6 rounded-lg bg-dark-1 p-6">
+      <div className="flex flex-col gap-6 rounded-xl bg-dark-2 p-6">
         <div className="flex items-center gap-2">
           <Rules className="size-[18px] text-light-2" />
           <span className="text-sm font-semibold text-light-2">KYC</span>
