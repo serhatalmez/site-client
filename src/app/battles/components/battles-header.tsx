@@ -68,21 +68,17 @@ const BattlesHeader = ({
                   <TransMacro id="battle.header.battles">Battles</TransMacro>
                 ),
               },
-              ...(me
-                ? [
-                    {
-                      name: (
-                        <TransMacro id="battle.header.history">
-                          History
-                        </TransMacro>
-                      ),
-                    },
-                  ]
-                : []),
+
+              {
+                name: (
+                  <TransMacro id="battle.header.history">History</TransMacro>
+                ),
+              },
             ]}
             defaultIndex={BattleTab.ACTIVE}
             currentIndex={currentIndex}
             onTabChange={handleTabChange}
+            disabled={me === null}
             buttonClassName="min-w-20"
             containerClassName="max-md:w-full"
             tabsClassName="max-md:w-full"
