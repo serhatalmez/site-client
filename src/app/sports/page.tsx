@@ -53,7 +53,7 @@ export default function MatchBettingCatchAll() {
         const newTokenRes = await getToken();
         return newTokenRes?.data?.token || data.token;
       },
-      themeName: "csgold-tile",
+      themeName: "csgold",
       lang: "en-x-sweepstk",
       target: mountNode,
       betSlipOffsetTop: 60,
