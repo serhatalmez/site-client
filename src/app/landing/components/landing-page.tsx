@@ -22,6 +22,7 @@ import { useLeaderboardStore } from "@/features/leaderboard/store";
 import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
 
+import Countdown from "@/app/battles/[id]/components/screens/countdown";
 import CarouselCard from "./carousal-card";
 import EventCard from "./event-card";
 import { default as GameCard, default as GameCardThemeC } from "./gamecard";
@@ -140,6 +141,14 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           playing experience.
         </span>
       </div>
+      <div className="flex w-full h-[600px] flex-wrap items-center justify-center p-2">
+        <Countdown
+          countFrom={3}
+          eosBlockId={12312}
+          publicSeed={me?.supportHash}
+        />
+      </div>
+
       <WinsFeed />
       <div className="pt-4">
         <div className="flex h-[183px] w-full items-center gap-2.5">

@@ -1,10 +1,14 @@
 type LevelTier =
-  | "Gladiator"
-  | "Archer"
-  | "Centurion"
-  | "Senator"
+  | "Iron"
+  | "Bronze"
+  | "Silver"
+  | "Gold"
+  | "Platinum"
+  | "Sapphire"
+  | "Emerald"
+  | "Ruby"
   | "Amethyst"
-  | "Emperor";
+  | "Obsidian";
 
 interface LevelInfo {
   Level: number;
@@ -13,3 +17,4 @@ interface LevelInfo {
 }
 
 export type { LevelInfo };
+

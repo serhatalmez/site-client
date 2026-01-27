@@ -47,32 +47,22 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
   return (
     <div
       className={cn(
-        "flex items-center flex-col justify-center w-full h-full relative z-20 gap-4 animate-fade-in-up",
+        "flex items-center flex-col justify-center w-full h-full relative z-20 gap-4 animate-fade-in-up bg-dark-1",
       )}
     >
+      <p className="text-xs font-semibold text-light-2">Game starts in</p>
       <div
-        className={cn(
-          "z-20 text-[56px] font-bold text-primary text-countdown-small-shadow  font-bungee",
-        )}
-      >
-        {count}
-      </div>
-      <div
-        className={cn(
-          (count || 0) % 2 === 1 ? "rotate-12" : "-rotate-12",
-          "mask-down absolute text-[268px] font-bold text-primary opacity-5 text-countdown-big-shadow !font-bungee",
-        )}
-        key={count + "countdown"}
+        className={cn("z-20 text-[56px] font-regular text-green-5 font-bungee")}
       >
         {count}
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs font-medium">
-          <Eos className="size-[18px] text-light-3" />{" "}
+        <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs text-light-3 font-medium">
+          <Eos className="size-[18px]" />{" "}
           <Trans id="battles.waiting_for_eos">Waiting for EOS Block</Trans>
         </div>
-        <div className="relative flex w-full flex-col items-center text-xs font-bold text-white">
+        <div className="relative flex w-full flex-col items-center text-sm font-bold text-light-1">
           {"#" + eosBlockId}
         </div>
       </div>

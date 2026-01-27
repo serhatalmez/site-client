@@ -85,6 +85,7 @@ export function BattleHeader({
               flatCases={flatCases}
               currentRound={currentRound}
               isTile={false}
+              battle={battle}
             />
           </div>
           <div className="flex items-center gap-4 justify-center">
@@ -136,6 +137,7 @@ export function BattleHeader({
               flatCases={flatCases}
               currentRound={currentRound}
               isTile={false}
+              battle={battle}
             />
           </div>
         </div>
