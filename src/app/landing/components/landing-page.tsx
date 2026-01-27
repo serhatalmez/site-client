@@ -141,13 +141,6 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           playing experience.
         </span>
       </div>
-      <div className="flex w-full h-[600px] flex-wrap items-center justify-center p-2">
-        <Countdown
-          countFrom={3}
-          eosBlockId={12312}
-          publicSeed={me?.supportHash}
-        />
-      </div>
 
       <WinsFeed />
       <div className="pt-4">
