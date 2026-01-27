@@ -47,9 +47,11 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
   return (
     <div
       className={cn(
-        "flex items-center flex-col justify-center w-full h-full relative z-20 gap-4 animate-fade-in-up bg-dark-1",
+        "flex bg-dark-2 items-center flex-col justify-center w-full h-full relative !z-50 gap-4 animate-fade-in-up overflow-hidden ",
       )}
     >
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-0.5 bg-green-5"></div>
+      <div className="absolute bottom-[-420px] left-1/2 -translate-x-1/2 size-[476px] rounded-full bg-green-5/20 blur-[100px]"></div>
       <p className="text-xs font-semibold text-light-2">Game starts in</p>
       <div
         className={cn("z-20 text-[56px] font-regular text-green-5 font-bungee")}

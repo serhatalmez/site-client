@@ -58,7 +58,7 @@ export function BattleHeader({
       case BattleStates.CANCELED:
         return t`Canceled`;
       case BattleStates.PLAYING:
-        return `${i18n._(t`Round`)} ${currentRound} / ${totalRounds}`;
+        return `${i18n._(t`Round`)} ${currentRound + 1} / ${totalRounds}`;
       case BattleStates.FINISHED:
         return t`Finished`;
       default:
@@ -106,7 +106,7 @@ export function BattleHeader({
             </span>
             {battle.state === BattleStates.PLAYING && (
               <span className="text-sm md:hidden font-medium text-light-3">
-                {currentRound} / {totalRounds}
+                {currentRound + 1} / {totalRounds}
               </span>
             )}
           </div>

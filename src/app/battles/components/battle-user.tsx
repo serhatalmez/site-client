@@ -6,8 +6,8 @@ import type {
   CaseBattleInterface,
   DetailedBattleUserInterface,
 } from "@/features/battles/types";
-import Battle from "@/icons/battles.svg";
 import Group from "@/icons/battle_group.svg";
+import Battle from "@/icons/battles.svg";
 
 interface BattleUserProps {
   user: DetailedBattleUserInterface;

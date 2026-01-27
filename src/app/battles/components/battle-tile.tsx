@@ -166,14 +166,6 @@ const BattleTile = ({
             siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10",
           )}
         >
-          {battle.state === BattleStates.FINISHED ||
-            (currentRound > 0 && (
-              <div className="bg-[#303942] absolute right-1.5 top-1 p-1 px-2 rounded-lg text-xs font-semibold text-light-3 z-50">
-                <p>
-                  {currentRound}/{flatCases.length}
-                </p>
-              </div>
-            ))}
           <Cases
             flatCases={flatCases}
             currentRound={currentRound - 1}

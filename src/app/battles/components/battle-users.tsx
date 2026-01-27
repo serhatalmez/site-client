@@ -70,8 +70,11 @@ const BattleUsers = memo(
         <div
           className={cn("flex items-center justify-center", {
             "[&>div]:-mx-1 [&>span]:mx-3":
-              battle.userMode === BattlePlayerMode.THREE_V_THREE,
-            "gap-2": battle.userMode !== BattlePlayerMode.THREE_V_THREE,
+              battle.userMode === BattlePlayerMode.THREE_V_THREE ||
+              battle.userMode === BattlePlayerMode.TWO_V_TWO,
+            "gap-2":
+              battle.userMode !== BattlePlayerMode.THREE_V_THREE &&
+              battle.userMode !== BattlePlayerMode.TWO_V_TWO,
           })}
         >
           {formattedUsers.map((user, index) => (
