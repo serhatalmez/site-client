@@ -162,7 +162,7 @@ const BattleTile = ({
         </div>
         <div
           className={cn(
-            "relative flex w-[662px] md:min-w-[662px] max-md:w-[286px] z-[9999] items-start max-md:items-center justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
+            "relative flex w-[662px] md:min-w-[662px] max-md:w-[286px] z-20 items-start max-md:items-center justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
             siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10",
           )}
         >
