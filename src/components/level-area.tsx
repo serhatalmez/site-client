@@ -26,6 +26,7 @@ const levelAreaVariants = cva(
       size: {
         default: "rounded-lg p-1",
         sm: "rounded-md p-1",
+        md: "rounded-md p-0",
       },
     },
     defaultVariants: {
@@ -70,6 +71,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
           className={cn(
             "relative flex size-5 items-center justify-center",
             size === "sm" && "size-3",
+            size === "md" && "size-4",
             showLevel && "w-auto gap-1 px-1.5",
             size === "sm" && showLevel && "px-1",
           )}
