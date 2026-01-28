@@ -24,26 +24,24 @@ export const ChatEmbeddedBattle: React.FC<ChatEmbeddedBattleProps> = ({
   const router = useRouter();
 
   return (
-    <div className="pt-2">
-      <div
-        className="flex w-full cursor-pointer items-center justify-between rounded-lg  bg-dark-2 p-3 transition-colors hover:bg-dark-4 hover:!text-light-1"
-        onClick={(e) => {
-          e.stopPropagation();
-          router.push(url);
-        }}
-      >
-        <div className="flex items-center gap-2 text-light-2">
-          <Icon className={"size-4"} />
-          <span className="text-sm font-semibold">
-            <Trans id="chat.embedded.battle">Battle</Trans>
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Coin className="size-3.5" />
-          <span className="text-sm font-semibold text-light-1">
-            {commafy(joinCost)}
-          </span>
-        </div>
+    <div
+      className="flex w-full cursor-pointer items-center justify-between rounded-lg bg-dark-1 p-3 transition-colors hover:bg-[#303942]"
+      onClick={(e) => {
+        e.stopPropagation();
+        router.push(url);
+      }}
+    >
+      <div className="flex items-center gap-2 text-light-1">
+        <Icon className={"size-4"} />
+        <span className="text-sm font-semibold">
+          <Trans id="chat.embedded.battle">Battle</Trans>
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <Coin className="size-3.5" />
+        <span className="text-sm font-semibold text-light-1">
+          {commafy(joinCost)}
+        </span>
       </div>
     </div>
   );
