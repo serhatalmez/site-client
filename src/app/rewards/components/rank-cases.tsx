@@ -8,6 +8,7 @@ import InfoFilled from "@/icons/info_filled.svg";
 import Rank from "@/icons/rank.svg";
 import TierLocked from "@/icons/tier_locked.svg";
 import TierUnlocked from "@/icons/tier_unlocked.svg";
+import { cn } from "@/lib/utils";
 interface RankCase {
   id: string;
   name: string;
@@ -33,9 +34,7 @@ const RankCases: React.FC<RankCasesProps> = ({
   userXP,
   rankKeysData = {},
 }) => {
-  const [visibleStartIndex, setVisibleStartIndex] = useState<number>(0);
-  const [visibleCasesCount, setVisibleCasesCount] = useState<number>(4);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [showRest, setShowRest] = useState(false);
 
   const ranks: RankCase[] = [
     {
@@ -106,87 +105,38 @@ const RankCases: React.FC<RankCasesProps> = ({
     },
   ];
 
-  useEffect(() => {
-    const updateVisibleCasesCount = () => {
-      if (!containerRef.current) return;
-
-      const containerWidth = containerRef.current.clientWidth;
-      const estimatedCaseWidth = 239;
-
-      const fullCasesCount = Math.floor(containerWidth / estimatedCaseWidth);
-
-      const totalCases = fullCasesCount;
-
-      setVisibleCasesCount(Math.max(1, Math.min(totalCases, ranks.length)));
-    };
-
-    updateVisibleCasesCount();
-
-    const handleResize = () => {
-      updateVisibleCasesCount();
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [ranks.length]);
-
-  const navigatePrev = () => {
-    if (visibleStartIndex > 0) {
-      setVisibleStartIndex((prevIndex) => Math.max(0, prevIndex - 1));
-    }
-  };
-
-  const navigateNext = () => {
-    if (visibleStartIndex + visibleCasesCount < ranks.length) {
-      setVisibleStartIndex((prevIndex) =>
-        Math.min(ranks.length - visibleCasesCount, prevIndex + 1),
-      );
-    }
-  };
-
-  const showExtraCase = visibleStartIndex + visibleCasesCount < ranks.length;
-  const visibleRanks = ranks.slice(
-    visibleStartIndex,
-    visibleStartIndex + visibleCasesCount + (showExtraCase ? 1 : 0),
-  );
-
   return (
     <div className="mb-8 flex w-full flex-col">
       <div className="mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-lg font-bold text-light-2">
-          <span className="text-light-2">
-            <Rank />
-          </span>
-          <Trans id="rank_cases.title">Rank Cases</Trans>
-        </div>
+        <span className="text-sm text-light-3 font-medium">Rakeback</span>
         <div className="flex gap-2">
           <Button
-            variant="secondary"
+            variant="ghost"
             size="sm-icon"
-            onClick={navigatePrev}
-            disabled={visibleStartIndex === 0}
+            disabled={!showRest}
+            onClick={() => setShowRest(false)}
           >
             <ChevronLeft className="size-5" />
           </Button>
           <Button
-            variant="secondary"
+            variant="ghost"
             size="sm-icon"
-            onClick={navigateNext}
-            disabled={visibleStartIndex + visibleCasesCount >= ranks.length}
+            disabled={showRest}
+            onClick={() => setShowRest(true)}
           >
             <ChevronRight className="size-5" />
           </Button>
         </div>
       </div>
 
-      <div ref={containerRef} className="relative overflow-hidden">
+      <div className="relative overflow-hidden">
         <div
-          className="flex gap-3 transition-all duration-300 ease-in-out"
-          style={{
-            transform: `translateX(0px)`,
-          }}
+          className={cn("flex gap-3 transition-all duration-300 ease-in-out", {
+            "translate-x-0": !showRest,
+            "-translate-x-[30%]": showRest,
+          })}
         >
-          {visibleRanks.map((rank, index) => (
+          {ranks.map((rank, index) => (
             <div key={rank.id} className="flex flex-col items-center gap-4">
               <div className="relative flex w-full flex-row items-center gap-3">
                 <div className="relative size-6">
@@ -195,14 +145,14 @@ const RankCases: React.FC<RankCasesProps> = ({
                     alt={rank.name}
                     width={23}
                     height={28}
-                    className="absolute h-7 w-[23px] object-contain"
+                    className="absolute h-7 w-[24px] object-contain"
                   />
                 </div>
 
                 {rank.id !== "emperor" && (
                   <div
                     className={`h-[5px] w-[200px] grow rounded-full ${
-                      ranks[index + visibleStartIndex].unlockXP > userXP
+                      ranks[index].unlockXP > userXP
                         ? "bg-[#272C3A]"
                         : "bg-primary"
                     }`}
@@ -213,7 +163,7 @@ const RankCases: React.FC<RankCasesProps> = ({
               <div
                 className="group relative flex min-w-[239px] flex-col overflow-hidden rounded-lg p-6 shadow-lg"
                 style={{
-                  background: `radial-gradient(106.15% 63.75% at 46.93% 0%, ${rank.gradientColor} 0%, #181A21 100%)`,
+                  background: `linear-gradient(180deg, #242B32 0%, ${rank.gradientColor} 55%)`,
                 }}
               >
                 <div className="relative mb-6">
@@ -231,21 +181,32 @@ const RankCases: React.FC<RankCasesProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3 ">
-                  <h3 className="text-left text-base font-bold text-white">
+                <div className="flex flex-col">
+                  <h3 className="text-center mb-4 text-lg font-bold text-white">
                     {rank.name}
                   </h3>
-                  <div className="flex items-center justify-start text-sm text-light-2">
+
+                  <div
+                    className={cn(
+                      "mb-3 flex items-center rounded-lg bg-dark-3 px-4 py-3 text-sm font-medium text-light-4",
+                      { "justify-between": userXP >= rank.unlockXP },
+                    )}
+                  >
                     {userXP >= rank.unlockXP ? (
                       <>
-                        <TierUnlocked className="mr-1 size-3 text-gold-light" />
                         <span>
-                          <Trans id="rank_cases.unlocked">Unlocked</Trans>
+                          <Trans id="rank_cases.have.keys">Keys</Trans>
+                        </span>
+                        <span className="flex items-center gap-2 text-yellow-1">
+                          <Key className="size-4 " />
+                          {rankKeysData[rank.id.toLowerCase()] === -1
+                            ? 0
+                            : rankKeysData[rank.id.toLowerCase()] || 0}
                         </span>
                       </>
                     ) : (
                       <>
-                        <TierLocked className="mr-1 size-3 text-light-3" />
+                        <TierLocked className="mr-2 size-3 text-light-3" />
                         <span>
                           {(() => {
                             const req = rank.requirement;
@@ -265,53 +226,23 @@ const RankCases: React.FC<RankCasesProps> = ({
                       </>
                     )}
                   </div>
-                  <div className="mt-2 flex items-center justify-start text-sm text-light-3">
-                    <InfoFilled
-                      className={`mr-1 size-4 ${userXP >= rank.unlockXP ? "text-green-500" : "text-light-3"}`}
-                    />
-                    <Trans id="rank_cases.exclusive">
-                      Exclusive {rank.name} Case
-                    </Trans>
-                  </div>
-                  <div className="flex items-center justify-start text-sm text-light-3">
-                    <InfoFilled
-                      className={`mr-1 size-4 ${userXP >= rank.unlockXP ? "text-green-500" : "text-light-3"}`}
-                    />
-                    <span>
-                      {rank.rakebackPercentage}%{" "}
-                      <Trans id="rank_cases.rakeback">Rakeback</Trans>
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between rounded bg-dark-3 px-4 py-3 text-sm font-medium text-light-3">
-                    <span>
-                      <Trans id="rank_cases.have.keys">Keys</Trans>
-                    </span>
-                    <span className="flex items-center gap-2 text-yellow-1">
-                      <Key className="mr-1 size-4 " />
-                      {rankKeysData[rank.id.toLowerCase()] === -1
-                        ? 0
-                        : rankKeysData[rank.id.toLowerCase()] || 0}
-                    </span>
-                  </div>
-                  <div className="mt-1 flex gap-2">
+
+                  <div className="flex gap-2">
                     <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => handleInspectCase(rank.id)}
-                      className="w-[89px] text-sm font-semibold"
-                    >
-                      <Trans id="rank_cases.inspect">Inspect</Trans>
-                    </Button>
-                    <Button
-                      size="sm"
                       disabled={
                         userXP < rank.unlockXP ||
                         (rankKeysData[rank.id.toLowerCase()] || 0) <= 0
                       }
                       onClick={() => handleOpenCase(rank.id)}
-                      className="w-full text-sm font-semibold"
+                      className="flex-1"
                     >
                       <Trans id="rank_cases.claim">Claim</Trans>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => handleInspectCase(rank.id)}
+                    >
+                      <Trans id="rank_cases.inspect">Inspect</Trans>
                     </Button>
                   </div>
                 </div>

@@ -68,13 +68,13 @@ const DisplayUser = ({
   return (
     <div
       className={twMerge(
-        "flex items-center gap-1",
+        "flex items-center gap-2",
         type === "vertical" && "flex-col",
         mobileBreak && "max-lg:flex-col",
         className,
       )}
     >
-      <div className={twMerge("flex items-center gap-1", className)}>
+      <div className={twMerge("flex items-center gap-2", className)}>
         {user.avatar && user.username && !isAnon && (
           <Image
             src={

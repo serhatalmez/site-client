@@ -3,7 +3,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +23,7 @@ import { getPaginationRange } from "@/utils/pagination";
 import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
 import Loading from "@/app/loading";
+
 export function BattlesClient() {
   const queryClient = useQueryClient();
 
@@ -32,7 +33,13 @@ export function BattlesClient() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
 
-  useJoinRoom("case");
+  const socket = useJoinRoom("case");
+
+  useEffect(() => {
+    return () => {
+      socket.disconnect();
+    };
+  }, [socket]);
 
   const getSortParams = (
     sortOption: keyof typeof BATTLE_LIST_SORT_OPTIONS,

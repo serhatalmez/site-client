@@ -25,7 +25,13 @@ import { Game } from "./components/game";
 import { Header } from "./components/header/header";
 
 function SpinClient() {
-  useJoinRoom("roulette");
+  const socket = useJoinRoom("roulette");
+
+  useState(() => {
+    return () => {
+      socket?.disconnect();
+    };
+  });
 
   const [history, setHistory] = useState<number[]>([]);
 

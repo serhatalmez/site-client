@@ -99,15 +99,12 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
     return (
       <div
         className={cn(
-          "w-full text-left text-sm font-medium leading-6 text-chat-messageColor bg-chat-messageBackground",
+          "w-full text-left text-sm font-semibold leading-6 text-light-3",
           containsMention
             ? "bg-gradient-to-r from-primary/10 to-primary/0"
             : "",
           currentTheme.sidebarTheme === "themeB" && "p-2 !font-normal",
         )}
-        style={{
-          wordBreak: "break-word",
-        }}
       >
         {messageContent}
       </div>

@@ -9,6 +9,7 @@ import {
   RAKEBACK_IMAGES,
 } from "@/features/rewards/constants";
 import Coin from "@/icons/coin.svg";
+import Search from "@/icons/search.svg";
 
 interface CaseDisplayProps {
   handleInspectRakeCase: (type: TPrizePoolType) => void;
@@ -58,7 +59,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   };
 
   return (
-    <div className="mx-auto mb-8 flex w-full flex-col items-center justify-center gap-4 tablet:scale-[0.8] tablet:flex-row tablet:gap-2 desktop:scale-100 desktop:gap-4">
+    <div className="mx-auto mb-8 flex w-full flex-col items-center justify-center gap-4 tablet:flex-row tablet:gap-2 desktop:gap-4">
       {(["daily", "weekly", "monthly"] as TPrizePoolType[]).map((type) => {
         const rakeCase = rakeCases?.[type];
 
@@ -73,9 +74,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
         return (
           <div
             key={type}
-            className="relative flex h-auto min-h-40 w-full max-w-[400px] flex-row items-center rounded-lg border border-dark-1 bg-dark-2 p-4 shadow-dark-2-box"
+            className="relative flex w-full max-w-[400px] flex-row items-center rounded-lg bg-dark-1 p-4 h-full"
           >
-            <div className="mr-6 flex h-24 w-32 flex-none items-center justify-center">
+            <div className="mr-6 flex w-32 flex-none items-center justify-center">
               <Image
                 src={RAKEBACK_IMAGES[type]}
                 alt={`${titles[type]} Rake Case`}
@@ -89,16 +90,19 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
             </div>
 
             <div className="flex flex-1 flex-col gap-4">
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-semibold text-white">
-                  {titles[type]}
-                </h2>
+              <div className="flex items-center w-full justify-between gap-2">
+                <h2 className="font-semibold text-white">{titles[type]}</h2>
+                <Button
+                  variant="link"
+                  onClick={() => handleInspectRakeCase(type)}
+                >
+                  <Search className="size-4 text-light-3" />
+                </Button>
               </div>
 
-              <div className="flex w-full max-w-[240px] flex-col gap-2">
+              <div className="flex w-full max-w-[240px] flex-col gap-2 mt-auto">
                 <div className="flex w-full flex-row gap-2">
                   <Button
-                    size="sm"
                     onClick={() => handleOpenRakeCase(type)}
                     disabled={
                       isLocked ||
@@ -108,28 +112,6 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                   >
                     <Trans id="rewards.case.claim">Claim</Trans>
                   </Button>
-
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => handleInspectRakeCase(type)}
-                    className="z-30 flex-1"
-                  >
-                    <Trans id="rewards.case.inspect">Inspect</Trans>
-                  </Button>
-                </div>
-
-                <div className="flex h-9 w-full items-center justify-center gap-2 rounded bg-[#13141B] px-4">
-                  <span className="hidden text-xs font-semibold text-light-3 sm:inline">
-                    <Trans id="rewards.case.claimValue">Claim value</Trans>
-                  </span>
-                  <span className="text-xs font-semibold text-light-2">|</span>
-                  <Coin className="size-4 text-yellow-500" />
-                  <span className="text-xs font-semibold text-light-2">
-                    {rakeCase?.redeemable?.toFixed(2) ||
-                      rakeCase?.rakeCase?.price?.toFixed(2) ||
-                      "0.00"}
-                  </span>
                 </div>
               </div>
             </div>

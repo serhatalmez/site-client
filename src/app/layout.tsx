@@ -184,6 +184,7 @@ export default async function RootLayout({
             <NotVerified />
 
             <Suspense fallback={<SiteLoader />}>
+              <SiteLoader />
               <AppContent>{children}</AppContent>
             </Suspense>
             {/* </WDYRWrapper> */}

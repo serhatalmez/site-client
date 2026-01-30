@@ -125,7 +125,7 @@ const GameSpinner = React.memo(function GameSpinner({
     (item: CaseSkinInterface): boolean => {
       if (debugForceGoldenSpin) return true;
       if (!crate?.price) return false;
-      return isGoldenSpin && item.price >= crate.price * 3;
+      return isGoldenSpin && item?.price >= crate.price * 3;
     },
     [isGoldenSpin, crate?.price, debugForceGoldenSpin],
   );
@@ -368,6 +368,7 @@ const GameSpinner = React.memo(function GameSpinner({
 
     return () => {
       observer.disconnect();
+      intersectionObserver.current = null;
     };
   }, [items, orientation, itemSize]);
 
@@ -642,6 +643,31 @@ const GameSpinner = React.memo(function GameSpinner({
       startRunningAnimation(items, winningItem);
     }
   }, [winningItem]);
+
+  // useEffect(() => {
+  //   // listen for blur (tab switch) to pause animations
+  //   const handleVisibilityChange = () => {
+  //     if (document.hidden) {
+  //       controls.stop();
+  //     } else {
+  //       // Resume animation to current position
+  //       controls.start({
+  //         y: currentPositionRef.current.y,
+  //         x: currentPositionRef.current.x,
+  //         transition: {
+  //           duration: 0.5,
+  //           ease: "easeOut",
+  //         },
+  //       });
+  //     }
+  //   };
+
+  //   document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  //   return () => {
+  //     document.removeEventListener("visibilitychange", handleVisibilityChange);
+  //   };
+  // }, []);
 
   const containerStyle = useMemo(
     () =>

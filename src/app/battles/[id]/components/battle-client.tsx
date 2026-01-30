@@ -50,6 +50,8 @@ import Countdown from "./screens/countdown";
 import { GameTie } from "./screens/og-post-game";
 import PreparingState from "./screens/preparing-state";
 import Spinner from "./spinner";
+import { shouldUseGoldItem } from "../../lib/spinner";
+import Coin from "@/icons/coin.svg";
 
 const DROP_COLUMNS = {
   [BattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
@@ -243,6 +245,19 @@ export default function BattleClient() {
       }, 0) || 0
     );
   }, [battle?.users, filledDrops]);
+
+  const anyGoldenSpin = useMemo(() => {
+    if (!filledDrops || filledDrops.some((drops) => drops.length === 0))
+      return false;
+
+    return filledDrops.some((userDrops) => {
+      if (!filledDrops || !currentCase?.price) return false;
+      shouldUseGoldItem(
+        userDrops[userDrops.length - 1],
+        currentCase?.price || 0,
+      );
+    });
+  }, [filledDrops, currentCase?.price]);
 
   const calculateWinningPercentage = useCallback(
     (userId: string) => {
@@ -629,10 +644,13 @@ export default function BattleClient() {
             />
 
             {battle.state === BattleStates.PLAYING && (
-              <div className="absolute top-0 text-center w-full pt-2 text-light-3">
-                <p className="font-semibold">{currentCase?.name}</p>{" "}
-                <span></span>
-              </div>
+              <p className="absolute top-0 text-center w-full pt-2 text-light-3 inline-flex items-center justify-center gap-2 text-xs font-semibold z-30">
+                <span className="font-medium">{currentCase?.name}</span>
+                <span className="inline-flex items-center text-white">
+                  <Coin className="size-3 mr-1" />
+                  {currentCase?.price.toLocaleString()}
+                </span>
+              </p>
             )}
 
             {battle.state !== BattleStates.FINISHED &&
@@ -682,7 +700,7 @@ export default function BattleClient() {
                 );
               })}
 
-            <OverlayContainer className="absolute z-30 flex size-full flex-wrap items-center justify-center p-2">
+            <OverlayContainer className="absolute z-30 flex size-full flex-wrap items-center justify-center">
               {battle.state === BattleStates.COUNTDOWN && (
                 <Countdown
                   eosBlockId={battle.eosBlockId}
@@ -725,6 +743,7 @@ export default function BattleClient() {
                   round: activeRound,
                   drop: filledDrops[user.seat][activeRound - 1],
                 }}
+                waitForOtherGold={anyGoldenSpin}
                 seat={user.seat}
                 crate={currentCase as CaseWithSkinsInterface}
                 orientation={"vertical"}

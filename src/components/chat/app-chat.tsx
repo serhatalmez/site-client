@@ -195,10 +195,10 @@ export function AppChat() {
           </div>
         </div>
         <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden px-4 pb-4">
-          <div className="relative flex w-full flex-col items-center gap-3 px-0">
+          <div className="relative flex w-full flex-col items-center gap-2 px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-2 overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
                 <ChatMessage

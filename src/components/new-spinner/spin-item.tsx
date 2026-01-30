@@ -16,6 +16,7 @@ import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
 import { Imgproxy } from "../imgproxy";
+import SpritePlayer from "../sprite-player";
 
 // Create motion Image component
 const MotionImage = motion(Image);
@@ -199,23 +200,13 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
                 initial="inactive"
               />
             )}
-            <video
-              ref={videoRef}
-              src="/assets/battles/gold.webm"
-              preload="auto"
-              playsInline
-              muted
-              className="absolute size-[200px] !bg-transparent"
-              onLoadedMetadata={(e) => {
-                e.currentTarget.currentTime = 0;
-              }}
-              onEnded={(e) => {
-                e.currentTarget.currentTime = 0;
-                e.currentTarget.pause();
-              }}
-              onPlay={() => {
-                soundManager.play(SOUND_KEYS.GOLD_SPIN);
-              }}
+            <SpritePlayer
+              src={"/assets/goldspin.png"}
+              frameWidth={200}
+              frameHeight={200}
+              frameCount={30}
+              fps={24}
+              loop={true}
             />
           </>
         )}

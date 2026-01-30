@@ -136,24 +136,25 @@ const SpinnerWithControls = ({
       return finalItem;
     });
 
-    setIsSpinning(true);
-    setDrops(newDrops);
-
-    setTimeout(() => {
-      if (window.triggerSpinnerAnimations) {
-        newDrops.forEach((_, index) => {
-          if (window.triggerSpinnerAnimations[index]) {
-            window.triggerSpinnerAnimations[index]();
-          }
-        });
-      }
-    }, 200);
+    setState((prev) => ({
+      ...prev,
+      round: res.data?.transactionId || 0,
+      drops: newDrops,
+      isSpinning: true,
+      anyGoldenSpin: newDrops.some((item) =>
+        shouldUseGoldItem(item, caseData.price),
+      ),
+    }));
 
     setTimeout(
       () => {
-        setIsSpinning(false);
+        setState((prev) => ({
+          ...prev,
+          isSpinning: false,
+          drops: [],
+        }));
       },
-      toggles.fast ? 6000 : 10000,
+      state.isFastSpin ? 4000 : 8000,
     );
   };
 

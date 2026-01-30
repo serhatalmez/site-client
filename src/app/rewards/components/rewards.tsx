@@ -33,6 +33,8 @@ import CaseDisplay from "./case-display";
 import CreatorProgramBanner from "./footer";
 import RankCases from "./rank-cases";
 import RewardsBanner from "./rewards-banner";
+import Rakeback from "./rakeback";
+import Coin from "@/icons/coin.svg";
 
 const Rewards = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
@@ -181,15 +183,7 @@ const Rewards = () => {
 
   return (
     <div className="flex w-full flex-col items-center justify-center">
-      {settings.eventMode !== "xmas" && (
-        <div
-          className={cn(
-            `fixed top-0 z-[-1] h-full w-full overflow-hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
-          )}
-        />
-      )}
-
-      <div className="main-padding w-full bg-transparent ">
+      <div className="main-padding w-full">
         <RewardsBanner
           currentLevelInfo={me.currentLevel}
           nextLevelInfo={me.nextLevel}
@@ -199,13 +193,17 @@ const Rewards = () => {
           userAvatarUrl={me?.avatar ?? ""}
         />
 
-        <div className="mb-4 hidden w-full justify-start md:flex">
-          <div className="flex items-center gap-2 py-2 text-lg font-bold text-light-2">
-            <span className="text-light-2">
-              <Cases />
+        <div className="flex justify-between">
+          <p className="text-sm text-light-3 font-medium mb-4">Rakeback</p>
+          <p>
+            <span className="text-sm text-light-3 font-medium mr-3">
+              Next claim value:
             </span>
-            Rakeback
-          </div>
+            <span className="text-sm font-medium text-white inline-flex items-center tabular-nums">
+              <Coin className="size-3 mr-1" />
+              {rakeValue.toLocaleString()}
+            </span>
+          </p>
         </div>
 
         <div className={cn("flex w-full flex-col items-center justify-center")}>
@@ -228,6 +226,8 @@ const Rewards = () => {
             />
           </div>
         </div>
+
+        <Rakeback />
 
         <div className={cn("flex w-full flex-col items-center justify-center")}>
           <Loader2

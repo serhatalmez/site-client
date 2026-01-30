@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button";
 import Discord from "@/icons/discord.svg";
 const CreatorProgramBanner = () => {
   return (
-    <div className="mx-auto w-full max-w-[1300px]">
-      <div className="relative overflow-hidden rounded-lg bg-gradient-to-r from-dark-2 to-dark-1 shadow-dark-2-box">
+    <div className="flex w-full flex-col gap-4">
+      <span className="text-sm text-light-3 font-medium">Rakeback</span>
+      <div className="relative overflow-hidden rounded-lg bg-gradient-to-r from-dark-1 to-dark-1 shadow-dark-2-box">
         <div className="relative grid min-h-[160px] grid-cols-5">
           <div className="z-10 col-span-3 flex flex-col justify-center gap-3 p-6 sm:col-span-3 md:col-span-4">
             <div className="flex flex-col gap-2">

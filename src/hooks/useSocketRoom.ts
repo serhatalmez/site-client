@@ -5,7 +5,7 @@ import { ERoomType } from "@/features/app/constants/rooms";
 import { useSocket } from "./useSocket";
 
 export const useJoinRoom = (value: string, roomType?: ERoomType) => {
-  useSocket({
+  return useSocket({
     emit: "join_room",
     emitData: {
       roomType: roomType ?? ERoomType.SERVICE,

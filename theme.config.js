@@ -70,6 +70,7 @@ const themes = {
         2: "#BACEFF",
         3: "#929EB7",
         4: "#707689",
+        5: "#272D3C",
       },
       red: {
         1: "#FF7676",
@@ -121,7 +122,7 @@ const themes = {
       "switch-primary":
         "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
       // GOLD GLOW
-      "gold-glow": "0px 0px 10px 0px rgba(255, 201, 26, 0.5)",
+      "primary-glow": "0px 0px 10px 0px rgba(255, 255, 255, 0.6)",
     },
     backgroundImage: {
       "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
@@ -245,7 +246,7 @@ const themes = {
       "switch-primary":
         "0px 0px 6px 0px rgba(255, 77, 26, 0.40), 0px 1.2px 0px 0px #E4320C, 0px 0.6px 0px 0px #FD8069 inset",
       // RED GLOW
-      "gold-glow": "0px 0px 10px 0px rgba(255, 77, 26, 0.5)",
+      "primary-glow": "0px 0px 10px 0px rgba(255, 77, 26, 0.5)",
     },
     backgroundImage: {
       "gold-card": "linear-gradient(180deg, #FF4D1A 0%, #FF4D1A 100%)",

@@ -26,16 +26,16 @@ const nextConfig: NextConfig = {
   images: {
     domains: [
       "avatars.steamstatic.com",
+      "lh3.googleusercontent.com",
       "community.akamai.steamstatic.com",
       "cdn.csgold.bet",
+      "cdn.csgold.gg",
       "cdn.discordapp.com",
       "steamcommunity-a.akamaihd.net",
       "via.placeholder.com",
       "community.cloudflare.steamstatic.com",
       "steamcdn-a.akamaihd.net",
     ],
-    unoptimized: true,
-    dangerouslyAllowSVG: true,
     remotePatterns: [
       {
         protocol: "https",

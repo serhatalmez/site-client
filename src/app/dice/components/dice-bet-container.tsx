@@ -204,7 +204,7 @@ const DiceBetContainer = ({
 
       {selectedTab === "manual" && (
         <div className="flex w-full flex-col gap-3">
-          <p className="text-xs font-medium text-light-2">
+          <p className="text-xs font-semibold text-light-2">
             <Trans id="diceBetContainer.profitOnWin">Profit on Win</Trans>
           </p>
 

@@ -74,7 +74,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
         <PopoverTrigger className={messageClassNames}>
           <div
             className={cn(
-              "break-word relative size-full grow whitespace-pre-wrap break-all",
+              "flex flex-col gap-1 relative size-full grow whitespace-pre-wrap break-all py-2",
               currentTheme.sidebarTheme === "themeB" && "flex flex-col gap-1",
             )}
           >
@@ -118,7 +118,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   size={"icon"}
                   className="text-light-3 hover:text-light-2"
                 >
-                  <User size={18} />
+                  <User />
                 </Button>
                 <Button
                   onClick={handleMessageClick}
@@ -126,7 +126,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   className="text-light-3 hover:text-light-2"
                   size={"icon"}
                 >
-                  <AtSign size={18} />
+                  <AtSign />
                 </Button>
                 {(me?.role === "OWNER" ||
                   me?.role === "ADMINISTRATOR" ||
@@ -142,7 +142,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                     className="text-light-3 hover:text-light-2"
                     size={"icon"}
                   >
-                    <Trash size={18} />
+                    <Trash />
                   </Button>
                 )}
               </PopoverContent>

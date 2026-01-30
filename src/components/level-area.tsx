@@ -98,7 +98,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
                 </p>
               )) || (
                 <p className={cn("text-sm", size === "sm" && "text-xs")}>
-                  {level}
+                  {rank} {level}
                 </p>
               )}
             </>
@@ -121,4 +121,3 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
 LevelArea.displayName = "LevelArea";
 
 export { LevelArea };
-

@@ -14,7 +14,7 @@ export default function RewardsLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 main-padding w-full">
+    <div className="flex flex-col gap-4 main-padding !pt-0 w-full">
       {children}
       <Suspense>
         <PageFooter page="/rewards" />

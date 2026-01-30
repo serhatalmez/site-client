@@ -125,7 +125,7 @@ const DiceClient = () => {
         ...prev,
         showDice: false,
       }));
-    }, 4500);
+    }, 3000);
     timeoutIdsRef.current.push(timeoutId);
   };
 

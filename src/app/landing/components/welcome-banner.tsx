@@ -107,7 +107,7 @@ const WelcomeBanner = () => {
             />
             <div className="flex h-2 w-full place-self-center rounded-full bg-dark-2  ">
               <div
-                className="h-full rounded-full bg-primary shadow-gold-glow"
+                className="h-full rounded-full bg-primary shadow-primary-glow"
                 style={{ width: xpProgress }}
               ></div>
             </div>

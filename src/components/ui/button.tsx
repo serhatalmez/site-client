@@ -21,7 +21,7 @@ const buttonVariants = cva(
         red: "bg-red-2 text-light-1 hover:bg-red-1 active:translate-y-0.5",
         secondary: "bg-dark-1 text-light-3 hover:bg-light-5",
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
-        ghost: "text-light-3 bg-transparent hover:bg-light-5",
+        ghost: "text-light-3 bg-transparent hover:text-light-1",
         ghostLight: "bg-transparent text-light-3 hover:bg-light-4",
         toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-primary hover:text-yellow-1",
@@ -132,4 +132,3 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export { Button, buttonVariants };
-

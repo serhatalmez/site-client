@@ -134,13 +134,13 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             <Trans id="battles.preparing.waiting">Waiting</Trans>
           )}
         </span>
-        <span className="text-light-1 font-semibold text-xs mt-0.5">
+        {/* <span className="text-light-1 font-semibold text-xs mt-0.5">
           {user.username ? (
             <Trans id="battles.preparing.player.ready">For Battle</Trans>
           ) : (
             <Trans id="battles.preparing.player.joining">For Player</Trans>
           )}
-        </span>
+        </span> */}
         {user.username ? (
           <Check className="size-8 text-green-1 mt-4" />
         ) : (
@@ -194,13 +194,19 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           <Button
             onClick={isSelf ? handleFillBotOnSeat : handleJoinBattle}
             size="sm"
-            className={cn("max-md:!text-xs")}
+            className={cn("max-md:!text-xs px-4")}
             loading={loading}
           >
             {isSelf ? (
               <Trans id="battles.fill.bots">Fill Bot</Trans>
             ) : (
-              <Trans id="battles.join">Join</Trans>
+              <>
+                <Trans id="battles.join_for">Join</Trans>{" "}
+                <span className="inline-flex items-center">
+                  <Coin className="size-3 mr-1" />
+                  {commafy(joinPrice!)}
+                </span>
+              </>
             )}
           </Button>
 

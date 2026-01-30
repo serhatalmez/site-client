@@ -91,7 +91,7 @@ const DiceGame = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-l-xl p-6 bg-[#11141A]">
+    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-l-xl p-6 pr-0 bg-[#11141A]">
       <div className="absolute left-0 top-0 size-full">
         <Image
           src={"/assets/dice/board-bg.png"}
@@ -112,7 +112,7 @@ const DiceGame = ({
       </div>
 
       {/* Main Dice Game Area */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center !pr-6">
         <div className="w-full">
           <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl px-4">
             <div className="flex h-full items-center justify-center">
@@ -160,18 +160,17 @@ const DiceGame = ({
               }}
             />
 
-            {gameData.showDice && (
-              <DiceResultItem
-                resultType={
-                  gameData.gameState === "rolling"
-                    ? "rolling"
-                    : gameData.result?.win
-                      ? "win"
-                      : "lose"
-                }
-                rolled={parseFloat((gameData.result?.rng ?? 0).toFixed(2))}
-              />
-            )}
+            <DiceResultItem
+              resultType={
+                gameData.gameState === "rolling"
+                  ? "rolling"
+                  : gameData.result?.win
+                    ? "win"
+                    : "lose"
+              }
+              show={gameData.showDice}
+              rolled={parseFloat((gameData.result?.rng ?? 0).toFixed(2))}
+            />
 
             <div
               className="pointer-events-none absolute top-1/2 z-50 flex size-9 -translate-y-1/2 rotate-45 items-center justify-center rounded-lg border-2 border-light-1/10 bg-[#444E56]"
@@ -225,10 +224,10 @@ const DiceGame = ({
         </div>
       </div>
 
-      <div className="relative z-10 flex w-full items-end justify-between gap-2.5">
-        <div className="flex flex-col gap-3 w-full">
+      <div className="relative z-10 flex w-full items-end justify-between gap-2.5 !pr-6">
+        <div className="flex flex-col gap-2 w-full">
           <div className="text-xs text-light-3 font-semibold">Multiplier</div>
-          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6">
+          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
             <Input
               type="number"
               step="0.01"
@@ -256,16 +255,16 @@ const DiceGame = ({
             />
           </div>
         </div>
-        <div className="flex flex-col gap-3 w-full select-none">
+        <div className="flex flex-col gap-2 w-full select-none">
           <div className="text-xs text-light-3 font-semibold">Roll</div>
           <div
-            className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6"
+            className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6 transition-colors duration-200"
             onClick={() => {
               const newRoll = roll === ("over" as RollType) ? "under" : "over";
               setRoll(newRoll as RollType);
             }}
           >
-            <div className="flex h-8 px-2.5 items-center gap-3">
+            <div className="flex h-8 px-2.5 items-center gap-2">
               <DownArrow
                 className={cn(
                   "text-[#68E699] size-[14px]",
@@ -281,9 +280,9 @@ const DiceGame = ({
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-3 w-full">
+        <div className="flex flex-col gap-2 w-full">
           <div className="text-xs text-light-3 font-semibold">Win Chance</div>
-          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6">
+          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
             <Input
               type="number"
               step="0.01"

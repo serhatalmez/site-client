@@ -5,7 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 
-import { SpriteSheetAnimation } from "./sprite-sheet-animation";
+import SpritePlayer from "./sprite-player";
 
 const SiteLoader = () => {
   return (
@@ -14,16 +14,13 @@ const SiteLoader = () => {
         "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-dark-4",
       )}
     >
-      <SpriteSheetAnimation
-        frameDuration={14}
-        height={360}
-        location={"/assets/logo_sprite.webp"}
-        startFrame={0}
-        totalFrames={150}
-        isLooping={true}
-        width={360}
-        rows={14}
-        columns={11}
+      <SpritePlayer
+        src={"/assets/goldspin.png"}
+        frameWidth={430}
+        frameHeight={430}
+        frameCount={76}
+        fps={12}
+        loop={true}
       />
     </div>
   );
