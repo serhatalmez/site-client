@@ -748,6 +748,13 @@ const tosMatters = [
       pose any questions regarding this Terms of Service or the Service.
     `,
   },
+  {
+    title: "Betting Rules",
+    explanation: `<object data="/docs/betting-rules.pdf" type="application/pdf" width="100%" height="800px" style="border: none;">
+        <p>Your browser doesn't support direct PDF viewing.</p>
+        <a href="/docs/betting-rules.pdf" target="_blank">Click here to download the Betting Rules (PDF)</a>
+      </object>`,
+  },
 ];
 
 const introContent = [
