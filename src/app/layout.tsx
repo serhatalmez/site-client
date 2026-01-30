@@ -26,9 +26,9 @@ import { getMeServer } from "@/features/user/server-domain";
 import { generateLayoutMetadata } from "@/lib/generate-layout";
 import { getSiteConfig } from "@/lib/site-config";
 import { getServerLocale } from "@/utils/locale";
+import { settings } from "@/utils/settings";
 import { i18n } from "@lingui/core";
 import { Metadata } from "next";
-import { settings } from "@/utils/settings";
 
 const siteConfig = getSiteConfig();
 
@@ -184,7 +184,6 @@ export default async function RootLayout({
             <NotVerified />
 
             <Suspense fallback={<SiteLoader />}>
-              <SiteLoader />
               <AppContent>{children}</AppContent>
             </Suspense>
             {/* </WDYRWrapper> */}

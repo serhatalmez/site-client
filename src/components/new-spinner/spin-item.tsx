@@ -202,9 +202,10 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
             )}
             <SpritePlayer
               src={"/assets/goldspin.png"}
-              frameWidth={200}
-              frameHeight={200}
-              frameCount={30}
+              frameWidth={600}
+              frameHeight={600}
+              frameCount={76}
+              cols={10}
               fps={24}
               loop={true}
             />
@@ -234,3 +235,4 @@ SpinItem.displayName = "SpinItem";
 export default SpinItem;
 
 export type { SpinItemRefHandle };
+

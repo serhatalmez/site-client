@@ -7,6 +7,7 @@ type SpritePlayerProps = {
   frameWidth: number;
   frameHeight: number;
   frameCount: number;
+  cols: number;
   fps?: number;
   loop?: boolean;
 };
@@ -16,6 +17,7 @@ export default function SpritePlayer({
   frameWidth,
   frameHeight,
   frameCount,
+  cols,
   fps = 12,
   loop = true,
 }: SpritePlayerProps) {
@@ -23,6 +25,9 @@ export default function SpritePlayer({
   const rafRef = useRef<number | null>(null);
   const lastTimeRef = useRef(0);
   const stoppedRef = useRef(false);
+
+  const col = frame % cols;
+  const row = Math.floor(frame / cols);
 
   useEffect(() => {
     const frameDuration = 1000 / fps;
@@ -60,6 +65,8 @@ export default function SpritePlayer({
     };
   }, [fps, frameCount, loop]);
 
+  console.log(`-${col * frameWidth}px -${row * frameHeight}px`);
+
   return (
     <div
       style={{
@@ -68,7 +75,7 @@ export default function SpritePlayer({
         overflow: "hidden",
         backgroundImage: `url(${src})`,
         backgroundRepeat: "no-repeat",
-        backgroundPosition: `-${frame * frameWidth}px 0px`,
+        backgroundPosition: `-${col * frameWidth}px -${row * frameHeight}px`,
       }}
     />
   );

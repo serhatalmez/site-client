@@ -146,7 +146,7 @@ const BattleTile = ({
 
       <div
         className={cn(
-          "relative flex flex-col md:flex-row w-full max-md:items-center md:items-center justify-between rounded-lg bg-dark-1",
+          "relative flex flex-col md:flex-row w-full max-md:items-center md:items-center justify-between rounded-xl bg-dark-1",
           "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8",
           isHistory && "bg-dark-2",
         )}

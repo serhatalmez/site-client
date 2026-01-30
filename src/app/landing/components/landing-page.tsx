@@ -17,12 +17,9 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getActiveBattles } from "@/features/battles/domain";
-import type { SortOption } from "@/features/battles/types";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
-
-import Countdown from "@/app/battles/[id]/components/screens/countdown";
 import CarouselCard from "./carousal-card";
 import EventCard from "./event-card";
 import { default as GameCard, default as GameCardThemeC } from "./gamecard";
@@ -33,24 +30,14 @@ const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const gameLinks = [
   {
-    name: "Spin",
-    imagePath: "/assets/house_games/spin.webp",
-    path: "/spin",
+    name: "Dice",
+    imagePath: "/assets/house_games/dice.webp",
+    path: "/dice",
   },
   {
     name: "Spin",
     imagePath: "/assets/house_games/spin.webp",
     path: "/spin",
-  },
-  {
-    name: "Cases",
-    imagePath: "/assets/house_games/cases.webp",
-    path: "/cases",
-  },
-  {
-    name: "Battles",
-    imagePath: "/assets/house_games/battles.webp",
-    path: "/battles",
   },
   {
     name: "Mines",
@@ -58,15 +45,25 @@ const gameLinks = [
     path: "/mines",
   },
   {
+    name: "Battles",
+    imagePath: "/assets/house_games/battles.webp",
+    path: "/battles",
+  },
+  {
+    name: "Cases",
+    imagePath: "/assets/house_games/cases.webp",
+    path: "/cases",
+  },
+
+  {
     name: "Upgrader",
     imagePath: "/assets/house_games/upgrader.webp",
     path: "/upgrader",
   },
   {
-    name: "Coming Soon",
-    imagePath: "/assets/house_games/coming-soon.webp",
-    path: "#",
-    isComingSoon: true,
+    name: "Sports",
+    imagePath: "/assets/house_games/sports.webp",
+    path: "/match-betting",
   },
 ];
 
@@ -89,36 +86,12 @@ interface LandingProps {
 }
 
 const LandingTheme = ({ useAlternative = false }: LandingProps) => {
-  const router = useRouter();
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { isMobile } = useDeviceSize();
-  const getSortParams = (
-    sortOption: SortOption,
-  ): { sortBy: string; sortType: "asc" | "desc" } => {
-    switch (sortOption) {
-      case "LATEST":
-        return { sortBy: "createdAt", sortType: "desc" };
-      case "OLDEST":
-        return { sortBy: "createdAt", sortType: "asc" };
-      case "PRICE_DESC":
-        return { sortBy: "joinCost", sortType: "desc" };
-      case "PRICE_ASC":
-        return { sortBy: "joinCost", sortType: "asc" };
-      default:
-        return { sortBy: "createdAt", sortType: "desc" };
-    }
-  };
-
-  const sortParams = getSortParams("LATEST");
 
   const { data } = useQuery({
-    queryKey: [
-      BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
-      sortParams.sortBy,
-      sortParams.sortType,
-    ],
+    queryKey: [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES, "createdAt", "desc"],
     queryFn: async () => {
-      return await getActiveBattles(sortParams.sortBy, sortParams.sortType);
+      return await getActiveBattles("createdAt", "desc");
     },
   });
 
@@ -146,11 +119,11 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       <div className="pt-4">
         <div className="flex h-[183px] w-full items-center gap-2.5">
           <CarouselCard variant="welcome" />
-          {/* <CarouselCard variant="sportsBetting" /> */}
-          <CarouselCard
+          <CarouselCard variant="sportsBetting" />
+          {/* <CarouselCard
             mode="carousel"
             carouselContent={["welcome", "sportsBetting"]}
-          />
+          /> */}
         </div>
 
         <div className="mt-4 flex h-2 w-full justify-center gap-2 md:hidden">
@@ -182,7 +155,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
                     <GameCard
                       path={game.path}
                       imagePath={game.imagePath}
-                      isComingSoon={game.isComingSoon}
+                      title={game.name}
                     />
                   </CarouselItem>
                 ),
@@ -195,11 +168,11 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           <div className="flex flex-col gap-3 rounded md:flex-row">
             {(useAlternative ? alternativeGameLinks : gameLinks).map(
               (game, index) => (
-                <GameCardThemeC
+                <GameCard
                   key={index}
+                  title={game.name}
                   path={game.path}
                   imagePath={game.imagePath}
-                  isComingSoon={game.isComingSoon}
                 />
               ),
             )}

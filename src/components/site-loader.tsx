@@ -16,10 +16,11 @@ const SiteLoader = () => {
     >
       <SpritePlayer
         src={"/assets/goldspin.png"}
-        frameWidth={430}
-        frameHeight={430}
+        cols={10}
+        frameWidth={600}
+        frameHeight={600}
         frameCount={76}
-        fps={12}
+        fps={24}
         loop={true}
       />
     </div>
@@ -27,3 +28,4 @@ const SiteLoader = () => {
 };
 
 export { SiteLoader };
+

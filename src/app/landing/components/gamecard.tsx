@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
 
@@ -10,20 +9,14 @@ import { settings } from "@/utils/settings";
 interface GameCardProps {
   path: string;
   imagePath: string;
-  isComingSoon?: boolean;
+  title: string;
 }
 
-const GameCard: React.FC<GameCardProps> = ({
-  path,
-  imagePath,
-  isComingSoon = false,
-}) => {
+const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
   const router = useRouter();
 
   const handleClick = () => {
-    if (!isComingSoon) {
-      router.push(path);
-    }
+    router.push(path);
   };
 
   return (
@@ -31,9 +24,7 @@ const GameCard: React.FC<GameCardProps> = ({
       className={cn(
         `relative h-[214px] w-full rounded-lg transition-transform duration-200 ease-in-out`,
         settings.eventMode !== "xmas" && "overflow-hidden",
-        isComingSoon
-          ? "cursor-default"
-          : "cursor-pointer hover:translate-y-[-5px]",
+        "cursor-pointer hover:translate-y-[-5px]",
       )}
       onClick={handleClick}
     >
@@ -48,23 +39,15 @@ const GameCard: React.FC<GameCardProps> = ({
           )}
         </>
       )}
+      <div className="absolute bottom-4 left-0 w-full text-center z-50 uppercase text-2xl font-bold text-light-1">
+        {title}
+      </div>
       <Imgproxy
         src={imagePath}
         alt="Game mode"
         fill
-        className={`rounded-lg object-cover ${isComingSoon ? "blur-sm" : ""}`}
+        className={`rounded-lg object-cover`}
       />
-      {isComingSoon && (
-        <div className="absolute inset-0 flex items-center justify-center rounded-lg ">
-          <Image
-            src="/assets/house_games/coming-soon.webp"
-            alt="Coming Soon"
-            fill
-            className="rounded-lg object-cover opacity-70"
-            priority
-          />
-        </div>
-      )}
     </div>
   );
 };

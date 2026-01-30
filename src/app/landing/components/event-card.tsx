@@ -166,7 +166,7 @@ const EventCard = ({
           <div className="text-[22px] font-bold text-light-1">
             {config.title}
           </div>
-          <div className="text-light-2 text-[10px] font-medium">
+          <div className="text-light-3 text-[10px] font-medium">
             {config.description}
           </div>
           <Button variant={config.button.variant} className="!h-8 w-fit py-2">
