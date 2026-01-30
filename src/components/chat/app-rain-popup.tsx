@@ -16,7 +16,6 @@ import { useTurnstile } from "@/hooks/useTurnstile";
 import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import InfoFilled from "@/icons/info_filled.svg";
-import MatchBetting from "@/icons/match-betting.svg";
 import TipRain from "@/icons/tip-rain.svg";
 import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
@@ -171,7 +170,7 @@ const RainPopup = () => {
             <span className="font-semibold text-xs text-light-2">RAIN</span>
           </div>
           <div className="flex items-center gap-1 text-white">
-            <MatchBetting className="size-3" />
+            <Coin className="size-3" />
             <AnimatedNumber
               value={rain.updatedPrize}
               className="!mx-0 !text-sm font-bold"
@@ -232,3 +231,4 @@ const RainPopup = () => {
 };
 
 export { RainPopup };
+

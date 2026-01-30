@@ -20,7 +20,9 @@ import { IUser } from "@/features/user/types";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 
 const Footer = React.memo(({ user }: { user: IUser | null }) => {
-  const { me: storeMe } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const { me: storeMe } = useAppStore(
+    useShallow((state) => ({ me: state.me })),
+  );
   const { toggle } = useDebug();
   const [mounted, setMounted] = React.useState(false);
   const siteConfig = useSiteConfig();
@@ -45,12 +47,10 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
           <div className="flex flex-col justify-between gap-6 text-sm max-lg:order-1 lg:h-full lg:max-w-lg">
             <LogoArea footer />
             <div className="flex flex-col gap-6">
-              <div className="text-sm font-medium  text-light-2">
+              <div className="text-sm font-medium  text-light-3">
                 {siteConfig.tagline} <br />
                 <br />{" "}
-                <span className="text-light-3">
-                  {siteConfig.disclaimer}
-                </span>
+                <span className="text-light-3">{siteConfig.disclaimer}</span>
               </div>
 
               <div
@@ -86,7 +86,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
                 <div className="text-xs font-bold uppercase text-light-4">
                   {i18n._(section.name)}
                 </div>
-                <div className="flex flex-col gap-3 text-sm font-bold uppercase text-light-2 lg:gap-6">
+                <div className="flex flex-col gap-3 text-sm font-bold uppercase text-light-3 lg:gap-6">
                   {section.items.map((item) => {
                     if (item.needsAuth && !me) return null;
 
@@ -119,7 +119,8 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
         <div className="mt-3 h-px w-full bg-dark-1" />
         <div className="flex w-full justify-between gap-3 max-lg:flex-col">
           <p className="text-xs font-semibold">
-            &copy; 2025 <span onDoubleClick={toggle}>{siteConfig.siteName}</span> |{" "}
+            &copy; 2025{" "}
+            <span onDoubleClick={toggle}>{siteConfig.siteName}</span> |{" "}
             <Trans id="footer.description.3">All rights reserved.</Trans>
           </p>
           <p className="text-xs font-medium">

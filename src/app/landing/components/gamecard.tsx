@@ -22,9 +22,9 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
   return (
     <div
       className={cn(
-        `relative h-[214px] w-full rounded-lg transition-transform duration-200 ease-in-out`,
+        `relative h-[214px] w-full rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
         settings.eventMode !== "xmas" && "overflow-hidden",
-        "cursor-pointer hover:translate-y-[-5px]",
+        "cursor-pointer hover:translate-y-[-5px] hover:border-white/10",
       )}
       onClick={handleClick}
     >

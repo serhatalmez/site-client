@@ -15,7 +15,6 @@ import type {
 } from "@/features/battles/types";
 import Coin from "@/icons/coin.svg";
 import Loss from "@/icons/loss.svg";
-import Sports from "@/icons/sports.svg";
 import Trophy from "@/icons/trophy.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
@@ -31,7 +30,7 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
       </Label>
 
       <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
-        <Sports className="size-3.5" />
+        <Coin className="size-3.5" />
         {commafy(
           battle.joinCost * (1 - (battle.isFunded ? battle.percentFunded : 0)),
         )}

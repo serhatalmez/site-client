@@ -17,7 +17,7 @@ import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
-import MatchBetting from "@/icons/match-betting.svg";
+import Coin from "@/icons/coin.svg";
 import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
@@ -205,7 +205,7 @@ const Header = () => {
           {me && (
             <div className="flex items-center gap-2">
               <div className="bg-dark-1 flex flex-row items-center gap-1.5 rounded-md px-4 h-10">
-                <MatchBetting className="!size-3.5" />
+                <Coin className="!size-3.5" />
                 <AnimatedNumber
                   value={userBalance}
                   className="text-sm font-semibold text-white"
@@ -303,3 +303,4 @@ const Header = () => {
 };
 
 export { Header };
+

@@ -11,7 +11,6 @@ import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
 import Coin from "@/icons/coin.svg";
-import MatchBetting from "@/icons/match-betting.svg";
 import { cn } from "@/lib/utils";
 import { Input } from "./ui/input";
 
@@ -145,7 +144,7 @@ const BetInput = ({
         )}
       >
         <div className="flex w-full items-center gap-3 pl-2">
-          <MatchBetting className="size-4" />
+          <Coin className="size-4" />
           <Input
             type="number"
             className={cn(

@@ -9,14 +9,14 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
+import VolatilityDisplayer from "@/components/volatility-displayer";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import MatchBetting from "@/icons/match-betting.svg";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import VolatilityDisplayer from "@/components/volatility-displayer";
 
 interface CreationCaseProps {
   content: CaseWithSkinsInterface;
@@ -114,7 +114,7 @@ const CreationCase = ({
             {content.name}
           </span>
           <span className="mt-2 flex items-center justify-center gap-1.5 text-sm font-bold leading-none text-white">
-            <MatchBetting className="size-3.5" />
+            <Coin className="size-3.5" />
             {commafy(content.price)}
           </span>
         </div>
@@ -185,3 +185,4 @@ const CreationCase = ({
 };
 
 export { CreationCase };
+

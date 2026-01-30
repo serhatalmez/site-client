@@ -50,15 +50,15 @@ const Modal = memo(
         >
           <DialogPanel
             className={twMerge(
-              `relative  border border-dark-1 bg-dark-4 transition-all duration-300 
-              ease-in-out max-md:w-full md:h-auto flex items-center justify-center rounded-t-lg  md:rounded-lg 
-              h-[calc(100vh-120px)] animate-slide-in-bottom p-6`,
+              `relative bg-dark-1 transition-all duration-300 
+              ease-in-out max-md:w-full md:h-auto flex items-center justify-center rounded-t-lg md:rounded-lg 
+              h-[calc(100vh-120px)] animate-slide-in-bottom`,
               className,
             )}
           >
             <div className="flex size-full flex-col">
               {showHeader && title && (
-                <div className="mb-6 flex items-center justify-between">
+                <div className="p-4 flex items-center justify-between border-b border-[#303942]">
                   <div className="flex items-center gap-2">
                     {titleIcon && (
                       <span className="size-5 text-light-3">{titleIcon}</span>
@@ -79,13 +79,13 @@ const Modal = memo(
                         onClose();
                       }}
                     >
-                      <CloseIcon className="size-3" />
+                      <CloseIcon className="size-4" />
                     </div>
                   )}
                 </div>
               )}
               <div
-                className="hide-scrollbar flex size-full flex-col overflow-y-auto"
+                className="hide-scrollbar flex size-full flex-col overflow-y-auto p-4 gap-4"
                 ref={ref}
               >
                 {loading ? (
@@ -107,3 +107,4 @@ const Modal = memo(
 Modal.displayName = "Modal";
 
 export { Modal };
+

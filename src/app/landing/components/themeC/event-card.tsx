@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import MatchBetting from "@/icons/match-betting.svg";
+import Coin from "@/icons/coin.svg";
 import Trophy from "@/icons/trophy.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
@@ -225,7 +225,7 @@ const EventCard = ({
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <MatchBetting className="!size-[14px] text-light-3" />
+          <Coin className="!size-[14px] text-light-3" />
           <span className="font-semibold text-xs text-light-3">
             {commafy(0)}
           </span>

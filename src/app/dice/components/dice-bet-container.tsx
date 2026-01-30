@@ -11,8 +11,8 @@ import { useAppStore } from "@/features/app/store";
 import { DiceAutobetDefaultSettings } from "@/features/dice/const";
 import { DiceAutobetSettings } from "@/features/dice/types";
 import Auto from "@/icons/auto.svg";
+import Coin from "@/icons/coin.svg";
 import Manual from "@/icons/manual.svg";
-import MatchBetting from "@/icons/match-betting.svg";
 import Percentage from "@/icons/percentage.svg";
 import { commafy } from "@/utils/commafy";
 
@@ -209,7 +209,7 @@ const DiceBetContainer = ({
           </p>
 
           <div className="bg-dark-1 flex w-full items-center gap-2 rounded-lg px-4 py-3">
-            <MatchBetting className="size-4" />
+            <Coin className="size-4" />
             <span className="text-green-5 text-sm font-semibold">
               {commafy(localBetAmount * multiplier)}
             </span>
