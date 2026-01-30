@@ -62,15 +62,6 @@ export interface ButtonProps
   asChild?: boolean;
   loading?: boolean;
   href?: string;
-  mobileSize?:
-    | "xs"
-    | "sm"
-    | "md"
-    | "lg"
-    | "default"
-    | "sm-icon"
-    | "xs-icon"
-    | "icon";
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -132,3 +123,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export { Button, buttonVariants };
+

@@ -72,7 +72,7 @@ const DiceResultItem = ({
               d="M33.2991 13.6712C35.3102 12.5101 37.788 12.5101 39.7991 13.6712L57.0471 23.6292C59.0581 24.7903 60.297 26.9361 60.2971 29.2581V49.1761C60.297 51.4981 59.0581 53.644 57.0471 54.805L36.5481 66.64L16.05 54.805C14.0391 53.644 12.8002 51.4981 12.8 49.1761V29.2581C12.8002 26.9361 14.0391 24.7903 16.05 23.6292L33.2991 13.6712Z"
               stroke={ColorSet[resultType].stroke}
               className="transition-colors duration-200"
-              stroke-opacity="0.1"
+              strokeOpacity="0.1"
             />
           </g>
           <defs>
@@ -83,9 +83,9 @@ const DiceResultItem = ({
               width="73.0973"
               height="79.5171"
               filterUnits="userSpaceOnUse"
-              color-interpolation-filters="sRGB"
+              colorInterpolationFilters="sRGB"
             >
-              <feFlood flood-opacity="0" result="BackgroundImageFix" />
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
               {resultType !== "rolling" && (
                 <>
                   <feColorMatrix
