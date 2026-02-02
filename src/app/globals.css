@@ -12,6 +12,32 @@
   }
 }
 
+:root {
+  --sb-track-color: transparent;
+  --sb-thumb-color: #ffffff;
+  --sb-size: 2px;
+}
+
+::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 16px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 16px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+}
+
 html {
   -webkit-font-smoothing: antialiased;
   font-synthesis: none;
@@ -196,31 +222,6 @@ img {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
-
-::-webkit-scrollbar {
-  width: 1px;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-  background: #161b20;
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: #303942;
-  border-radius: 4px;
-}
-
-/* scrollbar firefox */
-* {
-  scrollbar-color: #303942 #161b20;
-}
-
-/* Handle on hover */
-/* ::-webkit-scrollbar-thumb:hover {
-  background: #555;
-} */
 
 *:focus,
 input:focus,

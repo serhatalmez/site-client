@@ -52,6 +52,7 @@ import PreparingState from "./screens/preparing-state";
 import Spinner from "./spinner";
 import { shouldUseGoldItem } from "../../lib/spinner";
 import Coin from "@/icons/coin.svg";
+import { AnimatePresence, motion } from "framer-motion";
 
 const DROP_COLUMNS = {
   [BattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
@@ -252,6 +253,7 @@ export default function BattleClient() {
 
     return filledDrops.some((userDrops) => {
       if (!filledDrops || !currentCase?.price) return false;
+
       shouldUseGoldItem(
         userDrops[userDrops.length - 1],
         currentCase?.price || 0,
@@ -642,16 +644,31 @@ export default function BattleClient() {
               currentState={battle.state}
               handleReplayBattle={handleReplayBattle}
             />
-
-            {battle.state === BattleStates.PLAYING && (
-              <p className="absolute top-0 text-center w-full pt-2 text-light-3 inline-flex items-center justify-center gap-2 text-xs font-semibold z-30">
-                <span className="font-medium">{currentCase?.name}</span>
-                <span className="inline-flex items-center text-white">
-                  <Coin className="size-3 mr-1" />
-                  {currentCase?.price.toLocaleString()}
-                </span>
-              </p>
-            )}
+            <AnimatePresence>
+              {battle.state === BattleStates.PLAYING && (
+                <motion.p
+                  key={`current-case-${currentCase?.id}-${activeRound}`}
+                  initial={{ opacity: 0, y: -20, scale: 0.8 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transitionDelay: activeRound === 1 ? 0 : 1,
+                  }}
+                  exit={{ opacity: 0, y: -20, scale: 0.8 }}
+                  transition={{
+                    duration: 0.5,
+                  }}
+                  className="absolute text-center w-full pt-2 text-light-3 inline-flex items-center justify-center gap-2 text-sm font-semibold z-30"
+                >
+                  <span className="font-medium">{currentCase?.name}</span>
+                  <span className="inline-flex items-center text-white font-semibold">
+                    <Coin className="size-3 mr-1" />
+                    {currentCase?.price.toLocaleString()}
+                  </span>
+                </motion.p>
+              )}
+            </AnimatePresence>
 
             {battle.state !== BattleStates.FINISHED &&
               !isTie &&

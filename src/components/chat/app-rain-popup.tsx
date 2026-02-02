@@ -155,7 +155,7 @@ const RainPopup = () => {
   }, [rain]);
 
   return (
-    <div className="absolute top-4 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-[linear-gradient(270deg,_#1C1F26_0%,_#283F31_100%)]">
+    <div className="absolute top-5 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-[linear-gradient(270deg,_#1C1F26_0%,_#283F31_100%)]">
       {/* Timer progress bar */}
       <div className="absolute bottom-0 flex items-start w-full h-px bg-light-4 rounded-4xl">
         <div

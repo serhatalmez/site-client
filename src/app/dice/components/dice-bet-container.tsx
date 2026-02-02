@@ -49,7 +49,7 @@ const DiceBetContainer = ({
   const minBet = 0.1;
 
   return (
-    <div className="flex w-full min-w-[347px] max-w-[347px] flex-col gap-6 p-6">
+    <div className="flex w-full md:!max-w-[347px] flex-col gap-6 md:p-6">
       <Tabs
         tabs={[
           {
@@ -239,4 +239,3 @@ const DiceBetContainer = ({
 };
 
 export { DiceBetContainer };
-

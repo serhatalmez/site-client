@@ -6,6 +6,7 @@ import CloseIcon from "@/icons/close.svg";
 import { cn } from "@/lib/utils";
 
 import { Loader } from "./loader";
+import { Button } from "./ui/button";
 
 interface ModalProps {
   isOpen: boolean;
@@ -42,7 +43,7 @@ const Modal = memo(
         <Dialog
           as="div"
           className={cn(
-            "fixed inset-0 z-[100] flex h-screen w-screen animate-fade-in md:items-center pb-16 items-end justify-center bg-black/40 text-white",
+            "fixed inset-0 z-[100] flex h-screen w-screen animate-fade-in md:items-center pb-16 items-end justify-center bg-dark-4/40 text-white",
             layoutClassName,
           )}
           onClose={onClose}
@@ -65,7 +66,7 @@ const Modal = memo(
                     )}
                     <span
                       className={twMerge(
-                        "text-lg font-semibold leading-none text-white",
+                        "font-semibold leading-none text-white",
                         titleClassName,
                       )}
                     >
@@ -73,14 +74,15 @@ const Modal = memo(
                     </span>
                   </div>
                   {disableXButton || (
-                    <div
-                      className="cursor-pointer text-light-4 transition-colors hover:text-light-3"
+                    <Button
+                      variant="link"
                       onClick={() => {
                         onClose();
                       }}
+                      className="size-[34px]"
                     >
                       <CloseIcon className="size-4" />
-                    </div>
+                    </Button>
                   )}
                 </div>
               )}
@@ -107,4 +109,3 @@ const Modal = memo(
 Modal.displayName = "Modal";
 
 export { Modal };
-

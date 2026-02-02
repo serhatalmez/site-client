@@ -9,23 +9,22 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
   const nextTier = TierList[affiliate.level ? affiliate.level : 0];
   return (
     <div className="flex w-full items-center gap-4">
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 mt-0.5">
         <Image
           src={currentTier.icon}
           alt="tier"
           width={20}
-          height={24}
-          className="pt-0.5"
+          height={20}
           unoptimized
         />
         <div
-          className="text-sm font-semibold"
+          className="text-sm font-medium leading-none mb-0.5"
           style={{ color: currentTier.color }}
         >
           {currentTier.name}
         </div>
       </div>
-      <div className="h-2 w-[200px] rounded bg-dark-1">
+      <div className="h-2 w-[200px] rounded bg-dark-2">
         <div
           className="h-2 rounded bg-primary"
           style={{
@@ -33,17 +32,16 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
           }}
         />
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 mt-0.5">
         <Image
           src={nextTier.icon}
           alt="tier"
           width={20}
-          height={24}
-          className="pt-0.5"
+          height={20}
           unoptimized
         />
         <div
-          className="text-sm font-semibold whitespace-nowrap"
+          className="text-sm font-medium leading-none mb-0.5"
           style={{ color: nextTier.color }}
         >
           {nextTier.name}

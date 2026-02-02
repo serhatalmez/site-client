@@ -91,7 +91,7 @@ const DiceGame = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-l-xl p-6 pr-0 bg-[#11141A]">
+    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-l-xl md:p-6 pr-0 bg-[#11141A]">
       <div className="absolute left-0 top-0 size-full">
         <Image
           src={"/assets/dice/board-bg.png"}
@@ -112,7 +112,7 @@ const DiceGame = ({
       </div>
 
       {/* Main Dice Game Area */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center !pr-6">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center md:!pr-6">
         <div className="w-full">
           <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl px-4">
             <div className="flex h-full items-center justify-center">

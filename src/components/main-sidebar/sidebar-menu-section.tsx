@@ -46,7 +46,7 @@ export function SidebarMenuSection({
   const isMessageDescriptorTitle = isMessageDescriptor(title);
 
   return (
-    <div className={"relative rounded-lg bg-dark-1"}>
+    <div className={"relative rounded-lg bg-dark-1 select-none"}>
       {settings.eventMode === "xmas" && hasSnow && (
         <ConfigurableSnow
           variant="1" // center
@@ -55,7 +55,7 @@ export function SidebarMenuSection({
         />
       )}
       <div
-        className="flex cursor-pointer items-center justify-between p-4 text-light-4 transition-all ease-in-out hover:text-light-3 group-data-[collapsible=icon]:justify-center"
+        className="flex cursor-pointer items-center justify-between p-4 text-light-3 transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
         onClick={() => {
           if (needsAuth && !me) {
             openModal();
@@ -74,7 +74,7 @@ export function SidebarMenuSection({
         {(!needsAuth || me) && (
           <ChevronDown
             className={cn(
-              "size-4 min-w-max transition-all text-light-4 duration-200 ease-in-out",
+              "size-4 min-w-max transition-all duration-200 ease-in-out",
               {
                 "rotate-180": open,
                 "group-data-[collapsible=icon]:hidden":
@@ -86,16 +86,16 @@ export function SidebarMenuSection({
       </div>
       <div
         className={cn(
-          "grid transition-all duration-300 ease-in-out overflow-hidden",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          "grid transition-all duration-300 ease-in-out overflow-hidden ease-[cubic-bezier(0.8,-0.4,0.5,1)]",
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
-        <div className="overflow-hidden">
+        <div className="overflow-hidden gap-4 flex flex-col">
           {Array.isArray(items)
             ? items.map((item) => (
                 <div
                   key={item.name.id}
-                  className="flex h-10 w-full items-center last:mb-2"
+                  className="flex w-full items-center last:mb-4"
                 >
                   <Link
                     href={item.href}
