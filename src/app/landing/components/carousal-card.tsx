@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import { Carousel, CarouselContent, CarouselItem } from "@/components/carousel";
 import { Button } from "@/components/ui/button";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import Play from "@/icons/play.svg";
 import Steam from "@/icons/steam_new.svg";
 import { cn } from "@/lib/utils";
@@ -21,6 +23,8 @@ const CarouselCard = ({
   carouselContent = [],
   className,
 }: CarouselCardProps) => {
+  const loginModal = useModal(EModalType.SSO_MODAL);
+
   const variants: Record<CardVariant, any> = {
     welcome: {
       background: "bg-[#3D4853]",
@@ -34,6 +38,9 @@ const CarouselCard = ({
         variant: "brokenWhite" as const,
         icon: <Steam className="!size-[16px]" />,
         text: "Login",
+        onClick: () => {
+          loginModal.openModal({ mode: "login" });
+        },
       },
       hasBlur: true,
       hasBackgroundImage: false,
@@ -93,7 +100,11 @@ const CarouselCard = ({
           </div>
           <div className="text-xl font-bold text-light-1">{config.title}</div>
         </div>
-        <Button variant={config.button.variant} className="w-fit gap-3">
+        <Button
+          variant={config.button.variant}
+          className="w-fit gap-3"
+          onClick={config.button.onClick}
+        >
           {config.button.icon && config.button.icon}
           <span className="text-base">{config.button.text}</span>
         </Button>

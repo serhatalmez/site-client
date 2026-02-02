@@ -13,11 +13,13 @@ const inputVariants = cva(
           "border border-transparent bg-dark-4 hover:border-dark-1 focus-visible:border-dark-1 disabled:border-transparent disabled:bg-dark-3",
         secondary: "bg-dark-1 text-light-2 placeholder:text-light-4",
         transparent: "bg-transparent shadow-none",
+        tertiary: "bg-dark-2 text-light-1 placeholder:text-[#303942]",
       },
       inputSize: {
         default: "h-8",
         sm: "h-7",
         lg: "h-10",
+        xl: "h-12",
       },
       hasIcon: {
         true: "pl-10",

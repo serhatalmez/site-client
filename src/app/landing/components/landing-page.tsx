@@ -88,6 +88,12 @@ interface LandingProps {
 const LandingTheme = ({ useAlternative = false }: LandingProps) => {
   const { isMobile } = useDeviceSize();
 
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
   const { data } = useQuery({
     queryKey: [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES, "createdAt", "desc"],
     queryFn: async () => {
@@ -104,16 +110,18 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
   const battles = data?.data?.slice(0, 3) || [];
   return (
     <div className="relative flex w-full flex-col gap-8">
-      <div className="flex w-full flex-col items-center justify-center gap-6 pb-4">
-        <DiamondsLogo className="size-16 md:size-20 lg:size-24" />
-        <span className="text-3xl font-bold text-light-1">
-          New Times, Different Odds
-        </span>
-        <span className="text-light-3 text-base font-semibold">
-          CSGODiamonds is back! New ownership merging nostalgia with the best
-          playing experience.
-        </span>
-      </div>
+      {!me && (
+        <div className="flex w-full flex-col items-center justify-center gap-6 pb-4">
+          <DiamondsLogo className="size-16 md:size-20 lg:size-24" />
+          <span className="text-3xl font-bold text-light-1">
+            New Times, Different Odds
+          </span>
+          <span className="text-light-3 text-base font-semibold">
+            CSGODiamonds is back! New ownership merging nostalgia with the best
+            playing experience.
+          </span>
+        </div>
+      )}
 
       <WinsFeed />
       <div className="pt-4">

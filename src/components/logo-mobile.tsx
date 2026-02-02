@@ -1,3 +1,4 @@
+import { settings } from "@/utils/settings";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -9,6 +10,8 @@ export default function LogoAreaMobile() {
     router.push("/");
   };
 
+  const theme = settings.siteTheme;
+
   return (
     <Link
       href="/"
@@ -19,10 +22,10 @@ export default function LogoAreaMobile() {
       className="flex cursor-pointer flex-row items-center justify-center transition-all duration-200 ease-in-out hover:scale-[1.02] active:scale-[0.98]"
     >
       <Image
-        src={`/shared/logo-mobile.svg`}
+        src={`/shared/${theme}/logo-mobile.webp`}
         alt="CSGOLD"
-        width={32}
-        height={32}
+        width={48}
+        height={48}
         draggable={false}
         priority
       />

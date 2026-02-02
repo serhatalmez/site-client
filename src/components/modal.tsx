@@ -1,9 +1,7 @@
-import { Dialog, DialogPanel } from "@headlessui/react";
-import { forwardRef, memo } from "react";
-import { twMerge } from "tailwind-merge";
-
 import CloseIcon from "@/icons/close.svg";
 import { cn } from "@/lib/utils";
+import { Dialog, DialogPanel } from "@headlessui/react";
+import { forwardRef, memo } from "react";
 
 import { Loader } from "./loader";
 import { Button } from "./ui/button";
@@ -20,6 +18,7 @@ interface ModalProps {
   layoutClassName?: string;
   loading?: boolean;
   titleClassName?: string;
+  contentClassName?: string;
 }
 const Modal = memo(
   forwardRef<HTMLDivElement, ModalProps>(
@@ -36,6 +35,7 @@ const Modal = memo(
         loading = false,
         layoutClassName,
         titleClassName,
+        contentClassName,
       },
       ref,
     ) => {
@@ -50,7 +50,7 @@ const Modal = memo(
           open={isOpen}
         >
           <DialogPanel
-            className={twMerge(
+            className={cn(
               `relative bg-dark-1 transition-all duration-300 
               ease-in-out max-md:w-full md:h-auto flex items-center justify-center rounded-t-xl md:rounded-xl 
               h-[calc(100vh-120px)] animate-slide-in-bottom`,
@@ -65,7 +65,7 @@ const Modal = memo(
                       <span className="size-5 text-light-3">{titleIcon}</span>
                     )}
                     <span
-                      className={twMerge(
+                      className={cn(
                         "font-semibold leading-none text-white",
                         titleClassName,
                       )}
@@ -87,7 +87,10 @@ const Modal = memo(
                 </div>
               )}
               <div
-                className="hide-scrollbar flex size-full flex-col overflow-y-auto p-4 gap-4"
+                className={cn(
+                  "hide-scrollbar flex size-full flex-col overflow-y-auto p-4 gap-4",
+                  contentClassName,
+                )}
                 ref={ref}
               >
                 {loading ? (
@@ -109,3 +112,4 @@ const Modal = memo(
 Modal.displayName = "Modal";
 
 export { Modal };
+

@@ -119,9 +119,11 @@ const Header = () => {
     });
   }
 
-  function handleSignInClick() {
+  function handleSignInClick(register: boolean = false) {
     if (me) return;
-    loginModal.openModal();
+    loginModal.openModal({
+      mode: register ? "register" : "login",
+    });
   }
 
   const handleChatBarChange = () => {
@@ -203,8 +205,31 @@ const Header = () => {
         {/* Centered Content */}
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
-            <div className="flex items-center gap-2">
-              <div className="bg-dark-1 flex flex-row items-center gap-1.5 rounded-md px-4 h-10">
+            <div className="flex items-center md:gap-3">
+              <Button
+                variant="green"
+                size="sm-icon"
+                className="flex md:hidden h-10 rounded-r-none px-5 rounded-l-xl"
+                onClick={handleDepositPress}
+              >
+                <Plus className="!size-4 ml-1" />
+              </Button>
+
+              <Button
+                variant="green"
+                className="relative mb-0.5 hidden px-6 h-9 md:flex"
+                onClick={handleDepositPress}
+              >
+                {settings.eventMode === "xmas" && (
+                  <ConfigurableSnow
+                    variant="2" // center
+                    size="small"
+                    className="absolute left-1/2 top-1 z-0 !w-16 -translate-x-1/2 -translate-y-1/2"
+                  />
+                )}
+                <Trans id="header.button.deposit">Deposit</Trans>
+              </Button>
+              <div className="bg-dark-1 border-white/5 border-r-0 border flex flex-row items-center gap-1.5 rounded-lg px-4 h-10 max-md:!rounded-r-xl">
                 <Coin className="!size-3.5" />
                 <AnimatedNumber
                   value={userBalance}
@@ -217,30 +242,8 @@ const Header = () => {
               </div>
 
               <Button
-                variant="green"
-                size="sm-icon"
-                className="mb-0.5 flex md:hidden"
-                onClick={handleDepositPress}
-              >
-                <Plus className="!size-3" />
-              </Button>
-              <Button
-                variant="green"
-                className="relative mb-0.5 hidden px-6 md:flex"
-                onClick={handleDepositPress}
-              >
-                {settings.eventMode === "xmas" && (
-                  <ConfigurableSnow
-                    variant="2" // center
-                    size="small"
-                    className="absolute left-1/2 top-1 z-0 !w-16 -translate-x-1/2 -translate-y-1/2"
-                  />
-                )}
-                <Trans id="header.button.deposit">Deposit</Trans>
-              </Button>
-              <Button
                 variant="ghost"
-                className="hidden px-4 md:flex"
+                className="hidden px-4 md:flex "
                 onClick={handleWithdrawPress}
               >
                 <Trans id="header.button.withdraw">Withdraw</Trans>
@@ -254,13 +257,6 @@ const Header = () => {
           {me ? (
             <div className="flex flex-row items-center gap-2">
               <NotificationsContainer />
-              {/* <Button
-                onClick={handleChatBarChange}
-                variant="ghost"
-                className="size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
-              >
-                <Chat />
-              </Button> */}
               <div
                 onClick={() => {
                   router.push("/profile");
@@ -271,6 +267,7 @@ const Header = () => {
                   user={me}
                   className="gap-2"
                   avatarRounded="full"
+                  avatarSize={40}
                   avatarOnly
                   noLevel
                 />
@@ -279,20 +276,20 @@ const Header = () => {
           ) : (
             <div className="flex items-center">
               <Button
-                onClick={handleChatBarChange}
                 variant="ghost"
-                className="relative right-0 mr-2 size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
-              >
-                <Chat />
-              </Button>
-
-              <Button
-                variant="default"
-                className="relative px-3 xl:px-4"
+                className="relative h-9 px-6"
                 size="sm"
-                onClick={handleSignInClick}
+                onClick={() => handleSignInClick(true)}
               >
-                <Trans id="header.button.signIn">Sign In</Trans>
+                <Trans id="header.button.register">Register</Trans>
+              </Button>
+              <Button
+                variant="green"
+                className="relative h-9 px-6"
+                size="sm"
+                onClick={() => handleSignInClick(false)}
+              >
+                <Trans id="header.button.startPlaying">Start Playing</Trans>
               </Button>
             </div>
           )}
