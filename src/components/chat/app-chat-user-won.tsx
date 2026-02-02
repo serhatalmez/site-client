@@ -53,7 +53,15 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
 
   if (!gameMode) return null;
   return (
-    <div className="relative flex w-full flex-col gap-4 rounded-lg border-l-2 border-green-5 bg-gradient-to-r from-dark-1 to-[#114730] p-3">
+    <div className="relative flex w-full flex-col gap-4 rounded-lg border-l-2 border-green-5 bg-gradient-to-r from-[#114730] to-dark-1 p-3 pl-14">
+      <div className="absolute left-0 top-0 h-full w-[52px]">
+        <Image
+          src={"/assets/chat/chat_trophy.webp"}
+          alt="trophy"
+          fill
+          className="h-full w-full object-cover"
+        />
+      </div>
       <div className="z-10 flex flex-col gap-2 text-xs font-semibold text-light-1">
         <div className="flex items-center gap-1">
           {users?.map((user, index) => (
@@ -72,7 +80,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
                 role={user.role}
                 size={"md"}
               />
-              {user.username}
+              <p className="text-sm">{user.username}</p>
 
               {index < (users.length ?? 0) - 1 && (
                 <span className="text-light-2"> & </span>
@@ -82,14 +90,14 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
         </div>
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-1 text-sm text-white">
-            <Coin className="size-[12px]" />
+            <Coin className="size-[14px]" />
             <span>{commafy(prize)}</span>
           </div>
           <div className="z-10 flex items-center gap-1.5 text-light-3">
             {gameMode && (
               <>
                 <gameMode.icon className="size-3" />
-                <span className="text-xs font-semibold">
+                <span className="text-sm font-semibold">
                   {gameMode.displayName}
                 </span>
               </>

@@ -23,7 +23,12 @@ const DiceBetContainer = ({
   percentage = 50,
   multiplier,
   placeBet,
+  placeManualBet,
   isPlaceBetLoading,
+  autoBetSettings,
+  setAutoBetSettings,
+  isAutoBetting,
+  stopAutobet,
 }: {
   inputDisabled: boolean;
   localBetAmount: number;
@@ -31,12 +36,14 @@ const DiceBetContainer = ({
   percentage: number;
   multiplier: number;
   placeBet: () => void;
+  placeManualBet: () => void;
   isPlaceBetLoading: boolean;
+  autoBetSettings: DiceAutobetSettings;
+  setAutoBetSettings: (settings: DiceAutobetSettings) => void;
+  isAutoBetting: boolean;
+  stopAutobet: () => void;
 }) => {
   const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
-  const [autoBetSettings, setAutoBetSettings] = useState<DiceAutobetSettings>(
-    DiceAutobetDefaultSettings,
-  );
   const { serverInfo, houseEdge } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
@@ -109,15 +116,15 @@ const DiceBetContainer = ({
                 containerClassName="w-full"
                 tabsClassName="h-fit"
                 buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
-                currentIndex={autoBetSettings.onWin.type === "reset" ? 0 : 1}
+                currentIndex={autoBetSettings.onWin.action === "reset" ? 0 : 1}
                 onTabChange={(index: number) => {
-                  setAutoBetSettings((prev) => ({
-                    ...prev,
+                  setAutoBetSettings({
+                    ...autoBetSettings,
                     onWin: {
-                      ...prev.onWin,
+                      ...autoBetSettings.onWin,
                       action: index === 0 ? "reset" : "increase",
                     },
-                  }));
+                  });
                 }}
                 showContent={false}
               />
@@ -128,16 +135,16 @@ const DiceBetContainer = ({
                   value={autoBetSettings.onWin.increaseBy}
                   onChange={(e) => {
                     const value = Math.max(0, Number(e.target.value));
-                    setAutoBetSettings((prev) => ({
-                      ...prev,
+                    setAutoBetSettings({
+                      ...autoBetSettings,
                       onWin: {
-                        ...prev.onWin,
-                        amount: value,
+                        ...autoBetSettings.onWin,
+                        increaseBy: value,
                       },
-                    }));
+                    });
                   }}
                   className="w-full bg-dark-6  !p-0 text-center"
-                  disabled={inputDisabled}
+                  disabled={inputDisabled || isAutoBetting}
                 />
               </div>
             </div>
@@ -166,15 +173,15 @@ const DiceBetContainer = ({
                 containerClassName="w-full"
                 tabsClassName="h-fit"
                 buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
-                currentIndex={autoBetSettings.onWin.type === "reset" ? 0 : 1}
+                currentIndex={autoBetSettings.onLoss.action === "reset" ? 0 : 1}
                 onTabChange={(index: number) => {
-                  setAutoBetSettings((prev) => ({
-                    ...prev,
-                    onWin: {
-                      ...prev.onWin,
+                  setAutoBetSettings({
+                    ...autoBetSettings,
+                    onLoss: {
+                      ...autoBetSettings.onLoss,
                       action: index === 0 ? "reset" : "increase",
                     },
-                  }));
+                  });
                 }}
                 showContent={false}
               />
@@ -182,19 +189,19 @@ const DiceBetContainer = ({
                 <Input
                   icon={<Percentage className="size-3" />}
                   type="number"
-                  value={autoBetSettings.onWin.increaseBy}
+                  value={autoBetSettings.onLoss.increaseBy}
                   onChange={(e) => {
                     const value = Math.max(0, Number(e.target.value));
-                    setAutoBetSettings((prev) => ({
-                      ...prev,
-                      onWin: {
-                        ...prev.onWin,
-                        amount: value,
+                    setAutoBetSettings({
+                      ...autoBetSettings,
+                      onLoss: {
+                        ...autoBetSettings.onLoss,
+                        increaseBy: value,
                       },
-                    }));
+                    });
                   }}
                   className="w-full bg-dark-6  !p-0 text-center"
-                  disabled={inputDisabled}
+                  disabled={inputDisabled || isAutoBetting}
                 />
               </div>
             </div>
@@ -217,18 +224,33 @@ const DiceBetContainer = ({
         </div>
       )}
       <Button
-        variant={"green"}
-        className={"!bg-green-5 w-full rounded-lg"}
-        loading={isPlaceBetLoading}
-        onClick={placeBet}
+        variant={isAutoBetting ? "red" : "green"}
+        className={
+          isAutoBetting
+            ? "!bg-red-5 w-full rounded-lg"
+            : "!bg-green-5 w-full rounded-lg"
+        }
+        loading={isPlaceBetLoading && !isAutoBetting}
+        onClick={() => {
+          if (isAutoBetting) {
+            stopAutobet();
+          } else if (selectedTab === "auto") {
+            placeBet();
+          } else {
+            placeManualBet();
+          }
+        }}
         disabled={
-          inputDisabled ||
-          isPlaceBetLoading ||
-          localBetAmount < minBet ||
-          localBetAmount > maxBet
+          !isAutoBetting &&
+          (inputDisabled ||
+            isPlaceBetLoading ||
+            localBetAmount < minBet ||
+            localBetAmount > maxBet)
         }
       >
-        {selectedTab === "auto" ? (
+        {isAutoBetting ? (
+          <Trans id="diceBetContainer.stopAutobet">Stop Autobet</Trans>
+        ) : selectedTab === "auto" ? (
           <Trans id="diceBetContainer.startAutobet">Start Autobet</Trans>
         ) : (
           <Trans id="diceBetContainer.placeBet">Place Bet</Trans>

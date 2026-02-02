@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
       "via.placeholder.com",
       "community.cloudflare.steamstatic.com",
       "steamcdn-a.akamaihd.net",
+      "pngfind.com",
+      "www.pngfind.com",
     ],
     remotePatterns: [
       {

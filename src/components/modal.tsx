@@ -51,7 +51,7 @@ const Modal = memo(
           <DialogPanel
             className={twMerge(
               `relative bg-dark-1 transition-all duration-300 
-              ease-in-out max-md:w-full md:h-auto flex items-center justify-center rounded-t-lg md:rounded-lg 
+              ease-in-out max-md:w-full md:h-auto flex items-center justify-center rounded-t-xl md:rounded-xl 
               h-[calc(100vh-120px)] animate-slide-in-bottom`,
               className,
             )}

@@ -7,8 +7,25 @@ interface DiceInterface {
 
 interface DiceBetInterface {
   amount: number;
+  multiplier: number;
   rollType: RollType;
   percentage: number;
+  fastAnimation: boolean;
+}
+
+interface DiceResultBox {
+  won: boolean;
+  rolled: number;
+}
+
+interface DiceBetResult {
+  id: number;
+  won: boolean;
+  targetAmount: number;
+  roll: RollType;
+  rolled: number;
+  amount: number;
+  transactionId: number;
 }
 
 interface DiceGameData {
@@ -19,30 +36,34 @@ interface DiceGameData {
   gameState: GameState;
   showDice: boolean;
   result: DiceBetResult | null;
+  fastAnimation: boolean;
+  previousResults: DiceResultBox[];
 }
 
 interface DiceAutobetSettings {
+  stopOnWin: boolean;
+  stopOnLoss: boolean;
   onWin: {
     increaseBy: number;
-    type: "reset" | "increase" | "none";
+    action: "reset" | "increase";
   };
   onLoss: {
     increaseBy: number;
-    type: "reset" | "increase" | "none";
+    action: "reset" | "increase";
   };
 }
 
-interface DiceBetResult extends DiceBetInterface {
-  win: boolean;
-  rng: number;
-}
-
-type RollType = "over" | "under";
+type RollType = "OVER" | "UNDER";
 type GameState = "idle" | "rolling" | "result";
 
 export type {
-  DiceAutobetSettings, DiceBetInterface,
-  DiceBetResult, DiceGameData, DiceInterface,
-  GameState, RollType
+  DiceAutobetSettings,
+  DiceBetInterface,
+  DiceBetResult,
+  DiceGameData,
+  DiceInterface,
+  DiceResultBox,
+  GameState,
+  RollType
 };
 

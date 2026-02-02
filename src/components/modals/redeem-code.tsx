@@ -82,17 +82,19 @@ const RedeemCodeModal = () => {
       isOpen={redeemModal.isOpen}
       onClose={redeemModal.closeModal}
       title={t`Redeem Code`}
-      titleIcon={<GiftFilled className="size-6 !text-light-2" />}
       className="max-w-96 !overflow-hidden border-light-5 bg-dark-1 pb-0"
     >
       <Tabs
+        buttonClassName="h-8 rounded-lg"
+        tabsClassName="rounded-xl"
+        variant="gray"
         tabs={[
           {
             name: "Affiliate Code",
             content: (
               <div className="flex w-full flex-col gap-6 overflow-hidden">
                 <div className="flex flex-col">
-                  <p className="text-sm text-light-3">
+                  <p className="text-sm text-light-4 font-medium">
                     {affiliateData?.data?.code ? (
                       <>
                         <Trans id="redeem_code.current_code">
@@ -126,7 +128,7 @@ const RedeemCodeModal = () => {
                           You were referred to by{" "}
                         </Trans>
                         <span className="font-bold">{displayCode}</span>.
-                        <span className="mt-1 block">
+                        <span className="mt-1 block font-medium">
                           <Trans id="redeem_code.claim_rewards">
                             Click the button below to claim the rewards.
                           </Trans>
@@ -143,21 +145,24 @@ const RedeemCodeModal = () => {
                     </span>
                   </div>
                   <div className="flex w-full items-center gap-2">
-                    <Input
-                      type="text"
-                      onChange={(e) => setCode(e.target.value)}
-                      value={code}
-                      inputSize={"lg"}
-                      variant="secondary"
-                      disabled={
-                        redeemCodeMutation.isSuccess ||
-                        redeemCodeMutation.isPending ||
-                        status === "pending" ||
-                        !!isInCooldown
-                      }
-                    />
+                    <div className="flex !max-h-10 flex-1 items-center rounded-lg bg-dark-2 p-3">
+                      <Input
+                        type="text"
+                        onChange={(e) => setCode(e.target.value)}
+                        value={code}
+                        variant="transparent"
+                        className="pl-0 text-xs"
+                        disabled={
+                          redeemCodeMutation.isSuccess ||
+                          redeemCodeMutation.isPending ||
+                          status === "pending" ||
+                          !!isInCooldown
+                        }
+                      />
+                    </div>
                     <Button
                       variant="green"
+                      className="h-[38px]"
                       onClick={() => redeemCodeMutation.mutate(code)}
                       size={"md"}
                       disabled={
@@ -245,16 +250,13 @@ const RedeemCodeModal = () => {
           },
         ]}
         defaultIndex={0}
-        buttonClassName="w-full"
       />
-      <div className="absolute inset-x-0 -bottom-8 z-0 h-[50px] rounded-3xl bg-yellow-1 blur-[42px]" />
-      <div className="flex justify-center">
+      <div className="flex justify-center relative h-32 -mt-12 w-full p-0 pointer-events-none">
         <Image
-          src={"assets/rewards/rewards-artwork.webp"}
-          alt={""}
-          width={400}
-          height={280}
-          className="-mt-14 translate-y-[60px] -rotate-6 scale-110"
+          src={"/assets/rewards/redeem_code_artwork.webp"}
+          alt={"Redeem Code Artwork"}
+          fill
+          className="scale-110 mt-4"
         />
       </div>
     </Modal>

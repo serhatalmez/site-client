@@ -1,11 +1,13 @@
 const DiceAutobetDefaultSettings = {
+  stopOnWin: false,
+  stopOnLoss: false,
   onWin: {
     increaseBy: 0,
-    type: "none" as const,
+    action: "reset" as const,
   },
   onLoss: {
     increaseBy: 0,
-    type: "none" as const,
+    action: "reset" as const,
   },
 };
 

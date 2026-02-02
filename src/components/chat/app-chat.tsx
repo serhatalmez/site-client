@@ -24,13 +24,13 @@ import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
 
 import Chat from "@/icons/chat.svg";
+import { settings } from "@/utils/settings";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
 import { RainPopupSecondary } from "./app-rain-secondary";
 import { ChatInput } from "./chat-input";
-import { settings } from "@/utils/settings";
 
 export function AppChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -198,7 +198,7 @@ export function AppChat() {
           <div className="relative flex w-full flex-col items-center gap-2 px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-2 overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
                 <ChatMessage

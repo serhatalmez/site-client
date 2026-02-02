@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { Input } from "@/components/ui/input";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
-import { DiceGameData, RollType } from "@/features/dice/types";
+import { DiceGameData, DiceResultBox, RollType } from "@/features/dice/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import XMarkFull from "@/icons/XmarkFull.svg";
 import Dice from "@/icons/dice.svg";
@@ -34,25 +34,6 @@ const PreviousResultsItem = ({
   );
 };
 
-const DummyPreviousResults = [
-  { variant: "win", result: 56.23 },
-  { variant: "lose", result: 23.15 },
-  { variant: "win", result: 78.9 },
-  { variant: "win", result: 12.34 },
-  { variant: "lose", result: 34.56 },
-  { variant: "win", result: 67.89 },
-  { variant: "win", result: 56.78 },
-  { variant: "lose", result: 23.45 },
-  { variant: "win", result: 78.91 },
-  { variant: "win", result: 12.34 },
-  { variant: "lose", result: 34.56 },
-  { variant: "win", result: 67.89 },
-  { variant: "win", result: 78.91 },
-  { variant: "win", result: 12.34 },
-  { variant: "lose", result: 34.56 },
-  { variant: "win", result: 67.89 },
-];
-
 const DiceGame = ({
   percentage,
   setPercentage,
@@ -61,6 +42,7 @@ const DiceGame = ({
   roll,
   setRoll,
   gameData,
+  previousResults,
 }: {
   percentage: number;
   setPercentage: (value: number) => void;
@@ -69,6 +51,7 @@ const DiceGame = ({
   roll: RollType;
   setRoll: (value: RollType) => void;
   gameData: DiceGameData;
+  previousResults: DiceResultBox[];
 }) => {
   const multiplierRef = useRef<HTMLInputElement>(null);
   const winChanceRef = useRef<HTMLInputElement>(null);
@@ -86,8 +69,11 @@ const DiceGame = ({
   }, [percentage, roll]);
 
   const handlePercentageChange = (value: number) => {
+    if (roll === "OVER") {
+      setPercentage(100 - value);
+      return;
+    }
     setPercentage(value);
-    setMultiplier(99 / value);
   };
 
   return (
@@ -102,11 +88,11 @@ const DiceGame = ({
         />
       </div>
       <div className="flex max-w-full items-center gap-2 overflow-hidden">
-        {DummyPreviousResults.map((item, index) => (
+        {previousResults.map((item, index) => (
           <PreviousResultsItem
             key={index}
-            variant={item.variant as "win" | "lose"}
-            result={item.result}
+            variant={item.won ? "win" : "lose"}
+            result={item.rolled}
           />
         ))}
       </div>
@@ -119,20 +105,20 @@ const DiceGame = ({
               <div
                 className={cn(
                   "h-2.5 rounded-l-2xl",
-                  roll === "over" ? "bg-[#451212]" : "bg-green-5",
+                  roll === "OVER" ? "bg-[#451212]" : "bg-green-5",
                 )}
                 style={{
-                  width: `${roll === "over" ? 100 - percentage : percentage}%`,
+                  width: `${roll === "OVER" ? 100 - percentage : percentage}%`,
                 }}
               />
 
               <div
                 className={cn(
                   "h-2.5 rounded-r-2xl",
-                  roll === "over" ? "bg-green-5" : "bg-[#451212]",
+                  roll === "OVER" ? "bg-green-5" : "bg-[#451212]",
                 )}
                 style={{
-                  width: `${roll === "over" ? percentage : 100 - percentage}%`,
+                  width: `${roll === "OVER" ? percentage : 100 - percentage}%`,
                 }}
               />
             </div>
@@ -142,16 +128,14 @@ const DiceGame = ({
               min="1"
               max="99"
               step="0.01"
-              value={roll === "over" ? 100 - percentage : percentage}
+              value={roll === "OVER" ? 100 - percentage : percentage}
               onChange={(e) => {
                 const value = parseFloat(e.target.value);
                 soundManager.play(SOUND_KEYS.DICE_SLIDER_TICK);
-                if (roll === "over") {
+                if (roll === "OVER") {
                   setPercentage(100 - value);
-                  setMultiplier(99 / (100 - value));
                 } else {
                   setPercentage(value);
-                  setMultiplier(99 / value);
                 }
               }}
               className="absolute left-0 top-0 z-20 size-full cursor-grab appearance-none bg-transparent"
@@ -164,18 +148,18 @@ const DiceGame = ({
               resultType={
                 gameData.gameState === "rolling"
                   ? "rolling"
-                  : gameData.result?.win
+                  : gameData.result?.won
                     ? "win"
                     : "lose"
               }
               show={gameData.showDice}
-              rolled={parseFloat((gameData.result?.rng ?? 0).toFixed(2))}
+              rolled={parseFloat((gameData.result?.rolled ?? 0).toFixed(2))}
             />
 
             <div
               className="pointer-events-none absolute top-1/2 z-50 flex size-9 -translate-y-1/2 rotate-45 items-center justify-center rounded-lg border-2 border-light-1/10 bg-[#444E56]"
               style={{
-                left: `calc(${roll === "over" ? 100 - percentage : percentage}% - 18px)`,
+                left: `calc(${roll === "OVER" ? 100 - percentage : percentage}% - 18px)`,
                 boxShadow:
                   "inset 0px -9.64286px 9.64286px rgba(255, 255, 255, 0.15), inset 0px 9.64286px 9.64286px rgba(0, 0, 0, 0.15)",
               }}
@@ -237,13 +221,10 @@ const DiceGame = ({
                 const newMultiplier = parseFloat(e.target.value);
                 if (newMultiplier >= 1.0 && newMultiplier <= 99) {
                   setMultiplier(newMultiplier);
-                  const newPercentage = 99 / newMultiplier;
-                  setPercentage(newPercentage);
                 } else {
                   toast.error(
                     "Multiplier must be higher than 1.00 and less than 99.",
                   );
-                  setMultiplier(99 / percentage);
                   e.target.value = multiplier.toFixed(2);
                 }
               }}
@@ -260,7 +241,7 @@ const DiceGame = ({
           <div
             className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6 transition-colors duration-200"
             onClick={() => {
-              const newRoll = roll === ("over" as RollType) ? "under" : "over";
+              const newRoll = roll === ("OVER" as RollType) ? "UNDER" : "OVER";
               setRoll(newRoll as RollType);
             }}
           >
@@ -268,12 +249,12 @@ const DiceGame = ({
               <DownArrow
                 className={cn(
                   "text-[#68E699] size-[14px]",
-                  roll === ("over" as RollType) && "rotate-180",
+                  roll === ("OVER" as RollType) && "rotate-180",
                 )}
               />
               <span className="capitalize font-bold text-sm text-light-1">
-                {roll}{" "}
-                {roll === ("over" as RollType)
+                {roll.toLowerCase()}{" "}
+                {roll === ("OVER" as RollType)
                   ? (100 - percentage).toFixed(2)
                   : percentage.toFixed(2)}
               </span>
@@ -292,7 +273,6 @@ const DiceGame = ({
                 const newWinChance = parseFloat(e.target.value);
                 if (newWinChance >= 1 && newWinChance <= 99) {
                   setPercentage(newWinChance);
-                  setMultiplier(99 / newWinChance);
                 } else {
                   toast.error("Win Chance must be between 1 and 99.");
                   setPercentage(percentage);
