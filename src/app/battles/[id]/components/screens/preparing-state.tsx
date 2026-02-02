@@ -106,7 +106,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   return (
     <div
       className={cn(
-        "z-30 flex w-full items-center justify-center flex-col gap-4 relative",
+        "z-30 flex w-full items-center justify-center flex-col gap-4 relative h-[200px] md:h-[350px]",
         className,
       )}
     >
@@ -153,7 +153,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
         )}
       </div>
       {user.username ? (
-        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[100%] mt-4">
+        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[60%] mt-6">
           {localClientId === user.id && isSelf && playerCount !== slots && (
             <Button
               loading={loading}
@@ -178,7 +178,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           )}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[100%] mt-4">
+        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[60%] mt-6">
           {/* {isSelf && isFunded && (
             <Button
               onClick={handleJoinBattle}

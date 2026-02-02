@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 // Constants for better maintainability
 const VARIANT_COLORS = {
-  default: "#71E42A",
+  default: "#FFF",
   group: "#71E42A",
   team: "#FF4D4D",
   normal: "#E4A50C",
@@ -40,9 +40,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const containerClasses = useMemo(
       () =>
         cn(
-          "relative h-[500px] w-full overflow-hidden rounded-lg border-2 border-dark-2 bg-dark-2 md:h-[430px] transition-all duration-300 ease-in-out",
-          twoRows && "h-[400px] md:h-[500px]",
-          twoRows && isSpinning && "!h-[500px] md:!h-[600px]",
+          "relative w-full overflow-hidden rounded-lg border-2 border-dark-2 bg-dark-2 transition-all duration-300 ease-in-out",
           className,
         ),
       [twoRows, isSpinning, className],
@@ -60,7 +58,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const contentClasses = useMemo(
       () =>
         cn(
-          "relative flex size-full items-center justify-center !overflow-hidden max-md:grid max-md:grid-cols-2",
+          "relative flex size-full items-center justify-center !overflow-hidden max-md:grid max-md:grid-cols-2 min-h-[350px] transition-height duration-300 ease-in-out",
           "flex-row",
           twoRows && "grid grid-cols-3",
         ),

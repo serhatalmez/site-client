@@ -69,7 +69,7 @@ export default function OverviewMain({
 
   return (
     <div className="flex w-full flex-col gap-8">
-      <div className="flex w-full gap-4">
+      <div className="flex w-auto gap-4 bg-dark-1 rounded-lg p-4">
         <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">
           <div className="relative flex size-16 items-center justify-center">
             <div className="absolute left-0 top-0 size-16 rounded-full border border-green-5 opacity-10"></div>
@@ -85,8 +85,8 @@ export default function OverviewMain({
             </div>
           </div>
         </div>
-        <div className="flex flex-col justify-between">
-          <div className="flex items-center gap-1">
+        <div className="flex flex-col justify-center gap-1">
+          <div className="flex items-center gap-2">
             <LevelArea
               level={me.currentLevel.Level}
               rank={me.currentLevel.Tier}

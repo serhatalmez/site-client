@@ -681,7 +681,7 @@ const GameSpinner = React.memo(function GameSpinner({
   return (
     <div
       className={cn(
-        "relative grow-1 size-full fanimate-fade-in-up overflow-hidden",
+        "relative grow-1 size-full fanimate-fade-in-up overflow-hidden h-[350px]",
       )}
       style={containerStyle}
       ref={spinnerContainer}

@@ -17,9 +17,8 @@ import { cn } from "@/lib/utils";
 
 import { Imgproxy } from "../imgproxy";
 import SpritePlayer from "../sprite-player";
-
-// Create motion Image component
-const MotionImage = motion(Image);
+import { SpriteSheetAnimation } from "../sprite-sheet-animation";
+import { MotionImage } from "../motion-image";
 
 // Animation variants for item image
 const IMAGE_VARIANTS: Variants = {
@@ -187,26 +186,26 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
         {/* Gold Animation with DotLottie - only for gold winning items */}
         {isGoldItem && (
           <>
-            {!isWinning && (
-              <MotionImage
-                src={item.imageUrl}
-                alt={`${item.name} skin`}
-                fill
-                preload
-                className="absolute object-contain drop-shadow-lg aspect-square"
-                draggable={false}
-                variants={IMAGE_VARIANTS}
-                animate={currentVariant}
-                initial="inactive"
-              />
-            )}
-            <SpritePlayer
+            {/* <SpritePlayer
+              pause={!isWinning}
               src={"/assets/goldspin.png"}
               frameWidth={600}
               frameHeight={600}
+              width={200}
+              height={200}
               frameCount={76}
               cols={10}
               fps={24}
+              loop={true}
+            /> */}
+            <SpriteSheetAnimation
+              pause={!isWinning}
+              src={"/assets/goldspin.png"}
+              frameDuration={24}
+              totalFrames={76}
+              width={200}
+              height={200}
+              columns={10}
               loop={true}
             />
           </>
@@ -214,10 +213,9 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
 
         {/* Main item image - render for non-gold items or gold non-winning items */}
         {!isGoldItem && (
-          <MotionImage
+          <motion.img
             src={item.imageUrl}
             alt={`${item.name} skin`}
-            fill
             className="absolute object-contain drop-shadow-2xl"
             draggable={false}
             variants={IMAGE_VARIANTS}
@@ -235,4 +233,3 @@ SpinItem.displayName = "SpinItem";
 export default SpinItem;
 
 export type { SpinItemRefHandle };
-

@@ -24,9 +24,9 @@ const levelAreaVariants = cva(
         bot: "text-gold-light-1",
       },
       size: {
-        default: "rounded-lg p-1",
-        sm: "rounded-md p-1",
-        md: "rounded-md p-0",
+        default: "rounded-lg",
+        sm: "rounded-md",
+        md: "rounded-md",
       },
     },
     defaultVariants: {
@@ -85,8 +85,8 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
                 )}
                 src={`/assets/ranks/${level}.webp`}
                 alt={rank}
-                width={20}
-                height={24}
+                width={18}
+                height={18}
                 objectFit="contain"
               />
               {(!showLevel && (

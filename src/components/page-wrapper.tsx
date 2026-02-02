@@ -76,24 +76,23 @@ const PageWrapper = ({
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
       </div>
-      <div className="w-full">
-        <LazyMotion features={domAnimation}>
-          <m.div
-            key={pathname} // Add key to trigger animation on route change
-            animate={{ opacity: 1, translateY: 0 }}
-            initial={{ opacity: 0, translateY: 20 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            className={cn(
-              "hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center",
-              paddingYClass,
-            )}
-          >
-            {children}
-            <DebugPanel />
-          </m.div>
-        </LazyMotion>
-        <Footer user={user} />
-      </div>
+
+      <LazyMotion features={domAnimation}>
+        <m.div
+          key={pathname} // Add key to trigger animation on route change
+          animate={{ opacity: 1, translateY: 0 }}
+          initial={{ opacity: 0, translateY: 20 }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
+          className={cn(
+            "hide-scrollbar flex min-h-[70vh] w-full justify-center",
+            paddingYClass,
+          )}
+        >
+          {children}
+          <DebugPanel />
+        </m.div>
+      </LazyMotion>
+      <Footer user={user} />
     </div>
   );
 };

@@ -1,14 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 interface SpriteSheetAnimationProps {
   width: number;
   height: number;
   frameDuration: number;
   totalFrames: number;
-  startFrame: number;
-  location: string;
-  isLooping: boolean;
-  rows: number;
+  src: string;
+  loop: boolean;
   columns: number;
   pause?: boolean;
   onBlurChange?: (blurIntensity: number) => void;
@@ -19,10 +17,8 @@ const SpriteSheetAnimation = ({
   height,
   frameDuration,
   totalFrames,
-  startFrame,
-  location,
-  isLooping = true,
-  rows,
+  src,
+  loop = true,
   columns,
   pause = false,
   onBlurChange,
@@ -30,9 +26,13 @@ const SpriteSheetAnimation = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
 
+  const rows = useMemo(() => {
+    return Math.ceil(totalFrames / columns);
+  }, [totalFrames, columns]);
+
   useEffect(() => {
     const image = new Image();
-    image.src = location;
+    image.src = src;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -48,7 +48,7 @@ const SpriteSheetAnimation = ({
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
 
-    let currentFrame = startFrame;
+    let currentFrame = 1;
     let isImageLoaded = false;
 
     const handleImageLoad = () => {
@@ -106,7 +106,7 @@ const SpriteSheetAnimation = ({
 
         if (currentFrame < totalFrames - 1) {
           currentFrame++;
-        } else if (isLooping) {
+        } else if (loop) {
           currentFrame = 1;
         } else {
           cancelAnimationFrame(animationFrameId.current!);
@@ -136,14 +136,13 @@ const SpriteSheetAnimation = ({
   }, [
     frameDuration,
     totalFrames,
-    startFrame,
     location,
     width,
     height,
-    isLooping,
-    rows,
+    loop,
     columns,
     onBlurChange,
+    pause,
   ]);
 
   return <canvas ref={canvasRef} style={{ imageRendering: "pixelated" }} />;
