@@ -120,9 +120,11 @@ const Header = () => {
     });
   }
 
-  function handleSignInClick() {
+  function handleSignInClick(register: boolean = false) {
     if (me) return;
-    loginModal.openModal();
+    loginModal.openModal({
+      mode: register ? "register" : "login",
+    });
   }
 
   const handleChatBarChange = () => {
@@ -233,7 +235,7 @@ const Header = () => {
               </Button>
               <Button
                 variant="ghost"
-                className="hidden px-4 md:flex"
+                className="hidden px-4 md:flex "
                 onClick={handleWithdrawPress}
               >
                 <Trans id="header.button.withdraw">Withdraw</Trans>
@@ -247,13 +249,6 @@ const Header = () => {
           {me ? (
             <div className="flex flex-row items-center gap-2">
               <NotificationsContainer />
-              {/* <Button
-                onClick={handleChatBarChange}
-                variant="ghost"
-                className="size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
-              >
-                <Chat />
-              </Button> */}
               <div
                 onClick={() => {
                   router.push("/profile");
@@ -264,6 +259,7 @@ const Header = () => {
                   user={me}
                   className="gap-2"
                   avatarRounded="full"
+                  avatarSize={40}
                   avatarOnly
                   noLevel
                 />
@@ -272,20 +268,20 @@ const Header = () => {
           ) : (
             <div className="flex items-center">
               <Button
-                onClick={handleChatBarChange}
                 variant="ghost"
-                className="relative right-0 mr-2 size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
-              >
-                <Chat />
-              </Button>
-
-              <Button
-                variant="default"
-                className="relative px-3 xl:px-4"
+                className="relative h-9 px-6"
                 size="sm"
-                onClick={handleSignInClick}
+                onClick={() => handleSignInClick(true)}
               >
-                <Trans id="header.button.signIn">Sign In</Trans>
+                <Trans id="header.button.register">Register</Trans>
+              </Button>
+              <Button
+                variant="green"
+                className="relative h-9 px-6"
+                size="sm"
+                onClick={() => handleSignInClick(false)}
+              >
+                <Trans id="header.button.startPlaying">Start Playing</Trans>
               </Button>
             </div>
           )}
