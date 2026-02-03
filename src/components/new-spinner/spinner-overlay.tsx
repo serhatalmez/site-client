@@ -23,6 +23,7 @@ interface SpinnerOverlayProps {
   twoRows?: boolean;
   isSpinning: boolean;
   className?: string;
+  hideSeparators?: boolean;
 }
 
 export const SpinnerOverlay = memo<SpinnerOverlayProps>(
@@ -33,6 +34,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     variant = "default",
     vertical = false,
     isSpinning,
+    hideSeparators,
     className,
   }) => {
     const selectorColor = useMemo(() => VARIANT_COLORS[variant], [variant]);
@@ -107,7 +109,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
       });
 
       return result;
-    }, [children, twoRows]);
+    }, [children, twoRows, hideSeparators]);
 
     return (
       <div
@@ -166,7 +168,12 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
             <>
               {childrenWithDividers}
               {/* Horizontal divider for two rows */}
-              <div className="absolute left-0 top-1/2 w-full h-px bg-gradient-to-r from-transparent via-dark-1 to-transparent  z-50 -translate-y-1/2" />
+              <div
+                className={cn(
+                  "absolute left-0 top-1/2 w-full h-px bg-gradient-to-r from-transparent via-dark-1 to-transparent  z-50 -translate-y-1/2",
+                  hideSeparators && "hidden",
+                )}
+              />
             </>
           ) : (
             childrenWithDividers

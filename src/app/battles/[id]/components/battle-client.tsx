@@ -637,6 +637,12 @@ export default function BattleClient() {
         //   (battle.state === BattleStates.PLAYING && !isTie) ||
         //   battle.state === BattleStates.PREPARING
         // }
+        hideSeparators={
+          !(
+            (battle.state === BattleStates.PLAYING && !isTie) ||
+            battle.state === BattleStates.PREPARING
+          )
+        }
         isSpinning={battle.state === BattleStates.PLAYING && !isTie}
         overlay={
           <>

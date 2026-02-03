@@ -763,11 +763,6 @@ const GameSpinner = React.memo(function GameSpinner({
           />
         ))}
       </motion.div>
-      {/* <div
-        className={cn(
-          "absolute inset-0 pointer-events-none size-full bg-green-1",
-        )}
-      /> */}
       <div
         className={cn("absolute inset-0 pointer-events-none size-full")}
         style={{

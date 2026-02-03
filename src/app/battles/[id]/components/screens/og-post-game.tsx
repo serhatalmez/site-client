@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useAnimation } from "framer-motion";
 import seedrandom from "seedrandom";
 import { useShallow } from "zustand/react/shallow";
 
@@ -41,10 +42,11 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     })),
   );
 
-  const tieRef = useRef<HTMLDivElement>(null);
   const tieHolderRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const tieControls = useAnimation();
+  const winnerGlowControls = useAnimation();
 
   const [tieBreakerUsers, setTieBreakerUsers] = useState<
     TieBreakerUserInterface[]
@@ -61,32 +63,73 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   }, [winners, users]);
 
   const runAnimation = useCallback(
-    (middlePos: number) => {
-      if (tieRef.current) {
-        tieRef.current.style.transition = "transform 0ms";
-        tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * 11}px)`;
+    async (middlePos: number) => {
+      const rngOffset = seedrandom(seed);
+      const randomOffset = Math.floor(rngOffset() * TILE_WIDTH);
+      const spinDuration = serverInfo?.caseTimings.POST_GAME_SPIN || 4000;
 
-        setTimeout(() => {
-          const rngOffset = seedrandom(seed);
-          const randomOffset = Math.floor(rngOffset() * TILE_WIDTH);
+      // Initial position with blur/brightness effect
+      await tieControls.set({
+        x: -(TILE_WIDTH + TILE_GAP) * 11,
+        filter: "blur(0px) brightness(1)",
+      });
 
-          if (!tieRef.current) return;
-          tieRef.current.style.transition = `transform ${serverInfo?.caseTimings.POST_GAME_SPIN}ms cubic-bezier(0.22, 0.61, 0.36, 1.0)`;
-          tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * LANDING_TILE + randomOffset}px)`;
+      // Small delay
+      await new Promise((resolve) => setTimeout(resolve, 300));
 
-          setTimeout(() => {
-            tieRef.current!.style.transition = `transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1.0)`;
+      // Add initial blur during startup
+      await tieControls.start({
+        filter: "blur(1px) brightness(1.2)",
+        transition: {
+          duration: 0.2,
+          ease: "easeOut",
+        },
+      });
 
-            tieRef.current!.style.transform = `translateX(-${middlePos}px)`;
+      // Main spin animation with sophisticated easing
+      await tieControls.start({
+        x: -((TILE_WIDTH + TILE_GAP) * LANDING_TILE + randomOffset),
+        filter: "blur(0px) brightness(1)",
+        transition: {
+          duration: spinDuration / 1000,
+          ease: [0.1, -0.1, 0.25, 1], // Same as unified spinner
+        },
+      });
 
-            setTimeout(() => {
-              setDisplayWinner(true);
-            }, 300);
-          }, serverInfo?.caseTimings?.POST_GAME_SPIN || 4000);
-        }, 300);
-      }
+      // Correction animation with spring physics
+      await tieControls.start({
+        x: -middlePos,
+        transition: {
+          type: "spring",
+          stiffness: 350,
+          damping: 20,
+          mass: 1,
+          delay: 0.1,
+        },
+      });
+
+      // Show winner with delay
+      setTimeout(() => {
+        setDisplayWinner(true);
+
+        // Trigger winner glow animation
+        winnerGlowControls.start({
+          opacity: 0.5,
+          scale: 1,
+          filter: "blur(0px) brightness(1.3)",
+          transition: {
+            duration: 0.6,
+            ease: [0.08, 0.82, 0.17, 1], // Same as unified spinner display items
+          },
+        });
+      }, 150);
     },
-    [seed, serverInfo?.caseTimings.POST_GAME_SPIN],
+    [
+      seed,
+      serverInfo?.caseTimings.POST_GAME_SPIN,
+      tieControls,
+      winnerGlowControls,
+    ],
   );
 
   useEffect(() => {
@@ -107,9 +150,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     setTieBreakerUsers(tiebreakerPlayers);
 
     runAnimation(middlePos);
-
-    // Start monitoring after a delay to ensure state is updated
-    if (!tieRef.current) return;
 
     const monitorClosest = (tieBreakerUsers: TieBreakerUserInterface[]) => {
       if (!tieHolderRef.current || tieBreakerUsers.length === 0) return;
@@ -251,32 +291,59 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   };
 
   return (
-    <div
-      className="absolute z-10 flex size-full animate-fade-in-up items-center justify-center overflow-hidden"
+    <motion.div
+      initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+      }}
+      transition={{
+        duration: 0.6,
+        ease: [0.08, 0.82, 0.17, 1],
+      }}
+      className="absolute z-10 flex size-full items-center justify-center overflow-hidden"
       ref={tieHolderRef}
     >
-      <div
+      <motion.div
         className={
           "absolute top-0 flex h-full flex-col items-center justify-center gap-24"
         }
         ref={arrowRef}
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{
+          scale: 1,
+          opacity: 1,
+        }}
+        transition={{
+          duration: 0.4,
+          delay: 0.2,
+          ease: [0.08, 0.82, 0.17, 1],
+        }}
       >
         <Arrow className="size-6 rotate-90" />
         <Arrow className="size-6 -rotate-90" />
-      </div>
+      </motion.div>
       {displayWinner && (
-        <div
-          className="absolute left-1/2 top-[750px] z-0 h-[900px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-[256px]"
+        <motion.div
+          initial={{
+            opacity: 0,
+            scale: 0,
+            filter: "blur(8px) brightness(0.5)",
+          }}
+          animate={winnerGlowControls}
+          className="absolute left-1/2 top-[750px] z-0 h-[900px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[256px]"
           style={{
             background: `${arrowRef.current?.style.color || "white"}`,
           }}
         />
       )}
-      <div
+      <motion.div
+        animate={tieControls}
+        initial={{ filter: "blur(0px) brightness(1)" }}
         className={cn(
-          "absolute  flex translate-x-[-616px] items-center justify-center left-1/2",
+          "absolute flex translate-x-[-616px] items-center justify-center left-1/2",
         )}
-        ref={tieRef}
       >
         {tieBreakerUsers.map((user, index) => (
           <TieBreakerUser
@@ -289,14 +356,17 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
             displayWinner={displayWinner}
           />
         ))}
-      </div>
-      <div
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.3 }}
         className={cn("absolute inset-0 pointer-events-none size-full")}
         style={{
           backgroundImage:
             "linear-gradient(to right, #161B20, transparent 20%, transparent 80%, #161B20)",
         }}
       />
-    </div>
+    </motion.div>
   );
 };
