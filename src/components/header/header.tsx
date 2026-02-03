@@ -31,6 +31,7 @@ import DisplayUser from "../display-user";
 import { ConfigurableSnow } from "../snow-assets";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
+import { CoinDisplayer } from "../coin-displayer";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
@@ -205,28 +206,20 @@ const Header = () => {
           {me && (
             <div className="flex items-center gap-2">
               <div className="bg-dark-1 flex flex-row items-center gap-1.5 rounded-md px-4 h-10">
-                <Coin className="!size-3.5" />
-                <AnimatedNumber
-                  value={userBalance}
-                  className="text-sm font-semibold text-white"
-                  formatter={commafy}
-                  animate={true}
-                  staticOnInitial={true}
-                  animateOnIncrease={true}
-                />
+                <CoinDisplayer amount={userBalance ?? 0} animate />
               </div>
 
               <Button
                 variant="green"
                 size="sm-icon"
-                className="mb-0.5 flex md:hidden"
+                className=" flex md:hidden"
                 onClick={handleDepositPress}
               >
                 <Plus className="!size-3" />
               </Button>
               <Button
                 variant="green"
-                className="relative mb-0.5 hidden px-6 md:flex"
+                className="relative   hidden px-6 md:flex"
                 onClick={handleDepositPress}
               >
                 {settings.eventMode === "xmas" && (
@@ -303,4 +296,3 @@ const Header = () => {
 };
 
 export { Header };
-

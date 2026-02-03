@@ -7,18 +7,16 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-black hover:bg-primary-hover active:translate-y-0.5",
+        default: "bg-primary text-black hover:bg-primary-hover",
         flat: "bg-primary text-black hover:bg-yellow-1",
         white: "bg-light-1 text-dark-3 hover:bg-[#E6E6E6]",
         brokenWhite: "bg-primary-hover text-black hover:bg-primary",
-        green:
-          "bg-green-5 text-black hover:bg-[#26FF80] active:translate-y-0.5",
-        red: "bg-red-2 text-light-1 hover:bg-red-1 active:translate-y-0.5",
+        green: "bg-green-5 text-black hover:bg-[#26FF80]",
+        red: "bg-red-2 text-light-1 hover:bg-red-1",
         secondary: "bg-dark-1 text-light-3 hover:bg-light-5",
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
         ghost: "text-light-3 bg-transparent hover:text-light-1",
@@ -123,4 +121,3 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export { Button, buttonVariants };
-

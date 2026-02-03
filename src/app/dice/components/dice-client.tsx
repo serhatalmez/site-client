@@ -278,7 +278,7 @@ const DiceClient = () => {
   };
 
   return (
-    <div className="relative flex w-full flex-col gap-3 transition-all">
+    <div className="relative flex w-full flex-col gap-4 transition-all">
       <GameHeader game={GameType.DICE} />
 
       <div className="flex h-[500px] w-full overflow-hidden rounded-xl max-md:flex-col-reverse md:bg-dark-2">

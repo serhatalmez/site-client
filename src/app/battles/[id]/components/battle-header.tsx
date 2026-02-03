@@ -28,6 +28,7 @@ import BattleBadges from "../../components/battle-badges";
 import { getBattleMode } from "../../utils/get-battle-mode";
 import CaseCounter from "./case-counter";
 import Cases from "./cases";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 interface BattleHeaderProps {
   battle: CaseBattleInterface;
@@ -77,10 +78,9 @@ export function BattleHeader({
         }
       />
 
-      <div className="relative rounded-lg flex w-full items-center justify-between  bg-dark-1 flex-col overflow-hidden">
-        <div className="flex size-full items-center justify-between px-6 py-1 h-[72px]">
-          <div className="max-md:hidden absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 bg-dark-4 p-1 rounded-xl md:w-[484px] flex gap-2  ">
-            {" "}
+      <div className="relative rounded-lg flex w-full items-center justify-between bg-dark-1 flex-col py-1.5">
+        <div className="flex size-full items-center justify-between px-6 h-[64px]">
+          <div className="max-md:hidden absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 bg-dark-4 rounded-xl md:w-[484px]">
             <Cases
               flatCases={flatCases}
               currentRound={currentRound}
@@ -88,51 +88,45 @@ export function BattleHeader({
               battle={battle}
             />
           </div>
-          <div className="flex items-center gap-4 justify-center">
+          <div className="flex items-center gap-2 justify-center">
             <div className={cn("inline-flex items-center gap-2", colorText)}>
-              <Icon className="size-3.5" />
-              <span className="font-bold text-sm capitalize text-white">
+              <Icon className="size-3" />
+              <span className="font-semibold text-sm capitalize text-white">
                 {i18n._(modeTextConfig.label)}
               </span>
             </div>
             <div
               className={cn(
-                "inline-block my-1 w-px self-stretch bg-light-4",
+                "inline-block my-1 w-0.5 self-stretch bg-light-5 rounded-full",
                 battle.state !== BattleStates.PLAYING && "max-md:hidden",
               )}
             />
-            <span className="text-sm max-md:hidden font-medium text-light-3">
+            <span className="text-sm font-medium max-md:hidden text-light-3">
               {statusText}
             </span>
-            {battle.state === BattleStates.PLAYING && (
-              <span className="text-sm md:hidden font-medium text-light-3">
-                {currentRound + 1} / {totalRounds}
-              </span>
-            )}
           </div>
           <div className="flex items-center gap-4 justify-center">
             <BattleBadges
               battle={battle}
               className="flex items-center justify-end gap-2 text-sm font-medium"
             />
-            <div className="inline-block my-1 w-px self-stretch bg-light-4" />
-            <div className="inline-flex gap-3 items-center">
-              <span className="text-sm max-md:hidden  font-medium text-light-3">
+            <div className="inline-block my-1 w-0.5 rounded-full self-stretch bg-light-5" />
+            <div className="inline-flex gap-2 items-end">
+              <span className="text-sm font-medium max-md:hidden text-light-3">
                 <Trans id="battle.cost">Battle Cost</Trans>
               </span>
 
-              <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
-                <Sports className="size-3.5" />
-                {commafy(
+              <CoinDisplayer
+                amount={
                   battle.joinCost *
-                    (1 - (battle.isFunded ? battle.percentFunded : 0)),
-                )}
-              </span>
+                  (1 - (battle.isFunded ? battle.percentFunded : 0))
+                }
+              />
             </div>
           </div>
         </div>
-        <div className="w-full p-1 pt-0">
-          <div className="md:hidden bg-dark-4 p-1 flex gap-2 rounded-lg">
+        <div className="w-full px-1.5 pt-0 md:hidden">
+          <div className="bg-dark-4 rounded-lg">
             <Cases
               flatCases={flatCases}
               currentRound={currentRound}

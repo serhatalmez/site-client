@@ -51,11 +51,11 @@ const BattleUsers = memo(
     if (!battle) return null;
 
     return (
-      <div className="flex flex-col gap-4 items-center justify-center w-full">
+      <div className="flex flex-col gap-2 items-center justify-center w-full">
         <div className="flex items-center justify-center gap-2 md:gap-4">
           <div className={cn("inline-flex items-center gap-2", colorText)}>
             <Icon className="size-3.5" />
-            <span className="font-bold text-sm capitalize text-white">
+            <span className="font-semibold text-sm capitalize text-white">
               {i18n._(modeTextConfig.label)}
             </span>
           </div>

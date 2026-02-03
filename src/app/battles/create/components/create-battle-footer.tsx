@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
+import { CoinDisplayer } from "@/components/coin-displayer";
+import { SlidingNumber } from "@/components/sliding-number";
 
 export function CreateBattleFooter() {
   const router = useRouter();
@@ -158,13 +160,13 @@ export function CreateBattleFooter() {
 
   return (
     <div className="flex size-full items-center justify-end rounded">
-      <div className="flex gap-4 xl:gap-8">
-        <div className="flex items-center gap-2.5">
-          <span className="text-sm text-light-2">
+      <div className="flex gap-8">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-medium text-light-3">
             {" "}
             <Trans id="battle.footer.join_cost">Join Cost</Trans>
           </span>
-          <span className="relative flex items-center gap-1 text-white">
+          {/* <span className="relative flex items-center gap-1 text-white">
             <Coin className="size-4" />
             {isDiscounted && discountPercentage ? (
               <span className="text-light-4 line-through">
@@ -193,13 +195,21 @@ export function CreateBattleFooter() {
                   : commafy(finalCost);
               })()}
             </span>
-          </span>
+          </span> */}
+          <CoinDisplayer
+            animate
+            amount={
+              isDiscounted && discountPercentage
+                ? Math.floor(totalCost * (1 - discountPercentage) * 100) / 100
+                : totalCost
+            }
+          />
         </div>
-        <div className="flex items-center gap-2.5">
-          <span className="text-sm text-light-2">
+        <div className="flex items-center gap-2.5 font-bold text-sm text-white">
+          <span className="text-sm font-medium text-light-3">
             <Trans id="battle.footer.rounds">Rounds</Trans>
           </span>
-          <span className="font-bold text-white">{totalRounds}</span>
+          <SlidingNumber value={totalRounds} />
         </div>
         <div className="relative flex gap-2">
           <Button

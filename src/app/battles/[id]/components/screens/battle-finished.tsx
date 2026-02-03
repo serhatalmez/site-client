@@ -13,6 +13,7 @@ import Coin from "@/icons/coin.svg";
 import Replay from "@/icons/refresh.svg";
 
 import Winners from "./winners";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 function BattleFinished({
   battle,
@@ -79,27 +80,20 @@ function BattleFinished({
         )}
       </div>
 
-      <div className="flex items-center gap-2 mb-0.5">
-        <Coin className="z-[999] size-8" />
-        <AnimatedNumber
-          animate
-          className="text-4xl font-bold leading-none text-green-1"
-          value={amountWonPerUser * amountOfUsers}
-          duration={2000}
-        />
-      </div>
+      <CoinDisplayer
+        amount={amountWonPerUser * amountOfUsers}
+        size={"3xl"}
+        animate
+      />
       <Button onClick={createSameBattle} variant="green">
         <Trans id="battle.finished.recreate">Recreate Battle for</Trans>
 
-        <span className="inline-flex items-center gap-1">
-          <Coin className="size-4" />
-          <AnimatedNumber
-            animate
-            className="font-bold text-sm"
-            value={battle.joinCost}
-            duration={1000}
-          />
-        </span>
+        <CoinDisplayer
+          amount={
+            battle.joinCost * (1 - (battle.isFunded ? battle.percentFunded : 0))
+          }
+          className="ml-1 text-black"
+        />
       </Button>
       <Button
         onClick={handleReplayBattle}

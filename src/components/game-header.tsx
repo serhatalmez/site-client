@@ -41,7 +41,7 @@ export default function GameHeader({
       {left ? (
         left
       ) : (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           {selectedTheme === "diamonds" ? (
             <gameProps.icon className="text-light-1 size-[18px]" />
           ) : (
@@ -65,21 +65,10 @@ export default function GameHeader({
       {!hideRight && (
         <div className="flex items-center gap-2 ml-auto">
           <Button variant="ghost" size="sm-icon" onClick={handleOpenModal}>
-            <Link className="size-5" />
+            <Link className="size-3.5" />
           </Button>
-          <VolumeSlider
-            className="relative w-max"
-            buttonSize="sm-icon"
-            variant="ghost"
-            left
-          />
-          <Button
-            variant="grayNew"
-            size="sm"
-            className="text-xs"
-            onClick={handleOpenModal}
-          >
-            <Safety className="text-green-5" />
+          <VolumeSlider side="bottom" align="end" />
+          <Button variant="secondary" size="xs" onClick={handleOpenModal}>
             <span>Verify Odds</span>
           </Button>
         </div>

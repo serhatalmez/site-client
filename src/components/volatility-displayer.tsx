@@ -39,7 +39,7 @@ const VolatilityDisplayer = ({
           style={{ left: `${volatility * 100}%` }}
         />
       </div>
-      <div className="mt-2 flex w-full gap-0.5 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
+      {/* <div className="mt-2 flex w-full gap-0.5 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
         <span
           className={cn({
             "!text-light-1": level === "L",
@@ -68,7 +68,7 @@ const VolatilityDisplayer = ({
         >
           E
         </span>
-      </div>
+      </div> */}
     </div>
   );
 };

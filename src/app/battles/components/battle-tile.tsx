@@ -21,24 +21,25 @@ import { commafy } from "@/utils/commafy";
 
 import { getBattleMode } from "../utils/get-battle-mode";
 import BattleUsers from "./battle-users";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
-    <div className="flex md:flex-col md:items-center gap-2">
-      <Label className="text-sm font-medium text-light-3">
+    <div className="flex md:flex-col md:items-center">
+      <CoinDisplayer
+        size={"lg"}
+        amount={
+          battle.joinCost * (1 - (battle.isFunded ? battle.percentFunded : 0))
+        }
+      />
+      <Label className="text-sm font-semibold text-light-3">
         <Trans id="battle.component.cost">Battle Cost</Trans>
       </Label>
-
-      <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
-        <Coin className="size-3.5" />
-        {commafy(
-          battle.joinCost * (1 - (battle.isFunded ? battle.percentFunded : 0)),
-        )}
-      </span>
     </div>
 
     <Button
       href={`/battles/${battle.id}`}
+      className="md:w-32"
       variant={battle.state === BattleStates.FINISHED ? "secondary" : "default"}
     >
       {battle.state === BattleStates.FINISHED ? (
@@ -127,7 +128,7 @@ const BattleTile = ({
   const tileStyle = isHistory
     ? {}
     : {
-        borderLeft: `4px solid ${borderColor}`,
+        borderLeft: `0px solid ${borderColor}`,
       };
 
   const isWinner = useMemo(() => {
@@ -136,7 +137,7 @@ const BattleTile = ({
   }, [battle.winners, me]);
 
   return (
-    <div className="flex h-full flex-row gap-2">
+    <div className="flex h-full flex-row gap-2 w-full min-w-0 overflow-hidden">
       {isHistory && (
         <div className="hidden md:flex">
           <WinLossIndicator isWinner={isWinner} />
@@ -145,9 +146,9 @@ const BattleTile = ({
 
       <div
         className={cn(
-          "relative flex flex-col md:flex-row w-full max-md:items-center md:items-center justify-between rounded-xl bg-dark-1",
-          "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8",
-          isHistory && "bg-dark-2",
+          "relative flex flex-col md:flex-row w-full min-w-0 max-md:items-center md:items-center justify-between rounded-xl bg-dark-1",
+          "md:px-6 px-4 py-4 md:py-2 gap-4 md:gap-8",
+          isHistory && "bg-[#171B20] ",
         )}
         style={tileStyle}
       >
@@ -159,12 +160,7 @@ const BattleTile = ({
             isHistory={isHistory}
           />
         </div>
-        <div
-          className={cn(
-            "relative flex w-[662px] md:min-w-[662px] max-md:w-[286px] z-20 items-start max-md:items-center justify-start overflow-hidden rounded-xl bg-dark-4 p-1 my-1",
-            siteTheme === "siteB" && "bg-[#20252BB2] border-light-1/10",
-          )}
-        >
+        <div className="relative h-full flex w-full z-20 items-start max-md:items-center justify-start overflow-hidden rounded-xl bg-dark-4 min-w-0">
           <Cases
             flatCases={flatCases}
             currentRound={currentRound - 1}
@@ -174,7 +170,7 @@ const BattleTile = ({
           />
         </div>
 
-        <div className="shrink-0 max-md:w-full">
+        <div className="shrink-0 max-md:w-full w-60">
           <BattleInfo battle={battle} />
         </div>
       </div>

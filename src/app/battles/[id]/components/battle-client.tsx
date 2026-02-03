@@ -53,6 +53,7 @@ import Spinner from "./spinner";
 import { shouldUseGoldItem } from "../../lib/spinner";
 import Coin from "@/icons/coin.svg";
 import { AnimatePresence, motion } from "framer-motion";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const DROP_COLUMNS = {
   [BattlePlayerMode.ONE_V_ONE]: "md:grid-cols-2 grid-cols-2",
@@ -645,7 +646,7 @@ export default function BattleClient() {
               handleReplayBattle={handleReplayBattle}
             />
             <AnimatePresence>
-              {battle.state === BattleStates.PLAYING && (
+              {battle.state === BattleStates.PLAYING && !isTie && (
                 <motion.p
                   key={`current-case-${currentCase?.id}-${activeRound}`}
                   initial={{ opacity: 0, y: -20, scale: 0.8 }}
@@ -662,60 +663,10 @@ export default function BattleClient() {
                   className="absolute text-center w-full pt-2 text-light-3 inline-flex items-center justify-center gap-2 text-sm font-semibold z-30"
                 >
                   <span className="font-medium">{currentCase?.name}</span>
-                  <span className="inline-flex items-center text-white font-semibold">
-                    <Coin className="size-3 mr-1" />
-                    {currentCase?.price.toLocaleString()}
-                  </span>
+                  <CoinDisplayer amount={currentCase?.price || 0} />
                 </motion.p>
               )}
             </AnimatePresence>
-
-            {battle.state !== BattleStates.FINISHED &&
-              !isTie &&
-              usersWithSlots.slice(0, -1).map((_, index) => {
-                const isEven = index % 2 === 0;
-                const isThird = index !== 2;
-                const isTeamMode =
-                  (isEven && battle.userMode === BattlePlayerMode.TWO_V_TWO) ||
-                  battle.battleMode === BattleMode.GROUP;
-
-                let DesktopIcon = BattleDivider;
-                let MobileIcon = BattleDividerMobile;
-
-                if (isTwoRows) {
-                  if (index !== 0) return null;
-
-                  DesktopIcon = BattleDividerHorizontal;
-                  MobileIcon = BattleDividerHorizontal;
-                }
-
-                return (
-                  <div
-                    key={`divider-${index}`}
-                    className={cn(
-                      "absolute z-30 flex h-full w-[21px] flex-col items-center justify-center",
-                      isTwoRows && "!w-[250px]",
-                    )}
-                    style={{
-                      left: `${isTwoRows ? 50 : ((index + 1) / usersWithSlots.length) * 100}%`,
-                      transform: "translateX(-50%)",
-                    }}
-                  >
-                    <DesktopIcon
-                      className={cn(
-                        "hidden h-full w-[24px] md:block",
-                        isTwoRows && "!w-[250px] !block",
-                      )}
-                    />
-                    <MobileIcon
-                      className={cn(
-                        "absolute mt-4 h-[74px] w-[21px] md:hidden",
-                        isTwoRows && "!hidden",
-                      )}
-                    />
-                  </div>
-                );
-              })}
 
             <OverlayContainer className="absolute z-30 flex size-full flex-wrap items-center justify-center">
               {battle.state === BattleStates.COUNTDOWN && (

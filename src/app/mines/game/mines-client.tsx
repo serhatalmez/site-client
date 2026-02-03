@@ -102,7 +102,7 @@ function MinesClient() {
   }
 
   return (
-    <div className="relative flex w-full flex-col gap-3 transition-all">
+    <div className="relative flex w-full flex-col gap-4 transition-all">
       <link rel="preload" href="/assets/mines/images/fish.webp" as="image" />
       <link rel="preload" href="/assets/mines/images/crab.webp" as="image" />
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />

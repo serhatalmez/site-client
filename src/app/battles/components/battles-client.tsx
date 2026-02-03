@@ -268,10 +268,10 @@ export function BattlesClient() {
                   <span className="text-sm text-light-4 font-medium">
                     {historyData?.data?.battles.length > 0 ? (
                       <>
-                        <Trans id="battles.total"> Total Battles </Trans>
-                        <span className="text-white">
-                          {historyData?.data?.battles.length}{" "}
+                        <span className="text-white font-semibold">
+                          {historyData?.data?.battles.length}
                         </span>{" "}
+                        <Trans id="battles.total">Total Battles</Trans>
                       </>
                     ) : (
                       <Trans id="battles.no_entries">No entries found</Trans>

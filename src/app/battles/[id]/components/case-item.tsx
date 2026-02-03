@@ -15,6 +15,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const CaseItem = ({
   index,
@@ -46,41 +47,33 @@ const CaseItem = ({
         <TooltipTrigger asChild>
           <div
             className={twMerge(
-              "relative transition-all hover:cursor-pointer group hover:bg-[#171B20] rounded-lg",
+              "relative flex items-center justify-center transition-all hover:cursor-pointer group hover:bg-[#171B20] rounded-lg p-2",
               isActive && isTile === false && "z-20",
               isActive && "bg-dark-1",
-              !isTile ? "w-[56px] h-[56px]" : "w-[90px] h-[90px]",
+              !isTile ? "w-[56px] h-[56px]" : "w-[80px] h-[80px]",
             )}
             onClick={() => handleViewCase(battleCase)}
           >
             <div
               className={cn(
-                "absolute transition-all duration-300 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 group-hover:brightness-[1.2]",
-                !isTile ? "w-[70px]" : "w-[100px]",
+                "transition-all duration-300 group-hover:brightness-[1.2]",
               )}
             >
-              {" "}
               <Imgproxy
                 src={battleCase.imageUrl}
                 alt="case"
-                className={cn("mb-3", !isTile ? "w-[70px]" : "w-[100px]")}
-                width={100}
-                height={100}
+                width={90}
+                height={90}
               />
             </div>
           </div>
         </TooltipTrigger>
         <TooltipContent>
           <div className="flex flex-col gap-1 items-center">
-            <p className="font-medium text-light-2 max-w-24 truncate ">
+            <p className="font-semibold text-light-3 max-w-24 truncate ">
               {battleCase.name}
             </p>
-            <div className="flex items-center gap-2">
-              <Coin className="size-3.5" />
-              <span className="text-sm font-semibold text-light-1">
-                {battleCase.price?.toFixed(2)}
-              </span>
-            </div>
+            <CoinDisplayer amount={battleCase.price} />
           </div>
         </TooltipContent>
       </Tooltip>

@@ -68,9 +68,9 @@ const themes = {
       light: {
         1: "#FFFFFF",
         2: "#BACEFF",
-        3: "#929EB7",
-        4: "#707689",
-        5: "#272D3C",
+        3: "#707689",
+        4: "#929EB7",
+        5: "#303942",
       },
       red: {
         1: "#FF7676",
@@ -217,7 +217,6 @@ const themes = {
       },
       header: {
         background: "#111318",
-        border: "#202430",
       },
       chat: {
         background: "#111318",

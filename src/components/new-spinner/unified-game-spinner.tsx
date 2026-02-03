@@ -32,6 +32,7 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 import DebugContainer from "@/components/debug-container";
+import { CoinDisplayer } from "../coin-displayer";
 
 // Animation states
 type AnimationState =
@@ -503,23 +504,27 @@ const GameSpinner = React.memo(function GameSpinner({
       displayItemControls.item_name.start({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.3, ease: "easeOut" },
+        scale: 1,
+        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
       });
       displayItemControls.price.start({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.3, ease: "easeOut" },
+        scale: 1,
+        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
       });
     } else {
       displayItemControls.item_name.start({
         opacity: 0,
         y: -12,
-        transition: { duration: 0.2, ease: "easeOut" },
+        scale: 0.8,
+        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
       });
       displayItemControls.price.start({
         opacity: 0,
         y: 12,
-        transition: { duration: 0.2, ease: "easeOut" },
+        scale: 0.8,
+        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
       });
     }
   }, [displaying, displayItemControls]);
@@ -531,11 +536,13 @@ const GameSpinner = React.memo(function GameSpinner({
       displayItemControls.item_name.set({
         opacity: 0,
         y: -12,
+        scale: 0.8,
       });
 
       displayItemControls.price.set({
         opacity: 0,
         y: 12,
+        scale: 0.8,
       });
 
       setDisplaying(false);
@@ -713,7 +720,7 @@ const GameSpinner = React.memo(function GameSpinner({
           <>
             <motion.div
               animate={displayItemControls.item_name}
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -12, scale: 0.8 }}
               className="relative z-[999]  flex w-auto overflow-hidden truncate"
             >
               <ItemName
@@ -724,11 +731,17 @@ const GameSpinner = React.memo(function GameSpinner({
             </motion.div>
             <motion.div
               animate={displayItemControls.price}
-              initial={{ opacity: 0, y: -12 }}
-              className="relative z-[999] flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white max-md:text-sm"
+              initial={{ opacity: 0, y: -12, scale: 0.8 }}
+              className="relative z-[999]"
             >
-              <Coin className="!size-3.5" />
-              {commafy(winningItem.price)}
+              <CoinDisplayer
+                amount={
+                  animationStateRef.current !== "running"
+                    ? winningItem.price || 0
+                    : 0
+                }
+                size="md"
+              />
             </motion.div>
           </>
         </div>
@@ -750,6 +763,11 @@ const GameSpinner = React.memo(function GameSpinner({
           />
         ))}
       </motion.div>
+      {/* <div
+        className={cn(
+          "absolute inset-0 pointer-events-none size-full bg-green-1",
+        )}
+      /> */}
       <div
         className={cn("absolute inset-0 pointer-events-none size-full")}
         style={{

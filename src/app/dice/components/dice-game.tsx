@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { useEffect, useRef } from "react";
 import toast from "react-hot-toast";
 import DiceResultItem from "./dice-result-item";
+
 const PreviousResultsItem = ({
   variant,
   result,
@@ -167,7 +168,7 @@ const DiceGame = ({
               <Dice className="size-6 rotate-45 text-[#929EB7]" />
             </div>
 
-            <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-xs font-medium text-light-3">
+            <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-sm font-medium text-light-3">
               <div
                 className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
                 onClick={() => handlePercentageChange(1)}
@@ -210,7 +211,7 @@ const DiceGame = ({
 
       <div className="relative z-10 flex w-full items-end justify-between gap-2.5 !pr-6">
         <div className="flex flex-col gap-2 w-full">
-          <div className="text-xs text-light-3 font-semibold">Multiplier</div>
+          <div className="text-sm text-light-3 font-semibold">Multiplier</div>
           <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
             <Input
               type="number"
@@ -237,7 +238,7 @@ const DiceGame = ({
           </div>
         </div>
         <div className="flex flex-col gap-2 w-full select-none">
-          <div className="text-xs text-light-3 font-semibold">Roll</div>
+          <div className="text-sm text-light-3 font-semibold">Roll</div>
           <div
             className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6 transition-colors duration-200"
             onClick={() => {
@@ -262,7 +263,7 @@ const DiceGame = ({
           </div>
         </div>
         <div className="flex flex-col gap-2 w-full">
-          <div className="text-xs text-light-3 font-semibold">Win Chance</div>
+          <div className="text-sm text-light-3 font-semibold">Win Chance</div>
           <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
             <Input
               type="number"

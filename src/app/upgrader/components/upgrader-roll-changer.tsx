@@ -61,7 +61,7 @@ const UpgraderRollChanger = ({
   return (
     <>
       <div className="flex w-full flex-col gap-3">
-        <div className="text-light-2 text-sm font-medium">
+        <div className="text-light-2 text-xs font-semibold">
           <Trans id="upgrader.rolltype">Roll Type</Trans>
         </div>
         <div className="bg-dark-1 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
@@ -87,7 +87,7 @@ const UpgraderRollChanger = ({
       </div>
 
       <div className="flex w-full flex-col gap-3">
-        <div className="text-light-2 text-sm font-medium">
+        <div className="text-light-2 text-xs font-semibold">
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
         <div className="bg-dark-1 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">

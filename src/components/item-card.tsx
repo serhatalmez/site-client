@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatOdds } from "@/utils/format-odds";
 import type { PRICE_COLORS } from "@/utils/price-to-color";
+import { CoinDisplayer } from "./coin-displayer";
 
 interface ItemCardProps {
   item?: CaseSkinInterface;
@@ -110,7 +111,7 @@ const ItemCard = React.memo<ItemCardProps>(
     return (
       <div
         className={cn(
-          "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-2 py-3 transition-all hover:brightness-110 border-[var(--main-color)]",
+          "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-3 py-3 transition-all hover:brightness-110 border-[var(--main-color)]",
           className,
         )}
         style={customStyles}
@@ -140,16 +141,7 @@ const ItemCard = React.memo<ItemCardProps>(
             className="mb-1 w-full text-center"
           />
 
-          <div className="flex flex-row items-center gap-1.5 text-white">
-            <Image
-              src="/icons/coin.svg"
-              alt=""
-              className="size-3.5"
-              width={16}
-              height={16}
-            />
-            <span className="text-sm font-bold">{formattedPrice}</span>
-          </div>
+          <CoinDisplayer amount={item.price} animate />
         </div>
 
         <div className="absolute inset-x-0 bottom-0 h-1/2 w-full bg-gradient-to-t from-[var(--main-color)] to-transparent opacity-20 blur-md" />

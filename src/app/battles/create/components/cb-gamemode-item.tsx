@@ -117,33 +117,30 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   return (
     <div
       className={twMerge(
-        "flex items-center justify-center gap-4 p-4 border-l-2 w-full bg-dark-1 rounded-lg border-transparent transition-colors duration-200 ease-out",
+        "flex items-center justify-center gap-4 p-4 w-full bg-dark-1 rounded-lg border-transparent transition-colors duration-200 ease-out",
         shouldHighlight && BorderColorsForTitleType[itemType],
         !shouldHighlight && "bg-dark-2",
-        !isSelectable && "opacity-50 cursor-not-allowed",
+        !isSelectable && "opacity-50 pointer-events-none",
       )}
     >
       <ItemIcon
         className={twMerge(
-          "text-light-3 transition-colors duration-200 ease-out size-6 mx-3",
+          "text-light-4 transition-colors duration-200 ease-out size-6 mx-4",
           shouldHighlight && IconColorsForTitleType[itemType],
         )}
       />
       <div className="flex flex-col gap-2 w-full">
-        <div className="flex items-center justify-between">
-          <span
-            className={twMerge(
-              "font-bold text-white text-sm",
-              !isSelectable && "text-gray-500",
-            )}
-          >
-            <Trans id={itemTitleId} message={itemTitleDefault} />
-          </span>
-
+        <span
+          className={twMerge(
+            "font-bold text-light-4 text-sm flex items-start gap-2 w-full justify-between",
+            shouldHighlight && "text-white",
+          )}
+        >
+          <Trans id={itemTitleId} message={itemTitleDefault} />
           <TooltipProvider delayDuration={0}>
             <Tooltip>
               <TooltipTrigger>
-                <InfoFilled className="size-4 text-light-4" />
+                <InfoFilled className="size-4" />
               </TooltipTrigger>
               <TooltipContent>
                 <Trans
@@ -153,11 +150,12 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
-        </div>
+        </span>
+
         <div
           className={twMerge(
             "flex w-fit items-center gap-1 rounded-xl bg-dark-2 p-1 border border-transparent",
-            !shouldHighlight && "bg-dark-1",
+            !shouldHighlight && "border-dark-1",
           )}
         >
           {data.map((item) => {
@@ -165,7 +163,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             return (
               <Button
                 key={item.value}
-                size="sm"
+                size="xs"
                 variant={
                   (selectedMode === itemGamemode &&
                     selectedVersus === item.value) ||
@@ -181,9 +179,10 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
                   }
                 }}
                 className={twMerge(
-                  "font-semibold",
+                  "font-semibold !h-7",
                   (!isValid || !isSelectable) &&
                     "opacity-50 cursor-not-allowed",
+                  !shouldHighlight && "text-light-4",
                 )}
                 disabled={!isValid || !isSelectable}
               >

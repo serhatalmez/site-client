@@ -74,8 +74,8 @@ export function CreateBattleForm() {
   );
   return (
     <div className="flex h-auto w-full flex-col items-center gap-8">
-      <div className="flex w-full flex-col gap-4">
-        <span className="font-medium text-sm text-light-3">
+      <div className="flex w-full flex-col gap-3">
+        <span className="font-semibold text-sm text-light-3">
           <Trans id="battle.create.gamemode">Gamemode</Trans>
         </span>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
@@ -115,9 +115,9 @@ export function CreateBattleForm() {
       </div>
       <CreateBattleCases />
 
-      <div className="flex w-full flex-col gap-4">
+      <div className="flex w-full flex-col gap-3">
         <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
-          <span className="font-medium text-sm text-light-3">
+          <span className="font-semibold text-sm text-light-3">
             <Trans id="battle.options">Battle Options</Trans>
           </span>
           <div className="flex flex-row gap-4">
@@ -125,7 +125,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-light-2" />
+                    <InfoFilled className="size-3.5 text-light-3" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -136,7 +136,7 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold text-light-2">
+              <Label className="text-sm font-semibold text-light-3">
                 <Trans id="battle.options.golden.spin">Golden Spin</Trans>
               </Label>
               <Switch
@@ -151,7 +151,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-light-2" />
+                    <InfoFilled className="size-3.5 text-light-3" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -162,7 +162,7 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold text-light-2">
+              <Label className="text-sm font-semibold text-light-3">
                 <Trans id="battle.options.fast.spin.2">Fast Spin</Trans>
               </Label>
               <Switch

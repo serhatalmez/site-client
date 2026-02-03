@@ -9,7 +9,7 @@ const switchVariants = cva(
   {
     variants: {
       size: {
-        default: "h-8 w-10",
+        default: "h-6 w-11",
         sm: "h-6 w-10",
         lg: "h-10 w-20",
       },

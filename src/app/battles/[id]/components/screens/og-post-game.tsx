@@ -74,18 +74,15 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
           tieRef.current.style.transition = `transform ${serverInfo?.caseTimings.POST_GAME_SPIN}ms cubic-bezier(0.22, 0.61, 0.36, 1.0)`;
           tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * LANDING_TILE + randomOffset}px)`;
 
-          setTimeout(
-            () => {
-              tieRef.current!.style.transition = `transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1.0)`;
+          setTimeout(() => {
+            tieRef.current!.style.transition = `transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1.0)`;
 
-              tieRef.current!.style.transform = `translateX(-${middlePos}px)`;
+            tieRef.current!.style.transform = `translateX(-${middlePos}px)`;
 
-              setTimeout(() => {
-                setDisplayWinner(true);
-              }, 500);
-            },
-            (serverInfo?.caseTimings?.POST_GAME_SPIN || 4000) + 250,
-          );
+            setTimeout(() => {
+              setDisplayWinner(true);
+            }, 300);
+          }, serverInfo?.caseTimings?.POST_GAME_SPIN || 4000);
         }, 300);
       }
     },
@@ -267,7 +264,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         <Arrow className="size-6 rotate-90" />
         <Arrow className="size-6 -rotate-90" />
       </div>
-
       {displayWinner && (
         <div
           className="absolute left-1/2 top-[750px] z-0 h-[900px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-[256px]"
@@ -276,10 +272,9 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
           }}
         />
       )}
-
       <div
         className={cn(
-          "absolute z-10 flex translate-x-[-616px] items-center justify-center left-1/2",
+          "absolute  flex translate-x-[-616px] items-center justify-center left-1/2",
         )}
         ref={tieRef}
       >
@@ -295,6 +290,13 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
           />
         ))}
       </div>
+      <div
+        className={cn("absolute inset-0 pointer-events-none size-full")}
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #161B20, transparent 20%, transparent 80%, #161B20)",
+        }}
+      />
     </div>
   );
 };

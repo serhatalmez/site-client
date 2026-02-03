@@ -90,9 +90,7 @@ const CreateBattleFormItemWPercentage = ({
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-all relative flex-col overflow-hidden duration-200 ease-out cursor-pointer rounded-lg bg-dark-2 md:col-span-2 2xl:col-span-4 ",
-        state && "bg-dark-1",
-        !disabled && "hover:bg-dark-1",
+        "flex w-full h-full transition-all relative flex-col overflow-hidden duration-200 ease-out cursor-pointer rounded-lg bg-dark-1 hover:bg-light-5 md:col-span-2 2xl:col-span-2",
       )}
     >
       {disabled && (
@@ -103,7 +101,7 @@ const CreateBattleFormItemWPercentage = ({
           </Trans>
         </div>
       )}
-      <div className="relative flex gap-6 overflow-hidden p-6">
+      <div className="relative flex gap-4 overflow-hidden p-4">
         {state && (
           <div
             className={cn(
@@ -115,7 +113,7 @@ const CreateBattleFormItemWPercentage = ({
         <div className="flex items-center">
           <Icon
             className={cn(
-              "size-6 transition-colors duration-200 ease-out text-light-4 mx-1",
+              "size-6 transition-colors duration-200 ease-out text-light-3 mx-2",
               state && textColor,
             )}
           />
@@ -127,14 +125,14 @@ const CreateBattleFormItemWPercentage = ({
             </div>
             <div
               className={cn(
-                "text-xs text-light-4 transition-colors font-medium duration-200 ease-out",
+                "text-xs text-light-3 transition-colors font-medium duration-200 ease-out",
               )}
             >
               {description}
             </div>
           </div>
           <Switch
-            className={cn("h-6 w-11 transition-colors duration-200 ease-out")}
+            className={cn("bg-dark-2")}
             checked={state}
             onCheckedChange={setState}
             disabled={disabled}
@@ -142,9 +140,9 @@ const CreateBattleFormItemWPercentage = ({
         </div>
       </div>
       {state && (
-        <div className="flex justify-between gap-12 rounded-b-lg bg-dark-2 p-4 pl-8 max-md:flex-col">
-          <div className="flex gap-6 max-md:flex-col md:items-center">
-            <div className="text-sm font-medium text-light-2">
+        <div className="flex justify-between gap-12 rounded-b-lg bg-light-5 p-4 pl-8 max-md:flex-col">
+          <div className="flex gap-3 flex-col">
+            <div className="text-sm font-semibold text-light-1">
               {title} <Trans id="battle.create.amount">Amount</Trans>
             </div>
             <div className="flex items-center gap-4">
@@ -158,7 +156,7 @@ const CreateBattleFormItemWPercentage = ({
                 defaultValue={[0]}
                 disabled={disabled}
               />
-              <span className="text-sm font-semibold text-light-2">
+              <span className="text-sm font-semibold text-light-1">
                 {percentage >= 0 && <>{(percentage * 100).toFixed(0)}%</>}
               </span>
             </div>

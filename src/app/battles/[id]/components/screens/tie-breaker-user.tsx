@@ -60,24 +60,6 @@ const TieBreakerUser = ({
         }
       />
 
-      <div
-        className={cn(
-          "absolute flex size-full items-center justify-center overflow-hidden opacity-20 z-10 transition-all duration-500 ease-in-out",
-          user.isWinner && "z-[25]",
-          user.isWinner && displayWinner && "w-[600px]",
-        )}
-      >
-        <div
-          className="relative h-[120px] w-full"
-          style={{
-            background:
-              "repeating-linear-gradient(120deg,transparent,transparent 10px,white 10px,white 20px)",
-            mask: "radial-gradient(ellipse at center, black 30%, transparent 70%)",
-            WebkitMask:
-              "radial-gradient(ellipse at center, black 30%, transparent 70%)",
-          }}
-        ></div>
-      </div>
       <div className="flex items-center gap-3">
         <Image
           src={
@@ -88,7 +70,7 @@ const TieBreakerUser = ({
           width={32}
           height={32}
           className={cn(
-            "z-10 size-8 rounded-md transition-all duration-300",
+            "z-10 size-8 rounded-full transition-all duration-300",
             user.isWinner && "z-[25]",
           )}
         />

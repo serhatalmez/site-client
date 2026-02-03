@@ -217,7 +217,7 @@ const DiceBetContainer = ({
 
           <div className="bg-dark-1 flex w-full items-center gap-2 rounded-lg px-4 py-3">
             <Coin className="size-4" />
-            <span className="text-green-5 text-sm font-semibold">
+            <span className="text-green-5 text-xs font-semibold">
               {commafy(localBetAmount * multiplier)}
             </span>
           </div>

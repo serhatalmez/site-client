@@ -25,9 +25,9 @@ const CreateBattleFormItem = ({
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-colors relative duration-200 ease-out cursor-pointer gap-4 rounded-lg bg-dark-2 p-4",
+        "flex w-full h-full transition-colors relative duration-200 ease-out cursor-pointer gap-4 rounded-lg bg-dark-1 p-4",
         state && `${hoverBg}`,
-        !state && "hover:bg-[#202430] hover:border-[#202430]",
+        !state && "hover:bg-light-5",
         // selectedMode === BattleMode.GROUP && "cursor-not-allowed",
       )}
       onClick={setState}
@@ -41,7 +41,7 @@ const CreateBattleFormItem = ({
           </Trans>
         </div>
       )}
-      <div className="flex items-center px-3">
+      <div className="flex items-center px-2">
         <Icon
           className={cn(
             "size-6 transition-colors duration-200 ease-out ",
