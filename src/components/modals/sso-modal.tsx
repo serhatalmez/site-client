@@ -205,7 +205,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
         </div>
         <div className="relative col-span-3 h-56 overflow-hidden rounded-t-md max-md:order-1 md:h-full md:rounded-br-md md:rounded-tl-none">
           <Image
-            src="/assets/auth.png"
+            src="/assets/auth.webp"
             alt="auth-banner"
             className="object-cover object-center"
             fill
