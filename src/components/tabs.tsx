@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { TransitionPanel } from "./transition-panel";
+import useMeasure from "react-use-measure";
 
 interface TabItem {
   name: string | React.ReactNode;
@@ -87,6 +89,7 @@ const Tabs = ({
   const [selectedIndex, setSelectedIndex] = useState(
     currentIndex ?? defaultIndex,
   );
+  const [ref, bounds] = useMeasure();
 
   // Controlled mode: keep selectedIndex in sync with currentIndex
   useEffect(() => {
@@ -168,7 +171,40 @@ const Tabs = ({
             isVertical ? "flex-1 w-full" : "relative w-full overflow-hidden",
           )}
         >
-          <div
+          <TransitionPanel
+            activeIndex={selectedIndex}
+            aria-labelledby={
+              tabs[selectedIndex]?.id
+                ? `tab-${tabs[selectedIndex]?.id}`
+                : `tab-${selectedIndex}`
+            }
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            variants={{
+              enter: {
+                opacity: 0,
+                filter: "blur(4px)",
+                height: bounds.height > 0 ? bounds.height : "auto",
+                position: "initial",
+              },
+              center: {
+                opacity: 1,
+                filter: "blur(0px)",
+                height: bounds.height > 0 ? bounds.height : "auto",
+              },
+              exit: {
+                opacity: 0,
+                filter: "blur(4px)",
+                height: bounds.height > 0 ? bounds.height : "auto",
+              },
+            }}
+          >
+            {tabs.map((tab, index) => (
+              <div key={index} className={cn("w-full")} ref={ref}>
+                {tab.content}
+              </div>
+            ))}
+          </TransitionPanel>
+          {/* <div
             className="w-full"
             id={
               tabs[selectedIndex]?.id
@@ -183,7 +219,7 @@ const Tabs = ({
             }
           >
             {tabs[selectedIndex]?.content}
-          </div>
+          </div> */}
         </div>
       )}
 
@@ -193,4 +229,3 @@ const Tabs = ({
 };
 
 export { Tabs };
-
