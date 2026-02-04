@@ -24,6 +24,7 @@ import CarouselCard from "./carousal-card";
 import EventCard from "./event-card";
 import { default as GameCard, default as GameCardThemeC } from "./gamecard";
 import { CreatorLeaderboard } from "./landing-leaderboard";
+import ProfileCard from "./profile-card";
 import WinsFeed from "./wins-feed";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
@@ -124,14 +125,20 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       )}
 
       <WinsFeed />
-      <div className="pt-4">
+      <div>
         <div className="flex h-[183px] w-full items-center gap-2.5">
-          <CarouselCard variant="welcome" className="max-md:hidden" />
+          {me ? (
+            <ProfileCard user={me} />
+          ) : (
+            <CarouselCard variant="welcome" className="max-md:hidden" />
+          )}
           <CarouselCard variant="sportsBetting" className="max-md:hidden" />
           <div className="md:hidden">
             <CarouselCard
               mode="carousel"
-              carouselContent={["welcome", "sportsBetting"]}
+              carouselContent={
+                me ? ["sportsBetting"] : ["welcome", "sportsBetting"]
+              }
             />
           </div>
         </div>

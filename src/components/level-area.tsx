@@ -39,6 +39,7 @@ interface LevelAreaProps
     React.ButtonHTMLAttributes<HTMLDivElement>,
     VariantProps<typeof levelAreaVariants> {
   level: number;
+  size?: "sm" | "md" | "default";
   rank?: LevelTier;
   showLevel?: boolean;
   role?: string;
@@ -100,7 +101,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
                 </p>
               )) || (
                 <p className={cn("text-sm", size === "sm" && "text-xs")}>
-                  {rank} {level}
+                  {level}
                 </p>
               )}
             </>
@@ -123,3 +124,4 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
 LevelArea.displayName = "LevelArea";
 
 export { LevelArea };
+
