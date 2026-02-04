@@ -53,7 +53,7 @@ const Drops: React.FC<DropsProps> = ({
       )}
     >
       {computedDrops.reverse().map((item, index) => (
-        <ItemCard key={index} item={item} />
+        <ItemCard key={index} item={item} index={index} />
       ))}
     </div>
   );

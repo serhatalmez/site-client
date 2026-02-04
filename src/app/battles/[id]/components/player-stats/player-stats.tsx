@@ -47,27 +47,25 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   return (
     <div
       className={cn(
-        cn(
-          "sticky z-50 top-0 flex flex-col items-center gap-2 rounded-t-lg bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:justify-start md:px-4 py-3",
-          isUserEmpty && "max-md:justify-start",
-          playerMode === BattlePlayerMode.THREE_V_THREE &&
-            seat >= 3 &&
-            "max-md:mt-12",
-          playerMode === BattlePlayerMode.THREE_V_THREE &&
-            "md:flex-col !py-0 !pb-2",
-          playerModeToColor,
-          playerMode === BattlePlayerMode.TWO_V_TWO &&
-            (seat === 0 || seat === 2 ? "rounded-r-none" : "rounded-l-none"),
-          playerMode === BattlePlayerMode.THREE_V_THREE &&
-            seat % 3 === 0 &&
-            "!rounded-r-none",
-          playerMode === BattlePlayerMode.THREE_V_THREE &&
-            seat % 3 === 1 &&
-            "!rounded-l-none !rounded-r-none",
-          playerMode === BattlePlayerMode.THREE_V_THREE &&
-            seat % 3 === 2 &&
-            "!rounded-l-none",
-        ),
+        "sticky z-50 md:justify-center top-0 flex flex-col h-full items-center rounded-t-lg bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:px-4 py-3",
+        isUserEmpty && "max-md:justify-start",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat >= 3 &&
+          "max-md:mt-12",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          "md:flex-col !py-0.5 !pb-2",
+        playerModeToColor,
+        playerMode === BattlePlayerMode.TWO_V_TWO &&
+          (seat === 0 || seat === 2 ? "rounded-r-none" : "rounded-l-none"),
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat % 3 === 0 &&
+          "!rounded-r-none",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat % 3 === 1 &&
+          "!rounded-l-none !rounded-r-none",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat % 3 === 2 &&
+          "!rounded-l-none",
         className,
       )}
     >
@@ -91,7 +89,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
               height={24}
             />
           ) : (
-            <div className="flex size-6 shrink-0 aspect-square items-center ring-2 ring-dark-1 justify-center rounded-full bg-dark-4 select-none">
+            <div className="flex size-6 shrink-0 aspect-square items-center ring-2 mr-1 ring-dark-1 justify-center rounded-full bg-dark-4 select-none">
               <span className="text-base font-semibold text-light-4">?</span>
             </div>
           )}
@@ -118,7 +116,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
               )}
             >
               {isUserEmpty ? (
-                <Trans id="battle.waiting_for_player">Waiting for player</Trans>
+                <Trans id="battle.waiting">Waiting</Trans>
               ) : isBot ? (
                 botToName(seat)
               ) : (

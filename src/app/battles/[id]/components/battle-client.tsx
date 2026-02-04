@@ -758,7 +758,7 @@ export default function BattleClient() {
         {usersWithSlots.map((user, index) => (
           <div
             className={cn(
-              "flex flex-col w-full relative",
+              "flex flex-col w-full gap-0.5 relative",
               battle.userMode === BattlePlayerMode.TWO_V_TWO && "flex-1",
               battle.userMode === BattlePlayerMode.THREE_V_THREE && "flex-1",
               battle.userMode === BattlePlayerMode.THREE_V_THREE &&

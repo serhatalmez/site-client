@@ -18,10 +18,11 @@ interface ItemCardProps {
   onClick?: () => void;
   className?: string;
   showTickets?: boolean;
+  index?: number;
 }
 
 const ItemCard = React.memo<ItemCardProps>(
-  ({ item, upgrader, onClick, className, showTickets = true }) => {
+  ({ item, upgrader, onClick, className, showTickets = true, index }) => {
     // Memoize computed values to prevent recalculation on every render
     const { colorSet, formattedOdds, formattedPrice } = useMemo(() => {
       if (!item) {
@@ -101,6 +102,7 @@ const ItemCard = React.memo<ItemCardProps>(
           className={cn(
             "group relative z-10 bg-dark-2 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
             className,
+            index === 0 && "!rounded-t-none",
           )}
         >
           <Logo className="size-11 text-dark-1 md:size-20" />
@@ -113,6 +115,7 @@ const ItemCard = React.memo<ItemCardProps>(
         className={cn(
           "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-3 py-3 transition-all hover:brightness-110 border-[var(--main-color)]",
           className,
+          index === 0 && "rounded-t-none",
         )}
         style={customStyles}
         onClick={onClick}
