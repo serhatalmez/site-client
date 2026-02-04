@@ -8,10 +8,13 @@ import { useModal } from "@/hooks/useModal";
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
+import DiceIcon from "@/icons/dice.svg";
+import MinesIcon from "@/icons/mines.svg";
 import PlinkoIcon from "@/icons/plinko.svg";
 import RouletteIcon from "@/icons/spin.svg";
 import { commafy } from "@/utils/commafy";
 
+import { CoinDisplayer } from "../coin-displayer";
 import { LevelArea } from "../level-area";
 const chatGameMessages = {
   ROULETTE: {
@@ -33,6 +36,16 @@ const chatGameMessages = {
     displayName: <Trans id="chat.game.cases">Cases</Trans>,
     icon: CasesIcon,
     routes: ["/cases"],
+  },
+  MINES: {
+    displayName: <Trans id="chat.game.mines">Mines</Trans>,
+    icon: MinesIcon,
+    routes: ["/mines"],
+  },
+  DICE: {
+    displayName: <Trans id="chat.game.dice">Dice</Trans>,
+    icon: DiceIcon,
+    routes: ["/dice"],
   },
   UPGRADER: {
     displayName: <Trans id="chat.game.upgrader">Upgrader</Trans>,
@@ -89,15 +102,12 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
           ))}
         </div>
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-1 text-sm text-white">
-            <Coin className="size-[14px]" />
-            <span>{commafy(prize)}</span>
-          </div>
+          <CoinDisplayer amount={prize} animate />
           <div className="z-10 flex items-center gap-1.5 text-light-3">
             {gameMode && (
               <>
                 <gameMode.icon className="size-3" />
-                <span className="text-sm font-semibold">
+                <span className="text-xs font-medium">
                   {gameMode.displayName}
                 </span>
               </>

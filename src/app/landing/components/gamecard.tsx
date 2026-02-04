@@ -5,6 +5,7 @@ import { Imgproxy } from "@/components/imgproxy";
 import { ConfigurableSnow } from "@/components/snow-assets";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
+import Image from "next/image";
 
 interface GameCardProps {
   path: string;
@@ -42,7 +43,7 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
       <div className="absolute bottom-4 left-0 w-full text-center z-50 uppercase text-2xl font-bold text-light-1">
         {title}
       </div>
-      <Imgproxy
+      <Image
         src={imagePath}
         alt="Game mode"
         fill

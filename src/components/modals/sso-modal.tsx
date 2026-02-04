@@ -107,17 +107,19 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
             </Button>
           </div>
 
-          <div className="flex flex-col gap-6 p-6">
+          <div className="flex flex-col gap-4 p-4">
             <Tabs
               tabs={[
                 {
                   name: "Login",
+                  content: <Login inputs={inputs} setInputs={setInputs} />,
                   onClick: () => {
                     if (!isLogin) toggleMode();
                   },
                 },
                 {
                   name: "Register",
+                  content: <Register inputs={inputs} setInputs={setInputs} />,
                   onClick: () => {
                     if (isLogin) toggleMode();
                   },
@@ -126,13 +128,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
               variant="gray"
               currentIndex={isLogin ? 0 : 1}
               buttonClassName="h-8"
-              showContent={false}
             />
-            {isLogin ? (
-              <Login inputs={inputs} setInputs={setInputs} />
-            ) : (
-              <Register inputs={inputs} setInputs={setInputs} />
-            )}
             <p className="text-xs font-medium text-light-4">
               By accessing the site you confirm that you are at least 18 years
               old and accept the
@@ -143,6 +139,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
               .
             </p>
             <Button
+              variant={"green"}
               className="w-full"
               disabled={isSubmitDisabled}
               onClick={async () => {

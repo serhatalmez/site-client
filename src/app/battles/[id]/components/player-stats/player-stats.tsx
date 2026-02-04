@@ -6,7 +6,7 @@ import React, { useMemo } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
-import { BattlePlayerMode } from "@/features/battles/constants";
+import { BattlePlayerMode, BattleStates } from "@/features/battles/constants";
 import type { DetailedBattleUserInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
@@ -23,6 +23,7 @@ interface PlayerStatsProps {
     amount: number;
     type: "coins" | "percentage";
   };
+  state: string;
 }
 
 const PlayerStats: React.FC<PlayerStatsProps> = ({
@@ -31,11 +32,12 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   amount,
   playerMode,
   className,
+  state,
 }) => {
-  const [playerModeToColor, priceColor] = useMemo(() => {
+  const [playerModeToColor] = useMemo(() => {
     return [
       getPlayerModeColor(playerMode, seat),
-      getPriceColor(playerMode, seat),
+      // getPriceColor(playerMode, seat),
     ];
   }, [playerMode, seat]);
 
@@ -46,8 +48,11 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
     <div
       className={cn(
         cn(
-          "relative flex size-full flex-col items-center gap-2 rounded-t-lg bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:justify-start md:px-4 py-3",
+          "sticky z-50 top-0 flex flex-col items-center gap-2 rounded-t-lg bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:justify-start md:px-4 py-3",
           isUserEmpty && "max-md:justify-start",
+          playerMode === BattlePlayerMode.THREE_V_THREE &&
+            seat >= 3 &&
+            "max-md:mt-12",
           playerMode === BattlePlayerMode.THREE_V_THREE &&
             "md:flex-col !py-0 !pb-2",
           playerModeToColor,
@@ -69,12 +74,12 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
       <>
         <div
           className={cn(
-            "flex w-full flex-col items-center md:flex-row",
-            playerMode === "THREE_V_THREE" &&
+            "flex w-full flex-col items-center md:flex-row gap-1",
+            playerMode === BattlePlayerMode.THREE_V_THREE &&
               "justify-center items-center px-3 py-2",
           )}
         >
-          {!isUserEmpty && (
+          {!isUserEmpty ? (
             <Image
               src={
                 user.avatar ||
@@ -82,21 +87,26 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
               }
               alt="Avatar"
               className={"size-full h-6 w-6 rounded-full"}
-              width={32}
-              height={32}
+              width={24}
+              height={24}
             />
+          ) : (
+            <div className="flex size-6 shrink-0 aspect-square items-center ring-2 ring-dark-1 justify-center rounded-full bg-dark-4 select-none">
+              <span className="text-base font-semibold text-light-4">?</span>
+            </div>
           )}
 
           <div
             className={cn(
-              "flex flex-col items-center truncate max-md:w-full md:flex-row",
-              playerMode === "THREE_V_THREE" && "justify-between",
+              "flex flex-col items-center truncate max-md:w-full md:flex-row gap-1",
+              playerMode === BattlePlayerMode.THREE_V_THREE &&
+                "justify-between",
             )}
           >
             {!isUserEmpty && (
               <LevelArea
                 level={XpToLevel(user.xp || 0)}
-                rank={isBot ? "Gladiator" : user.currentLevel.Tier}
+                rank={isBot ? "Iron" : user.currentLevel.Tier}
                 role={isBot ? "BOT" : user.role}
               />
             )}
@@ -122,8 +132,8 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
         {!isUserEmpty && (
           <span
             className={cn(
-              "inline-flex items-center text-medium gap-1 text-white",
-              priceColor,
+              "inline-flex items-center font-bold gap-1 text-white",
+              state === BattleStates.FINISHED && "text-green-5",
             )}
           >
             <AnimatedNumber
