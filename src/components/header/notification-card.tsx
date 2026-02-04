@@ -27,25 +27,21 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
   return (
     <div
       className={twMerge(
-        "relative flex h-full rounded-lg text-light-3 text-xs font-medium bg-[#161B20]",
+        "relative flex rounded-lg items-center gap-3 px-3 text-light-3 text-xs font-medium bg-[#161B20]",
       )}
       style={{ direction: "ltr" }}
     >
-      <div className="relative flex w-[64px] grow aspect-square items-center justify-center overflow-hidden rounded-l-lg p-3">
-        {IconComponent && (
-          <IconComponent
-            className={cn(
-              "size-6",
-              getTextColorByCode(notification.code, notification.type),
-            )}
-          />
-        )}
-      </div>
-      <div
-        className={cn(
-          "z-10 flex w-full flex-col gap-1.5 rounded-r bg-[#161B20] p-3 pl-0")}
-      >
-        <div className="text-sm font-bold capitalize text-light-1">
+      {IconComponent && (
+        <IconComponent
+          className={cn(
+            "size-6 mx-3",
+            getTextColorByCode(notification.code, notification.type),
+          )}
+        />
+      )}
+
+      <span className={cn("z-10 inline-flex w-full flex-col gap-0.5 p-3 pl-0")}>
+        <span className="text-sm font-bold capitalize text-light-1">
           {notification.additionalData && "way" in notification.additionalData
             ? notification.additionalData.way === "INCOMING"
               ? "Deposit"
@@ -53,12 +49,11 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
             : NotificationCodeToTitle[notification.code]
               ? NotificationCodeToTitle[notification.code]
               : notification.type.toLowerCase()}
-        </div>
-        {parseNotification(notification)}
-      </div>
+        </span>
+        <span>{parseNotification(notification)}</span>
+      </span>
     </div>
   );
 };
 
 export { NotificationCard };
-

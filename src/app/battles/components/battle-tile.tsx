@@ -163,7 +163,7 @@ const BattleTile = ({
         <div className="relative h-full flex w-full z-20 items-start max-md:items-center justify-start overflow-hidden rounded-xl bg-dark-4 min-w-0">
           <Cases
             flatCases={flatCases}
-            currentRound={currentRound - 1}
+            currentRound={currentRound}
             battle={battle}
             isHistory={isHistory}
             isTile

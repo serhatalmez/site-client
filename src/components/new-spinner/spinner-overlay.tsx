@@ -87,7 +87,10 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
               result.push(
                 <div
                   key={`divider-${index}`}
-                  className="absolute w-px h-full bg-gradient-to-t from-transparent via-dark-1 to-transparent z-50"
+                  className={cn(
+                    "absolute w-px h-full bg-gradient-to-t from-transparent via-dark-1 to-transparent z-50",
+                    hideSeparators && "hidden",
+                  )}
                   style={{
                     left: `${((index + 1) % 3) * (100 / 3)}%`,
                     top: index < 3 ? "0" : "50%",
@@ -98,12 +101,15 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
             }
           } else {
             // For flex layout, add vertical dividers between items
-            result.push(
-              <div
-                key={`divider-${index}`}
-                className="w-px h-full bg-gradient-to-t from-transparent via-dark-1 to-transparent flex-shrink-0"
-              />,
-            );
+            // result.push(
+            //   <div
+            //     key={`divider-${index}`}
+            //     className={cn(
+            //       "w-px h-full bg-gradient-to-t from-transparent via-dark-1 to-transparent flex-shrink-0",
+            //       hideSeparators && "hidden",
+            //     )}
+            //   />,
+            // );
           }
         }
       });

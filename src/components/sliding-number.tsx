@@ -11,9 +11,9 @@ import useMeasure from "react-use-measure";
 
 const TRANSITION = {
   type: "spring" as const,
-  stiffness: 180,
-  damping: 40,
-  mass: 0.3,
+  stiffness: 32,
+  damping: 6,
+  mass: 0.2,
 };
 
 function Digit({ value, place }: { value: number; place: number }) {

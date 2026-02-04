@@ -34,6 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { CoinDisplayer } from "../coin-displayer";
 
 const Vault = () => {
   const { isOpen, closeModal } = useModal(EModalType.VAULT);
@@ -183,23 +184,21 @@ const Vault = () => {
                       <Label className="text-light-3 text-xs font-semibold">
                         <Trans id="vault.accountBalance">Account Balance</Trans>
                       </Label>
-                      <div className="flex items-center gap-1">
-                        <Coin className="size-4" />
-                        <span className="font-bold text-white">
-                          {commafy(balance ?? 0)}
-                        </span>
-                      </div>
+                      <CoinDisplayer
+                        amount={Number(balance)}
+                        size={"lg"}
+                        animate
+                      />
                     </div>
                     <div className="flex w-full flex-col gap-3 items-end">
                       <Label className="text-light-3 text-xs font-semibold">
                         <Trans id="vault.vaultBalance">Vault Balance</Trans>
                       </Label>
-                      <div className="flex items-center gap-1">
-                        <Coin className="size-4" />
-                        <span className="font-bold text-white">
-                          {commafy(Number(vaultBalance) ?? 0)}
-                        </span>
-                      </div>
+                      <CoinDisplayer
+                        amount={Number(vaultBalance)}
+                        size={"lg"}
+                        animate
+                      />
                     </div>
                   </div>
 
@@ -323,17 +322,16 @@ const Vault = () => {
               name: <Trans id="vault.withdraw">Withdraw</Trans>,
               icon: Withdraw,
               content: (
-                <div className="flex w-full flex-col gap-6 pb-1">
+                <div className="flex w-full flex-col gap-4">
                   <div className="flex w-full flex-col gap-3">
                     <Label className="text-light-3 text-xs font-semibold">
                       <Trans id="vault.vaultBalance">Vault Balance</Trans>
                     </Label>
-                    <div className="flex items-center gap-1">
-                      <Coin className="size-4" />
-                      <span className="font-bold text-white">
-                        {commafy(Number(vaultBalance) ?? 0)}
-                      </span>
-                    </div>
+                    <CoinDisplayer
+                      amount={Number(vaultBalance)}
+                      size={"lg"}
+                      animate
+                    />
                   </div>
                   <div className="flex flex-col gap-3">
                     <Label className="text-light-3 text-xs font-semibold">

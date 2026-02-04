@@ -9,7 +9,7 @@ import { EModalType } from "@/features/modal/types";
 import { GameType } from "@/features/site/types";
 import { useModal } from "@/hooks/useModal";
 import Link from "@/icons/link.svg";
-import Safety from "@/icons/safety.svg";
+import SafeIcon from "@/icons/safe.svg";
 import { Trans } from "@lingui/react/macro";
 
 export default function GameHeader({
@@ -63,13 +63,19 @@ export default function GameHeader({
       )}
       {children}
       {!hideRight && (
-        <div className="flex items-center gap-2 ml-auto">
-          <Button variant="ghost" size="sm-icon" onClick={handleOpenModal}>
+        <div className="flex items-center gap-4 ml-auto">
+          {/* <Button variant="link" onClick={handleOpenModal}>
             <Link className="size-3.5" />
-          </Button>
+          </Button> */}
           <VolumeSlider side="bottom" align="end" />
-          <Button variant="secondary" size="xs" onClick={handleOpenModal}>
-            <span>Verify Odds</span>
+          <Button
+            variant="secondary"
+            size="xs"
+            className="text-green-1"
+            onClick={handleOpenModal}
+          >
+            <SafeIcon className="size-3.5" />
+            <span>Fairness</span>
           </Button>
         </div>
       )}

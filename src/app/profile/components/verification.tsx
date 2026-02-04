@@ -15,7 +15,7 @@ import { getKYCStatus, getSumsubToken } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
 import Rewards from "@/icons/rewards.svg";
 import Rules from "@/icons/rules.svg";
-import Safety from "@/icons/safety.svg";
+import Safety from "@/icons/safe.svg";
 import TicketYellow from "@/icons/ticketYellow.svg";
 import TipRain from "@/icons/tip-rain.svg";
 import Warning from "@/icons/warning.svg";

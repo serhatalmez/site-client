@@ -28,14 +28,14 @@ export default function Cases({
     <div
       className={"relative flex h-full overflow-hidden truncate justify-start"}
     >
-      {(battle && battle.state === BattleStates.FINISHED) ||
-        (currentRound + 1 > 0 && (
-          <div className="bg-light-5 absolute right-1.5 top-1 p-1 px-2 rounded-lg text-xs font-semibold text-light-3 z-50">
-            <p>
-              {currentRound + 1}/{flatCases.length}
-            </p>
-          </div>
-        ))}
+      {battle?.state === BattleStates.PLAYING && (
+        <div className="bg-dark-1 absolute right-1.5 top-1 p-1 px-2 rounded-lg text-xs font-semibold text-light-4 z-50">
+          <p>
+            {currentRound + 1}/{flatCases.length}
+          </p>
+        </div>
+      )}
+
       <div
         className={cn(
           "flex left-0 flex-row items-center justify-start transition-all duration-300 ease-in-out truncate relative shrink-0 p-1",

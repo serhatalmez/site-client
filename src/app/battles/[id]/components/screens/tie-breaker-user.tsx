@@ -39,19 +39,20 @@ const TieBreakerUser = ({
             ? `${TILE_WIDTH * user.repeatCount}px`
             : `${TILE_WIDTH}px`,
       }}
-      initial={{ 
-        scale: 1, 
-        filter: "blur(0px) brightness(1)"
+      initial={{
+        scale: 1,
+        filter: "blur(0px) brightness(1)",
       }}
       animate={{
         scale: user.isWinner && displayWinner ? 1.05 : 1,
-        filter: user.isWinner && displayWinner 
-          ? "blur(0px) brightness(1.2)" 
-          : "blur(0px) brightness(1)"
+        filter:
+          user.isWinner && displayWinner
+            ? "blur(0px) brightness(1.2)"
+            : "blur(0px) brightness(1)",
       }}
-      transition={{ 
-        duration: 0.4, 
-        ease: [0.08, 0.82, 0.17, 1]
+      transition={{
+        duration: 0.4,
+        ease: [0.08, 0.82, 0.17, 1],
       }}
     >
       <motion.div
@@ -62,12 +63,14 @@ const TieBreakerUser = ({
         initial={{ width: 0, filter: "blur(0px)" }}
         animate={{
           width: user.isWinner && displayWinner ? "2000px" : "0px",
-          boxShadow: user.isWinner && displayWinner 
-            ? `0px 0px 32px 10px ${getPlayerModeTileColor(mode, user.seat)}80`
-            : "none",
-          filter: user.isWinner && displayWinner
-            ? "blur(0px) brightness(1.4)"
-            : "blur(0px) brightness(1)"
+          boxShadow:
+            user.isWinner && displayWinner
+              ? `0px 0px 32px 10px ${getPlayerModeTileColor(mode, user.seat)}80`
+              : "none",
+          filter:
+            user.isWinner && displayWinner
+              ? "blur(0px) brightness(1.4)"
+              : "blur(0px) brightness(1)",
         }}
         transition={{
           duration: 0.7,
@@ -80,14 +83,15 @@ const TieBreakerUser = ({
           initial={{ scale: 1, filter: "blur(0px)" }}
           animate={{
             scale: user.isWinner && displayWinner ? 1.15 : 1,
-            filter: user.isWinner && displayWinner
-              ? "blur(0px) brightness(1.3)"
-              : "blur(0px) brightness(1)"
+            filter:
+              user.isWinner && displayWinner
+                ? "blur(0px) brightness(1.3)"
+                : "blur(0px) brightness(1)",
           }}
-          transition={{ 
-            duration: 0.4, 
+          transition={{
+            duration: 0.4,
             ease: [0.08, 0.82, 0.17, 1],
-            delay: user.isWinner && displayWinner ? 0.1 : 0
+            delay: user.isWinner && displayWinner ? 0.1 : 0,
           }}
         >
           <Image
@@ -106,22 +110,22 @@ const TieBreakerUser = ({
         </motion.div>
         {displayWinner && user.isWinner && (
           <motion.div
-            initial={{ 
-              opacity: 0, 
-              x: -10, 
+            initial={{
+              opacity: 0,
+              x: -10,
               scale: 0.8,
-              filter: "blur(2px)"
+              filter: "blur(2px)",
             }}
-            animate={{ 
-              opacity: 1, 
-              x: 0, 
+            animate={{
+              opacity: 1,
+              x: 0,
               scale: 1,
-              filter: "blur(0px)"
+              filter: "blur(0px)",
             }}
-            transition={{ 
-              duration: 0.6, 
+            transition={{
+              duration: 0.6,
               ease: [0.08, 0.82, 0.17, 1],
-              delay: 0.2
+              delay: 0.2,
             }}
             className={cn(
               "z-10 flex items-center gap-2 text-sm font-semibold text-light-1",
@@ -134,7 +138,7 @@ const TieBreakerUser = ({
               transition={{
                 duration: 0.4,
                 ease: [0.08, 0.82, 0.17, 1],
-                delay: 0.3
+                delay: 0.3,
               }}
             >
               {user && formatName(user.seat, user.id, user.username)}
@@ -145,12 +149,14 @@ const TieBreakerUser = ({
               transition={{
                 duration: 0.4,
                 ease: [0.08, 0.82, 0.17, 1],
-                delay: 0.4
+                delay: 0.4,
               }}
             >
               <LevelArea
                 level={user.currentLevel.Level || 0}
-                rank={user.role === "BOT" ? "Gladiator" : user.currentLevel.Tier}
+                rank={
+                  user.role === "BOT" ? "Gladiator" : user.currentLevel.Tier
+                }
                 role={user.role === "BOT" ? "BOT" : user.role}
                 size={"sm"}
               />

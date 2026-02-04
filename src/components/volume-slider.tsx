@@ -46,13 +46,7 @@ const VolumeSlider = ({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant={"link"}>
-          {volume === 0 ? (
-            <Mute className="!size-4" />
-          ) : (
-            <Volume className="!size-4" />
-          )}
-        </Button>
+        <Button variant={"link"}>{volume === 0 ? <Mute /> : <Volume />}</Button>
       </PopoverTrigger>
       <PopoverContent
         side={side}

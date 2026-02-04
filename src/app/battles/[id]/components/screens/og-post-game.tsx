@@ -321,8 +321,8 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
           ease: [0.08, 0.82, 0.17, 1],
         }}
       >
-        <Arrow className="size-6 rotate-90" />
-        <Arrow className="size-6 -rotate-90" />
+        <Arrow className="size-6 -rotate-180" />
+        <Arrow className="size-6" />
       </motion.div>
       {displayWinner && (
         <motion.div
@@ -342,7 +342,8 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         animate={tieControls}
         initial={{ filter: "blur(0px) brightness(1)" }}
         className={cn(
-          "absolute flex translate-x-[-616px] items-center justify-center left-1/2",
+          "absolute flex items-center justify-center left-1/2",
+          displayWinner ? "translate-x-[-50%]" : "translate-x-[-616px]"
         )}
       >
         {tieBreakerUsers.map((user, index) => (

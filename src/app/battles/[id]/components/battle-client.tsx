@@ -455,6 +455,7 @@ export default function BattleClient() {
         () => {
           setBattle((prev) => {
             if (!prev) return prev;
+
             if ((prev.activeRound || 0) >= (totalRounds || 0)) {
               if (replayIsTie) {
                 setIsTie(true);
@@ -469,12 +470,12 @@ export default function BattleClient() {
                     }));
                   },
                   (serverInfo?.caseTimings?.POST_GAME_SPIN || 5000) +
-                    (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
+                    // (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
+                    10000,
                 );
               } else {
                 return battleBeforeReplay;
               }
-              return prev;
             }
 
             return {
