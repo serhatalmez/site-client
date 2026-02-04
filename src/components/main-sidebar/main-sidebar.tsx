@@ -1,14 +1,5 @@
 "use client";
 
-import { defineMessage, t } from "@lingui/core/macro";
-import { Trans as TransMacro } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
-import { Key } from "lucide-react";
-import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useMemo, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
-
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
 import {
   getGames,
@@ -29,6 +20,7 @@ import {
 import { useModal } from "@/hooks/useModal";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 import GiftIcon from "@/icons/gift_filled.svg";
+import LogoDice from "@/icons/logo_dice.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import Spin from "@/icons/spin.svg";
 import Sports from "@/icons/sports.svg";
@@ -37,6 +29,14 @@ import {
   transformDepositCaseForModal,
   transformRakeCaseForModal,
 } from "@/utils/rewards-data-transform";
+import { defineMessage, t } from "@lingui/core/macro";
+import { Trans as TransMacro } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
+import { Key } from "lucide-react";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+import React, { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { settings } from "@/utils/settings";
 import { Loader } from "../loader";
@@ -126,8 +126,8 @@ export function AppSidebar() {
       >
         <div
           className={cn(
-            "flex h-[80px] flex-row items-center justify-between gap-3 mb-1 px-4 border-b border-dark-1 group-data-[collapsible=icon]:mb-3 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
-            "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0",
+            "flex h-[80px] flex-row items-center justify-between gap-3 mb-1 px-4 border-b border-dark-1 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
+            "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:border-none",
           )}
         >
           <div className="flex h-[80px] items-center justify-center group-data-[collapsible=icon]:order-1">
@@ -135,45 +135,48 @@ export function AppSidebar() {
               <SidebarIcon className="!size-4 text-light-3" />
             </Button>
           </div>
-          <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] bg-dark-1 p-0.5 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
+          <div className="flex w-full flex-nowrap gap-1.5 overflow-hidden rounded-[10px] bg-dark-1 p-0.5 group-data-[collapsible=icon]:mt-4 group-data-[collapsible=icon]:order-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch">
             <Button
               variant={
                 !pathname?.startsWith("/match-betting") ? "white" : "ghost"
               }
               onClick={() => router.push("/")}
-              className="h-10 w-full gap-1.5 rounded-lg font-semibold group-data-[collapsible=icon]:w-full text-xs group-data-[collapsible=icon]:px-3"
+              className="h-10 w-full gap-1.5 rounded-lg font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:h-9 text-xs group-data-[collapsible=icon]:px-3"
               size="xs"
             >
               <span className="group-data-[collapsible=icon]:hidden">
                 <TransMacro id="sidebar.header.casino">Casino</TransMacro>
               </span>
+              <LogoDice className="!size-4 hidden group-data-[collapsible=icon]:inline-block" />
             </Button>
             <Button
               variant={
                 pathname?.startsWith("/match-betting") ? "white" : "ghost"
               }
               onClick={() => router.push("/match-betting")}
-              className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:px-3 text-light-3"
+              className="h-10 w-full gap-1.5 rounded-lg text-xs font-semibold group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:h-9 group-data-[collapsible=icon]:px-3"
               size="xs"
               // disabled
             >
               <span className="group-data-[collapsible=icon]:hidden">
                 <TransMacro id="sidebar.header.sports">Sports</TransMacro>
               </span>
+              <Sports className="!size-4 hidden group-data-[collapsible=icon]:inline-block" />
             </Button>
           </div>
         </div>
-        <SidebarContent className="px-4 pt-4 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
+        <SidebarContent className="px-4 pt-4 transition-all duration-200 group-data-[collapsible=icon]:!px-2 group-data-[collapsible=icon]:pt-1">
           <div
             className={cn(
               "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-2 pb-4",
             )}
           >
             <SidebarMenuSection
+              className="group-data-[collapsible=icon]:!py-3"
               title={
                 <div className="left-0 flex w-full items-center justify-start gap-2 overflow-hidden group-data-[collapsible=icon]:gap-0">
-                  <GiftIcon className="!size-3.5 text-green-5" />
-                  <span className="text-green-5 transition-all duration-300 capitalize ease-in-out group-data-[collapsible=icon]:max-w-0">
+                  <GiftIcon className="!size-4 text-green-5 " />
+                  <span className="text-green-5 transition-all duration-300 capitalize ease-in-out group-data-[collapsible=icon]:hidden">
                     <TransMacro id="navbar.rewards">Rewards</TransMacro>
                   </span>
                 </div>
