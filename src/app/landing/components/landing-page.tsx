@@ -126,21 +126,14 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       <WinsFeed />
       <div className="pt-4">
         <div className="flex h-[183px] w-full items-center gap-2.5">
-          <CarouselCard variant="welcome" />
-          <CarouselCard variant="sportsBetting" />
-          {/* <CarouselCard
-            mode="carousel"
-            carouselContent={["welcome", "sportsBetting"]}
-          /> */}
-        </div>
-
-        <div className="mt-4 flex h-2 w-full justify-center gap-2 md:hidden">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <button
-              key={index}
-              className={cn("h-2 w-2 rounded-full bg-gray-500 opacity-50")}
+          <CarouselCard variant="welcome" className="max-md:hidden" />
+          <CarouselCard variant="sportsBetting" className="max-md:hidden" />
+          <div className="md:hidden">
+            <CarouselCard
+              mode="carousel"
+              carouselContent={["welcome", "sportsBetting"]}
             />
-          ))}
+          </div>
         </div>
       </div>
 
@@ -155,22 +148,26 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
               containScroll: "trimSnaps",
               skipSnaps: true,
             }}
+            className="pl-4 overflow-hidden"
           >
-            <CarouselContent>
+            <CarouselContent className="gap-2">
               {(useAlternative ? alternativeGameLinks : gameLinks).map(
                 (game, index) => (
-                  <CarouselItem key={index} className="basis-6/6 sm:basis-1/3">
+                  <CarouselItem
+                    key={index}
+                    // last index will have padding to the right
+                    className={"basis-[30%] shrink-0 p-0"}
+                  >
                     <GameCard
+                      key={index}
+                      title={game.name}
                       path={game.path}
                       imagePath={game.imagePath}
-                      title={game.name}
                     />
                   </CarouselItem>
                 ),
               )}
             </CarouselContent>
-            <CarouselPrevious className="left-0" />
-            <CarouselNext className="right-0" />
           </Carousel>
         ) : (
           <div className="flex flex-col gap-3 rounded md:flex-row">
@@ -199,11 +196,11 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           ))}
         </div>
       </div>
-      <div className="relative flex h-max flex-col gap-6">
+      <div className="relative flex h-max flex-col gap-4">
         <p className="font-semibold text-light-3 text-sm">
           <Trans id="landing.title.2.theme-c">Events</Trans>
         </p>
-        <div className="grid h-[186px] w-full grid-cols-3 items-center gap-2.5">
+        <div className="grid md:h-[186px] w-full grid-cols-1 md:grid-cols-3 items-center gap-2.5">
           <EventCard
             cardVariant="daily"
             leaderboardEndDate={leaderboardEndDate}

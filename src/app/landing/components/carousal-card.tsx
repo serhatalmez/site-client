@@ -80,12 +80,13 @@ const CarouselCard = ({
           <div className="absolute -right-20 top-32 size-[260px] rounded-full bg-[#D9D9D9] blur-3xl"></div>
         )}
         {config.hasBackgroundImage && config.imagePath && (
-          <div className="pointer-events-none absolute right-0 top-0 size-full">
+          <div className="pointer-events-none right-0 absolute md:right-0 top-0 size-full">
             <Image
               src={config.imagePath}
               alt="Sports Betting"
               layout="fill"
               objectFit="cover"
+              className="object-right-top"
             />
           </div>
         )}
@@ -98,7 +99,9 @@ const CarouselCard = ({
           >
             {config.badge.text}
           </div>
-          <div className="text-xl font-bold text-light-1">{config.title}</div>
+          <div className="text-lg md:text-xl font-bold text-light-1">
+            {config.title}
+          </div>
         </div>
         <Button
           variant={config.button.variant}

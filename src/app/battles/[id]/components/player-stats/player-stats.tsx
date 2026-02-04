@@ -47,7 +47,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   return (
     <div
       className={cn(
-        "sticky z-50 md:justify-center top-0 flex flex-col h-full items-center rounded-t-lg bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:px-4 py-3",
+        "sticky z-50 md:justify-center top-0 flex flex-col h-full items-center rounded-t-lg bg-dark-1 max-md:!justify-between md:flex-row md:px-4 py-3",
         isUserEmpty && "max-md:justify-start",
         playerMode === BattlePlayerMode.THREE_V_THREE &&
           seat >= 3 &&
@@ -56,7 +56,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           "md:flex-col !py-0.5 !pb-2",
         playerModeToColor,
         playerMode === BattlePlayerMode.TWO_V_TWO &&
-          (seat === 0 || seat === 2 ? "rounded-r-none" : "rounded-l-none"),
+          (seat === 0 || seat === 2 ? "!rounded-r-none" : "!rounded-l-none"),
         playerMode === BattlePlayerMode.THREE_V_THREE &&
           seat % 3 === 0 &&
           "!rounded-r-none",

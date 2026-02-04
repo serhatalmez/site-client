@@ -23,7 +23,7 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
   return (
     <div
       className={cn(
-        `relative h-[214px] w-full rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
+        `relative h-[141px] md:h-[214px] w-full rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
         settings.eventMode !== "xmas" && "overflow-hidden",
         "cursor-pointer hover:translate-y-[-5px] hover:border-white/10",
       )}
@@ -40,7 +40,7 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
           )}
         </>
       )}
-      <div className="absolute bottom-4 left-0 w-full text-center z-50 uppercase text-2xl font-bold text-light-1">
+      <div className="absolute bottom-2 md:bottom-4 left-0 w-full text-center z-50 uppercase text-lg lg:text-2xl font-bold text-light-1">
         {title}
       </div>
       <Image
