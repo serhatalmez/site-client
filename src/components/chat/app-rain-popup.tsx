@@ -164,7 +164,7 @@ const RainPopup = () => {
         ></div>
       </div>
       <div className="relative flex w-full items-center justify-between">
-        <div className="flex flex-col items-center gap-1">
+        <div className="flex flex-col gap-1">
           <div className="flex items-center gap-1">
             <InfoFilled className="size-[10px] text-light-2 mt-px" />
             <span className="font-semibold text-xs text-light-2">RAIN</span>

@@ -229,7 +229,7 @@ const Register = ({
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-4">
       {(
         [
           {
@@ -282,7 +282,7 @@ const Register = ({
           size={"sm"}
         />
       </div>
-    </>
+    </div>
   );
 };
 
@@ -299,7 +299,7 @@ const Login = ({
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-4">
       {(
         [
           {
@@ -329,7 +329,7 @@ const Login = ({
           />
         </div>
       ))}
-    </>
+    </div>
   );
 };
 
