@@ -50,7 +50,7 @@ const Rakeback: React.FC<RakebackProps> = ({
           <RakebackEmblem className="size-[50px]" />
           <div className="flex flex-col justify-between self-stretch">
             <p className="text-white font-semibold text-lg inline-flex items-center gap-3">
-              <Trans id="rewards.rakeback.vip">Instant Rakeback</Trans>
+              <Trans id="rewards.rakeback.rakeback">Instant Rakeback</Trans>
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipContent side="top" className="max-w-xs">
