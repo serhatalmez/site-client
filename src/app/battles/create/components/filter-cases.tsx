@@ -33,7 +33,10 @@ export default function filterCases(
 
       if (
         riskFilter &&
-        !(crate.volatility >= risk.min && crate.volatility <= risk.max)
+        !(
+          crate.volatility >= risk.additionalData.min &&
+          crate.volatility <= risk.additionalData.max
+        )
       )
         return false;
 

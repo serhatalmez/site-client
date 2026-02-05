@@ -227,7 +227,11 @@ const Rewards = () => {
           </div>
         </div>
 
-        <Rakeback />
+        <Rakeback
+          handleOpenCase={() => {}}
+          userXP={10}
+          handleInspectCase={() => {}}
+        />
 
         <div className={cn("flex w-full flex-col items-center justify-center")}>
           <Loader2

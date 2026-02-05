@@ -199,11 +199,7 @@ const CaseSelector = () => {
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(RISK_OPTIONS).map(([key, risk]) => (
-                      <SelectItem
-                        key={key}
-                        value={key}
-                        className={risk.selectClassName}
-                      >
+                      <SelectItem key={key} value={key}>
                         <div className="flex flex-row items-center gap-2 ">
                           <span className="truncate">{i18n._(risk.label)}</span>
                         </div>

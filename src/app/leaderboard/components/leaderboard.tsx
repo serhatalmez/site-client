@@ -10,6 +10,7 @@ import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 import { settings } from "@/utils/settings";
 import { LBHeaderTimer } from "./lb-header-timer";
 import { TopThree } from "./leaderboard-top-three";
+import { LevelTier } from "@/features/app/constants/level";
 
 const Leaderboard = () => {
   const { data: leaderboardResponse } = useQuery({
@@ -65,7 +66,7 @@ const Leaderboard = () => {
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {
           Level: 0,
-          Tier: "Gladiator",
+          Tier: "Gladiator" as LevelTier,
           XP: 0,
         },
         isAnon: false,

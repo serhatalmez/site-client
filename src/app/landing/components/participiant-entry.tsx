@@ -6,6 +6,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { IParticipant } from "@/features/leaderboard/types";
+
 import Coin from "@/icons/coin.svg";
 
 interface ParticipantEntryProps {
@@ -31,10 +32,7 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
           user={{
             username: item.user.username,
             avatar: item.user.avatar,
-            currentLevel: {
-              Level: 5,
-              Tier: "Gladiator",
-            },
+            currentLevel: item.user.currentLevel,
           }}
           avatarSize={24}
           usernameClassName="!font-semibold text-light-1 text-base w-full !max-w-full"

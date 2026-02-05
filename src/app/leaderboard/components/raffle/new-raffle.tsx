@@ -9,12 +9,15 @@ import { RAFFLE_PRIZE_DISTRIBUTION } from "@/features/leaderboard/constants";
 import { LBHeaderTimer } from "../lb-header-timer";
 import { LeaderboardEntriesTable } from "../leaderboard-entries";
 import PastRaffle from "./past-raffle";
+import { LevelTier } from "@/features/app/constants/level";
 
 export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
   const { leaderboard } = useLeaderboardStore();
 
   const getPrize = (index: number) =>
-    leaderboard && RAFFLE_PRIZE_DISTRIBUTION ? RAFFLE_PRIZE_DISTRIBUTION[index] : 0;
+    leaderboard && RAFFLE_PRIZE_DISTRIBUTION
+      ? RAFFLE_PRIZE_DISTRIBUTION[index]
+      : 0;
 
   let entries = leaderboard?.entries.map((entry, index) => ({
     ...entry,
@@ -38,7 +41,7 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {
           Level: 0,
-          Tier: "Gladiator",
+          Tier: "Gladiator" as LevelTier,
           XP: 0,
         },
         isAnon: false,

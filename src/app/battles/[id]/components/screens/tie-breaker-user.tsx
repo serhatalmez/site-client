@@ -154,9 +154,7 @@ const TieBreakerUser = ({
             >
               <LevelArea
                 level={user.currentLevel.Level || 0}
-                rank={
-                  user.role === "BOT" ? "Gladiator" : user.currentLevel.Tier
-                }
+                rank={user.currentLevel.Tier}
                 role={user.role === "BOT" ? "BOT" : user.role}
                 size={"sm"}
               />

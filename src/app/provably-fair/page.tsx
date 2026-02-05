@@ -22,6 +22,7 @@ import type {
   IBattleResult,
   ProvablyFair,
 } from "./types/provably";
+import { getCaseBySlug } from "@/features/battles/domain";
 
 const ProbablyFair: React.FC = () => {
   const { openModal: openCaseInspectorModal } = useModal(
@@ -38,7 +39,7 @@ const ProbablyFair: React.FC = () => {
   const [columns, setColumns] = React.useState<ColumnDef<ProvablyFair>[]>([]);
 
   const handleClickCase = async (caseOpened: string) => {
-    const caseData = await getCase(caseOpened);
+    const caseData = await getCaseBySlug(caseOpened);
     openCaseInspectorModal({ content: caseData.data });
   };
 
@@ -376,4 +377,3 @@ const ProbablyFair: React.FC = () => {
 
 export default ProbablyFair;
 export type { GameHistory, ProvablyFair };
-
