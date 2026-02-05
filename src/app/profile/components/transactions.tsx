@@ -59,9 +59,9 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     accessorKey: "amount",
     header: t`Amount`,
     cell: ({ row }) => (
-      <p className="font-bold text-light-1">
+      <div className="font-bold text-light-1">
         <TransactionAmount amount={row.getValue("amount")} />
-      </p>
+      </div>
     ),
     enableSorting: true,
   },
