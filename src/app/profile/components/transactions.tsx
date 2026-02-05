@@ -160,14 +160,18 @@ const Transactions = () => {
   const CashierTabs = [
     ...CASHIER_TRANSACTIONS_TABS.map(({ type, icon: Icon, trueType }) => ({
       name: type,
-      icon: Icon,
+      // icon: Icon,
       onClick: () => handleTypeChange(trueType),
     })),
   ];
 
   return (
     <div className="size-full bg-dark-1 p-4 pb-6 rounded-lg">
-      <Tabs variant="gray" buttonClassName="gap-2" tabs={CashierTabs} />
+      <Tabs
+        variant="gray"
+        buttonClassName="gap-2 h-7 w-full !px-6"
+        tabs={CashierTabs}
+      />
       <div className="size-full px-4">
         <DataTable
           data={data?.data?.transactions ?? []}

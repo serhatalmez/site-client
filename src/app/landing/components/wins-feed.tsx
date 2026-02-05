@@ -21,6 +21,7 @@ import WinsFeedItemCard from "./wins-feed-item-card";
 const MAX_ITEMS = 20;
 const MINES_TILE_IMAGE =
   "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp";
+const DICE_TILE_IMAGE = "/assets/icons/landing/dice_tile_card.webp"; // WILL CHANGE LATER
 
 const createFeedItems = (event: WinsEvent): FeedItem[] => {
   const base = {
@@ -122,6 +123,15 @@ const WinsFeed: React.FC = () => {
                 <Image
                   src={MINES_TILE_IMAGE}
                   alt="Mines Tile"
+                  width={32}
+                  className="z-20"
+                  height={32}
+                />
+              )}
+              {it.gameType === "DICE" && (
+                <Image
+                  src={DICE_TILE_IMAGE}
+                  alt="Dice Tile"
                   width={32}
                   className="z-20"
                   height={32}

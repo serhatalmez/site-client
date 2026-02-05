@@ -78,7 +78,7 @@ const Bets: React.FC = () => {
   const columns: ColumnDef<IGameTransaction>[] = [
     {
       cell: ({ row }) => (
-        <span className="flex w-full justify-start text-sm text-light-3">
+        <span className="flex w-full justify-start text-sm text-light-4">
           {row.original.gameId}
         </span>
       ),
@@ -87,10 +87,10 @@ const Bets: React.FC = () => {
     {
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <span className="size-3 text-light-3">
+          <span className="size-3 text-light-4">
             {getGameIcon(row.original.gameType as GameType)}
           </span>
-          <span className="text-sm text-light-3">
+          <span className="text-sm text-light-4">
             {stringCleaner(row.original.gameType)}
           </span>
         </div>
@@ -103,7 +103,7 @@ const Bets: React.FC = () => {
           <span>
             <Coin />
           </span>
-          <span className="text-sm text-light-3">
+          <span className="text-sm text-light-4">
             {commafy(row.original.betAmount)}
           </span>
         </div>
@@ -154,16 +154,6 @@ const Bets: React.FC = () => {
       enableSorting: true,
     },
     {
-      cell: ({ row }) => (
-        <span className="text-sm text-light-3">
-          {formatTransactionTime(row.original.createdAt)}
-        </span>
-      ),
-      header: () => <span className="flex w-full justify-end">{t`TIME`}</span>,
-      accessorKey: "createdAt",
-      enableSorting: true,
-    },
-    {
       id: "case",
       cell: ({ row }) => {
         if (!row.original.caseOpened) return null;
@@ -172,7 +162,7 @@ const Bets: React.FC = () => {
             onClick={() => handleClickCase(row.original.caseOpened!)}
             size={"xs-icon"}
             variant={"ghost"}
-            className="text-sm text-light-3"
+            className="text-sm text-light-4"
           >
             <Cases /> Case
           </Button>
@@ -192,7 +182,7 @@ const Bets: React.FC = () => {
 
         return (
           <div className="w-28">
-            <span className="truncate pr-2 text-sm text-light-3">
+            <span className="truncate pr-2 text-sm text-light-4">
               {row.original.result.name}
             </span>
           </div>
@@ -204,6 +194,16 @@ const Bets: React.FC = () => {
           .rows.some((row) => row.original.result?.name);
         return hasAnyResultData ? t`Result` : null;
       },
+    },
+    {
+      cell: ({ row }) => (
+        <span className="text-sm text-light-4 !text-right w-full">
+          {formatTransactionTime(row.original.createdAt)}
+        </span>
+      ),
+      header: () => <span className="flex w-full justify-end">{t`TIME`}</span>,
+      accessorKey: "createdAt",
+      enableSorting: true,
     },
   ];
 
@@ -222,7 +222,7 @@ const Bets: React.FC = () => {
 
   return (
     <div className="size-full bg-dark-1 p-4 pb-6 rounded-lg">
-      <Tabs variant="dark" buttonClassName="gap-2" tabs={playsTabs} />
+      <Tabs variant="gray" buttonClassName="gap-2 h-7" tabs={playsTabs} />
 
       <div className="size-full px-4">
         <DataTable
