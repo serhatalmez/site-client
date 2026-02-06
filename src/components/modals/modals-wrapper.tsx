@@ -70,6 +70,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.CREATE_AFFILIATE_BRANDING]: dynamic(() =>
       import("./create-affiliate-branding").then((m) => m.default),
     ),
+    [EModalType.BET_RESULT]: dynamic(() =>
+      import("./bet-result").then((m) => m.default),
+    ),
   };
 
 export default function ModalsWrapper() {

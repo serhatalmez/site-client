@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { BetResultModalData } from "@/components/modals/bet-result";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
@@ -31,6 +32,7 @@ enum EModalType {
   "PASSWORD_RESET" = "PASSWORD_RESET",
   "CSGOLD_LINK" = "CSGOLD_LINK",
   "CREATE_AFFILIATE_BRANDING" = "CREATE_AFFILIATE_BRANDING",
+  "BET_RESULT" = "BET_RESULT",
 }
 
 type IModalData = {
@@ -78,6 +80,7 @@ type IModalData = {
   [EModalType.CREATE_AFFILIATE_BRANDING]: {
     code: string | null;
   };
+  [EModalType.BET_RESULT]: BetResultModalData;
 };
 
 interface ProvablyFairData {
@@ -101,3 +104,4 @@ interface ModalStore {
 }
 
 export { EModalType, type IModalData, type ModalStore };
+

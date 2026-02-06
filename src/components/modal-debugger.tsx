@@ -8,6 +8,27 @@ const SAMPLE_MODAL_DATA = {
   [EModalType.CASHIER]: { type: "DEPOSIT" },
   [EModalType.OTHER_PROFILE]: { userId: "sample-user-id" },
   [EModalType.REDEEM_AFFILIATE]: { code: "TESTCODE123" },
+  [EModalType.BET_RESULT]: {
+    title: "Sample Bet Result",
+    data: [
+      {
+        rows: [
+          {
+            title: "Winnings",
+            icon: <></>,
+            value: "200.00",
+            type: "default",
+          },
+          {
+            title: "Bet Amount",
+            icon: <></>,
+            value: "50.00",
+            type: "default",
+          },
+        ],
+      },
+    ],
+  },
   [EModalType.CASE_INSPECTOR]: {
     _case: {
       id: "test-case",
