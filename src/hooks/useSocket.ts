@@ -24,45 +24,41 @@ export const useSocket = <T>({
   dependencies = [],
   enabled = true,
 }: SocketConfig<T>) => {
+  // Keep handler reference stable
   const handlerRef = useRef(handler);
-  const emitDataRef = useRef(emitData);
 
+  // Update handler ref when handler changes
   useEffect(() => {
     handlerRef.current = handler;
-    emitDataRef.current = emitData;
-  }, [handler, emitData]);
+  }, [handler]);
 
+  // Setup socket event listener
   useEffect(() => {
-    if (!enabled || !emit) return;
+    if (!enabled) return;
 
-    const handleEmit = () => {
-      socket.emit(emit, emitDataRef.current || undefined);
-    };
-
-    if (socket.connected) {
-      handleEmit();
-    } else {
-      socket.once("connect", handleEmit);
-      return () => {
-        socket.off("connect", handleEmit);
-      };
+    if (emit) {
+      socket.emit(emit, emitData || undefined);
     }
-  }, [emit, enabled, ...dependencies]);
 
-  useEffect(() => {
-    if (!enabled || !event || !handlerRef.current) return;
+    if (!event) return;
+    if (!handlerRef.current) return;
 
+    // Create stable callback that uses latest handler
     const stableHandler = (data: T) => {
       handlerRef.current?.(data);
     };
 
+    // Add event listener
     socket.on(event, stableHandler);
 
+    // Cleanup function
     return () => {
       socket.off(event, stableHandler);
     };
-  }, [event, enabled]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [event, enabled, socket.connected, ...dependencies]);
 
+  // Return functions to manually emit events and manage connection
   return {
     emit: <E>(emitEvent: string, data: E) => socket.emit(emitEvent, data),
     disconnect: () => socket.disconnect(),
