@@ -9,7 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+// import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
 import {
   getGames,
   getMore,
@@ -65,13 +65,13 @@ export function AppSidebarThemeB() {
   const More = useMemo(() => getMore(), []);
   const sidebarEventsConfig = useMemo(() => getSidebarEvents(), []);
 
-  const { data: rewardsResponse, isLoading } = useQuery({
-    queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
-    queryFn: fetchInfoUser,
-    enabled: !!me,
-    staleTime: 1000 * 60 * 2,
-    refetchOnWindowFocus: true,
-  });
+  // const { data: rewardsResponse, isLoading } = useQuery({
+  //   queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
+  //   queryFn: fetchInfoUser,
+  //   enabled: !!me,
+  //   staleTime: 1000 * 60 * 2,
+  //   refetchOnWindowFocus: true,
+  // });
 
   const { isDesktop } = useDeviceSize();
 
@@ -90,14 +90,14 @@ export function AppSidebarThemeB() {
     toggleSidebar(isDesktop);
   }, [isDesktop]);
 
-  const rakeCases = CASE_TYPES.filter(
-    (type) => rewardsResponse?.data?.rakeCases[type],
-  );
+  // const rakeCases = CASE_TYPES.filter(
+  //   (type) => rewardsResponse?.data?.rakeCases[type],
+  // );
 
-  const depositCasesWithKeys =
-    rewardsResponse?.data?.depositCases?.filter(
-      (depositCase) => (depositCase.keysAmount ?? 0) > 0,
-    ) || [];
+  // const depositCasesWithKeys =
+  //   rewardsResponse?.data?.depositCases?.filter(
+  //     (depositCase) => (depositCase.keysAmount ?? 0) > 0,
+  //   ) || [];
 
   return (
     <div
@@ -124,7 +124,9 @@ export function AppSidebarThemeB() {
             <Button variant="link" size="icon" onClick={() => toggleSidebar()}>
               <SidebarIcon className="!size-5" />
             </Button>
-            <span className="text-sm text-light-2 group-data-[collapsible=icon]:hidden">Menu</span>
+            <span className="text-sm text-light-2 group-data-[collapsible=icon]:hidden">
+              Menu
+            </span>
           </div>
         </div>
         <SidebarContent className="px-6 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
@@ -133,9 +135,7 @@ export function AppSidebarThemeB() {
               "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-4 pb-4",
             )}
           >
-            <SidebarMenuSectionThemeB
-              items={Games}
-            />
+            <SidebarMenuSectionThemeB items={Games} />
 
             {sidebarEventsConfig.raffle && (
               <EventCardNew
