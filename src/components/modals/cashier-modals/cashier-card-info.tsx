@@ -210,11 +210,11 @@ const CashierCardInfo = ({
               type="number"
               className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-4"
               placeholder="0.00"
-              icon={
+              icon={() => (
                 <span className="ml-2 text-sm font-semibold text-yellow-1">
                   $
                 </span>
-              }
+              )}
               data-clarity-mask="true"
             />
           </div>

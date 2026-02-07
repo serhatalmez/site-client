@@ -120,7 +120,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
               readOnly
               className="h-12 w-full font-semibold text-white"
               placeholder="0.00"
-              icon={
+              icon={() => (
                 <Image
                   src={method.metadata.icon}
                   alt={`${method.metadata.name} Icon`}
@@ -128,7 +128,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
                   width={18}
                   height={18}
                 />
-              }
+              )}
             />
           </div>
         </div>
