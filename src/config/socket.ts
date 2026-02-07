@@ -6,19 +6,19 @@ const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL as string, {
   withCredentials: true,
   transports: ["websocket"],
   secure: true,
-  // autoConnect: !!isBrowser(),
+  autoConnect: !!isBrowser(),
 });
 
-socket.on("connect", () => {
-  const transport = socket.io.engine.transport.name;
+// socket.on("connect", () => {
+//   const transport = socket.io.engine.transport.name;
 
-  socket.io.engine.on("upgrade", () => {
-    const upgradedTransport = socket.io.engine.transport.name;
-    console.log(
-      `Socket.io connected using transport: ${upgradedTransport} (upgraded from ${transport})`,
-    );
-  });
-});
+//   socket.io.engine.on("upgrade", () => {
+//     const upgradedTransport = socket.io.engine.transport.name;
+//     console.log(
+//       `Socket.io connected using transport: ${upgradedTransport} (upgraded from ${transport})`,
+//     );
+//   });
+// });
 
 socket.on("connect_error", (err) => {
   console.log("Error connecting to socket.io server");

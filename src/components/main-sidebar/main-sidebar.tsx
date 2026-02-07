@@ -1,6 +1,6 @@
 "use client";
 
-import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+// import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
 import {
   getGames,
   getMore,
@@ -69,13 +69,13 @@ export function AppSidebar() {
   const More = useMemo(() => getMore(), []);
   const sidebarEventsConfig = useMemo(() => getSidebarEvents(), []);
 
-  const { data: rewardsResponse, isLoading } = useQuery({
-    queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
-    queryFn: fetchInfoUser,
-    enabled: !!me,
-    staleTime: 1000 * 60 * 2,
-    refetchOnWindowFocus: true,
-  });
+  // const { data: rewardsResponse, isLoading } = useQuery({
+  //   queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
+  //   queryFn: fetchInfoUser,
+  //   enabled: !!me,
+  //   staleTime: 1000 * 60 * 2,
+  //   refetchOnWindowFocus: true,
+  // });
 
   const [states, setStates] = useState({
     games: true,
@@ -100,14 +100,14 @@ export function AppSidebar() {
     toggleSidebar(isDesktop);
   }, [isDesktop]);
 
-  const rakeCases = CASE_TYPES.filter(
-    (type) => rewardsResponse?.data?.rakeCases[type],
-  );
+  // const rakeCases = CASE_TYPES.filter(
+  //   (type) => rewardsResponse?.data?.rakeCases[type],
+  // );
 
-  const depositCasesWithKeys =
-    rewardsResponse?.data?.depositCases?.filter(
-      (depositCase) => (depositCase.keysAmount ?? 0) > 0,
-    ) || [];
+  // const depositCasesWithKeys =
+  //   rewardsResponse?.data?.depositCases?.filter(
+  //     (depositCase) => (depositCase.keysAmount ?? 0) > 0,
+  //   ) || [];
 
   return (
     <div
@@ -183,12 +183,12 @@ export function AppSidebar() {
               }
               items={
                 <div>
-                  {isLoading && (
+                  {/* {isLoading && (
                     <div className="flex size-full items-center justify-center pb-4 pt-2">
                       <Loader />
                     </div>
-                  )}
-                  <div className="flex size-full flex-col last:mb-2">
+                  )} */}
+                  {/* <div className="flex size-full flex-col last:mb-2">
                     {depositCasesWithKeys?.map((case_, _index) => {
                       return (
                         <div
@@ -254,7 +254,7 @@ export function AppSidebar() {
                         </div>
                       );
                     })}
-                  </div>
+                  </div> */}
                 </div>
               }
               open={states.rewards}
