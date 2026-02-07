@@ -9,6 +9,8 @@ interface ItemNameProps {
   spinItem?: boolean;
   color?: string;
   displayWearContainer?: boolean;
+  itemNameStyles?: string;
+  skinNameStyles?: string;
 }
 
 interface ItemComponents {
@@ -79,6 +81,8 @@ export const ItemName: React.FC<ItemNameProps> = ({
   color,
   spinItem,
   displayWearContainer = true,
+  itemNameStyles = "text-light-3",
+  skinNameStyles,
 }) => {
   breakLine = breakLine || spinItem;
 
@@ -99,9 +103,10 @@ export const ItemName: React.FC<ItemNameProps> = ({
     >
       {displayWearContainer && (
         <div
-          className={
-            "flex w-full flex-row justify-center gap-1 truncate font-medium text-white text-xs"
-          }
+          className={cn(
+            "flex w-full flex-row justify-center gap-1 truncate font-medium text-white text-xs",
+            itemNameStyles,
+          )}
         >
           {components.isStatTrak && (
             <span className="truncate text-[#CF6A32]">ST</span>
@@ -111,16 +116,15 @@ export const ItemName: React.FC<ItemNameProps> = ({
             <span className="truncate text-yellow-3">SV</span>
           )}
 
-          <span className={"truncate text-light-3"}>
-            {components.weaponName}
-          </span>
+          <span className={"truncate"}>{components.weaponName}</span>
         </div>
       )}
 
       <span
-        className={
-          "w-full truncate text-ellipsis px-2 text-center font-semibold text-white text-sm"
-        }
+        className={cn(
+          "w-full truncate text-ellipsis px-2 text-center font-semibold text-white text-sm",
+          skinNameStyles,
+        )}
         style={{ color: colorSet.main }}
       >
         {components.skinName}

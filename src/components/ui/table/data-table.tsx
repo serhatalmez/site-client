@@ -50,6 +50,7 @@ interface DataTableProps<TData, TValue> {
   sortFields?: SortingState;
   headerClassName?: string;
   headClassName?: string;
+  onClick?: (row: TData) => void; // Add onClick prop
 }
 
 export function DataTable<TData, TValue>({
@@ -66,6 +67,7 @@ export function DataTable<TData, TValue>({
   sortFields = [], // Default value for sortFields
   headerClassName,
   headClassName,
+  onClick, // Add onClick to props
 }: DataTableProps<TData, TValue>) {
   const setPageSize = onPageSizeChange;
   const setCurrentPage = onCurrentPageChange;
@@ -118,6 +120,12 @@ export function DataTable<TData, TValue>({
     manualSorting: true, // Enable manual sorting
   });
 
+  const handleClick = (row: TData) => {
+    if (onClick) {
+      onClick(row);
+    }
+  };
+
   return (
     <div className="w-full space-y-4 text-light-3">
       <ScrollArea className="h-auto min-h-64">
@@ -158,6 +166,7 @@ export function DataTable<TData, TValue>({
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
                   className="cursor-pointer"
+                  onClick={() => handleClick(row.original)}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
@@ -170,7 +179,7 @@ export function DataTable<TData, TValue>({
                 </TableRow>
               ))
             ) : (
-              <TableRow>
+              <TableRow onClick={() => handleClick(data[0])}>
                 <TableCell
                   colSpan={columns.length}
                   className="h-24 !text-center text-white"

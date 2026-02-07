@@ -13,6 +13,7 @@ interface IGameTransaction {
   createdAt: number;
   result?: Partial<ISkin>;
   caseOpened?: string;
+  additionalData?: Record<string, any>;
 }
 
 interface IGameTransactionResponse {
@@ -129,5 +130,6 @@ export type {
   ProfileStatsConfigInterface,
   SetSettingsPayloadInterface,
   SetSettingsResponseInterface,
-  TransactionStatus,
+  TransactionStatus
 };
+

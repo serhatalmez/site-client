@@ -6,11 +6,14 @@ import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
+import { BetResultModalData } from "@/components/modals/bet-result";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
 import { Games } from "@/features/app/constants/games";
 import { getCaseBySlug } from "@/features/battles/domain";
+import { BET_RESULT_MOCK_DATA } from "@/features/modal/bet-result";
 import { EModalType } from "@/features/modal/types";
 import {
   PROFILE_QUERY_KEYS,
@@ -220,6 +223,63 @@ const Bets: React.FC = () => {
     })),
   ];
 
+  const { openModal } = useModal(EModalType.BET_RESULT);
+
+  const handleRowClick = (row: IGameTransaction) => {
+    console.log("triggered row click with data:", row);
+    switch (row.gameType) {
+      case "DICE": {
+        let data = BET_RESULT_MOCK_DATA.DICE as BetResultModalData;
+        data.time = new Date(row.createdAt);
+        data.data[0].rows[0].content = <CoinDisplayer amount={row.betAmount} />;
+        openModal(data);
+        break;
+      }
+      case "MINES": {
+        let data = BET_RESULT_MOCK_DATA.MINES as BetResultModalData;
+        data.time = new Date(row.createdAt);
+        data.data[0].rows[0].content = <CoinDisplayer amount={row.betAmount} />;
+        openModal(data);
+        break;
+      }
+      case "CASES": {
+        let data = BET_RESULT_MOCK_DATA.CASES as BetResultModalData;
+        data.time = new Date(row.createdAt);
+        console.log("Case additional data:", row.additionalData);
+        data.data[0].rows[0].content = {
+          case: {
+            name: row.additionalData?.case?.name || "Unknown Case",
+            image:
+              row.additionalData?.case?.imageUrl ||
+              "https://cdn.csgold.bet/test-cases/5-Welfare.webp",
+            value: row.additionalData?.case?.price || 0,
+            amount: row.additionalData?.amount || 1,
+          },
+        };
+        data.data[1].rows[0].content = <CoinDisplayer amount={row.betAmount} />;
+        data.data[2].rows[0].content = {
+          item: {
+            itemData: [
+              {
+                name: row.additionalData?.skin.name,
+                image: row.additionalData?.skin.imageUrl,
+                value: row.additionalData?.skin.price || 0,
+              },
+            ],
+          },
+        };
+        data.data[3].rows[0].content = (
+          <CoinDisplayer
+            className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
+            amount={row.profit}
+          />
+        );
+        openModal(data);
+        break;
+      }
+    }
+  };
+
   return (
     <div className="size-full bg-dark-1 p-4 pb-6 rounded-lg">
       <Tabs variant="gray" buttonClassName="gap-2 h-7" tabs={playsTabs} />
@@ -237,6 +297,7 @@ const Bets: React.FC = () => {
           onPageSizeChange={setPageSize}
           onSortingChange={onSortingChange}
           sortFields={sortFields}
+          onClick={handleRowClick}
         />
       </div>
     </div>

@@ -1,3 +1,5 @@
+import { ItemName } from "@/app/battles/components/item-name";
+import { getCaseBySlug } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Mines from "@/icons/mines.svg";
@@ -5,14 +7,45 @@ import Safe from "@/icons/safe.svg";
 import Win from "@/icons/win.svg";
 import XMarkFull from "@/icons/XmarkFull.svg";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 import { CoinDisplayer } from "../coin-displayer";
 import { Modal } from "../modal";
 import { Button } from "../ui/button";
+
 export interface BetResultRow {
   title: string;
   type: "default" | "item" | "cases" | "sports" | "single-case" | "verify";
   icon?: React.ReactNode;
-  content?: string | React.ReactNode;
+  content?: string | React.ReactNode | BetResultRowContent;
+}
+
+export interface BetResultRowContent {
+  cases?: {
+    case: {
+      name: string;
+      image: string;
+      value: number;
+      amount: number;
+    }[];
+  };
+  case?: {
+    name: string;
+    image: string;
+    value: number;
+    amount: number;
+  };
+  item?: {
+    itemData: {
+      name: string;
+      image: string;
+      value: number;
+    }[];
+  };
+  sport?: {
+    name: string;
+    image: string;
+    value: number;
+  };
 }
 
 export interface BetResultItems {
@@ -90,6 +123,20 @@ const BetResult = () => {
     EModalType.BET_RESULT,
   );
   const resultData = (data as BetResultModalData) || Dummy_Data;
+
+  const { openModal: openCaseModal } = useModal(EModalType.CASE_INSPECTOR);
+
+  const handleCaseClick = async (caseData: BetResultRowContent["case"]) => {
+    if (!caseData) return;
+    const name = caseData.name.toLowerCase().replace(/\s+/g, "-");
+    console.log("Fetching case details for:", caseData.name);
+    const caseDetails = (await getCaseBySlug(name)).data || null;
+    if (caseDetails) {
+      closeModal();
+      openCaseModal({ content: caseDetails });
+    }
+  };
+
   return (
     <Modal
       isOpen={isOpen}
@@ -118,19 +165,38 @@ const BetResult = () => {
                     className={cn(
                       "flex items-center gap-2 p-3.5 pl-4 bg-dark-2 rounded-lg w-full h-full",
                       row.type === "verify" && "bg-transparent p-0",
+                      row.type === "single-case" && "bg-transparent p-0",
                     )}
                   >
                     {row.icon}
                     {row.type === "default" && (
                       <div className="text-sm font-bold text-light-1">
-                        {row.content}
+                        {typeof row.content === "string" ||
+                        typeof row.content === "number"
+                          ? row.content
+                          : row.content != null &&
+                              typeof row.content === "object" &&
+                              !("cases" in row.content) &&
+                              !("item" in row.content) &&
+                              !("sport" in row.content)
+                            ? (row.content as React.ReactNode)
+                            : null}
                       </div>
                     )}
 
                     {row.type === "verify" && (
                       <div className="flex items-center size-full rounded-lg gap-2">
                         <div className="text-sm font-medium text-light-4 size-full p-3.5 pl-4 rounded-lg bg-dark-2">
-                          {row.content}
+                          {typeof row.content === "string" ||
+                          typeof row.content === "number"
+                            ? row.content
+                            : row.content != null &&
+                                typeof row.content === "object" &&
+                                !("cases" in row.content) &&
+                                !("item" in row.content) &&
+                                !("sport" in row.content)
+                              ? (row.content as React.ReactNode)
+                              : null}
                         </div>
                         <Button variant={"green"} className="h-11 px-6">
                           <Safe className="size-4" />
@@ -138,6 +204,89 @@ const BetResult = () => {
                         </Button>
                       </div>
                     )}
+
+                    {row.type === "item" &&
+                      row.content &&
+                      typeof row.content === "object" &&
+                      "item" in row.content && (
+                        <div className="flex flex-col gap-2 w-full">
+                          {row.content.item?.itemData?.map(
+                            (item, itemIndex) => (
+                              <div
+                                className="flex justify-between w-full items-center"
+                                key={itemIndex}
+                              >
+                                <div className="flex items-center gap-4">
+                                  <Image
+                                    src={item.image}
+                                    alt={item.name}
+                                    width={60}
+                                    height={60}
+                                  />
+                                  <div className="flex flex-col">
+                                    <ItemName
+                                      breakLine
+                                      name={item.name || ""}
+                                      className="w-full items-start text-white gap-2"
+                                      itemNameStyles="justify-start !text-light-4"
+                                      skinNameStyles="px-0 text-left !text-light-2"
+                                    />
+                                  </div>
+                                </div>
+                                <CoinDisplayer
+                                  amount={item.value}
+                                  className="text-green-5 pr-2"
+                                />
+                              </div>
+                            ),
+                          )}
+                        </div>
+                      )}
+
+                    {row.type === "single-case" &&
+                      row.content &&
+                      typeof row.content === "object" &&
+                      "case" in row.content && (
+                        <div className="flex items-center w-full rounded-lg gap-2">
+                          <div className="text-sm font-medium text-light-4 size-full p-2 pl-4 rounded-lg bg-dark-2">
+                            <div className="flex items-center gap-4">
+                              <Image
+                                src={row.content.case?.image || ""}
+                                alt={row.content.case?.name || ""}
+                                width={40}
+                                height={35}
+                              />
+                              <div className="flex items-center gap-2">
+                                {row.content.case?.name && (
+                                  <p className="text-sm font-semibold text-light-1">
+                                    {row.content.case.name}
+                                  </p>
+                                )}
+                                {row.content.case?.amount &&
+                                  row.content.case?.amount > 1 && (
+                                    <p className="text-xs font-medium text-light-4">
+                                      x{row.content.case.amount}
+                                    </p>
+                                  )}
+                              </div>
+                            </div>
+                          </div>
+                          <Button
+                            className="p-6"
+                            onClick={() =>
+                              handleCaseClick(
+                                row.content &&
+                                  typeof row.content === "object" &&
+                                  "case" in row.content
+                                  ? row.content.case
+                                  : undefined,
+                              )
+                            }
+                          >
+                            View Case
+                          </Button>
+                        </div>
+                      )}
                   </div>
                 </div>
               ))}
