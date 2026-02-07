@@ -55,7 +55,7 @@ function TipModalInput({
             })}
             value={tipAmount}
             onChange={(e) => setTipAmount(e.target.value)}
-            icon={<CoinIcon className="size-4" />}
+            icon={CoinIcon}
             type="number"
           />
 

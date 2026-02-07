@@ -231,7 +231,7 @@ const DiceGame = ({
               }}
               ref={multiplierRef}
               variant="transparent"
-              icon={<XMarkFull className="text-[#727D96] size-[14px]" />}
+              icon={XMarkFull}
               iconClassName="left-2.5"
               className="text-sm font-bold text-light-1 p-0 px-9"
             />
@@ -282,7 +282,7 @@ const DiceGame = ({
               }}
               ref={winChanceRef}
               variant="transparent"
-              icon={<Percentage className="text-[#727D96] size-[14px]" />}
+              icon={Percentage}
               iconClassName="left-2.5"
               className="text-sm font-bold text-light-1 p-0 px-9"
             />

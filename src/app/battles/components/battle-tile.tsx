@@ -39,7 +39,7 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
 
     <Button
       href={`/battles/${battle.id}`}
-      className="md:w-32"
+      className="md:w-32 shrink-0"
       variant={battle.state === BattleStates.FINISHED ? "secondary" : "default"}
     >
       {battle.state === BattleStates.FINISHED ? (

@@ -56,7 +56,7 @@ const Searchbar = ({
     <Input
       type="text"
       onChange={(e) => handleInputChange(e)}
-      icon={<Search className="size-4 text-light-4" />}
+      icon={Search}
       className="bg-dark-1"
       inputSize={"lg"}
       placeholder="Search..."
@@ -67,4 +67,3 @@ const Searchbar = ({
 };
 
 export { Searchbar };
-

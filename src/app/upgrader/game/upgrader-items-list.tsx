@@ -103,7 +103,7 @@ const UpgraderItemsList = ({
             message: "Search items...",
           })}
           className="h-fit w-full bg-dark-1 text-light-3 placeholder:text-light-4 focus:outline-none"
-          icon={<Search className="size-4 text-light-4" />}
+          icon={Search}
           variant={"secondary"}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}

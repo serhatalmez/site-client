@@ -199,7 +199,7 @@ const CashierCardInfo = ({
               type="number"
               className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-4"
               placeholder="0.00"
-              icon={<Coin className="ml-1 size-[18px]" />}
+              icon={Coin}
               data-clarity-mask="true"
             />
 

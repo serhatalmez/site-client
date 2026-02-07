@@ -190,7 +190,7 @@ const OtherProfile = () => {
                     className="h-12"
                     value={tipAmount || ""}
                     onChange={(e) => setTipAmount(Number(e.target.value))}
-                    icon={<Coin className="size-4" />}
+                    icon={Coin}
                   />
                 </div>
                 <div className="flex w-full items-center justify-between">

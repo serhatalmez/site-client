@@ -166,7 +166,7 @@ const CaseSelector = () => {
                 type="search"
                 variant={"secondary"}
                 id="search"
-                icon={<Search className="size-4" />}
+                icon={Search}
                 placeholder={i18n._({
                   id: "case.sel.search.placeholder",
                   message: "Search for cases...",

@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-9 w-full rounded-lg px-4 py-3 text-sm font-medium text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-4 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex h-9 w-full rounded-lg px-4 py-3 text-sm font-semibold text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-4 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ const inputVariants = cva(
         xl: "h-12",
       },
       hasIcon: {
-        true: "pl-10",
+        true: "pl-11",
         false: "",
       },
     },
@@ -38,7 +38,7 @@ export interface InputProps
   extends
     React.InputHTMLAttributes<HTMLInputElement>,
     VariantProps<typeof inputVariants> {
-  icon?: React.ReactNode;
+  icon?: React.FC<React.SVGProps<SVGSVGElement>>;
   error?: string | React.ReactNode;
   iconClassName?: string;
   right?: React.ReactNode;
@@ -52,7 +52,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       variant,
       inputSize,
       type,
-      icon,
+      icon: Icon,
       iconClassName,
       right,
       label,
@@ -61,7 +61,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     ref,
   ) => {
     // Determine if we have an icon
-    const hasIcon = !!icon;
+    const hasIcon = !!Icon;
 
     return (
       <div className="w-full">
@@ -71,15 +71,15 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
         <div className="relative w-full">
-          {icon && (
-            <div
+          {Icon && (
+            <span
               className={cn(
-                "absolute left-3 top-1/2 -translate-y-1/2 text-light-4",
+                "absolute left-4 top-1/2 -translate-y-1/2 text-light-4 ",
                 iconClassName,
               )}
             >
-              {icon}
-            </div>
+              <Icon className="size-3.5" />
+            </span>
           )}
           {right && (
             <div className="absolute right-3 top-1/2 -translate-y-1/2 text-light-4">
@@ -120,4 +120,3 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 Input.displayName = "Input";
 
 export { Input };
-
