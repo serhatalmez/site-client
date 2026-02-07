@@ -108,7 +108,7 @@ function MinesClient() {
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <GameHeader game={GameType.MINES} />
-      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-xl bg-dark-2 md:flex-row md:items-start">
+      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-xl bg-dark-1 md:flex-row md:items-start">
         {settings.eventMode === "xmas" && (
           <ConfigurableSnow
             variant="2" // center
@@ -116,7 +116,7 @@ function MinesClient() {
             className="hidden 2xl:block absolute !w-20 top-1 left-6 z-0 -translate-y-1/2"
           />
         )}
-        <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[41.5%]">
+        <div className="z-10 p-6 max-md:w-full md:min-w-[360px]">
           <MinesBetContainer
             round={round}
             onCashout={(data: MinesInterface) => {
@@ -128,7 +128,7 @@ function MinesClient() {
           />
         </div>
 
-        <div className="relative z-10 w-full overflow-hidden rounded-l-xl p-6 bg-[#11141a]">
+        <div className="relative z-10 w-full overflow-hidden rounded-l-xl bg-dark-5">
           <MinesGameContainer
             tileClickHandler={(index: number) => {
               setRound((prev) => ({

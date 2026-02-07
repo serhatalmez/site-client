@@ -135,6 +135,7 @@ const WinsFeed: React.FC = () => {
                   width={32}
                   className="z-20"
                   height={32}
+                  unoptimized
                 />
               )}
 

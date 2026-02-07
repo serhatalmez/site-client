@@ -15,12 +15,13 @@ import { cn } from "@/lib/utils";
 import { Input } from "./ui/input";
 
 interface BetInputProps {
-  variant?: "default" | "seperated" | "no-extra-buttons";
+  variant?: "default" | "seperated" | "no-extra-buttons" | "no-buttons";
   maxAmount?: number;
   minAmount?: number;
   betAmount: number;
   onBetAmountChange: (amount: number) => void;
   inputClassName?: string;
+  inputVariant?: "default" | "tertiary";
   buttonPressSound?: boolean;
   disabled?: boolean;
   useBlur?: boolean;
@@ -34,6 +35,7 @@ const BetInput = ({
   minAmount = 0.01,
   betAmount,
   onBetAmountChange,
+  inputVariant,
   inputClassName = "",
   buttonPressSound = true,
   disabled = false,
@@ -136,102 +138,98 @@ const BetInput = ({
         variant === "seperated" && "gap-0.5",
       )}
     >
-      <div
+      <Input
+        type="number"
+        variant={inputVariant || "secondary"}
+        icon={Coin}
+        inputSize="xl"
         className={cn(
-          "flex justify-between rounded-lg p-2 gap-2 bg-dark-1",
+          variant === "seperated" ? "rounded-b-none" : "",
           inputClassName,
-          variant === "seperated" && "rounded-b-none",
         )}
-      >
-        <div className="flex w-full items-center gap-3 pl-2">
-          <Coin className="size-4" />
-          <Input
-            type="number"
-            className={cn(
-              "text-white placeholder:text-light-4 leading-none placeholder:pl-0 pl-0 !border-0 !bg-transparent font-semibold text-sm",
+        onChange={useBlur ? handleInputWithBlur : handleInput}
+        onBlur={useBlur ? handleBlur : undefined}
+        placeholder={i18n._({
+          id: "enter.play.amount",
+          message: "Enter bet amount",
+        })}
+        value={
+          useBlur
+            ? tempValue > 0
+              ? tempValue
+              : ""
+            : betAmount > 0
+              ? betAmount
+              : ""
+        }
+        ref={inputRef}
+        disabled={disabled}
+      />
+
+      {variant !== "seperated" && variant !== "no-buttons" && (
+        <div className="flex items-center gap-6 pr-3">
+          <div className="flex gap-6 max-md:hidden">
+            <Button
+              variant="link"
+              className="h-9 px-2"
+              onClick={clear}
+              disabled={disabled}
+            >
+              <span>
+                <Trans id="bet.input.clear">CLEAR</Trans>
+              </span>
+            </Button>
+            {variant !== "no-extra-buttons" && (
+              <>
+                {[0.1, 0.5, 1, 5, 10].map((amount) => (
+                  <Button
+                    className="h-9 w-12"
+                    key={amount}
+                    variant="link"
+                    onClick={() => handleAddAmount(amount)}
+                    disabled={disabled}
+                  >
+                    <span>+{amount}</span>
+                  </Button>
+                ))}
+              </>
             )}
-            onChange={useBlur ? handleInputWithBlur : handleInput}
-            onBlur={useBlur ? handleBlur : undefined}
-            placeholder={i18n._({
-              id: "enter.play.amount",
-              message: "Enter bet amount",
-            })}
-            value={
-              useBlur
-                ? tempValue > 0
-                  ? tempValue
-                  : ""
-                : betAmount > 0
-                  ? betAmount
-                  : ""
-            }
-            ref={inputRef}
-            disabled={disabled}
-          />
-        </div>
-        {variant !== "seperated" && (
-          <div className="flex items-center gap-6 pr-3">
-            <div className="flex gap-6 max-md:hidden">
-              <Button
-                variant="link"
-                className="h-9 px-2"
-                onClick={clear}
-                disabled={disabled}
-              >
-                <span>
-                  <Trans id="bet.input.clear">CLEAR</Trans>
-                </span>
-              </Button>
-              {variant !== "no-extra-buttons" && (
-                <>
-                  {[0.1, 0.5, 1, 5, 10].map((amount) => (
-                    <Button
-                      className="h-9 w-12"
-                      key={amount}
-                      variant="link"
-                      onClick={() => handleAddAmount(amount)}
-                      disabled={disabled}
-                    >
-                      <span>+{amount}</span>
-                    </Button>
-                  ))}
-                </>
-              )}
-            </div>
-            <Button
-              variant="link"
-              className="max-[1738px]:w-fit max-[1738px]:px-2  max-md:w-10 max-md:px-0"
-              onClick={handleHalf}
-              disabled={disabled}
-            >
-              <span>1/2</span>
-            </Button>
-            <Button
-              variant="link"
-              className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-10 max-md:px-0"
-              onClick={handleDouble}
-              disabled={disabled}
-            >
-              <span>x2</span>
-            </Button>
-            <Button
-              variant="link"
-              className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-12 max-md:px-0"
-              onClick={handleMax}
-              disabled={disabled}
-            >
-              <span>MAX</span>
-            </Button>
           </div>
-        )}
-      </div>
+          <Button
+            variant="link"
+            className="max-[1738px]:w-fit max-[1738px]:px-2  max-md:w-10 max-md:px-0"
+            onClick={handleHalf}
+            disabled={disabled}
+          >
+            <span>1/2</span>
+          </Button>
+          <Button
+            variant="link"
+            className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-10 max-md:px-0"
+            onClick={handleDouble}
+            disabled={disabled}
+          >
+            <span>x2</span>
+          </Button>
+          <Button
+            variant="link"
+            className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-12 max-md:px-0"
+            onClick={handleMax}
+            disabled={disabled}
+          >
+            <span>MAX</span>
+          </Button>
+        </div>
+      )}
+
       {variant === "seperated" && (
         <div className="flex items-center justify-between gap-0.5">
           <Button
             variant="ghost"
-            className={
-              "w-full rounded-none rounded-bl-lg bg-dark-1 font-bold text-light-3 text-xs"
-            }
+            className={cn(
+              "w-full rounded-none bg-dark-1 rounded-bl-lg  font-bold text-light-3 text-xs",
+              inputVariant === "tertiary" && "bg-dark-2",
+            )}
             size="sm-icon"
             onClick={clear}
             disabled={disabled}
@@ -242,9 +240,10 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={
-              "w-full rounded-none bg-dark-1 font-bold text-light-3 text-xs"
-            }
+            className={cn(
+              "w-full rounded-none bg-dark-1 font-bold text-light-3 text-xs",
+              inputVariant === "tertiary" && "bg-dark-2",
+            )}
             size="sm-icon"
             onClick={handleHalf}
             disabled={disabled}
@@ -253,9 +252,10 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={
-              "w-full rounded-none bg-dark-1 font-bold text-light-3 text-xs"
-            }
+            className={cn(
+              "w-full rounded-none bg-dark-1 font-bold text-light-3 text-xs",
+              inputVariant === "tertiary" && "bg-dark-2",
+            )}
             size="sm-icon"
             onClick={handleDouble}
             disabled={disabled}
@@ -264,9 +264,10 @@ const BetInput = ({
           </Button>
           <Button
             variant="ghost"
-            className={
-              "w-full rounded-none rounded-br-lg bg-dark-1 font-bold text-light-3 text-xs"
-            }
+            className={cn(
+              "w-full rounded-none bg-dark-1 font-bold rounded-br-lg  text-light-3 text-xs",
+              inputVariant === "tertiary" && "bg-dark-2",
+            )}
             size="sm-icon"
             onClick={handleMax}
             disabled={disabled}
@@ -280,4 +281,3 @@ const BetInput = ({
 };
 
 export { BetInput };
-

@@ -109,10 +109,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           }),
         )}
         ref={ref}
-        disabled={isDisabled}
+        disabled={isDisabled || loading}
         {...props}
       >
-        {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
         {props.children}
       </Comp>
     );
@@ -121,4 +120,3 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export { Button, buttonVariants };
-

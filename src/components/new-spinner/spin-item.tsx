@@ -198,16 +198,22 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
               fps={24}
               loop={true}
             /> */}
-            <SpriteSheetAnimation
-              pause={!isWinning}
-              src={"/assets/goldspin.png"}
-              frameDuration={24}
-              totalFrames={76}
-              width={200}
-              height={200}
-              columns={10}
-              loop={true}
-            />
+            <motion.div
+              variants={IMAGE_VARIANTS}
+              animate={currentVariant}
+              initial="inactive"
+            >
+              <SpriteSheetAnimation
+                pause={!isWinning}
+                src={"/assets/goldspin.png"}
+                frameDuration={24}
+                totalFrames={76}
+                width={200}
+                height={200}
+                columns={10}
+                loop={false}
+              />
+            </motion.div>
           </>
         )}
 

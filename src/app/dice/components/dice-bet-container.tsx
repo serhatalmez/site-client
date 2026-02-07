@@ -56,7 +56,7 @@ const DiceBetContainer = ({
   const minBet = 0.1;
 
   return (
-    <div className="flex w-full md:!max-w-[347px] flex-col gap-6 md:p-6">
+    <div className="flex w-full md:!max-w-[360px] flex-col gap-6 p-6">
       <Tabs
         tabs={[
           {
@@ -74,6 +74,7 @@ const DiceBetContainer = ({
           setSelectedTab(index === 0 ? "manual" : "auto");
         }}
         showContent={false}
+        variant="gray"
       />
       <div className="flex w-full flex-col gap-3">
         <p className="text-xs font-semibold text-light-2">
@@ -86,7 +87,7 @@ const DiceBetContainer = ({
           variant="seperated"
           maxAmount={maxBet}
           minAmount={minBet}
-          inputClassName="w-full flex items-center justify-center py-1.5 md:py-3"
+          inputVariant="tertiary"
           disabled={inputDisabled}
         />
       </div>
@@ -97,7 +98,7 @@ const DiceBetContainer = ({
               <Trans id="diceBetContainer.onWin">On Win</Trans>
             </p>
 
-            <div className="bg-dark-1 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+            <div className="bg-dark-2 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
               <Tabs
                 tabs={[
                   {
@@ -130,7 +131,7 @@ const DiceBetContainer = ({
               />
               <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
                 <Input
-                  icon={<Percentage className="size-3" />}
+                  icon={Percentage}
                   type="number"
                   value={autoBetSettings.onWin.increaseBy}
                   onChange={(e) => {
@@ -154,7 +155,7 @@ const DiceBetContainer = ({
               <Trans id="diceBetContainer.onLose">On Lose</Trans>
             </p>
 
-            <div className="bg-dark-1 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+            <div className="bg-dark-2 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
               <Tabs
                 tabs={[
                   {
@@ -187,7 +188,7 @@ const DiceBetContainer = ({
               />
               <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
                 <Input
-                  icon={<Percentage className="size-3" />}
+                  icon={Percentage}
                   type="number"
                   value={autoBetSettings.onLoss.increaseBy}
                   onChange={(e) => {
@@ -214,15 +215,16 @@ const DiceBetContainer = ({
           <p className="text-xs font-semibold text-light-2">
             <Trans id="diceBetContainer.profitOnWin">Profit on Win</Trans>
           </p>
-
-          <div className="bg-dark-1 flex w-full items-center gap-2 rounded-lg px-4 py-3">
-            <Coin className="size-4" />
-            <span className="text-green-5 text-xs font-semibold">
-              {commafy(localBetAmount * multiplier)}
-            </span>
-          </div>
+          <Input
+            readOnly
+            icon={Coin}
+            value={commafy(localBetAmount * multiplier)}
+            inputSize={"xl"}
+            variant={"tertiary"}
+          />
         </div>
       )}
+
       <Button
         variant={isAutoBetting ? "red" : "green"}
         className={

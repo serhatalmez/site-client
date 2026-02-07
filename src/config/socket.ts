@@ -6,7 +6,7 @@ const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL as string, {
   withCredentials: true,
   transports: ["websocket"],
   secure: true,
-  autoConnect: !!isBrowser(),
+  // autoConnect: !!isBrowser(),
 });
 
 socket.on("connect", () => {

@@ -110,7 +110,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
               type="number"
               className="h-12 w-full font-semibold text-white"
               placeholder="0.00"
-              icon={<Coin className="size-[18px]" />}
+              icon={Coin}
             />
 
             <div className="text-sm text-light-3">=</div>

@@ -84,7 +84,7 @@ const PageWrapper = ({
           initial={{ opacity: 0, translateY: 20 }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
           className={cn(
-            "hide-scrollbar flex min-h-[70vh] w-full justify-center",
+            "hide-scrollbar flex min-h-[calc(100vh-30px)] w-full justify-center",
             paddingYClass,
           )}
         >

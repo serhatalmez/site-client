@@ -70,6 +70,7 @@ export function GlowEffect({
       transition: {
         ...(transition ?? {
           ...BASE_TRANSITION,
+          repeat: 0,
           repeatType: "mirror" as const,
         }),
       },

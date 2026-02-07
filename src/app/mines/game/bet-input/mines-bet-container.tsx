@@ -121,6 +121,7 @@ function MinesBetContainer({
         containerClassName="w-full"
         disabled={isActiveGame}
         currentIndex={0}
+        variant="gray"
         showContent={false}
       />
       <div className="flex w-full flex-col gap-3">
@@ -131,10 +132,10 @@ function MinesBetContainer({
         <BetInput
           betAmount={localBetAmount}
           onBetAmountChange={setLocalBetAmount}
-          variant="no-extra-buttons"
+          variant="seperated"
+          inputVariant="tertiary"
           maxAmount={maxBet}
           minAmount={minBet}
-          inputClassName="w-full flex items-center justify-center py-1.5 md:py-3"
           disabled={isActiveGame}
         />
       </div>
@@ -170,20 +171,30 @@ function MinesBetContainer({
           <Trans id="minesBetContainer.placeBet">Place Bet</Trans>
         )}
       </Button>
-      {isActiveGame && round.currentMultiplier > 0 && round.betAmount > 0 && (
-        <div className=" flex w-full items-center justify-center gap-2.5">
-          <p className="font-bold text-green-1">
-            {round.currentMultiplier.toFixed(2)} x
-          </p>
+      <div
+        className={cn(
+          "flex w-full flex-col gap-3 h-0 overflow-hidden -my-3",
+          isActiveGame && "h-auto my-0",
+        )}
+      >
+        <p className="text-xs font-semibold text-light-2">
+          {/* <Trans id="minesBetContainer.playAmount">Bet Amount</Trans> */}
+          Total Profit ({round.currentMultiplier.toFixed(2)}x)
+        </p>
 
-          <span className="flex items-center gap-1">
-            <Coin className="size-[18px]" />
-            <p className="font-bold text-white">
-              {(round.betAmount * round.currentMultiplier).toFixed(2)}
-            </p>
-          </span>
-        </div>
-      )}
+        <BetInput
+          betAmount={
+            (
+              round.betAmount * round.currentMultiplier || round.betAmount
+            ).toFixed(2) as unknown as number
+          }
+          onBetAmountChange={() => {}}
+          variant="no-buttons"
+          inputVariant="tertiary"
+          inputClassName="!opacity-100 font-bold text-green-1"
+          disabled={true}
+        />
+      </div>
     </div>
   );
 }

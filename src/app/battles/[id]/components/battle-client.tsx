@@ -108,11 +108,6 @@ export default function BattleClient() {
   useEffect(() => {
     if (!battle?.id) return;
 
-    socket.emit("leave_room", {
-      roomType: ERoomType.SERVICE,
-      value: "case",
-    });
-
     socket.emit("join_room", {
       roomType: ERoomType.BATTLE,
       value: battle.id,
