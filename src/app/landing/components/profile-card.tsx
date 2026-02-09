@@ -27,7 +27,10 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
     : 100;
 
   return (
-    <div className="flex flex-col justify-between w-full h-full py-6 px-5 rounded-xl bg-light-5 border border-white/10">
+    <div className="relative flex flex-col justify-between w-full h-full py-5 px-6 rounded-xl bg-light-5 border border-white/10">
+      <Button onClick={handleRewardsClick} className="absolute top-5 right-6">
+        <Trans id="landing.profile.rewards.button">Rewards</Trans>
+      </Button>
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-2">
           <div className="flex size-14 min-h-14 min-w-14 items-center justify-center">
@@ -45,7 +48,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col">
             <p className="font-bold text-lg text-light-1">{user.username}</p>
             <LevelArea
               level={user.currentLevel.Level}
@@ -55,9 +58,6 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
             />
           </div>
         </div>
-        <Button onClick={handleRewardsClick}>
-          <Trans id="landing.profile.rewards.button">Rewards</Trans>
-        </Button>
       </div>
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-3">

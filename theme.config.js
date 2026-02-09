@@ -90,10 +90,10 @@ const themes = {
         2: "#9C7BFF",
       },
       site: {
-        background: "#14171a",
+        background: "#161B20",
       },
       header: {
-        background: "#14171a",
+        background: "#161B20",
       },
       chat: {
         background: "#101315",

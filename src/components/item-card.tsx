@@ -100,7 +100,7 @@ const ItemCard = React.memo<ItemCardProps>(
       return (
         <div
           className={cn(
-            "group relative z-10 bg-dark-2 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
+            "group relative z-10 bg-dark-3 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
             className,
             index === 0 && "!rounded-t-none",
           )}

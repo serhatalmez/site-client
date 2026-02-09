@@ -1,23 +1,35 @@
 import React from "react";
+import { motion } from "motion/react";
 
 import DiamondsShadow from "@/icons/diamonds_shadow.svg";
 import { cn } from "@/lib/utils";
-import { edgeStyleMap, iconMap, innerStyleMap } from "./tile-styles";
+import { iconMap } from "./tile-styles";
 
 type MinesTileProps = {
   isMine: boolean;
   onClick: () => void;
   isRevealed: boolean;
   isPending: boolean;
+  roundEnded?: boolean;
+  index?: number;
 };
 
-function MinesTile({ isMine, onClick, isRevealed, isPending }: MinesTileProps) {
+function MinesTile({
+  isMine,
+  onClick,
+  isRevealed,
+  isPending,
+  roundEnded,
+  index,
+}: MinesTileProps) {
   const type = isRevealed ? (isMine ? "crab" : "fish") : "logo";
 
   return (
     <div
       className={cn(
-        `group aspect-square active:scale-95 sm:size-full md:size-[72px] xl:size-[96px] 2xl:size-[128px] translate-y-0 cursor-pointer transition duration-200 hover:-translate-y-[2px] active:translate-y-0`,
+        `group aspect-square translate-y-0 cursor-pointer transition duration-200 hover:-translate-y-[2px] active:translate-y-1`,
+        isRevealed &&
+          "cursor-default hover:-translate-y-0 active:translate-y-0",
       )}
       onClick={() => {
         if (!isRevealed && !isPending) {
@@ -25,26 +37,61 @@ function MinesTile({ isMine, onClick, isRevealed, isPending }: MinesTileProps) {
         }
       }}
     >
-      <div className="relative isolate size-full">
-        <div
-          className={`absolute inset-0 z-0 rounded-3xl shadow-[0px_5px_0px_#272B36] ${edgeStyleMap[type]}`}
-        />
-        <div
-          className={cn(
-            `linear relative z-10 flex size-full items-center justify-center rounded-3xl transition duration-300 group-hover:brightness-125`,
-            innerStyleMap[type],
-          )}
+      <div
+        className={cn(
+          `relative isolate size-full aspect-square rounded-[12.5%] p-4`,
+          isRevealed && "shadow-none bg-dark-1",
+        )}
+      >
+        <motion.div
+          animate={
+            isRevealed ? { scale: 1, opacity: 1 } : { scale: 0.3, opacity: 0 }
+          }
+          transition={{
+            duration: 0.12,
+            ease: "easeInOut",
+            delay: roundEnded ? index! * 0.02 : 0,
+          }}
+          className="size-full flex items-center justify-center z-[20]"
         >
-          <div
-            className={cn(
-              "max-2xl:p-4 max-2xl:pt-5 2xl:pt-1",
-              isPending && "animate-mines-tile-icon-pending repeat-infinite",
-              isRevealed && "animate-mines-reveal-tile-icon",
-            )}
-          >
-            {iconMap[type]}
-          </div>
-        </div>
+          {iconMap[type]}
+        </motion.div>
+        <motion.div
+          className={cn(
+            `absolute z-10 flex size-full items-center justify-center transition-[filter] duration-300 rounded-[12.5%] group-hover:brightness-125 top-0 left-0 bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#303942_0%,#242B32_100%)]`,
+            !isRevealed && "shadow-[0px_5px_0px_#303942]",
+          )}
+          initial={false}
+          variants={{
+            normal: {
+              scale: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.1,
+                delay: index! * 0.01,
+                ease: "easeInOut",
+              },
+            },
+            pending: {
+              scale: [1.025, 1.05, 1.025],
+              transition: {
+                repeat: Infinity,
+              },
+            },
+            revealed: {
+              scale: [1.1, 0],
+              opacity: [1, 0],
+              transition: {
+                duration: 0.3,
+                delay: roundEnded ? index! * 0.02 : 0,
+              },
+            },
+          }}
+          animate={isPending ? "pending" : isRevealed ? "revealed" : "normal"}
+          transition={{
+            duration: 0.3,
+          }}
+        />
       </div>
     </div>
   );

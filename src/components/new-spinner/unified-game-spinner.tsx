@@ -768,8 +768,8 @@ const GameSpinner = React.memo(function GameSpinner({
         style={{
           backgroundImage:
             orientation === "vertical"
-              ? "linear-gradient(to bottom, #161B20, transparent 20%, transparent 80%, #161B20)"
-              : "linear-gradient(to right, #161B20, transparent 20%, transparent 80%, #161B20)",
+            ? "linear-gradient(to bottom, #14171A, transparent 20%, transparent 80%, #14171A)"
+            : "linear-gradient(to right, #14171A, transparent 20%, transparent 80%, #14171A)",
         }}
       />
     </div>

@@ -24,6 +24,7 @@ import AnimatedNumber from "../animated-number";
 import { ConfigurableSnow } from "../snow-assets";
 import { TurnstileComponent } from "../turnstile";
 import { Button } from "../ui/button";
+import { CoinDisplayer } from "../coin-displayer";
 
 const RainPopup = () => {
   const { me } = useAppStore(
@@ -155,7 +156,7 @@ const RainPopup = () => {
   }, [rain]);
 
   return (
-    <div className="absolute top-5 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-[linear-gradient(270deg,_#1C1F26_0%,_#283F31_100%)]">
+    <div className="absolute top-5 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-dark-1">
       {/* Timer progress bar */}
       <div className="absolute bottom-0 flex items-start w-full h-px bg-light-4 rounded-4xl">
         <div
@@ -164,23 +165,17 @@ const RainPopup = () => {
         ></div>
       </div>
       <div className="relative flex w-full items-center justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-1">
-            <InfoFilled className="size-[10px] text-light-2 mt-px" />
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-2">
+            <InfoFilled className="size-[12px] text-light-2" />
             <span className="font-semibold text-xs text-light-2">RAIN</span>
           </div>
-          <div className="flex items-center gap-1 text-white">
-            <Coin className="size-3" />
-            <AnimatedNumber
-              value={rain.updatedPrize}
-              className="!mx-0 !text-sm font-bold"
-            />
-          </div>
+          <CoinDisplayer amount={rain.updatedPrize} animate />
         </div>
         {me ? (
           <div className="flex gap-1.5">
             <Button
-              variant="darkNew"
+              variant="ghost"
               className="!h-8"
               size={"sm-icon"}
               onClick={() => {
@@ -194,7 +189,7 @@ const RainPopup = () => {
             <Button
               variant={"green"}
               size={"sm"}
-              className="!px-4 !bg-green-5 !h-8 !shadow-none"
+              className="!px-4 !h-8"
               onClick={handleJoinRain}
               disabled={!me || playerJoined}
             >
@@ -231,4 +226,3 @@ const RainPopup = () => {
 };
 
 export { RainPopup };
-

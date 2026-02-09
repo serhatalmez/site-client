@@ -190,7 +190,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
 
     return (
       <div className="flex w-full flex-col gap-2">
-        <div className="relative flex h-auto w-full items-center gap-1 rounded-lg bg-[#0F1112] p-1 pl-4">
+        <div className="relative flex h-auto w-full items-center gap-2 rounded-lg bg-[#0F1112] p-3 pl-4">
           <div className="relative flex-1">
             <div
               aria-hidden
@@ -221,14 +221,10 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           )}
 
           <Popover>
-            <PopoverTrigger
-              className={cn(
-                "flex !h-full items-center justify-center p-2 text-light-2",
-                me && "hover:text-primary text-light-2",
-              )}
-              disabled={!me}
-            >
-              <Emoji className="size-[18px]" />
+            <PopoverTrigger disabled={!me}>
+              <Button variant="link">
+                <Emoji className="!size-4" />
+              </Button>
             </PopoverTrigger>
             <PopoverContent
               variant="secondary"
@@ -238,9 +234,8 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             </PopoverContent>
           </Popover>
           <Button
-            variant={"ghost"}
+            variant={"link"}
             className={cn(
-              "!h-full min-w-[34px] p-2",
               hasUrl &&
                 !embedError &&
                 "bg-blue-500/20 hover:bg-blue-500/30 border-blue-500/40",
@@ -253,7 +248,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           >
             <SendIcon
               className={cn(
-                "size-[18px]",
+                "!size-4",
                 hasUrl && !embedError && "text-blue-400",
                 hasUrl && embedError && "text-red-400",
               )}
@@ -266,30 +261,28 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           embedError={embedError}
         />
 
-        <div className="flex w-full justify-between px-0.5">
-          <div
-            className={cn(
-              "flex cursor-not-allowed items-center gap-1 text-light-4",
-              me && "hover:text-light-2 cursor-pointer",
-            )}
+        <div className="flex w-full justify-between py-1">
+          <Button
+            variant={"link"}
             onClick={handleSendTipButtonClick}
+            disabled={!me}
           >
             <Tip className="size-4" />
             <div className="text-sm font-medium">
               {" "}
               <Trans id="chat.footer.tip">Send Tip</Trans>
             </div>
-          </div>
+          </Button>
 
-          <div
-            className="flex cursor-pointer items-center gap-1 text-light-4 hover:text-light-2"
+          <Button
+            variant={"link"}
             onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
           >
             <ChatRules className="size-4" />
             <div className="text-sm font-medium">
               <Trans id="chat.footer.rules">Chat Rules</Trans>
             </div>
-          </div>
+          </Button>
         </div>
       </div>
     );

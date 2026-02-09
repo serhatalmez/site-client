@@ -191,7 +191,7 @@ function MinesBetContainer({
           onBetAmountChange={() => {}}
           variant="no-buttons"
           inputVariant="tertiary"
-          inputClassName="!opacity-100 font-bold text-green-1"
+          inputClassName="!text-opacity-100 font-bold text-green-1"
           disabled={true}
         />
       </div>

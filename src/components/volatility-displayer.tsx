@@ -4,9 +4,11 @@ import { cn } from "@/lib/utils";
 const VolatilityDisplayer = ({
   volatility,
   className,
+  showLabels = true,
 }: {
   volatility: number;
   className?: string;
+  showLabels?: boolean;
 }) => {
   const level = getVolatilityLevel(volatility);
 
@@ -39,36 +41,38 @@ const VolatilityDisplayer = ({
           style={{ left: `${volatility * 100}%` }}
         />
       </div>
-      {/* <div className="mt-2 flex w-full gap-0.5 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
-        <span
-          className={cn({
-            "!text-light-1": level === "L",
-          })}
-        >
-          L
-        </span>
-        <span
-          className={cn({
-            "!text-light-1": level === "M",
-          })}
-        >
-          M
-        </span>
-        <span
-          className={cn({
-            "!text-light-1": level === "H",
-          })}
-        >
-          H
-        </span>
-        <span
-          className={cn({
-            "!text-light-1": level === "E",
-          })}
-        >
-          E
-        </span>
-      </div> */}
+      {showLabels && (
+        <div className="mt-2 flex w-full gap-0.5 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
+          <span
+            className={cn({
+              "!text-light-1": level === "L",
+            })}
+          >
+            L
+          </span>
+          <span
+            className={cn({
+              "!text-light-1": level === "M",
+            })}
+          >
+            M
+          </span>
+          <span
+            className={cn({
+              "!text-light-1": level === "H",
+            })}
+          >
+            H
+          </span>
+          <span
+            className={cn({
+              "!text-light-1": level === "E",
+            })}
+          >
+            E
+          </span>
+        </div>
+      )}
     </div>
   );
 };

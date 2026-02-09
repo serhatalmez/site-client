@@ -54,7 +54,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
               </div>
 
               <div
-                className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-2 hover:text-primary"
+                className="flex max-w-fit cursor-pointer items-center gap-1.5 text-xs font-semibold text-light-4 hover:text-primary"
                 onClick={() => copySupportEmail()}
               >
                 <p className="uppercase">{siteConfig.supportEmail}</p>

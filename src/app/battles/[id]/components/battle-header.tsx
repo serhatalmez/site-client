@@ -78,7 +78,7 @@ export function BattleHeader({
         }
       />
 
-      <div className="relative rounded-lg flex w-full items-center justify-between bg-dark-1 flex-col py-1.5">
+      <div className="relative rounded-lg flex w-full items-center justify-between bg-dark-1 flex-col py-1.5 max-md:pt-0">
         <div className="flex size-full items-center justify-between px-6 h-[64px]">
           <div className="max-md:hidden absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 bg-dark-4 rounded-xl md:w-[484px]">
             <Cases
@@ -88,13 +88,14 @@ export function BattleHeader({
               battle={battle}
             />
           </div>
-          <div className="flex items-center gap-2 justify-center">
+          <div className="flex items-center gap-4 justify-center">
             <div className={cn("inline-flex items-center gap-2", colorText)}>
               <Icon className="size-3" />
               <span className="font-semibold text-sm capitalize text-white">
                 {i18n._(modeTextConfig.label)}
               </span>
             </div>
+
             <div
               className={cn(
                 "inline-block my-1 w-0.5 self-stretch bg-light-5 rounded-full",

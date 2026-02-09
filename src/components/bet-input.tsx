@@ -134,7 +134,7 @@ const BetInput = ({
   return (
     <div
       className={cn(
-        "flex flex-col gap-1",
+        "flex flex-col gap-1 items-center justify-center",
         variant === "seperated" && "gap-0.5",
       )}
     >
@@ -164,66 +164,68 @@ const BetInput = ({
         }
         ref={inputRef}
         disabled={disabled}
+        right={
+          variant !== "seperated" &&
+          variant !== "no-buttons" && (
+            <div className="flex items-center gap-6 pr-3">
+              <div className="flex gap-6 max-md:hidden">
+                <Button
+                  variant="link"
+                  className="h-9 px-2"
+                  onClick={clear}
+                  disabled={disabled}
+                >
+                  <span>
+                    <Trans id="bet.input.clear">CLEAR</Trans>
+                  </span>
+                </Button>
+                {variant !== "no-extra-buttons" && (
+                  <>
+                    {[0.1, 0.5, 1, 5, 10].map((amount) => (
+                      <Button
+                        className="h-9 w-12"
+                        key={amount}
+                        variant="link"
+                        onClick={() => handleAddAmount(amount)}
+                        disabled={disabled}
+                      >
+                        <span>+{amount}</span>
+                      </Button>
+                    ))}
+                  </>
+                )}
+              </div>
+              <Button
+                variant="link"
+                className="max-[1738px]:w-fit max-[1738px]:px-2  max-md:w-10 max-md:px-0"
+                onClick={handleHalf}
+                disabled={disabled}
+              >
+                <span>1/2</span>
+              </Button>
+              <Button
+                variant="link"
+                className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-10 max-md:px-0"
+                onClick={handleDouble}
+                disabled={disabled}
+              >
+                <span>x2</span>
+              </Button>
+              <Button
+                variant="link"
+                className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-12 max-md:px-0"
+                onClick={handleMax}
+                disabled={disabled}
+              >
+                <span>MAX</span>
+              </Button>
+            </div>
+          )
+        }
       />
 
-      {variant !== "seperated" && variant !== "no-buttons" && (
-        <div className="flex items-center gap-6 pr-3">
-          <div className="flex gap-6 max-md:hidden">
-            <Button
-              variant="link"
-              className="h-9 px-2"
-              onClick={clear}
-              disabled={disabled}
-            >
-              <span>
-                <Trans id="bet.input.clear">CLEAR</Trans>
-              </span>
-            </Button>
-            {variant !== "no-extra-buttons" && (
-              <>
-                {[0.1, 0.5, 1, 5, 10].map((amount) => (
-                  <Button
-                    className="h-9 w-12"
-                    key={amount}
-                    variant="link"
-                    onClick={() => handleAddAmount(amount)}
-                    disabled={disabled}
-                  >
-                    <span>+{amount}</span>
-                  </Button>
-                ))}
-              </>
-            )}
-          </div>
-          <Button
-            variant="link"
-            className="max-[1738px]:w-fit max-[1738px]:px-2  max-md:w-10 max-md:px-0"
-            onClick={handleHalf}
-            disabled={disabled}
-          >
-            <span>1/2</span>
-          </Button>
-          <Button
-            variant="link"
-            className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-10 max-md:px-0"
-            onClick={handleDouble}
-            disabled={disabled}
-          >
-            <span>x2</span>
-          </Button>
-          <Button
-            variant="link"
-            className="max-[1738px]:w-fit max-[1738px]:px-2 max-md:w-12 max-md:px-0"
-            onClick={handleMax}
-            disabled={disabled}
-          >
-            <span>MAX</span>
-          </Button>
-        </div>
-      )}
-
       {variant === "seperated" && (
-        <div className="flex items-center justify-between gap-0.5">
+        <div className="flex items-center justify-between gap-0.5 w-full">
           <Button
             variant="ghost"
             className={cn(

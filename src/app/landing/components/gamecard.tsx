@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { useState } from "react";
 
 import { Imgproxy } from "@/components/imgproxy";
 import { ConfigurableSnow } from "@/components/snow-assets";
@@ -15,19 +15,24 @@ interface GameCardProps {
 
 const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
   const router = useRouter();
+  const [isDragging, setIsDragging] = useState(false);
 
   const handleClick = () => {
-    router.push(path);
+    if (!isDragging) {
+      router.push(path);
+    }
   };
 
   return (
     <div
       className={cn(
-        `relative h-[141px] md:h-[214px] w-full rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
+        `relative aspect-[3/4] w-[120px] md:w-[180px] rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
         settings.eventMode !== "xmas" && "overflow-hidden",
         "cursor-pointer hover:translate-y-[-5px] hover:border-white/10",
       )}
       onClick={handleClick}
+      onDragStart={() => setIsDragging(true)}
+      onDragEnd={() => setIsDragging(false)}
     >
       {settings.eventMode === "xmas" && (
         <>

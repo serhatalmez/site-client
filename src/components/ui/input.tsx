@@ -5,13 +5,13 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-9 w-full rounded-lg px-4 py-3 text-sm font-semibold text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-4 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex h-9 w-full rounded-lg px-4 py-3 text-sm font-semibold text-light-1 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-4 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:text-opacity-50",
   {
     variants: {
       variant: {
         default:
           "border border-transparent bg-dark-4 hover:border-dark-1 focus-visible:border-dark-1 disabled:border-transparent disabled:bg-dark-3",
-        secondary: "bg-dark-1 text-light-2 placeholder:text-light-4",
+        secondary: "bg-dark-1 text-light-1 placeholder:text-light-4",
         transparent: "bg-transparent shadow-none",
         tertiary: "bg-dark-2 text-light-1 placeholder:text-[#303942]",
       },

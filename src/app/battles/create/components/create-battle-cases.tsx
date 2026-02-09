@@ -66,7 +66,7 @@ export function CreateBattleCases() {
       <CaseSelector />
       <div className="grid grid-cols-[repeat(auto-fill,_minmax(133px,_1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(160px,_1fr))]">
         <div
-          className="relative z-10 flex w-full cursor-pointer flex-col items-center justify-center rounded-lg h-[237.5px] bg-dark-1 hover:bg-light-5 transition-all"
+          className="relative z-10 flex w-full cursor-pointer flex-col items-center justify-center rounded-lg h-[253.5px] bg-dark-1 hover:bg-light-5 transition-all"
           onClick={() => openModal("open")}
         >
           <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-light-4">

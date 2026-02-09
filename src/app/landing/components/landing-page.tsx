@@ -6,13 +6,7 @@ import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import BattleTile from "@/app/battles/components/battle-tile";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/carousel";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
@@ -144,55 +138,30 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
 
-      <div className="relative flex h-max flex-col gap-4">
-        <p className="font-semibold text-light-3 text-sm">
+      <div className="relative flex h-max flex-col gap-1">
+        <p className="font-semibold text-light-3 text-xs">
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
-        {isMobile ? (
-          <Carousel
-            opts={{
-              align: "start",
-              containScroll: "trimSnaps",
-              skipSnaps: true,
-            }}
-            className="pl-4 overflow-hidden"
-          >
-            <CarouselContent className="gap-2">
-              {(useAlternative ? alternativeGameLinks : gameLinks).map(
-                (game, index) => (
-                  <CarouselItem
-                    key={index}
-                    // last index will have padding to the right
-                    className={"basis-[30%] shrink-0 p-0"}
-                  >
-                    <GameCard
-                      key={index}
-                      title={game.name}
-                      path={game.path}
-                      imagePath={game.imagePath}
-                    />
-                  </CarouselItem>
-                ),
-              )}
-            </CarouselContent>
-          </Carousel>
-        ) : (
-          <div className="flex flex-col gap-3 rounded md:flex-row">
+
+        <Carousel>
+          <CarouselContent className="gap-2">
             {(useAlternative ? alternativeGameLinks : gameLinks).map(
               (game, index) => (
-                <GameCard
-                  key={index}
-                  title={game.name}
-                  path={game.path}
-                  imagePath={game.imagePath}
-                />
+                <CarouselItem key={index} className="flex-none !pt-2">
+                  <GameCard
+                    key={index}
+                    title={game.name}
+                    path={game.path}
+                    imagePath={game.imagePath}
+                  />
+                </CarouselItem>
               ),
             )}
-          </div>
-        )}
+          </CarouselContent>
+        </Carousel>
       </div>
-      <div className="relative flex h-max flex-col gap-4">
-        <p className="font-semibold text-light-3 text-sm">
+      <div className="relative flex h-max flex-col gap-3">
+        <p className="font-semibold text-light-3 text-xs">
           <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
         </p>
         <div className="flex w-full flex-col gap-3">
@@ -203,8 +172,8 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           ))}
         </div>
       </div>
-      <div className="relative flex h-max flex-col gap-4">
-        <p className="font-semibold text-light-3 text-sm">
+      <div className="relative flex h-max flex-col gap-3">
+        <p className="font-semibold text-light-3 text-xs">
           <Trans id="landing.title.2.theme-c">Events</Trans>
         </p>
         <div className="grid md:h-[186px] w-full grid-cols-1 md:grid-cols-3 items-center gap-2.5">

@@ -43,7 +43,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const containerClasses = useMemo(
       () =>
         cn(
-          "relative w-full overflow-hidden rounded-lg border-2 border-dark-2 bg-dark-2 transition-all duration-300 ease-in-out",
+          "relative w-full overflow-hidden rounded-lg border-2 border-dark-2 bg-dark-3 transition-all duration-300 ease-in-out",
           className,
         ),
       [twoRows, isSpinning, className],
@@ -53,7 +53,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
       () =>
         cn(
           ARROW_BASE_CLASSES,
-          !vertical ? "h-full w-full flex-col" : "w-full h-full flex-row",
+          !vertical ? "h-full w-full flex-col" : "w-full h-full flex-row py-4",
         ),
       [vertical],
     );
@@ -160,11 +160,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
                   !vertical ? "z-[999] rotate-180" : "z-[999] rotate-90"
                 }
               />
-              <Arrow
-                className={
-                  !vertical ? "z-[999] -rotate-90" : "z-[999] -rotate-90"
-                }
-              />
+              <Arrow className={!vertical ? "z-[999]" : "z-[999] -rotate-90"} />
             </span>
           </div>
         )}

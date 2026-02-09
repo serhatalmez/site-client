@@ -4,10 +4,7 @@ import { memo } from "react";
 
 import { RouletteColorsEnum } from "@/features/spin/types";
 import { cn } from "@/lib/utils";
-import {
-  colorToNumber,
-  colorToTileImageBorderClassName,
-} from "@/utils/number-to-color";
+import { colorToNumber } from "@/utils/number-to-color";
 
 import { getImagePath } from "../helpers/utils";
 import { Last100Skeleton } from "./last-100-skeleton";
@@ -34,12 +31,7 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
               priority
             />
             <Image
-              className={cn(
-                "relative -ml-1 size-[18px] rounded-full",
-                colorToTileImageBorderClassName(
-                  "bait" as "red" | "black" | "gold" | "bait",
-                ),
-              )}
+              className={cn("relative -ml-1 size-[18px] rounded-full")}
               width={16}
               height={16}
               src="/assets/spin_tiles/CT_Bait.webp"

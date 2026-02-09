@@ -117,9 +117,9 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   return (
     <div
       className={twMerge(
-        "flex items-center justify-center gap-4 p-4 w-full bg-dark-1 rounded-lg border-transparent transition-colors duration-200 ease-out",
+        "flex items-center justify-center gap-4 p-4 w-full bg-light-5 rounded-lg border-transparent transition-colors duration-200 ease-out",
         shouldHighlight && BorderColorsForTitleType[itemType],
-        !shouldHighlight && "bg-dark-2",
+        !shouldHighlight && "bg-dark-1",
         !isSelectable && "opacity-50 pointer-events-none",
       )}
     >

@@ -25,7 +25,7 @@ import { CoinDisplayer } from "@/components/coin-displayer";
 
 const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
-    <div className="flex md:flex-col md:items-center">
+    <div className="flex md:flex-col max-md:gap-2 items-center">
       <CoinDisplayer
         size={"lg"}
         amount={

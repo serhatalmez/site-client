@@ -75,7 +75,7 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full min-w-0 flex-col !p-2 hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
+        `z-5 relative flex w-full min-w-0 flex-col !p-4 hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
         items-center cursor-pointer bg-dark-1 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}
@@ -105,14 +105,17 @@ const CreationCase = ({
             "flex flex-col items-center w-full justify-center px-2 gap-1 min-w-0",
           )}
         >
-          <span className="w-full truncate text-center text-sm font-semibold leading-tight text-light-3">
+          <span className="w-full truncate text-center text-sm font-semibold leading-tight text-light-4">
             {content.name}
           </span>
 
           <CoinDisplayer amount={content.price} />
         </div>
 
-        <VolatilityDisplayer volatility={content.volatility} />
+        <VolatilityDisplayer
+          volatility={content.volatility}
+          showLabels={!haveAmount}
+        />
       </div>
 
       {haveAmount && (

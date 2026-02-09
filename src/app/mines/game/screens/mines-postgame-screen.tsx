@@ -41,18 +41,21 @@ export default function MinesPostgameScreen({
           }
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: [0], transition: { duration: 0 } }}
           transition={{ duration: 0.5, ease: [0.08, 0.82, 0.17, 1] }}
         >
           <GlowEffect
             colors={["#00FF6A"]}
             blur={"stronger"}
             mode="breathe"
-            className="absolute inset-0 opacity-25"
+            className={cn(
+              "absolute inset-0 opacity-15",
+              round.isBusted && "hidden",
+            )}
           />
           <span
             className={cn(
-              "inline-flex relative z-10 text-4xl font-bold",
+              "inline-flex relative z-10 text-6xl font-semibold",
               round.isBusted ? "text-red-2" : "text-green-1",
             )}
           >

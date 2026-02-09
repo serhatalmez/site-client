@@ -31,10 +31,12 @@ import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
 import { RainPopupSecondary } from "./app-rain-secondary";
 import { ChatInput } from "./chat-input";
+import { Button } from "../ui/button";
 
 export function AppChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [messages, setMessages] = useState<IChatMessage[]>([]);
+  const [isOpen, setIsOpen] = useState(true);
 
   const { me, onlines } = useAppStore(
     useShallow((state) => ({
@@ -105,23 +107,10 @@ export function AppChat() {
     }
   }, [messages, scrollToBottom]);
 
-  const { sidebarStates } = useAppStore(
-    useShallow((state) => ({ sidebarStates: state.sidebarStates })),
-  );
-
-  const open = useMemo(() => {
-    return sidebarStates.chat;
-  }, [sidebarStates]);
-
   const { isDesktop } = useDeviceSize();
 
   useEffect(() => {
-    useAppStore.setState((state) => ({
-      sidebarStates: {
-        ...state.sidebarStates,
-        chat: !isDesktop ? false : true,
-      },
-    }));
+    setIsOpen(isDesktop);
   }, [isDesktop]);
 
   const handleMention = (username: string) => {
@@ -152,25 +141,22 @@ export function AppChat() {
           "--sidebar-width-icon": "280px",
         } as React.CSSProperties
       }
-      className={"group/sidebar-wrapper relative flex z-50 min-h-svh"}
+      className={"group/sidebar-wrapper relative flex z-50 h-full"}
     >
-      <div className="fixed -left-[36px] rounded-l-lg w-[36px] h-[44px] top-0 bg-[#101315] text-light-4 z-50 cursor-pointer flex items-center justify-center">
-        <Chat className="size-[14px]" />
-      </div>
       <Sidebar
-        className="overflow-hidden bg-chat-background"
+        className="bg-chat-background"
         collapsible="offcanvas"
         side="right"
-        open={open}
-        setOpen={(open) => {
-          useAppStore.setState((state) => ({
-            sidebarStates: {
-              ...state.sidebarStates,
-              chat: open,
-            },
-          }));
-        }}
+        open={isOpen}
+        setOpen={setIsOpen}
       >
+        <Button
+          variant={"secondary"}
+          className="absolute !top-[90vh] -left-9 pl-3 -z-10"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <Chat />
+        </Button>
         <div
           className={
             "relative z-20 h-20 max-h-20 flex border-b border-dark-1 flex-col items-center justify-between px-4"

@@ -70,7 +70,7 @@ const CarouselCard = ({
     return (
       <div
         className={cn(
-          "relative flex size-full flex-col justify-between gap-6 overflow-hidden rounded-lg border border-white/10 px-6 py-5",
+          "relative flex size-full flex-col justify-between gap-6 overflow-hidden rounded-xl border border-white/10 px-6 py-5",
           config.background,
           cardVariant === "sportsBetting" && "select-none",
           className,

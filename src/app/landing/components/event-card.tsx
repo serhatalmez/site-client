@@ -174,7 +174,7 @@ const EventCard = ({
             <span className="text-xs">{config.button.text}</span>
           </Button>
         </div>
-        <div className="relative z-50 size-[110px]">
+        <div className="relative z-50 size-[110px] aspect-square">
           <div className="absolute z-50 flex size-full flex-col items-center justify-center text-light-1">
             <span className="text-xs font-semibold text-[#727D96]">
               Ends in:
