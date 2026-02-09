@@ -51,8 +51,8 @@ const RewardsBanner = ({
           <div className=" flex items-center justify-between">
             {/* Current Rank Image */}
             <LevelArea
-              level={currentLevelInfo.Level}
-              rank={currentLevelInfo.Tier}
+              level={currentLevelInfo.level}
+              rank={currentLevelInfo.tier}
               size={"default"}
               showLevel
             />
@@ -67,8 +67,8 @@ const RewardsBanner = ({
 
             {/* Next Rank Image */}
             <LevelArea
-              level={nextLevelInfo.Level}
-              rank={nextLevelInfo.Tier}
+              level={nextLevelInfo.level}
+              rank={nextLevelInfo.tier}
               showLevel
               size={"default"}
             />

@@ -3,28 +3,28 @@
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import React, {
-    useCallback,
-    useEffect,
-    useMemo,
-    useRef,
-    useState,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { levelData } from "@/features/app/constants/level";
 import { useAppStore } from "@/features/app/store";
 import type {
-    Info,
-    PrizePoolInfo,
-    TPrizePoolType,
+  Info,
+  PrizePoolInfo,
+  TPrizePoolType,
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import { cn } from "@/lib/utils";
 import {
-    transformRakeCaseForModal,
-    transformRankCaseForModal,
+  transformRakeCaseForModal,
+  transformRankCaseForModal,
 } from "@/utils/rewards-data-transform";
 import { settings } from "@/utils/settings";
 
@@ -44,7 +44,7 @@ const Rewards = () => {
   // const rankInitialized = useRef(false);
 
   // const levels = useMemo(() => {
-  //   return [...new Set(levelData.map((level) => level.Tier.toLowerCase()))];
+  //   return [...new Set(levelData.map((level) => level.tier.toLowerCase()))];
   // }, []);
 
   // const [rankCases, setRankCases] = useState<Info[]>([]);
@@ -188,7 +188,7 @@ const Rewards = () => {
   //         currentLevelInfo={me.currentLevel}
   //         nextLevelInfo={me.nextLevel}
   //         currentXP={me?.xp ?? 0}
-  //         targetXP={me?.nextLevel?.XP ?? 0}
+  //         targetXP={me?.nextLevel?.xp ?? 0}
   //         username={me?.username ?? ""}
   //         userAvatarUrl={me?.avatar ?? ""}
   //       />

@@ -58,8 +58,8 @@ function TipModalConfirm({
             )}
           </span>
           <LevelArea
-            level={XpToLevel(receiverProfile.currentLevel?.XP || 0)}
-            rank={receiverProfile.currentLevel?.Tier}
+            level={XpToLevel(receiverProfile.currentLevel?.xp || 0)}
+            rank={receiverProfile.currentLevel?.tier}
             role={receiverProfile.role}
             size={"sm"}
           />

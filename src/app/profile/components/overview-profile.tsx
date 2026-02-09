@@ -101,7 +101,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
               {commafyNoDecimal(me.xp)}
             </span>
             <span className="font-semibold text-light-2">
-              / {commafyNoDecimal(me.nextLevel.XP)} XP
+              / {commafyNoDecimal(me.nextLevel.xp)} XP
             </span>
           </div>
         </div>

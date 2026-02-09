@@ -65,13 +65,13 @@ const WelcomeBanner = () => {
     );
   };
 
-  const currentTier = me?.currentLevel.tier.toLowerCase() || "centurion";
-  const nextTier = me?.nextTier.Tier.toLowerCase() || "senator";
+  const currentTier = me?.currentLevel.tier.toLowerCase() || "iron";
+  const nextTier = me?.nextTier.tier.toLowerCase() || "bronze";
   const xpProgress = me
-    ? ((me.xp / me.nextTier.XP) * 100).toFixed(2) + "%"
+    ? ((me.xp / me.nextTier.xp) * 100).toFixed(2) + "%"
     : "50%";
-  const currentXP = me ? me.currentLevel.XP.toLocaleString("en") : 420;
-  const nextXP = me ? me.nextTier.XP.toLocaleString("en") : 6969;
+  const currentXP = me ? me.currentLevel.xp.toLocaleString("en") : 420;
+  const nextXP = me ? me.nextTier.xp.toLocaleString("en") : 6969;
 
   return (
     <div className="relative flex h-32 w-full rounded border border-white/10 bg-dark-1 max-md:h-auto">
@@ -130,7 +130,7 @@ const WelcomeBanner = () => {
               <span className="text-white">{nextXP} XP</span>
             </span>
             <span className="font-medium">
-              {me ? me.nextTier.Tier : "senator"}
+              {me ? me.nextTier.tier : "senator"}
             </span>
           </div>
         </div>

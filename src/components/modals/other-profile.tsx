@@ -126,8 +126,8 @@ const OtherProfile = () => {
                 </div>
                 <div className="flex w-full items-center">
                   <LevelArea
-                    level={profileData.currentLevel?.Level || 0}
-                    rank={profileData.currentLevel?.Tier}
+                    level={profileData.currentLevel?.level || 0}
+                    rank={profileData.currentLevel?.tier}
                     role={profileData.role}
                     showLevel
                     size="sm"

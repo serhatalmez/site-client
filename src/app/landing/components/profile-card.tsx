@@ -2,6 +2,7 @@ import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
 import { levelData } from "@/features/app/constants/level";
 import { IMinUser } from "@/features/user/types";
+import { rankToColor } from "@/utils/role-to-color";
 import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -17,12 +18,12 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
   };
 
   const nextRewardLevel = levelData.find(
-    (level) => level.Level === user.currentLevel.level + 1,
+    (level) => level.level === user.currentLevel.level + 1,
   );
 
   const xpProgress = nextRewardLevel
-    ? ((user.xp - user.currentLevel.XP) /
-        (nextRewardLevel.XP - user.currentLevel.XP)) *
+    ? ((user.xp - user.currentLevel.xp) /
+        (nextRewardLevel.xp - user.currentLevel.xp)) *
       100
     : 100;
 
@@ -69,13 +70,23 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 px-2 py-1.5 bg-white/20 rounded-full">
+          <div
+            className="flex items-center gap-1 px-2 py-1.5 bg-white/20 rounded-full"
+            style={{
+              backgroundColor: rankToColor(user.currentLevel.tier) + "33",
+            }}
+          >
             <LevelArea
               level={user.currentLevel.level}
               rank={user.currentLevel.tier}
               size="md"
             />
-            <p className="text-xs text-white font-semibold">
+            <p
+              className="text-xs text-white font-semibold"
+              style={{
+                color: rankToColor(user.currentLevel.tier),
+              }}
+            >
               {user.currentLevel.tier}
             </p>
           </div>
@@ -85,7 +96,14 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
               style={{ width: `${xpProgress}%` }}
             ></div>
           </div>
-          <div className="flex items-center gap-1 px-2 py-1.5 bg-white/20 rounded-full">
+          <div
+            className="flex items-center gap-1 px-2 py-1.5 bg-white/20 rounded-full"
+            style={{
+              backgroundColor: nextRewardLevel
+                ? rankToColor(nextRewardLevel.tier) + "33"
+                : rankToColor(user.currentLevel.tier) + "33",
+            }}
+          >
             <LevelArea
               level={
                 nextRewardLevel
@@ -97,7 +115,16 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
               }
               size="md"
             />
-            <p className="text-xs text-white font-semibold">
+            <p
+              className="text-xs text-white font-semibold"
+              style={{
+                color: rankToColor(
+                  nextRewardLevel
+                    ? nextRewardLevel.tier
+                    : user.currentLevel.tier,
+                ),
+              }}
+            >
               {nextRewardLevel ? nextRewardLevel.tier : user.currentLevel.tier}
             </p>
           </div>
