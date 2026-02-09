@@ -9,6 +9,7 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 
 import { Button } from "../../ui/button";
+import Giftcard from "./cashier-giftcard";
 import ProviderCard from "./cashier-provider-card";
 import RedeemCode from "./cashier-redeem-code";
 
@@ -24,11 +25,11 @@ const GIFTCARD_PROVIDERS = [
     content: (
       <div className="grid grid-cols-4 gap-4">
         {KinguinGiftcardVariants.map((variant) => (
-          <ProviderCard
+          <Giftcard
             key={variant.name + variant.link}
-            logo={"https://cdn.csgold.bet" + variant.logo}
             name={variant.name}
-            giftcard
+            gemCount={variant.gemCount}
+            depositAmount={variant.depositAmount}
             onClick={() => {
               trackButtonClick({
                 button_type: ButtonTypes.DEPOSIT,
@@ -91,11 +92,11 @@ const GiftcardContent = ({
       >
         <ChevronLeft className="-ml-1" />
         Back
+        <p className="ml-2 text-base text-light-1 font-semibold">
+          Deposit with Giftcards
+        </p>
       </Button>
-      <div className="flex w-full flex-col gap-4">
-        <span className="text-sm font-semibold text-light-3">Giftcards</span>
-        {provider.content}
-      </div>
+      {provider.content}
 
       <div className="flex animate-fade-in flex-col gap-4">
         <RedeemCode />

@@ -137,6 +137,7 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
         <span className="text-sm font-medium text-light-3">Address</span>
         <div className="flex items-center rounded bg-dark-4">
           <Input
+            variant={"tertiary"}
             value={
               cryptoAddressQuery.isLoading
                 ? "Loading..."

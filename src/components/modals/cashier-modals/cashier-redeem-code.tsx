@@ -69,6 +69,7 @@ const RedeemCode = () => {
       </span>
       <div className="items-bcenter flex size-full gap-3">
         <Input
+          variant={"tertiary"}
           type="text"
           value={code}
           onChange={handleRedeemCodeInput}

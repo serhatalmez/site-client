@@ -290,7 +290,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="absolute flex !max-w-[1000px] bg-dark-2 p-0 md:top-16 lg:w-full"
+      // className="absolute flex !max-w-[1000px] bg-dark-2 p-0 md:top-16 lg:w-full"
       isOpen={cashierModal.isOpen}
       onClose={() => {
         if (document.activeElement?.role === "combobox") return;
@@ -298,6 +298,8 @@ const Cashier = () => {
         cashierModal.closeModal();
       }}
       showHeader={false}
+      className="!p-0 !max-w-[800px] md:top-16 lg:w-full"
+      contentClassName="p-0"
       ref={ref}
     >
       <div
@@ -306,14 +308,14 @@ const Cashier = () => {
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col gap-6 p-6 pt-0">
-          <div className="sticky top-0 z-[100] -mb-6 flex items-center justify-between bg-dark-2/90 py-6 backdrop-blur-sm">
+        <div className="flex w-full flex-col gap-4">
+          <div className="flex items-center justify-between border-b border-light-5 p-4">
             <span className="text-lg font-semibold leading-none text-white">
               <Trans id="cashier.tittle.1">Wallet</Trans>
             </span>
             <div className="flex items-center gap-3">
               <Select value={region} onValueChange={setRegion}>
-                <SelectTrigger className="h-8 basis-auto">
+                <SelectTrigger className="h-8 basis-auto" variant="dark">
                   <SelectValue asChild>
                     <span className="text-sm font-semibold">
                       <span className="mr-2">{currentRegion?.emoji}</span>
@@ -349,199 +351,197 @@ const Cashier = () => {
               </div>
             </div>
           </div>
-          <Tabs
-            tabs={[
-              {
-                name: <Trans id="cashier.tittle.2">Deposit</Trans>,
-                icon: DepositIcon,
-              },
-              {
-                name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
-                icon: WithdrawIcon,
-              },
-            ]}
-            containerClassName="w-full bg-dark-2"
-            tabsClassName="bg-dark-3 w-full !p-1"
-            tabNameClassName={
-              cashierType === "DEPOSIT"
-                ? "group-hover:!text-white group-aria-[selected=true]:!text-black"
-                : "group-hover:!text-white group-aria-[selected=true]:!text-white"
-            }
-            buttonClassName="!p-4"
-            showContent={false}
-            currentIndex={cashierType === "DEPOSIT" ? 0 : 1}
-            onTabChange={(index) => {
-              cashierModal.openModal({
-                type: index === 0 ? "DEPOSIT" : "WITHDRAW",
-              });
-              setCashierType(index === 0 ? "DEPOSIT" : "WITHDRAW");
-              setCurrentMethodId("");
-            }}
-          />
-          {((!wagerLockEnabled && !wagerLockLoading) ||
-            cashierType === "DEPOSIT") &&
-            currentMethod?.category !== "FIAT" &&
-            !methodsLoading && (
-              <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
-                {!(
-                  currentMethod?.category === "CRYPTO" &&
-                  cashierType === "WITHDRAW"
-                ) && (
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between text-sm font-semibold text-light-3">
-                      <span>Skins</span>
+          <div className="flex w-full flex-col gap-4 p-4 pt-0">
+            <Tabs
+              tabs={[
+                {
+                  name: <Trans id="cashier.tittle.2">Deposit</Trans>,
+                },
+                {
+                  name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
+                },
+                {
+                  name: <Trans id="cashier.tittle.4">Promocode</Trans>,
+                },
+              ]}
+              buttonClassName="h-9"
+              showContent={false}
+              currentIndex={cashierType === "DEPOSIT" ? 0 : 1}
+              onTabChange={(index) => {
+                cashierModal.openModal({
+                  type: index === 0 ? "DEPOSIT" : "WITHDRAW",
+                });
+                setCashierType(index === 0 ? "DEPOSIT" : "WITHDRAW");
+                setCurrentMethodId("");
+              }}
+              selectedButtonClassName="bg-green-5"
+              variant="gray"
+            />
+            {((!wagerLockEnabled && !wagerLockLoading) ||
+              cashierType === "DEPOSIT") &&
+              currentMethod?.category !== "FIAT" &&
+              !methodsLoading && (
+                <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
+                  {!(
+                    currentMethod?.category === "CRYPTO" &&
+                    cashierType === "WITHDRAW"
+                  ) && (
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-center justify-between text-xs font-semibold text-light-4">
+                        <span>Skins</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
+                        {methods
+                          .filter((method) => method.category === "SKINS")
+                          .map((method) => (
+                            <ProviderCard
+                              key={method.id}
+                              logo={method.metadata?.icon}
+                              name={method.metadata?.name}
+                              provider={method.provider}
+                              disabled={method.disabledCashierMethods.includes(
+                                cashierType,
+                              )}
+                              onClick={() => handleProvider.skins(method)}
+                            />
+                          ))}
+                      </div>
                     </div>
-                    <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
-                      {methods
-                        .filter((method) => method.category === "SKINS")
-                        .map((method) => (
-                          <ProviderCard
-                            key={method.id}
-                            logo={method.metadata?.icon}
-                            name={method.metadata?.name}
-                            provider={method.provider}
-                            disabled={method.disabledCashierMethods.includes(
-                              cashierType,
-                            )}
-                            onClick={() => handleProvider.skins(method)}
-                          />
-                        ))}
+                  )}
+                  {cashierType === "DEPOSIT" && (
+                    <div className="flex animate-fade-in flex-col gap-4">
+                      <span className="text-xs font-semibold text-light-4">
+                        Fiat
+                      </span>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {methods
+                          .filter(
+                            (method) =>
+                              method.category === "FIAT" &&
+                              method.subCategory !== "GIFTCARD",
+                          )
+                          .map((method) => (
+                            <ProviderCard
+                              key={method.id}
+                              logo={method.metadata?.icon}
+                              provider={method.provider}
+                              name={method.metadata?.name}
+                              showProvider={true}
+                              disabled={method.disabledCashierMethods.includes(
+                                cashierType,
+                              )}
+                              acceptedPaymentMethods={
+                                method.metadata?.acceptedPaymentMethods
+                              }
+                              onClick={() => handleProvider.fiat(method)}
+                            />
+                          ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-                {cashierType === "DEPOSIT" && (
-                  <div className="flex animate-fade-in flex-col gap-4">
-                    <span className="text-sm font-semibold text-light-3">
-                      Fiat
-                    </span>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {methods
-                        .filter(
-                          (method) =>
-                            method.category === "FIAT" &&
-                            method.subCategory !== "GIFTCARD",
-                        )
-                        .map((method) => (
-                          <ProviderCard
-                            key={method.id}
-                            logo={method.metadata?.icon}
-                            provider={method.provider}
-                            name={method.metadata?.name}
-                            showProvider={true}
-                            disabled={method.disabledCashierMethods.includes(
-                              cashierType,
-                            )}
-                            acceptedPaymentMethods={
-                              method.metadata?.acceptedPaymentMethods
-                            }
-                            onClick={() => handleProvider.fiat(method)}
-                          />
-                        ))}
-                    </div>
-                  </div>
-                )}
+                  )}
 
-                {cashierType === "DEPOSIT" && (
+                  {cashierType === "DEPOSIT" && (
+                    <div className="flex animate-fade-in flex-col gap-4">
+                      <span className="text-xs font-semibold text-light-4">
+                        Giftcards
+                      </span>
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        {methods
+                          .filter(
+                            (method) =>
+                              method.category === "FIAT" &&
+                              method.subCategory === "GIFTCARD",
+                          )
+                          .filter(
+                            (method) =>
+                              !(
+                                method.provider === "VERSOLITE" &&
+                                (!me || me.totalDeposit === 0)
+                              ),
+                          )
+                          .flatMap((method) => (
+                            <ProviderCard
+                              key={method.id}
+                              logo={method.metadata.icon}
+                              provider={method.provider}
+                              name={method.metadata.name}
+                              disabled={method.disabledCashierMethods.includes(
+                                cashierType,
+                              )}
+                              onClick={() => setCurrentMethodId(method.id)}
+                            />
+                          ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex animate-fade-in flex-col gap-4">
-                    <span className="text-sm font-semibold text-light-3">
-                      Giftcards
+                    <span className="text-xs font-semibold text-light-4">
+                      Crypto
                     </span>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                      {methods
-                        .filter(
-                          (method) =>
-                            method.category === "FIAT" &&
-                            method.subCategory === "GIFTCARD",
-                        )
-                        .filter(
-                          (method) =>
-                            !(
-                              method.provider === "VERSOLITE" &&
-                              (!me || me.totalDeposit === 0)
-                            ),
-                        )
-                        .flatMap((method) => (
-                          <ProviderCard
-                            key={method.id}
-                            logo={method.metadata.icon}
-                            provider={method.provider}
-                            name={method.metadata.name}
-                            disabled={method.disabledCashierMethods.includes(
-                              cashierType,
-                            )}
-                            onClick={() => setCurrentMethodId(method.id)}
-                          />
-                        ))}
+                    <div className="flex flex-row gap-2 max-md:flex-col">
+                      {cryptoMethods.map((method, index) => (
+                        <ProviderCard
+                          key={index}
+                          logo={method.metadata?.icon}
+                          name={method.metadata.name}
+                          provider={method.provider}
+                          active={currentMethodId === method.id}
+                          disabled={method.disabledCashierMethods.includes(
+                            cashierType,
+                          )}
+                          onClick={() => handleProvider.crypto(method)}
+                          className={
+                            cashierType === "DEPOSIT" &&
+                            currentMethod?.category === "CRYPTO"
+                              ? "md:justify-center"
+                              : ""
+                          }
+                        />
+                      ))}
                     </div>
                   </div>
-                )}
 
-                <div className="flex animate-fade-in flex-col gap-4">
-                  <span className="text-sm font-semibold text-light-3">
-                    Crypto
-                  </span>
-                  <div className="flex flex-row gap-2 max-md:flex-col">
-                    {cryptoMethods.map((method, index) => (
-                      <ProviderCard
-                        key={index}
-                        logo={method.metadata?.icon}
-                        name={method.metadata.name}
-                        provider={method.provider}
-                        active={currentMethodId === method.id}
-                        disabled={method.disabledCashierMethods.includes(
-                          cashierType,
-                        )}
-                        onClick={() => handleProvider.crypto(method)}
-                        className={
-                          cashierType === "DEPOSIT" &&
-                          currentMethod?.category === "CRYPTO"
-                            ? "md:justify-center"
-                            : ""
-                        }
-                      />
-                    ))}
-                  </div>
+                  {cashierType === "DEPOSIT" && (
+                    <div className="flex animate-fade-in flex-col gap-4">
+                      <AffiliateCode />
+                    </div>
+                  )}
                 </div>
-
-                {cashierType === "DEPOSIT" && (
-                  <div className="flex animate-fade-in flex-col gap-4">
-                    <AffiliateCode />
-                  </div>
-                )}
+              )}
+            {(wagerLockLoading || methodsLoading) && (
+              <div className="flex h-full items-center justify-center py-16">
+                <Loader2 className="size-12 animate-spin text-light-4" />
               </div>
             )}
-          {(wagerLockLoading || methodsLoading) && (
-            <div className="flex h-full items-center justify-center py-16">
-              <Loader2 className="size-12 animate-spin text-light-4" />
-            </div>
-          )}
-          {wagerLock?.data && wagerLockEnabled && (
-            <PlayRequired
-              wagered={wagerLock.data.wagered}
-              wagerToWithdraw={wagerLock.data.wagerToWithdraw}
+            {wagerLock?.data && wagerLockEnabled && (
+              <PlayRequired
+                wagered={wagerLock.data.wagered}
+                wagerToWithdraw={wagerLock.data.wagerToWithdraw}
+              />
+            )}
+            <GiftCards
+              toggled={currentMethod?.subCategory === "GIFTCARD"}
+              onBack={() => setCurrentMethodId("")}
+              type={currentMethod?.provider}
             />
-          )}
-          <GiftCards
-            toggled={currentMethod?.subCategory === "GIFTCARD"}
-            onBack={() => setCurrentMethodId("")}
-            type={currentMethod?.provider}
-          />
-          <CashierCardInfo
-            toggled={currentMethod?.provider === "NICHECLEAR"}
-            onBack={() => setCurrentMethodId("")}
-            method={currentMethod?.key}
-            region={region}
-            closeModal={cashierModal.closeModal}
-          />
+            <CashierCardInfo
+              toggled={currentMethod?.provider === "NICHECLEAR"}
+              onBack={() => setCurrentMethodId("")}
+              method={currentMethod?.key}
+              region={region}
+              closeModal={cashierModal.closeModal}
+            />
 
-          <SwappedIframe
-            toggled={currentMethod?.provider === "SWAPPED"}
-            onBack={() => {
-              setCurrentMethodId("");
-            }}
-            method={currentMethod?.key}
-            countryCode={region}
-          />
+            <SwappedIframe
+              toggled={currentMethod?.provider === "SWAPPED"}
+              onBack={() => {
+                setCurrentMethodId("");
+              }}
+              method={currentMethod?.key}
+              countryCode={region}
+            />
+          </div>
         </div>
         {cashierType === "WITHDRAW" && currentMethod?.category === "CRYPTO" && (
           <CryptoWithdraw method={currentMethod as WalletCryptoMethodType} />

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { TransitionPanel } from "./transition-panel";
 import useMeasure from "react-use-measure";
+import { TransitionPanel } from "./transition-panel";
 
 interface TabItem {
   name: string | React.ReactNode;
@@ -29,6 +29,7 @@ interface TabsProps {
   disabled?: boolean;
   mode?: "horizontal" | "vertical" | "forced-vertical";
   variant?: "default" | "dark" | "gray";
+  selectedButtonClassName?: string;
 }
 
 // Mode-based variants
@@ -84,6 +85,7 @@ const Tabs = ({
   disabled = false,
   mode = "horizontal",
   variant = "default",
+  selectedButtonClassName,
 }: TabsProps) => {
   // State for selected tab
   const [selectedIndex, setSelectedIndex] = useState(
@@ -132,6 +134,7 @@ const Tabs = ({
                 disabled && "opacity-50 pointer-events-none",
                 isSelected && tabVariants[variant].selectedTabButton,
                 !isSelected && tabVariants[variant].tabButton,
+                isSelected && selectedButtonClassName,
               )}
               tabIndex={disabled ? -1 : 0}
               role="tab"
@@ -229,3 +232,4 @@ const Tabs = ({
 };
 
 export { Tabs };
+

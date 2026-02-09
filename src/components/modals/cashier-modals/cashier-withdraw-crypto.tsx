@@ -105,6 +105,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
 
           <div className="flex w-full items-center gap-4">
             <Input
+              variant={"tertiary"}
               value={coinAmount}
               onChange={onCoinAmountChange}
               type="number"
@@ -116,6 +117,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
             <div className="text-sm text-light-3">=</div>
 
             <Input
+              variant={"tertiary"}
               value={coinAmount > 0 ? coinAmount / rate : 0}
               readOnly
               className="h-12 w-full font-semibold text-white"
@@ -138,6 +140,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
           <span className="text-sm font-semibold text-light-2">Address</span>
           <div className="flex w-full items-center gap-4">
             <Input
+              variant={"tertiary"}
               value={withdrawAddress}
               onChange={(e) => setWithdrawAddress(e.target.value)}
               placeholder={`Paste ${method?.metadata.name} address to withdraw...`}

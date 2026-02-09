@@ -20,39 +20,46 @@ const WithdrawFeeLevelLabels = {
 
 const KinguinGiftcardVariants = [
   {
-    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-5.webp",
+    gemCount: 1,
     link: "https://www.kinguin.net/category/294287/csgold-5-gift-card?referrer=csgold.bet",
-    name: "$5 Giftcard",
+    name: "Buy for $5",
+    depositAmount: 5 * 1.64,
   },
   {
-    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-10.webp",
+    gemCount: 2,
     link: "https://www.kinguin.net/category/294292/csgold-10-gift-card?referrer=csgold.bet",
-    name: "$10 Giftcard",
+    name: "Buy for $10",
+    depositAmount: 10 * 1.64,
   },
   {
-    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-25.webp",
+    gemCount: 3,
     link: "https://www.kinguin.net/category/294293/csgold-25-gift-card?referrer=csgold.bet",
-    name: "$25 Giftcard",
+    name: "Buy for $25",
+    depositAmount: 25 * 1.64,
   },
   {
-    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-50.webp",
+    gemCount: 4,
     link: "https://www.kinguin.net/category/294294/csgold-50-gift-card?referrer=csgold.bet",
-    name: "$50 Giftcard",
+    name: "Buy for $50",
+    depositAmount: 50 * 1.64,
   },
   {
-    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-100.webp",
+    gemCount: 5,
     link: "https://www.kinguin.net/category/294296/csgold-100-gift-card?referrer=csgold.bet",
-    name: "$100 Giftcard",
+    name: "Buy for $100",
+    depositAmount: 100 * 1.64,
   },
   {
-    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-250.webp",
+    gemCount: 6,
     link: "https://www.kinguin.net/category/294298/csgold-250-gift-card?referrer=csgold.bet",
-    name: "$250 Giftcard",
+    name: "Buy for $250",
+    depositAmount: 250 * 1.64,
   },
   {
-    logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-500.webp",
+    gemCount: 7,
     link: "https://www.kinguin.net/category/294299/csgold-500-gift-card?referrer=csgold.bet",
-    name: "$500 Giftcard",
+    name: "Buy for $500",
+    depositAmount: 500 * 1.64,
   },
 ];
 
@@ -95,5 +102,6 @@ export {
   ProviderColorClasses,
   VersoliteGiftcardRegex,
   VersoliteGiftcardVariants,
-  WithdrawFeeLevelLabels,
+  WithdrawFeeLevelLabels
 };
+

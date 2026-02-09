@@ -245,7 +245,6 @@ const Bets: React.FC = () => {
       case "CASES": {
         let data = BET_RESULT_MOCK_DATA.CASES as BetResultModalData;
         data.time = new Date(row.createdAt);
-        console.log("Case additional data:", row.additionalData);
         data.data[0].rows[0].content = {
           case: {
             name: row.additionalData?.case?.name || "Unknown Case",
@@ -261,9 +260,9 @@ const Bets: React.FC = () => {
           item: {
             itemData: [
               {
-                name: row.additionalData?.skin.name,
-                image: row.additionalData?.skin.imageUrl,
-                value: row.additionalData?.skin.price || 0,
+                name: row.additionalData?.skin?.name,
+                image: row.additionalData?.skin?.imageUrl,
+                value: row.additionalData?.skin?.price || 0,
               },
             ],
           },
