@@ -17,7 +17,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
   };
 
   const nextRewardLevel = levelData.find(
-    (level) => level.Level === user.currentLevel.Level + 1,
+    (level) => level.Level === user.currentLevel.level + 1,
   );
 
   const xpProgress = nextRewardLevel
@@ -51,8 +51,8 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
           <div className="flex flex-col">
             <p className="font-bold text-lg text-light-1">{user.username}</p>
             <LevelArea
-              level={user.currentLevel.Level}
-              rank={user.currentLevel.Tier}
+              level={user.currentLevel.level}
+              rank={user.currentLevel.tier}
               className="!p-0 w-fit -ml-1.5"
               showLevel
             />
@@ -71,12 +71,12 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1 px-2 py-1.5 bg-white/20 rounded-full">
             <LevelArea
-              level={user.currentLevel.Level}
-              rank={user.currentLevel.Tier}
+              level={user.currentLevel.level}
+              rank={user.currentLevel.tier}
               size="md"
             />
             <p className="text-xs text-white font-semibold">
-              {user.currentLevel.Tier}
+              {user.currentLevel.tier}
             </p>
           </div>
           <div className="flex rounded-lg bg-dark-2 h-2.5 w-full">
@@ -89,16 +89,16 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
             <LevelArea
               level={
                 nextRewardLevel
-                  ? nextRewardLevel.Level
-                  : user.currentLevel.Level
+                  ? nextRewardLevel.level
+                  : user.currentLevel.level
               }
               rank={
-                nextRewardLevel ? nextRewardLevel.Tier : user.currentLevel.Tier
+                nextRewardLevel ? nextRewardLevel.tier : user.currentLevel.tier
               }
               size="md"
             />
             <p className="text-xs text-white font-semibold">
-              {nextRewardLevel ? nextRewardLevel.Tier : user.currentLevel.Tier}
+              {nextRewardLevel ? nextRewardLevel.tier : user.currentLevel.tier}
             </p>
           </div>
         </div>

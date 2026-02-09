@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { LevelInfo } from "@/features/app/constants/level";
+import type { LevelInfo } from "@/types/level";
 
 import type { EUserRoles } from "../user/types";
 import type {
   BattleGamemodeForm,
-  BattleStates,
   BattleMode,
   BattlePlayerMode,
+  BattleStates,
 } from "./constants";
 
 type VolatilityLevel = "L" | "M" | "H" | "E";
@@ -224,7 +224,6 @@ type BattleGamemodeFormType = {
 };
 
 export type {
-  VolatilityLevel,
   BattleGamemodeFormType,
   BattlesStore,
   BattleWinnersInterface,
@@ -241,5 +240,6 @@ export type {
   RankCaseResponse,
   RewardsInfoResponse,
   TieBreakerUserInterface,
-  TPrizePoolType,
+  TPrizePoolType, VolatilityLevel
 };
+

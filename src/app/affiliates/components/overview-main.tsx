@@ -88,8 +88,8 @@ export default function OverviewMain({
         <div className="flex flex-col justify-center gap-1">
           <div className="flex items-center gap-2">
             <LevelArea
-              level={me.currentLevel.Level}
-              rank={me.currentLevel.Tier}
+              level={me.currentLevel.level}
+              rank={me.currentLevel.tier}
               role={me.role}
             />
             <span className="text-lg font-semibold text-light-1">

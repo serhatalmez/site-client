@@ -104,7 +104,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
             {!isUserEmpty && (
               <LevelArea
                 level={XpToLevel(user.xp || 0)}
-                rank={isBot ? "Iron" : user.currentLevel.Tier}
+                rank={isBot ? "Iron" : user.currentLevel.tier}
                 role={isBot ? "BOT" : user.role}
               />
             )}

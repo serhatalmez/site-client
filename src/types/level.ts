@@ -8,13 +8,17 @@ type LevelTier =
   | "Emerald"
   | "Ruby"
   | "Amethyst"
-  | "Obsidian";
+  | "Obsidian"
+  | "Ether"
+  | "Atlas";
 
 interface LevelInfo {
-  Level: number;
-  Tier: LevelTier;
-  XP: number;
+  level: number;
+  tier: LevelTier;
+  name: string;
+  xp: number;
+  keysAmount: number;
 }
 
-export type { LevelInfo };
+export type { LevelInfo, LevelTier };
 

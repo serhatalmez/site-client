@@ -37,8 +37,8 @@ const WelcomeBanner = () => {
             <div className="flex items-center gap-2 text-balance font-bold text-white">
               <span>{me.username}</span>
               <LevelArea
-                level={me.currentLevel.Level}
-                rank={me.currentLevel.Tier}
+                level={me.currentLevel.level}
+                rank={me.currentLevel.tier}
                 role={me.role}
                 size="sm"
               />
@@ -65,7 +65,7 @@ const WelcomeBanner = () => {
     );
   };
 
-  const currentTier = me?.currentLevel.Tier.toLowerCase() || "centurion";
+  const currentTier = me?.currentLevel.tier.toLowerCase() || "centurion";
   const nextTier = me?.nextTier.Tier.toLowerCase() || "senator";
   const xpProgress = me
     ? ((me.xp / me.nextTier.XP) * 100).toFixed(2) + "%"
@@ -123,7 +123,7 @@ const WelcomeBanner = () => {
           </div>
           <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:place-self-center">
             <span className="font-medium">
-              {me ? me.currentLevel.Tier : "centurion"}
+              {me ? me.currentLevel.tier : "centurion"}
             </span>
             <span className="font-semibold text-white/30">
               <span className="text-primary">{currentXP}</span> /{" "}

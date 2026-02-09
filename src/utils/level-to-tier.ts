@@ -6,7 +6,8 @@ const LevelToTier = (level: number): LevelTier => {
   const levelInfo = levelData.find((item) => item.Level === level);
 
   // If found, return the corresponding tier; otherwise, return a default tier
-  return levelInfo ? levelInfo.Tier : ("Gladiator" as LevelTier);
+  return levelInfo ? levelInfo.tier : ("Iron" as LevelTier);
 };
 
 export { LevelToTier };
+

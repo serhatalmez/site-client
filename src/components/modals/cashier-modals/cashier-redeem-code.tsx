@@ -63,11 +63,11 @@ const RedeemCode = () => {
   };
 
   return (
-    <div className="flex w-full animate-fade-in flex-col gap-4">
-      <span className="text-sm font-semibold text-light-3">
+    <div className="flex w-full animate-fade-in flex-col gap-3">
+      <span className="text-xs font-semibold text-light-4">
         Redeem Giftcard
       </span>
-      <div className="items-bcenter flex size-full gap-3">
+      <div className="items-center flex size-full gap-3">
         <Input
           variant={"tertiary"}
           type="text"
@@ -78,11 +78,10 @@ const RedeemCode = () => {
         />
 
         <Button
-          variant="secondary"
           onClick={() => {
             mutate(code);
           }}
-          className="-z-0 h-12"
+          className="-z-0 h-11"
         >
           Redeem
         </Button>

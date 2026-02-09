@@ -3,38 +3,38 @@
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { levelData } from "@/features/app/constants/level";
 import { useAppStore } from "@/features/app/store";
 import type {
-  Info,
-  PrizePoolInfo,
-  TPrizePoolType,
+    Info,
+    PrizePoolInfo,
+    TPrizePoolType,
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import { cn } from "@/lib/utils";
 import {
-  transformRakeCaseForModal,
-  transformRankCaseForModal,
+    transformRakeCaseForModal,
+    transformRankCaseForModal,
 } from "@/utils/rewards-data-transform";
 import { settings } from "@/utils/settings";
 
 // import { fetchInfoUser, fetchRankcaseForUser } from "../api/rewards-api";
+import Coin from "@/icons/coin.svg";
 import CaseDisplay from "./case-display";
 import CreatorProgramBanner from "./footer";
+import Rakeback from "./rakeback";
 import RankCases from "./rank-cases";
 import RewardsBanner from "./rewards-banner";
-import Rakeback from "./rakeback";
-import Coin from "@/icons/coin.svg";
 
 const Rewards = () => {
   // const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
@@ -82,7 +82,7 @@ const Rewards = () => {
   //       !rankInitialized.current
   //     ) {
   //       setSelectedRank(
-  //         me.currentLevel.Tier.toLowerCase() as (typeof levels)[number],
+  //         me.currentLevel.tier.toLowerCase() as (typeof levels)[number],
   //       );
   //       rankInitialized.current = true;
   //     }

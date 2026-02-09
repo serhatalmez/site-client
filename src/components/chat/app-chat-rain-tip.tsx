@@ -35,8 +35,8 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
           }
         >
           <LevelArea
-            level={user.currentLevel.Level}
-            rank={user.currentLevel.Tier}
+            level={user.currentLevel.level}
+            rank={user.currentLevel.tier}
             role={user.role}
             size={"md"}
           />
@@ -55,4 +55,3 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
 };
 
 export { ChatRainTipMessage };
-

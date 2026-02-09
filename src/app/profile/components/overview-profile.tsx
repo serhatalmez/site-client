@@ -57,8 +57,8 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
               <Trans id="profile.overview.level">Level</Trans>
             </div>
             <LevelArea
-              level={me.currentLevel.Level}
-              rank={me.currentLevel.Tier}
+              level={me.currentLevel.level}
+              rank={me.currentLevel.tier}
               role={me.role}
               showLevel
             />
@@ -69,7 +69,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold text-light-1">
-                {me.currentLevel.Tier}
+                {me.currentLevel.tier}
               </span>
             </div>
           </div>

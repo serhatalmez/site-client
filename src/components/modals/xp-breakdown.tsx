@@ -13,13 +13,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type {
-  IXPBreakdownItem,
-  LevelInfo,
-} from "@/features/app/constants/level";
+import type { IXPBreakdownItem } from "@/features/app/constants/level";
 import { levelData } from "@/features/app/constants/level";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { LevelInfo } from "@/types/level";
 const TableHeader = ({ levelNumber }: { levelNumber: number }) => (
   <div className="flex h-14 w-32 min-w-32 max-w-32 flex-col items-center justify-center rounded-md text-xs text-[#858A99] md:text-xs lg:text-sm">
     <div>Level {levelNumber}</div>
@@ -92,7 +90,7 @@ const XPBreakdown = () => {
   const transformLevelData = (levels: LevelInfo[]): IXPBreakdownItem[] => {
     const tierGroups = levels.reduce(
       (acc: { [key: string]: LevelInfo[] }, level) => {
-        const tierKey = level.Tier;
+        const tierKey = level.tier;
         if (!acc[tierKey]) {
           acc[tierKey] = [];
         }
@@ -105,19 +103,19 @@ const XPBreakdown = () => {
     return Object.entries(tierGroups).map(
       ([tier, tierLevels]): IXPBreakdownItem => {
         const levelBreakdowns = tierLevels.map((level) => ({
-          keys: level.Reward,
-          xp: level.XP,
+          keys: level.keysAmount,
+          XP: level.xp,
           isEmpty: false,
         }));
 
         const emptySlots = 20 - levelBreakdowns.length;
         for (let i = 0; i < emptySlots; i++) {
-          levelBreakdowns.push({ keys: 0, xp: 0, isEmpty: true });
+          levelBreakdowns.push({ keys: 0, XP: 0, isEmpty: true });
         }
 
         return {
           rank: tier,
-          obtainLevel: tierLevels[0].Level,
+          obtainLevel: tierLevels[0].level,
           levels: levelBreakdowns,
         };
       },
@@ -210,7 +208,7 @@ const XPBreakdown = () => {
                   <>
                     <TableCell
                       keys={item.levels[0].keys}
-                      xp={item.levels[0].xp}
+                      xp={item.levels[0].XP}
                     />
                     {Array(4)
                       .fill(0)
@@ -233,7 +231,7 @@ const XPBreakdown = () => {
                       <TableCell
                         key={index}
                         keys={level.keys}
-                        xp={level.xp}
+                        xp={level.XP}
                         className={level.isEmpty ? "text-transparent" : ""}
                       />
                     ))

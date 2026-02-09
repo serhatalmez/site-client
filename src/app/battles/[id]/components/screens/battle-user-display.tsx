@@ -37,8 +37,8 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
         <div className="flex items-center justify-center font-semibold text-white gap-0.5">
           {!user.isBot && (
             <LevelArea
-              level={user.currentLevel.Level}
-              rank={user.currentLevel.Tier}
+              level={user.currentLevel.level}
+              rank={user.currentLevel.tier}
               role={user.role}
               size={"sm"}
             />

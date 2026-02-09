@@ -65,8 +65,8 @@ const PastWinnerCard = ({
               {user.username}
             </span>
             <LevelArea
-              level={user.currentLevel.Level}
-              rank={user.currentLevel.Tier}
+              level={user.currentLevel.level}
+              rank={user.currentLevel.tier}
             />
           </div>
         </div>

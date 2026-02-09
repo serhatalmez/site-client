@@ -352,31 +352,33 @@ const Cashier = () => {
             </div>
           </div>
           <div className="flex w-full flex-col gap-4 p-4 pt-0">
-            <Tabs
-              tabs={[
-                {
-                  name: <Trans id="cashier.tittle.2">Deposit</Trans>,
-                },
-                {
-                  name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
-                },
-                {
-                  name: <Trans id="cashier.tittle.4">Promocode</Trans>,
-                },
-              ]}
-              buttonClassName="h-9"
-              showContent={false}
-              currentIndex={cashierType === "DEPOSIT" ? 0 : 1}
-              onTabChange={(index) => {
-                cashierModal.openModal({
-                  type: index === 0 ? "DEPOSIT" : "WITHDRAW",
-                });
-                setCashierType(index === 0 ? "DEPOSIT" : "WITHDRAW");
-                setCurrentMethodId("");
-              }}
-              selectedButtonClassName="bg-green-5"
-              variant="gray"
-            />
+            {currentMethod?.subCategory !== "GIFTCARD" && (
+              <Tabs
+                tabs={[
+                  {
+                    name: <Trans id="cashier.tittle.2">Deposit</Trans>,
+                  },
+                  {
+                    name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
+                  },
+                  {
+                    name: <Trans id="cashier.tittle.4">Promocode</Trans>,
+                  },
+                ]}
+                buttonClassName="h-9"
+                showContent={false}
+                currentIndex={cashierType === "DEPOSIT" ? 0 : 1}
+                onTabChange={(index) => {
+                  cashierModal.openModal({
+                    type: index === 0 ? "DEPOSIT" : "WITHDRAW",
+                  });
+                  setCashierType(index === 0 ? "DEPOSIT" : "WITHDRAW");
+                  setCurrentMethodId("");
+                }}
+                selectedButtonClassName="bg-green-5"
+                variant="gray"
+              />
+            )}
             {((!wagerLockEnabled && !wagerLockLoading) ||
               cashierType === "DEPOSIT") &&
               currentMethod?.category !== "FIAT" &&

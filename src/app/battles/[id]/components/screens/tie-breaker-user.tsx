@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 import {
-  getPlayerModeTieStyles,
-  getPlayerModeTileColor,
+    getPlayerModeTieStyles,
+    getPlayerModeTileColor,
 } from "@/app/battles/utils/color-utils";
 import { LevelArea } from "@/components/level-area";
 import type { BattlePlayerMode } from "@/features/battles/constants";
@@ -153,8 +153,8 @@ const TieBreakerUser = ({
               }}
             >
               <LevelArea
-                level={user.currentLevel.Level || 0}
-                rank={user.currentLevel.Tier}
+                level={user.currentLevel.level || 0}
+                rank={user.currentLevel.tier}
                 role={user.role === "BOT" ? "BOT" : user.role}
                 size={"sm"}
               />

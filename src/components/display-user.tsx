@@ -95,8 +95,8 @@ const DisplayUser = ({
         )}
         {!noLevel && user.currentLevel && !isAnon && !user.placeholder && (
           <LevelArea
-            level={user.currentLevel.Level}
-            rank={user.currentLevel.Tier}
+            level={user.currentLevel.level}
+            rank={user.currentLevel.tier}
             role={user.role}
             size={levelSize}
             showLevel={showLevel}
