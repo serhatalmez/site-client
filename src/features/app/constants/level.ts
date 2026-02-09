@@ -2,12 +2,15 @@ import { LevelInfo } from "@/types/level";
 
 interface IXPBreakdownItem {
   rank: string;
-  obtainLevel: number;
-  levels: {
-    isEmpty: boolean;
-    keys: number;
-    XP: number;
-  }[];
+  levelRange: {
+    firstLevel: number;
+    lastLevel: number;
+  };
+  xpRange: {
+    firstXp: number;
+    lastXp: number;
+  };
+  levels: LevelInfo[];
 }
 
 const levelData: LevelInfo[] = [
@@ -472,5 +475,4 @@ const levelData: LevelInfo[] = [
 
 export { levelData };
 export type { IXPBreakdownItem };
-
 
