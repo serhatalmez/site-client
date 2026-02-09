@@ -117,14 +117,7 @@ const CarouselCard = ({
 
   if (mode === "carousel" && carouselContent.length > 0) {
     return (
-      <Carousel
-        opts={{
-          align: "start",
-          containScroll: "trimSnaps",
-          skipSnaps: true,
-        }}
-        className="size-full overflow-hidden !p-0"
-      >
+      <Carousel className="size-full overflow-hidden !p-0">
         <CarouselContent>
           {carouselContent.map((cardVariant, index) => (
             <CarouselItem key={index} className="basis-full">

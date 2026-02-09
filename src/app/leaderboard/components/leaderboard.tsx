@@ -7,10 +7,10 @@ import { getLeaderboard } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 
+import { LevelTier } from "@/types/level";
 import { settings } from "@/utils/settings";
 import { LBHeaderTimer } from "./lb-header-timer";
 import { TopThree } from "./leaderboard-top-three";
-import { LevelTier } from "@/features/app/constants/level";
 
 const Leaderboard = () => {
   const { data: leaderboardResponse } = useQuery({
@@ -65,9 +65,11 @@ const Leaderboard = () => {
         username: "User",
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {
-          Level: 0,
-          Tier: "Gladiator" as LevelTier,
-          XP: 0,
+          level: 0,
+          name: "Iron",
+          tier: "Iron" as LevelTier,
+          xp: 0,
+          keysAmount: 0,
         },
         isAnon: false,
         xp: 0,
@@ -149,3 +151,4 @@ const Leaderboard = () => {
 };
 
 export { Leaderboard };
+

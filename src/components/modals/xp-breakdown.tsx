@@ -2,30 +2,14 @@
 
 import Image from "next/image";
 import React from "react";
-import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import type { IXPBreakdownItem } from "@/features/app/constants/level";
 import { levelData } from "@/features/app/constants/level";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { cn } from "@/lib/utils";
 import { LevelInfo } from "@/types/level";
 import { rankToColor } from "@/utils/role-to-color";
-const TableHeader = ({ levelNumber }: { levelNumber: number }) => (
-  <div className="flex h-14 w-32 min-w-32 max-w-32 flex-col items-center justify-center rounded-md text-xs text-[#858A99] md:text-xs lg:text-sm">
-    <div>Level {levelNumber}</div>
-    <div>Max XP</div>
-  </div>
-);
 
 const formatNumber = (num: number): string => {
   if (num === 0) return "0";
@@ -37,45 +21,6 @@ const formatNumber = (num: number): string => {
   }
   return num.toString();
 };
-
-const TableCell = ({
-  keys,
-  xp,
-  className,
-}: {
-  keys: number;
-  xp: number;
-  className?: string;
-}) => (
-  <div
-    className={twMerge(
-      "flex h-14 w-32 min-w-32 max-w-32 flex-col items-center justify-center rounded-md border border-gray-b bg-dark-1 text-[#858A99]",
-      "text-xs md:text-xs lg:text-sm",
-      className,
-    )}
-  >
-    <div>{keys} Keys</div>
-    <div>{formatNumber(xp)} XP</div>
-  </div>
-);
-
-const RankCell = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => (
-  <div
-    className={twMerge(
-      "flex h-14 w-36 min-w-36 max-w-36 items-center justify-center rounded-md border border-gray-b bg-dark-1 text-[#858A99]",
-      "text-xs md:text-xs lg:text-sm",
-      className,
-    )}
-  >
-    {children}
-  </div>
-);
 
 const XPBreakdown = () => {
   const { isOpen, closeModal } = useModal(EModalType.XP_BREAKDOWN);

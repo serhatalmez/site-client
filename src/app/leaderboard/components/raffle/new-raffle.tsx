@@ -6,10 +6,10 @@ import { useLeaderboardStore } from "@/features/leaderboard/store";
 import type { LeaderboardEntryForTable } from "@/features/leaderboard/types";
 
 import { RAFFLE_PRIZE_DISTRIBUTION } from "@/features/leaderboard/constants";
+import { LevelTier } from "@/types/level";
 import { LBHeaderTimer } from "../lb-header-timer";
 import { LeaderboardEntriesTable } from "../leaderboard-entries";
 import PastRaffle from "./past-raffle";
-import { LevelTier } from "@/features/app/constants/level";
 
 export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
   const { leaderboard } = useLeaderboardStore();
@@ -40,9 +40,11 @@ export default function LeaderBoardNewRaffle({ endDate }: { endDate: string }) {
         username: "User",
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {
-          Level: 0,
-          Tier: "Gladiator" as LevelTier,
-          XP: 0,
+          level: 0,
+          name: "Iron",
+          tier: "Iron" as LevelTier,
+          xp: 0,
+          keysAmount: 0,
         },
         isAnon: false,
         xp: 0,

@@ -1040,6 +1040,11 @@ msgstr "Depositar"
 msgid "cashier.tittle.3"
 msgstr "Sacar"
 
+#. js-lingui-explicit-id
+#: src/components/modals/cashier.tsx
+msgid "cashier.tittle.4"
+msgstr ""
+
 #: src/app/upgrader/game/upgrader-items-list.tsx
 #: src/app/upgrader/game/upgrader-items-list.tsx
 msgid "Price Descending"

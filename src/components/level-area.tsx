@@ -3,8 +3,8 @@ import { cva } from "class-variance-authority";
 import Image from "next/image";
 import React from "react";
 
-import type { LevelTier } from "@/features/app/constants/level";
 import { cn } from "@/lib/utils";
+import { LevelTier } from "@/types/level";
 
 const levelAreaVariants = cva(
   "group/rank flex cursor-pointer items-center justify-center font-semibold",
