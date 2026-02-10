@@ -1,11 +1,10 @@
 import { Checkbox } from "@headlessui/react";
 import { Trans } from "@lingui/react/macro";
-import { ChevronLeft } from "lucide-react";
+import { CheckIcon, ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
 
 import type { IProfileUser } from "@/features/user/types";
-import CheckIcon from "@/icons/check.svg";
 import CoinIcon from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { XpToLevel } from "@/utils/xp-to-level";
@@ -32,54 +31,57 @@ function TipModalConfirm({
   if (!receiverProfile) return null;
 
   return (
-    <div className="flex flex-col  gap-8">
-      <div className="flex flex-col  gap-4">
-        <span className="text-sm font-medium text-light-3">
-          {" "}
-          <Trans id="tip.modal.confirmation_user">User</Trans>
-        </span>
-        <div className="flex h-6 w-full items-center gap-2">
-          {receiverProfile.avatar ? (
-            <Image
-              width={24}
-              height={24}
-              src={receiverProfile.avatar}
-              alt="User Avatar"
-              className="size-6 rounded-md"
-            />
-          ) : (
-            <div className="relative flex size-10 items-center justify-center rounded-xl border-2 border-primary bg-dark-3 text-sm font-bold uppercase text-primary">
-              {receiverProfile.username?.charAt(0) ?? "?"}
-            </div>
-          )}
-          <span className="font-medium text-light-1">
-            {receiverProfile.username ?? (
-              <Trans id="tip.modal.confirmation_unknown">Unknown</Trans>
-            )}
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-8">
+        <div className="flex flex-col gap-3">
+          <span className="text-xs font-semibold text-light-4">
+            <Trans id="tip.modal.confirmation_user">User</Trans>
           </span>
-          <LevelArea
-            level={XpToLevel(receiverProfile.currentLevel?.xp || 0)}
-            rank={receiverProfile.currentLevel?.tier}
-            role={receiverProfile.role}
-            size={"sm"}
-          />
+          <div className="flex h-6 w-full items-center gap-2">
+            {receiverProfile.avatar ? (
+              <div className="flex items-center gap-2">
+                <Image
+                  width={24}
+                  height={24}
+                  src={receiverProfile.avatar}
+                  alt="User Avatar"
+                  className="size-6 rounded-md"
+                />
+                <LevelArea
+                  level={XpToLevel(receiverProfile.currentLevel?.xp || 0)}
+                  rank={receiverProfile.currentLevel?.tier}
+                  role={receiverProfile.role}
+                  size={"sm"}
+                />
+              </div>
+            ) : (
+              <div className="relative flex size-10 items-center justify-center rounded-xl border-2 border-primary bg-dark-3 text-sm font-bold uppercase text-primary">
+                {receiverProfile.username?.charAt(0) ?? "?"}
+              </div>
+            )}
+            <span className="font-medium text-light-1">
+              {receiverProfile.username ?? (
+                <Trans id="tip.modal.confirmation_unknown">Unknown</Trans>
+              )}
+            </span>
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-col  gap-2">
-        <span className="text-sm font-medium text-light-3">
-          {" "}
-          <Trans id="tip.modal.confirmation_amount">Tip Amount</Trans>
-        </span>
+        <div className="flex flex-col gap-2">
+          <span className="text-xs font-semibold text-light-4">
+            <Trans id="tip.modal.confirmation_amount">Tip Amount</Trans>
+          </span>
 
-        <div className="flex items-center gap-2">
-          <CoinIcon className="size-4" />
-          <div className="text-md  font-bold text-light-1">{amount}</div>
+          <div className="flex items-center gap-2">
+            <CoinIcon className="size-4" />
+            <div className="text-md  font-bold text-light-1">{amount}</div>
+          </div>
         </div>
       </div>
 
       <DashedWarningBox
         type="warning"
+        variant="new"
         message={
           <Trans id="tip.modal.confirmation_warning">
             Never send a tip to someone you don&rsquo;t know as it could be a
@@ -98,7 +100,7 @@ function TipModalConfirm({
           checked={tipCheckboxChecked}
           onChange={setTipCheckboxChecked}
         >
-          {tipCheckboxChecked && <CheckIcon className="size-4 text-black" />}
+          {tipCheckboxChecked && <CheckIcon className="size-2 text-black" />}
         </Checkbox>
         <div
           className={cn(

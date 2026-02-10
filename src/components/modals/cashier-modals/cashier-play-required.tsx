@@ -36,6 +36,7 @@ const PlayRequired = ({ wagered, wagerToWithdraw }: PlayRequiredProps) => {
         />
       </div>
       <DashedWarningBox
+        variant="new"
         message={`To prevent abuse, you must play your deposit\’s value 
         in totality before you are able to withdraw. For example if you deposit 50 
         coins you must play through with 50 coins before withdraws are available. 
