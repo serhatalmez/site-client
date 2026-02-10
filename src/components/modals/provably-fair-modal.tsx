@@ -40,43 +40,61 @@ function ProvablyFairModal() {
       // titleIcon={<Info className="size-5 text-dark-4" />}
       title={
         <>
-          {data?.game || "Game"}{" "}
+          <span className="capitalize">
+            {data?.game.toLowerCase() || "Game"}{" "}
+          </span>
           <Trans id="provably-fair-modal.title">Information</Trans>
         </>
       }
       className="!w-[400px]"
     >
-      <div className="space-y-4">
+      <div>
         {seedPair?.data && (
-          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-            <div className="space-y-3">
-              <div className="group">
-                <Label className="text-white">Client Seed</Label>
-                <CopyableField
-                  text={seedPair.data.currentSeed.clientSeed}
-                  label="clientSeed"
-                />
+          <div>
+            <div className="flex flex-col gap-4">
+              <div className="group flex flex-col gap-3">
+                <Label className="text-light-4 text-xs font-semibold">
+                  Client Seed
+                </Label>
+                <div className="p-4 bg-dark-2 rounded-lg">
+                  <CopyableField
+                    text={seedPair.data.currentSeed.clientSeed}
+                    label="clientSeed"
+                  />
+                </div>
               </div>
-              <div className="group">
-                <Label className="text-white">Server Seed</Label>
-                <CopyableField
-                  text={seedPair.data.currentSeed.serverSeed}
-                  label="serverSeed"
-                />
+              <div className="group flex flex-col gap-3">
+                <Label className="text-light-4 text-xs font-semibold">
+                  Server Seed
+                </Label>
+                <div className="p-4 bg-dark-2 rounded-lg">
+                  <CopyableField
+                    text={seedPair.data.currentSeed.serverSeed}
+                    label="serverSeed"
+                  />
+                </div>
               </div>
-              <div className="group">
-                <Label className="text-white">Nonce</Label>
-                <CopyableField
-                  text={seedPair.data.currentSeed.nonce.toString()}
-                  label="nonce"
-                />
+              <div className="group flex flex-col gap-3">
+                <Label className="text-light-4 text-xs font-semibold">
+                  Nonce
+                </Label>
+                <div className="p-4 bg-dark-2 rounded-lg">
+                  <CopyableField
+                    text={seedPair.data.currentSeed.nonce.toString()}
+                    label="nonce"
+                  />
+                </div>
               </div>
-              <div className="group">
-                <Label className="text-white">Next Server Seed</Label>
-                <CopyableField
-                  text={seedPair.data.nextSeed.serverSeed}
-                  label="nextServerSeed"
-                />
+              <div className="group flex flex-col gap-3">
+                <Label className="text-light-4 text-xs font-semibold">
+                  Next Server Seed
+                </Label>
+                <div className="p-4 bg-dark-2 rounded-lg">
+                  <CopyableField
+                    text={seedPair.data.nextSeed.serverSeed}
+                    label="nextServerSeed"
+                  />
+                </div>
               </div>
             </div>
           </div>
