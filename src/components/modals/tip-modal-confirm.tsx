@@ -12,6 +12,7 @@ import { XpToLevel } from "@/utils/xp-to-level";
 import { LevelArea } from "../level-area";
 import { Button } from "../ui/button";
 import DashedWarningBox from "../ui/dashed-warning-box";
+import UserAvatar from "../user-avatar";
 
 interface TipModalConfirmProps {
   receiverProfile?: IProfileUser;
@@ -40,12 +41,12 @@ function TipModalConfirm({
           <div className="flex h-6 w-full items-center gap-2">
             {receiverProfile.avatar ? (
               <div className="flex items-center gap-2">
-                <Image
-                  width={24}
-                  height={24}
-                  src={receiverProfile.avatar}
-                  alt="User Avatar"
-                  className="size-6 rounded-md"
+                <UserAvatar
+                  imageSrc={receiverProfile.avatar}
+                  alt={receiverProfile.username}
+                  size={24}
+                  rounded="md"
+                  className="text-light-1 bg-dark-2"
                 />
                 <LevelArea
                   level={XpToLevel(receiverProfile.currentLevel?.xp || 0)}

@@ -1,10 +1,10 @@
 "use client";
+import { useAppStore } from "@/features/app/store";
+import Anon from "@/icons/anonymous.svg";
+import { Avatar, AvatarFallback, AvatarImage } from "facehash";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
-
-import { useAppStore } from "@/features/app/store";
-import Anon from "@/icons/anonymous.svg";
 
 import { LevelInfo } from "@/types/level";
 import { LevelArea } from "./level-area";
@@ -73,22 +73,44 @@ const DisplayUser = ({
     >
       <div className={twMerge("flex items-center gap-2", className)}>
         {user.avatar && user.username && !isAnon && (
-          <Image
-            src={
-              user.avatar ??
-              "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
-            }
-            alt={user.username}
-            width={avatarSize || 32}
-            height={avatarSize || 32}
-            className={twMerge(
-              "overflow-hidden",
-              borderColor && `border border-${borderColor}`,
-              avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
-              onClick && "cursor-pointer",
-            )}
+          <Avatar
             onClick={onClick}
-          />
+            style={{
+              width: avatarSize || 32,
+              height: avatarSize || 32,
+            }}
+          >
+            <AvatarImage
+              src={
+                user.avatar ??
+                "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
+              }
+              alt={user.username}
+              width={avatarSize || 32}
+              height={avatarSize || 32}
+              className={twMerge(
+                "overflow-hidden",
+                borderColor && `border border-${borderColor}`,
+                avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
+                onClick && "cursor-pointer",
+              )}
+            />
+            <AvatarFallback name={user.username} />
+          </Avatar>
+          // <Image
+          //   src={
+          //   }
+          //   alt={user.username}
+          //   width={avatarSize || 32}
+          //   height={avatarSize || 32}
+          //   className={twMerge(
+          //     "overflow-hidden",
+          //     borderColor && `border border-${borderColor}`,
+          //     avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
+          //     onClick && "cursor-pointer",
+          //   )}
+          //   onClick={onClick}
+          // />
         )}
         {!noLevel && user.currentLevel && !isAnon && !user.placeholder && (
           <LevelArea

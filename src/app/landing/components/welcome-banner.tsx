@@ -7,6 +7,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
+import UserAvatar from "@/components/user-avatar";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -22,14 +23,14 @@ const WelcomeBanner = () => {
     if (me) {
       return (
         <>
-          <Image
-            src={me.avatar}
+          <UserAvatar
+            imageSrc={me.avatar}
             alt={me.username}
-            width={48}
-            height={48}
-            unoptimized
-            className="rounded-lg border border-white/20"
+            size={48}
+            rounded="lg"
+            className="border border-white/20"
           />
+
           <div className="flex flex-col gap-1">
             <span className="text-sm text-primary">
               <Trans id="landing.user.section.tittle.1">Welcome back,</Trans>

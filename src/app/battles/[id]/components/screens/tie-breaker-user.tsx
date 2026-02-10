@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 import {
-    getPlayerModeTieStyles,
-    getPlayerModeTileColor,
+  getPlayerModeTieStyles,
+  getPlayerModeTileColor,
 } from "@/app/battles/utils/color-utils";
 import { LevelArea } from "@/components/level-area";
 import type { BattlePlayerMode } from "@/features/battles/constants";
@@ -11,6 +11,7 @@ import type { TieBreakerUserInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { formatName } from "@/utils/format-name";
 
+import UserAvatar from "@/components/user-avatar";
 import { TILE_WIDTH } from "./og-post-game";
 
 export interface TieBreakerUserProps {
@@ -94,14 +95,13 @@ const TieBreakerUser = ({
             delay: user.isWinner && displayWinner ? 0.1 : 0,
           }}
         >
-          <Image
-            src={
+          <UserAvatar
+            imageSrc={
               user.avatar ||
               "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
             }
             alt="Avatar"
-            width={32}
-            height={32}
+            size={32}
             className={cn(
               "z-10 size-8 rounded-full",
               user.isWinner && "z-[25]",

@@ -1,5 +1,6 @@
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
+import UserAvatar from "@/components/user-avatar";
 import { levelData } from "@/features/app/constants/level";
 import { IMinUser } from "@/features/user/types";
 import { rankToColor } from "@/utils/role-to-color";
@@ -39,10 +40,9 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
               <div className="absolute left-0 top-0 size-14 rounded-full border border-green-5 opacity-10"></div>
               <div className="relative z-50 flex size-11 items-center justify-center rounded-full border-2 border-green-5">
                 <div className="absolute left-1.5 top-1.5 size-7 rounded-full bg-green-5 blur-md"></div>
-                <Image
-                  width={48}
-                  height={48}
-                  src={user.avatar}
+                <UserAvatar
+                  size={36}
+                  imageSrc={user.avatar}
                   alt="User Avatar"
                   className="z-50 rounded-full"
                 />

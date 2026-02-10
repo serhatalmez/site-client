@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { memo, useMemo } from "react";
 
+import UserAvatar from "@/components/user-avatar";
 import { BattleMode, BattlePlayerMode } from "@/features/battles/constants";
 import type {
   CaseBattleInterface,
@@ -41,16 +42,15 @@ const BattleUser = memo(
               zIndex: 10 + index,
             }}
           >
-            <Image
-              src={
+            <UserAvatar
+              imageSrc={
                 user.avatar ||
-                `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
+                "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
               }
-              alt="Avatar"
-              className="size-8 rounded-full ring-2 ring-dark-1"
-              width={40}
-              height={40}
-              style={{ objectFit: "cover" }}
+              alt={user.username}
+              size={40}
+              rounded="full"
+              className="text-light-1 bg-dark-2"
             />
           </div>
         ) : (

@@ -146,30 +146,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             </TooltipProvider>
           </div>
           <div className="flex w-full flex-row items-start gap-4">
-            {/* <div className="flex w-fit flex-col gap-4">
-              <span className="text-xs font-semibold text-light-3">Avatar</span>
-              <div className="flex items-center gap-2.5">
-                <Image
-                  src={me.avatar}
-                  alt="avatar"
-                  width={48}
-                  height={48}
-                  className="rounded"
-                />
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="h-full px-6 py-3 text-light-4"
-                  // TODO IMPLEMENT UPLOAD AVATAR
-                >
-                  Upload Photo
-                </Button>
-              </div>
-            </div> */}
             <div className="flex w-full flex-col gap-4">
-              {/* <span className="text-xs font-semibold text-light-3">
-                Username
-              </span> */}
               <div className="flex items-center gap-2.5">
                 <Input
                   variant={"secondary"}

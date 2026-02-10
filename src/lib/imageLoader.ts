@@ -16,7 +16,6 @@ const isDev = process.env.NODE_ENV === "development";
 // eslint-disable-next-line import/no-anonymous-default-export
 export default ({ src, width, quality }: ImageLoaderProps) => {
   if (isDev) return src;
-
   const fullSrc = new URL(src, imgproxyBaseUrl).toString();
 
   const path = generateUrl(

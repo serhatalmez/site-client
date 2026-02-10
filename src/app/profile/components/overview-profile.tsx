@@ -7,6 +7,7 @@ import Image from "next/image";
 import CopyableField, { IconSize } from "@/components/copyable-field";
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
+import UserAvatar from "@/components/user-avatar";
 import { useAppStore } from "@/features/app/store";
 import { logout } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
@@ -36,12 +37,12 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
                 <div className="absolute left-0 top-0 size-16 rounded-full border border-green-5 opacity-10"></div>
                 <div className="relative z-50 flex size-14 items-center justify-center rounded-full border-2 border-green-5">
                   <div className="absolute left-3.5 top-2.5 size-8 rounded-full bg-green-5 blur-md"></div>
-                  <Image
-                    width={48}
-                    height={48}
-                    src={me.avatar}
-                    alt="User Avatar"
-                    className="z-50 rounded-full"
+                  <UserAvatar
+                    imageSrc={me.avatar}
+                    alt={me.username}
+                    size={48}
+                    rounded="full"
+                    className="z-50 bg-dark-1 text-light-1"
                   />
                 </div>
               </div>

@@ -28,6 +28,7 @@ import { commafy } from "@/utils/commafy";
 
 import { LevelArea } from "../level-area";
 import { Input } from "../ui/input";
+import UserAvatar from "../user-avatar";
 import OtherProfileStat from "./other-profile-stat";
 
 const OtherProfile = () => {
@@ -97,7 +98,7 @@ const OtherProfile = () => {
 
   return (
     <Modal
-      className="w-[574px] bg-dark-2"
+      className="w-[574px]"
       isOpen={otherProfileModal.isOpen}
       onClose={() => {
         setTipOpen(false);
@@ -112,12 +113,12 @@ const OtherProfile = () => {
           <div className="flex items-start justify-between gap-2">
             <div className="flex w-full items-center gap-4">
               <div className="flex size-14 items-center justify-center">
-                <Image
-                  src={profileData.avatar || ""}
-                  alt="avatar"
-                  width={56}
-                  height={56}
-                  className="size-14 rounded-lg"
+                <UserAvatar
+                  imageSrc={profileData.avatar}
+                  className="bg-dark-2 text-light-1"
+                  alt={profileData.username}
+                  size={56}
+                  rounded="lg"
                 />
               </div>
               <div className="flex flex-col justify-between gap-3">
