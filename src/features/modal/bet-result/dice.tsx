@@ -1,9 +1,9 @@
 import { CoinDisplayer } from "@/components/coin-displayer";
 import { BetResultModalData } from "@/components/modals/bet-result";
+import XMarkFull from "@/icons/close.svg";
 import Percentage from "@/icons/percentage.svg";
 import Triangle from "@/icons/triangle.svg";
 import Win from "@/icons/win.svg";
-import XMarkFull from "@/icons/XmarkFull.svg";
 
 const Dice_Dummy_Data: BetResultModalData = {
   title: "Dice Result",

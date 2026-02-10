@@ -344,7 +344,7 @@ const Cashier = () => {
                 </SelectContent>
               </Select>
               <div
-                className="cursor-pointer text-light-4 transition-colors hover:text-light-4"
+                className="cursor-pointer text-light-3 transition-colors hover:text-light-4"
                 onClick={cashierModal.closeModal}
               >
                 <CloseIcon className="size-3" />
@@ -384,36 +384,37 @@ const Cashier = () => {
               currentMethod?.category !== "FIAT" &&
               !methodsLoading && (
                 <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
-                  {!(
-                    currentMethod?.category === "CRYPTO" &&
-                    cashierType === "WITHDRAW"
-                  ) && (
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-center justify-between text-xs font-semibold text-light-4">
-                        <span>Skins</span>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
-                        {methods
-                          .filter((method) => method.category === "SKINS")
-                          .map((method) => (
-                            <ProviderCard
-                              key={method.id}
-                              logo={method.metadata?.icon}
-                              name={method.metadata?.name}
-                              provider={method.provider}
-                              disabled={method.disabledCashierMethods.includes(
-                                cashierType,
-                              )}
-                              onClick={() => handleProvider.skins(method)}
-                            />
-                          ))}
-                      </div>
+                  <div className="flex animate-fade-in flex-col gap-4">
+                    <span className="text-xs font-semibold text-light-4">
+                      Crypto
+                    </span>
+                    <div className="flex flex-row gap-2 max-md:flex-col">
+                      {cryptoMethods.map((method, index) => (
+                        <ProviderCard
+                          key={index}
+                          logo={method.metadata?.icon}
+                          name={method.metadata.name}
+                          provider={method.provider}
+                          active={currentMethodId === method.id}
+                          disabled={method.disabledCashierMethods.includes(
+                            cashierType,
+                          )}
+                          onClick={() => handleProvider.crypto(method)}
+                          className={
+                            cashierType === "DEPOSIT" &&
+                            currentMethod?.category === "CRYPTO"
+                              ? "md:justify-center"
+                              : ""
+                          }
+                        />
+                      ))}
                     </div>
-                  )}
+                  </div>
+
                   {cashierType === "DEPOSIT" && (
                     <div className="flex animate-fade-in flex-col gap-4">
                       <span className="text-xs font-semibold text-light-4">
-                        Fiat
+                        Cash
                       </span>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                         {methods
@@ -477,32 +478,32 @@ const Cashier = () => {
                     </div>
                   )}
 
-                  <div className="flex animate-fade-in flex-col gap-4">
-                    <span className="text-xs font-semibold text-light-4">
-                      Crypto
-                    </span>
-                    <div className="flex flex-row gap-2 max-md:flex-col">
-                      {cryptoMethods.map((method, index) => (
-                        <ProviderCard
-                          key={index}
-                          logo={method.metadata?.icon}
-                          name={method.metadata.name}
-                          provider={method.provider}
-                          active={currentMethodId === method.id}
-                          disabled={method.disabledCashierMethods.includes(
-                            cashierType,
-                          )}
-                          onClick={() => handleProvider.crypto(method)}
-                          className={
-                            cashierType === "DEPOSIT" &&
-                            currentMethod?.category === "CRYPTO"
-                              ? "md:justify-center"
-                              : ""
-                          }
-                        />
-                      ))}
+                  {!(
+                    currentMethod?.category === "CRYPTO" &&
+                    cashierType === "WITHDRAW"
+                  ) && (
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-center justify-between text-xs font-semibold text-light-4">
+                        <span>Skins</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
+                        {methods
+                          .filter((method) => method.category === "SKINS")
+                          .map((method) => (
+                            <ProviderCard
+                              key={method.id}
+                              logo={method.metadata?.icon}
+                              name={method.metadata?.name}
+                              provider={method.provider}
+                              disabled={method.disabledCashierMethods.includes(
+                                cashierType,
+                              )}
+                              onClick={() => handleProvider.skins(method)}
+                            />
+                          ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {cashierType === "DEPOSIT" && (
                     <div className="flex animate-fade-in flex-col gap-4">

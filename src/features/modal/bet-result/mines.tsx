@@ -1,9 +1,9 @@
 import { CoinDisplayer } from "@/components/coin-displayer";
 import { BetResultModalData } from "@/components/modals/bet-result";
+import XMarkFull from "@/icons/close.svg";
 import Mines from "@/icons/mines.svg";
 import Safe from "@/icons/safe.svg";
 import Win from "@/icons/win.svg";
-import XMarkFull from "@/icons/XmarkFull.svg";
 
 const Mines_Dummy_Data: BetResultModalData = {
   title: "Mines Result",

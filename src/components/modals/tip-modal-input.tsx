@@ -33,7 +33,7 @@ function TipModalInput({
         </span>
 
         <Input
-          className="h-[42px]"
+          className="h-10"
           placeholder={i18n._({
             id: "tip.modal.enter_username",
             message: "Enter username or ID",
@@ -51,7 +51,7 @@ function TipModalInput({
 
         <div className="flex w-full items-center gap-2">
           <Input
-            className="h-[42px] text-xs !font-medium"
+            className="h-10 text-xs !font-medium"
             placeholder={i18n._({
               id: "tip.modal.enter_amount",
               message: "Enter tip amount",

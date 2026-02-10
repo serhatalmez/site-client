@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { DiceGameData, DiceResultBox, RollType } from "@/features/dice/types";
 import { soundManager } from "@/features/sound/sound-manager";
-import XMarkFull from "@/icons/XmarkFull.svg";
+import XMarkFull from "@/icons/close.svg";
 import Dice from "@/icons/dice.svg";
 import DownArrow from "@/icons/down_arrow.svg";
 import Percentage from "@/icons/percentage.svg";
