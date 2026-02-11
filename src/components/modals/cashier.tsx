@@ -389,25 +389,31 @@ const Cashier = () => {
                       Crypto
                     </span>
                     <div className="flex flex-row gap-2 max-md:flex-col">
-                      {cryptoMethods.map((method, index) => (
-                        <ProviderCard
-                          key={index}
-                          logo={method.metadata?.icon}
-                          name={method.metadata.name}
-                          provider={method.provider}
-                          active={currentMethodId === method.id}
-                          disabled={method.disabledCashierMethods.includes(
-                            cashierType,
-                          )}
-                          onClick={() => handleProvider.crypto(method)}
-                          className={
-                            cashierType === "DEPOSIT" &&
-                            currentMethod?.category === "CRYPTO"
-                              ? "md:justify-center"
-                              : ""
-                          }
-                        />
-                      ))}
+                      {cryptoMethods
+                        .sort(
+                          (a, b) =>
+                            (b.metadata.sortWeight ?? 0) -
+                            (a.metadata.sortWeight ?? 0),
+                        )
+                        .map((method, index) => (
+                          <ProviderCard
+                            key={index}
+                            logo={method.metadata?.icon}
+                            name={method.metadata.name}
+                            provider={method.provider}
+                            active={currentMethodId === method.id}
+                            disabled={method.disabledCashierMethods.includes(
+                              cashierType,
+                            )}
+                            onClick={() => handleProvider.crypto(method)}
+                            className={
+                              cashierType === "DEPOSIT" &&
+                              currentMethod?.category === "CRYPTO"
+                                ? "md:justify-center"
+                                : ""
+                            }
+                          />
+                        ))}
                     </div>
                   </div>
 
@@ -422,6 +428,11 @@ const Cashier = () => {
                             (method) =>
                               method.category === "FIAT" &&
                               method.subCategory !== "GIFTCARD",
+                          )
+                          .sort(
+                            (a, b) =>
+                              (b.metadata.sortWeight ?? 0) -
+                              (a.metadata.sortWeight ?? 0),
                           )
                           .map((method) => (
                             <ProviderCard
@@ -454,6 +465,11 @@ const Cashier = () => {
                             (method) =>
                               method.category === "FIAT" &&
                               method.subCategory === "GIFTCARD",
+                          )
+                          .sort(
+                            (a, b) =>
+                              (b.metadata.sortWeight ?? 0) -
+                              (a.metadata.sortWeight ?? 0),
                           )
                           .filter(
                             (method) =>
@@ -489,6 +505,11 @@ const Cashier = () => {
                       <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
                         {methods
                           .filter((method) => method.category === "SKINS")
+                          .sort(
+                            (a, b) =>
+                              (b.metadata.sortWeight ?? 0) -
+                              (a.metadata.sortWeight ?? 0),
+                          )
                           .map((method) => (
                             <ProviderCard
                               key={method.id}

@@ -6,6 +6,7 @@ interface TransactionMetadataInterface {
   network: string;
   networkIcon: string;
   defaultCurrency: string;
+  sortWeight?: number;
   acceptedPaymentMethods?: {
     name: string;
     icon: string;
@@ -70,10 +71,11 @@ interface WalletCryptoMethodType extends WalletMethodType {
 
 export { WithdrawFeeLevelEnum };
 
-export type {
-  CryptoAddressResponseType,
-  RequiredWagerResponseType,
-  TransactionMetadataInterface,
-  WalletCryptoMethodType,
-  WalletMethodType,
-};
+  export type {
+    CryptoAddressResponseType,
+    RequiredWagerResponseType,
+    TransactionMetadataInterface,
+    WalletCryptoMethodType,
+    WalletMethodType
+  };
+
