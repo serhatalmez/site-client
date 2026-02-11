@@ -79,9 +79,9 @@ const Modal = memo(
                       onClick={() => {
                         onClose();
                       }}
-                      className="size-[34px]"
+                      className="!size-3 p-0"
                     >
-                      <CloseIcon className="size-4" />
+                      <CloseIcon className="!size-3" />
                     </Button>
                   )}
                 </div>

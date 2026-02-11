@@ -68,12 +68,12 @@ function TipModalConfirm({
           </div>
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col h-full justify-between gap-3">
           <span className="text-xs font-semibold text-light-4">
             <Trans id="tip.modal.confirmation_amount">Tip Amount</Trans>
           </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 h-6">
             <CoinIcon className="size-4" />
             <div className="text-md  font-bold text-light-1">{amount}</div>
           </div>
@@ -118,7 +118,7 @@ function TipModalConfirm({
 
       <div className="flex items-center justify-between gap-4">
         <Button
-          variant={"ghost"}
+          variant={"link"}
           className="h-full w-20"
           onClick={onBack}
           size={"sm"}
@@ -129,7 +129,7 @@ function TipModalConfirm({
 
         <div className="flex h-full items-center sm:mb-2 sm:h-10">
           <Button
-            className="size-full"
+            className="h-full w-fit px-5"
             variant={"green"}
             onClick={onConfirm}
             disabled={!tipCheckboxChecked}

@@ -16,7 +16,7 @@ const buttonVariants = cva(
         white: "bg-light-1 text-dark-3 hover:bg-[#E6E6E6]",
         brokenWhite: "bg-primary-hover text-black hover:bg-primary",
         green:
-          "bg-green-5 text-black hover:bg-[#26FF80] shadow-[inset_0_2px_0px_rgba(255,255,255,0.25)]",
+          "bg-green-5 text-black hover:bg-[#26FF80] disabled:text-light-5 shadow-[inset_0_2px_0px_rgba(255,255,255,0.25)]",
         red: "bg-red-2 text-light-1 hover:bg-red-1",
         secondary: "bg-dark-1 text-light-3 hover:bg-light-5",
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",

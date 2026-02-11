@@ -33,7 +33,7 @@ function TipModalInput({
         </span>
 
         <Input
-          className="h-10"
+          className="h-11"
           placeholder={i18n._({
             id: "tip.modal.enter_username",
             message: "Enter username or ID",
@@ -51,7 +51,7 @@ function TipModalInput({
 
         <div className="flex w-full items-center gap-2">
           <Input
-            className="h-10 text-xs !font-medium"
+            className="h-11 text-xs !font-medium"
             placeholder={i18n._({
               id: "tip.modal.enter_amount",
               message: "Enter tip amount",
@@ -62,8 +62,10 @@ function TipModalInput({
             type="number"
             variant={"tertiary"}
           />
+        </div>
+        <div className="flex justify-end items-center">
           <Button
-            className="h-10"
+            className="h-10 w-fit px-5"
             disabled={!tipAmount}
             variant={"green"}
             onClick={() => handleTip(playerIdentifer)}
