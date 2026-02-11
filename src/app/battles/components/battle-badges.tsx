@@ -104,8 +104,13 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className={cn(baseClass, "bg-primary")}>
-                <Logo className="text-primary-light size-3.5" />
+              <div
+                className={cn(
+                  baseClass,
+                  "bg-[#4EFFF3]/10 shadow-[inset_0_1px_0px_rgba(78,_255,_243,_0.1)]",
+                )}
+              >
+                <Logo className="text-[#4EFFF3] size-3.5" />
               </div>
             </TooltipTrigger>
             <TooltipContent>

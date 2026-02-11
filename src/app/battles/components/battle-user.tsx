@@ -9,6 +9,8 @@ import type {
 } from "@/features/battles/types";
 import Group from "@/icons/battle_group.svg";
 import Battle from "@/icons/battles.svg";
+import botToName from "@/utils/bot-to-name";
+import { isBot } from "next/dist/server/web/spec-extension/user-agent";
 
 interface BattleUserProps {
   user: DetailedBattleUserInterface;
@@ -43,12 +45,10 @@ const BattleUser = memo(
             }}
           >
             <UserAvatar
-              imageSrc={
-                user.avatar ||
-                "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
-              }
-              alt={user.username}
-              size={40}
+              imageSrc={user.avatar}
+              alt={user.isBot ? botToName(user.seat) : user.username}
+              size={32}
+              facehashSize={28}
               rounded="full"
               className="text-light-1 bg-dark-2"
             />
