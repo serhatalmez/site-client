@@ -290,7 +290,6 @@ const Cashier = () => {
 
   return (
     <Modal
-      // className="absolute flex !max-w-[1000px] bg-dark-2 p-0 md:top-16 lg:w-full"
       isOpen={cashierModal.isOpen}
       onClose={() => {
         if (document.activeElement?.role === "combobox") return;
@@ -298,8 +297,9 @@ const Cashier = () => {
         cashierModal.closeModal();
       }}
       showHeader={false}
-      className="!p-0 !max-w-[800px] md:top-16 lg:w-full"
+      className="!p-0 !max-w-[800px] lg:w-full"
       contentClassName="p-0"
+      fixed
       ref={ref}
     >
       <div

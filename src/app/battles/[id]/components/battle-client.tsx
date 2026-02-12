@@ -721,7 +721,7 @@ export default function BattleClient() {
         }
       >
         {usersWithSlots.map((user) => (
-          <>
+          <React.Fragment key={user.id}>
             {battle.state === BattleStates.PLAYING && !isTie && (
               <GameSpinner
                 key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
@@ -755,7 +755,7 @@ export default function BattleClient() {
                 className="pointer-events-auto"
               />
             )}
-          </>
+          </React.Fragment>
         ))}
       </SpinnerOverlay>
 

@@ -90,7 +90,7 @@ const CreateBattleFormItemWPercentage = ({
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-all relative flex-col overflow-hidden duration-200 ease-out cursor-pointer rounded-lg bg-dark-1 hover:bg-light-5 md:col-span-2 2xl:col-span-2",
+        "flex w-full h-full transition-all relative flex-col overflow-hidden duration-200 ease-out cursor-pointer rounded-lg bg-dark-1 hover:bg-light-5 md:col-span-2 2xl:col-span-4",
       )}
     >
       {disabled && (

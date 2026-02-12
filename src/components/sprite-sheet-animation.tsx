@@ -8,6 +8,7 @@ interface SpriteSheetAnimationProps {
   src: string;
   loop: boolean;
   columns: number;
+  className?: string;
   pause?: boolean;
   onBlurChange?: (blurIntensity: number) => void;
 }
@@ -21,6 +22,7 @@ const SpriteSheetAnimation = ({
   loop = true,
   columns,
   pause = false,
+  className,
   onBlurChange,
 }: SpriteSheetAnimationProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -145,7 +147,7 @@ const SpriteSheetAnimation = ({
     pause,
   ]);
 
-  return <canvas ref={canvasRef} style={{ imageRendering: "pixelated" }} />;
+  return <canvas ref={canvasRef} className={className} />;
 };
 
 export { SpriteSheetAnimation };

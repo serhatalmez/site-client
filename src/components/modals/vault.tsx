@@ -160,11 +160,11 @@ const Vault = () => {
 
   return (
     <Modal
-      className="absolute flex md:!max-w-[25rem]"
+      className="md:!max-w-[25rem]"
       isOpen={isOpen}
       onClose={closeModal}
       title={<Trans id="vault.gemVault">Gem Vault</Trans>}
-      layoutClassName="md:!justify-center"
+      fixed
     >
       <div className="flex size-full flex-col">
         <Tabs

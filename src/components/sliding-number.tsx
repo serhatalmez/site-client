@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId } from "react";
+import { memo, useEffect, useId, useMemo } from "react";
 import {
   MotionValue,
   motion,
@@ -16,7 +16,13 @@ const TRANSITION = {
   mass: 0.2,
 };
 
-function Digit({ value, place }: { value: number; place: number }) {
+const Digit = memo(function Digit({
+  value,
+  place,
+}: {
+  value: number;
+  place: number;
+}) {
   const valueRoundedToPlace = Math.floor(value / place) % 10;
   const initial = motionValue(0);
   const animatedValue = useSpring(initial, TRANSITION);
@@ -33,9 +39,15 @@ function Digit({ value, place }: { value: number; place: number }) {
       ))}
     </div>
   );
-}
+});
 
-function Number({ mv, number }: { mv: MotionValue<number>; number: number }) {
+const Number = memo(function Number({
+  mv,
+  number,
+}: {
+  mv: MotionValue<number>;
+  number: number;
+}) {
   const uniqueId = useId();
   const [ref, bounds] = useMeasure();
 
@@ -72,7 +84,7 @@ function Number({ mv, number }: { mv: MotionValue<number>; number: number }) {
       {number}
     </motion.span>
   );
-}
+});
 
 type SlidingNumberProps = {
   value: number;
@@ -81,56 +93,68 @@ type SlidingNumberProps = {
   maxDecimalPlaces?: number;
 };
 
-export function SlidingNumber({
+const SlidingNumber = memo(function SlidingNumber({
   value,
   padStart = false,
   decimalSeparator = ".",
   maxDecimalPlaces = 2,
 }: SlidingNumberProps) {
   const absValue = Math.abs(value);
-  const [integerPart, decimalPart] = absValue.toString().split(".");
-  const integerValue = parseInt(integerPart, 10);
-  const paddedInteger =
-    padStart && integerValue < 10 ? `0${integerPart}` : integerPart;
-  const integerDigits = paddedInteger.split("");
-  const integerPlaces = integerDigits.map((_, i) =>
-    Math.pow(10, integerDigits.length - i - 1),
-  );
 
-  // Truncate decimal part if maxDecimalPlaces is specified
-  const truncatedDecimalPart =
-    maxDecimalPlaces > 0
-      ? (decimalPart || "")
-          .slice(0, maxDecimalPlaces)
-          .padEnd(maxDecimalPlaces, "0")
-      : decimalPart;
+  const { integerDigits, integerPlaces, integerValue, truncatedDecimalPart } =
+    useMemo(() => {
+      const [integerPart, decimalPart] = absValue.toString().split(".");
+      const parsedIntegerValue = parseInt(integerPart, 10);
+      const paddedInteger =
+        padStart && parsedIntegerValue < 10 ? `0${integerPart}` : integerPart;
+      const digits = paddedInteger.split("");
+      const places = digits.map((_, i) => Math.pow(10, digits.length - i - 1));
 
-  // Helper function to determine if comma should be placed after a digit
-  const shouldAddComma = (index: number) => {
-    const remainingDigits = integerDigits.length - index - 1;
-    return remainingDigits > 0 && remainingDigits % 3 === 0;
-  };
+      const truncated =
+        maxDecimalPlaces > 0
+          ? (decimalPart || "")
+              .slice(0, maxDecimalPlaces)
+              .padEnd(maxDecimalPlaces, "0")
+          : decimalPart;
+
+      return {
+        integerDigits: digits,
+        integerPlaces: places,
+        integerValue: parsedIntegerValue,
+        truncatedDecimalPart: truncated,
+      };
+    }, [absValue, maxDecimalPlaces, padStart]);
+
+  const decimalValue = useMemo(() => {
+    if (!truncatedDecimalPart) return 0;
+    return parseInt(truncatedDecimalPart, 10);
+  }, [truncatedDecimalPart]);
 
   return (
     <div className="flex items-center tabular-nums">
       {value < 0 && "-"}
-      {integerDigits.map((_, index) => (
-        <div key={`digit-group-${index}`} className="flex items-center">
-          <Digit
-            key={`pos-${integerPlaces[index]}`}
-            value={integerValue}
-            place={integerPlaces[index]}
-          />
-          {shouldAddComma(index) && <span>,</span>}
-        </div>
-      ))}
+      {integerDigits.map((_, index) => {
+        const remainingDigits = integerDigits.length - index - 1;
+        const shouldAddComma = remainingDigits > 0 && remainingDigits % 3 === 0;
+
+        return (
+          <div key={`digit-group-${index}`} className="flex items-center">
+            <Digit
+              key={`pos-${integerPlaces[index]}`}
+              value={integerValue}
+              place={integerPlaces[index]}
+            />
+            {shouldAddComma && <span>,</span>}
+          </div>
+        );
+      })}
       {truncatedDecimalPart && (
         <>
           <span>{decimalSeparator}</span>
           {truncatedDecimalPart.split("").map((_, index) => (
             <Digit
               key={`decimal-${index}`}
-              value={parseInt(truncatedDecimalPart, 10)}
+              value={decimalValue}
               place={Math.pow(10, truncatedDecimalPart.length - index - 1)}
             />
           ))}
@@ -138,4 +162,6 @@ export function SlidingNumber({
       )}
     </div>
   );
-}
+});
+
+export { SlidingNumber };

@@ -25,7 +25,7 @@ const LeaderboardEntryComponent = ({
 
   if (isMobile) {
     return (
-      <div className="z-10 flex flex-col overflow-hidden rounded-lg bg-dark-2 transition-colors hover:bg-dark-1 [&>div]:flex [&>div]:items-center">
+      <div className="z-10 flex flex-col overflow-hidden rounded-lg bg-dark-1 transition-colors hover:bg-light-5 [&>div]:flex [&>div]:items-center">
         <div className="flex size-full items-center justify-between p-3">
           <DisplayUser
             user={entry.user}
@@ -58,17 +58,18 @@ const LeaderboardEntryComponent = ({
   }
 
   return (
-    <div className="bg-dark-1 hover:bg-dark-1/50 z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg p-3 text-sm transition-colors [&>div]:flex [&>div]:items-center">
-      <div
+    <div className="bg-dark-1 hover:bg-light-5 z-10 grid auto-cols-[1fr] grid-cols-leaderboard rounded-lg p-3 text-sm transition-colors [&>div]:flex [&>div]:items-center">
+      <span
         className={cn(
-          "w-fit justify-center rounded-full bg-light-5 flex items-center h-full px-2.5 font-semibold text-light-3",
-          entry.rank === 1 && "bg-yellow-2/50 text-light-1",
+          "w-fit justify-center rounded-full bg-light-5 inline-flex items-center h-full px-2.5 font-semibold text-light-3 text-xs",
+          entry.rank === 1 && "bg-green-1 text-dark-5",
           entry.rank === 2 && "text-light-2",
           entry.rank === 3 && "bg-[#5B3A1E] text-[#FF8433]",
+          entry.rank > 0 && entry.rank < 10 && "!aspect-square size-6",
         )}
       >
         {entry.rank === -1 ? "N/A" : entry.rank}
-      </div>
+      </span>
       <div>
         <DisplayUser
           user={entry.user}
@@ -113,13 +114,13 @@ const LeaderboardEntriesTable = ({
 }) => {
   return (
     <>
-      <div className="z-10 flex w-full flex-col gap-1.5">
-        <div className="text-light-2 grid-cols-leaderboard flex-row-reverse justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold max-md:flex md:grid">
+      <div className="z-10 flex w-full flex-col">
+        <div className="text-light-4 grid-cols-leaderboard flex-row-reverse justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold max-md:flex md:grid">
           <div className="ml-2 flex items-center justify-start">#</div>
 
-          <div className="uppercase">User</div>
-          <div className="uppercase max-md:hidden">Points</div>
-          <div className="text-right uppercase max-md:hidden">Prize</div>
+          <div>User</div>
+          <div className="max-md:hidden">Points</div>
+          <div className="text-right max-md:hidden">Prize</div>
         </div>
         <div className="flex flex-col gap-1">
           {entries.map((entry) => (

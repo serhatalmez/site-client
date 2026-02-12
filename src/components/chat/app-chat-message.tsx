@@ -71,7 +71,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 
     return (
       <Popover>
-        <PopoverTrigger className={messageClassNames}>
+        <PopoverTrigger className={messageClassNames} asChild>
           <div
             className={cn(
               "flex flex-col gap-1 relative size-full grow whitespace-pre-wrap break-all py-2",

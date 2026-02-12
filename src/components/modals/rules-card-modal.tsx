@@ -40,7 +40,7 @@ const RulesCardModal = () => {
       title={i18n._(gameInfo?.title || msg`Game Rules`)}
     >
       {gameInfo && gameInfo.rules && (
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-3">
           {gameInfo.rules.map((rule, index) => (
             <div key={index} className="text-xs font-medium text-light-4">
               {i18n._(rule)}
@@ -55,7 +55,7 @@ const RulesCardModal = () => {
               key={index}
               className="flex items-center justify-center text-light-2 gap-2 rounded-lg bg-dark-2 p-4"
             >
-              <feature.icon className="size-4" />
+              <feature.icon className="size-3.5" />
               <span className="text-sm font-semibold leading-none">
                 {i18n._(feature.text)}
               </span>

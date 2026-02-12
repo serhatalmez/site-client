@@ -23,7 +23,7 @@ import { MotionImage } from "../motion-image";
 // Animation variants for item image
 const IMAGE_VARIANTS: Variants = {
   inactive: {
-    scale: 1.05,
+    scale: 1,
     opacity: 0.6,
     y: 0,
     filter: "brightness(0.5)",
@@ -188,7 +188,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
           <>
             {/* <SpritePlayer
               pause={!isWinning}
-              src={"/assets/goldspin.png"}
+              src={"/assets/goldspin_sprite.webp"}
               frameWidth={600}
               frameHeight={600}
               width={200}
@@ -205,8 +205,9 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
             >
               <SpriteSheetAnimation
                 pause={!isWinning}
-                src={"/assets/goldspin.png"}
-                frameDuration={24}
+                src={"/assets/goldspin_sprite.webp"}
+                frameDuration={30}
+                className="!size-36"
                 totalFrames={76}
                 width={200}
                 height={200}

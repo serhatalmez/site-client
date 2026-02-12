@@ -116,10 +116,7 @@ const GameSpinner = React.memo(function GameSpinner({
     price: useAnimation(),
   };
 
-  const goldenSpinEnabled = useMemo(
-    () => isGoldenSpin || debugForceGoldenSpin,
-    [isGoldenSpin, debugForceGoldenSpin],
-  );
+  const goldenSpinEnabled = useMemo(() => isGoldenSpin, [isGoldenSpin]);
 
   // Helper function to check if item should be shown as gold
   const shouldShowAsGold = useCallback(
@@ -252,7 +249,7 @@ const GameSpinner = React.memo(function GameSpinner({
       seed: itemSeed,
       crate,
       isGoldenRound: false,
-      isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
+      isGoldenActive: isGoldenSpin,
       isFastSpin,
     });
 
@@ -279,15 +276,7 @@ const GameSpinner = React.memo(function GameSpinner({
     }
 
     return generatedItems;
-  }, [
-    crate,
-    gameMode,
-    round,
-    seat,
-    isGoldenSpin,
-    debugForceGoldenSpin,
-    isFastSpin,
-  ]);
+  }, [crate, gameMode, round, seat, isGoldenSpin, isFastSpin]);
 
   // Generate initial items
   useEffect(() => {
@@ -311,10 +300,6 @@ const GameSpinner = React.memo(function GameSpinner({
       animationStateRef.current = "none";
       return;
     }
-
-    log(
-      `Golden spin toggled: ${debugForceGoldenSpin ? "ON" : "OFF"} - Regenerating items`,
-    );
 
     animateItemSwitch(() => {
       const itemSeed = `${gameMode}-${crate.id}-${round}-${seat}`;
@@ -768,8 +753,8 @@ const GameSpinner = React.memo(function GameSpinner({
         style={{
           backgroundImage:
             orientation === "vertical"
-            ? "linear-gradient(to bottom, #14171A, transparent 20%, transparent 80%, #14171A)"
-            : "linear-gradient(to right, #14171A, transparent 20%, transparent 80%, #14171A)",
+              ? "linear-gradient(to bottom, #14171A, transparent 20%, transparent 80%, #14171A)"
+              : "linear-gradient(to right, #14171A, transparent 20%, transparent 80%, #14171A)",
         }}
       />
     </div>

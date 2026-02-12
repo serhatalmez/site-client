@@ -221,7 +221,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           )}
 
           <Popover>
-            <PopoverTrigger disabled={!me}>
+            <PopoverTrigger disabled={!me} asChild>
               <Button variant="link">
                 <Emoji className="!size-4" />
               </Button>

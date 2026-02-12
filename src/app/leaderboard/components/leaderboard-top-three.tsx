@@ -10,71 +10,42 @@ import { cn } from "@/lib/utils";
 import { formatNumberToReadable } from "@/utils/format-number-to-readable";
 
 import PointDisplayer from "./point-displayer";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
-const TopThree = ({
-  entries,
-  prizeDistribution,
-}: {
-  entries: LeaderboardEntryForTable[];
-  prizeDistribution?: number[];
-}) => {
+const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
   const { isMobile } = useDeviceSize();
   const displayOrder = [1, 0, 2];
 
-  const returnImageWidthAndHeight = (orderIndex: number) => {
-    if (isMobile) {
-      switch (orderIndex) {
-        case 0:
-          return { width: 149, height: 308 };
-        case 1:
-          return { width: 90, height: 252 };
-        case 2:
-          return { width: 90, height: 252 };
-        default:
-          return { width: 90, height: 252 };
-      }
-    }
+  const returnContainerBackground = (orderIndex: number) => {
     switch (orderIndex) {
       case 0:
-        return { width: 260, height: 411 };
+        return "linear-gradient(145deg,rgba(255, 201, 26, 1) 0%, rgba(204, 137, 21, 1) 18%, rgba(255, 209, 61, 1) 54%, rgba(179, 104, 18, 1) 86%, rgba(235, 199, 81, 1) 100%)";
       case 1:
-        return { width: 170, height: 300 };
+        return "linear-gradient(145deg, rgba(192, 192, 192, 1) 0%, rgba(169, 169, 169, 1) 18%, rgba(211, 211, 211, 1) 54%, rgba(128, 128, 128, 1) 86%, rgba(220, 220, 220, 1) 100%)";
       case 2:
-        return { width: 170, height: 300 };
+        return "linear-gradient(145deg, rgba(205, 127, 50, 1) 0%, rgba(160, 82, 45, 1) 18%, rgba(210, 105, 30, 1) 54%, rgba(139, 69, 19, 1) 86%, rgba(160, 82, 45, 1) 100%)";
       default:
-        return { width: 156, height: 300 };
+        return "linear-gradient(145deg, rgba(205, 127, 50, 1) 0%, rgba(160, 82, 45, 1) 18%, rgba(210, 105, 30, 1) 54%, rgba(139, 69, 19, 1) 86%, rgba(160, 82, 45, 1) 100%)";
     }
   };
 
   const returnContainerStyle = (orderIndex: number) => {
-    if (isMobile) {
-      switch (orderIndex) {
-        case 0:
-          return "bg-[#795724] lg:h-16 border-white/20";
-        case 1:
-          return "bg-[#505050] lg:h-14";
-        case 2:
-          return "bg-[#3B2620] lg:h-14";
-        default:
-          return "bg-[#3B2620] lg:h-14";
-      }
-    }
     switch (orderIndex) {
       case 0:
-        return "bg-[#795724] lg:h-16 border border-white/20 rounded-lg p-4 py-4 min-w-[240px]";
+        return "border-2 border-[#FFDA7D]/30";
       case 1:
-        return "bg-[#505050] lg:h-14 border border-white/5 rounded-lg p-4 min-w-[220px]";
+        return "border-2 border-white/30";
       case 2:
-        return "bg-[#3B2620] lg:h-14 border border-white/5 rounded-lg p-4 min-w-[220px]";
+        return "border-2 border-[#FF9F5F]/30";
       default:
-        return "bg-[#3B2620] lg:h-14 border border-white/5 rounded-lg p-4 min-w-[240px]";
+        return "border-2 border-[#FF9F5F]/30";
     }
   };
 
   return (
     <div
       className={cn(
-        "absolute flex w-full justify-center",
+        "flex w-full justify-center",
         isMobile ? "gap-0" : "gap-12",
       )}
     >
@@ -85,45 +56,36 @@ const TopThree = ({
         return (
           <div
             key={entry.user.id}
-            className={cn(
-              "relative flex flex-col items-center justify-center",
-              !isMobile && "lg:px-12",
-              !isMobile && orderIndex === 0 && "-mt-8",
-              !isMobile && orderIndex === 1 && "lg:mt-12",
-              !isMobile && orderIndex === 2 && "lg:mt-24",
-              isMobile && orderIndex === 0 && "-mt-6 px-6",
-              isMobile && orderIndex === 1 && "left-4 top-44 px-6 absolute",
-              isMobile && orderIndex === 2 && "right-4 top-52 px-6 absolute",
-            )}
+            className={
+              "relative flex flex-col items-center justify-center w-full h-full"
+            }
             style={{
               zIndex: position - idx,
             }}
           >
-            <Image
-              src={`https://cdn.csgold.bet/assets/v2/lb/card_${position}.png`}
-              alt={`Leaderboard Card ${position}`}
-              width={returnImageWidthAndHeight(orderIndex).width}
-              height={returnImageWidthAndHeight(orderIndex).height}
-              className="object-cover"
-            />
             <div
               className={cn(
-                isMobile
-                  ? position === 1
-                    ? "absolute left-0 top-28 flex w-full flex-col items-center gap-2"
-                    : "absolute left-0 top-[70px] flex w-full flex-col items-center gap-3"
-                  : "absolute flex w-full flex-col items-center gap-3",
+                "flex items-center justify-center h-40 w-full rounded-t-3xl text-[72px] font-bold text-white",
+                returnContainerStyle(orderIndex),
               )}
+              style={{
+                background: returnContainerBackground(orderIndex),
+              }}
             >
-              <div
-                className={cn(
-                  "flex items-center justify-center",
-                  isMobile
-                    ? "border border-white/5 rounded-lg p-2"
-                    : returnContainerStyle(orderIndex),
-                  isMobile && returnContainerStyle(orderIndex),
-                )}
-              >
+              {position === 1 && (
+                <Image
+                  src={"/assets/crown.png"}
+                  alt="crown"
+                  width={48}
+                  height={48}
+                  className="absolute -top-6 -left-2"
+                />
+              )}
+              {position}
+            </div>
+            <div className="flex items-center flex-col w-full gap-px">
+              <div className="py-3 px-4 bg-light-5 flex items-center justify-between w-full">
+                <p className="text-xs font-medium text-light-4">User</p>
                 <DisplayUser
                   user={entry.user || entry}
                   className="gap-3"
@@ -133,36 +95,20 @@ const TopThree = ({
                   nameRankClassName="gap-3"
                 />
               </div>
-              <div
-                className={cn(
-                  "flex items-center",
-                  isMobile ? "h-11 gap-1 max-md:h-6" : "h-11 gap-3 max-md:h-6",
-                )}
-              >
-                <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-[#372B04] p-3 max-md:px-2">
-                  <Coin />
-                  <div className="font-bold text-primary max-md:text-xs">
-                    {isMobile && prizeDistribution
-                      ? (prizeDistribution[orderIndex] ?? 0)
-                      : entry.prize}
-                  </div>
-                </div>
-
+              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full">
+                <p className="text-xs font-medium text-light-4">Prize</p>
+                <CoinDisplayer amount={entry.prize} />
+              </div>
+              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full rounded-b-xl">
+                <p className="text-xs font-medium text-light-4">Points</p>
                 <PointDisplayer
                   points={entry.totalPoints}
                   wagered={entry.totalWager}
                   trigger={
-                    <div className="flex h-full w-fit items-center gap-2 rounded-lg border border-white/5 bg-green-4 p-3 max-md:px-2 max-md:py-1">
-                      <PointsIcon className="text-green-1" />
-                      <div className="flex items-center gap-1 max-md:text-xs">
-                        <div className="font-semibold text-green-1 max-md:text-xs">
-                          {formatNumberToReadable(entry.totalPoints)}
-                        </div>
-                        <span className="font-semibold text-green-1">
-                          <Trans id="top.three_points" />
-                        </span>
-                      </div>
-                    </div>
+                    <CoinDisplayer
+                      amount={entry.totalPoints}
+                      customIcon={PointsIcon}
+                    />
                   }
                 />
               </div>
@@ -175,4 +121,3 @@ const TopThree = ({
 };
 
 export { TopThree };
-

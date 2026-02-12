@@ -29,6 +29,7 @@ export interface CoinDisplayerProps extends VariantProps<
   discountedAmount?: number;
   className?: string;
   animate?: boolean;
+  customIcon?: React.FC<React.SVGProps<SVGSVGElement>>;
   showCoin?: boolean;
 }
 
@@ -39,16 +40,17 @@ export function CoinDisplayer({
   className,
   animate = false,
   showCoin = true,
+  customIcon: CustomIcon,
   ...props
 }: CoinDisplayerProps) {
   return (
-    <div className={cn(coinDisplayerVariants({ size }), className)} {...props}>
-      {showCoin && <Coin />}
+    <span className={cn(coinDisplayerVariants({ size }), className)} {...props}>
+      {showCoin && (CustomIcon ? <CustomIcon /> : <Coin />)}
       {animate ? (
         <SlidingNumber value={amount} maxDecimalPlaces={2} />
       ) : (
         <span className="tabular-nums">{commafy(amount)}</span>
       )}
-    </div>
+    </span>
   );
 }

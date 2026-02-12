@@ -4,12 +4,15 @@ const iconMap: { [key: string]: React.ReactElement } = {
   logo: <div className="size-[82px]"></div>,
   fish: (
     <Logo
-      className="object-contain size-[82px] text-green-1 drop-shadow-[0px_0px_4px_rgba(46,255,135,0.50)]"
+      className="object-contain size-[82px] text-light-1 drop-shadow-[0px_0px_4px_rgba(46,255,135,0.50)]"
       draggable={false}
     />
   ),
   crab: (
-    <Logo className="object-contain size-[82px] text-red-2" draggable={false} />
+    <Logo
+      className="object-contain size-[82px] text-light-1"
+      draggable={false}
+    />
   ),
 };
 

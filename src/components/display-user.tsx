@@ -76,8 +76,8 @@ const DisplayUser = ({
           <Avatar
             onClick={onClick}
             style={{
-              width: avatarSize || 32,
-              height: avatarSize || 32,
+              width: avatarSize || 24,
+              height: avatarSize || 24,
             }}
           >
             <AvatarImage
@@ -86,12 +86,12 @@ const DisplayUser = ({
                 "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
               }
               alt={user.username}
-              width={avatarSize || 32}
-              height={avatarSize || 32}
+              width={avatarSize || 24}
+              height={avatarSize || 24}
               className={twMerge(
                 "overflow-hidden",
                 borderColor && `border border-${borderColor}`,
-                avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
+                avatarRounded ? `rounded-${avatarRounded}` : "rounded-full",
                 onClick && "cursor-pointer",
               )}
             />

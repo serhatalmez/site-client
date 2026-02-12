@@ -84,14 +84,16 @@ const SpinnerWithControls = ({
         return finalItem;
       });
 
+      const anyGoldenSpin = newDrops.some((item) =>
+        shouldUseGoldItem(item, caseData.price),
+      );
+
       setState((prev) => ({
         ...prev,
         round: res.data?.transactionId || 0,
         drops: newDrops,
         isSpinning: true,
-        anyGoldenSpin: newDrops.some((item) =>
-          shouldUseGoldItem(item, caseData.price),
-        ),
+        anyGoldenSpin: anyGoldenSpin,
       }));
 
       setTimeout(
@@ -102,7 +104,10 @@ const SpinnerWithControls = ({
             drops: [],
           }));
         },
-        state.isFastSpin ? 4000 : 8000,
+        ((state.isFastSpin
+          ? serverInfo.caseTimings.FAST_SPIN
+          : serverInfo.caseTimings.NORMAL_SPIN) || 8000) +
+          (anyGoldenSpin ? serverInfo.caseTimings.NORMAL_SPIN : 0) || 8000,
       );
     },
   });
@@ -160,7 +165,7 @@ const SpinnerWithControls = ({
 
   return (
     <div className="grid gap-4 grid-cols-[1fr_4fr]">
-      <div className="relative flex flex-col bg-dark-2 rounded-lg p-4">
+      <div className="relative flex flex-col bg-dark-1 rounded-lg p-4 min-w-[300px]">
         <div className="flex flex-col items-center gap-2">
           <div className="text-center text-lg font-semibold">
             {caseData?.name}
@@ -169,20 +174,19 @@ const SpinnerWithControls = ({
             id={`case-${caseData.id}`}
             src={caseData.imageUrl}
             alt={caseData.name}
-            className="z-1 relative w-64"
-            pictureClassName="-py-8"
+            className="z-1 relative w-52"
           />
         </div>
 
-        <div className="flex items-center gap-2 h-auto mt-auto">
+        <div className="flex items-center gap-2 h-auto w-full">
           <Tabs
             tabs={Array.from({ length: 4 }, (_, i) => ({
               name: `${i + 1}`,
               content: null,
             }))}
             buttonClassName="!px-4"
-            tabsClassName="bg-dark-4 w-full"
-            containerClassName="md:w-auto max-md:w-full"
+            containerClassName="w-full"
+            variant="dark"
             disabled={state.isSpinning || isPending}
             currentIndex={caseAmount - 1}
             showContent={false}
@@ -191,32 +195,9 @@ const SpinnerWithControls = ({
               setState((prev) => ({ ...prev, drops: [] }));
             }}
           />
-          <Button
-            variant={state.isFastSpin ? "toggleEnabled" : "toggleDisabled"}
-            size={"icon"}
-            onClick={() =>
-              setState((prev) => ({ ...prev, isFastSpin: !prev.isFastSpin }))
-            }
-            disabled={state.isSpinning || isPending}
-          >
-            <Bolt className="size-4" />
-          </Button>
-          <Button
-            variant={state.isGoldenSpin ? "toggleEnabled" : "toggleDisabled"}
-            size={"icon"}
-            onClick={() =>
-              setState((prev) => ({
-                ...prev,
-                isGoldenSpin: !prev.isGoldenSpin,
-              }))
-            }
-            disabled={state.isSpinning || isPending}
-          >
-            <Logo />
-          </Button>
         </div>
 
-        <div className="flex mt-2 flex-col gap-2">
+        <div className="flex mt-4 flex-col gap-2">
           <Button
             variant="green"
             className="z-20 flex items-center justify-center w-full"
@@ -242,16 +223,43 @@ const SpinnerWithControls = ({
               <span>{commafy(caseAmount * (caseData?.price ?? 0))}</span>
             </div>
           </Button>
-          <Button
-            variant={"ghost"}
-            size={"sm"}
-            className="w-full"
-            onClick={handleOpenDemoCase}
-            disabled={state.isSpinning}
-          >
-            <Demo className="size-4" />
-            <Trans id="case.buttons.demo">Demo Spin</Trans>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant={state.isFastSpin ? "toggleEnabled" : "toggleDisabled"}
+              size={"icon"}
+              className="shrink-0"
+              onClick={() =>
+                setState((prev) => ({ ...prev, isFastSpin: !prev.isFastSpin }))
+              }
+              disabled={state.isSpinning || isPending}
+            >
+              <Bolt className="size-4" />
+            </Button>
+            <Button
+              variant={state.isGoldenSpin ? "toggleEnabled" : "toggleDisabled"}
+              size={"icon"}
+              className="shrink-0"
+              onClick={() =>
+                setState((prev) => ({
+                  ...prev,
+                  isGoldenSpin: !prev.isGoldenSpin,
+                }))
+              }
+              disabled={state.isSpinning || isPending}
+            >
+              <Logo />
+            </Button>
+            <Button
+              variant={"ghost"}
+              size={"sm"}
+              className="w-full"
+              onClick={handleOpenDemoCase}
+              disabled={state.isSpinning}
+            >
+              <Demo className="size-4" />
+              <Trans id="case.buttons.demo">Demo Spin</Trans>
+            </Button>
+          </div>
         </div>
       </div>
       <SpinnerOverlay vertical={!isHorizontal} isSpinning>

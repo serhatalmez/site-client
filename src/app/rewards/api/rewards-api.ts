@@ -36,9 +36,9 @@ export const redeemRankCaseForUser = async (
   return response.data;
 };
 
-// export const fetchInfoUser = async (): Promise<
-//   APIResponse<RewardsInfoResponse>
-// > => {
-//   const response = await fetchInfo();
-//   return response.data;
-// };
+export const fetchInfoUser = async (): Promise<
+  APIResponse<RewardsInfoResponse>
+> => {
+  const response = await fetchInfo();
+  return response.data;
+};

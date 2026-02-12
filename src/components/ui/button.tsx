@@ -7,7 +7,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "z-10 inline-flex items-center justify-center text-sm gap-2 whitespace-nowrap rounded-lg font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none disabled:pointer-events-none disabled:text-opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 disabled:cursor-not-allowed",
+  "z-10 inline-flex items-center justify-center text-sm gap-2 whitespace-nowrap rounded-lg font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none disabled:pointer-events-none disabled:text-opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 disabled:cursor-not-allowe disabled:brightness-75",
   {
     variants: {
       variant: {
@@ -22,11 +22,11 @@ const buttonVariants = cva(
         inputSecondary: "bg-dark-2 text-light-1  hover:bg-dark-3",
         ghost: "text-light-3 bg-transparent hover:text-light-1",
         ghostLight: "bg-transparent text-light-3 hover:bg-light-4",
-        toggleDisabled: "bg-transparent text-light-4 hover:text-yellow-1",
+        toggleDisabled: "bg-dark-2 text-light-4 hover:text-yellow-1",
         toggleEnabled: "bg-yellow-4 text-primary hover:text-yellow-1",
         dark: "bg-dark-2 text-light-4 hover:bg-dark-1",
         grayNew: "bg-[#242b32] text-[#929EB7] hover:bg-[#2c333b]",
-        darkNew: "bg-[#11141A] text-light-3 hover:bg-dark-1",
+        darkNew: "bg-dark-4 text-light-3 hover:bg-dark-1",
         secondaryNew: "text-light-3 bg-dark-2 hover:bg-dark-1",
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",

@@ -11,7 +11,6 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getActiveBattles } from "@/features/battles/domain";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
 import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
 import CarouselCard from "./carousal-card";
@@ -81,8 +80,6 @@ interface LandingProps {
 }
 
 const LandingTheme = ({ useAlternative = false }: LandingProps) => {
-  const { isMobile } = useDeviceSize();
-
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -95,12 +92,6 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       return await getActiveBattles("createdAt", "desc");
     },
   });
-
-  const { leaderboardEndDate } = useLeaderboardStore(
-    useShallow((state) => ({
-      leaderboardEndDate: state.leaderboardEndDate,
-    })),
-  );
 
   const battles = data?.data?.slice(0, 3) || [];
   return (
@@ -172,21 +163,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           ))}
         </div>
       </div>
-      <div className="relative flex h-max flex-col gap-3">
-        <p className="font-semibold text-light-3 text-xs">
-          <Trans id="landing.title.2.theme-c">Events</Trans>
-        </p>
-        <div className="grid md:h-[186px] w-full grid-cols-1 md:grid-cols-3 items-center gap-2.5">
-          <EventCard
-            cardVariant="daily"
-            leaderboardEndDate={leaderboardEndDate}
-          />
-          <EventCard
-            cardVariant="weekly"
-            leaderboardEndDate={leaderboardEndDate}
-          />
-        </div>
-      </div>
+
       <CreatorLeaderboard />
     </div>
   );

@@ -11,11 +11,7 @@ import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
-import {
-  getCreatorLeaderboard,
-  getTicketInfo,
-} from "@/features/leaderboard/domain";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
+import { getLeaderboards } from "@/features/leaderboard/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Info from "@/icons/info_filled.svg";
@@ -23,61 +19,29 @@ import { cn } from "@/lib/utils";
 
 import CreatorLeaderboardPage from "./components/creator-lb-page";
 import { Leaderboard } from "./components/leaderboard";
-import LeaderBoardNewRaffle from "./components/raffle/new-raffle";
-
-const Tickets = () => {
-  const { raffleEndDate, ticketInfo } = useLeaderboardStore();
-
-  const { data: initialData } = useQuery({
-    queryKey: ["GET_TICKET_INFO"],
-    queryFn: getTicketInfo,
-  });
-
-  useEffect(() => {
-    if (initialData && initialData.data && !ticketInfo) {
-      useLeaderboardStore.setState({
-        raffleEndDate: initialData.data.endDate,
-        ticketInfo: initialData.data,
-        loading: false,
-        isRaffle: true,
-      });
-    }
-  }, [initialData, ticketInfo]);
-
-  return <LeaderBoardNewRaffle endDate={raffleEndDate} />;
-};
+import { LBHeaderTimer } from "./components/lb-header-timer";
+import { CoinDisplayer } from "@/components/coin-displayer";
+import { TextMorph } from "@/components/text-morph";
 
 export default function LeaderboardPage() {
   const [activeTab, setActiveTab] = useState(0);
-  const [creatorName, setCreatorName] = useState("");
-  const [haveUsedCode, setHaveUsedCode] = useState(false);
 
   const searchParams = useSearchParams();
 
   const tab = searchParams.get("tab");
 
-  const { data: usedCodeData } = useQuery({
-    queryKey: ["usedAffiliateCode"],
-    queryFn: getUsedAffiliateCode,
+  const { data: leaderboardResponse } = useQuery({
+    queryKey: ["leaderboards"],
+    queryFn: getLeaderboards,
   });
 
-  const { data: creatorData } = useQuery({
-    queryKey: ["creatorLeaderboard"],
-    queryFn: getCreatorLeaderboard,
-  });
+  const leaderboards = leaderboardResponse?.data || [];
 
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
     })),
   );
-
-  useEffect(() => {
-    if (usedCodeData?.data && creatorData?.data) {
-      setHaveUsedCode(true);
-      setCreatorName(creatorData.data.affiliate.username);
-    }
-  }, [usedCodeData, creatorData]);
 
   useEffect(() => {
     if (tab) {
@@ -89,87 +53,74 @@ export default function LeaderboardPage() {
 
   return (
     <div className="relative flex w-full justify-center">
-      <div
-        className={cn(
-          `fixed top-0 z-[-1] h-96 w-full overflow-hidden max-md:hidden `,
-          activeTab === 0
-            ? "[background-image:radial-gradient(50%_100%_at_50%_0%,_#493519_0%,_#13141B_75%,_transparent_100%)]"
-            : "[background-image:radial-gradient(50%_100%_at_50%_0%,_#2A2C3B_0%,_#13141B_75%,_transparent_100%)]",
-        )}
-      />
-      <div className="absolute -top-8 left-0 h-[60vh] w-full">
-        <Image
-          src={
-            activeTab === 0
-              ? "https://cdn.csgold.bet/assets/v2/lb/kings.webp"
-              : "https://cdn.csgold.bet/assets/v2/lb/raffle.webp"
-          }
-          alt="Leaderboard Background"
-          fill
-          className={cn("object-fill opacity-10")}
-          priority
-        />
-      </div>
+      <div className="main-padding relative flex w-full flex-col items-center gap-16">
+        <div className="flex flex-col w-full gap-8 relative">
+          <div className="flex w-full items-center justify-between max-md:flex-col">
+            <Tabs
+              onTabChange={(index) => setActiveTab(index)}
+              currentIndex={activeTab}
+              containerClassName="h-fit max-md:w-full"
+              buttonClassName="max-md:h-10 max-md:w-full"
+              tabsClassName="h-full max-md:flex-nowrap max-md:w-full max-md:h-fit"
+              showContent={false}
+              tabs={[
+                ...leaderboards.map((lb) => ({
+                  name: lb.name,
+                })),
+              ]}
+            />
 
-      <div className="main-padding relative flex w-full flex-col items-center gap-12 max-md:gap-4">
-        <div className="flex w-full items-center justify-between max-md:flex-col">
-          <Tabs
-            onTabChange={(index) => setActiveTab(index)}
-            currentIndex={activeTab}
-            containerClassName="h-fit max-md:w-full"
-            buttonClassName="max-md:h-10 max-md:w-full"
-            tabsClassName="h-full max-md:flex-nowrap max-md:w-full max-md:h-fit"
-            showContent={false}
-            tabs={[
-              {
-                name: t`Weekly`,
-              },
-              {
-                name: t`Raffle`,
-              },
-              ...(me && haveUsedCode
-                ? [
-                    {
-                      name: `${creatorName}`,
-                    },
-                  ]
-                : []),
-            ]}
-          />
-          <Button
-            onClick={() => {
-              let type: string;
+            <Button
+              onClick={() => {
+                let type: string;
 
-              switch (activeTab) {
-                case 0:
-                  type = "LEADERBOARD";
-                  break;
-                case 1:
-                  type = "RAFFLE";
-                  break;
-                case 2:
-                  type = "LEADERBOARD";
-                  break;
-                default:
-                  type = "LEADERBOARD";
-              }
+                switch (activeTab) {
+                  case 0:
+                    type = "LEADERBOARD";
+                    break;
+                  case 1:
+                    type = "RAFFLE";
+                    break;
+                  case 2:
+                    type = "LEADERBOARD";
+                    break;
+                  default:
+                    type = "LEADERBOARD";
+                }
 
-              rulesModal.openModal({ type });
-            }}
-            disabled={false}
-            variant={"ghost"}
-            size={"icon"}
-            className="max-md:mt-2"
-          >
-            <Info className="!size-5" />
-          </Button>
+                rulesModal.openModal({ type });
+              }}
+              disabled={false}
+              variant={"ghost"}
+              size={"icon"}
+              className="max-md:mt-2"
+            >
+              <Info className="!size-5" />
+            </Button>
+          </div>
+          <div className="absolute right-4 top-4">
+            <LBHeaderTimer endDate={leaderboards[activeTab]?.endDate || null} />
+          </div>
+          <div className="flex flex-col gap-6">
+            <h1 className="text-4xl font-bold text-light-1 inline-flex gap-2.5">
+              <CoinDisplayer
+                amount={activeTab === 0 ? 25000 : 12500}
+                animate
+                size={"3xl"}
+              />
+              <TextMorph as={"span"}>
+                {leaderboards[activeTab]?.name || t`Leaderboard`}
+              </TextMorph>
+            </h1>
+            <p className="text-sm text-light-4 max-w-screen-sm leading-6 font-medium">
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+              Doloribus, assumenda consequuntur. Libero nemo, recusandae minus,
+              dolores debitis dignissimos dolor eum excepturi reiciendis saepe
+              fuga ab beatae? Numquam repudiandae ipsum assumenda.
+            </p>
+          </div>
         </div>
-
-        {activeTab === 0 && <Leaderboard />}
-        {activeTab === 1 && <Tickets />}
-        {activeTab === 2 && creatorData && creatorData.data && (
-          <CreatorLeaderboardPage creatorData={creatorData.data} />
-        )}
+        <Leaderboard data={leaderboards[activeTab]} />
       </div>
     </div>
   );

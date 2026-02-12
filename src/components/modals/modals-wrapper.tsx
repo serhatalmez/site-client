@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 
 import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { AnimatePresence } from "motion/react";
 
 // Modal registry: map modal type to component (use dynamic import for heavy/rare modals)
 const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
@@ -108,7 +109,7 @@ export default function ModalsWrapper() {
   if (!mounted) return null;
 
   return createPortal(
-    <>
+    <AnimatePresence>
       {Object.entries(modals)
         .filter(([_, isOpen]) => isOpen)
         .map(([type, _], idx) => {
@@ -122,7 +123,7 @@ export default function ModalsWrapper() {
             </Suspense>
           );
         })}
-    </>,
+    </AnimatePresence>,
     document.body,
   );
 }

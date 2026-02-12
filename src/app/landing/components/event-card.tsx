@@ -3,17 +3,13 @@ import React, { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-type EventVariant = "weekly" | "daily";
+import { EventVariant, Leaderboard } from "@/features/leaderboard/types";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 interface VariantConfig {
-  background: string;
   primaryColor: string;
+  active: string;
   borderColor: string;
-  badge: {
-    text: string;
-    className: string;
-  };
-  title: React.ReactNode;
   description: string;
   button: {
     variant: "white" | "secondary";
@@ -25,31 +21,23 @@ interface VariantConfig {
 }
 
 const EventCard = ({
-  cardVariant = "weekly",
-  leaderboardEndDate,
+  leaderboard,
+  isActive,
+  onClick,
 }: {
-  cardVariant: EventVariant;
-  leaderboardEndDate: string;
+  leaderboard: Leaderboard;
+  isActive: boolean;
+  onClick: () => void;
 }) => {
   const daysRef = React.useRef<HTMLSpanElement>(null);
   const hoursRef = React.useRef<HTMLSpanElement>(null);
   const minutesRef = React.useRef<HTMLSpanElement>(null);
   const progressRef = React.useRef<SVGCircleElement>(null);
   const variants: Record<EventVariant, VariantConfig> = {
-    weekly: {
-      background: "bg-[#25201C]",
+    WEEKLY: {
       primaryColor: "#FFA43F",
-      borderColor: "border-[#DC7E20]/10",
-      badge: {
-        text: "Event",
-        className:
-          "text-green-5 bg-green-5/10 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]",
-      },
-      title: (
-        <div className="flex items-center gap-1">
-          <span>25,000 Weekly Race</span>
-        </div>
-      ),
+      borderColor: "border-[#DC7E20]/10 hover:border-[#DC7E20]/20",
+      active: "border-[#DC7E20]/30",
       description: "Finish your week with a banger, my guy!",
       button: {
         variant: "white" as const,
@@ -58,20 +46,10 @@ const EventCard = ({
       hasBackgroundImage: true,
       imagePath: "/assets/landing/orange-event-card.png",
     },
-    daily: {
-      background: "bg-[#1C1D25]",
+    DAILY: {
       primaryColor: "#595EFF",
-      borderColor: "border-[#2065DC]/10",
-      badge: {
-        text: "Event",
-        className:
-          "text-green-5 bg-green-5/10 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]",
-      },
-      title: (
-        <div className="flex items-center gap-1">
-          <span>5,000 Daily Race</span>
-        </div>
-      ),
+      borderColor: "border-[#2065DC]/10 hover:border-[#2065DC]/20",
+      active: "border-[#2065DC]/30",
       description: "Finish your day with a banger, my guy!",
       button: {
         variant: "white" as const,
@@ -82,13 +60,13 @@ const EventCard = ({
     },
   };
 
-  const config = variants[cardVariant];
+  const config = variants[leaderboard.type];
 
   useEffect(() => {
     const updateTimer = () => {
-      if (!leaderboardEndDate) return;
+      if (!leaderboard.endDate) return;
 
-      const end = new Date(leaderboardEndDate).getTime();
+      const end = new Date(leaderboard.endDate).getTime();
       const now = new Date().getTime();
       const difference = end - now;
 
@@ -128,92 +106,87 @@ const EventCard = ({
     const timer = setInterval(updateTimer, 1000);
 
     return () => clearInterval(timer);
-  }, [leaderboardEndDate]);
+  }, [leaderboard.endDate]);
 
   return (
     <div
       className={cn(
-        "flex size-full flex-col rounded-lg p-px",
-        config.background,
+        "relative flex size-full items-center justify-between rounded-xl border-2 p-4 cursor-pointer transition-colors duration-300",
+        `${config.borderColor}`,
+        isActive && config.active,
       )}
+      onClick={onClick}
     >
-      <div
-        className={cn(
-          "relative flex size-full items-center justify-between rounded-lg border-2 p-4",
-          `${config.borderColor}`,
-        )}
-      >
-        {config.hasBackgroundImage && config.imagePath && (
-          <div className="pointer-events-none absolute right-0 top-0 size-full">
-            <Image
-              src={config.imagePath}
-              alt="Event Card"
-              layout="fill"
-              objectFit="cover"
-              className="rounded-md"
-            />
-          </div>
-        )}
-        <div className="z-50 flex h-full flex-col justify-between">
-          <div
-            className={cn(
-              "w-fit gap-1 rounded-full px-3 py-1 text-[10px] font-semibold",
-              config.badge.className,
-            )}
-          >
-            {config.badge.text}
-          </div>
-          <div className="text-[22px] font-bold text-light-1">
-            {config.title}
-          </div>
-          <div className="text-light-3 text-[10px] font-medium">
-            {config.description}
-          </div>
-          <Button variant={config.button.variant} className="!h-8 w-fit py-2">
-            {config.button.icon && config.button.icon}
-            <span className="text-xs">{config.button.text}</span>
-          </Button>
+      {config.hasBackgroundImage && config.imagePath && (
+        <div className="pointer-events-none absolute right-0 top-0 size-full">
+          <Image
+            src={config.imagePath}
+            alt="Event Card"
+            layout="fill"
+            objectFit="cover"
+            className="rounded-[10px]"
+          />
         </div>
-        <div className="relative z-50 size-[110px] aspect-square">
-          <div className="absolute z-50 flex size-full flex-col items-center justify-center text-light-1">
-            <span className="text-xs font-semibold text-[#727D96]">
-              Ends in:
-            </span>
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-0.5 font-bold">
-                <span className="text-sm text-white" ref={daysRef}></span>
-                <span className="text-light-2 text-xs">D</span>
-              </div>
-              <div className="flex items-center gap-0.5 font-bold">
-                <span className="text-sm text-white" ref={hoursRef}></span>
-                <span className="text-light-2 text-xs">H</span>
-              </div>
+      )}
+      <div className="z-50 flex h-full flex-col">
+        <h1 className="text-lg flex-col font-bold text-light-1 inline-flex">
+          <CoinDisplayer
+            amount={leaderboard.type === "DAILY" ? 5000 : 25000}
+            animate
+            size={"xl"}
+          />
+          <span>{leaderboard.name}</span>
+        </h1>
+
+        <div className="text-light-4 text-xs font-medium mt-2">
+          {config.description}
+        </div>
+        <Button
+          variant={config.button.variant}
+          className="w-fit mt-auto"
+          size={"sm"}
+        >
+          {config.button.icon && config.button.icon}
+          <span className="text-xs">{config.button.text}</span>
+        </Button>
+      </div>
+      <div className="relative z-50 size-[110px] aspect-square">
+        <div className="absolute z-50 flex size-full flex-col items-center justify-center text-light-1">
+          <span className="text-xs font-semibold text-[#727D96]">Ends in:</span>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-0.5 font-bold">
+              <span className="text-sm text-white" ref={daysRef}></span>
+              <span className="text-light-2 text-xs">D</span>
+            </div>
+            <div className="flex items-center gap-0.5 font-bold">
+              <span className="text-sm text-white" ref={hoursRef}></span>
+              <span className="text-light-2 text-xs">H</span>
             </div>
           </div>
-          <svg className="bg-dark-2 size-full -rotate-90 rounded-full">
-            <circle
-              cx="55"
-              cy="55"
-              r="52.5"
-              stroke="#404A60"
-              strokeWidth="5"
-              fill="none"
-            />
-            <circle
-              ref={progressRef}
-              cx="55"
-              cy="55"
-              r="52.5"
-              stroke={config.primaryColor}
-              strokeWidth="5"
-              fill="none"
-              strokeDasharray={336}
-              strokeDashoffset={336}
-              strokeLinecap="round"
-              className="transition-all duration-300"
-            />
-          </svg>
         </div>
+        <svg className="bg-dark-2 size-full -rotate-90 rounded-full">
+          <circle
+            cx="55"
+            cy="55"
+            r="52.5"
+            stroke="#404A60"
+            strokeWidth="5"
+            fill="none"
+          />
+          <circle
+            ref={progressRef}
+            cx="55"
+            cy="55"
+            r="52.5"
+            stroke={config.primaryColor}
+            strokeWidth="5"
+            fill="none"
+            strokeDasharray={336}
+            strokeDashoffset={336}
+            strokeLinecap="round"
+            className="transition-all duration-300"
+          />
+        </svg>
       </div>
     </div>
   );

@@ -40,7 +40,13 @@ function MinesTile({
       <div
         className={cn(
           `relative isolate size-full aspect-square rounded-[12.5%] p-4`,
-          isRevealed && "shadow-none bg-dark-1",
+          isRevealed && "shadow-none",
+          isRevealed &&
+            !isMine &&
+            "bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#428D3D_0%,#71E42A_100%)]",
+          isRevealed &&
+            isMine &&
+            "bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#F7685B_0%,#9B3C3C_100%)]",
         )}
       >
         <motion.div
@@ -52,7 +58,7 @@ function MinesTile({
             ease: "easeInOut",
             delay: roundEnded ? index! * 0.02 : 0,
           }}
-          className="size-full flex items-center justify-center z-[20]"
+          className={cn("size-full flex items-center justify-center z-[20]")}
         >
           {iconMap[type]}
         </motion.div>

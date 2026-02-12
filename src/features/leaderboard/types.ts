@@ -1,6 +1,8 @@
 import type { IMinUser } from "@/features/user/types";
 import type { LevelInfo } from "@/types/level";
 
+type EventVariant = "DAILY" | "WEEKLY";
+
 interface LeaderboardEntry {
   totalWager: number;
   totalPoints: number;
@@ -31,20 +33,13 @@ interface LeaderboardRaffleEntry {
 }
 
 interface LeaderboardEntryForTable
-  extends LeaderboardEntry,
-    LeaderboardRaffleEntry {
+  extends LeaderboardEntry, LeaderboardRaffleEntry {
   rank: number;
   prize: number;
 }
 
 export interface LeaderboardStore {
-  leaderboard: Leaderboard | LeaderboardRaffle | null;
-  loading: boolean;
-  leaderboardEndDate: string;
-  raffleEndDate: string;
-  isRaffle: boolean;
-  ticketInfo: TicketInfo | null;
-  prizeDistribution: number[];
+  leaderboards: Leaderboard[];
 }
 
 interface Leaderboard {
@@ -52,6 +47,7 @@ interface Leaderboard {
   endDate: string;
   prizeDistribution: number[];
   name: string;
+  type: EventVariant;
 }
 
 interface LeaderboardMinDetails {
@@ -98,6 +94,7 @@ interface TicketInfo {
 }
 
 export type {
+  EventVariant,
   CreatorLeaderboard,
   IParticipant,
   Leaderboard,
@@ -107,6 +104,5 @@ export type {
   LeaderboardRaffle,
   LeaderboardRaffleEntry,
   LeaderboardRaffleMinDetails,
-  TicketInfo
+  TicketInfo,
 };
-
