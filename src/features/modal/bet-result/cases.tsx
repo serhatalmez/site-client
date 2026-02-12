@@ -36,16 +36,14 @@ const Cases_Dummy_Data: BetResultModalData = {
         {
           title: "Item",
           content: {
-            item: {
-              itemData: [
-                {
-                  name: "P2000 | Imperial Dragon (Field-Tested)",
-                  image:
-                    "https://cdn.csgold.gg/items/p2000-imperial-dragon-field-tested.png",
-                  value: 4.1,
-                },
-              ],
-            },
+            item: [
+              {
+                name: "P2000 | Imperial Dragon (Field-Tested)",
+                image:
+                  "https://cdn.csgold.gg/items/p2000-imperial-dragon-field-tested.png",
+                value: 4.1,
+              },
+            ],
           },
           type: "item",
         },

@@ -46,16 +46,6 @@ const Mines_Dummy_Data: BetResultModalData = {
     {
       rows: [
         {
-          title: "Result",
-          icon: <Win className="text-light-2 size-3.5" />,
-          content: <p className="text-light-2">12.32</p>,
-          type: "default",
-        },
-      ],
-    },
-    {
-      rows: [
-        {
           title: "Seed",
           content: "a1b2c3d4e5f6g7h8i9j0",
           type: "verify",

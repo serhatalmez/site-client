@@ -21,13 +21,11 @@ export interface BetResultRow {
 
 export interface BetResultRowContent {
   cases?: {
-    case: {
-      name: string;
-      image: string;
-      value: number;
-      amount: number;
-    }[];
-  };
+    name: string;
+    image: string;
+    value: number;
+    amount: number;
+  }[];
   case?: {
     name: string;
     image: string;
@@ -35,12 +33,10 @@ export interface BetResultRowContent {
     amount: number;
   };
   item?: {
-    itemData: {
-      name: string;
-      image: string;
-      value: number;
-    }[];
-  };
+    name: string;
+    image: string;
+    value: number;
+  }[];
   sport?: {
     name: string;
     image: string;
@@ -58,71 +54,11 @@ export interface BetResultModalData {
   data: BetResultItems[];
 }
 
-const Dummy_Data: BetResultModalData = {
-  title: "Mines Result",
-  time: new Date("2026-02-06T08:54:35"),
-  data: [
-    {
-      rows: [
-        {
-          title: "Bet Amount",
-          content: <CoinDisplayer amount={50} />,
-          type: "default",
-        },
-      ],
-    },
-    {
-      rows: [
-        {
-          title: "Number of Mines",
-          icon: <Mines className="text-red-2" />,
-          content: "24 Mines",
-          type: "default",
-        },
-      ],
-    },
-    {
-      rows: [
-        {
-          title: "Payout",
-          content: <CoinDisplayer className="text-green-5" amount={50} />,
-          type: "default",
-        },
-        {
-          title: "Multiplier",
-          icon: <XMarkFull className="text-light-3 size-3" />,
-          content: "1.85",
-          type: "default",
-        },
-      ],
-    },
-    {
-      rows: [
-        {
-          title: "Result",
-          icon: <Win className="text-light-2 size-3.5" />,
-          content: <p className="text-light-2">12.32</p>,
-          type: "default",
-        },
-      ],
-    },
-    {
-      rows: [
-        {
-          title: "Seed",
-          content: "a1b2c3d4e5f6g7h8i9j0",
-          type: "verify",
-        },
-      ],
-    },
-  ],
-};
-
 const BetResult = () => {
   const { isOpen, closeModal, data, openModal } = useModal(
     EModalType.BET_RESULT,
   );
-  const resultData = (data as BetResultModalData) || Dummy_Data;
+  const resultData = data as BetResultModalData;
 
   const { openModal: openCaseModal } = useModal(EModalType.CASE_INSPECTOR);
 
@@ -136,6 +72,8 @@ const BetResult = () => {
       openCaseModal({ content: caseDetails });
     }
   };
+
+  if (!resultData) return null;
 
   return (
     <Modal
@@ -157,7 +95,13 @@ const BetResult = () => {
           {resultData.data.map((item, index) => (
             <div key={index} className="flex w-full items-center gap-2">
               {item.rows.map((row, rowIndex) => (
-                <div key={rowIndex} className="flex flex-col gap-2 w-full">
+                <div
+                  key={rowIndex}
+                  className={cn(
+                    "flex flex-col gap-2 w-full",
+                    row.type === "cases" && "w-1/2",
+                  )}
+                >
                   <p className="text-xs text-light-4 font-semibold">
                     {row.title}
                   </p>
@@ -166,11 +110,12 @@ const BetResult = () => {
                       "flex items-center gap-2 p-3.5 pl-4 bg-dark-2 rounded-lg w-full h-full",
                       row.type === "verify" && "bg-transparent p-0",
                       row.type === "single-case" && "bg-transparent p-0",
+                      row.type === "cases" && "p-2",
                     )}
                   >
                     {row.icon}
                     {row.type === "default" && (
-                      <div className="text-sm font-bold text-light-1">
+                      <div className="text-sm font-bold capitalize text-light-1">
                         {typeof row.content === "string" ||
                         typeof row.content === "number"
                           ? row.content
@@ -210,36 +155,34 @@ const BetResult = () => {
                       typeof row.content === "object" &&
                       "item" in row.content && (
                         <div className="flex flex-col gap-2 w-full">
-                          {row.content.item?.itemData?.map(
-                            (item, itemIndex) => (
-                              <div
-                                className="flex justify-between w-full items-center"
-                                key={itemIndex}
-                              >
-                                <div className="flex items-center gap-4">
-                                  <Image
-                                    src={item.image}
-                                    alt={item.name}
-                                    width={60}
-                                    height={60}
-                                  />
-                                  <div className="flex flex-col">
-                                    <ItemName
-                                      breakLine
-                                      name={item.name || ""}
-                                      className="w-full items-start text-white gap-2"
-                                      itemNameStyles="justify-start !text-light-4"
-                                      skinNameStyles="px-0 text-left !text-light-2"
-                                    />
-                                  </div>
-                                </div>
-                                <CoinDisplayer
-                                  amount={item.value}
-                                  className="text-green-5 pr-2"
+                          {row.content.item?.map((item, itemIndex) => (
+                            <div
+                              className="flex justify-between w-full items-center p-1"
+                              key={itemIndex}
+                            >
+                              <div className="flex items-center gap-4">
+                                <Image
+                                  src={item.image}
+                                  alt={item.name}
+                                  width={60}
+                                  height={60}
                                 />
+                                <div className="flex flex-col">
+                                  <ItemName
+                                    breakLine
+                                    name={item.name || ""}
+                                    className="w-full items-start text-white gap-2"
+                                    itemNameStyles="justify-start !text-light-4"
+                                    skinNameStyles="px-0 text-left !text-light-2"
+                                  />
+                                </div>
                               </div>
-                            ),
-                          )}
+                              <CoinDisplayer
+                                amount={item.value}
+                                className="text-green-5 pr-2"
+                              />
+                            </div>
+                          ))}
                         </div>
                       )}
 
@@ -285,6 +228,29 @@ const BetResult = () => {
                           >
                             View Case
                           </Button>
+                        </div>
+                      )}
+
+                    {row.type === "cases" &&
+                      row.content &&
+                      typeof row.content === "object" &&
+                      "cases" in row.content && (
+                        <div className="flex gap-2 overflow-hidden">
+                          {row.content.cases?.map((caseItem, caseIndex) => (
+                            <div
+                              className="flex justify-between items-center w-full"
+                              key={caseIndex}
+                            >
+                              <div className="flex items-center gap-4">
+                                <Image
+                                  src={caseItem.image}
+                                  alt={caseItem.name}
+                                  width={32}
+                                  height={32}
+                                />
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       )}
                   </div>
