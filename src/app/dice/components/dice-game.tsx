@@ -131,7 +131,7 @@ const DiceGame = ({
               type="range"
               min="1"
               max="99"
-              step="0.01"
+              step="1"
               value={roll === "OVER" ? 100 - percentage : percentage}
               onChange={(e) => {
                 const value = parseFloat(e.target.value);

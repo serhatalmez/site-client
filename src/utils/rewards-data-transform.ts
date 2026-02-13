@@ -1,5 +1,6 @@
 import type {
-  Info,
+  CaseWithSkinsInterface,
+  LevelCase,
   PrizePoolInfo,
   RankCaseResponse,
   TPrizePoolType,
@@ -23,7 +24,7 @@ const transformRakeCaseForModal = (
 
 const transformRankCaseForModal = (
   response: RankCaseResponse,
-  rankCase: Info,
+  rankCase: LevelCase,
   rankToUse: string,
   inspecting: boolean,
 ) => ({
@@ -40,14 +41,15 @@ const transformRankCaseForModal = (
 });
 
 const transformDepositCaseForModal = (
-  depositCase: Info,
+  depositCase: CaseWithSkinsInterface,
   inspecting: boolean,
 ) => ({
   id: depositCase.id,
   name: depositCase.name,
   imageUrl: depositCase.imageUrl,
   price: 0.2,
-  items: depositCase.skins || depositCase.items || [],
+  items: depositCase.skins || [],
+  // @ts-ignore
   keys: depositCase.keysAmount || 0,
   isDepositCase: true,
   inspecting,
@@ -56,6 +58,5 @@ const transformDepositCaseForModal = (
 export {
   transformDepositCaseForModal,
   transformRakeCaseForModal,
-  transformRankCaseForModal
+  transformRankCaseForModal,
 };
-

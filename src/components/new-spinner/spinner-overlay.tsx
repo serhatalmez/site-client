@@ -61,7 +61,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const contentClasses = useMemo(
       () =>
         cn(
-          "relative flex size-full items-center justify-center !overflow-hidden max-md:grid max-md:grid-cols-4 min-h-[350px] transition-height duration-300 ease-in-out",
+          "relative flex size-full items-center justify-center !overflow-hidden min-h-[350px] transition-height duration-300 ease-in-out",
           "flex-row",
           twoRows && "grid !grid-cols-3",
         ),

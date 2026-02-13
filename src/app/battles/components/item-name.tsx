@@ -102,9 +102,9 @@ export const ItemName: React.FC<ItemNameProps> = ({
       )}
     >
       {displayWearContainer && (
-        <div
+        <span
           className={cn(
-            "flex w-full flex-row justify-center gap-1 truncate font-medium text-white text-xs",
+            "inline-flex w-full flex-row justify-center gap-1 truncate font-medium text-white text-xs",
             itemNameStyles,
           )}
         >
@@ -117,12 +117,12 @@ export const ItemName: React.FC<ItemNameProps> = ({
           )}
 
           <span className={"truncate"}>{components.weaponName}</span>
-        </div>
+        </span>
       )}
 
       <span
         className={cn(
-          "w-full truncate text-ellipsis px-2 text-center font-semibold text-white text-sm",
+          "w-full truncate text-ellipsis px-1 text-sm *:text-center font-semibold text-white text-nowrap",
           skinNameStyles,
         )}
         style={{ color: colorSet.main }}

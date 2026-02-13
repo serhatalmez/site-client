@@ -10,7 +10,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import PlusFilled from "@/icons/plus_filled.svg";
 
-import { CaseSelector } from "../../../../components/modals/case-selector";
 import { CreationCase } from "./creation-case";
 
 export function CreateBattleCases() {

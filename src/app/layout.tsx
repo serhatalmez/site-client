@@ -12,7 +12,7 @@ import { Suspense } from "react";
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
 import { AppSidebar } from "@/components/main-sidebar/main-sidebar";
-import { AppSidebarThemeB } from "@/components/main-sidebar/main-sidebar-themeb";
+// import { AppSidebarThemeB } from "@/components/main-sidebar/main-sidebar-themeb";
 import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { NotVerified } from "@/components/not-verified";
@@ -141,7 +141,6 @@ async function AppContent({ children }: { children: React.ReactNode }) {
       <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen">
-        {settings.themeName === "silo" && <AppSidebarThemeB />}
         {settings.themeName === "diamonds" && <AppSidebar />}
 
         <Suspense fallback={null}>

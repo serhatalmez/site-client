@@ -164,7 +164,7 @@ const SpinnerWithControls = ({
   };
 
   return (
-    <div className="grid gap-4 grid-cols-[1fr_4fr]">
+    <div className="grid gap-4 grid-cols-[1fr_4fr] max-md:grid-cols-1">
       <div className="relative flex flex-col bg-dark-1 rounded-lg p-4 min-w-[300px]">
         <div className="flex flex-col items-center gap-2">
           <div className="text-center text-lg font-semibold">

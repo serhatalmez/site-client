@@ -706,7 +706,7 @@ const GameSpinner = React.memo(function GameSpinner({
             <motion.div
               animate={displayItemControls.item_name}
               initial={{ opacity: 0, y: -12, scale: 0.8 }}
-              className="relative z-[999]  flex w-auto overflow-hidden truncate"
+              className="relative z-[999] flex w-auto overflow-hidden"
             >
               <ItemName
                 spinItem
