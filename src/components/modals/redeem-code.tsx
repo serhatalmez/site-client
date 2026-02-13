@@ -81,7 +81,7 @@ const RedeemCodeModal = () => {
       isOpen={redeemModal.isOpen}
       onClose={redeemModal.closeModal}
       title={t`Redeem Code`}
-      className="max-w-[390px] md:w-[390px] !overflow-hidden border-light-5 bg-dark-1"
+      className="md:w-[390px] !overflow-hidden"
     >
       <Tabs
         buttonClassName="h-8 rounded-lg"

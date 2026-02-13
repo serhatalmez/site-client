@@ -70,92 +70,96 @@ const XPBreakdown = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title="XP Breakdown"
-      className="max-w-[755px] max-h-[80vh] overflow-scroll"
+      className="md:max-w-[755px] overflow-scroll"
     >
       <div className="flex w-full flex-col gap-4">
-        <span className="text-xs text-light-3 font-medium">
+        <span className="text-xs text-light-4 font-medium">
           A small description of how verifying the results and stuff like that
           works. A small description of how verifying the results and stuff like
           that works
         </span>
-        <div className="flex flex-col bg-dark-3 rounded-lg overflow-scroll max-h-[60vh]">
-          {/* table header */}
-          <div className="grid grid-cols-5 text-xs font-medium text-light-3">
-            <div className="col-span-1 px-6 py-3">Tier</div>
-            <div className="col-span-1 py-3">Level</div>
-            <div className="col-span-2 py-3">Total XP</div>
-            <div className="col-span-1 text-right px-6 py-3">Keys</div>
-          </div>
-          {data.map((item, index) => (
-            <div
-              key={index}
-              className={
-                "grid grid-cols-5 items-center text-sm text-light-2 cursor-pointer bg-dark-2 transition-colors font-semibold"
-              }
-              onClick={() => {
-                const element = document.getElementById(`accordion-${index}`);
-                if (element) {
-                  element.classList.toggle("hidden");
-                }
-              }}
-            >
+        <div className="flex flex-col bg-dark-3 rounded-lg overflow-hidden">
+          <div className="max-h-[50vh] overflow-y-auto overflow-x-hidden">
+            <div className="grid grid-cols-5 text-xs font-medium text-light-4 sticky top-0 z-10 bg-dark-3 rounded-t-lg">
+              <div className="col-span-1 px-6 py-3">Tier</div>
+              <div className="col-span-1 py-3">Level</div>
+              <div className="col-span-2 py-3">Total XP</div>
+              <div className="col-span-1 text-right px-6 py-3">Keys</div>
+            </div>
+            {data.map((item, index) => (
               <div
-                className="col-span-1 px-6 py-3 flex items-center gap-2"
-                style={{
-                  color: rankToColor(item.rank),
+                key={index}
+                className={
+                  "grid grid-cols-5 items-center text-sm text-light-2 cursor-pointer bg-dark-2 transition-colors font-semibold"
+                }
+                onClick={() => {
+                  const element = document.getElementById(`accordion-${index}`);
+                  if (element) {
+                    element.classList.toggle("hidden");
+                  }
                 }}
               >
-                <Image
-                  src={`/assets/ranks/${item.levelRange.firstLevel}.webp`}
-                  alt={item.rank}
-                  width={18}
-                  height={18}
-                  objectFit="contain"
-                />
-                {item.rank}
-              </div>
-              <div className="col-span-1 py-3">{`${item.levelRange.firstLevel}-${item.levelRange.lastLevel}`}</div>
-              <div className="col-span-2 py-3">
-                {formatNumber(item.xpRange.firstXp)} -{" "}
-                {formatNumber(item.xpRange.lastXp)}
-              </div>
-              <div className="col-span-1 text-right px-6 py-3">
-                {item.levels.reduce((acc, level) => acc + level.keysAmount, 0)}{" "}
-                Keys
-              </div>
-              <div id={`accordion-${index}`} className="col-span-5 hidden">
-                <div className="flex flex-col">
-                  {item.levels.map((level) => (
-                    <div
-                      key={level.level}
-                      className="grid grid-cols-5 items-center text-sm text-light-2 font-semibold bg-dark-3"
-                    >
+                <div
+                  className="col-span-1 px-6 py-3 flex items-center gap-2"
+                  style={{
+                    color: rankToColor(item.rank),
+                  }}
+                >
+                  <Image
+                    src={`/assets/ranks/${item.levelRange.firstLevel}.webp`}
+                    alt={item.rank}
+                    width={18}
+                    height={18}
+                    objectFit="contain"
+                  />
+                  {item.rank}
+                </div>
+                <div className="col-span-1 py-3">{`${item.levelRange.firstLevel}-${item.levelRange.lastLevel}`}</div>
+                <div className="col-span-2 py-3">
+                  {formatNumber(item.xpRange.firstXp)} -{" "}
+                  {formatNumber(item.xpRange.lastXp)}
+                </div>
+                <div className="col-span-1 text-right px-6 py-3">
+                  {item.levels.reduce(
+                    (acc, level) => acc + level.keysAmount,
+                    0,
+                  )}{" "}
+                  Keys
+                </div>
+                <div id={`accordion-${index}`} className="col-span-5 hidden">
+                  <div className="flex flex-col">
+                    {item.levels.map((level) => (
                       <div
-                        className="col-span-1 px-6 py-3 flex items-center gap-2"
-                        style={{ color: rankToColor(item.rank) }}
+                        key={level.level}
+                        className="grid grid-cols-5 items-center text-sm text-light-2 font-semibold bg-dark-3"
                       >
-                        <Image
-                          src={`/assets/ranks/${level.level}.webp`}
-                          alt={item.rank}
-                          width={18}
-                          height={18}
-                          objectFit="contain"
-                        />
-                        {item.rank}
+                        <div
+                          className="col-span-1 px-6 py-3 flex items-center gap-2"
+                          style={{ color: rankToColor(item.rank) }}
+                        >
+                          <Image
+                            src={`/assets/ranks/${level.level}.webp`}
+                            alt={item.rank}
+                            width={18}
+                            height={18}
+                            objectFit="contain"
+                          />
+                          {item.rank}
+                        </div>
+                        <div className="col-span-1 py-3">{level.level}</div>
+                        <div className="col-span-2 py-3">
+                          {formatNumber(level.xp)} XP
+                        </div>
+                        <div className="col-span-1 text-right px-6 py-3 font-bold">
+                          {level.keysAmount} Keys
+                        </div>
                       </div>
-                      <div className="col-span-1 py-3">{level.level}</div>
-                      <div className="col-span-2 py-3">
-                        {formatNumber(level.xp)} XP
-                      </div>
-                      <div className="col-span-1 text-right px-6 py-3 font-bold">
-                        {level.keysAmount} Keys
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </Modal>

@@ -144,7 +144,7 @@ const ItemCard = React.memo<ItemCardProps>(
             className="mb-1 w-full text-center"
           />
 
-          <CoinDisplayer amount={item.price} animate />
+          <CoinDisplayer amount={item.price} />
         </div>
 
         <div className="absolute inset-x-0 bottom-0 h-1/2 w-full bg-gradient-to-t from-[var(--main-color)] to-transparent opacity-20 blur-md" />

@@ -149,18 +149,14 @@ const BetInput = ({
         )}
         onChange={useBlur ? handleInputWithBlur : handleInput}
         onBlur={useBlur ? handleBlur : undefined}
-        placeholder={i18n._({
-          id: "enter.play.amount",
-          message: "Enter bet amount",
-        })}
         value={
           useBlur
             ? tempValue > 0
               ? tempValue
-              : ""
+              : "0"
             : betAmount > 0
               ? betAmount
-              : ""
+              : "0"
         }
         ref={inputRef}
         disabled={disabled}

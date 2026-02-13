@@ -70,10 +70,10 @@ function MinesTile({
           initial={false}
           variants={{
             normal: {
-              scale: 1,
+              scale: [1],
               opacity: 1,
               transition: {
-                duration: 0.1,
+                duration: 0.2,
                 delay: index! * 0.01,
                 ease: "easeInOut",
               },
@@ -85,7 +85,7 @@ function MinesTile({
               },
             },
             revealed: {
-              scale: [1.1, 0],
+              scale: [1.1, 1.3],
               opacity: [1, 0],
               transition: {
                 duration: 0.3,

@@ -183,24 +183,17 @@ interface PrizePoolInfo {
   poolType?: TPrizePoolType;
 }
 
-interface Info {
-  id: number;
-  name: string;
-  imageUrl?: string;
+interface LevelCase {
+  case: CaseInterface;
+  timer: number;
   keysAmount?: number;
-  timer?: Date | number | string;
-  items?: CaseSkinInterface[];
-  skins?: CaseSkinInterface[];
 }
 
 interface RewardsInfoResponse {
-  depositCases: Info[];
-  rankCases: Info[];
-  rakeCases: {
-    daily?: PrizePoolInfo;
-    weekly?: PrizePoolInfo;
-    monthly?: PrizePoolInfo;
-  };
+  dailyCase: number;
+  rakeback: number;
+  levelCases: LevelCase[];
+  bonusCases: Omit<LevelCase, "timer">[];
 }
 
 type RakeCaseData = {
@@ -232,7 +225,7 @@ export type {
   CaseWithSkinsInterface,
   CreateBattleCaseInterface,
   DetailedBattleUserInterface,
-  Info,
+  LevelCase,
   OpenCaseResponse,
   PrizePoolInfo,
   RakeCaseData,
@@ -240,6 +233,6 @@ export type {
   RankCaseResponse,
   RewardsInfoResponse,
   TieBreakerUserInterface,
-  TPrizePoolType, VolatilityLevel
+  TPrizePoolType,
+  VolatilityLevel,
 };
-

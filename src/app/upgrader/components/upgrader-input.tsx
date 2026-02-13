@@ -33,14 +33,15 @@ const UpgraderInput = ({
   }, [amount]);
 
   return (
-    <div className="bg-dark-2 z-50 flex h-full flex-col items-center justify-center gap-4 rounded-b-xl p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
-      <div className="flex flex-col gap-3">
-        <div className="text-xs font-semibold  text-light-2">
+    <div className="bg-dark-1 z-50 flex h-full flex-col items-center justify-center gap-4 rounded-b-xl p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
+      <div className="flex flex-col gap-3 w-full">
+        <div className="text-xs font-semibold  text-light-4">
           <Trans id="upgrader.playAmount">Bet Amount</Trans>
         </div>
         <BetInput
           variant="no-extra-buttons"
           minAmount={minBet}
+          inputVariant="tertiary"
           maxAmount={maxBet}
           betAmount={amount}
           onBetAmountChange={setAmount}
@@ -52,18 +53,18 @@ const UpgraderInput = ({
           setTempValue={setTempValue}
         />
       </div>
-      <div className="flex w-full gap-3">
-        <UpgraderRollChanger
-          rollType={rollType}
-          setRollType={setRollType}
-          odds={odds}
-          disabled={disabled}
-          setOdds={setOdds}
-          minBet={minBet}
-          maxBet={maxBet}
-          skinValue={skinValue || null}
-        />
-      </div>
+
+      <UpgraderRollChanger
+        rollType={rollType}
+        setRollType={setRollType}
+        odds={odds}
+        disabled={disabled}
+        setOdds={setOdds}
+        minBet={minBet}
+        maxBet={maxBet}
+        skinValue={skinValue || null}
+      />
+
       <div className="flex w-full items-center justify-between gap-3">
         <Button
           variant="green"
@@ -89,7 +90,7 @@ const UpgraderInput = ({
           disabled={disabled}
         >
           <Bolt
-            className={cn("text-light-2 size-4", fastMode && "text-green-5")}
+            className={cn("text-light-4 size-4", fastMode && "text-green-5")}
           />
         </Button>
       </div>

@@ -10,7 +10,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import PlusFilled from "@/icons/plus_filled.svg";
 
-import { CaseSelector } from "./case-selector";
+import { CaseSelector } from "../../../../components/modals/case-selector";
 import { CreationCase } from "./creation-case";
 
 export function CreateBattleCases() {
@@ -63,7 +63,7 @@ export function CreateBattleCases() {
       <span className="font-semibold text-sm text-light-3">
         <Trans id="battle.create.cases">Cases</Trans>
       </span>
-      <CaseSelector />
+
       <div className="grid grid-cols-[repeat(auto-fill,_minmax(133px,_1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(160px,_1fr))]">
         <div
           className="relative z-10 flex w-full cursor-pointer flex-col items-center justify-center rounded-lg h-[253.5px] bg-dark-1 hover:bg-light-5 transition-all"

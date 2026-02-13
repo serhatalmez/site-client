@@ -31,8 +31,8 @@ import Newest from "@/icons/newest.svg";
 import PlusFilled from "@/icons/plus_filled.svg";
 import Search from "@/icons/search.svg";
 
-import { CreationCase } from "./creation-case";
-import filterCases from "./filter-cases";
+import { CreationCase } from "../../app/battles/create/components/creation-case";
+import filterCases from "../../app/battles/create/components/filter-cases";
 
 const CASE_SORT_OPTIONS = [
   {
@@ -295,4 +295,4 @@ const CaseSelector = () => {
   );
 };
 
-export { CaseSelector };
+export default CaseSelector;

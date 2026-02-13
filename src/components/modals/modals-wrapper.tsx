@@ -74,6 +74,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.BET_RESULT]: dynamic(() =>
       import("./bet-result").then((m) => m.default),
     ),
+    [EModalType.CASE_SELECTOR]: dynamic(() =>
+      import("./case-selector").then((m) => m.default),
+    ),
   };
 
 export default function ModalsWrapper() {

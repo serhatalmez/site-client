@@ -45,28 +45,19 @@ const Modal = memo(
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="fixed inset-0 z-[100] flex h-screen w-screen md:items-center pb-16 items-end justify-center bg-dark-5/50 text-white"
+                className="fixed inset-0 max-md:top-[80px] max-md:bottom-16 z-[100] flex md:items-center items-end justify-center bg-dark-5/50 text-white"
               />
             </Dialog.Overlay>
             <Dialog.Content forceMount asChild>
               <motion.div
                 initial={{
                   opacity: 0,
-
-                  x: "-50%",
-                  y: window.innerWidth < 768 ? "0%" : fixed ? "-24px" : "-50%",
                 }}
                 animate={{
                   opacity: 1,
-
-                  x: "-50%",
-                  y: window.innerWidth < 768 ? "0%" : fixed ? "0" : "-50%",
                 }}
                 exit={{
                   opacity: 0,
-                  scale: 0.9,
-                  x: "-50%",
-                  y: window.innerWidth < 768 ? "100%" : fixed ? "24px" : "-50%",
                 }}
                 transition={{
                   duration: 0.2,
@@ -74,54 +65,50 @@ const Modal = memo(
                 }}
                 className={cn(
                   `fixed left-1/2 z-[100] bg-dark-1
-                  max-md:w-full md:h-auto flex items-center justify-center rounded-t-xl md:rounded-xl 
-                  h-[calc(100vh-120px)] max-md:bottom-0`,
-                  fixed ? "md:top-20 top-1/2" : "top-1/2",
+                  max-md:w-full md:-translate-y-1/2 -translate-x-1/2 max-md:bottom-16 h-auto md:overflow-hidden flex items-center justify-center rounded-t-xl md:rounded-xl 
+                  max-h-[calc(100vh-12rem)]`,
+                  fixed ? "md:top-20" : "md:top-1/2",
                   className,
                 )}
               >
-                <div className="flex size-full flex-col">
-                  {showHeader && title && (
-                    <div className="p-4 flex items-center justify-between border-b border-[#303942]">
-                      <div className="flex items-center gap-2">
-                        {titleIcon && (
-                          <span className="size-5 text-light-3">
-                            {titleIcon}
-                          </span>
-                        )}
-                        <Dialog.Title className="font-semibold leading-none text-white">
-                          {title}
-                        </Dialog.Title>
-                      </div>
-
-                      <Dialog.Close asChild>
-                        <Button
-                          variant="link"
-                          onClick={() => {
-                            onClose();
-                          }}
-                          className="!size-3 p-0"
-                        >
-                          <CloseIcon className="!size-3" />
-                        </Button>
-                      </Dialog.Close>
+                {showHeader && title && (
+                  <div className="p-4 flex items-center justify-between border-b border-[#303942]">
+                    <div className="flex items-center gap-2">
+                      {titleIcon && (
+                        <span className="size-5 text-light-3">{titleIcon}</span>
+                      )}
+                      <Dialog.Title className="font-semibold leading-none text-white">
+                        {title}
+                      </Dialog.Title>
                     </div>
-                  )}
-                  <div
-                    className={cn(
-                      "hide-scrollbar flex size-full flex-col overflow-y-auto p-4 gap-4",
-                      contentClassName,
-                    )}
-                    ref={ref}
-                  >
-                    {loading ? (
-                      <div className="flex size-full items-center justify-center">
-                        <Loader />
-                      </div>
-                    ) : (
-                      <>{children}</>
-                    )}
+
+                    <Dialog.Close asChild>
+                      <Button
+                        variant="link"
+                        onClick={() => {
+                          onClose();
+                        }}
+                        className="!size-3 p-0"
+                      >
+                        <CloseIcon className="!size-3" />
+                      </Button>
+                    </Dialog.Close>
                   </div>
+                )}
+                <div
+                  className={cn(
+                    "hide-scrollbar flex size-full flex-col overflow-y-auto p-4 gap-4",
+                    contentClassName,
+                  )}
+                  ref={ref}
+                >
+                  {loading ? (
+                    <div className="flex size-full items-center justify-center">
+                      <Loader />
+                    </div>
+                  ) : (
+                    <>{children}</>
+                  )}
                 </div>
               </motion.div>
             </Dialog.Content>

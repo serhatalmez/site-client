@@ -30,6 +30,7 @@ interface TabsProps {
   mode?: "horizontal" | "vertical" | "forced-vertical";
   variant?: "default" | "dark" | "gray";
   selectedButtonClassName?: string;
+  additionalContent?: React.ReactNode;
 }
 
 // Mode-based variants
@@ -86,6 +87,7 @@ const Tabs = ({
   mode = "horizontal",
   variant = "default",
   selectedButtonClassName,
+  additionalContent,
 }: TabsProps) => {
   // State for selected tab
   const [selectedIndex, setSelectedIndex] = useState(
@@ -167,7 +169,7 @@ const Tabs = ({
           );
         })}
       </div>
-
+      {additionalContent}
       {showContent && (
         <div
           className={cn(
@@ -181,25 +183,22 @@ const Tabs = ({
                 ? `tab-${tabs[selectedIndex]?.id}`
                 : `tab-${selectedIndex}`
             }
-            transition={{ duration: 0.2, ease: "easeInOut" }}
-            variants={{
-              enter: {
-                opacity: 0,
-                filter: "blur(4px)",
-                height: bounds.height > 0 ? bounds.height : "auto",
-                position: "initial",
-              },
-              center: {
-                opacity: 1,
-                filter: "blur(0px)",
-                height: bounds.height > 0 ? bounds.height : "auto",
-              },
-              exit: {
-                opacity: 0,
-                filter: "blur(4px)",
-                height: bounds.height > 0 ? bounds.height : "auto",
-              },
-            }}
+            // transition={{ duration: 0.2, ease: "easeInOut" }}
+            // variants={{
+            //   enter: {
+            //     opacity: 0,
+            //     filter: "blur(4px)",
+            //     position: "initial",
+            //   },
+            //   center: {
+            //     opacity: 1,
+            //     filter: "blur(0px)",
+            //   },
+            //   exit: {
+            //     opacity: 0,
+            //     filter: "blur(4px)",
+            //   },
+            // }}
           >
             {tabs.map((tab, index) => (
               <div key={index} className={cn("w-full")} ref={ref}>
@@ -232,4 +231,3 @@ const Tabs = ({
 };
 
 export { Tabs };
-

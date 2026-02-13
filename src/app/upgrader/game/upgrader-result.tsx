@@ -39,7 +39,7 @@ const UpgraderResult = ({
 
   return (
     <div
-      className="bg-dark-2 h-full min-h-72 cursor-pointer rounded-xl py-6 2xl:min-h-0 2xl:rounded-l-none 2xl:rounded-r-xl"
+      className="bg-dark-1 h-full min-h-72 cursor-pointer rounded-xl py-6 2xl:min-h-0 2xl:rounded-l-none 2xl:rounded-r-xl"
       onClick={clearSkin}
     >
       <div
@@ -83,6 +83,7 @@ const UpgraderResult = ({
                 src={selectedSkin.imageUrl || ""}
                 alt="item"
                 className="z-50 object-contain drop-shadow-lg"
+                preload
                 width={200}
                 height={200}
               />

@@ -184,12 +184,12 @@ const UpgraderWheel = ({
   }, [oddsShown, rollType]);
 
   return (
-    <div className="bg-dark-2 flex justify-center rounded-t-2xl p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
+    <div className="bg-dark-1 flex justify-center rounded-t-2xl p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
       <div className="relative aspect-square w-full max-w-96 2xl:size-72">
         <div className="mx-auto aspect-square 2xl:absolute 2xl:left-1/2 2xl:top-1/2 2xl:size-[130%] 2xl:-translate-x-1/2 2xl:-translate-y-1/2">
           <div
             className={cn(
-              "size-full rounded-full bg-chat-background p-0",
+              "size-full rounded-full bg-dark-3 p-0",
               isRolling
                 ? "cursor-not-allowed"
                 : isDragging
@@ -205,7 +205,7 @@ const UpgraderWheel = ({
             <div className="pointer-events-none absolute inset-0 z-10 rounded-full"></div>
 
             {/* Outer ring with progress circle */}
-            <div className="relative size-full rounded-full bg-dark-1 p-4 overflow-visible">
+            <div className="relative size-full rounded-full bg-light-5 p-4 overflow-visible">
               <svg
                 viewBox="0 0 120 120"
                 className={cn(
@@ -374,7 +374,7 @@ const UpgraderWheel = ({
               </svg>
 
               {/* Inner wheel container */}
-              <div className="relative size-full rounded-full bg-chat-background p-1.5">
+              <div className="relative size-full rounded-full bg-dark-1 p-1">
                 {/* Wheel pointer */}
                 <div className="absolute left-0 top-0 size-full">
                   <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-t-full border-x-[14px] border-b-[24px] rounded-lg border-x-transparent border-b-black blur-sm"></div>
@@ -398,15 +398,15 @@ const UpgraderWheel = ({
                       <div className="absolute z-10 size-full bg-[#0E1212] flex items-center justify-center">
                         <div
                           className={cn(
-                            "size-24 blur-3xl",
+                            "size-48 rounded-full blur-xl ",
                             resultType === "success" &&
                               "bg-[#00FF90] opacity-30",
                             resultType === "fail" && "bg-red-500 opacity-30",
                             resultType === "selected" &&
-                              "bg-[#607c8e] opacity-70",
-                            resultType === "empty" && "bg-[#607c8e] opacity-70",
+                              "bg-[#607c8e] opacity-30",
+                            resultType === "empty" && "bg-[#607c8e] opacity-30",
                           )}
-                        ></div>
+                        />
                       </div>
                     </div>
                   </div>

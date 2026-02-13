@@ -59,21 +59,20 @@ const UpgraderRollChanger = ({
   };
 
   return (
-    <>
+    <div className="flex w-full flex-row gap-2">
       <div className="flex w-full flex-col gap-3">
-        <div className="text-light-2 text-xs font-semibold">
+        <div className="text-light-4 text-xs font-semibold">
           <Trans id="upgrader.rolltype">Roll Type</Trans>
         </div>
-        <div className="bg-dark-1 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
-          <div className="flex w-full items-center justify-between gap-4">
-            <div className="text-light-2 pointer-events-none w-12 select-none text-xs font-semibold">
-              {rollType === "UNDER" ? (
-                <Trans id="upgrader.roll.under">UNDER</Trans>
-              ) : (
-                <Trans id="upgrader.roll.over">OVER</Trans>
-              )}
-            </div>
+        <div className="bg-dark-2 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 h-12 max-md:justify-between">
+          <div className="text-light-4 pointer-events-none w-12 select-none text-xs font-semibold">
+            {rollType === "UNDER" ? (
+              <Trans id="upgrader.roll.under">UNDER</Trans>
+            ) : (
+              <Trans id="upgrader.roll.over">OVER</Trans>
+            )}
           </div>
+
           <Button
             variant={"grayNew"}
             size={"md-icon"}
@@ -81,104 +80,98 @@ const UpgraderRollChanger = ({
             className="shrink-0"
             disabled={disabled}
           >
-            <Rounds className="size-4" />
+            <Rounds />
           </Button>
         </div>
       </div>
 
       <div className="flex w-full flex-col gap-3">
-        <div className="text-light-2 text-xs font-semibold">
+        <div className="text-light-4 text-xs font-semibold">
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
-        <div className="bg-dark-1 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 max-md:justify-between">
-          <div className="flex w-full items-center justify-between gap-4 ">
-            <div className="relative">
-              <div
-                ref={inputRef}
-                contentEditable={!disabled}
-                suppressContentEditableWarning={true}
-                style={{ textAlign: "left" }}
-                className="text-light-2 z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold outline-none"
-                onBlur={(e) => {
-                  const value = e.currentTarget.textContent || "";
-                  const numValue = parseFloat(value);
-                  if (!isNaN(numValue)) {
-                    if (numValue > 80) {
-                      setTempOdds(80);
-                      setOdds(0.8);
-                    }
+        <div className="bg-dark-2 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 h-12 max-md:justify-between">
+          <div
+            ref={inputRef}
+            contentEditable={!disabled}
+            suppressContentEditableWarning={true}
+            style={{ textAlign: "left" }}
+            className="text-light-4 z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold outline-none"
+            onBlur={(e) => {
+              const value = e.currentTarget.textContent || "";
+              const numValue = parseFloat(value);
+              if (!isNaN(numValue)) {
+                if (numValue > 80) {
+                  setTempOdds(80);
+                  setOdds(0.8);
+                }
 
-                    if (numValue < 0.01) {
-                      inputRef.current!.textContent = (odds * 100).toFixed(2);
-                      setTempOdds((odds * 100).toFixed(2) as unknown as number);
-                      return;
-                    }
+                if (numValue < 0.01) {
+                  inputRef.current!.textContent = (odds * 100).toFixed(2);
+                  setTempOdds((odds * 100).toFixed(2) as unknown as number);
+                  return;
+                }
 
-                    if (correctTempOdds(numValue)) {
-                      inputRef.current!.textContent = (odds * 100).toFixed(2);
-                      setTempOdds((odds * 100).toFixed(2) as unknown as number);
-                      return;
-                    }
+                if (correctTempOdds(numValue)) {
+                  inputRef.current!.textContent = (odds * 100).toFixed(2);
+                  setTempOdds((odds * 100).toFixed(2) as unknown as number);
+                  return;
+                }
 
-                    setTempOdds(numValue);
-                    setOdds(numValue / 100);
-                  } else {
-                    setTempOdds((odds * 100).toFixed(2) as unknown as number);
-                    setOdds(odds);
-                  }
-                }}
-                onInput={(e) => {
-                  const value = e.currentTarget.textContent || "";
-                  // Remove any non-numeric characters except decimal point
-                  const cleanedValue = value.replace(/[^\d.]/g, "");
+                setTempOdds(numValue);
+                setOdds(numValue / 100);
+              } else {
+                setTempOdds((odds * 100).toFixed(2) as unknown as number);
+                setOdds(odds);
+              }
+            }}
+            onInput={(e) => {
+              const value = e.currentTarget.textContent || "";
+              // Remove any non-numeric characters except decimal point
+              const cleanedValue = value.replace(/[^\d.]/g, "");
 
-                  if (cleanedValue !== value) {
-                    e.currentTarget.textContent = cleanedValue;
-                    // Move cursor to end
-                    const range = document.createRange();
-                    const sel = window.getSelection();
-                    if (e.currentTarget.childNodes.length > 0) {
-                      range.setStart(
-                        e.currentTarget.childNodes[0],
-                        cleanedValue.length,
-                      );
-                    } else {
-                      range.setStart(e.currentTarget, 0);
-                    }
-                    range.collapse(true);
-                    sel?.removeAllRanges();
-                    sel?.addRange(range);
-                  }
+              if (cleanedValue !== value) {
+                e.currentTarget.textContent = cleanedValue;
+                // Move cursor to end
+                const range = document.createRange();
+                const sel = window.getSelection();
+                if (e.currentTarget.childNodes.length > 0) {
+                  range.setStart(
+                    e.currentTarget.childNodes[0],
+                    cleanedValue.length,
+                  );
+                } else {
+                  range.setStart(e.currentTarget, 0);
+                }
+                range.collapse(true);
+                sel?.removeAllRanges();
+                sel?.addRange(range);
+              }
 
-                  const numValue = parseFloat(cleanedValue);
-                  if (!isNaN(numValue)) {
-                    if (numValue > 80) {
-                      e.currentTarget.textContent = "80";
-                      setTempOdds(80);
-                      setOdds(0.8);
-                      return;
-                    }
-                  } else {
-                    e.currentTarget.textContent = "";
-                    setTempOdds(0);
-                    setOdds(0);
-                  }
-                }}
-              >
-                {(() => {
-                  const wholeNumber = Math.round(tempOdds);
-                  const diff = Math.abs(tempOdds - wholeNumber);
-                  return diff <= 0.04
-                    ? wholeNumber
-                    : typeof tempOdds === "number"
-                      ? tempOdds.toFixed(2)
-                      : tempOdds;
-                })()}
-              </div>
-              <div className="absolute right-0 top-0 z-10 flex h-full items-center justify-end px-2">
-                <span className="text-light-2 text-sm font-semibold">%</span>
-              </div>
-            </div>
+              const numValue = parseFloat(cleanedValue);
+              if (!isNaN(numValue)) {
+                if (numValue > 80) {
+                  e.currentTarget.textContent = "80";
+                  setTempOdds(80);
+                  setOdds(0.8);
+                  return;
+                }
+              } else {
+                e.currentTarget.textContent = "";
+                setTempOdds(0);
+                setOdds(0);
+              }
+            }}
+          >
+            {(() => {
+              const wholeNumber = Math.round(tempOdds);
+              const diff = Math.abs(tempOdds - wholeNumber);
+              return diff <= 0.04
+                ? wholeNumber
+                : typeof tempOdds === "number"
+                  ? tempOdds.toFixed(2)
+                  : tempOdds;
+            })()}
+            <span className="text-light-4 text-sm font-semibold">%</span>
           </div>
           {/* <Button
             variant={"grayNew"}
@@ -197,7 +190,7 @@ const UpgraderRollChanger = ({
           </Button> */}
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

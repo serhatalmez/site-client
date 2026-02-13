@@ -14,7 +14,7 @@ import { useShallow } from "zustand/react/shallow";
 import { levelData } from "@/features/app/constants/level";
 import { useAppStore } from "@/features/app/store";
 import type {
-  Info,
+  LevelCase,
   PrizePoolInfo,
   TPrizePoolType,
 } from "@/features/battles/types";
@@ -32,8 +32,9 @@ import { fetchInfoUser, fetchRankcaseForUser } from "../api/rewards-api";
 import CaseDisplay from "./case-display";
 import CreatorProgramBanner from "./footer";
 import Rakeback from "./rakeback";
-import RankCases from "./rank-cases";
+import LevelCases from "./rank-cases";
 import RewardsBanner from "./rewards-banner";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const Rewards = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
@@ -43,22 +44,15 @@ const Rewards = () => {
   const rankInitialized = useRef(false);
 
   const levels = useMemo(() => {
-    return [...new Set(levelData.map((level) => level.Tier.toLowerCase()))];
+    return [...new Set(levelData.map((level) => level.tier.toLowerCase()))];
   }, []);
 
-  const [rankCases, setRankCases] = useState<Info[]>([]);
+  const [levelCases, setLevelCases] = useState<LevelCase[]>([]);
+  const [bonusCases, setBonusCases] = useState<Omit<LevelCase, "timer">[]>([]);
 
   const [selectedRank, setSelectedRank] = useState<(typeof levels)[number]>(
     levels[0],
   );
-
-  const [rakeCases, setRakeCases] = useState<{
-    daily?: PrizePoolInfo;
-    weekly?: PrizePoolInfo;
-    monthly?: PrizePoolInfo;
-  }>({});
-
-  const [rakeValue, setRakeValue] = useState(0);
 
   const { data: userInfo, isLoading } = useQuery({
     queryKey: ["userInfo"],
@@ -68,20 +62,16 @@ const Rewards = () => {
 
   useEffect(() => {
     if (userInfo?.success && userInfo.data) {
-      setRankCases(userInfo.data.rankCases);
-      setRakeCases(userInfo.data.rakeCases);
-
-      if (userInfo.data?.rakeCases?.daily?.rakeCase?.price) {
-        setRakeValue(userInfo.data.rakeCases.daily.rakeCase.price);
-      }
+      setLevelCases(userInfo.data.levelCases);
+      setBonusCases(userInfo.data.bonusCases);
 
       if (
-        userInfo.data.rankCases.length > 0 &&
+        userInfo.data.levelCases.length > 0 &&
         me &&
         !rankInitialized.current
       ) {
         setSelectedRank(
-          me.currentLevel.Tier.toLowerCase() as (typeof levels)[number],
+          me.currentLevel.tier.toLowerCase() as (typeof levels)[number],
         );
         rankInitialized.current = true;
       }
@@ -103,11 +93,11 @@ const Rewards = () => {
   }, [inspectRewardCaseModal]);
 
   const getRankKeysMap = useCallback(() => {
-    if (rankCases.length > 0) {
+    if (levelCases?.length > 0) {
       const keysMap: Record<string, number> = {};
 
-      rankCases.forEach((info) => {
-        const rankName = info.name.toLowerCase();
+      levelCases.forEach((info) => {
+        const rankName = info.case.name.toLowerCase();
         if (levels.includes(rankName as string)) {
           keysMap[rankName] = info.keysAmount || 0;
         }
@@ -116,10 +106,10 @@ const Rewards = () => {
       return keysMap;
     }
     return {};
-  }, [rankCases, levels]);
+  }, [levelCases, levels]);
 
   const handleViewRakeCase = async (type: TPrizePoolType = "daily") => {
-    const poolInfo = rakeCases[type];
+    const poolInfo = bonusCases.find((info) => info.poolType === type);
     if (!poolInfo || !poolInfo.rakeCase) return;
     inspectRewardCaseModal.openModal(
       transformRakeCaseForModal(poolInfo, type, true),
@@ -127,7 +117,7 @@ const Rewards = () => {
   };
 
   const handleOpenRakeCase = async (type: TPrizePoolType = "daily") => {
-    const poolInfo = rakeCases[type];
+    const poolInfo = bonusCases[type];
     if (!poolInfo || !poolInfo.rakeCase) return;
 
     inspectRewardCaseModal.openModal(
@@ -138,7 +128,7 @@ const Rewards = () => {
   const handleViewRankCase = async (rankId?: string) => {
     const rankToUse = rankId || selectedRank;
 
-    const rankCase = rankCases.find(
+    const rankCase = levelCases.find(
       (info) => info.name.toLowerCase() === rankToUse.toLowerCase(),
     );
     const caseId = rankCase?.id;
@@ -159,7 +149,7 @@ const Rewards = () => {
   const handleOpenRankCase = async (rankId?: string) => {
     const rankToUse = rankId || selectedRank;
 
-    const rankCase = rankCases.find(
+    const rankCase = levelCases.find(
       (info) => info.name.toLowerCase() === rankToUse.toLowerCase(),
     );
     const caseId = rankCase?.id;
@@ -198,10 +188,7 @@ const Rewards = () => {
             <span className="text-sm text-light-3 font-medium mr-3">
               Next claim value:
             </span>
-            <span className="text-sm font-medium text-white inline-flex items-center tabular-nums">
-              <Coin className="size-3 mr-1" />
-              {rakeValue.toLocaleString()}
-            </span>
+            <CoinDisplayer amount={rakeValue} />
           </p>
         </div>
 
@@ -221,7 +208,7 @@ const Rewards = () => {
             <CaseDisplay
               handleInspectRakeCase={handleViewRakeCase}
               handleOpenRakeCase={handleOpenRakeCase}
-              rakeCases={rakeCases}
+              bonusCases={bonusCases}
             />
           </div>
         </div>
@@ -245,7 +232,7 @@ const Rewards = () => {
               isLoading && "pointer-events-none opacity-50 blur-[2px]",
             )}
           >
-            <RankCases
+            <LevelCases
               handleInspectCase={(rankId: string) => handleViewRankCase(rankId)}
               handleOpenCase={(rankId: string) => handleOpenRankCase(rankId)}
               userXP={me?.xp ?? 0}
