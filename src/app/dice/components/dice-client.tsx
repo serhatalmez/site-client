@@ -214,6 +214,11 @@ const DiceClient = () => {
 
   const handleBetResult = useCallback(
     (betResult: DiceBetResult) => {
+      setGameData((prev) => ({
+        ...prev,
+        previousResults: [...prev.previousResults, betResult],
+      }));
+
       if (isAutoBetting) {
         setGameData((prev) => ({
           ...prev,
