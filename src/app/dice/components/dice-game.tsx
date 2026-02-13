@@ -89,13 +89,16 @@ const DiceGame = ({
         />
       </div>
       <div className="flex max-w-full items-center gap-2 overflow-hidden">
-        {previousResults.map((item, index) => (
-          <PreviousResultsItem
-            key={index}
-            variant={item.won ? "win" : "lose"}
-            result={item.rolled}
-          />
-        ))}
+        {previousResults
+          .slice()
+          .reverse()
+          .map((item, index) => (
+            <PreviousResultsItem
+              key={index}
+              variant={item.won ? "win" : "lose"}
+              result={item.rolled}
+            />
+          ))}
       </div>
 
       {/* Main Dice Game Area */}
