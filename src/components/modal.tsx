@@ -64,51 +64,54 @@ const Modal = memo(
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className={cn(
-                  `fixed left-1/2 z-[100] bg-dark-1
-                  max-md:w-full md:-translate-y-1/2 -translate-x-1/2 max-md:bottom-16 h-auto md:overflow-hidden flex items-center justify-center rounded-t-xl md:rounded-xl 
-                  max-h-[calc(100vh-12rem)]`,
-                  fixed ? "md:top-20" : "md:top-1/2",
+                  `fixed left-1/2 z-[100] bg-dark-1 flex flex-col rounded-t-xl md:rounded-xl
+                  -translate-x-1/2 max-md:w-full max-md:bottom-16 max-md:max-h-[calc(100vh-12rem)]`,
+                  fixed ? "md:top-20" : "md:top-1/2 md:-translate-y-1/2",
                   className,
                 )}
               >
-                {showHeader && title && (
-                  <div className="p-4 flex items-center justify-between border-b border-[#303942]">
-                    <div className="flex items-center gap-2">
-                      {titleIcon && (
-                        <span className="size-5 text-light-3">{titleIcon}</span>
-                      )}
-                      <Dialog.Title className="font-semibold leading-none text-white">
-                        {title}
-                      </Dialog.Title>
-                    </div>
+                <div className="flex size-full flex-col">
+                  {showHeader && title && (
+                    <div className="shrink-0 p-4 flex items-center justify-between border-b border-[#303942]">
+                      <div className="flex items-center gap-2">
+                        {titleIcon && (
+                          <span className="size-5 text-light-3">
+                            {titleIcon}
+                          </span>
+                        )}
+                        <Dialog.Title className="font-semibold leading-none text-white">
+                          {title}
+                        </Dialog.Title>
+                      </div>
 
-                    <Dialog.Close asChild>
-                      <Button
-                        variant="link"
-                        onClick={() => {
-                          onClose();
-                        }}
-                        className="!size-3 p-0"
-                      >
-                        <CloseIcon className="!size-3" />
-                      </Button>
-                    </Dialog.Close>
-                  </div>
-                )}
-                <div
-                  className={cn(
-                    "hide-scrollbar flex size-full flex-col overflow-y-auto p-4 gap-4",
-                    contentClassName,
-                  )}
-                  ref={ref}
-                >
-                  {loading ? (
-                    <div className="flex size-full items-center justify-center">
-                      <Loader />
+                      <Dialog.Close asChild>
+                        <Button
+                          variant="link"
+                          onClick={() => {
+                            onClose();
+                          }}
+                          className="!size-3 p-0"
+                        >
+                          <CloseIcon className="!size-3" />
+                        </Button>
+                      </Dialog.Close>
                     </div>
-                  ) : (
-                    <>{children}</>
                   )}
+                  <div
+                    className={cn(
+                      "hide-scrollbar flex-1 overflow-y-auto p-4 gap-4 flex flex-col",
+                      contentClassName,
+                    )}
+                    ref={ref}
+                  >
+                    {loading ? (
+                      <div className="flex size-full items-center justify-center">
+                        <Loader />
+                      </div>
+                    ) : (
+                      <>{children}</>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             </Dialog.Content>

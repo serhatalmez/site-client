@@ -69,26 +69,6 @@ const Tabs: Array<TabsItem> = [
       }));
     },
   },
-  {
-    name: "Support",
-    icon: SupportIcon,
-    type: "action",
-    action: () => {
-      const isCrispOpen = useAppStore.getState().supportOpen;
-
-      useAppStore.setState((state) => ({
-        ...state,
-        supportOpen: !isCrispOpen,
-      }));
-
-      if (isCrispOpen) {
-        Crisp.chat.hide();
-      } else {
-        Crisp.chat.show();
-        Crisp.chat.open();
-      }
-    },
-  },
 ];
 
 const AppMobileNavbar = () => {

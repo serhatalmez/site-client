@@ -97,17 +97,17 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
     const currentTheme = settings.themeName;
 
     return (
-      <div
+      <span
         className={cn(
           "w-full text-left text-sm font-semibold leading-6 text-light-3",
           containsMention
-            ? "bg-gradient-to-r from-primary/10 to-primary/0"
+            ? "bg-gradient-to-r from-green-1/20 to-primary/0"
             : "",
           currentTheme.sidebarTheme === "themeB" && "p-2 !font-normal",
         )}
       >
         {messageContent}
-      </div>
+      </span>
     );
   },
 );

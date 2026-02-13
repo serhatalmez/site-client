@@ -52,10 +52,8 @@ const ProfileTabs = () => {
       mode="vertical"
       tabsClassName="w-full"
       buttonClassName="text-sm"
-      containerClassName="gap-6"
       defaultIndex={defaultIndex}
       renderContent={renderTabContent}
-      variant="dark"
     />
   );
 };

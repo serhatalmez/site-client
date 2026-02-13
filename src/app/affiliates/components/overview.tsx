@@ -37,7 +37,6 @@ const Overview = ({ me, affiliate }: { me: IUser; affiliate: IAffiliate }) => {
         onTabChange={setSelectedIndex}
         containerClassName="w-full"
         mode="vertical"
-        variant="dark"
       />
     </div>
   );
