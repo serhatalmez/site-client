@@ -24,17 +24,7 @@ import {
   formatTransactionTime,
   stringCleaner,
 } from "@/utils/string-formatters";
-
-const TransactionAmount = ({ amount }: { amount: number | null }) => {
-  if (amount === null) return <span>N/A</span>;
-
-  return (
-    <div className="flex items-center gap-1.5">
-      <Coin className="size-4" />
-      <span>{amount.toLocaleString()}</span>
-    </div>
-  );
-};
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const TransactionStatus = ({ status }: { status: TransactionStatus }) => (
   <span className={`font-medium`}>{stringCleaner(status)}</span>
@@ -51,7 +41,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     header: t`Type`,
     cell: ({ row }) => {
       const type = row.getValue<string>("type");
-      return <span className="font-semibold">{stringCleaner(type)}</span>;
+      return <span className="font-medium">{stringCleaner(type)}</span>;
     },
     enableSorting: false,
   },
@@ -59,9 +49,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     accessorKey: "amount",
     header: t`Amount`,
     cell: ({ row }) => (
-      <div className="font-bold text-light-1">
-        <TransactionAmount amount={row.getValue("amount")} />
-      </div>
+      <CoinDisplayer amount={row.getValue<number>("amount")} />
     ),
     enableSorting: true,
   },
@@ -166,12 +154,8 @@ const Transactions = () => {
   ];
 
   return (
-    <div className="size-full bg-dark-1 p-4 pb-6 rounded-lg">
-      <Tabs
-        variant="gray"
-        buttonClassName="gap-2 h-7 w-full !px-6"
-        tabs={CashierTabs}
-      />
+    <div className="size-full bg-dark-1 p-4 rounded-xl">
+      <Tabs variant="gray" buttonClassName="h-9" tabs={CashierTabs} />
       <div className="size-full px-4">
         <DataTable
           data={data?.data?.transactions ?? []}

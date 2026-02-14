@@ -14,6 +14,7 @@ import PrizeIcon from "@/icons/rewards_medal.svg";
 import UsersIcon from "@/icons/users.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const OverviewStatistics = () => {
   const { data, isFetching } = useQuery({
@@ -51,7 +52,7 @@ const OverviewStatistics = () => {
     },
   ];
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="flex w-full flex-col gap-3">
       <span className="text-xs font-semibold text-light-4">
         <Trans id="profile.stats.title">Statistics</Trans>
       </span>
@@ -67,8 +68,8 @@ const OverviewStatistics = () => {
               )}
             >
               <div className="flex items-center gap-3">
-                <statistic.icon className="size-3.5 text-light-3" />
-                <span className="text-xs font-semibold text-light-3">
+                <statistic.icon className="size-3.5 text-light-4" />
+                <span className="text-xs font-semibold text-light-4">
                   {statistic.label}
                 </span>
               </div>
@@ -77,8 +78,7 @@ const OverviewStatistics = () => {
                   <Loader2 className="size-6 animate-spin rounded-full" />
                 ) : (
                   <>
-                    {" "}
-                    <Coin /> {commafy(data?.data?.[statistic.key] ?? 0)}
+                    <CoinDisplayer amount={data?.data?.[statistic.key] || 0} />
                   </>
                 )}
               </span>

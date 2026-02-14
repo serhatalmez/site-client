@@ -127,7 +127,7 @@ export function DataTable<TData, TValue>({
   };
 
   return (
-    <div className="w-full space-y-4 text-light-3">
+    <div className="w-full space-y-4 text-light-4">
       <ScrollArea className="h-auto min-h-64">
         <Table className="relative">
           <TableHeader className={headerClassName}>

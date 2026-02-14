@@ -82,27 +82,21 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
       <>
         <div
           className={cn(
-            "flex w-full flex-col items-center md:flex-row gap-1",
+            "flex w-full flex-col items-center md:flex-row gap-2",
             playerMode === BattlePlayerMode.THREE_V_THREE &&
               "justify-center items-center px-3 py-2",
           )}
         >
-          {!isUserEmpty ? (
-            <UserAvatar
-              imageSrc={user.avatar}
-              alt={isBot ? botToName(seat) : user.username || "User Avatar"}
-              className={cn(
-                "size-full h-6 w-6 rounded-full bg-dark-2 text-light-1",
-                isBot && botColors[seat % botColors.length],
-              )}
-              size={24}
-              facehashSize={18}
-            />
-          ) : (
-            <div className="flex size-6 shrink-0 aspect-square items-center ring-2 mr-1 ring-dark-1 justify-center rounded-full bg-dark-4 select-none">
-              <span className="text-base font-semibold text-light-4">?</span>
-            </div>
-          )}
+          <UserAvatar
+            imageSrc={user.avatar}
+            alt={isBot ? botToName(seat) : user.username || "User Avatar"}
+            className={cn(
+              "size-full h-6 w-6 rounded-full bg-dark-2 text-light-1",
+              isBot && botColors[seat % botColors.length],
+            )}
+            size={24}
+            facehashSize={18}
+          />
 
           <div
             className={cn(

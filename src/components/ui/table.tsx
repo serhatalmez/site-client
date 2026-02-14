@@ -22,7 +22,7 @@ const TableHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn("[&_tr]:border-b [&_tr]:border-dark-1", className)}
+    className={cn("[&_tr]:border-b-2 [&_tr]:border-light-5", className)}
     {...props}
   />
 ));
@@ -35,7 +35,7 @@ const TableBody = React.forwardRef<
   <tbody
     ref={ref}
     className={cn(
-      "[&_tr:last-child]:border-0 [&_tr:last-child]:border-dark-1",
+      "[&_tr:last-child]:border-0 [&_tr:last-child]:border-light-5",
       className,
     )}
     {...props}
@@ -50,7 +50,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t border-dark-1 font-medium [&>tr]:last:border-b-0",
+      "border-t-2 border-light-5 font-medium [&>tr]:last:border-b-0",
       className,
     )}
     {...props}
@@ -65,7 +65,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-b border-dark-1 transition-colors data-[state=selected]:bg-muted",
+      "border-b-2 border-light-5 transition-colors data-[state=selected]:bg-muted",
       className,
     )}
     {...props}
@@ -80,7 +80,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "pb-3 font-semibold uppercase text-xs py-3 text-light-4 [&:has([role=checkbox])]:pr-0 text-left [&:last-child]:text-right",
+      "pb-3 font-semibold uppercase text-xs py-2 text-light-1 [&:has([role=checkbox])]:pr-0 text-left [&:last-child]:text-right",
       className,
     )}
     {...props}
@@ -95,7 +95,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "py-4 align-middle font-medium [&:has([role=checkbox])]:pr-0 [&:last-child]:text-right text-left",
+      "py-4 align-middle font-medium [&:has([role=checkbox])]:pr-0 [&:last-child]:text-right text-left font-medium",
       className,
     )}
     {...props}
@@ -119,6 +119,5 @@ export {
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow
+  TableRow,
 };
-

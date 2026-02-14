@@ -326,7 +326,7 @@ const Vault = () => {
                       <Trans id="vault.withdrawAmount">Withdraw Amount</Trans>
                     </Label>
 
-                    <div className="flex flex-row gap-1">
+                    <div className="flex flex-row gap-2">
                       <Input
                         value={amount}
                         inputSize={"lg"}

@@ -12,10 +12,12 @@ import { AnimatePresence } from "motion/react";
 const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
   {
     [EModalType.CHANGE_USERNAME_REMINDER]: dynamic(() =>
-      import("./change-username-reminder-modal").then((m) => m.default),
+      import("@/components/modals/change-username-reminder").then(
+        (m) => m.default,
+      ),
     ),
     [EModalType.TIP_USER]: dynamic(() =>
-      import("./tip-modal").then((m) => m.default),
+      import("@/components/modals/tip-modal").then((m) => m.default),
     ),
     [EModalType.BIG_WIN]: dynamic(() =>
       import("@/components/modals/big-win").then((m) => m.default),

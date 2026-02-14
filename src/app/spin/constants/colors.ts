@@ -14,7 +14,7 @@ const rouletteColors = {
     counterTextClassName: "text-white",
   },
   [RouletteColorsEnum.GOLD]: {
-    name: "GOLD",
+    name: "GREEN",
     multiplier: 15,
     counterClassName: "bg-primary",
     counterTextClassName: "text-black",
@@ -28,4 +28,3 @@ const rouletteColors = {
 };
 
 export { rouletteColors };
-

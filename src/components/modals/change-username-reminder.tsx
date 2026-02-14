@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
@@ -14,7 +14,7 @@ import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
 import { isBrowser } from "@/utils/is-browser";
 
-export default function ChangeUsernameReminderModal() {
+export default function ChangeUsernameReminder() {
   const { isOpen, closeModal } = useModal(EModalType.CHANGE_USERNAME_REMINDER);
   const [usernameInput, setUsernameInput] = useState("");
 
@@ -50,7 +50,8 @@ export default function ChangeUsernameReminderModal() {
 
   return (
     <Modal
-      className="!max-h-80 !w-[30rem] overflow-hidden bg-dark-2"
+      className="md:w-[30rem]"
+      contentClassName="gap-1.5"
       isOpen={isOpen}
       onClose={() => {
         closeModal();
@@ -60,36 +61,29 @@ export default function ChangeUsernameReminderModal() {
       }}
       title={"Change Username"}
     >
-      <p className={"mb-6 break-words text-xs font-medium text-light-3"}>
-        Your account is eligible for a username change. Please enter your new
-        username. You will be able to change your username after 14 days.
-      </p>
-
       <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
-          <User className="size-5 text-light-3" />
-          <span className="text-sm font-semibold text-light-3">Username</span>
+        <div className="flex items-center gap-1.5">
+          <User className="size-3.5 text-light-4" />
+          <span className="text-xs font-semibold text-light-4">Username</span>
         </div>
 
-        <div className="flex flex-row gap-3">
+        <div className="flex flex-row gap-2 items-center">
           <Input
             value={usernameInput}
             onChange={(e) => setUsernameInput(e.target.value)}
             variant="default"
-            className="h-12"
+            className="h-10"
             placeholder={me ? me.username : ""}
             type="string"
           />
 
-          <Button
-            variant={"secondary"}
-            className="h-12"
-            onClick={handleUsernameChange}
-          >
-            Change
-          </Button>
+          <Button onClick={handleUsernameChange}>Change</Button>
         </div>
       </div>
+      <p className={"break-words text-xs font-medium text-light-4"}>
+        Your account is eligible for a username change. Please enter your new
+        username. You will be able to change your username after 14 days.
+      </p>
     </Modal>
   );
 }

@@ -107,14 +107,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <div className="flex items-center gap-1">
-          <span>
-            <Coin />
-          </span>
-          <span className="text-sm text-light-4">
-            {commafy(row.original.amount)}
-          </span>
-        </div>
+        <CoinDisplayer amount={row.getValue<number>("amount")} />
       ),
       header: t`Amount`,
       accessorKey: "betAmount",
@@ -389,8 +382,8 @@ const Bets: React.FC = () => {
   };
 
   return (
-    <div className="size-full bg-dark-1 p-4 pb-6 rounded-lg">
-      <Tabs variant="gray" buttonClassName="gap-2 h-7" tabs={playsTabs} />
+    <div className="size-full bg-dark-1 p-4 pb-6 rounded-xl">
+      <Tabs variant="gray" buttonClassName="gap-2 h-9" tabs={playsTabs} />
 
       <div className="size-full px-4">
         <DataTable

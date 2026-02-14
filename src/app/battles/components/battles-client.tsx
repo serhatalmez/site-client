@@ -33,13 +33,7 @@ export function BattlesClient() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
 
-  const socket = useJoinRoom("case");
-
-  useEffect(() => {
-    return () => {
-      socket.disconnect();
-    };
-  }, [socket]);
+  useJoinRoom("case");
 
   const getSortParams = (
     sortOption: keyof typeof BATTLE_LIST_SORT_OPTIONS,

@@ -2370,7 +2370,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@headlessui/react@npm:^2.1.2":
+"@headlessui/react@npm:^2.2.9":
   version: 2.2.9
   resolution: "@headlessui/react@npm:2.2.9"
   dependencies:
@@ -8420,7 +8420,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "csgold-client-v1@workspace:."
   dependencies:
-    "@headlessui/react": "npm:^2.1.2"
+    "@headlessui/react": "npm:^2.2.9"
     "@imgproxy/imgproxy-js-core": "npm:^1.4.0"
     "@imgproxy/imgproxy-node": "npm:^1.1.0"
     "@lingui/cli": "npm:^5.3.3"
