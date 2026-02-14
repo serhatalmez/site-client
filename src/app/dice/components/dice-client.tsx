@@ -74,6 +74,7 @@ const DiceClient = () => {
           ...res.data,
           rolled: Number((res.data.rolled / 100).toFixed(2)),
         };
+        console.log(houseEdge);
         console.log("Processed Bet Result:", data);
         handleBetResult(data);
         trackBet(

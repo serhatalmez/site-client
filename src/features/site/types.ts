@@ -15,12 +15,8 @@ interface CaseTimingsInterface {
   IDLE_DURATION: number;
   NORMAL_SPIN: number;
   NORMAL_DELAY: number;
-  GOLDEN_SPIN: number;
-  GOLDEN_DELAY: number;
   FAST_SPIN: number;
   FAST_DELAY: number;
-  FAST_GOLDEN_SPIN: number;
-  FAST_GOLDEN_DELAY: number;
   POST_GAME_SPIN: number;
   POST_GAME_DELAY: number;
   CENTER_DELAY: number;
@@ -83,5 +79,4 @@ interface IServerInfo {
 
 export type { CaseTimingsInterface, IServerInfo };
 
-  export { GameType };
-
+export { GameType };

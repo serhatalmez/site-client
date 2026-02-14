@@ -148,9 +148,11 @@ const GameSpinner = React.memo(function GameSpinner({
       correctionDuration: isFastSpin
         ? SPINNER_CONSTANTS.FAST_CORRECTION_DURATION
         : SPINNER_CONSTANTS.CORRECTION_DURATION,
-      displayDuration: isFastSpin
-        ? (serverInfo?.caseTimings?.FAST_DELAY as number)
-        : (serverInfo?.caseTimings?.NORMAL_DELAY as number),
+      displayDuration: isGoldenSpin
+        ? (serverInfo?.caseTimings?.NORMAL_DELAY as number)
+        : isFastSpin
+          ? (serverInfo?.caseTimings?.FAST_DELAY as number)
+          : (serverInfo?.caseTimings?.NORMAL_DELAY as number),
       goldenAnimationDuration: serverInfo?.caseTimings
         ?.GOLDEN_ANIMATION as number,
     }),
