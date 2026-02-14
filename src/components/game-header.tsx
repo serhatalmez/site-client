@@ -8,9 +8,7 @@ import { Games } from "@/features/app/constants/games";
 import { EModalType } from "@/features/modal/types";
 import { GameType } from "@/features/site/types";
 import { useModal } from "@/hooks/useModal";
-import Link from "@/icons/link.svg";
 import SafeIcon from "@/icons/safe.svg";
-import { Trans } from "@lingui/react/macro";
 
 export default function GameHeader({
   game,
@@ -18,21 +16,25 @@ export default function GameHeader({
   hideRight,
   children,
   left,
+  additionalData,
 }: {
   game: GameType;
   hideTitle?: boolean;
   hideRight?: boolean;
   children?: React.ReactNode;
   left?: React.ReactNode;
+  additionalData?: any;
 }) {
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const router = useRouter();
   const gameProps = Games[game];
   const selectedTheme = process.env.NEXT_PUBLIC_SITE_THEME;
+
   const handleOpenModal = () => {
     openModal({
       game,
       callSeedPair: true,
+      data: additionalData,
     });
   };
 

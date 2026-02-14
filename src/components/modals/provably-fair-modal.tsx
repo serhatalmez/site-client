@@ -9,6 +9,7 @@ import { getClientSeedPair } from "@/features/fairness/domains";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import { u } from "motion/react-m";
 import CopyableField from "../copyable-field";
 import { Label } from "../ui/label";
 
@@ -100,65 +101,76 @@ function ProvablyFairModal() {
           </div>
         )}
 
-        {/* Battle ID and Block ID */}
-        <div className="grid grid-cols-1 gap-4">
-          {data?.id && (
-            <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-              <Label className="text-white">{data?.game || "Game"} ID</Label>
-
-              <CopyableField text={data.id} label="coinflipId" />
+        <div className="flex flex-col gap-4 mt-4">
+          {data.data?.id && (
+            <div className="group flex flex-col gap-3">
+              <Label className="text-light-4 text-xs font-semibold">
+                {data?.game || "Game"} ID
+              </Label>
+              <div className="p-4 bg-dark-2 rounded-lg">
+                <CopyableField text={data.data.id} label="coinflipId" />
+              </div>
             </div>
           )}
 
-          {data?.eosBlockId && (
-            <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-              <Label className="text-white">EOS Block ID</Label>
+          {data.data?.eosBlockId && (
+            <div className="group flex flex-col gap-3">
+              <Label className="text-light-4 text-xs font-semibold">
+                EOS Block ID
+              </Label>
+              <div className="p-4 bg-dark-2 rounded-lg">
+                <CopyableField
+                  text={data.data.eosBlockId.toString()}
+                  label="blockId"
+                />
+              </div>
+            </div>
+          )}
 
-              <CopyableField
-                text={data.eosBlockId.toString()}
-                label="blockId"
-              />
+          {data.data?.serverSeed && (
+            <div className="group flex flex-col gap-3">
+              <Label className="text-light-4 text-xs font-semibold">
+                Server Seed
+              </Label>
+              <div className="p-4 bg-dark-2 rounded-lg">
+                <CopyableField text={data.data.serverSeed} label="serverSeed" />
+              </div>
+            </div>
+          )}
+
+          {data.data?.showPbSeed && data.data?.publicSeed && (
+            <div className="group flex flex-col gap-3">
+              <Label className="text-light-4 text-xs font-semibold">
+                Public Seed
+              </Label>
+              <div className="p-4 bg-dark-2 rounded-lg">
+                <CopyableField text={data.data.publicSeed} label="publicSeed" />
+              </div>
+            </div>
+          )}
+
+          {data.data?.showCreationTime && (
+            <div className="group flex flex-col gap-3">
+              <Label className="text-light-4 text-xs font-semibold">
+                Created At
+              </Label>
+              <div className="p-4 bg-dark-2 rounded-lg">
+                <CopyableField
+                  text={
+                    data.data?.timestampCreatedAt
+                      ? formatDate(
+                          new Date(
+                            data.data.timestampCreatedAt * 1000,
+                          ).toISOString(),
+                        )
+                      : ""
+                  }
+                  label="createdAt"
+                />{" "}
+              </div>
             </div>
           )}
         </div>
-
-        {/* Seeds */}
-        {(data?.serverSeed || data?.showPbSeed) && (
-          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
-            <div className="space-y-3">
-              {data?.serverSeed && (
-                <div className="group">
-                  <Label className="text-white">Server Seed</Label>
-                  <CopyableField text={data.serverSeed} label="serverSeed" />
-                </div>
-              )}
-              {data?.showPbSeed && data?.publicSeed && (
-                <div className="group">
-                  <Label className="text-white">Public Seed</Label>
-                  <CopyableField text={data.publicSeed} label="publicSeed" />
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Timestamp */}
-        {data?.showCreationTime && (
-          <div className="rounded bg-dark-2 p-4 shadow-dark-2-box">
-            <Label className="text-white">Created At</Label>
-
-            <CopyableField
-              text={
-                data?.timestampCreatedAt
-                  ? formatDate(
-                      new Date(data.timestampCreatedAt * 1000).toISOString(),
-                    )
-                  : ""
-              }
-              label="createdAt"
-            />
-          </div>
-        )}
       </div>
     </Modal>
   );

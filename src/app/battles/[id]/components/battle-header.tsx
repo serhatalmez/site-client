@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
 import GameHeader from "@/components/game-header";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
@@ -24,11 +25,11 @@ import Sports from "@/icons/sports.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { i18n } from "@lingui/core";
+import { data } from "motion/react-m";
 import BattleBadges from "../../components/battle-badges";
 import { getBattleMode } from "../../utils/get-battle-mode";
 import CaseCounter from "./case-counter";
 import Cases from "./cases";
-import { CoinDisplayer } from "@/components/coin-displayer";
 
 interface BattleHeaderProps {
   battle: CaseBattleInterface;
@@ -76,6 +77,11 @@ export function BattleHeader({
             <ChevronLeft /> Back to Battles
           </Button>
         }
+        additionalData={{
+          id: battle.id,
+          eosBlockId: battle.eosBlockId,
+          serverSeed: battle.serverSeed,
+        }}
       />
 
       <div className="relative rounded-lg flex w-full items-center justify-between bg-dark-1 flex-col py-1.5 max-md:pt-0">
