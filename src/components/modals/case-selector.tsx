@@ -286,5 +286,4 @@ const CaseSelector = () => {
   );
 };
 
-export { CaseSelector };
-
+export default CaseSelector;
