@@ -1,6 +1,7 @@
 import { api } from "@/config/api";
 import type {
   IAffiliate,
+  IAffiliateHistory,
   IAffiliateReferralResponse,
   UsedAffiliateCode,
 } from "@/features/affiliates/types";
@@ -46,10 +47,19 @@ const getCodeAffiliateInfo = async (code: string) => {
   return (await api.get<APIResponse<IMinUser>>(`/affiliate/code/${code}`)).data;
 };
 
+const getAffiliateHistory = async (start: string, end: string) => {
+  return (
+    await api.get<APIResponse<IAffiliateHistory[]>>(
+      `/affiliate/history?start=${start}&end=${end}`,
+    )
+  ).data;
+};
+
 export {
   affiliateUse,
   changeAffiliateCode,
   claimAffiliate,
+  getAffiliateHistory,
   getCodeAffiliateInfo,
   getMyAffiliate,
   getReferrals,

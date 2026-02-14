@@ -1,8 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import toast from "react-hot-toast";
 
-import DisplayUser from "@/components/display-user";
-import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
 import { getReferrals as getReferralsDomain } from "@/features/affiliates/domain";
 import type {
@@ -13,8 +11,7 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { EModalType } from "@/features/modal/types";
 import type { IUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
-import AffiliateBanners from "@/icons/affiliate_banners.svg";
-import Users from "@/icons/users.svg";
+
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import AffiliateEarnings from "./affiliate-earnings";
@@ -26,6 +23,7 @@ import { LevelArea } from "@/components/level-area";
 import { Tabs } from "@/components/tabs";
 import Image from "next/image";
 import { columns } from "./referrals-columns";
+import ReferralHistoryChart from "./referral-history-chart";
 
 export default function OverviewMain({
   me,
@@ -108,26 +106,12 @@ export default function OverviewMain({
           <div className="flex flex-col p-6 gap-6 rounded-lg border border-[#202430] bg-dark-1 w-full">
             <Tabs
               tabs={[
-                {
-                  name: "All Time",
-                  content: <></>,
-                },
-                {
-                  name: "Past Month",
-                  content: <></>,
-                },
-                { name: "Past Week", content: <></> },
+                { name: "All Time", content: <ReferralHistoryChart period="all" /> },
+                { name: "Past Month", content: <ReferralHistoryChart period="month" /> },
+                { name: "Past Week", content: <ReferralHistoryChart period="week" /> },
               ]}
               variant="dark"
             />
-            <div className="flex items-center justify-center h-full">
-              <div className="flex flex-col items-center gap-4">
-                <Users className="size-3.5 text-light-4" />
-                <span className="text-xs font-semibold text-light-4">
-                  No referral activity yet
-                </span>
-              </div>
-            </div>
           </div>
           <div className="flex flex-col gap-3 min-w-[300px]">
             <AffiliateEarnings affiliate={affiliate} />
