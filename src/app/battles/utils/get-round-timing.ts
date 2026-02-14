@@ -36,20 +36,11 @@ function calculateTiming(
   isFastSpin: boolean,
   caseTimings: CaseTimingsInterface,
 ): { duration: number } {
-  const {
-    FAST_GOLDEN_SPIN,
-    GOLDEN_SPIN,
-    FAST_SPIN,
-    FAST_DELAY,
-    NORMAL_SPIN,
-    NORMAL_DELAY,
-    GOLDEN_ANIMATION,
-    CENTER_DELAY,
-  } = caseTimings;
+  const { FAST_SPIN, FAST_DELAY, NORMAL_SPIN, NORMAL_DELAY, GOLDEN_ANIMATION } =
+    caseTimings;
 
   let duration = 0;
   let delay = 0;
-  let extraDelay = (CENTER_DELAY || 0) + 350;
 
   if (isFastSpin) {
     duration = FAST_SPIN || 2000;
@@ -59,10 +50,9 @@ function calculateTiming(
     delay = NORMAL_DELAY || 2000;
   }
 
+  let extraDelay = 0;
   if (isGoldenSpin && isGold) {
-    extraDelay =
-      GOLDEN_ANIMATION +
-        (isFastSpin ? FAST_GOLDEN_SPIN + 1000 : GOLDEN_SPIN + 2000) || 0;
+    extraDelay = GOLDEN_ANIMATION + (NORMAL_SPIN + NORMAL_DELAY) || 0;
   }
 
   return { duration: duration + delay + extraDelay };

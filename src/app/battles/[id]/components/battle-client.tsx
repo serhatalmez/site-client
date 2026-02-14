@@ -268,7 +268,7 @@ export default function BattleClient() {
     return filledDrops.some((userDrops) => {
       if (!filledDrops || !currentCase?.price) return false;
 
-      shouldUseGoldItem(
+      return shouldUseGoldItem(
         userDrops[userDrops.length - 1],
         currentCase?.price || 0,
       );

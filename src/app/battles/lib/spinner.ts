@@ -17,11 +17,11 @@ const SPINNER_CONSTANTS = {
   NUMBER_OF_ITEMS_FAST: 30,
 
   RUNNING_DURATION: 4, // seconds for running animation
-  CORRECTION_DURATION: 0.1, // seconds for correction
+  CORRECTION_DURATION: 0, // seconds for correction
   DISPLAY_DURATION: 5000, // ms to display winning item
   // Fast spin constants
   FAST_RUNNING_DURATION: 2, // seconds for running animation (40% of normal)
-  FAST_CORRECTION_DURATION: 0.1, // seconds for correction (70% of normal)
+  FAST_CORRECTION_DURATION: 0, // seconds for correction (70% of normal)
   FAST_DISPLAY_DURATION: 2000, // ms to display winning item (40% of normal)
 } as const;
 
