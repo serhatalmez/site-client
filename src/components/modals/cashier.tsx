@@ -297,7 +297,7 @@ const Cashier = () => {
         cashierModal.closeModal();
       }}
       showHeader={false}
-      className="!p-0 !max-w-[800px] lg:w-full"
+      className="!p-0 min-w-[800px]"
       contentClassName="p-0"
       fixed
       ref={ref}

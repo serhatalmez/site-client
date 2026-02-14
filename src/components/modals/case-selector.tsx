@@ -156,15 +156,16 @@ const CaseSelector = () => {
         closeModal();
       }}
       className="sm:w-fit"
-      titleIcon={<PlusFilled className="size-5" />}
+      showHeader={true}
+      title={"Select Cases"}
     >
       <div className="flex size-full flex-col items-center gap-3">
         <div className="flex w-full flex-col gap-3">
           <div className="flex w-full flex-col gap-4">
-            <div className="flex w-full flex-col gap-2 md:w-full">
+            <div className="flex w-full gap-2 md:w-full">
               <Input
                 type="search"
-                variant={"secondary"}
+                variant={"tertiary"}
                 id="search"
                 icon={Search}
                 placeholder={i18n._({
@@ -176,22 +177,16 @@ const CaseSelector = () => {
                 className="input h-10 w-full shadow-none"
                 autoComplete="off"
               />
-            </div>
 
-            <div className="flex w-full items-center gap-2">
-              <div className="flex w-1/2 flex-col gap-2">
-                <Label htmlFor="price-range" className="font-medium">
-                  {" "}
-                  <Trans id="case.selector.risk">Risk</Trans>
-                </Label>
+              <div className="flex w-full items-center gap-2">
                 <Select
                   onValueChange={handleRiskFilterChange}
                   value={filters.riskFilter || "ALL"}
                 >
                   <SelectTrigger
                     size="sm"
-                    variant="secondary"
-                    className="h-10 shadow-none"
+                    variant="secondaryNew"
+                    className="h-10 shadow-none text-light-2"
                   >
                     <SelectValue
                       placeholder={i18n._(RISK_OPTIONS["ALL"].label)}
@@ -207,21 +202,15 @@ const CaseSelector = () => {
                     ))}
                   </SelectContent>
                 </Select>
-              </div>
 
-              <div className="flex w-1/2 flex-col gap-2">
-                <Label htmlFor="sort-order" className="font-medium">
-                  {" "}
-                  <Trans id="sort.by">Sort By</Trans>
-                </Label>
                 <Select
                   onValueChange={handleSortOrderChange}
                   value={filters.sortOrder.toString()}
                 >
                   <SelectTrigger
                     size="sm"
-                    variant="secondary"
-                    className="h-10 shadow-none"
+                    variant="secondaryNew"
+                    className="h-10 shadow-none text-light-2"
                   >
                     <SelectValue
                       placeholder={<Trans id="sort.by">Sort By</Trans>}
@@ -244,9 +233,9 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full flex-1 overflow-y-scroll rounded-md bg-dark-4 p-2">
+        <div className="w-full flex-1 overflow-y-scroll rounded-[20px] bg-dark-4 p-2 pb-0">
           <div
-            className="grid grid-cols-2 gap-3 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[980px] 
+            className="grid grid-cols-2 gap-2 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[980px] 
           sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(180px,_1fr))]"
           >
             {filteredCases.map((battleCase) => (
@@ -254,26 +243,28 @@ const CaseSelector = () => {
             ))}
           </div>
         </div>
-        <div className="bg-0 z-30 flex w-full flex-col gap-0 sm:flex-row md:justify-between">
-          <div className="flex w-full  justify-center gap-8 max-sm:mb-2">
-            <div className="flex w-full gap-4  xl:gap-8">
-              <div className="flex items-center gap-2.5">
-                <span className="text-sm text-[#707689]">
-                  {" "}
-                  <Trans id="case.selector.rounds">Rounds</Trans>
+        <div className="bg-0 z-30 flex w-full flex-col gap-3 sm:flex-row md:justify-between">
+          <div className="flex w-full justify-between gap-8 max-sm:mb-2">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs text-light-3">
+                {" "}
+                <Trans id="case.selector.rounds">Rounds</Trans>
+              </span>
+              <span className="font-bold text-sm text-white">
+                {totalRounds}
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs text-light-3">
+                {" "}
+                <Trans id="case.selector.joinCost">Join Cost</Trans>
+              </span>
+              <span className="flex items-center gap-2 text-white">
+                <Coin className="size-3.5" />
+                <span className="font-bold text-sm">
+                  {totalCost.toFixed(2)}
                 </span>
-                <span className="font-bold text-white">{totalRounds}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <span className="text-sm text-[#707689]">
-                  {" "}
-                  <Trans id="case.selector.joinCost">Join Cost</Trans>
-                </span>
-                <span className="flex items-center gap-2 text-white">
-                  <Coin className="size-4" />
-                  <span className="font-bold">{totalCost.toFixed(2)}</span>
-                </span>
-              </div>
+              </span>
             </div>
           </div>
 
@@ -295,4 +286,5 @@ const CaseSelector = () => {
   );
 };
 
-export default CaseSelector;
+export { CaseSelector };
+

@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
 import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
 import VolatilityDisplayer from "@/components/volatility-displayer";
@@ -17,7 +18,6 @@ import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { CoinDisplayer } from "@/components/coin-displayer";
 
 interface CreationCaseProps {
   content: CaseWithSkinsInterface;
@@ -75,8 +75,8 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full min-w-0 flex-col !p-4 hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
-        items-center cursor-pointer bg-dark-1 justify-center rounded-lg`,
+        `z-5 relative flex w-full min-w-0 flex-col !p-2 hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
+        items-center cursor-pointer bg-dark-1 justify-center rounded-xl`,
         draggable && "cursor-move",
       )}
     >
@@ -122,8 +122,8 @@ const CreationCase = ({
         <div className="relative flex mt-4 h-8 w-full items-center justify-center min-w-0">
           {amount === undefined || amount <= 0 ? (
             <Button
-              variant="green"
-              className="!h-8 w-full text-sm font-semibold"
+              variant="default"
+              className="!h-8 w-full text-sm font-semibold rounded-lg"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
@@ -181,3 +181,4 @@ const CreationCase = ({
 };
 
 export { CreationCase };
+
