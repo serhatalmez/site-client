@@ -116,6 +116,7 @@ const DiceBetContainer = ({
                 ]}
                 containerClassName="w-full"
                 tabsClassName="h-fit"
+                disabled={inputDisabled}
                 buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
                 currentIndex={autoBetSettings.onWin.action === "reset" ? 0 : 1}
                 onTabChange={(index: number) => {
@@ -136,6 +137,7 @@ const DiceBetContainer = ({
                   value={autoBetSettings.onWin.increaseBy}
                   onChange={(e) => {
                     const value = Math.max(0, Number(e.target.value));
+                    if (value > 100) return;
                     setAutoBetSettings({
                       ...autoBetSettings,
                       onWin: {
@@ -171,6 +173,7 @@ const DiceBetContainer = ({
                     ),
                   },
                 ]}
+                disabled={inputDisabled}
                 containerClassName="w-full"
                 tabsClassName="h-fit"
                 buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
@@ -193,6 +196,7 @@ const DiceBetContainer = ({
                   value={autoBetSettings.onLoss.increaseBy}
                   onChange={(e) => {
                     const value = Math.max(0, Number(e.target.value));
+                    if (value > 100) return;
                     setAutoBetSettings({
                       ...autoBetSettings,
                       onLoss: {
@@ -263,3 +267,4 @@ const DiceBetContainer = ({
 };
 
 export { DiceBetContainer };
+

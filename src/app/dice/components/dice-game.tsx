@@ -44,6 +44,7 @@ const DiceGame = ({
   setRoll,
   gameData,
   previousResults,
+  disabled,
 }: {
   percentage: number;
   setPercentage: (value: number) => void;
@@ -53,6 +54,7 @@ const DiceGame = ({
   setRoll: (value: RollType) => void;
   gameData: DiceGameData;
   previousResults: DiceResultBox[];
+  disabled: boolean;
 }) => {
   const multiplierRef = useRef<HTMLInputElement>(null);
   const winChanceRef = useRef<HTMLInputElement>(null);
@@ -70,6 +72,7 @@ const DiceGame = ({
   }, [percentage, roll]);
 
   const handlePercentageChange = (value: number) => {
+    if (disabled) return;
     if (roll === "OVER") {
       setPercentage(100 - value);
       return;
@@ -129,9 +132,10 @@ const DiceGame = ({
 
             <input
               type="range"
-              min="1"
-              max="99"
-              step="1"
+              min="1.10"
+              max="98.90"
+              step="0.01"
+              disabled={gameData.gameState === "rolling" || disabled}
               value={roll === "OVER" ? 100 - percentage : percentage}
               onChange={(e) => {
                 const value = parseFloat(e.target.value);
@@ -221,6 +225,7 @@ const DiceGame = ({
               step="0.01"
               min="1.01"
               max="99"
+              disabled={disabled}
               onBlur={(e) => {
                 const newMultiplier = parseFloat(e.target.value);
                 if (newMultiplier >= 1.0 && newMultiplier <= 99) {
@@ -245,6 +250,7 @@ const DiceGame = ({
           <div
             className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6 transition-colors duration-200"
             onClick={() => {
+              if (disabled) return;
               const newRoll = roll === ("OVER" as RollType) ? "UNDER" : "OVER";
               setRoll(newRoll as RollType);
             }}
@@ -273,6 +279,7 @@ const DiceGame = ({
               step="0.01"
               min="1"
               max="99"
+              disabled={disabled}
               onBlur={(e) => {
                 const newWinChance = parseFloat(e.target.value);
                 if (newWinChance >= 1 && newWinChance <= 99) {

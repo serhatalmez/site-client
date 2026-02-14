@@ -29,7 +29,6 @@ const DiceClient = () => {
     isRunning: false,
     originalBetAmount: 0,
   });
-  const MAX_TICKET = 10000;
   const [gameData, setGameData] = useState<DiceGameData>({
     amount: 0,
     percentage: 50,
@@ -55,12 +54,40 @@ const DiceClient = () => {
     })),
   );
 
-  const getMultiplier = (
-    sliderValue: number,
-    isOverMode: boolean,
-    houseEdge = 0.05,
-  ) => {
-    const winChance = isOverMode ? 100 - sliderValue : sliderValue;
+  const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
+    mutationFn: placeDiceBet,
+    onSuccess(res) {
+      if (res?.success && res.data) {
+        setGameData((prev) => ({
+          ...prev,
+          gameState: "rolling",
+          showDice: true,
+        }));
+
+        if (!isAutoBetting) {
+          setTimeout(() => {
+            soundManager.play(SOUND_KEYS.DICE_ROLL_TICK);
+          }, 500);
+        }
+
+        const data = {
+          ...res.data,
+          rolled: Number((res.data.rolled / 100).toFixed(2)),
+        };
+        console.log("Processed Bet Result:", data);
+        handleBetResult(data);
+        trackBet(
+          res.data.transactionId,
+          houseEdge.DICE,
+          GameType.DICE,
+          res.data.amount,
+        );
+      }
+    },
+  });
+
+  const getMultiplier = (sliderValue: number, houseEdge = 0.05) => {
+    const winChance = sliderValue;
 
     if (winChance <= 0) return 0;
 
@@ -68,14 +95,6 @@ const DiceClient = () => {
 
     return roundToPrecision(multiplier);
   };
-
-  const multiplier = useMemo(() => {
-    return getMultiplier(
-      gameData.percentage,
-      gameData.rollType === "OVER",
-      houseEdge.DICE,
-    );
-  }, [gameData.percentage, gameData.rollType, houseEdge.DICE]);
 
   useEffect(() => {
     if (gameData.percentage) {
@@ -87,9 +106,20 @@ const DiceClient = () => {
     }
   }, [gameData.percentage]);
 
+  const multiplier = useMemo(() => {
+    console.log("House Edge:", houseEdge.DICE);
+    return getMultiplier(gameData.percentage, houseEdge.DICE);
+  }, [gameData.percentage, gameData.rollType, houseEdge.DICE]);
+
   const inputDisabled = useMemo(() => {
-    return !me || !serverInfo || gameData.gameState !== "idle" || isAutoBetting;
-  }, [me, serverInfo, gameData.gameState, isAutoBetting]);
+    return (
+      !me ||
+      !serverInfo ||
+      gameData.gameState !== "idle" ||
+      isAutoBetting ||
+      isPlaceBetLoading
+    );
+  }, [me, serverInfo, gameData.gameState, isAutoBetting, isPlaceBetLoading]);
 
   const stopAutobet = useCallback(() => {
     autoBetStateRef.current.isRunning = false;
@@ -109,6 +139,7 @@ const DiceClient = () => {
       let nextBetAmount = currentAmount;
 
       if (betResult.won) {
+        soundManager.play(SOUND_KEYS.DICE_WIN);
         if (autoBetSettings.onWin.action === "reset") {
           nextBetAmount = originalBetAmount;
         } else if (autoBetSettings.onWin.action === "increase") {
@@ -146,38 +177,6 @@ const DiceClient = () => {
     },
     [autoBetSettings, stopAutobet],
   );
-
-  const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
-    mutationFn: placeDiceBet,
-    onSuccess(res) {
-      if (res?.success && res.data) {
-        setGameData((prev) => ({
-          ...prev,
-          gameState: "rolling",
-          showDice: true,
-        }));
-
-        if (!isAutoBetting) {
-          setTimeout(() => {
-            soundManager.play(SOUND_KEYS.DICE_ROLL_TICK);
-          }, 500);
-        }
-
-        const data = {
-          ...res.data,
-          rolled: Number((res.data.rolled / 100).toFixed(2)),
-        };
-        console.log("Processed Bet Result:", data);
-        handleBetResult(data);
-        trackBet(
-          res.data.transactionId,
-          houseEdge.DICE,
-          GameType.DICE,
-          res.data.amount,
-        );
-      }
-    },
-  });
 
   const handlePlaceBet = useCallback(() => {
     if (!isAutoBetting) {
@@ -272,10 +271,7 @@ const DiceClient = () => {
 
   const handleSetMultiplier = (value: number) => {
     const winChance = getWinChance(value, houseEdge.DICE);
-    const isOverMode = gameData.rollType === "OVER";
-    const percentage = isOverMode
-      ? roundToPrecision(100 - winChance)
-      : roundToPrecision(winChance);
+    const percentage = roundToPrecision(winChance);
     setGameData((prev) => ({
       ...prev,
       percentage,
@@ -312,6 +308,7 @@ const DiceClient = () => {
           previousResults={gameData.previousResults}
           setMultiplier={handleSetMultiplier}
           roll={gameData.rollType}
+          disabled={inputDisabled}
           setRoll={(rollType) => setGameData((prev) => ({ ...prev, rollType }))}
           gameData={gameData}
         />
