@@ -15,13 +15,12 @@ import { GameType } from "@/features/site/types";
 import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
 
+import Dice from "@/icons/dice.svg";
+import Mines from "@/icons/mines.svg";
 import WinsFeedItemCard from "./wins-feed-item-card";
 
 // Constants
 const MAX_ITEMS = 20;
-const MINES_TILE_IMAGE =
-  "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp";
-const DICE_TILE_IMAGE = "/assets/icons/landing/dice_tile_card.webp"; // WILL CHANGE LATER
 
 const createFeedItems = (event: WinsEvent): FeedItem[] => {
   const base = {
@@ -41,7 +40,8 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
         kind: "COINS",
         amount:
           event.additionalInfo.gameType === GameType.MINES ||
-          event.additionalInfo.gameType === GameType.ROULETTE
+          event.additionalInfo.gameType === GameType.ROULETTE ||
+          event.additionalInfo.gameType === GameType.DICE
             ? event.additionalInfo.amount
             : event.amount,
         additionalInfo: event.additionalInfo,
@@ -120,23 +120,10 @@ const WinsFeed: React.FC = () => {
           {it.kind === "COINS" ? (
             <div className="flex size-full items-center justify-center">
               {it.gameType === "MINES" && (
-                <Image
-                  src={MINES_TILE_IMAGE}
-                  alt="Mines Tile"
-                  width={32}
-                  className="z-20"
-                  height={32}
-                />
+                <Mines className="inline size-8 text-light-2" />
               )}
-              {it.gameType === "DICE" && (
-                <Image
-                  src={DICE_TILE_IMAGE}
-                  alt="Dice Tile"
-                  width={32}
-                  className="z-20"
-                  height={32}
-                  unoptimized
-                />
+              {it.additionalInfo.gameType === "DICE" && (
+                <Dice className="inline size-8 text-light-2" />
               )}
 
               {it.gameType === "ROULETTE" && (
@@ -148,14 +135,12 @@ const WinsFeed: React.FC = () => {
                         : "RED"
                     ]
                   }
-                  alt="Mines Tile"
+                  alt="Roulette Tile"
                   width={32}
                   className="z-20"
                   height={32}
                 />
               )}
-
-              {/* <Coin className="inline size-8" /> */}
             </div>
           ) : (
             <div className="relative flex size-full items-center justify-center">

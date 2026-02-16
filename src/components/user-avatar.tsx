@@ -20,7 +20,6 @@ const UserAvatar = ({
   className,
   facehashSize,
 }: UserAvatarProps) => {
-  console.log("UserAvatar imageSrc:", imageSrc);
   const imageSrcWithFallback =
     imageSrc === "https://cdn.csgold.bet/assets/default_avatar.webp"
       ? undefined

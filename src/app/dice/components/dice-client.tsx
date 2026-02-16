@@ -5,7 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 import GameHeader from "@/components/game-header";
 import { useAppStore } from "@/features/app/store";
 import { DiceAutobetDefaultSettings } from "@/features/dice/const";
-import { placeDiceBet } from "@/features/dice/domains";
+import { fetchDiceHistory, placeDiceBet } from "@/features/dice/domains";
 import type {
   DiceAutobetSettings,
   DiceBetInterface,
@@ -29,6 +29,9 @@ const DiceClient = () => {
     isRunning: false,
     originalBetAmount: 0,
   });
+  const houseEdge = {
+    DICE: 0.05,
+  };
   const [gameData, setGameData] = useState<DiceGameData>({
     amount: 0,
     percentage: 50,
@@ -46,11 +49,10 @@ const DiceClient = () => {
   );
   const [isAutoBetting, setIsAutoBetting] = useState(false);
 
-  const { serverInfo, houseEdge, me } = useAppStore(
+  const { serverInfo, me } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
       me: state.me,
-      houseEdge: state.houseEdge,
     })),
   );
 
@@ -74,8 +76,6 @@ const DiceClient = () => {
           ...res.data,
           rolled: Number((res.data.rolled / 100).toFixed(2)),
         };
-        console.log(houseEdge);
-        console.log("Processed Bet Result:", data);
         handleBetResult(data);
         trackBet(
           res.data.transactionId,
@@ -87,12 +87,48 @@ const DiceClient = () => {
     },
   });
 
+  const populatePreviousResults = useCallback(() => {
+    const retrieveHistory = async () => {
+      try {
+        const history = await fetchDiceHistory();
+        if (!history.success || !history.data) return;
+        if (history.data.length === 0) return;
+        const formattedHistory = history.data.reverse().map((result) => ({
+          ...result,
+          rolled: Number((result.rolled / 100).toFixed(2)),
+        }));
+        setGameData((prev) => ({
+          ...prev,
+          previousResults: formattedHistory,
+        }));
+      } catch (error) {
+        console.error("Failed to fetch dice history:", error);
+      }
+    };
+
+    retrieveHistory();
+  }, []);
+
+  useEffect(() => {
+    populatePreviousResults();
+  }, [populatePreviousResults]);
+
   const getMultiplier = (sliderValue: number, houseEdge = 0.05) => {
     const winChance = sliderValue;
 
     if (winChance <= 0) return 0;
 
     const multiplier = (100 * (1 - houseEdge)) / winChance;
+
+    return roundToPrecision(multiplier);
+  };
+
+  const getMultiplierWithoutHouseEdge = (sliderValue: number) => {
+    const winChance = sliderValue;
+
+    if (winChance <= 0) return 0;
+
+    const multiplier = 100 / winChance;
 
     return roundToPrecision(multiplier);
   };
@@ -107,10 +143,13 @@ const DiceClient = () => {
     }
   }, [gameData.percentage]);
 
-  const multiplier = useMemo(() => {
-    console.log("House Edge:", houseEdge.DICE);
+  const displayMultiplier = useMemo(() => {
     return getMultiplier(gameData.percentage, houseEdge.DICE);
   }, [gameData.percentage, gameData.rollType, houseEdge.DICE]);
+
+  const backendMultiplier = useMemo(() => {
+    return getMultiplierWithoutHouseEdge(gameData.percentage);
+  }, [gameData.percentage, gameData.rollType]);
 
   const inputDisabled = useMemo(() => {
     return (
@@ -144,8 +183,12 @@ const DiceClient = () => {
         if (autoBetSettings.onWin.action === "reset") {
           nextBetAmount = originalBetAmount;
         } else if (autoBetSettings.onWin.action === "increase") {
-          nextBetAmount =
-            currentAmount * (1 + autoBetSettings.onWin.increaseBy / 100);
+          nextBetAmount = Number(
+            (
+              currentAmount *
+              (1 + autoBetSettings.onWin.increaseBy / 100)
+            ).toFixed(2),
+          );
         }
         if (autoBetSettings.stopOnWin) {
           stopAutobet();
@@ -155,8 +198,12 @@ const DiceClient = () => {
         if (autoBetSettings.onLoss.action === "reset") {
           nextBetAmount = originalBetAmount;
         } else if (autoBetSettings.onLoss.action === "increase") {
-          nextBetAmount =
-            currentAmount * (1 + autoBetSettings.onLoss.increaseBy / 100);
+          nextBetAmount = Number(
+            (
+              currentAmount *
+              (1 + autoBetSettings.onLoss.increaseBy / 100)
+            ).toFixed(2),
+          );
         }
         if (autoBetSettings.stopOnLoss) {
           stopAutobet();
@@ -174,7 +221,7 @@ const DiceClient = () => {
         if (autoBetStateRef.current.isRunning) {
           handlePlaceBet();
         }
-      }, 200);
+      }, 350);
     },
     [autoBetSettings, stopAutobet],
   );
@@ -187,12 +234,12 @@ const DiceClient = () => {
     if (gameData.amount <= 0) return;
     const betData = {
       amount: gameData.amount,
-      multiplier: multiplier,
+      multiplier: backendMultiplier,
       rollType: gameData.rollType,
       fastAnimation: isAutoBetting ? true : gameData.fastAnimation,
     } as DiceBetInterface;
     placeBet(betData);
-  }, [me, serverInfo, gameData, multiplier, isAutoBetting, placeBet]);
+  }, [me, serverInfo, gameData, backendMultiplier, isAutoBetting, placeBet]);
 
   const handleStartAutobet = useCallback(() => {
     if (!me || !serverInfo) return;
@@ -214,10 +261,15 @@ const DiceClient = () => {
 
   const handleBetResult = useCallback(
     (betResult: DiceBetResult) => {
-      setGameData((prev) => ({
-        ...prev,
-        previousResults: [...prev.previousResults, betResult],
-      }));
+      setTimeout(
+        () => {
+          setGameData((prev) => ({
+            ...prev,
+            previousResults: [...prev.previousResults, betResult],
+          }));
+        },
+        isAutoBetting ? 0 : 750,
+      );
 
       if (isAutoBetting) {
         setGameData((prev) => ({
@@ -271,6 +323,8 @@ const DiceClient = () => {
   };
 
   const handleSetMultiplier = (value: number) => {
+    // User inputs multiplier with houseEdge (display value)
+    // We need to convert it back to percentage
     const winChance = getWinChance(value, houseEdge.DICE);
     const percentage = roundToPrecision(winChance);
     setGameData((prev) => ({
@@ -294,7 +348,7 @@ const DiceClient = () => {
             setGameData((prev) => ({ ...prev, amount: amount }))
           }
           percentage={gameData.percentage}
-          multiplier={multiplier}
+          multiplier={displayMultiplier}
           autoBetSettings={autoBetSettings}
           setAutoBetSettings={setAutoBetSettings}
           isAutoBetting={isAutoBetting}
@@ -305,7 +359,7 @@ const DiceClient = () => {
           setPercentage={(percentage) =>
             setGameData((prev) => ({ ...prev, percentage }))
           }
-          multiplier={multiplier}
+          multiplier={displayMultiplier}
           previousResults={gameData.previousResults}
           setMultiplier={handleSetMultiplier}
           roll={gameData.rollType}

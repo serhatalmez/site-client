@@ -65,7 +65,6 @@ const BetResult = () => {
   const handleCaseClick = async (caseData: BetResultRowContent["case"]) => {
     if (!caseData) return;
     const name = caseData.name.toLowerCase().replace(/\s+/g, "-");
-    console.log("Fetching case details for:", caseData.name);
     const caseDetails = (await getCaseBySlug(name)).data || null;
     if (caseDetails) {
       closeModal();

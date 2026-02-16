@@ -87,7 +87,7 @@ export default function SpritePlayer({
     };
   }, [fps, frameCount, loop, pause]);
 
-  console.log(`-${col * frameWidth}px -${row * frameHeight}px`);
+  // console.log(`-${col * frameWidth}px -${row * frameHeight}px`);
 
   return (
     <div

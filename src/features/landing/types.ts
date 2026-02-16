@@ -37,7 +37,14 @@ type GameAdditionalInfo =
   | {
       gameType: "UPGRADER";
       items: { imageUrl: string; price: number; colorKey?: string }[];
-      betAmount: number;
+      amount: number;
+    }
+  | {
+      gameType: "DICE";
+      amount: number;
+      multiplier: number;
+      rolled: number;
+      won: boolean;
     }
   | {
       gameType: "ROULETTE";
@@ -47,7 +54,7 @@ type GameAdditionalInfo =
   | {
       gameType: Exclude<
         GameType,
-        "CASES" | "CASE_BATTLES" | "UPGRADER" | "ROULETTE"
+        "CASES" | "CASE_BATTLES" | "UPGRADER" | "ROULETTE" | "DICE"
       >;
       amount: number;
     };
@@ -78,5 +85,6 @@ export type {
   FeedItemCoins,
   FeedItemSkins,
   GameAdditionalInfo,
-  WinsEvent,
+  WinsEvent
 };
+

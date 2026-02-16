@@ -134,8 +134,7 @@ const UpgraderWheel = ({
         wheel.style.transition = "none";
         wheel.style.transform = `rotate(${currentRotation}deg)`;
         if (gameInfo.rolled === null) return;
-
-        const rolled = gameInfo.rolled / 100000;
+        const rolled = gameInfo.rolled / 10000;
         let effectiveRolled = rolled;
         // AI GEN - PROLLY BETTER THAN MY OLD CODE
         if (rollType === "OVER") {
