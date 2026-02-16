@@ -1,18 +1,3 @@
-interface TransactionCashierMethodsInterface {
-  type: "CRYPTO" | "FIAT";
-  name: string;
-  icon: string;
-  description?: string;
-  network: string;
-  networkIcon: string;
-  defaultCurrency: string;
-  sortWeight?: number;
-  acceptedPaymentMethods?: {
-    name: string;
-    icon: string;
-  }[];
-}
-
 enum WithdrawFeeLevelEnum {
   HIGH = "HIGH",
   MEDIUM = "MEDIUM",
@@ -28,6 +13,37 @@ interface RequiredWagerResponseType {
   wagered: number;
   wagerToWithdraw: number;
 }
+
+interface BaseTransactionMetadataInterface {
+  name: string;
+  icon: string;
+  acceptedPaymentMethods: Omit<
+    BaseTransactionMetadataInterface,
+    "acceptedPaymentMethods"
+  >[];
+  disabledCountries?: string[];
+  enabledCountries?: string[];
+  currency?: string;
+  description?: string;
+  sortWeight?: number;
+  groups?: string[];
+}
+
+interface CryptoTransactionMetadataInterface extends BaseTransactionMetadataInterface {
+  type: "CRYPTO";
+  network: string;
+  networkIcon: string;
+}
+
+interface FiatTransactionMetadataInterface extends BaseTransactionMetadataInterface {
+  type: "FIAT";
+  defaultCurrency: string;
+}
+
+type TransactionMetadataType =
+  | BaseTransactionMetadataInterface
+  | CryptoTransactionMetadataInterface
+  | FiatTransactionMetadataInterface;
 
 type MethodType = {
   coinData?:
@@ -50,47 +66,50 @@ type MethodType = {
   subCategory: string | null;
   disabledCashierMethods: ("DEPOSIT" | "WITHDRAW")[];
   minAmount: {
-    onDeposit: number;
     onWithdraw: number;
+    onDeposit: number;
   };
-  metadata: TransactionCashierMethodsInterface;
+  metadata: TransactionMetadataType;
 };
 
-interface WalletCryptoMethodType extends TransactionCashierMethodsInterface {
+interface WalletCryptoMethodType extends MethodType {
   networks: {
     id: string;
     key: string;
     icon: string;
     name: string;
     coinData?: {
-      networkFee: number;
       coinPrice: number;
     };
   }[];
 }
 
-export { WithdrawFeeLevelEnum };
+interface FeaturedAndNormalMethodInterface {
+  featured: {
+    group: {
+      id: string;
+      name: string;
+      image: string;
+      sortWeight: number;
+    };
+    methods: MethodType[];
+  }[];
+  normal: MethodType[];
+}
 
-type CashierMethodsDataType = Record<
+type WalletMethodsType = Record<
   "CRYPTO" | "SKINS" | "FIAT",
-  {
-    featured: {
-      group: {
-        id: string;
-        name: string;
-        image: string;
-        sortWeight: number;
-      };
-      methods: MethodType[];
-    }[];
-    normal: MethodType[];
-  }
+  FeaturedAndNormalMethodInterface
 >;
+
+export { WithdrawFeeLevelEnum };
 
 export type {
   CryptoAddressResponseType,
   RequiredWagerResponseType,
-  TransactionCashierMethodsInterface,
+  WalletMethodsType,
+  MethodType,
   WalletCryptoMethodType,
-  CashierMethodsDataType,
+  CryptoTransactionMetadataInterface,
+  FeaturedAndNormalMethodInterface,
 };

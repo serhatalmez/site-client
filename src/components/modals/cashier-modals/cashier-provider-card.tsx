@@ -14,7 +14,7 @@ interface IProviderCardProps {
   giftcard?: boolean;
   active?: boolean;
   className?: string;
-  provider?: string;
+  providers?: string[];
   acceptedPaymentMethods?: {
     name: string;
     icon: string;
@@ -39,7 +39,7 @@ const ProviderCard = ({
   onClick,
   className,
   active,
-  provider,
+  providers,
   showProvider = false,
   acceptedPaymentMethods,
 }: IProviderCardProps) => {
@@ -72,9 +72,15 @@ const ProviderCard = ({
         <div className="w-full truncate font-semibold text-light-1 text-sm">
           {capitalizeWords(name)}
         </div>
-        {showProvider && provider && (
+        {showProvider && providers && (
           <div className={cn("text-[10px] font-medium truncate text-light-4")}>
-            {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
+            {providers
+              .map(
+                (provider) =>
+                  provider.charAt(0).toUpperCase() +
+                  provider.slice(1).toLowerCase(),
+              )
+              .join(", ")}
           </div>
         )}
       </div>

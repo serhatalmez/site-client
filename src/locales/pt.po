@@ -87,8 +87,8 @@ msgid "25.00 - 100.00"
 msgstr ""
 
 #: src/app/leaderboard/page.tsx
-msgid "Weekly"
-msgstr "Semanal"
+#~ msgid "Weekly"
+#~ msgstr "Semanal"
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deposited"
@@ -717,22 +717,22 @@ msgid "battles.cancel.battle"
 msgstr "Cancelar batalha"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "battles.case.selector.sort.most_popular"
 msgstr "Mais populares"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "battles.case.selector.sort.newest"
 msgstr "Mais recente"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "battles.case.selector.sort.price.asc"
 msgstr "Menor preço"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "battles.case.selector.sort.price.desc"
 msgstr "Maior preço"
 
@@ -803,8 +803,8 @@ msgid "24/7 Moderation"
 msgstr "Moderação 24/7"
 
 #: src/app/profile/components/bets.tsx
-msgid "Case"
-msgstr "Caixa"
+#~ msgid "Case"
+#~ msgstr "Caixa"
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Activated At"
@@ -871,7 +871,7 @@ msgstr "Itens nesta caixa"
 #~ msgstr "Buscar caixas..."
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "case.sel.search.placeholder"
 msgstr "Buscar caixas..."
 
@@ -881,27 +881,27 @@ msgid "case.selector.add"
 msgstr "Adicionar"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "case.selector.addCases"
 msgstr "Adicionar caixas"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "case.selector.clear"
 msgstr "Limpar"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "case.selector.joinCost"
 msgstr "Custo de adesão"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/case-selector.tsx
-msgid "case.selector.risk"
-msgstr "Risco"
+#~ msgid "case.selector.risk"
+#~ msgstr "Risco"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "case.selector.rounds"
 msgstr "Rodadas"
 
@@ -1246,8 +1246,8 @@ msgid "Normal"
 msgstr "Normal"
 
 #: src/app/leaderboard/page.tsx
-msgid "Raffle"
-msgstr "Sorteio"
+#~ msgid "Raffle"
+#~ msgstr "Sorteio"
 
 #: src/constants/rules-cards.ts
 msgid "4. Report any suspicious behavior or rule violations to moderators."
@@ -1367,8 +1367,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/bet-input.tsx
-msgid "enter.play.amount"
-msgstr "Insira o valor para jogar"
+#~ msgid "enter.play.amount"
+#~ msgstr "Insira o valor para jogar"
 
 #. js-lingui-explicit-id
 #: src/components/mobile-navbar/navbar-browse.tsx
@@ -1817,7 +1817,7 @@ msgid "landing.title.1.theme-c"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/app/landing/components/landing-page.tsx
+#: src/app/landing/components/landing-leaderboard.tsx
 msgid "landing.title.2.theme-c"
 msgstr ""
 
@@ -2325,14 +2325,19 @@ msgid "profile.modal.send_tip"
 msgstr "Enviar gorjeta"
 
 #. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.stats_tab"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/components/modals/other-profile-stat.tsx
 msgid "profile.modal.stats.hidden"
 msgstr "Oculto"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
-msgid "profile.modal.tip"
-msgstr "Gorjeta"
+#~ msgid "profile.modal.tip"
+#~ msgstr "Gorjeta"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2343,6 +2348,11 @@ msgstr "Eu reconheço os riscos e que as gorjetas não podem ser revertidas"
 #: src/components/modals/other-profile.tsx
 msgid "profile.modal.tip_success"
 msgstr "Você enviou uma gorjeta ao usuário com sucesso."
+
+#. js-lingui-explicit-id
+#: src/components/modals/other-profile.tsx
+msgid "profile.modal.tip_tab"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
@@ -2382,8 +2392,8 @@ msgstr "Sair"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-profile.tsx
-msgid "profile.overview.rank"
-msgstr "Classificação"
+#~ msgid "profile.overview.rank"
+#~ msgstr "Classificação"
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/safety.tsx
@@ -2501,7 +2511,6 @@ msgstr "para desbloquear"
 #~ msgstr "Desbloqueado"
 
 #: src/app/profile/components/bets.tsx
-#: src/app/profile/components/bets.tsx
 #: src/app/profile/components/transactions.tsx
 msgid "Result"
 msgstr "Resultado"
@@ -2546,8 +2555,8 @@ msgstr "Resgatando..."
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
-msgid "redeem_code.code"
-msgstr "Código"
+#~ msgid "redeem_code.code"
+#~ msgstr "Código"
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
@@ -2561,8 +2570,8 @@ msgstr "Você está usando o código no momento"
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
-msgid "redeem_code.promocode"
-msgstr "Código promocional"
+#~ msgid "redeem_code.promocode"
+#~ msgstr "Código promocional"
 
 #. js-lingui-explicit-id
 #: src/components/modals/redeem-code.tsx
@@ -2606,8 +2615,8 @@ msgstr "Bem-vindo de volta,"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
-msgid "rewards.case.availableIn"
-msgstr "Disponível em"
+#~ msgid "rewards.case.availableIn"
+#~ msgstr "Disponível em"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
@@ -2621,8 +2630,13 @@ msgstr "Reivindicar"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
-msgid "rewards.case.daily"
-msgstr "Diário"
+#~ msgid "rewards.case.daily"
+#~ msgstr "Diário"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/case-display.tsx
+msgid "rewards.case.high"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
@@ -2631,28 +2645,38 @@ msgstr "Diário"
 
 #. js-lingui-explicit-id
 #: src/features/rewards/constants.ts
-msgid "rewards.case.label.daily"
-msgstr "Caixa Diária"
+#~ msgid "rewards.case.label.daily"
+#~ msgstr "Caixa Diária"
 
 #. js-lingui-explicit-id
 #: src/features/rewards/constants.ts
-msgid "rewards.case.label.monthly"
-msgstr "Caixa Mensal"
+#~ msgid "rewards.case.label.monthly"
+#~ msgstr "Caixa Mensal"
 
 #. js-lingui-explicit-id
 #: src/features/rewards/constants.ts
-msgid "rewards.case.label.weekly"
-msgstr "Caixa semanal"
+#~ msgid "rewards.case.label.weekly"
+#~ msgstr "Caixa semanal"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
-msgid "rewards.case.monthly"
-msgstr "Mensal"
+msgid "rewards.case.low"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/case-display.tsx
-msgid "rewards.case.weekly"
-msgstr "Semanal"
+msgid "rewards.case.medium"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/case-display.tsx
+#~ msgid "rewards.case.monthly"
+#~ msgstr "Mensal"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/case-display.tsx
+#~ msgid "rewards.case.weekly"
+#~ msgstr "Semanal"
 
 #. js-lingui-explicit-id
 #: src/components/rewards-dropdown.tsx
@@ -2681,8 +2705,8 @@ msgstr "Comece"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rakeback.tsx
-msgid "rewards.rakeback.available"
-msgstr ""
+#~ msgid "rewards.rakeback.available"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rakeback.tsx
@@ -3053,7 +3077,6 @@ msgstr "Jogos"
 #~ msgstr "Mais"
 
 #. js-lingui-explicit-id
-#: src/components/main-sidebar/main-sidebar-themeb.tsx
 #: src/components/main-sidebar/main-sidebar.tsx
 msgid "sidebar.section.platform"
 msgstr "Plataforma"
@@ -3063,8 +3086,7 @@ msgstr "Plataforma"
 #~ msgstr "Batalhas"
 
 #. js-lingui-explicit-id
-#: src/app/battles/create/components/case-selector.tsx
-#: src/app/battles/create/components/case-selector.tsx
+#: src/components/modals/case-selector.tsx
 msgid "sort.by"
 msgstr "Ordenar por"
 
@@ -3184,6 +3206,10 @@ msgstr "{0} a {1} de {totalItems}"
 msgid "Any Risk"
 msgstr "Qualquer risco"
 
+#: src/app/leaderboard/page.tsx
+msgid "Leaderboard"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx
 #: src/components/modals/rain-tip.tsx
@@ -3257,6 +3283,11 @@ msgstr "Valor da gorjeta"
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-input.tsx
+msgid "tip.modal.player"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/tip-modal-input.tsx
 msgid "tip.modal.send_tip"
 msgstr "Enviar gorjeta"
 
@@ -3267,8 +3298,8 @@ msgstr "Enviar gorjeta"
 
 #. js-lingui-explicit-id
 #: src/components/modals/tip-modal-input.tsx
-msgid "tip.modal.to"
-msgstr "Para"
+#~ msgid "tip.modal.to"
+#~ msgstr "Para"
 
 #. js-lingui-explicit-id
 #: src/components/modals/rain-tip.tsx
@@ -3277,8 +3308,8 @@ msgstr "Gorjeta de chuva"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-top-three.tsx
-msgid "top.three_points"
-msgstr "Pontos"
+#~ msgid "top.three_points"
+#~ msgstr "Pontos"
 
 #. js-lingui-explicit-id
 #: src/app/tos/tos.tsx
@@ -3335,6 +3366,10 @@ msgstr ""
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Status"
 msgstr "Status"
+
+#: src/app/leaderboard/page.tsx
+msgid "No description available."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
@@ -3424,7 +3459,6 @@ msgstr "Depositar"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
-#: src/components/modals/vault.tsx
 msgid "vault.depositAmount"
 msgstr "Valor do depósito"
 
@@ -3472,7 +3506,6 @@ msgstr "Seu cofre ficará bloqueado até o término do período selecionado. Voc
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
-#: src/components/modals/vault.tsx
 msgid "vault.vaultBalance"
 msgstr ""
 
@@ -3484,8 +3517,8 @@ msgstr "Sacar"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx
-#~ msgid "vault.withdrawAmount"
-#~ msgstr "Valor do saque"
+msgid "vault.withdrawAmount"
+msgstr "Valor do saque"
 
 #. js-lingui-explicit-id
 #: src/components/modals/vault.tsx

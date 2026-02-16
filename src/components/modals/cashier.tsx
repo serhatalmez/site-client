@@ -22,9 +22,11 @@ import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import type { SkinsbackGame } from "@/features/skinsback/types";
 import { getMethods, getRequiredWager } from "@/features/wallet/domain";
 import type {
-  CashierMethodsDataType,
   WalletCryptoMethodType,
-  WalletMethodType,
+  MethodType,
+  WalletMethodsType,
+  CryptoTransactionMetadataInterface,
+  FeaturedAndNormalMethodInterface,
 } from "@/features/wallet/types";
 import { useModal } from "@/hooks/useModal";
 import CloseIcon from "@/icons/close.svg";
@@ -49,6 +51,7 @@ import GiftCards from "./cashier-modals/cashier-giftcards";
 import PlayRequired from "./cashier-modals/cashier-play-required";
 import ProviderCard from "./cashier-modals/cashier-provider-card";
 import CryptoWithdraw from "./cashier-modals/cashier-withdraw-crypto";
+import PaymentCategory from "./cashier-modals/cashier-payment-category";
 
 const FixedSizeList =
   _FixedSizeList as unknown as ComponentType<FixedSizeListProps>;
@@ -69,11 +72,7 @@ const Cashier = () => {
     useShallow((state) => ({ region: state.region })),
   );
   const [region, setRegion] = useState<string>(_region);
-  const [methods, setMethods] = useState<CashierMethodsDataType>({
-    CRYPTO: { featured: [], normal: [] },
-    SKINS: { featured: [], normal: [] },
-    FIAT: { featured: [], normal: [] },
-  });
+  const [methods, setMethods] = useState<WalletMethodsType | null>(null);
   const [cashierType, setCashierType] = useState<"DEPOSIT" | "WITHDRAW">(
     cashierModal.data?.type || "DEPOSIT",
   );
@@ -131,43 +130,100 @@ const Cashier = () => {
   }, [wagerLock?.data, cashierType]);
 
   const cryptoMethods = useMemo(() => {
-    return methods.CRYPTO.featured.methods.reduce((acc, method) => {
-      const existingMethod = acc.find(
-        (m) => m.metadata.name === method.metadata.name,
-      );
-      if (existingMethod) {
-        existingMethod.networks.push({
-          id: method.id,
-          name: method.metadata.network,
-          icon: method.metadata.networkIcon,
-          coinData: method.coinData,
-          key: method.key,
-        });
-      } else {
-        acc.push({
-          ...method,
-          networks: [
-            {
+    const result: {
+      featured: {
+        group: {
+          id: string;
+          name: string;
+          image: string;
+          sortWeight: number;
+        };
+        methods: WalletCryptoMethodType[];
+      }[];
+      normal: WalletCryptoMethodType[];
+    } = {
+      featured: [],
+      normal: [],
+    };
+
+    if (!methods?.CRYPTO) return result;
+
+    const groupMethodsByNetwork = (
+      methodsList: MethodType[],
+    ): WalletCryptoMethodType[] => {
+      return methodsList
+        .filter((method) => method.category === "CRYPTO")
+        .reduce((acc, method) => {
+          const metadata =
+            method.metadata as CryptoTransactionMetadataInterface;
+
+          const existingMethod = acc.find(
+            (m) => m.metadata.name === method.metadata.name,
+          );
+
+          if (existingMethod) {
+            existingMethod.networks.push({
               id: method.id,
-              name: method.metadata.network,
-              icon: method.metadata.networkIcon,
+              name: metadata.network,
+              icon: metadata.networkIcon,
               coinData: method.coinData,
               key: method.key,
-            },
-          ],
-        });
-      }
-      return acc;
-    }, [] as WalletCryptoMethodType[]);
+            });
+          } else {
+            acc.push({
+              ...method,
+              networks: [
+                {
+                  id: method.id,
+                  name: metadata.network,
+                  icon: metadata.networkIcon,
+                  coinData: method.coinData,
+                  key: method.key,
+                },
+              ],
+            } as WalletCryptoMethodType);
+          }
+
+          return acc;
+        }, [] as WalletCryptoMethodType[]);
+    };
+
+    for (const featuredGroup of methods.CRYPTO.featured) {
+      const groupedMethods = groupMethodsByNetwork(featuredGroup.methods);
+      result.featured.push({
+        group: featuredGroup.group,
+        methods: groupedMethods,
+      });
+    }
+
+    result.normal = groupMethodsByNetwork(methods.CRYPTO.normal);
+
+    return result;
   }, [methods]);
 
   const currentMethod = useMemo(() => {
-    const foundMethod = methods.find((method) => method.id === currentMethodId);
+    if (!methods) return undefined;
+
+    const allMethods = Object.values(methods)
+      .filter(Boolean)
+      .flatMap((category) => [
+        ...category.featured.flatMap((group) => group.methods),
+        ...category.normal,
+      ]);
+
+    const foundMethod = allMethods.find(
+      (method) => method.id === currentMethodId,
+    );
+
     if (foundMethod?.category === "CRYPTO") {
-      return cryptoMethods.find(
-        (method) => method.id === currentMethodId,
+      return [
+        ...cryptoMethods.featured.flatMap((group) => group.methods),
+        ...cryptoMethods.normal,
+      ].find((method) =>
+        method.networks.some((network) => network.id === currentMethodId),
       ) as WalletCryptoMethodType;
     }
+
     return foundMethod;
   }, [methods, currentMethodId, cryptoMethods]);
 
@@ -209,7 +265,7 @@ const Cashier = () => {
   // Handlers (memoized)
   const handleProvider = useMemo(
     () => ({
-      crypto: (method: WalletMethodType) => {
+      crypto: (method: MethodType) => {
         if (currentMethod?.id === method.id) {
           setCurrentMethodId("");
           return;
@@ -235,7 +291,7 @@ const Cashier = () => {
           }, 100);
         }
       },
-      skins: (method: WalletMethodType) => {
+      skins: (method: MethodType) => {
         trackButtonClick({
           button_type:
             cashierType === "DEPOSIT"
@@ -260,7 +316,7 @@ const Cashier = () => {
           router.push(`/withdraw/skins`);
         }
       },
-      fiat: (method: WalletMethodType) => {
+      fiat: (method: MethodType) => {
         trackButtonClick({
           button_type:
             cashierType === "DEPOSIT"
@@ -387,152 +443,61 @@ const Cashier = () => {
               !methodsLoading && (
                 <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
                   <div className="flex animate-fade-in flex-col gap-4">
-                    <span className="text-xs font-semibold text-light-4">
-                      Crypto
-                    </span>
-                    <div className="flex flex-row gap-2 max-md:flex-col">
-                      {cryptoMethods
-                        .sort(
-                          (a, b) =>
-                            (b.metadata.sortWeight ?? 0) -
-                            (a.metadata.sortWeight ?? 0),
-                        )
-                        .map((method, index) => (
-                          <ProviderCard
-                            key={index}
-                            logo={method.metadata?.icon}
-                            name={method.metadata.name}
-                            provider={method.provider}
-                            active={currentMethodId === method.id}
-                            disabled={method.disabledCashierMethods.includes(
-                              cashierType,
-                            )}
-                            onClick={() => handleProvider.crypto(method)}
-                            className={
-                              cashierType === "DEPOSIT" &&
-                              currentMethod?.category === "CRYPTO"
-                                ? "md:justify-center"
-                                : ""
-                            }
-                          />
-                        ))}
-                    </div>
-                  </div>
+                    <PaymentCategory
+                      title="Crypto"
+                      cashierType={cashierType}
+                      method={cryptoMethods}
+                      onSelect={(method) => handleProvider.crypto(method)}
+                      currentMethodId={currentMethodId}
+                    />
 
-                  {cashierType === "DEPOSIT" && (
-                    <div className="flex animate-fade-in flex-col gap-4">
-                      <span className="text-xs font-semibold text-light-4">
-                        Cash
-                      </span>
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                        {methods
-                          .filter(
-                            (method) =>
-                              method.category === "FIAT" &&
-                              method.subCategory !== "GIFTCARD",
-                          )
-                          .sort(
-                            (a, b) =>
-                              (b.metadata.sortWeight ?? 0) -
-                              (a.metadata.sortWeight ?? 0),
-                          )
-                          .map((method) => (
-                            <ProviderCard
-                              key={method.id}
-                              logo={method.metadata?.icon}
-                              provider={method.provider}
-                              name={method.metadata?.name}
-                              showProvider={true}
-                              disabled={method.disabledCashierMethods.includes(
-                                cashierType,
-                              )}
-                              acceptedPaymentMethods={
-                                method.metadata?.acceptedPaymentMethods
-                              }
-                              onClick={() => handleProvider.fiat(method)}
-                            />
-                          ))}
-                      </div>
-                    </div>
-                  )}
+                    {cashierType === "DEPOSIT" && methods?.FIAT && (
+                      <PaymentCategory
+                        title="Cash"
+                        cashierType={cashierType}
+                        method={methods.FIAT}
+                        onSelect={(method) => handleProvider.fiat(method)}
+                        currentMethodId={currentMethodId}
+                      />
+                    )}
 
-                  {cashierType === "DEPOSIT" && (
-                    <div className="flex animate-fade-in flex-col gap-4">
-                      <span className="text-xs font-semibold text-light-4">
-                        Giftcards
-                      </span>
-                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        {methods
-                          .filter(
-                            (method) =>
-                              method.category === "FIAT" &&
-                              method.subCategory === "GIFTCARD",
-                          )
-                          .sort(
-                            (a, b) =>
-                              (b.metadata.sortWeight ?? 0) -
-                              (a.metadata.sortWeight ?? 0),
-                          )
-                          .filter(
-                            (method) =>
-                              !(
-                                method.provider === "VERSOLITE" &&
-                                (!me || me.totalDeposit === 0)
+                    {!(
+                      currentMethod?.category === "CRYPTO" &&
+                      cashierType === "WITHDRAW"
+                    ) && (
+                      <div className="flex flex-col gap-4">
+                        <div className="flex items-center justify-between text-xs font-semibold text-light-4">
+                          <span>Skins</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
+                          {methods &&
+                            [
+                              ...methods.SKINS.featured.flatMap(
+                                (group) => group.methods,
                               ),
-                          )
-                          .flatMap((method) => (
-                            <ProviderCard
-                              key={method.id}
-                              logo={method.metadata.icon}
-                              provider={method.provider}
-                              name={method.metadata.name}
-                              disabled={method.disabledCashierMethods.includes(
-                                cashierType,
-                              )}
-                              onClick={() => setCurrentMethodId(method.id)}
-                            />
-                          ))}
+                              ...methods.SKINS.normal,
+                            ].map((method) => (
+                              <ProviderCard
+                                key={method.id}
+                                logo={method.metadata?.icon}
+                                name={method.metadata?.name}
+                                providers={[method.provider]}
+                                disabled={method.disabledCashierMethods.includes(
+                                  cashierType,
+                                )}
+                                onClick={() => handleProvider.crypto(method)}
+                              />
+                            ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {!(
-                    currentMethod?.category === "CRYPTO" &&
-                    cashierType === "WITHDRAW"
-                  ) && (
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-center justify-between text-xs font-semibold text-light-4">
-                        <span>Skins</span>
+                    {cashierType === "DEPOSIT" && (
+                      <div className="flex animate-fade-in flex-col gap-4">
+                        <AffiliateCode />
                       </div>
-                      <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
-                        {methods
-                          .filter((method) => method.category === "SKINS")
-                          .sort(
-                            (a, b) =>
-                              (b.metadata.sortWeight ?? 0) -
-                              (a.metadata.sortWeight ?? 0),
-                          )
-                          .map((method) => (
-                            <ProviderCard
-                              key={method.id}
-                              logo={method.metadata?.icon}
-                              name={method.metadata?.name}
-                              provider={method.provider}
-                              disabled={method.disabledCashierMethods.includes(
-                                cashierType,
-                              )}
-                              onClick={() => handleProvider.skins(method)}
-                            />
-                          ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {cashierType === "DEPOSIT" && (
-                    <div className="flex animate-fade-in flex-col gap-4">
-                      <AffiliateCode />
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               )}
             {(wagerLockLoading || methodsLoading) && (
