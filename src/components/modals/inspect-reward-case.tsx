@@ -7,7 +7,7 @@ import { useShallow } from "zustand/react/shallow";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
-} from "@/app/rewards/api/rewards-api";
+} from "@/features/rewards/domain";
 import ItemCard from "@/components/item-card";
 import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";

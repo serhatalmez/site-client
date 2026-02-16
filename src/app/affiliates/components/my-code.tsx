@@ -16,7 +16,7 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(
-      `https://csgold.gg/r/${(affiliateCode !== affiliate.code && affiliateCode) || affiliate.code}`,
+      `https://csgodiamonds.com/r/${(affiliateCode !== affiliate.code && affiliateCode) || affiliate.code}`,
     );
     toast.success(<Trans id="affiliate.copied">Copied to clipboard!</Trans>);
   };

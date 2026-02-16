@@ -40,7 +40,7 @@ function MinesTile({
       <div
         className={cn(
           `relative isolate size-full aspect-square rounded-[12.5%] p-4`,
-          isRevealed && "shadow-none",
+
           isRevealed &&
             !isMine &&
             "bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#428D3D_0%,#71E42A_100%)]",
@@ -64,8 +64,8 @@ function MinesTile({
         </motion.div>
         <motion.div
           className={cn(
-            `absolute z-10 flex size-full items-center justify-center transition-[filter] duration-300 rounded-[12.5%] group-hover:brightness-125 top-0 left-0 bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#303942_0%,#242B32_100%)]`,
-            !isRevealed && "shadow-[0px_5px_0px_#303942]",
+            `absolute z-10 flex size-full items-center justify-center transition-[filter] duration-300 rounded-[calc(12.5%-2px)] group-hover:brightness-125 top-0 left-0 bg-[radial-gradient(71.81%_71.81%_at_50%_0%,#303942_0%,#242B32_100%)]`,
+            "shadow-[0px_5px_0px_#303942]",
           )}
           initial={false}
           variants={{
@@ -85,7 +85,7 @@ function MinesTile({
               },
             },
             revealed: {
-              scale: [1.1, 1.3],
+              scale: [1, 1.1],
               opacity: [1, 0],
               transition: {
                 duration: 0.3,

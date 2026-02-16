@@ -43,7 +43,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const containerClasses = useMemo(
       () =>
         cn(
-          "relative w-full overflow-hidden rounded-lg border-2 border-dark-2 bg-dark-3 transition-all duration-300 ease-in-out",
+          "relative w-full overflow-hidden rounded-lg bg-dark-3 transition-all duration-300 ease-in-out",
           className,
         ),
       [twoRows, isSpinning, className],

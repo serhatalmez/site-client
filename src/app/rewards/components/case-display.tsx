@@ -3,33 +3,29 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import type { PrizePoolInfo, TPrizePoolType } from "@/features/battles/types";
-import {
-  MINIMUM_RAKEBACK_BALANCE,
-  RAKEBACK_IMAGES,
-} from "@/features/rewards/constants";
+
+import { RAKEBACK_IMAGES } from "@/features/rewards/constants";
 import Coin from "@/icons/coin.svg";
 import Search from "@/icons/search.svg";
+import Locked from "@/icons/tier_locked.svg";
+import { DailyCaseRiskType } from "@/features/battles/types";
 
-interface CaseDisplayProps {
-  handleInspectRakeCase: (type: TPrizePoolType) => void;
-  handleOpenRakeCase: (type: TPrizePoolType) => void;
-  rakeCases?: {
-    daily?: PrizePoolInfo;
-    weekly?: PrizePoolInfo;
-    monthly?: PrizePoolInfo;
-  };
+interface DailyCasesDisplayProps {
+  handleClaimRakeCase: (type: DailyCaseRiskType) => void;
+  bonusCases: Record<
+    DailyCaseRiskType,
+    { redeemable: number; timer: string } | null
+  > | null;
 }
 
-const CaseDisplay: React.FC<CaseDisplayProps> = ({
-  handleInspectRakeCase,
-  handleOpenRakeCase,
-  rakeCases,
+const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
+  bonusCases,
+  handleClaimRakeCase,
 }) => {
   const titles = {
-    daily: <Trans id="rewards.case.daily">Daily</Trans>,
-    weekly: <Trans id="rewards.case.weekly">Weekly</Trans>,
-    monthly: <Trans id="rewards.case.monthly">Monthly</Trans>,
+    low: <Trans id="rewards.case.low">Low</Trans>,
+    medium: <Trans id="rewards.case.medium">Medium</Trans>,
+    high: <Trans id="rewards.case.high">High</Trans>,
   };
 
   const formatTimeRemaining = (timerValue: string): string => {
@@ -60,8 +56,8 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
 
   return (
     <div className="mx-auto mb-8 flex w-full flex-col items-center justify-center gap-4 tablet:flex-row tablet:gap-2 desktop:gap-4">
-      {(["daily", "weekly", "monthly"] as TPrizePoolType[]).map((type) => {
-        const rakeCase = rakeCases?.[type];
+      {(["low", "medium", "high"] as DailyCaseRiskType[]).map((type) => {
+        const rakeCase = bonusCases?.[type];
 
         const isLocked = (() => {
           if (!rakeCase?.timer) return true;
@@ -90,46 +86,29 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
             </div>
 
             <div className="flex flex-1 flex-col gap-4">
-              <div className="flex items-center w-full justify-between gap-2">
-                <h2 className="font-semibold text-white">{titles[type]}</h2>
-                <Button
-                  variant="link"
-                  onClick={() => handleInspectRakeCase(type)}
-                >
-                  <Search className="size-4 text-light-3" />
-                </Button>
-              </div>
+              <h2 className="font-semibold text-white">{titles[type]}</h2>
 
               <div className="flex w-full max-w-[240px] flex-col gap-2 mt-auto">
                 <div className="flex w-full flex-row gap-2">
                   <Button
-                    onClick={() => handleOpenRakeCase(type)}
-                    disabled={
-                      isLocked ||
-                      (rakeCase?.redeemable ?? 0) < MINIMUM_RAKEBACK_BALANCE
-                    }
+                    onClick={() => handleClaimRakeCase(type)}
+                    disabled={isLocked || (rakeCase?.redeemable ?? 0) < 0.01}
                     className="flex-1"
                   >
-                    <Trans id="rewards.case.claim">Claim</Trans>
+                    {isLocked ? (
+                      <>
+                        <Locked className="size-4 mr-2" />
+                        {rakeCase?.timer
+                          ? formatTimeRemaining(rakeCase.timer)
+                          : "00:00"}
+                      </>
+                    ) : (
+                      <Trans id="rewards.case.claim">Claim</Trans>
+                    )}
                   </Button>
                 </div>
               </div>
             </div>
-
-            {isLocked && (
-              <div className="absolute left-0 top-0 z-20 flex size-full items-center justify-center rounded-lg bg-dark-2/90">
-                <div className="text-center">
-                  <p className="mb-1 text-lg font-bold text-white">
-                    <Trans id="rewards.case.availableIn">Available in</Trans>
-                  </p>
-                  <p className="text-2xl font-bold text-yellow-500">
-                    {rakeCase?.timer
-                      ? formatTimeRemaining(rakeCase.timer)
-                      : "00:00:00"}
-                  </p>
-                </div>
-              </div>
-            )}
           </div>
         );
       })}
@@ -137,4 +116,4 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   );
 };
 
-export default CaseDisplay;
+export default DailyCasesDisplay;

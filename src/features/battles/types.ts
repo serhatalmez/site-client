@@ -170,18 +170,7 @@ interface OpenCaseResponse {
   transactionId: number;
 }
 
-type TPrizePoolPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
-type TPrizePoolType = "daily" | "weekly" | "monthly";
-
-interface PrizePoolInfo {
-  period: TPrizePoolPeriod;
-  rakeCase: RakeCaseInterface;
-  isDecaying: boolean;
-  timer: string;
-  redeemable: number;
-  amount: number;
-  poolType?: TPrizePoolType;
-}
+type DailyCaseRiskType = "low" | "medium" | "high";
 
 interface LevelCase {
   case: CaseInterface;
@@ -190,7 +179,13 @@ interface LevelCase {
 }
 
 interface RewardsInfoResponse {
-  dailyCase: number;
+  dailyCase: {
+    amount: number;
+    timer: {
+      hours: number;
+      minutes: number;
+    };
+  };
   rakeback: number;
   levelCases: LevelCase[];
   bonusCases: Omit<LevelCase, "timer">[];
@@ -227,12 +222,11 @@ export type {
   DetailedBattleUserInterface,
   LevelCase,
   OpenCaseResponse,
-  PrizePoolInfo,
   RakeCaseData,
   RakeCaseResponse,
   RankCaseResponse,
   RewardsInfoResponse,
   TieBreakerUserInterface,
-  TPrizePoolType,
+  DailyCaseRiskType,
   VolatilityLevel,
 };

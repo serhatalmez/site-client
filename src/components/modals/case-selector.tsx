@@ -33,6 +33,7 @@ import Search from "@/icons/search.svg";
 
 import { CreationCase } from "../../app/battles/create/components/creation-case";
 import filterCases from "../../app/battles/create/components/filter-cases";
+import { CoinDisplayer } from "../coin-displayer";
 
 const CASE_SORT_OPTIONS = [
   {
@@ -233,7 +234,7 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full flex-1 overflow-y-scroll rounded-[20px] bg-dark-4 p-2 pb-0">
+        <div className="w-full flex-1 overflow-y-scroll rounded-lg bg-dark-4 p-2 pb-0">
           <div
             className="grid grid-cols-2 gap-2 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[980px] 
           sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(180px,_1fr))]"
@@ -245,26 +246,19 @@ const CaseSelector = () => {
         </div>
         <div className="bg-0 z-30 flex w-full flex-col gap-3 sm:flex-row md:justify-between">
           <div className="flex w-full justify-between gap-8 max-sm:mb-2">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs text-light-3">
-                {" "}
-                <Trans id="case.selector.rounds">Rounds</Trans>
-              </span>
+            <span className="text-xs text-light-4 font-semibold">
+              <Trans id="case.selector.rounds">Rounds</Trans>
               <span className="font-bold text-sm text-white">
                 {totalRounds}
               </span>
-            </div>
+            </span>
+
             <div className="flex items-center gap-2.5">
-              <span className="text-xs text-light-3">
+              <span className="text-xs text-light-4 font-semibold">
                 {" "}
                 <Trans id="case.selector.joinCost">Join Cost</Trans>
               </span>
-              <span className="flex items-center gap-2 text-white">
-                <Coin className="size-3.5" />
-                <span className="font-bold text-sm">
-                  {totalCost.toFixed(2)}
-                </span>
-              </span>
+              <CoinDisplayer amount={totalCost} />
             </div>
           </div>
 

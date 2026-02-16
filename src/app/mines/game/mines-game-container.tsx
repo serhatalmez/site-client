@@ -78,8 +78,8 @@ export default function MinesGameContainer({
 
       <div
         className={cn(
-          "grid grid-cols-5 gap-x-[8px] gap-y-[12px] pb-1 md:pb-0",
-          round.isPostGame && "opacity-20",
+          "grid grid-cols-5 gap-x-[8px] gap-y-[12px] pb-1 md:pb-0 transition-opacity",
+          round.isPostGame && "opacity-20 delay-1000",
         )}
       >
         {tiles.map((tile, i) => (

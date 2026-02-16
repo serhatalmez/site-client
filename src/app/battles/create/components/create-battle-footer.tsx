@@ -209,7 +209,7 @@ export function CreateBattleFooter() {
           <span className="text-sm font-medium text-light-3">
             <Trans id="battle.footer.rounds">Rounds</Trans>
           </span>
-          <SlidingNumber value={totalRounds} />
+          <SlidingNumber value={totalRounds} maxDecimalPlaces={0} />
         </div>
         <div className="relative flex gap-2">
           <Button

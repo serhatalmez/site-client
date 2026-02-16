@@ -112,59 +112,57 @@ const SpinnerWithControls = ({
     },
   });
 
-  const handleOpenDemoCase = async () => {
-    if (!caseData?.id) return;
+  const { mutate: openDemoCaseM, isPending: demoLoading } = useMutation({
+    mutationFn: openDemoCase,
+    onSuccess: (res) => {
+      if (!res?.data || !caseData) return;
 
-    const res = await openDemoCase({
-      caseId: caseData.id,
-      amount: caseAmount,
-    });
+      const newDrops = res.data.drops.map((result) => {
+        const wonItem = result.items[0];
+        const matchedSkin = caseData.skins.find(
+          (skin) => skin.id === wonItem.id,
+        );
 
-    if (!res?.data) return;
+        const finalItem: CaseSkinInterface = {
+          ...(matchedSkin || {}),
+          ...wonItem,
+          odds: matchedSkin?.odds || 0,
+          color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
+        };
 
-    const newDrops = res.data.drops.map((result) => {
-      const wonItem = result.items[0];
-      const matchedSkin = caseData.skins.find((skin) => skin.id === wonItem.id);
+        return finalItem;
+      });
 
-      const finalItem: CaseSkinInterface = {
-        ...(matchedSkin || {}),
-        id: wonItem.id,
-        name: wonItem.name,
-        price: wonItem.price,
-        imageUrl: wonItem.imageUrl,
-        ticketStart: wonItem.ticketStart,
-        ticketEnd: wonItem.ticketEnd,
-        odds: matchedSkin?.odds || 0,
-        color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
-      };
-
-      return finalItem;
-    });
-
-    setState((prev) => ({
-      ...prev,
-      round: res.data?.transactionId || 0,
-      drops: newDrops,
-      isSpinning: true,
-      anyGoldenSpin: newDrops.some((item) =>
+      const anyGoldenSpin = newDrops.some((item) =>
         shouldUseGoldItem(item, caseData.price),
-      ),
-    }));
+      );
 
-    setTimeout(
-      () => {
-        setState((prev) => ({
-          ...prev,
-          isSpinning: false,
-          drops: [],
-        }));
-      },
-      state.isFastSpin ? 4000 : 8000,
-    );
-  };
+      setState((prev) => ({
+        ...prev,
+        round: res.data?.transactionId || 0,
+        drops: newDrops,
+        isSpinning: true,
+        anyGoldenSpin: anyGoldenSpin,
+      }));
+
+      setTimeout(
+        () => {
+          setState((prev) => ({
+            ...prev,
+            isSpinning: false,
+            drops: [],
+          }));
+        },
+        ((state.isFastSpin
+          ? serverInfo.caseTimings.FAST_SPIN
+          : serverInfo.caseTimings.NORMAL_SPIN) || 8000) +
+          (anyGoldenSpin ? serverInfo.caseTimings.NORMAL_SPIN : 0) || 8000,
+      );
+    },
+  });
 
   return (
-    <div className="grid gap-4 grid-cols-[1fr_4fr] max-md:grid-cols-1">
+    <div className="grid gap-4 grid-cols-[1fr_4fr] max-md:grid-cols-1 w-full">
       <div className="relative flex flex-col bg-dark-1 rounded-lg p-4 min-w-[300px]">
         <div className="flex flex-col items-center gap-2">
           <div className="text-center text-lg font-semibold">
@@ -253,7 +251,17 @@ const SpinnerWithControls = ({
               variant={"ghost"}
               size={"sm"}
               className="w-full"
-              onClick={handleOpenDemoCase}
+              onClick={() => {
+                if (!caseData.id) return;
+
+                openDemoCaseM({
+                  caseId: caseData.id,
+                  amount: caseAmount,
+                  isGolden: state.isGoldenSpin,
+                  isFastSpin: state.isFastSpin,
+                });
+              }}
+              loading={demoLoading}
               disabled={state.isSpinning}
             >
               <Demo className="size-4" />

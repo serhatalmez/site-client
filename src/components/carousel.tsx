@@ -79,6 +79,8 @@ export type CarouselProps = {
   index?: number;
   onIndexChange?: (newIndex: number) => void;
   disableDrag?: boolean;
+  edgeGradient?: boolean;
+  edgeGradientClassName?: string;
 };
 
 function Carousel({
@@ -88,6 +90,8 @@ function Carousel({
   index: externalIndex,
   onIndexChange,
   disableDrag = false,
+  edgeGradient = false,
+  edgeGradientClassName,
 }: CarouselProps) {
   const [internalIndex, setInternalIndex] = useState<number>(initialIndex);
   const isControlled = externalIndex !== undefined;
@@ -108,6 +112,14 @@ function Carousel({
     >
       <div className={cn("group/hover relative", className)}>
         <div className="overflow-hidden">{children}</div>
+
+        <div
+          className={cn(
+            "pointer-events-none absolute left-0 opacity-0 top-0 transition-opacity duration-200 h-full w-12 bg-gradient-to-r from-dark-2 to-transparent",
+            edgeGradientClassName,
+            edgeGradient && currentIndex > 0 && "opacity-100",
+          )}
+        />
       </div>
     </CarouselProvider>
   );
@@ -276,17 +288,28 @@ function CarouselContent({
 
   const onDragEnd = () => {
     const x = dragX.get();
+    const containerWidth = containerRef.current?.clientWidth || 0;
+    const itemWidth =
+      containerWidth > 0 ? containerWidth / visibleItemsCount : 0;
+    const absX = Math.abs(x);
 
-    if (x <= -10 && index < itemsLength - 1) {
-      setIndex(index + 1);
-    } else if (x >= 10 && index > 0) {
-      setIndex(index - 1);
+    if (!itemWidth || absX < itemWidth * 0.12) {
+      return;
+    }
+
+    const steps = Math.max(1, Math.floor(absX / (itemWidth * 0.9)));
+
+    if (x < 0 && index < itemsLength - 1) {
+      setIndex(Math.min(itemsLength - 1, index + steps));
+    } else if (x > 0 && index > 0) {
+      setIndex(Math.max(0, index - steps));
     }
   };
 
   return (
     <motion.div
       drag={disableDrag ? false : "x"}
+      dragElastic={disableDrag ? 0 : 0.12}
       dragConstraints={
         disableDrag
           ? undefined
@@ -295,7 +318,7 @@ function CarouselContent({
               right: 0,
             }
       }
-      dragMomentum={disableDrag ? undefined : false}
+      dragMomentum={disableDrag ? undefined : true}
       style={{
         x: disableDrag ? undefined : dragX,
       }}
@@ -305,10 +328,10 @@ function CarouselContent({
       onDragEnd={disableDrag ? undefined : onDragEnd}
       transition={
         transition || {
-          damping: 18,
-          stiffness: 90,
+          damping: 24,
+          stiffness: 120,
+          mass: 0.9,
           type: "spring",
-          duration: 0.2,
         }
       }
       className={cn(

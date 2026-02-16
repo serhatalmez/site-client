@@ -1,53 +1,40 @@
 import { Trans } from "@lingui/react/macro";
-import { ChevronLeft, ChevronRight, Key } from "lucide-react";
-import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 
 import { Button } from "@/components/ui/button";
 
-import { cn } from "@/lib/utils";
 import RakebackEmblem from "@/icons/rakeback_emblem.svg";
 import VIPEmblem from "@/icons/vip_emblem.svg";
 import Info from "@/icons/info_filled.svg";
-import Coin from "@/icons/coin.svg";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-
-interface RankCase {
-  id: string;
-  name: string;
-  color: string;
-  gradientColor: string; // Add gradient color property
-  iconUrl: string;
-  caseImageUrl: string;
-  requirement: string;
-  unlockXP: number;
-  rakebackPercentage: number;
-}
+import { CoinDisplayer } from "@/components/coin-displayer";
+import { useMutation } from "@tanstack/react-query";
+import { claimRakeback } from "@/features/rewards/domain";
 
 interface RakebackProps {
-  handleInspectCase: (caseId: string) => void;
-  handleOpenCase: (caseId: string) => void;
-  userXP: number;
-  rankKeysData?: Record<string, number>;
+  rakeAmount: number;
 }
 
-const Rakeback: React.FC<RakebackProps> = ({
-  handleInspectCase,
-  handleOpenCase,
-  userXP,
-  rankKeysData = {},
-}) => {
+const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
+  const {
+    mutate: claimRakebackMutation,
+    isPending,
+    isSuccess,
+  } = useMutation({
+    mutationFn: claimRakeback,
+  });
+
   return (
-    <div className="mb-8 flex w-full flex-col gap-4">
-      <span className="text-sm text-light-3 font-medium">Rakeback</span>
-      <div className="relative flex gap-4">
+    <div className="mb-8 flex w-full flex-col gap-3">
+      <span className="text-xs text-light-4 font-semibold">Rakeback</span>
+      <div className="relative flex gap-4 max-md:flex-col">
         <div className="p-6 bg-dark-1 flex w-full rounded-lg gap-6 items-center h-full">
-          <RakebackEmblem className="size-[50px]" />
+          <RakebackEmblem className="size-[50px] shrink-0" />
           <div className="flex flex-col justify-between self-stretch">
             <p className="text-white font-semibold text-lg inline-flex items-center gap-3">
               <Trans id="rewards.rakeback.rakeback">Instant Rakeback</Trans>
@@ -67,27 +54,30 @@ const Rakeback: React.FC<RakebackProps> = ({
                 </Tooltip>
               </TooltipProvider>
             </p>
-            <p className="text-sm text-light-4">
+            <p className="text-xs text-light-4">
               <Trans id="rewards.rakeback.description">
                 Earn commission from every bet you place.
               </Trans>
             </p>
           </div>
-          <div
+          {/* <div
             className={
-              "flex items-center rounded-lg bg-dark-2 px-4 py-3 text-sm font-medium text-light-4"
+              "flex items-center rounded-lg bg-dark-2 px-4 py-3 text-xs font-medium text-light-4"
             }
           >
             <span>
               <Trans id="rewards.rakeback.available">Available Balance:</Trans>
             </span>
-            <span className="ml-2 font-bold text-white inline-flex items-center gap-2 text-base">
-              <Coin />
-              {rankKeysData["rakeback"]?.toFixed(2) ?? "0.00"}
-            </span>
-          </div>
-          <Button variant="green" className="flex-1">
+          </div> */}
+          <Button
+            variant="green"
+            className="flex-1 max-w-32 ml-auto"
+            loading={isPending}
+            onClick={() => claimRakebackMutation()}
+            disabled={rakeAmount <= 0 || isPending || isSuccess}
+          >
             <Trans id="rewards.rakeback.claim">Claim</Trans>
+            <CoinDisplayer amount={rakeAmount} className="text-black" />
           </Button>
         </div>
         <div className="p-6 bg-dark-1 flex rounded-lg items-center gap-6 whitespace-nowrap">

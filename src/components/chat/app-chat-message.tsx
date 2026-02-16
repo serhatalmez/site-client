@@ -169,7 +169,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             {message.type === EMessageType.USER &&
               message.additionalData?.type === "EMBEDDED_BATTLE" && (
                 <ChatEmbeddedBattle
-                  url={`https://csgold.gg/battles/${message.additionalData.battleData.battleID}`}
+                  url={`https://csgodiamonds.com/battles/${message.additionalData.battleData.battleID}`}
                   summary={{
                     userMode: message.additionalData.battleData.userMode,
                     gameMode: message.additionalData.battleData.gameMode,

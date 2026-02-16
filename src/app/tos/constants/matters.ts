@@ -755,7 +755,7 @@ const introContent = [
     content: `CSGOLD is operated by Opuline LTD (Reg. Number: HE459095), located at Kalymnou 1, Larnaca, Cyprus.`,
   },
   {
-    content: `We appreciate you taking the time to review the Terms and Conditions of Use ("Terms of Use," "Terms," or "Agreement") presented by CSGOLD ("We," "Us," or "Our"). Through our website <a href="https://csgold.gg">(https://csgold.gg/)</a>, mobile application ("App"), and additional services ("Services"), we offer you ("You," "Your," "User," or "Users") access under the conditions of this Agreement. This document outlines both what you can expect from us at CSGOLD and what we expect from you as users.`,
+    content: `We appreciate you taking the time to review the Terms and Conditions of Use ("Terms of Use," "Terms," or "Agreement") presented by CSGOLD ("We," "Us," or "Our"). Through our website <a href="https://csgodiamonds.com">(https://csgodiamonds.com/)</a>, mobile application ("App"), and additional services ("Services"), we offer you ("You," "Your," "User," or "Users") access under the conditions of this Agreement. This document outlines both what you can expect from us at CSGOLD and what we expect from you as users.`,
   },
   {
     content: `By accessing or using the content, services, and tools provided on our site, you indicate your acceptance of these terms without any reservations or limitations. These terms establish a binding legal agreement governing your interaction with our site and services, and remain in effect even after your use of the site has ended. If you do not agree with any part of these terms, we request that you refrain from using our site.`,
@@ -775,4 +775,3 @@ const introContent = [
 ];
 
 export { introContent, tosMatters };
-

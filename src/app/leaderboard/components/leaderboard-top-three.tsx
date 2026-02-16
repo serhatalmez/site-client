@@ -43,12 +43,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
   };
 
   return (
-    <div
-      className={cn(
-        "flex w-full justify-center",
-        isMobile ? "gap-0" : "gap-12",
-      )}
-    >
+    <div className={cn("flex w-ful justify-end items-end gap-3 md:gap-12")}>
       {displayOrder.map((orderIndex, idx) => {
         const entry = entries[orderIndex];
         const position = orderIndex + 1;
@@ -57,7 +52,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
           <div
             key={entry.user.id}
             className={
-              "relative flex flex-col items-center justify-center w-full h-full"
+              "relative flex flex-col items-center justify-end w-full h-full"
             }
             style={{
               zIndex: position - idx,
@@ -70,6 +65,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
               )}
               style={{
                 background: returnContainerBackground(orderIndex),
+                height: 156 - orderIndex * 10,
               }}
             >
               {position === 1 && (
@@ -84,8 +80,10 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
               {position}
             </div>
             <div className="flex items-center flex-col w-full gap-px">
-              <div className="py-3 px-4 bg-light-5 flex items-center justify-between w-full">
-                <p className="text-xs font-medium text-light-4">User</p>
+              <div className="py-3 px-4 bg-light-5 flex items-center justify-between max-md:justify-center w-full">
+                <p className="text-xs font-medium text-light-4 max-md:hidden">
+                  User
+                </p>
                 <DisplayUser
                   user={entry.user || entry}
                   className="gap-3"

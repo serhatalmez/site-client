@@ -9,7 +9,7 @@
 // import React, { useEffect, useMemo } from "react";
 // import { useShallow } from "zustand/react/shallow";
 
-// // import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
+// // import { fetchInfoUser } from "@/features/rewards/domain";
 // import {
 //   getGames,
 //   getMore,

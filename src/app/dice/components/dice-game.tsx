@@ -81,7 +81,7 @@ const DiceGame = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-l-xl md:p-6 pr-0 bg-[#11141A]">
+    <div className="relative flex w-full flex-col gap-8 justify-between overflow-hidden rounded-l-xl p-6 py-8 pr-0 bg-[#11141A]">
       <div className="absolute left-0 top-0 size-full">
         <Image
           src={"/assets/dice/board-bg.png"}
@@ -105,124 +105,122 @@ const DiceGame = ({
       </div>
 
       {/* Main Dice Game Area */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center md:!pr-6">
-        <div className="w-full">
-          <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl px-4">
-            <div className="flex h-full items-center justify-center">
-              <div
-                className={cn(
-                  "h-2.5 rounded-l-2xl",
-                  roll === "OVER" ? "bg-[#451212]" : "bg-green-5",
-                )}
-                style={{
-                  width: `${roll === "OVER" ? 100 - percentage : percentage}%`,
-                }}
-              />
-
-              <div
-                className={cn(
-                  "h-2.5 rounded-r-2xl",
-                  roll === "OVER" ? "bg-green-5" : "bg-[#451212]",
-                )}
-                style={{
-                  width: `${roll === "OVER" ? percentage : 100 - percentage}%`,
-                }}
-              />
-            </div>
-
-            <input
-              type="range"
-              min="1.10"
-              max="98.90"
-              step="0.01"
-              disabled={gameData.gameState === "rolling" || disabled}
-              value={roll === "OVER" ? 100 - percentage : percentage}
-              onChange={(e) => {
-                const value = parseFloat(e.target.value);
-                soundManager.play(SOUND_KEYS.DICE_SLIDER_TICK);
-                if (roll === "OVER") {
-                  setPercentage(100 - value);
-                } else {
-                  setPercentage(value);
-                }
-              }}
-              className="absolute left-0 top-0 z-20 size-full cursor-grab appearance-none bg-transparent"
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center !pr-6">
+        <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl px-4 w-full mt-4">
+          <div className="flex h-full items-center justify-center">
+            <div
+              className={cn(
+                "h-2.5 rounded-l-2xl",
+                roll === "OVER" ? "bg-[#451212]" : "bg-green-5",
+              )}
               style={{
-                background: "transparent",
+                width: `${roll === "OVER" ? 100 - percentage : percentage}%`,
               }}
-            />
-
-            <DiceResultItem
-              resultType={
-                gameData.gameState === "rolling"
-                  ? "rolling"
-                  : gameData.result?.won
-                    ? "win"
-                    : "lose"
-              }
-              show={gameData.showDice}
-              rolled={parseFloat((gameData.result?.rolled ?? 0).toFixed(2))}
             />
 
             <div
-              className="pointer-events-none absolute top-1/2 z-50 flex size-9 -translate-y-1/2 rotate-45 items-center justify-center rounded-lg border-2 border-light-1/10 bg-[#444E56]"
+              className={cn(
+                "h-2.5 rounded-r-2xl",
+                roll === "OVER" ? "bg-green-5" : "bg-[#451212]",
+              )}
               style={{
-                left: `calc(${roll === "OVER" ? 100 - percentage : percentage}% - 18px)`,
-                boxShadow:
-                  "inset 0px -9.64286px 9.64286px rgba(255, 255, 255, 0.15), inset 0px 9.64286px 9.64286px rgba(0, 0, 0, 0.15)",
+                width: `${roll === "OVER" ? percentage : 100 - percentage}%`,
               }}
-            >
-              <Dice className="size-6 rotate-45 text-[#929EB7]" />
-            </div>
+            />
+          </div>
 
-            <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-sm font-medium text-light-3">
-              <div
-                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
-                onClick={() => handlePercentageChange(1)}
-              >
-                <span>0</span>
-                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
-              </div>
-              <div
-                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
-                onClick={() => handlePercentageChange(25)}
-              >
-                <span>25</span>
-                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
-              </div>
-              <div
-                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
-                onClick={() => handlePercentageChange(50)}
-              >
-                <span>50</span>
-                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
-              </div>
-              <div
-                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
-                onClick={() => handlePercentageChange(75)}
-              >
-                <span>75</span>
-                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
-              </div>
-              <div
-                className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
-                onClick={() => handlePercentageChange(99)}
-              >
-                <span>99</span>
-                <Triangle className="w-2 h-1.5 text-[#262A2F]" />
-              </div>
+          <input
+            type="range"
+            min="1.10"
+            max="98.90"
+            step="1"
+            disabled={gameData.gameState === "rolling" || disabled}
+            value={roll === "OVER" ? 100 - percentage : percentage}
+            onChange={(e) => {
+              const value = parseFloat(e.target.value);
+              soundManager.play(SOUND_KEYS.DICE_SLIDER_TICK);
+              if (roll === "OVER") {
+                setPercentage(100 - value);
+              } else {
+                setPercentage(value);
+              }
+            }}
+            className="absolute left-0 top-0 z-20 size-full cursor-grab appearance-none bg-transparent"
+            style={{
+              background: "transparent",
+            }}
+          />
+
+          <DiceResultItem
+            resultType={
+              gameData.gameState === "rolling"
+                ? "rolling"
+                : gameData.result?.won
+                  ? "win"
+                  : "lose"
+            }
+            show={gameData.showDice}
+            rolled={parseFloat((gameData.result?.rolled ?? 0).toFixed(2))}
+          />
+
+          <div
+            className="pointer-events-none absolute top-1/2 z-50 flex size-9 -translate-y-1/2 rotate-45 items-center justify-center rounded-lg border-2 border-light-1/10 bg-[#444E56]"
+            style={{
+              left: `calc(${roll === "OVER" ? 100 - percentage : percentage}% - 18px)`,
+              boxShadow:
+                "inset 0px -9.64286px 9.64286px rgba(255, 255, 255, 0.15), inset 0px 9.64286px 9.64286px rgba(0, 0, 0, 0.15)",
+            }}
+          >
+            <Dice className="size-6 rotate-45 text-[#929EB7]" />
+          </div>
+
+          <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-sm font-medium text-light-3">
+            <div
+              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              onClick={() => handlePercentageChange(1)}
+            >
+              <span>0</span>
+              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+            </div>
+            <div
+              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              onClick={() => handlePercentageChange(25)}
+            >
+              <span>25</span>
+              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+            </div>
+            <div
+              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              onClick={() => handlePercentageChange(50)}
+            >
+              <span>50</span>
+              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+            </div>
+            <div
+              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              onClick={() => handlePercentageChange(75)}
+            >
+              <span>75</span>
+              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+            </div>
+            <div
+              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              onClick={() => handlePercentageChange(99)}
+            >
+              <span>99</span>
+              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
             </div>
           </div>
         </div>
       </div>
 
       <div className="relative z-10 flex w-full items-end justify-between gap-2.5 !pr-6">
-        <div className="flex flex-col gap-2 w-full">
-          <div className="text-sm text-light-3 font-semibold">Multiplier</div>
+        <div className="flex flex-col gap-3 w-full">
+          <div className="text-xs text-light-4 font-semibold">Multiplier</div>
           <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
             <Input
               type="number"
-              step="0.01"
+              step="1"
               min="1.01"
               max="99"
               disabled={disabled}
@@ -245,8 +243,8 @@ const DiceGame = ({
             />
           </div>
         </div>
-        <div className="flex flex-col gap-2 w-full select-none">
-          <div className="text-sm text-light-3 font-semibold">Roll</div>
+        <div className="flex flex-col gap-3 w-full select-none">
+          <div className="text-xs text-light-4 font-semibold">Roll</div>
           <div
             className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6 transition-colors duration-200"
             onClick={() => {
@@ -265,14 +263,14 @@ const DiceGame = ({
               <span className="capitalize font-bold text-sm text-light-1">
                 {roll.toLowerCase()}{" "}
                 {roll === ("OVER" as RollType)
-                  ? (100 - percentage).toFixed(2)
-                  : percentage.toFixed(2)}
+                  ? (100 - percentage).toFixed(0)
+                  : percentage.toFixed(0)}
               </span>
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-2 w-full">
-          <div className="text-sm text-light-3 font-semibold">Win Chance</div>
+        <div className="flex flex-col gap-3 w-full">
+          <div className="text-xs text-light-4 font-semibold">Win Chance</div>
           <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
             <Input
               type="number"

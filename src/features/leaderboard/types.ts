@@ -48,6 +48,9 @@ interface Leaderboard {
   prizeDistribution: number[];
   name: string;
   type: EventVariant;
+  metadata?: {
+    description?: string;
+  };
 }
 
 interface LeaderboardMinDetails {

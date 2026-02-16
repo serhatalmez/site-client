@@ -139,7 +139,7 @@ const EventCard = ({
         </h1>
 
         <div className="text-light-4 text-xs font-medium mt-2">
-          {config.description}
+          {leaderboard.metadata?.description || config.description}
         </div>
         <Button
           variant={config.button.variant}

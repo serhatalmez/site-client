@@ -85,7 +85,7 @@ export default async function CasesPage(props: {
 
       <div className="w-full mt-4">
         {filteredAndSortedCases.length > 0 ? (
-          <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-cases-page">
+          <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-cases-page">
             {filteredAndSortedCases.map((_case, index) => (
               <Link
                 href={`/cs2-cases/${_case.slug.toLowerCase()}`}

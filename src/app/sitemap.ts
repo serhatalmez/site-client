@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://csgold.gg";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BASE_URL || "https://csgodiamonds.com";
 
   const staticRoutes: {
     url: string;

@@ -39,6 +39,7 @@ function MinesClient() {
     isPostGame: false,
     state: MinesGameStates.PREGAME,
   });
+  const [isBusting, setIsBusting] = useState(false);
 
   const { data: sessionResponse } = useQuery({
     enabled: !!me,
@@ -71,8 +72,32 @@ function MinesClient() {
     updateRound(sessionResponse.data);
   }, [sessionResponse]);
 
+  useEffect(() => {
+    if (isBusting) {
+      const timer = setTimeout(() => {
+        setRound((prev) => ({
+          ...prev,
+          state: MinesGameStates.FINISHED,
+          isPostGame: true,
+        }));
+        setIsBusting(false);
+      }, 300);
+
+      return () => clearTimeout(timer);
+    }
+  }, [isBusting]);
+
   function updateRound(gameInfo: MinesInterface | null, cashout = false) {
     if (!gameInfo) return;
+
+    const isBustedNow =
+      gameInfo.state === MinesGameStates.FINISHED &&
+      gameInfo.multiplier === 0 &&
+      !cashout;
+
+    if (isBustedNow) {
+      setIsBusting(true);
+    }
 
     setRound((prev) => ({
       betAmount: gameInfo.amount,
@@ -86,18 +111,15 @@ function MinesClient() {
             ),
       currentMultiplier: gameInfo.currentMultiplier || 0,
       nextMultiplier: gameInfo.nextMultiplier || 0,
-      revealedTiles: gameInfo.rounds
-        .map((round) => round.field)
-        .filter((field) => !gameInfo.mines?.includes(field)),
+      revealedTiles: gameInfo.rounds.map((round) => round.field),
       isPostGame:
         gameInfo.state === MinesGameStates.FINISHED &&
-        prev.state === MinesGameStates.PLAYING,
-      isBusted:
-        gameInfo.state === MinesGameStates.FINISHED &&
         prev.state === MinesGameStates.PLAYING &&
-        gameInfo.multiplier === 0 &&
-        !cashout,
-      state: gameInfo.state || MinesGameStates.PREGAME,
+        !isBustedNow,
+      isBusted: isBustedNow,
+      state: isBustedNow
+        ? MinesGameStates.PLAYING
+        : gameInfo.state || MinesGameStates.PREGAME,
     }));
   }
 
@@ -131,6 +153,7 @@ function MinesClient() {
         <div className="relative z-10 w-full overflow-hidden rounded-l-xl bg-dark-5">
           <MinesGameContainer
             tileClickHandler={(index: number) => {
+              if (isBusting || round.isBusted) return;
               setRound((prev) => ({
                 ...prev,
                 pendingTiles: [...(prev.pendingTiles || []), index],

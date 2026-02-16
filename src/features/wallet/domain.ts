@@ -2,9 +2,9 @@ import type { SortingState } from "@tanstack/react-table";
 
 import { api } from "@/config/api";
 import type {
+  CashierMethodsDataType,
   CryptoAddressResponseType,
   RequiredWagerResponseType,
-  WalletMethodType,
   WithdrawFeeLevelEnum,
 } from "@/features/wallet/types";
 import type { APIResponse } from "@/types/api";
@@ -27,7 +27,7 @@ const tipUser = async ({
 
 const getMethods = async (region: string) => {
   return (
-    await api.get<APIResponse<WalletMethodType[]>>(
+    await api.get<APIResponse<CashierMethodsDataType>>(
       `wallet/methods?region=${region}`,
     )
   ).data;

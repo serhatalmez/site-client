@@ -1,4 +1,4 @@
-interface TransactionMetadataInterface {
+interface TransactionCashierMethodsInterface {
   type: "CRYPTO" | "FIAT";
   name: string;
   icon: string;
@@ -29,34 +29,34 @@ interface RequiredWagerResponseType {
   wagerToWithdraw: number;
 }
 
-interface WalletMethodType {
+type MethodType = {
+  coinData?:
+    | {
+        coinPrice: number;
+      }
+    | undefined;
   id: string;
   key: string;
-  provider: string;
-  category: string;
-  subCategory: string;
-  disabledCashierMethods: string[];
-  metadata: TransactionMetadataInterface;
-  subCatagory: string;
-  multipliers: {
-    onDeposit: number;
-    onWithdraw: number;
-  };
+  provider:
+    | "CSGOLD"
+    | "FIREBLOCKS"
+    | "SKINSBACK"
+    | "KINGUIN"
+    | "NICHECLEAR"
+    | "PULSE"
+    | "VERSOLITE"
+    | "SWAPPED";
+  category: "CRYPTO" | "SKINS" | "FIAT";
+  subCategory: string | null;
+  disabledCashierMethods: ("DEPOSIT" | "WITHDRAW")[];
   minAmount: {
     onDeposit: number;
     onWithdraw: number;
   };
-  maxAmount: {
-    onDeposit: number;
-    onWithdraw: number;
-  };
-  coinData?: {
-    networkFee: number;
-    coinPrice: number;
-  };
-}
+  metadata: TransactionCashierMethodsInterface;
+};
 
-interface WalletCryptoMethodType extends WalletMethodType {
+interface WalletCryptoMethodType extends TransactionCashierMethodsInterface {
   networks: {
     id: string;
     key: string;
@@ -71,11 +71,26 @@ interface WalletCryptoMethodType extends WalletMethodType {
 
 export { WithdrawFeeLevelEnum };
 
-  export type {
-    CryptoAddressResponseType,
-    RequiredWagerResponseType,
-    TransactionMetadataInterface,
-    WalletCryptoMethodType,
-    WalletMethodType
-  };
+type CashierMethodsDataType = Record<
+  "CRYPTO" | "SKINS" | "FIAT",
+  {
+    featured: {
+      group: {
+        id: string;
+        name: string;
+        image: string;
+        sortWeight: number;
+      };
+      methods: MethodType[];
+    }[];
+    normal: MethodType[];
+  }
+>;
 
+export type {
+  CryptoAddressResponseType,
+  RequiredWagerResponseType,
+  TransactionCashierMethodsInterface,
+  WalletCryptoMethodType,
+  CashierMethodsDataType,
+};

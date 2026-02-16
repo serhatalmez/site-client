@@ -283,7 +283,7 @@ const DiceClient = () => {
     <div className="relative flex w-full flex-col gap-4 transition-all">
       <GameHeader game={GameType.DICE} />
 
-      <div className="flex h-[500px] w-full overflow-hidden rounded-xl max-md:flex-col-reverse bg-dark-1">
+      <div className="flex md:h-[500px] w-full overflow-hidden rounded-xl max-md:flex-col-reverse bg-dark-1">
         <DiceBetContainer
           placeBet={handleStartAutobet}
           placeManualBet={handlePlaceBet}

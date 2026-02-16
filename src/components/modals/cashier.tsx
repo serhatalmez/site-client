@@ -22,6 +22,7 @@ import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import type { SkinsbackGame } from "@/features/skinsback/types";
 import { getMethods, getRequiredWager } from "@/features/wallet/domain";
 import type {
+  CashierMethodsDataType,
   WalletCryptoMethodType,
   WalletMethodType,
 } from "@/features/wallet/types";
@@ -68,7 +69,11 @@ const Cashier = () => {
     useShallow((state) => ({ region: state.region })),
   );
   const [region, setRegion] = useState<string>(_region);
-  const [methods, setMethods] = useState<WalletMethodType[]>([]);
+  const [methods, setMethods] = useState<CashierMethodsDataType>({
+    CRYPTO: { featured: [], normal: [] },
+    SKINS: { featured: [], normal: [] },
+    FIAT: { featured: [], normal: [] },
+  });
   const [cashierType, setCashierType] = useState<"DEPOSIT" | "WITHDRAW">(
     cashierModal.data?.type || "DEPOSIT",
   );
@@ -126,10 +131,7 @@ const Cashier = () => {
   }, [wagerLock?.data, cashierType]);
 
   const cryptoMethods = useMemo(() => {
-    const filteredMethods = methods.filter(
-      (method) => method.category === "CRYPTO",
-    );
-    return filteredMethods.reduce((acc, method) => {
+    return methods.CRYPTO.featured.methods.reduce((acc, method) => {
       const existingMethod = acc.find(
         (m) => m.metadata.name === method.metadata.name,
       );

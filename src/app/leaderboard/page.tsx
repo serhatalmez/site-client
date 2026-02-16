@@ -37,19 +37,11 @@ export default function LeaderboardPage() {
 
   const leaderboards = leaderboardResponse?.data || [];
 
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
-
   useEffect(() => {
     if (tab) {
       setActiveTab(tab === "raffle" ? 1 : 0);
     }
   }, [tab]);
-
-  const rulesModal = useModal(EModalType.INFO_MODAL);
 
   return (
     <div className="relative flex w-full justify-center">
@@ -69,55 +61,35 @@ export default function LeaderboardPage() {
                 })),
               ]}
             />
-
-            <Button
-              onClick={() => {
-                let type: string;
-
-                switch (activeTab) {
-                  case 0:
-                    type = "LEADERBOARD";
-                    break;
-                  case 1:
-                    type = "RAFFLE";
-                    break;
-                  case 2:
-                    type = "LEADERBOARD";
-                    break;
-                  default:
-                    type = "LEADERBOARD";
-                }
-
-                rulesModal.openModal({ type });
-              }}
-              disabled={false}
-              variant={"ghost"}
-              size={"icon"}
-              className="max-md:mt-2"
-            >
-              <Info className="!size-5" />
-            </Button>
           </div>
-          <div className="absolute right-4 top-4">
-            <LBHeaderTimer endDate={leaderboards[activeTab]?.endDate || null} />
-          </div>
-          <div className="flex flex-col gap-6">
-            <h1 className="text-4xl font-bold text-light-1 inline-flex gap-2.5">
-              <CoinDisplayer
-                amount={activeTab === 0 ? 25000 : 12500}
-                animate
-                size={"3xl"}
+          <div className="flex items-start gap-3 w-full justify-between">
+            <div className="flex flex-col md:gap-6 gap-3">
+              <h1 className="md:text-4xl font-bold text-light-1 inline-flex md:gap-2.5 max-md:flex-col">
+                <CoinDisplayer
+                  amount={leaderboards[activeTab].prizeDistribution.reduce(
+                    (acc, prize) => acc + prize,
+                    0,
+                  )}
+                  animate
+                  className="max-md:!text-lg"
+                  size={"3xl"}
+                />
+                <TextMorph as={"span"}>
+                  {leaderboards[activeTab]?.name || t`Leaderboard`}
+                </TextMorph>
+              </h1>
+
+              <p className="text-sm text-light-4 max-w-screen-sm leading-6 font-medium">
+                {leaderboards[activeTab]?.metadata?.description ||
+                  t`No description available.`}
+              </p>
+            </div>
+
+            <div className="md:absolute right-4 top-4 max-md:scale-75">
+              <LBHeaderTimer
+                endDate={leaderboards[activeTab]?.endDate || null}
               />
-              <TextMorph as={"span"}>
-                {leaderboards[activeTab]?.name || t`Leaderboard`}
-              </TextMorph>
-            </h1>
-            <p className="text-sm text-light-4 max-w-screen-sm leading-6 font-medium">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Doloribus, assumenda consequuntur. Libero nemo, recusandae minus,
-              dolores debitis dignissimos dolor eum excepturi reiciendis saepe
-              fuga ab beatae? Numquam repudiandae ipsum assumenda.
-            </p>
+            </div>
           </div>
         </div>
         <Leaderboard data={leaderboards[activeTab]} />

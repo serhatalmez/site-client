@@ -40,7 +40,7 @@ export default function MinesPostgameScreen({
             "absolute inset-0 z-10 flex flex-col items-center justify-center select-none gap-1"
           }
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          animate={{ opacity: 1, transition: { delay: 1 } }}
           exit={{ opacity: [0], transition: { duration: 0 } }}
           transition={{ duration: 0.5, ease: [0.08, 0.82, 0.17, 1] }}
         >
