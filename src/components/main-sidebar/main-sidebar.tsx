@@ -1,6 +1,11 @@
 "use client";
 
-// import { fetchInfoUser } from "@/features/rewards/domain";
+import {
+  fetchInfoUser,
+  fetchDailyCaseForUser,
+  fetchRankcaseForUser,
+} from "@/features/rewards/domain";
+import type { DailyCaseRiskType } from "@/features/battles/types";
 import {
   getGames,
   getMore,
@@ -12,9 +17,8 @@ import { LIVE_QUERY_KEYS } from "@/features/landing/constants";
 import { getEvents } from "@/features/landing/domain";
 import { EModalType } from "@/features/modal/types";
 import {
-  CASE_TYPE_LABELS,
   CASE_TYPES,
-  RAKEBACK_IMAGES,
+  DAILY_CASE_IMAGES,
   REWARDS_QUERY_KEYS,
 } from "@/features/rewards/constants";
 import { useModal } from "@/hooks/useModal";
@@ -28,6 +32,8 @@ import { cn } from "@/lib/utils";
 import {
   transformDepositCaseForModal,
   transformRakeCaseForModal,
+  transformDailyCaseAPIForModal,
+  transformRankCaseForModal,
 } from "@/utils/rewards-data-transform";
 import { defineMessage, t } from "@lingui/core/macro";
 import { Trans as TransMacro } from "@lingui/react/macro";
@@ -69,13 +75,13 @@ export function AppSidebar() {
   const More = useMemo(() => getMore(), []);
   const sidebarEventsConfig = useMemo(() => getSidebarEvents(), []);
 
-  // const { data: rewardsResponse, isLoading } = useQuery({
-  //   queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
-  //   queryFn: fetchInfoUser,
-  //   enabled: !!me,
-  //   staleTime: 1000 * 60 * 2,
-  //   refetchOnWindowFocus: true,
-  // });
+  const { data: rewardsResponse, isLoading } = useQuery({
+    queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
+    queryFn: fetchInfoUser,
+    enabled: !!me,
+    staleTime: 1000 * 60 * 2,
+    refetchOnWindowFocus: true,
+  });
 
   const [states, setStates] = useState({
     games: true,
@@ -100,14 +106,40 @@ export function AppSidebar() {
     toggleSidebar(isDesktop);
   }, [isDesktop]);
 
-  // const rakeCases = CASE_TYPES.filter(
-  //   (type) => rewardsResponse?.data?.rakeCases[type],
-  // );
+  const handleClaimDailyCase = async (riskType: DailyCaseRiskType) => {
+    try {
+      const response = await fetchDailyCaseForUser(riskType);
+      if (response?.success && response.data) {
+        inspectRewardCaseModal.openModal(
+          transformDailyCaseAPIForModal(response.data, riskType, false),
+        );
+      }
+    } catch (error) {
+      console.error("Failed to claim daily case:", error);
+    }
+  };
 
-  // const depositCasesWithKeys =
-  //   rewardsResponse?.data?.depositCases?.filter(
-  //     (depositCase) => (depositCase.keysAmount ?? 0) > 0,
-  //   ) || [];
+  const handleViewRankCase = async (
+    caseId: number,
+    caseName: string,
+    hasKeys: number = 0,
+  ) => {
+    try {
+      const rankCaseResponse = await fetchRankcaseForUser(caseId);
+      if (rankCaseResponse?.success && rankCaseResponse.data) {
+        inspectRewardCaseModal.openModal(
+          transformRankCaseForModal(
+            rankCaseResponse.data,
+            { case: rankCaseResponse.data.case, timer: 0, keysAmount: hasKeys },
+            caseName,
+            false,
+          ),
+        );
+      }
+    } catch (error) {
+      console.error("Failed to fetch rank case:", error);
+    }
+  };
 
   return (
     <div
@@ -183,78 +215,132 @@ export function AppSidebar() {
               }
               items={
                 <div>
-                  {/* {isLoading && (
+                  {isLoading && (
                     <div className="flex size-full items-center justify-center pb-4 pt-2">
                       <Loader />
                     </div>
-                  )} */}
-                  {/* <div className="flex size-full flex-col last:mb-2">
-                    {depositCasesWithKeys?.map((case_, _index) => {
-                      return (
-                        <div
-                          key={`deposit-${case_.id}`}
-                          className="group/section flex h-10 cursor-pointer items-center justify-between px-4 transition-all duration-200 group-data-[collapsible=icon]:!px-3"
-                          onClick={() => {
-                            inspectRewardCaseModal.openModal({
-                              ...transformDepositCaseForModal(case_, false),
-                            });
-                          }}
-                        >
-                          <div className="flex items-center gap-2">
-                            <Image
-                              src={case_.imageUrl || "/placeholder-image.png"}
-                              alt={case_.name}
-                              width={36}
-                              height={26}
-                              className="-mx-2 mb-0.5"
-                            />
-                            <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1">
-                              {case_.name}
-                            </span>
+                  )}
+                  {!isLoading && (
+                    <div className="flex size-full flex-col gap-3">
+                      {/* Daily Cases */}
+                      {(["low", "medium", "high"] as DailyCaseRiskType[]).map(
+                        (type) => (
+                          <div
+                            key={`daily-${type}`}
+                            className="group/section flex cursor-pointer items-center justify-between px-4 transition-all duration-200"
+                            onClick={() => handleClaimDailyCase(type)}
+                          >
+                            <div className="flex items-center gap-2">
+                              <Image
+                                src={DAILY_CASE_IMAGES[type]}
+                                alt={type}
+                                width={24}
+                                height={24}
+                                className="object-contain"
+                              />
+                              <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1 capitalize">
+                                {type} Risk Case
+                              </span>
+                            </div>
                           </div>
+                        ),
+                      )}
 
-                          <div className="flex items-center gap-2">
-                            <Key className="!size-3 text-primary" />
-                            <span className="text-sm font-bold">
-                              {case_.keysAmount ?? 0}{" "}
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                    {rakeCases?.map((type) => {
-                      const prizePool = rewardsResponse?.data?.rakeCases[type];
-                      if (!prizePool) return null;
-                      return (
-                        <div
-                          key={`rake-${type}`}
-                          className="group/section flex h-10 cursor-pointer items-center justify-between px-4 transition-all duration-200 group-data-[collapsible=icon]:!px-3"
-                          onClick={() => {
-                            inspectRewardCaseModal.openModal({
-                              ...transformRakeCaseForModal(
-                                prizePool,
-                                type,
-                                false,
-                              ),
-                            });
-                          }}
-                        >
-                          <div className="flex items-center gap-2">
-                            <Image
-                              src={RAKEBACK_IMAGES[type]}
-                              alt={type}
-                              width={26}
-                              height={16}
-                              className="-mx-0.5 mb-0.5"
-                            />
-                            <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1">
-                              {t(CASE_TYPE_LABELS[type])}
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div> */}
+                      {/* Bonus Cases */}
+                      {rewardsResponse?.data?.bonusCases &&
+                        rewardsResponse.data.bonusCases.length > 0 && (
+                          <>
+                            {rewardsResponse.data.bonusCases
+                              .filter(
+                                (bonusCase) => (bonusCase.keysAmount ?? 0) > 0,
+                              )
+                              .map((bonusCase) => (
+                                <div
+                                  key={`bonus-${bonusCase.case.id}`}
+                                  className="group/section flex cursor-pointer items-center justify-between px-4 transition-all duration-200"
+                                  onClick={() =>
+                                    handleViewRankCase(
+                                      bonusCase.case.id,
+                                      bonusCase.case.name,
+                                      0,
+                                    )
+                                  }
+                                >
+                                  <div className="flex items-center gap-2">
+                                    <Image
+                                      src={
+                                        bonusCase.case.imageUrl ||
+                                        "/placeholder-image.png"
+                                      }
+                                      alt={bonusCase.case.name}
+                                      width={24}
+                                      height={24}
+                                      className="object-contain"
+                                    />
+                                    <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1">
+                                      {bonusCase.case.name}
+                                    </span>
+                                  </div>
+
+                                  <div className="flex items-center gap-1">
+                                    <Key className="!size-3 text-primary" />
+                                    <span className="text-xs font-bold text-primary">
+                                      {bonusCase.keysAmount}
+                                    </span>
+                                  </div>
+                                </div>
+                              ))}
+                          </>
+                        )}
+
+                      {/* Level Cases with Keys */}
+                      {rewardsResponse?.data?.levelCases &&
+                        rewardsResponse.data.levelCases.length > 0 && (
+                          <>
+                            {rewardsResponse.data.levelCases
+                              .filter(
+                                (levelCase) => (levelCase.keysAmount ?? 0) > 0,
+                              )
+                              .map((levelCase) => (
+                                <div
+                                  key={`level-${levelCase.case.id}`}
+                                  className="group/section flex cursor-pointer items-center justify-between px-4 transition-all duration-200"
+                                  onClick={() =>
+                                    handleViewRankCase(
+                                      levelCase.case.id,
+                                      levelCase.case.name,
+                                      levelCase.keysAmount || 0,
+                                    )
+                                  }
+                                >
+                                  <div className="flex items-center gap-2">
+                                    <Image
+                                      src={
+                                        levelCase.case.imageUrl ||
+                                        "/placeholder-image.png"
+                                      }
+                                      alt={levelCase.case.name}
+                                      width={24}
+                                      height={24}
+                                      className="object-contain"
+                                    />
+                                    <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1">
+                                      {levelCase.case.name}
+                                    </span>
+                                  </div>
+
+                                  <div className="flex items-center gap-1">
+                                    <Key className="!size-3 text-primary" />
+                                    <span className="text-xs font-bold text-primary">
+                                      {levelCase.keysAmount}
+                                    </span>
+                                  </div>
+                                </div>
+                              ))}
+                          </>
+                        )}
+                    </div>
+                  )}
                 </div>
               }
               open={states.rewards}

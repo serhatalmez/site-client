@@ -49,7 +49,7 @@ type IModalData = {
     previous: "CREATE" | "BATTLE" | null;
   };
   [EModalType.INSPECT_REWARD_CASE]: {
-    response: {
+    response?: {
       data: {
         items: CaseSkinInterface[];
         rakeCase?: {
@@ -57,7 +57,18 @@ type IModalData = {
         };
       } | null;
     };
-    rank: string | null;
+    id: string | number;
+    name: string;
+    imageUrl: string;
+    price: number;
+    items?: CaseSkinInterface[];
+    timer?: string | number;
+    rank?: string | null;
+    keys?: number;
+    initialTimer?: number;
+    poolType?: string;
+    isDepositCase?: boolean;
+    isDaily?: boolean;
     inspecting: boolean;
   };
   [EModalType.OTHER_PROFILE]: {
@@ -104,4 +115,3 @@ interface ModalStore {
 }
 
 export { EModalType, type IModalData, type ModalStore };
-

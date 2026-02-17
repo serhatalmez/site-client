@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { Trans } from "@lingui/react/macro";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { useQuery } from "@tanstack/react-query";
@@ -207,9 +208,9 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="bg-dark-1 flex flex-row items-center gap-1.5 rounded-md px-4 h-10">
+              <motion.div className="bg-dark-1 flex flex-row items-center gap-1.5 rounded-md px-4 h-10">
                 <CoinDisplayer amount={userBalance ?? 0} animate />
-              </div>
+              </motion.div>
 
               <Button
                 variant="green"

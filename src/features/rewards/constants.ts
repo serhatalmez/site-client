@@ -11,10 +11,10 @@ export const REWARDS_QUERY_KEYS = {
 
 export const CASE_TYPES: DailyCaseRiskType[] = ["low", "medium", "high"];
 
-const RAKEBACK_IMAGES = {
+const DAILY_CASE_IMAGES = {
   low: "/assets/rewards/daily/low.png",
-  medium: "/assets/rewards/dail/medium.png",
-  high: "/assets/rewards/monthly/high.png",
+  medium: "/assets/rewards/daily/medium.png",
+  high: "/assets/rewards/daily/high.png",
 };
 
-export { RAKEBACK_IMAGES };
+export { DAILY_CASE_IMAGES };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { CancelledError, useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import React, {
   useCallback,
@@ -13,11 +13,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { levelData } from "@/features/app/constants/level";
 import { useAppStore } from "@/features/app/store";
-import type {
-  LevelCase,
-  PrizePoolInfo,
-  TPrizePoolType,
-} from "@/features/battles/types";
+import type { LevelCase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
@@ -25,11 +21,17 @@ import { cn } from "@/lib/utils";
 import {
   transformRakeCaseForModal,
   transformRankCaseForModal,
+  transformDailyCaseAPIForModal,
 } from "@/utils/rewards-data-transform";
 import { settings } from "@/utils/settings";
 
-import { fetchInfoUser, fetchRankcaseForUser } from "@/features/rewards/domain";
-import RakebackDisplay from "./case-display";
+import {
+  fetchInfoUser,
+  fetchRankcaseForUser,
+  fetchDailyCaseForUser,
+} from "@/features/rewards/domain";
+import type { DailyCaseRiskType } from "@/features/battles/types";
+import DailyCasesDisplay from "./case-display";
 import CreatorProgramBanner from "./footer";
 import Rakeback from "./rakeback";
 import LevelCases from "./rank-cases";
@@ -41,42 +43,15 @@ const Rewards = () => {
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
-  const rankInitialized = useRef(false);
-
   const levels = useMemo(() => {
     return [...new Set(levelData.map((level) => level.tier.toLowerCase()))];
   }, []);
-
-  const [levelCases, setLevelCases] = useState<LevelCase[]>([]);
-  const [bonusCases, setBonusCases] = useState<Omit<LevelCase, "timer">[]>([]);
-
-  const [selectedRank, setSelectedRank] = useState<(typeof levels)[number]>(
-    levels[0],
-  );
 
   const { data: userInfo, isLoading } = useQuery({
     queryKey: ["userInfo"],
     queryFn: fetchInfoUser,
     refetchOnWindowFocus: true,
   });
-
-  useEffect(() => {
-    if (userInfo?.success && userInfo.data) {
-      setLevelCases(userInfo.data.levelCases);
-      setBonusCases(userInfo.data.bonusCases);
-
-      if (
-        userInfo.data.levelCases.length > 0 &&
-        me &&
-        !rankInitialized.current
-      ) {
-        setSelectedRank(
-          me.currentLevel.tier.toLowerCase() as (typeof levels)[number],
-        );
-        rankInitialized.current = true;
-      }
-    }
-  }, [userInfo, me]);
 
   useEffect(() => {
     const handleWindowBlur = () => {
@@ -93,10 +68,10 @@ const Rewards = () => {
   }, [inspectRewardCaseModal]);
 
   const getRankKeysMap = useCallback(() => {
-    if (levelCases?.length > 0) {
+    if (userInfo?.data?.levelCases && userInfo.data.levelCases.length > 0) {
       const keysMap: Record<string, number> = {};
 
-      levelCases.forEach((info) => {
+      userInfo.data.levelCases.forEach((info) => {
         const rankName = info.case.name.toLowerCase();
         if (levels.includes(rankName as string)) {
           keysMap[rankName] = info.keysAmount || 0;
@@ -106,18 +81,16 @@ const Rewards = () => {
       return keysMap;
     }
     return {};
-  }, [levelCases, levels]);
+  }, [userInfo, levels]);
 
-  const handleClaimRakeCase = async (type: TPrizePoolType = "daily") => {};
-
-  const handleViewRankCase = async (rankId?: string) => {
-    const rankToUse = rankId || selectedRank;
-    console.log("Viewing rank case for rank:", rankToUse);
-    const rankCase = levelCases.find(
+  const handleViewRankCase = async (rankId: string, inspect: boolean) => {
+    const rankToUse = rankId;
+    const rankCase = userInfo?.data?.levelCases.find(
       (info) => info.case.name.toLowerCase() === rankToUse.toLowerCase(),
     );
 
     const caseId = rankCase?.case.id;
+
     if (!caseId) {
       return;
     }
@@ -127,28 +100,35 @@ const Rewards = () => {
 
     if (rankCaseResponse?.success && rankCaseData) {
       inspectRewardCaseModal.openModal(
-        transformRankCaseForModal(rankCaseData, rankCase, rankToUse, true),
+        transformRankCaseForModal(rankCaseData, rankCase, rankToUse, inspect),
       );
     }
   };
 
-  const handleOpenRankCase = async (rankId?: string) => {
-    const rankToUse = rankId || selectedRank;
-
-    const rankCase = levelCases.find(
-      (info) => info.name.toLowerCase() === rankToUse.toLowerCase(),
-    );
-    const caseId = rankCase?.id;
-    if (!caseId) {
-      return;
+  const handleInspectDailyCase = async (riskType: DailyCaseRiskType) => {
+    try {
+      const response = await fetchDailyCaseForUser(riskType);
+      if (response?.success && response.data) {
+        inspectRewardCaseModal.openModal(
+          transformDailyCaseAPIForModal(response.data, riskType, true),
+        );
+      }
+    } catch (error) {
+      console.error("Failed to fetch daily case:", error);
     }
-    const rankCaseResponse = await fetchRankcaseForUser(caseId);
-    const rankCaseData = rankCaseResponse.data;
+  };
 
-    if (rankCaseResponse?.success && rankCaseData) {
-      inspectRewardCaseModal.openModal(
-        transformRankCaseForModal(rankCaseData, rankCase, rankToUse, false),
-      );
+  const handleClaimDailyCase = async (riskType: DailyCaseRiskType) => {
+    try {
+      // Fetch and open the case for spinning
+      const response = await fetchDailyCaseForUser(riskType);
+      if (response?.success && response.data) {
+        inspectRewardCaseModal.openModal(
+          transformDailyCaseAPIForModal(response.data, riskType, false),
+        );
+      }
+    } catch (error) {
+      console.error("Failed to claim daily case:", error);
     }
   };
 
@@ -156,61 +136,78 @@ const Rewards = () => {
     return;
   }
 
+  // Format timer from {hours, minutes} to ISO date string
+  const formatDailyCaseTimer = (
+    timer: { hours: number; minutes: number } | undefined,
+  ): string => {
+    if (!timer) return "";
+    const now = new Date();
+    const futureTime = new Date(
+      now.getTime() + timer.hours * 3600000 + timer.minutes * 60000,
+    );
+    return futureTime.toISOString();
+  };
+
   return (
     <div className="flex w-full flex-col items-center justify-center">
-      <div className="main-padding w-full">
-        <RewardsBanner
-          currentLevelInfo={me.currentLevel}
-          nextLevelInfo={me.nextLevel}
-          currentXP={me?.xp ?? 0}
-          targetXP={me?.nextLevel?.xp ?? 0}
-          username={me?.username ?? ""}
-          userAvatarUrl={me?.avatar ?? ""}
-        />
+      <RewardsBanner
+        currentLevelInfo={me.currentLevel}
+        nextLevelInfo={me.nextLevel}
+        currentXP={me?.xp ?? 0}
+        targetXP={me?.nextLevel?.xp ?? 0}
+        username={me?.username ?? ""}
+        userAvatarUrl={me?.avatar ?? ""}
+      />
 
-        <div className="flex justify-between mb-3">
-          <p className="text-xs text-light-4 font-semibold">Daily Cases</p>
-          <p>
-            <span className="text-xs text-light-3 font-semibold mr-2">
-              Next claim value:
-            </span>
-            <CoinDisplayer
-              amount={userInfo?.data?.dailyCase.amount || 0}
-              size={"sm"}
-            />
-          </p>
-        </div>
-
-        <RakebackDisplay
-          handleClaimRakeCase={handleClaimRakeCase}
-          // rakeCases={bonusCases}
-        />
-
-        <Rakeback rakeAmount={userInfo?.data?.rakeback || 0} />
-
-        <div className={cn("flex w-full flex-col items-center justify-center")}>
-          <Loader2
-            className={cn(
-              "absolute z-30 text-primary h-10 w-10 animate-spin hidden",
-              isLoading && "pointer-events-none block",
-            )}
+      <div className="flex justify-between mb-3 w-full">
+        <p className="text-xs text-light-4 font-semibold">Daily Cases</p>
+        <p>
+          <span className="text-xs text-light-3 font-semibold mr-2">
+            Next claim value:
+          </span>
+          <CoinDisplayer
+            amount={userInfo?.data?.dailyCase.amount || 0}
+            size={"sm"}
           />
-          <div
-            className={cn(
-              "flex w-full b flex-col items-center justify-center",
-              isLoading && "pointer-events-none opacity-50 blur-[2px]",
-            )}
-          >
-            <LevelCases
-              handleInspectCase={(rankId: string) => handleViewRankCase(rankId)}
-              handleOpenCase={(rankId: string) => handleOpenRankCase(rankId)}
-              userXP={me?.xp ?? 0}
-              rankKeysData={getRankKeysMap()}
-            />
-          </div>
-        </div>
-        <CreatorProgramBanner />
+        </p>
       </div>
+
+      <DailyCasesDisplay
+        redeemable={userInfo?.data?.dailyCase.amount || 0}
+        timer={formatDailyCaseTimer(userInfo?.data?.dailyCase.timer)}
+        handleInspectCase={handleInspectDailyCase}
+        handleClaimCase={handleClaimDailyCase}
+      />
+
+      <Rakeback rakeAmount={userInfo?.data?.rakeback || 0} />
+
+      <div className={cn("flex w-full flex-col items-center justify-center")}>
+        <Loader2
+          className={cn(
+            "absolute z-30 text-primary h-10 w-10 animate-spin hidden",
+            isLoading && "pointer-events-none block",
+          )}
+        />
+        <div
+          className={cn(
+            "flex w-full b flex-col items-center justify-center",
+            isLoading && "pointer-events-none opacity-50 blur-[2px]",
+          )}
+        >
+          <LevelCases
+            handleInspectCase={(rankId: string) =>
+              handleViewRankCase(rankId, true)
+            }
+            handleOpenCase={(rankId: string) =>
+              handleViewRankCase(rankId, false)
+            }
+            userXP={me?.xp ?? 0}
+            rankKeysData={getRankKeysMap()}
+          />
+        </div>
+      </div>
+
+      <CreatorProgramBanner />
     </div>
   );
 };

@@ -135,9 +135,8 @@ interface CaseBattleInterface {
 }
 
 interface RankCaseResponse {
-  caseInfo: CaseInterface;
+  case: CaseWithSkinsInterface;
   timer: string;
-  items: CaseSkinInterface[];
 }
 
 interface RakeCaseResponse {
@@ -146,7 +145,7 @@ interface RakeCaseResponse {
     skin: CaseSkinInterface;
     rakeCase: RakeCaseInterface;
   };
-  period: TPrizePoolPeriod;
+  period: string;
   newPrizePoolAmount: number;
 }
 
@@ -171,6 +170,21 @@ interface OpenCaseResponse {
 }
 
 type DailyCaseRiskType = "low" | "medium" | "high";
+
+interface DailyCaseInterface {
+  id: string;
+  price: number;
+  items: CaseSkinInterface[];
+  risk: DailyCaseRiskType;
+}
+
+interface DailyInterface {
+  case: DailyCaseInterface;
+  timer: {
+    hours: number;
+    minutes: number;
+  };
+}
 
 interface LevelCase {
   case: CaseInterface;
@@ -219,6 +233,8 @@ export type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
   CreateBattleCaseInterface,
+  DailyCaseInterface,
+  DailyInterface,
   DetailedBattleUserInterface,
   LevelCase,
   OpenCaseResponse,

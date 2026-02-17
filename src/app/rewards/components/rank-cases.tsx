@@ -62,7 +62,7 @@ const RankCases: React.FC<RankCasesProps> = ({
   return (
     <div className="mb-8 flex w-full flex-col">
       <div className="mb-3 flex items-center justify-between">
-        <span className="text-xs text-light-4 font-semibold">Rakeback</span>
+        <span className="text-xs text-light-4 font-semibold">Level Cases</span>
         <div className="flex gap-4">
           <Button
             variant="link"

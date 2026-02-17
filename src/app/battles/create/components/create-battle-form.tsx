@@ -1,7 +1,7 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Label } from "@/components/ui/label";
@@ -13,7 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import type { BattlePlayerMode } from "@/features/battles/constants";
+import { BattlePlayerMode } from "@/features/battles/constants";
 import { BATTLE_GAMEMODES, BattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
@@ -58,9 +58,27 @@ export function CreateBattleForm() {
     })),
   );
 
+  const playerMode = useMemo(() => {
+    if (selectedMode === BattleMode.JACKPOT) {
+      return selectedVersus === BattlePlayerMode.TWO_V_TWO ||
+        selectedVersus === BattlePlayerMode.THREE_V_THREE
+        ? BattleMode.TEAM
+        : BattleMode.NORMAL;
+    }
+
+    if (
+      selectedVersus === BattlePlayerMode.TWO_V_TWO ||
+      selectedVersus === BattlePlayerMode.THREE_V_THREE
+    ) {
+      return BattleMode.TEAM;
+    }
+
+    return BattleMode.GROUP;
+  }, [selectedMode, selectedVersus]);
+
   const [selectedGamePlayerMode, setSelectedGamePlayerMode] = useState<
     BattleMode.NORMAL | BattleMode.GROUP | BattleMode.TEAM
-  >(BattleMode.NORMAL);
+  >(playerMode);
 
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -72,6 +90,7 @@ export function CreateBattleForm() {
       acc + (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
     0,
   );
+
   return (
     <div className="flex h-auto w-full flex-col items-center gap-8">
       <div className="flex w-full flex-col gap-3">

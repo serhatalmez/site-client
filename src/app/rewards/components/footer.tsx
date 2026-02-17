@@ -4,21 +4,24 @@ import React from "react";
 
 import { Button } from "@/components/ui/button";
 import Discord from "@/icons/discord.svg";
+
 const CreatorProgramBanner = () => {
   return (
-    <div className="flex w-full flex-col gap-4">
-      <span className="text-sm text-light-3 font-medium">Rakeback</span>
-      <div className="relative overflow-hidden rounded-lg bg-gradient-to-r from-dark-1 to-dark-1 shadow-dark-2-box">
-        <div className="relative grid min-h-[160px] grid-cols-5">
+    <div className="flex w-full flex-col gap-3">
+      <span className="text-xs text-light-4 font-semibold">
+        Creator Program
+      </span>
+      <div className="relative overflow-hidden rounded-lg bg-dark-1">
+        <div className="relative grid grid-cols-5">
           <div className="z-10 col-span-3 flex flex-col justify-center gap-3 p-6 sm:col-span-3 md:col-span-4">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-white">
                   <Trans id="creatorProgram.title">Creator Program</Trans>
                 </h2>
               </div>
 
-              <p className="w-full  text-base text-light-3">
+              <p className="w-full text-sm text-light-4 font-medium">
                 <Trans id="creatorProgram.description">
                   Turn your best casino moments into rewards. Share your wins,
                   reactions, and unforgettable experiences.
@@ -29,13 +32,15 @@ const CreatorProgramBanner = () => {
             <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Button
                 variant="ghost"
-                onClick={() => window.open("https://discord.gg/hxbqpVvubT")}
+                onClick={() =>
+                  window.open("https://discord.gg/BqP5qeUkv6", "_blank")
+                }
                 className="flex items-center gap-2 bg-purple-2 font-semibold text-dark-4"
               >
                 <Discord className="size-4" />
                 <Trans id="creatorProgram.applyNow">Apply Now</Trans>
               </Button>
-              <span className="text-xs text-light-4">
+              <span className="text-xs text-light-4 font-medium">
                 <Trans id="creatorProgram.discordInfo">
                   Join our Discord for more info
                 </Trans>
@@ -45,7 +50,7 @@ const CreatorProgramBanner = () => {
 
           <div className="relative col-span-2 flex items-center justify-center overflow-visible sm:col-span-2 md:col-span-1">
             <div className="absolute bottom-0 right-0">
-              <div className="absolute -bottom-10 -right-6">
+              <div className="absolute -bottom-20 -right-6">
                 <div className="relative h-60 w-80">
                   <Image
                     src={"/assets/rewards/rewards-artwork.webp"}

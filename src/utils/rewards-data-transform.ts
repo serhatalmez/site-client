@@ -1,24 +1,65 @@
 import type {
   CaseWithSkinsInterface,
   LevelCase,
-  PrizePoolInfo,
   RankCaseResponse,
-  TPrizePoolType,
+  DailyInterface,
+  DailyCaseRiskType,
 } from "@/features/battles/types";
-import { RAKEBACK_IMAGES } from "@/features/rewards/constants";
+import { DAILY_CASE_IMAGES } from "@/features/rewards/constants";
+
+// Structure for rake case pool info
+interface RakeCasePoolInfo {
+  rakeCase: {
+    id: number | string;
+    price: number;
+    items: any[];
+  };
+  timer: string | number;
+}
 
 const transformRakeCaseForModal = (
-  poolInfo: PrizePoolInfo,
-  type: TPrizePoolType,
+  poolInfo: RakeCasePoolInfo,
+  type: string,
   inspecting: boolean,
 ) => ({
   id: Number(poolInfo.rakeCase.id),
-  name: `${type.charAt(0).toUpperCase() + type.slice(1)} Rakeback`,
-  imageUrl: RAKEBACK_IMAGES[type],
+  name: `${type.charAt(0).toUpperCase() + type.slice(1)} Risk Rakeback`,
+  imageUrl: DAILY_CASE_IMAGES[type as keyof typeof DAILY_CASE_IMAGES] || "",
   price: poolInfo.rakeCase.price,
   items: poolInfo.rakeCase.items,
   timer: poolInfo.timer,
   poolType: type,
+  inspecting,
+});
+
+const transformDailyCaseForModal = (
+  poolInfo: RakeCasePoolInfo,
+  type: string,
+  inspecting: boolean,
+) => ({
+  id: Number(poolInfo.rakeCase.id),
+  name: `${type.charAt(0).toUpperCase() + type.slice(1)} Risk Daily`,
+  imageUrl: DAILY_CASE_IMAGES[type as keyof typeof DAILY_CASE_IMAGES] || "",
+  price: poolInfo.rakeCase.price,
+  items: poolInfo.rakeCase.items,
+  timer: poolInfo.timer,
+  poolType: type,
+  inspecting,
+});
+
+const transformDailyCaseAPIForModal = (
+  response: DailyInterface,
+  riskType: DailyCaseRiskType,
+  inspecting: boolean,
+) => ({
+  id: response.case.id,
+  name: `${riskType.charAt(0).toUpperCase() + riskType.slice(1)} Risk Daily Case`,
+  imageUrl: DAILY_CASE_IMAGES[riskType] || "",
+  price: response.case.price,
+  items: response.case.items,
+  timer: `${response.timer.hours}:${response.timer.minutes.toString().padStart(2, "0")}`,
+  isDaily: true,
+  risk: riskType,
   inspecting,
 });
 
@@ -28,11 +69,11 @@ const transformRankCaseForModal = (
   rankToUse: string,
   inspecting: boolean,
 ) => ({
-  id: response.caseInfo.id,
-  name: response.caseInfo.name,
-  imageUrl: response.caseInfo.imageUrl,
-  price: response.caseInfo.price,
-  items: response.items,
+  id: response.case.id,
+  name: response.case.name,
+  imageUrl: response.case.imageUrl,
+  price: response.case.price,
+  items: response.case.skins,
   timer: response.timer,
   rank: rankToUse,
   keys: rankCase.keysAmount || 0,
@@ -57,6 +98,8 @@ const transformDepositCaseForModal = (
 
 export {
   transformDepositCaseForModal,
+  transformDailyCaseForModal,
+  transformDailyCaseAPIForModal,
   transformRakeCaseForModal,
   transformRankCaseForModal,
 };
