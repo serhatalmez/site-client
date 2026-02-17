@@ -11,6 +11,7 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string | React.ReactNode;
+  right?: React.ReactNode;
   titleIcon?: React.ReactElement;
   children: React.ReactNode;
   className?: string;
@@ -33,6 +34,7 @@ const Modal = memo(
         loading = false,
         contentClassName,
         fixed = false,
+        right,
       },
       ref,
     ) => {
@@ -84,17 +86,20 @@ const Modal = memo(
                         </Dialog.Title>
                       </div>
 
-                      <Dialog.Close asChild>
-                        <Button
-                          variant="link"
-                          onClick={() => {
-                            onClose();
-                          }}
-                          className="!size-3 p-0"
-                        >
-                          <CloseIcon className="!size-3" />
-                        </Button>
-                      </Dialog.Close>
+                      <div className="flex items-center gap-3">
+                        {right && right}
+                        <Dialog.Close asChild>
+                          <Button
+                            variant="link"
+                            onClick={() => {
+                              onClose();
+                            }}
+                            className="!size-3 p-0"
+                          >
+                            <CloseIcon className="!size-3" />
+                          </Button>
+                        </Dialog.Close>
+                      </div>
                     </div>
                   )}
                   <div
@@ -125,3 +130,4 @@ const Modal = memo(
 Modal.displayName = "Modal";
 
 export { Modal };
+
