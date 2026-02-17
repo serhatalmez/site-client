@@ -94,7 +94,7 @@ export function CreateBattleForm() {
   return (
     <div className="flex h-auto w-full flex-col items-center gap-8">
       <div className="flex w-full flex-col gap-3">
-        <span className="font-semibold text-sm text-light-3">
+        <span className="font-semibold text-xs text-light-3">
           <Trans id="battle.create.gamemode">Gamemode</Trans>
         </span>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
@@ -136,7 +136,7 @@ export function CreateBattleForm() {
 
       <div className="flex w-full flex-col gap-3">
         <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
-          <span className="font-semibold text-sm text-light-3">
+          <span className="font-semibold text-xs text-light-3">
             <Trans id="battle.options">Battle Options</Trans>
           </span>
           <div className="flex flex-row gap-4">

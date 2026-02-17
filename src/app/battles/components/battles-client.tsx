@@ -23,6 +23,8 @@ import { getPaginationRange } from "@/utils/pagination";
 import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
 import Loading from "@/app/loading";
+import { socket } from "@/config/socket";
+import { ERoomType } from "@/features/app/constants/rooms";
 
 export function BattlesClient() {
   const queryClient = useQueryClient();
@@ -34,6 +36,20 @@ export function BattlesClient() {
   const [pageSize, setPageSize] = useState(5);
 
   useJoinRoom("case");
+
+  useEffect(() => {
+    socket.emit("join_room", {
+      roomType: ERoomType.SERVICE,
+      value: "case",
+    });
+
+    return () => {
+      socket.emit("leave_room", {
+        roomType: ERoomType.SERVICE,
+        value: "case",
+      });
+    };
+  }, []);
 
   const getSortParams = (
     sortOption: keyof typeof BATTLE_LIST_SORT_OPTIONS,

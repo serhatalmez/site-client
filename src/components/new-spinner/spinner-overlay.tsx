@@ -43,7 +43,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const containerClasses = useMemo(
       () =>
         cn(
-          "relative w-full overflow-hidden rounded-lg bg-dark-3 transition-all duration-300 ease-in-out",
+          "relative overflow-hidden rounded-lg bg-dark-3 transition-all duration-300 ease-in-out",
           className,
         ),
       [twoRows, isSpinning, className],
@@ -122,7 +122,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
         style={
           { "--spinner-selector-color": selectorColor } as React.CSSProperties
         }
-        className={containerClasses}
+        className={cn(containerClasses, "w-full")}
       >
         {twoRows ? (
           <div
@@ -181,7 +181,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
             childrenWithDividers
           )}
 
-          <div className={cn("absolute inset-0")}>{overlay}</div>
+          <div className={cn("absolute top-0 left-0 size-full")}>{overlay}</div>
         </div>
       </div>
     );
