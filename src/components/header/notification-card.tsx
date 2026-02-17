@@ -27,7 +27,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
   return (
     <div
       className={twMerge(
-        "relative flex rounded-lg items-center gap-3 px-3 text-light-3 text-xs font-medium bg-[#161B20]",
+        "relative flex rounded-lg items-center gap-3 px-3 text-light-3 text-xs font-medium bg-dark-2",
       )}
       style={{ direction: "ltr" }}
     >

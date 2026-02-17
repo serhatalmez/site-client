@@ -48,7 +48,7 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
   return (
     <div
       className={cn(
-        "flex bg-dark-2 items-center flex-col justify-center w-full h-full relative !z-50 gap-4 animate-fade-in-up overflow-hidden ",
+        "flex bg-dark-3 items-center flex-col justify-center w-full h-full relative !z-50 gap-4 animate-fade-in-up overflow-hidden",
       )}
     >
       <motion.div

@@ -9,7 +9,7 @@ import ChevronLeft from "@/icons/chevron_left.svg";
 export function CreateBattleHeader() {
   return (
     <div className="flex w-full items-center justify-between">
-      <Button href="/battles" variant={"link"} size={"sm-icon"}>
+      <Button href="/battles" variant={"link"} size={"sm"}>
         <ChevronLeft /> Back to Battles
       </Button>
     </div>
