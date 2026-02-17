@@ -7,7 +7,11 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-const CashierPromocode = () => {
+const CashierPromocode = ({
+  redirectToDepositTab,
+}: {
+  redirectToDepositTab: () => void;
+}) => {
   const [promocode, setPromocode] = useState("");
 
   const promoCodeMutation = useMutation({
@@ -33,9 +37,12 @@ const CashierPromocode = () => {
           <Trans id="cashier.promocode.desc.1">
             Trying to redeem a Giftcard?
           </Trans>
-          <span className="underline text-light-2">
+          <div
+            className="underline text-light-2 cursor-pointer"
+            onClick={redirectToDepositTab}
+          >
             <Trans id="cashier.promocode.desc.2">Go here →</Trans>
-          </span>
+          </div>
         </span>
       </div>
       <div className="flex flex-col gap-2">

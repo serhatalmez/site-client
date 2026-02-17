@@ -240,6 +240,11 @@ const Cashier = () => {
     },
   });
 
+  const redirectToDepositTab = () => {
+    setCashierType("DEPOSIT");
+    setCurrentMethodId("");
+  };
+
   // Effects
   useEffect(() => {
     if (walletMethods && walletMethods.data) setMethods(walletMethods.data);
@@ -440,7 +445,11 @@ const Cashier = () => {
                   },
                   {
                     name: <Trans id="cashier.tittle.4">Promocode</Trans>,
-                    content: <CashierPromocode />,
+                    content: (
+                      <CashierPromocode
+                        redirectToDepositTab={redirectToDepositTab}
+                      />
+                    ),
                   },
                 ]}
                 buttonClassName="h-9"
