@@ -31,6 +31,7 @@ interface TabsProps {
   variant?: "default" | "dark" | "gray";
   selectedButtonClassName?: string;
   additionalContent?: React.ReactNode;
+  contentClassName?: string;
 }
 
 // Mode-based variants
@@ -88,6 +89,7 @@ const Tabs = ({
   variant = "default",
   selectedButtonClassName,
   additionalContent,
+  contentClassName,
 }: TabsProps) => {
   // State for selected tab
   const [selectedIndex, setSelectedIndex] = useState(
@@ -174,6 +176,7 @@ const Tabs = ({
         <div
           className={cn(
             isVertical ? "flex-1 w-full" : "relative w-full overflow-hidden",
+            contentClassName,
           )}
         >
           <TransitionPanel
@@ -231,3 +234,4 @@ const Tabs = ({
 };
 
 export { Tabs };
+

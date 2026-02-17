@@ -1,5 +1,4 @@
 "use client";
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -26,6 +25,7 @@ import { cn } from "@/lib/utils";
 import { trackBet } from "@/utils/google";
 import { Trans as TransMacro } from "@lingui/react/macro";
 import MinesAmountInput from "./mines-amount-input";
+import MinesManualBetContainer from "./mines-manual-container";
 
 function MinesBetContainer({
   round,
@@ -79,7 +79,7 @@ function MinesBetContainer({
     },
   });
 
-  const handleClick = () => {
+  const handlePlay = () => {
     soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
 
     if (!me) {
@@ -98,11 +98,6 @@ function MinesBetContainer({
     });
   };
 
-  function handleSetMinesAmount(amount: number) {
-    soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
-    setMinesAmount(amount);
-  }
-
   const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
 
   return (
@@ -112,89 +107,47 @@ function MinesBetContainer({
           {
             name: <TransMacro id="sidebar.mines.tab.manual">Manual</TransMacro>,
             icon: Manual,
+            content: (
+              <MinesManualBetContainer
+                data={{
+                  localBetAmount,
+                  setLocalBetAmount,
+                  maxBet,
+                  minBet,
+                  isActiveGame,
+                  minesAmount,
+                  setMinesAmount,
+                  round,
+                  onPlaceBet,
+                  onCashout,
+                  isCashoutLoading,
+                  isPlaceBetLoading,
+                  handlePlay,
+                }}
+              />
+            ),
           },
           {
             name: <TransMacro id="sidebar.mines.tab.auto">Auto</TransMacro>,
             icon: Auto,
+            content: (
+              // coming soon
+              <div className="flex h-36 w-full gap-3 items-center justify-center rounded-lg bg-dark-2">
+                <p className="text-xs text-light-3 font-medium">
+                  <TransMacro id="mines.autoComingSoon">
+                    Auto mode coming soon!
+                  </TransMacro>
+                </p>
+              </div>
+            ),
           },
         ]}
+        contentClassName="h-full overflow-visible"
         containerClassName="w-full"
         disabled={isActiveGame}
         currentIndex={0}
         variant="gray"
-        showContent={false}
       />
-      <div className="flex w-full flex-col gap-3">
-        <p className="text-xs font-semibold text-light-2">
-          <Trans id="minesBetContainer.playAmount">Bet Amount</Trans>
-        </p>
-
-        <BetInput
-          betAmount={localBetAmount}
-          onBetAmountChange={setLocalBetAmount}
-          variant="seperated"
-          inputVariant="tertiary"
-          maxAmount={maxBet}
-          minAmount={minBet}
-          disabled={isActiveGame}
-        />
-      </div>
-      <div className="flex w-full flex-col gap-3">
-        <p className="text-xs font-semibold text-light-2">
-          <Trans id="mines.number_of_mines">Number of Mines</Trans>
-        </p>
-        <MinesAmountInput
-          amount={minesAmount}
-          updateAmount={handleSetMinesAmount}
-          disabled={isActiveGame}
-        />
-      </div>
-
-      <Button
-        variant={isActiveGame ? "green" : "white"}
-        className={cn("w-full rounded-lg !bg-green-5")}
-        loading={isCashoutLoading || isPlaceBetLoading}
-        onClick={() => handleClick()}
-        disabled={
-          isActiveGame
-            ? isCashoutLoading || !round.betAmount || !round.currentMultiplier
-            : isPlaceBetLoading ||
-              !localBetAmount ||
-              localBetAmount < minBet ||
-              localBetAmount > maxBet ||
-              !minesAmount
-        }
-      >
-        {isActiveGame ? (
-          <Trans id="minesBetContainer.cashout">Cashout</Trans>
-        ) : (
-          <Trans id="minesBetContainer.placeBet">Place Bet</Trans>
-        )}
-      </Button>
-      <div
-        className={cn(
-          "flex w-full flex-col gap-3 h-0 overflow-hidden -my-3",
-          isActiveGame && "h-auto my-0",
-        )}
-      >
-        <p className="text-xs font-semibold text-light-2">
-          {/* <Trans id="minesBetContainer.playAmount">Bet Amount</Trans> */}
-          Total Profit ({round.currentMultiplier.toFixed(2)}x)
-        </p>
-
-        <BetInput
-          betAmount={
-            (
-              round.betAmount * round.currentMultiplier || round.betAmount
-            ).toFixed(2) as unknown as number
-          }
-          onBetAmountChange={() => {}}
-          variant="no-buttons"
-          inputVariant="tertiary"
-          inputClassName="!text-opacity-100 font-bold text-green-1"
-          disabled={true}
-        />
-      </div>
     </div>
   );
 }
