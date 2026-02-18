@@ -18,10 +18,10 @@ export default ({ src, width, quality }: ImageLoaderProps) => {
   if (isDev) return src;
   const fullSrc = new URL(src, imgproxyBaseUrl).toString();
 
-  const path = generateUrl(
-    { value: fullSrc, type: "plain" },
-    { width, quality },
-  );
+  // const path = generateUrl(
+  //   { value: fullSrc, type: "plain" },
+  //   { width, quality },
+  // );
 
-  return `${imgproxyEndpoint}/unsafe${path}`;
+  return `${fullSrc}`;
 };
