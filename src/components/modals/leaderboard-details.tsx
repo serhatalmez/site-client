@@ -40,8 +40,6 @@ const LeaderboardDetailsModal = () => {
   useEffect(() => {
     if (data?.leaderboard) {
       setLeaderboardData(data.leaderboard);
-
-      console.log("Received leaderboard data:", data.leaderboard);
       const myEntry = data.leaderboard.entries.find(
         (entry: LeaderboardEntry) => entry.user.id === me?.id,
       ) as LeaderboardEntry | undefined;
