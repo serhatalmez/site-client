@@ -32,10 +32,10 @@
   border-radius: 16px;
 }
 
-body,
+/* body,
 div {
   scrollbar-gutter: stable;
-}
+} */
 
 @supports not selector(::-webkit-scrollbar) {
   * {

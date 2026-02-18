@@ -306,12 +306,17 @@ const DiceClient = () => {
           }));
         }, 1000);
 
+        timeoutIdsRef.current.forEach((id) => clearTimeout(id));
+
         const timeoutId = setTimeout(() => {
+          if (betResult.id !== gameData.result?.id) return;
+
           setGameData((prev) => ({
             ...prev,
             showDice: false,
           }));
         }, 3000);
+
         timeoutIdsRef.current.push(timeoutId);
       }
     },

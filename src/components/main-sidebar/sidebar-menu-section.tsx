@@ -58,7 +58,7 @@ export function SidebarMenuSection({
       )}
       <div
         className={cn(
-          "flex cursor-pointer items-center justify-between p-4 text-light-3 transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center",
+          "flex cursor-pointer items-center justify-between p-4 text-light-3 transition-all ease-in-out hover:text-light-2",
           className,
         )}
         onClick={() => {

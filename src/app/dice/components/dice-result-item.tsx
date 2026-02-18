@@ -49,7 +49,7 @@ const DiceResultItem = ({
       >
         <div
           className={cn(
-            "absolute size-full flex items-center justify-center font-semibold left-0 top-0 z-50 text-xs transition-all duration-200",
+            "absolute size-full flex items-center justify-center font-semibold left-0 top-0 z-50 text-xs transition-all duration-100",
             ColorSet[resultType].textColor,
           )}
         >
