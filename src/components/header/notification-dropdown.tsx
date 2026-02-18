@@ -76,11 +76,11 @@ const NotificationDropDown = ({
           </div>
           {onClose && (
             <Button variant="ghost" size={"sm-icon"} onClick={onClose}>
-              <CloseIcon className="!size-4" />
+              <CloseIcon className="!size-3" />
             </Button>
           )}
         </div>
-        <div className="flex flex-col gap-1 overflow-x-hidden overflow-y-scroll px-4 h-full">
+        <div className="flex flex-col gap-1 overflow-x-hidden overflow-y-scroll px-4 h-full pb-3">
           {notifications.map((notification) => (
             <NotificationCard
               key={notification.id}
