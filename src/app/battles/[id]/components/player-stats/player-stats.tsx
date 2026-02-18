@@ -6,7 +6,11 @@ import React, { useMemo } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
-import { BattlePlayerMode, BattleStates } from "@/features/battles/constants";
+import {
+  BattlePlayerMode,
+  BattleStates,
+  BOT_COLORS,
+} from "@/features/battles/constants";
 import type { DetailedBattleUserInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
@@ -14,15 +18,6 @@ import { XpToLevel } from "@/utils/xp-to-level";
 
 import UserAvatar from "@/components/user-avatar";
 import { getPlayerModeColor } from "../../../utils/color-utils";
-
-const botColors = [
-  "bg-[#DA292C] text-light-1",
-  "bg-[#4C7FFF] text-[#183B93]",
-  "bg-[#FFFFFF] text-[#4E4E4E]",
-  "bg-[#D96BC5] text-[#722D78]",
-  "bg-[#03462B] text-[#57C5A6]",
-  "bg-[#B2FF53] text-[#334720]",
-];
 
 interface PlayerStatsProps {
   user: DetailedBattleUserInterface;
@@ -92,7 +87,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
             alt={isBot ? botToName(seat) : user.username || "User Avatar"}
             className={cn(
               "size-full h-6 w-6 rounded-full bg-dark-2 text-light-1",
-              isBot && botColors[seat % botColors.length],
+              isBot && BOT_COLORS[seat % BOT_COLORS.length],
             )}
             size={24}
             facehashSize={18}

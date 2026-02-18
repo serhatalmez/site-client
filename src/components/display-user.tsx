@@ -81,10 +81,7 @@ const DisplayUser = ({
             }}
           >
             <AvatarImage
-              src={
-                user.avatar ??
-                "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
-              }
+              src={user.avatar}
               alt={user.username}
               width={avatarSize || 24}
               height={avatarSize || 24}

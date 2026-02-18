@@ -365,8 +365,8 @@ const Cashier = () => {
       }}
       showHeader={true}
       title={<Trans id="cashier.tittle.1">Wallet</Trans>}
-      className="!p-0 min-w-[850px] max-w-[850px]"
-      contentClassName="p-0"
+      className="!p-0 min-w-[850px] max-w-[850px] overflow-visible"
+      contentClassName="p-0 !overflow-visible"
       fixed
       right={
         <Select value={region} onValueChange={setRegion}>
@@ -409,89 +409,87 @@ const Cashier = () => {
       >
         <div className="flex w-full flex-col gap-4 mt-4">
           <div className="flex w-full flex-col gap-4 p-4 pt-0">
-            {currentMethod?.subCategory !== "GIFTCARD" && (
-              <Tabs
-                tabs={[
-                  {
-                    name: <Trans id="cashier.tittle.2">Deposit</Trans>,
-                    content: (
-                      <CashierDeposit
-                        data={{
-                          methods,
-                          handleProvider,
-                          currentMethodId,
-                          currentMethod,
-                          cryptoMethods,
-                        }}
-                      />
-                    ),
-                  },
-                  {
-                    name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
-                    content: (
-                      <>
-                        {!wagerLockEnabled && !wagerLockLoading && (
-                          <CashierWithdraw
-                            data={{
-                              methods,
-                              handleProvider,
-                              currentMethodId,
-                              currentMethod,
-                              cryptoMethods,
-                            }}
-                          />
-                        )}
-                      </>
-                    ),
-                  },
-                  {
-                    name: <Trans id="cashier.tittle.4">Promocode</Trans>,
-                    content: (
-                      <CashierPromocode
-                        redirectToDepositTab={redirectToDepositTab}
-                      />
-                    ),
-                  },
-                ]}
-                buttonClassName="h-9"
-                currentIndex={
-                  cashierType === "DEPOSIT"
-                    ? 0
-                    : cashierType === "WITHDRAW"
-                      ? 1
-                      : 2
-                }
-                onTabChange={(index) => {
-                  console.log("Tab changed to index:", index);
-                  setCashierType(
-                    index === 0
-                      ? "DEPOSIT"
-                      : index === 1
-                        ? "WITHDRAW"
-                        : "PROMOCODE",
-                  );
-                  setCurrentMethodId("");
-                }}
-                showContent={
-                  (!wagerLockEnabled && !wagerLockLoading) ||
-                  cashierType === "DEPOSIT" ||
-                  cashierType === "PROMOCODE"
-                }
-                selectedButtonClassName="bg-green-5"
-                variant="gray"
-              />
-            )}
+            {currentMethod?.subCategory !== "GIFTCARD" &&
+              (currentMethod?.category !== "CRYPTO" ||
+                cashierType !== "WITHDRAW") && (
+                <Tabs
+                  tabs={[
+                    {
+                      name: <Trans id="cashier.tittle.2">Deposit</Trans>,
+                      content: (
+                        <CashierDeposit
+                          data={{
+                            methods,
+                            handleProvider,
+                            currentMethodId,
+                            currentMethod,
+                            cryptoMethods,
+                          }}
+                        />
+                      ),
+                    },
+                    {
+                      name: <Trans id="cashier.tittle.3">Withdraw</Trans>,
+                      content: (
+                        <>
+                          {!wagerLockEnabled && !wagerLockLoading && (
+                            <CashierWithdraw
+                              data={{
+                                methods,
+                                handleProvider,
+                                currentMethodId,
+                                currentMethod,
+                                cryptoMethods,
+                              }}
+                            />
+                          )}
+                        </>
+                      ),
+                    },
+                    {
+                      name: <Trans id="cashier.tittle.4">Promocode</Trans>,
+                      content: (
+                        <CashierPromocode
+                          redirectToDepositTab={redirectToDepositTab}
+                        />
+                      ),
+                    },
+                  ]}
+                  buttonClassName="h-9"
+                  currentIndex={
+                    cashierType === "DEPOSIT"
+                      ? 0
+                      : cashierType === "WITHDRAW"
+                        ? 1
+                        : 2
+                  }
+                  onTabChange={(index) => {
+                    console.log("Tab changed to index:", index);
+                    setCashierType(
+                      index === 0
+                        ? "DEPOSIT"
+                        : index === 1
+                          ? "WITHDRAW"
+                          : "PROMOCODE",
+                    );
+                    setCurrentMethodId("");
+                  }}
+                  showContent={
+                    (!wagerLockEnabled && !wagerLockLoading) ||
+                    cashierType === "DEPOSIT" ||
+                    cashierType === "PROMOCODE"
+                  }
+                  selectedButtonClassName="bg-green-5"
+                  variant="gray"
+                />
+              )}
             {cashierType === "WITHDRAW" && (
               <>
-                {wagerLock?.data && wagerLockEnabled ? (
+                {wagerLock?.data && wagerLockEnabled && (
                   <PlayRequired
                     wagered={wagerLock.data.wagered}
                     wagerToWithdraw={wagerLock.data.wagerToWithdraw}
                   />
-                ) : (
-                  <div className="flex h-full items-center justify-center py-16">
-                    <Loader2 className="size-12 animate-spin text-light-4" />
-                  </div>
                 )}
               </>
             )}
@@ -528,7 +526,10 @@ const Cashier = () => {
           </div>
         </div>
         {cashierType === "WITHDRAW" && currentMethod?.category === "CRYPTO" && (
-          <CryptoWithdraw method={currentMethod as WalletCryptoMethodType} />
+          <CryptoWithdraw
+            method={currentMethod as WalletCryptoMethodType}
+            onBack={() => setCurrentMethodId("")}
+          />
         )}
         {cashierType === "DEPOSIT" && currentMethod?.category === "CRYPTO" && (
           <CryptoDeposit method={currentMethod as WalletCryptoMethodType} />

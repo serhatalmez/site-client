@@ -4,14 +4,14 @@ import BattleGroup from "@/icons/battle_group.svg";
 import BattleTeam from "@/icons/battle_normal.svg";
 import CasesIcon from "@/icons/cases.svg";
 import Clover from "@/icons/clover.svg";
-import LowPrice from "@/icons/lowest_price.svg";
 import SortHighPrice from "@/icons/highest_price.svg";
-import NewestIcon from "@/icons/newest.svg";
+import LowPrice from "@/icons/lowest_price.svg";
 import MostPopularIcon from "@/icons/most_popular.svg";
+import NewestIcon from "@/icons/newest.svg";
 import Warning from "@/icons/warning.svg";
 
-import type { BattleGamemodeFormType, VolatilityLevel } from "./types";
 import { StaticSelectOptionsType } from "../app/types/select";
+import type { BattleGamemodeFormType, VolatilityLevel } from "./types";
 
 export const VOLATILITY_LEVELS: VolatilityLevel[] = ["L", "M", "H", "E"];
 
@@ -321,6 +321,15 @@ export const BATTLE_GAMEMODES: BattleGamemodeFormType[] = [
       },
     ],
   },
+];
+
+export const BOT_COLORS = [
+  "bg-[#DA292C] text-light-1",
+  "bg-[#4C7FFF] text-[#183B93]",
+  "bg-[#FFFFFF] text-[#4E4E4E]",
+  "bg-[#D96BC5] text-[#722D78]",
+  "bg-[#03462B] text-[#57C5A6]",
+  "bg-[#B2FF53] text-[#334720]",
 ];
 
 export const GRADE_TO_COLORS = {

@@ -59,10 +59,7 @@ const TieBreakerUser = ({
 
       <div className="flex items-center gap-3 z-50">
         <UserAvatar
-          imageSrc={
-            user.avatar ||
-            "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
-          }
+          imageSrc={user.avatar}
           alt="Avatar"
           size={32}
           className="size-8 rounded-full animate-fade-in"

@@ -1,5 +1,9 @@
 import { LevelArea } from "@/components/level-area";
+import UserAvatar from "@/components/user-avatar";
+import { BOT_COLORS } from "@/features/battles/constants";
 import { DetailedBattleUserInterface } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
+import botToName from "@/utils/bot-to-name";
 import { formatName } from "@/utils/format-name";
 import Image from "next/image";
 
@@ -12,18 +16,17 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
     <div className="flex flex-col items-center gap-4">
       <div className="rounded-full ring-1 ring-offset-8 ring-offset-dark-2 ring-green-1/25 bg-dark-5">
         {user && (
-          <Image
-            src={
-              user?.avatar
-                ? user.avatar
-                : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
+          <UserAvatar
+            imageSrc={user.avatar}
+            alt={
+              user.isBot ? botToName(user.seat) : user.username || "User Avatar"
             }
-            loading="eager"
-            preload
-            alt="user avatar"
-            className="size-12 rounded-full shadow-[0px_0px_32px_0px_rgba(88,246,123,0.5)] ring-2 ring-offset-2 ring-offset-dark-2 ring-green-1"
-            width={72}
-            height={72}
+            className={cn(
+              "size-12 rounded-full bg-dark-2 text-light-1",
+              user.isBot && BOT_COLORS[user.seat % BOT_COLORS.length],
+            )}
+            size={48}
+            facehashSize={36}
           />
         )}
       </div>

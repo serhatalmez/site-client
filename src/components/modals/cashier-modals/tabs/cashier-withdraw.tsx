@@ -17,6 +17,7 @@ interface CashierWithdrawProps {
     handleProvider: {
       crypto: (method: MethodType) => void;
       fiat: (method: MethodType) => void;
+      skins: (method: MethodType) => void;
     };
     currentMethodId: string | undefined;
     currentMethod: MethodType | undefined;
@@ -33,16 +34,16 @@ const CashierWithdraw = ({
 }: CashierWithdrawProps) => {
   return (
     <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
-      <div className="flex animate-fade-in flex-col gap-4">
-        <PaymentCategory
-          title="Crypto"
-          cashierType={"WITHDRAW"}
-          method={cryptoMethods}
-          onSelect={(method) => handleProvider.crypto(method)}
-          currentMethodId={currentMethodId}
-        />
+      {!(currentMethod?.category === "CRYPTO") && (
+        <div className="flex animate-fade-in flex-col gap-4">
+          <PaymentCategory
+            title="Crypto"
+            cashierType={"WITHDRAW"}
+            method={cryptoMethods}
+            onSelect={(method) => handleProvider.crypto(method)}
+            currentMethodId={currentMethodId}
+          />
 
-        {!(currentMethod?.category === "CRYPTO") && (
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between text-xs font-semibold text-light-4">
               <span>Skins</span>
@@ -61,13 +62,13 @@ const CashierWithdraw = ({
                     disabled={method.disabledCashierMethods.includes(
                       "WITHDRAW",
                     )}
-                    onClick={() => handleProvider.crypto(method)}
+                    onClick={() => handleProvider.skins(method)}
                   />
                 ))}
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

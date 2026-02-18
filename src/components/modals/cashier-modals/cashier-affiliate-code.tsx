@@ -62,7 +62,7 @@ const AffiliateCode = () => {
       <div className="flex w-full items-center gap-3">
         <span className="text-xs font-semibold text-light-4 flex items-center gap-1">
           <Trans id="profile.affiliate.referralCode">Referral Code</Trans>
-          <TooltipProvider delayDuration={300}>
+          <TooltipProvider delayDuration={100}>
             <Tooltip>
               <TooltipTrigger className="cursor-pointer">
                 <InfoFilled className="size-3 text-light-4" />
