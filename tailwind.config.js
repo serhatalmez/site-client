@@ -68,6 +68,16 @@ module.exports = {
         hype1800: ["var(--font-hype1800)"],
         primary: [`var(${primaryFontVar})`], // Dynamic primary font from theme
       },
+      height: {
+        vh: "calc(100vh / var(--ui-scale))", // Theme-aware height using CSS variable for scaling
+        svh: "calc(100svh / var(--ui-scale))", // Theme-aware height using CSS variable for scaling
+        screen: "calc(100dvh / var(--ui-scale))", // Theme-aware height using CSS variable for scaling
+      },
+      width: {
+        vw: "calc(100vw / var(--ui-scale))", // Theme-aware width using CSS variable for scaling
+        svw: "calc(100svw / var(--ui-scale))", // Theme-aware width using CSS variable for scaling
+        screen: "calc(100dvw / var(--ui-scale))", // Theme-aware width using CSS variable for scaling
+      },
       colors: {
         // Dynamic theme colors from theme.config.js
         yellow: currentTheme.colors.yellow,
