@@ -33,8 +33,8 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className={cn(baseClass, "bg-blue-4")}>
-                <Bolt className="size-3.5 fill-primary text-primary-light" />
+              <div className={cn(baseClass, "bg-[#463D20] size-[22px]")}>
+                <Bolt className="size-2.5 fill-primary text-yellow-2" />
               </div>
             </TooltipTrigger>
             <TooltipContent>

@@ -106,8 +106,8 @@ const DiceGame = ({
 
       {/* Main Dice Game Area */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center !pr-6">
-        <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl px-4 w-full mt-4">
-          <div className="flex h-full items-center justify-center">
+        <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl w-full mt-4">
+          <div className="flex h-full items-center justify-center px-4">
             <div
               className={cn(
                 "h-2.5 rounded-l-2xl",
@@ -131,8 +131,8 @@ const DiceGame = ({
 
           <input
             type="range"
-            min="1.10"
-            max="98.90"
+            min="1"
+            max="99"
             step="1"
             disabled={gameData.gameState === "rolling" || disabled}
             value={roll === "OVER" ? 100 - percentage : percentage}
@@ -166,7 +166,7 @@ const DiceGame = ({
           <div
             className="pointer-events-none absolute top-1/2 z-50 flex size-9 -translate-y-1/2 rotate-45 items-center justify-center rounded-lg border-2 border-light-1/10 bg-[#444E56]"
             style={{
-              left: `calc(${roll === "OVER" ? 100 - percentage : percentage}% - 18px)`,
+              left: `calc(${roll === "OVER" ? 100 - percentage : percentage}% - 21px)`,
               boxShadow:
                 "inset 0px -9.64286px 9.64286px rgba(255, 255, 255, 0.15), inset 0px 9.64286px 9.64286px rgba(0, 0, 0, 0.15)",
             }}
