@@ -8,7 +8,16 @@ import {
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import Plus from "@/icons/plus.svg";
+import { useState } from "react";
+import { FixedSizeList } from "react-window";
 import { Button } from "../../ui/button";
 import Giftcard from "./cashier-giftcard";
 import ProviderCard from "./cashier-provider-card";
@@ -17,6 +26,7 @@ interface GiftcardContentProps {
   toggled: boolean;
   onBack: () => void;
   type: string | undefined;
+  changeProvider: (methodName: string) => void;
 }
 
 const GIFTCARD_PROVIDERS = [
@@ -52,11 +62,11 @@ const GIFTCARD_PROVIDERS = [
     content: (
       <div className="grid grid-cols-4 gap-4">
         {VersoliteGiftcardVariants.map((variant) => (
-          <ProviderCard
+          <Giftcard
             key={variant.name + variant.link}
-            logo={"https://cdn.csgold.bet" + variant.logo}
             name={variant.name}
-            giftcard
+            gemCount={variant.gemCount}
+            depositAmount={variant.depositAmount}
             onClick={() => {
               trackButtonClick({
                 button_type: ButtonTypes.DEPOSIT,
@@ -76,6 +86,7 @@ const GiftcardContent = ({
   toggled,
   onBack,
   type = "KINGUIN",
+  changeProvider,
 }: GiftcardContentProps) => {
   const provider = GIFTCARD_PROVIDERS.find(
     (provider) => provider.name === type,
@@ -96,12 +107,46 @@ const GiftcardContent = ({
             Back
           </Button>
           <p className="text-base text-light-1 font-semibold">
-            Deposit with Giftcards
+            Deposit with {provider.name === "KINGUIN" ? "Paypal" : "Giftcards"}
           </p>
         </div>
-        <div className="size-8 bg-light-1 rounded-lg flex items-center justify-center">
-          <Plus className="size-4 text-dark-1" />
-        </div>
+        {provider.name !== "KINGUIN" && (
+          <div className="flex items-center gap-2">
+            <Select
+              value={provider.name}
+              onValueChange={(value) => {
+                const selected = GIFTCARD_PROVIDERS.find(
+                  (provider) => provider.name === value,
+                );
+                if (selected) {
+                  changeProvider(selected.name);
+                }
+              }}
+            >
+              <SelectTrigger className="h-8 basis-auto" variant="dark">
+                <SelectValue asChild>
+                  <span className="capitalize">
+                    {provider.name.toLowerCase() || "Select Provider"}
+                  </span>
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent className="!w-[300px]">
+                {GIFTCARD_PROVIDERS.slice(1, GIFTCARD_PROVIDERS.length).map(
+                  (provider) => (
+                    <SelectItem key={provider.name} value={provider.name}>
+                      <div className="flex items-center gap-2 capitalize">
+                        {provider.name.toLowerCase()}
+                      </div>
+                    </SelectItem>
+                  ),
+                )}
+              </SelectContent>
+            </Select>
+            <div className="size-8 min-h-8 min-w-8 bg-light-1 rounded-lg flex items-center justify-center">
+              <Plus className="size-4 text-dark-1" />
+            </div>
+          </div>
+        )}
       </div>
       {provider.content}
 

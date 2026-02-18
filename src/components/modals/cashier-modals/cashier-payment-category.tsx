@@ -51,7 +51,11 @@ const PaymentCategory = ({
                   (m) => m.provider || m.metadata?.name,
                 )}
                 onClick={() => {
-                  // what happens here
+                  if (group.methods.length === 1) {
+                    onSelect(group.methods[0]);
+                  } else {
+                    group.methods.forEach((method) => onSelect(method)); // Example: select all methods in the group
+                  }
                 }}
               />
             ))}

@@ -70,29 +70,39 @@ const VersoliteGiftcardRegex = new RegExp(
 );
 const VersoliteGiftcardVariants = [
   {
+    gemCount: 1,
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-5.webp",
     link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNA==",
-    name: "$5 Giftcard",
+    name: "Buy for $5",
+    depositAmount: 5 * 1.64,
   },
   {
+    gemCount: 2,
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-10.webp",
     link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwMw==",
-    name: "$10 Giftcard",
+    name: "Buy for $10",
+    depositAmount: 10 * 1.64,
   },
   {
+    gemCount: 3,
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-25.webp",
     link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNQ==",
-    name: "$25 Giftcard",
+    name: "Buy for $25",
+    depositAmount: 25 * 1.64,
   },
   {
+    gemCount: 4,
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-50.webp",
     link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNg==",
-    name: "$50 Giftcard",
+    name: "Buy for $50",
+    depositAmount: 50 * 1.64,
   },
   {
+    gemCount: 5,
     logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-100.webp",
     link: "https://versolite.gg/product/one-click?product_id=UHJvZHVjdDoxNTQx&variant_id=UHJvZHVjdFZhcmlhbnQ6MTYwNw==",
-    name: "$100 Giftcard",
+    name: "Buy for $100",
+    depositAmount: 100 * 1.64,
   },
 ];
 

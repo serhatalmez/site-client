@@ -17,6 +17,7 @@ interface CashierDepositProps {
     handleProvider: {
       crypto: (method: MethodType) => void;
       fiat: (method: MethodType) => void;
+      skins: (method: MethodType) => void;
     };
     currentMethodId: string | undefined;
     currentMethod: MethodType | undefined;
@@ -31,6 +32,8 @@ const CashierDeposit = ({
     cryptoMethods,
   },
 }: CashierDepositProps) => {
+  if (currentMethod && currentMethod.category !== "CRYPTO") return null;
+
   return (
     <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
       <div className="flex animate-fade-in flex-col gap-4">
@@ -68,7 +71,7 @@ const CashierDeposit = ({
                   name={method.metadata?.name}
                   providers={[method.provider]}
                   disabled={method.disabledCashierMethods.includes("DEPOSIT")}
-                  onClick={() => handleProvider.crypto(method)}
+                  onClick={() => handleProvider.skins(method)}
                 />
               ))}
           </div>

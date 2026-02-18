@@ -499,6 +499,15 @@ const Cashier = () => {
               toggled={currentMethod?.subCategory === "GIFTCARD"}
               onBack={() => setCurrentMethodId("")}
               type={currentMethod?.provider}
+              changeProvider={(methodName) => {
+                const method = methods?.FIAT.featured
+                  .flatMap((group) => group.methods)
+                  .concat(methods?.FIAT.normal || [])
+                  .find((m) => m.provider === methodName);
+
+                console.log("Selected Giftcard Method:", method);
+                if (method) handleProvider.fiat(method);
+              }}
             />
             <CashierCardInfo
               toggled={currentMethod?.provider === "NICHECLEAR"}

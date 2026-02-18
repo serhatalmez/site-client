@@ -7,7 +7,7 @@ import CoinIcon from "@/icons/coin.svg";
 function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
   return (
     <>
-      <div className="flex w-full rounded-lg bg-dark-1 p-6">
+      <div className="flex w-full rounded-lg bg-dark-1 p-6 h-full">
         <div className="flex flex-col justify-between gap-3">
           <div className="flex items-center gap-1.5">
             <CoinIcon className="size-4 text-primary" />
@@ -20,7 +20,7 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           </div>
         </div>
       </div>
-      <div className="flex flex-col justify-between gap-3 rounded-lg bg-dark-1 p-6 w-full">
+      <div className="flex flex-col justify-between gap-3 rounded-lg bg-dark-1 p-6 w-full h-full">
         <div className="flex items-center gap-2">
           <CoinIcon className="size-4 text-primary" />
           <div className="font-bold text-white">{affiliate.totalWagered}</div>
@@ -30,7 +30,7 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between gap-3 rounded-lg bg-dark-1 p-6 w-full">
+      <div className="flex flex-col justify-between gap-3 rounded-lg bg-dark-1 p-6 w-full h-full">
         <div className="flex items-center gap-2">
           <BattleGroup className="size-4 text-light-2" />
           <div className="font-bold text-white">{affiliate.usersCount}</div>
@@ -40,7 +40,7 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between gap-3 rounded-lg bg-dark-1 p-6 w-full">
+      <div className="flex flex-col justify-between gap-3 rounded-lg bg-dark-1 p-6 w-full h-full">
         <div className="flex items-center gap-2">
           <BattleGroup className="size-4 text-light-2" />
           <div className="font-bold text-white">{affiliate.usersCount}</div>
