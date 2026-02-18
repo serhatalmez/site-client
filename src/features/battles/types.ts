@@ -204,7 +204,7 @@ interface LevelCase {
 interface RewardsInfoResponse {
   dailyCase: {
     amount: number;
-    timer: number;
+    timer: string;
   };
   rakeback: number;
   levelCases: LevelCase[];

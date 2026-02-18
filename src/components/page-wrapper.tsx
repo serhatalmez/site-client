@@ -61,17 +61,18 @@ const PageWrapper = ({
       {settings.eventMode === "xmas" &&
         hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
 
-      {pathname === "/" && (
-        <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20">
-          <Image
-            src="/assets/landing-bg.png"
-            alt="Landing Background"
-            layout="fill"
-            objectFit="cover"
-            objectPosition="top"
-          />
-        </div>
-      )}
+      {pathname === "/" ||
+        (pathname === "/rewards" && (
+          <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20">
+            <Image
+              src="/assets/landing-bg.png"
+              alt="Landing Background"
+              layout="fill"
+              objectFit="cover"
+              objectPosition="top"
+            />
+          </div>
+        ))}
 
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />

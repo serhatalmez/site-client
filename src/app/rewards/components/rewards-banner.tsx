@@ -31,16 +31,16 @@ const RewardsBanner = ({
   );
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[1269px] Items-center justify-center  overflow-hidden py-8 lg:-mt-8">
+    <div className="relative mx-auto flex w-full Items-center justify-center  overflow-hidden py-8">
       <div className="z-10 flex flex-col items-center">
         <p className="mb-6">
-          <span className="text-xs text-light-3">
+          <span className="text-xs text-light-4 font-medium">
             <Trans id="rewards.banner.welcome">Welcome back,</Trans>
           </span>{" "}
-          <span className="text-xs font-bold text-light-3">{username}</span>
+          <span className="text-xs font-bold text-light-4">{username}</span>
         </p>
-        <div className="mb-6 flex items-center gap-2">
-          <GiftFilled className="size-8 text-green-1" />
+        <div className="mb-6 flex items-center gap-3">
+          <GiftFilled className="text-3xl text-green-1" />
 
           <h1 className="text-3xl font-bold text-white">
             <Trans id="rewards.banner.title">Rewards</Trans>
@@ -89,7 +89,7 @@ const RewardsBanner = ({
         </div>
       </div>
 
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {/* <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="relative top-24">
           <div className="absolute -top-6 left-0 size-16 bg-purple-1 opacity-30 blur-xl md:left-[110px]"></div>
           <div className="absolute left-20 top-2">
@@ -132,7 +132,7 @@ const RewardsBanner = ({
             />
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

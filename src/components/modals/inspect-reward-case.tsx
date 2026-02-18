@@ -57,18 +57,10 @@ const InspectRewardCard = () => {
       setTimeRemaining(0);
       setSpinRound(0);
     } else if (data?.timer) {
-      // Handle both date string format and time format (HH:MM)
-      if (typeof data.timer === "string" && data.timer.includes(":")) {
-        // Parse time format like "2:30"
-        const [hours, minutes] = data.timer.split(":").map(Number);
-        setTimeRemaining(hours * 3600 + minutes * 60);
-      } else {
-        // Handle date format
-        const redeemTime = new Date(data.timer as string);
-        const currentTime = new Date();
-        const timeDiff = redeemTime.getTime() - currentTime.getTime();
-        setTimeRemaining(Math.max(0, Math.floor(timeDiff / 1000)));
-      }
+      const redeemTime = new Date(data.timer as string);
+      const currentTime = new Date();
+      const timeDiff = redeemTime.getTime() - currentTime.getTime();
+      setTimeRemaining(Math.max(0, Math.floor(timeDiff / 1000)));
     }
   }, [isOpen, data]);
 
