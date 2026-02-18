@@ -840,6 +840,7 @@ export default function BattleClient() {
               ),
             },
           ]}
+          buttonClassName="max-w-[50%] flex-1 [&>span]:!max-w-28 [&>span]:truncate"
           containerClassName="w-full"
           tabsClassName="w-full"
         />

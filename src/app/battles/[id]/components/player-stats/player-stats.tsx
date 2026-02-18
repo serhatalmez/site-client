@@ -110,7 +110,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
             <span
               className={cn(
-                "w-full truncate text-ellipsis text-xs font-medium text-light-1 max-md:px-2 max-md:text-center md:justify-start md:text-sm",
+                "w-full truncate max-w-24 text-xs font-medium text-light-1 max-md:px-2 max-md:text-center md:justify-start md:text-sm",
                 isUserEmpty && "text-light-3",
               )}
             >
