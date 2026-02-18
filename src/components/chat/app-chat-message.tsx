@@ -46,7 +46,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     );
 
     const messageClassNames = twMerge(
-      `relative flex w-full cursor-pointer transition-all duration-300 ease-in-out`,
+      `relative cursor-pointer transition-all duration-300 ease-in-out`,
       message.type === EMessageType.RAIN && "!p-0",
       message.type === EMessageType.BIG_WIN && "!p-0",
     );
@@ -187,3 +187,4 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 ChatMessage.displayName = "ChatMessage";
 
 export { ChatMessage };
+
