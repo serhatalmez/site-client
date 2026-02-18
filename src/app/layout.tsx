@@ -140,7 +140,7 @@ async function AppContent({ children }: { children: React.ReactNode }) {
       <UserHydrator user={user} />
       <CrispWithNoSSR />
 
-      <div className="max-w-screen relative z-10 flex min-h-screen">
+      <div className="max-w-screen relative z-10 flex min-h-screen touch-manipulation">
         {settings.themeName === "diamonds" && <AppSidebar />}
 
         <Suspense fallback={null}>

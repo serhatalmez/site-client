@@ -16,6 +16,7 @@
   --sb-track-color: transparent;
   --sb-thumb-color: #ffffff;
   --sb-size: 2px;
+  --ui-scale: 1;
 }
 
 ::-webkit-scrollbar {
@@ -30,16 +31,6 @@
 ::-webkit-scrollbar-thumb {
   background: var(--sb-thumb-color);
   border-radius: 16px;
-}
-
-@media (-webkit-min-device-pixel-ratio: 2) {
-  :root {
-    --ui-scale: 0.9;
-  }
-
-  body {
-    zoom: var(--ui-scale) !important;
-  }
 }
 
 body,
