@@ -123,7 +123,9 @@ const ItemCard = React.memo<ItemCardProps>(
         <div className="flex w-full cursor-pointer items-center justify-center py-3">
           {ticketDisplay}
 
-          <div className="relative z-[100] aspect-[106/97] h-[90px] w-full max-w-[120px]">
+          <div className="relative z-[100] aspect-[106/97] h-[90px] w-full max-w-[120px] flex items-center justify-center">
+            <div className="absolute size-10 bg-[var(--main-color)] opacity-50 blur-lg rounded-full" />
+
             <Imgproxy
               id={`item-card-${item.id}`}
               src={item.imageUrl}
@@ -146,8 +148,6 @@ const ItemCard = React.memo<ItemCardProps>(
 
           <CoinDisplayer amount={item.price} />
         </div>
-
-        <div className="absolute inset-x-0 bottom-0 h-1/2 w-full bg-gradient-to-t from-[var(--main-color)] to-transparent opacity-20 blur-md" />
       </div>
     );
   },

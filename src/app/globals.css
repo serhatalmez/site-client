@@ -20,8 +20,8 @@
   --ui-scale: 1;
 
   --sidebar-close-width: 3.55rem;
-  --sidebar-open-width: 340px;
-  --chat-width: 340px;
+  --sidebar-open-width: 280px;
+  --chat-width: 320px;
 }
 
 ::-webkit-scrollbar {

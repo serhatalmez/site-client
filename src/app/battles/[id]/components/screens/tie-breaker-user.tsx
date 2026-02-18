@@ -66,7 +66,7 @@ const TieBreakerUser = ({
         />
 
         {displayWinner && user.isWinner && (
-          <div className="flex items-center gap-2 text-sm font-semibold text-light-1 animate-fade-in">
+          <div className="flex items-center gap-2 text-sm font-semibold text-black animate-fade-in">
             <div>{user && formatName(user.seat, user.id, user.username)}</div>
             <div>
               <LevelArea
