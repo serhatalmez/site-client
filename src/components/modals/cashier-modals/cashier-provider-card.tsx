@@ -63,7 +63,7 @@ const ProviderCard = ({
           alt="provider-logo"
           width={32}
           height={32}
-          className="size-4 object-contain md:size-8"
+          className="size-4 object-contain md:size-8 md:min-h-8 md:min-w-8"
           draggable={false}
         />
       </div>

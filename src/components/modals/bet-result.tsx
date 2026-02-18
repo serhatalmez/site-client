@@ -96,10 +96,7 @@ const BetResult = () => {
               {item.rows.map((row, rowIndex) => (
                 <div
                   key={rowIndex}
-                  className={cn(
-                    "flex flex-col gap-2 w-full",
-                    row.type === "cases" && "w-1/2",
-                  )}
+                  className={cn("flex flex-col gap-2 w-full")}
                 >
                   <p className="text-xs text-light-4 font-semibold">
                     {row.title}
@@ -109,7 +106,7 @@ const BetResult = () => {
                       "flex items-center gap-2 p-3.5 pl-4 bg-dark-2 rounded-lg w-full h-full",
                       row.type === "verify" && "bg-transparent p-0",
                       row.type === "single-case" && "bg-transparent p-0",
-                      row.type === "cases" && "p-2",
+                      row.type === "cases" && "pl-2",
                     )}
                   >
                     {row.icon}
@@ -235,21 +232,34 @@ const BetResult = () => {
                       typeof row.content === "object" &&
                       "cases" in row.content && (
                         <div className="flex gap-2 overflow-hidden">
-                          {row.content.cases?.map((caseItem, caseIndex) => (
-                            <div
-                              className="flex justify-between items-center w-full"
-                              key={caseIndex}
-                            >
-                              <div className="flex items-center gap-4">
-                                <Image
-                                  src={caseItem.image}
-                                  alt={caseItem.name}
-                                  width={32}
-                                  height={32}
-                                />
+                          {row.content.cases
+                            ?.slice(0, 9)
+                            .map((caseItem, caseIndex) => (
+                              <div
+                                className="flex justify-between items-center w-full"
+                                key={caseIndex}
+                              >
+                                {caseIndex !== 8 ? (
+                                  <div className="relative w-[56px] min-w-[56px] h-[35px] min-h-[35px]">
+                                    <Image
+                                      src={caseItem.image}
+                                      alt={caseItem.name}
+                                      fill
+                                      className="scale-[1.5]"
+                                    />
+                                  </div>
+                                ) : (
+                                  <p className="text-light-4 text-xs">
+                                    +{" "}
+                                    {row.content &&
+                                    typeof row.content === "object" &&
+                                    "cases" in row.content
+                                      ? (row.content.cases?.length ?? 0) - 9
+                                      : 0}
+                                  </p>
+                                )}
                               </div>
-                            </div>
-                          ))}
+                            ))}
                         </div>
                       )}
                   </div>

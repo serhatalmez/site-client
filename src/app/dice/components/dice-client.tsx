@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import toast from "react-hot-toast";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { useShallow } from "zustand/react/shallow";
 
 import GameHeader from "@/components/game-header";
@@ -183,7 +183,10 @@ const DiceClient = () => {
         soundManager.play(SOUND_KEYS.DICE_WIN);
         if (autoBetSettings.onWin.action === "reset") {
           nextBetAmount = originalBetAmount;
-        } else if (autoBetSettings.onWin.action === "increase") {
+        } else if (
+          autoBetSettings.onWin.action === "increase" &&
+          autoBetSettings.onWin.increaseBy > 0
+        ) {
           nextBetAmount = Number(
             (
               currentAmount *
@@ -198,7 +201,10 @@ const DiceClient = () => {
       } else {
         if (autoBetSettings.onLoss.action === "reset") {
           nextBetAmount = originalBetAmount;
-        } else if (autoBetSettings.onLoss.action === "increase") {
+        } else if (
+          autoBetSettings.onLoss.action === "increase" &&
+          autoBetSettings.onLoss.increaseBy > 0
+        ) {
           nextBetAmount = Number(
             (
               currentAmount *
@@ -211,7 +217,7 @@ const DiceClient = () => {
           return;
         }
       }
-      
+
       const maxBet = serverInfo?.maxBet.DICE || 1000;
       if (nextBetAmount > maxBet) {
         toast.error("Max bet limit reached");

@@ -21,6 +21,10 @@ const CaseBattles_Dummy_Data: BetResultModalData = {
           content: "Group",
           type: "default",
         },
+      ],
+    },
+    {
+      rows: [
         {
           title: "Cases",
           content: {

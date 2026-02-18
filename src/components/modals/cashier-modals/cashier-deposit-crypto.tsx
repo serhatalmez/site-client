@@ -11,6 +11,7 @@ import type { WalletCryptoMethodType } from "@/features/wallet/types";
 import Copy from "@/icons/copy.svg";
 import { cn } from "@/lib/utils";
 
+import DashedWarningBox from "@/components/ui/dashed-warning-box";
 import {
   Select,
   SelectContent,
@@ -55,8 +56,8 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
   }, [cryptoAddressQuery.data]);
 
   return (
-    <div className="flex h-auto animate-slide-in-right flex-col justify-between gap-6 bg-dark-3 p-6 max-md:order-1 md:w-96">
-      <div className="flex aspect-square items-center justify-center rounded-3xl border border-dark-1 bg-dark-4 p-6">
+    <div className="flex h-auto animate-slide-in-right flex-col justify-between gap-4 bg-dark-2 p-4 max-md:order-1 md:w-96">
+      <div className="flex aspect-square items-center justify-center rounded-3xl border border-dark-1 bg-dark-3 p-6">
         <div className="flex aspect-square size-[192px] items-center justify-center">
           {cryptoAddressQuery.isLoading ? (
             <Loader2 className="size-12 animate-spin text-primary" />
@@ -86,58 +87,65 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
           </span>
         </div>
 
-        <Select value={selectedNetworkId} onValueChange={setSelectedNetworkId}>
-          <SelectTrigger
-            className={cn(
-              "flex items-center gap-2 rounded-full h-7 w-max px-3 py-1 text-xs",
-              NetworkColorClasses[selectedNetwork.name],
-            )}
-            size="sm"
+        {method.networks.length > 1 && (
+          <Select
+            value={selectedNetworkId}
+            onValueChange={setSelectedNetworkId}
           >
-            <SelectValue className="">
-              <div className="flex items-center gap-2">
-                <Image
-                  src={selectedNetwork?.icon}
-                  alt={`${selectedNetwork?.name} Icon`}
-                  className="size-[18px] rounded-full"
-                  width={18}
-                  height={18}
-                />
-                <span className="font-semibold capitalize">
-                  {selectedNetwork?.name}
-                </span>
-              </div>
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {method.networks.map((network) => (
-              <SelectItem
-                key={network.id}
-                value={network.id}
-                className={cn("flex w-full", NetworkColorClasses[network.name])}
-              >
+            <SelectTrigger
+              className={cn(
+                "flex items-center gap-2 rounded-full h-7 w-max px-3 py-1 text-xs",
+                NetworkColorClasses[selectedNetwork.name],
+              )}
+              size="sm"
+            >
+              <SelectValue className="">
                 <div className="flex items-center gap-2">
                   <Image
-                    src={network.icon}
-                    alt={`${network.name} Icon`}
-                    className="rounded-full"
-                    width={20}
-                    height={20}
+                    src={selectedNetwork?.icon}
+                    alt={`${selectedNetwork?.name} Icon`}
+                    className="size-[18px] rounded-full"
+                    width={18}
+                    height={18}
                   />
-                  <span className="text-xs font-medium capitalize">
-                    {network.name}
+                  <span className="font-semibold capitalize">
+                    {selectedNetwork?.name}
                   </span>
                 </div>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {method.networks.map((network) => (
+                <SelectItem
+                  key={network.id}
+                  value={network.id}
+                  className={cn(
+                    "flex w-full",
+                    NetworkColorClasses[network.name],
+                  )}
+                >
+                  <div className="flex items-center gap-2">
+                    <Image
+                      src={network.icon}
+                      alt={`${network.name} Icon`}
+                      className="rounded-full"
+                      width={20}
+                      height={20}
+                    />
+                    <span className="text-xs font-medium capitalize">
+                      {network.name}
+                    </span>
+                  </div>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       </div>
       <div className="flex flex-col gap-2">
         <span className="text-sm font-medium text-light-3">Address</span>
         <div className="flex items-center rounded bg-dark-4">
           <Input
-            variant={"tertiary"}
             value={
               cryptoAddressQuery.isLoading
                 ? "Loading..."
@@ -158,7 +166,6 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
           </Button>
         </div>
       </div>
-
       <WarningBanner
         type="DEPOSIT"
         method={method}

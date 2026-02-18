@@ -333,16 +333,16 @@ const Bets: React.FC = () => {
         data.time = new Date();
         data.data[0].rows[0].content = <CoinDisplayer amount={row.amount} />;
         data.data[1].rows[0].content = `${rowData.battleMode.toLowerCase()} - ${BattlePlayerModeTexts[rowData.userMode]}`;
-        data.data[1].rows[1].content = {
+        data.data[2].rows[0].content = {
           cases: flatCases,
         };
-        data.data[2].rows[0].content = (
+        data.data[3].rows[0].content = (
           <CoinDisplayer
             className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
             amount={row.profit}
           />
         );
-        data.data[3].rows[0].content = row.id;
+        data.data[4].rows[0].content = row.id;
         openModal(data);
         break;
       }

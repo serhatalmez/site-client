@@ -37,6 +37,7 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 
 import { Tabs } from "../tabs";
+import { Button } from "../ui/button";
 import {
   Select,
   SelectContent,
@@ -363,9 +364,9 @@ const Cashier = () => {
         cashierModal.closeModal();
       }}
       showHeader={true}
-      className="!p-0 min-w-[800px]"
-      contentClassName="p-0"
       title={<Trans id="cashier.tittle.1">Wallet</Trans>}
+      className="!p-0 min-w-[850px] max-w-[850px]"
+      contentClassName="p-0"
       fixed
       right={
         <Select value={region} onValueChange={setRegion}>
@@ -402,11 +403,11 @@ const Cashier = () => {
     >
       <div
         className={cn(
-          "relative flex size-full h-full max-md:flex-col overflow-y-auto max-h-[90vh] mt-4",
+          "relative flex size-full h-full max-md:flex-col overflow-y-auto max-h-[90vh]",
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col gap-4">
+        <div className="flex w-full flex-col gap-4 mt-4">
           <div className="flex w-full flex-col gap-4 p-4 pt-0">
             {currentMethod?.subCategory !== "GIFTCARD" && (
               <Tabs
@@ -480,17 +481,19 @@ const Cashier = () => {
                 variant="gray"
               />
             )}
-
-            {(wagerLockLoading || methodsLoading) && (
-              <div className="flex h-full items-center justify-center py-16">
-                <Loader2 className="size-12 animate-spin text-light-4" />
-              </div>
-            )}
-            {wagerLock?.data && wagerLockEnabled && (
-              <PlayRequired
-                wagered={wagerLock.data.wagered}
-                wagerToWithdraw={wagerLock.data.wagerToWithdraw}
-              />
+            {cashierType === "WITHDRAW" && (
+              <>
+                {wagerLock?.data && wagerLockEnabled ? (
+                  <PlayRequired
+                    wagered={wagerLock.data.wagered}
+                    wagerToWithdraw={wagerLock.data.wagerToWithdraw}
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center py-16">
+                    <Loader2 className="size-12 animate-spin text-light-4" />
+                  </div>
+                )}
+              </>
             )}
             <GiftCards
               toggled={currentMethod?.subCategory === "GIFTCARD"}
