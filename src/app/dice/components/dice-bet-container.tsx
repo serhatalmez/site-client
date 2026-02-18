@@ -137,7 +137,7 @@ const DiceBetContainer = ({
                   value={autoBetSettings.onWin.increaseBy}
                   onChange={(e) => {
                     const value = Math.max(0, Number(e.target.value));
-                    if (value > 100) return;
+                    if (value > 1000) return;
                     setAutoBetSettings({
                       ...autoBetSettings,
                       onWin: {
@@ -196,7 +196,7 @@ const DiceBetContainer = ({
                   value={autoBetSettings.onLoss.increaseBy}
                   onChange={(e) => {
                     const value = Math.max(0, Number(e.target.value));
-                    if (value > 100) return;
+                    if (value > 1000) return;
                     setAutoBetSettings({
                       ...autoBetSettings,
                       onLoss: {
