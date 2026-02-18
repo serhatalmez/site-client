@@ -21,9 +21,10 @@ import MyCode from "./my-code";
 
 import { LevelArea } from "@/components/level-area";
 import { Tabs } from "@/components/tabs";
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { columns } from "./referrals-columns";
 import ReferralHistoryChart from "./referral-history-chart";
+import { columns } from "./referrals-columns";
 
 export default function OverviewMain({
   me,
@@ -106,21 +107,49 @@ export default function OverviewMain({
           <div className="flex flex-col p-6 gap-6 rounded-lg border border-[#202430] bg-dark-1 w-full">
             <Tabs
               tabs={[
-                { name: "All Time", content: <ReferralHistoryChart period="all" /> },
-                { name: "Past Month", content: <ReferralHistoryChart period="month" /> },
-                { name: "Past Week", content: <ReferralHistoryChart period="week" /> },
+                {
+                  name: "All Time",
+                  content: <ReferralHistoryChart period="all" />,
+                },
+                {
+                  name: "Past Month",
+                  content: <ReferralHistoryChart period="month" />,
+                },
+                {
+                  name: "Past Week",
+                  content: <ReferralHistoryChart period="week" />,
+                },
               ]}
               variant="dark"
             />
           </div>
           <div className="flex flex-col gap-3 min-w-[300px]">
+            <div className="flex w-full items-center justify-between rounded-lg bg-dark-1 p-6 h-full">
+              <div className="flex flex-col justify-between gap-3">
+                <div className="flex items-center gap-1">
+                  <div className="font-bold text-white">{affiliate.code}</div>
+                </div>
+                <div className="text-sm text-light-3 font-semibold whitespace-nowrap">
+                  <Trans id="affiliate.banners.title">Affiliate Banners</Trans>
+                </div>
+              </div>
+              <div className="flex h-full items-center justify-center">
+                <Button
+                  variant="green"
+                  className="h-10 px-6 text-sm font-semibold"
+                  onClick={handleCreateBranding}
+                >
+                  <Trans id="affiliate.banners.create">Create</Trans>
+                </Button>
+              </div>
+            </div>
             <AffiliateEarnings affiliate={affiliate} />
             <AffiliateStats affiliate={affiliate} />
           </div>
         </div>
       </div>
       {/*/>
-      <AffiliateBanners className="size-8 text-primary" /> */}
+       */}
 
       <div className="flex flex-col gap-4">
         <span className="text-xs font-semibold text-light-4">
