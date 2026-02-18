@@ -125,10 +125,7 @@ export function InnerSidebarOpen({
   };
 
   return (
-    <div
-      className="flex flex-col h-full overflow-hidden"
-      style={{ width: "270px" }}
-    >
+    <div className="flex flex-col overflow-hidden" style={{ width: "270px" }}>
       {/* Header */}
       <div
         className={cn(
@@ -140,7 +137,7 @@ export function InnerSidebarOpen({
           variant="link"
           size="icon"
           onClick={onToggleSidebar}
-          className="ml-1"
+          className="ml-1 max-lg:hidden lg:block"
         >
           <SidebarIcon className="!size-4 text-light-3" />
         </Button>
@@ -187,7 +184,7 @@ export function InnerSidebarOpen({
                 </div>
               )}
               {!isLoading && allRewardsCases.length > 0 && (
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-3 last:mb-3">
                   {allRewardsCases.map((rewardsCase) => (
                     <div
                       key={rewardsCase.id}

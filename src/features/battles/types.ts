@@ -139,6 +139,11 @@ interface RankCaseResponse {
   timer: string;
 }
 
+interface RankCaseRedeemResponse {
+  totalWin: number;
+  items: CaseSkinInterface[];
+}
+
 interface RakeCaseResponse {
   openedRakeCase: {
     totalWin: number;
@@ -178,12 +183,16 @@ interface DailyCaseInterface {
   risk: DailyCaseRiskType;
 }
 
+interface DailyCaseOpenResponse {
+  totalWin: number;
+  skin: CaseSkinInterface;
+  dailyCase: DailyCaseInterface;
+  dailyCaseOpeningId: number;
+}
+
 interface DailyInterface {
   case: DailyCaseInterface;
-  timer: {
-    hours: number;
-    minutes: number;
-  };
+  timer: number;
 }
 
 interface LevelCase {
@@ -195,10 +204,7 @@ interface LevelCase {
 interface RewardsInfoResponse {
   dailyCase: {
     amount: number;
-    timer: {
-      hours: number;
-      minutes: number;
-    };
+    timer: number;
   };
   rakeback: number;
   levelCases: LevelCase[];
@@ -244,5 +250,7 @@ export type {
   RewardsInfoResponse,
   TieBreakerUserInterface,
   DailyCaseRiskType,
+  DailyCaseOpenResponse,
+  RankCaseRedeemResponse,
   VolatilityLevel,
 };

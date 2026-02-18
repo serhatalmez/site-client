@@ -5,6 +5,8 @@ import type {
   RewardsInfoResponse,
   DailyInterface,
   DailyCaseRiskType,
+  DailyCaseOpenResponse,
+  RankCaseRedeemResponse,
 } from "@/features/battles/types";
 import { RakeCaseTypes } from "@/features/rewards/types";
 import type { APIResponse } from "@/types/api";
@@ -27,24 +29,21 @@ const fetchDailyCaseForUser = async (
   ).data;
 };
 
-const redeemRakeCaseForUser = async (
-  poolType: RakeCaseTypes = RakeCaseTypes.DAILY,
-): Promise<APIResponse<RakeCaseResponse>> => {
-  const rakeType = poolType.toUpperCase() as RakeCaseTypes;
+const openDailyCaseForUser = async (
+  type: DailyCaseRiskType,
+): Promise<APIResponse<DailyCaseOpenResponse>> => {
   return (
-    await api.post<APIResponse<RakeCaseResponse>>("/reward/rake-case/redeem", {
-      rakeType,
-    })
+    await api.post<APIResponse<DailyCaseOpenResponse>>(
+      `/reward/daily/case/claim?type=${type.toUpperCase()}`,
+    )
   ).data;
 };
 
-const redeemRankCaseForUser = async (
+const reedemRankOrBonusCase = async (
   caseId: number,
-): Promise<APIResponse<RankCaseResponse>> => {
+): Promise<APIResponse<RankCaseRedeemResponse>> => {
   return (
-    await api.post<APIResponse<RankCaseResponse>>("/reward/rank-case/redeem", {
-      caseId,
-    })
+    await api.post<APIResponse<RankCaseRedeemResponse>>("/reward/case/" + caseId + "/claim")
   ).data;
 };
 
@@ -57,10 +56,10 @@ const claimRakeback = async (): Promise<APIResponse<null>> => {
 };
 
 export {
+  fetchDailyCaseForUser,
   fetchInfoUser,
   fetchRankcaseForUser,
-  fetchDailyCaseForUser,
-  redeemRakeCaseForUser,
-  redeemRankCaseForUser,
+  openDailyCaseForUser,
+  reedemRankOrBonusCase,
   claimRakeback,
 };

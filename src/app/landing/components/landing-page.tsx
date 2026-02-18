@@ -110,22 +110,21 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       )}
 
       <WinsFeed />
-      <div>
-        <div className="flex h-[183px] w-full items-center gap-2.5">
-          {me ? (
-            <ProfileCard user={me} />
-          ) : (
-            <CarouselCard variant="welcome" className="max-md:hidden" />
-          )}
-          <CarouselCard variant="sportsBetting" className="max-md:hidden" />
-          <div className="md:hidden">
-            <CarouselCard
-              mode="carousel"
-              carouselContent={
-                me ? ["sportsBetting"] : ["welcome", "sportsBetting"]
-              }
-            />
-          </div>
+
+      <div className="flex w-full items-center gap-3 max-md:flex-col">
+        {me ? (
+          <ProfileCard user={me} />
+        ) : (
+          <CarouselCard variant="welcome" className="max-md:hidden" />
+        )}
+        <CarouselCard variant="sportsBetting" className="max-md:hidden" />
+        <div className="md:hidden w-full">
+          <CarouselCard
+            mode="carousel"
+            carouselContent={
+              me ? ["sportsBetting"] : ["welcome", "sportsBetting"]
+            }
+          />
         </div>
       </div>
 

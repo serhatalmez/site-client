@@ -113,6 +113,25 @@ export function AppChat() {
     setIsOpen(isDesktop);
   }, [isDesktop]);
 
+  useEffect(() => {
+    const unsubscribe = useAppStore.subscribe((state, prevState) => {
+      if (state.sidebarStates.chat !== prevState.sidebarStates.chat) {
+        setIsOpen(state.sidebarStates.chat);
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    useAppStore.setState((state) => ({
+      sidebarStates: {
+        ...state.sidebarStates,
+        chat: isOpen,
+      },
+    }));
+  }, [isOpen]);
+
   const handleMention = (username: string) => {
     if (inputRef.current) {
       const inputValue = inputRef.current.value || "";
@@ -152,7 +171,7 @@ export function AppChat() {
       >
         <Button
           variant={"secondary"}
-          className="absolute !top-[90vh] -left-9 pl-3 -z-10"
+          className="absolute !top-[90vh] -left-9 pl-3 -z-10 max-lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
         >
           <Chat />

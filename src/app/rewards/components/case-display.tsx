@@ -15,7 +15,7 @@ interface DailyCasesDisplayProps {
   handleClaimCase: (type: DailyCaseRiskType) => void;
   handleInspectCase: (type: DailyCaseRiskType) => void;
   redeemable: number;
-  timer: string;
+  timer: number | null;
 }
 
 const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
@@ -60,17 +60,16 @@ const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
     <div className="mx-auto mb-8 flex w-full flex-col items-center justify-center gap-4 tablet:flex-row tablet:gap-2 desktop:gap-4">
       {(["low", "medium", "high"] as DailyCaseRiskType[]).map((type) => {
         const isLocked = (() => {
-          if (!timer) return true;
+          if (!timer && timer !== 0) return true; // If timer is null or undefined, consider it locked
 
           const timerTimestamp = new Date(timer).getTime();
-
           return timerTimestamp > Date.now();
         })();
 
         return (
           <div
             key={type}
-            className="relative flex w-full md:max-w-[400px] flex-row items-center rounded-lg bg-dark-1 p-4 h-full"
+            className="relative flex w-full md:max-w-[400px] flex-row items-center rounded-lg bg-dark-1 p-4 pr-6 h-full"
           >
             <div className="mr-6 flex w-32 flex-none items-center justify-center">
               <Image
@@ -113,7 +112,7 @@ const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
                     {isLocked ? (
                       <>
                         <Locked className="size-4 mr-2" />
-                        {timer ? formatTimeRemaining(timer) : "00:00"}
+                        {timer ? formatTimeRemaining(timer.toFixed()) : "00:00"}
                       </>
                     ) : (
                       <Trans id="rewards.case.claim">Claim</Trans>

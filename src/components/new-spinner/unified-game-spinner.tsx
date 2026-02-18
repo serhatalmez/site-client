@@ -263,9 +263,11 @@ const GameSpinner = React.memo(function GameSpinner({
         orientation === "vertical"
           ? spinnerContainer.current.offsetHeight / 2
           : spinnerContainer.current.offsetWidth / 2;
-      const startItemPos =
-        SPINNER_CONSTANTS.START_INDEX * (itemSize + gap) + itemSize / 2;
-      const startPos = startItemPos - containerCenter;
+
+      // Calculate position to center the START_INDEX item in the viewport
+      const itemStartPos = SPINNER_CONSTANTS.START_INDEX * (itemSize + gap);
+      const itemCenterOffset = itemSize / 2;
+      const startPos = itemStartPos + itemCenterOffset - containerCenter;
 
       const startY = orientation === "vertical" ? -startPos : 0;
       const startX = orientation === "horizontal" ? -startPos : 0;

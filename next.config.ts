@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       "pngfind.com",
       "www.pngfind.com",
     ],
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
     remotePatterns: [
       {
         protocol: "https",

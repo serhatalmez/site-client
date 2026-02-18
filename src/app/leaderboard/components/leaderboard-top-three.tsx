@@ -86,18 +86,18 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
                 </p>
                 <DisplayUser
                   user={entry.user || entry}
-                  className="gap-3"
-                  usernameClassName={
-                    isMobile ? "!max-w-[40px] text-sm" : "!max-w-[110px]"
-                  }
+                  className="gap-3 max-md:hidden"
                   nameRankClassName="gap-3"
                 />
+                <p className="text-xs truncate font-semibold text-light-4 max-lg:block hidden">
+                  {entry.user.username}
+                </p>
               </div>
-              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full">
+              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full max-lg:flex-col">
                 <p className="text-xs font-medium text-light-4">Prize</p>
                 <CoinDisplayer amount={entry.prize} />
               </div>
-              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full rounded-b-xl">
+              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full rounded-b-xl  max-lg:flex-col">
                 <p className="text-xs font-medium text-light-4">Points</p>
                 <PointDisplayer
                   points={entry.totalPoints}

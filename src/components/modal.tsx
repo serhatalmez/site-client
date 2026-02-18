@@ -66,7 +66,7 @@ const Modal = memo(
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className={cn(
-                  `fixed left-1/2 z-[100] bg-dark-1 flex flex-col rounded-t-xl md:rounded-xl
+                  `fixed left-1/2 z-[100] bg-dark-1 overflow-hidden flex flex-col rounded-t-xl md:rounded-xl
                   -translate-x-1/2 max-md:w-full max-md:bottom-16 max-md:max-h-[calc(100vh-12rem)]`,
                   fixed ? "md:top-20" : "md:top-1/2 md:-translate-y-1/2",
                   className,
@@ -130,4 +130,3 @@ const Modal = memo(
 Modal.displayName = "Modal";
 
 export { Modal };
-

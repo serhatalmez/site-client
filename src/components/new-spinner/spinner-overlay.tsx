@@ -53,7 +53,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
       () =>
         cn(
           ARROW_BASE_CLASSES,
-          !vertical ? "h-full w-full flex-col" : "w-full h-full flex-row py-4",
+          !vertical ? "h-full w-full flex-col" : "w-full h-full flex-row !py-4",
         ),
       [vertical],
     );

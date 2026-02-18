@@ -69,12 +69,16 @@ const Rewards = () => {
 
   const getRankKeysMap = useCallback(() => {
     if (userInfo?.data?.levelCases && userInfo.data.levelCases.length > 0) {
-      const keysMap: Record<string, number> = {};
+      const keysMap: Record<string, { keysAmount: number; imageUrl: string }> =
+        {};
 
       userInfo.data.levelCases.forEach((info) => {
         const rankName = info.case.name.toLowerCase();
         if (levels.includes(rankName as string)) {
-          keysMap[rankName] = info.keysAmount || 0;
+          keysMap[rankName] = {
+            keysAmount: info.keysAmount || 0,
+            imageUrl: info.case.imageUrl || "/placeholder-image.png",
+          };
         }
       });
 
@@ -136,18 +140,6 @@ const Rewards = () => {
     return;
   }
 
-  // Format timer from {hours, minutes} to ISO date string
-  const formatDailyCaseTimer = (
-    timer: { hours: number; minutes: number } | undefined,
-  ): string => {
-    if (!timer) return "";
-    const now = new Date();
-    const futureTime = new Date(
-      now.getTime() + timer.hours * 3600000 + timer.minutes * 60000,
-    );
-    return futureTime.toISOString();
-  };
-
   return (
     <div className="flex w-full flex-col items-center justify-center">
       <RewardsBanner
@@ -174,7 +166,7 @@ const Rewards = () => {
 
       <DailyCasesDisplay
         redeemable={userInfo?.data?.dailyCase.amount || 0}
-        timer={formatDailyCaseTimer(userInfo?.data?.dailyCase.timer)}
+        timer={userInfo?.data?.dailyCase.timer}
         handleInspectCase={handleInspectDailyCase}
         handleClaimCase={handleClaimDailyCase}
       />

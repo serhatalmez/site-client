@@ -93,7 +93,7 @@ export function AppSidebar() {
       }
     >
       <Sidebar
-        className="overflow-hidden bg-dark-3 !shadow-sidebarbox"
+        className=" bg-dark-3"
         collapsible="icon"
         open={open}
         setOpen={(toggle) => toggleSidebar(toggle)}
@@ -116,12 +116,11 @@ export function AppSidebar() {
                 opacity: 0,
                 x: open ? -40 : 40,
                 transition: !open
-                ? { delay: 0.1 }
+                  ? { delay: 0.1 }
                   : { delay: 0, duration: 0.1 },
               }),
             }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="h-full"
             custom={open}
           >
             <InnerSidebarOpen

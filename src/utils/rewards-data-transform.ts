@@ -57,7 +57,7 @@ const transformDailyCaseAPIForModal = (
   imageUrl: DAILY_CASE_IMAGES[riskType] || "",
   price: response.case.price,
   items: response.case.items,
-  timer: `${response.timer.hours}:${response.timer.minutes.toString().padStart(2, "0")}`,
+  timer: `${Math.floor(response.timer / 60)}:${(response.timer % 60).toString().padStart(2, "0")}`,
   isDaily: true,
   risk: riskType,
   inspecting,

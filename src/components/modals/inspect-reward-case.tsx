@@ -5,9 +5,8 @@ import React, { useEffect, useState, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
-  redeemRakeCaseForUser,
-  redeemRankCaseForUser,
-  fetchDailyCaseForUser,
+  openDailyCaseForUser,
+  reedemRankOrBonusCase,
 } from "@/features/rewards/domain";
 import ItemCard from "@/components/item-card";
 import { Modal } from "@/components/modal";
@@ -123,28 +122,18 @@ const InspectRewardCard = () => {
     let response;
 
     if (data.isDaily && data?.risk) {
-      // Handle daily case redemption
-      try {
-        response = await fetchDailyCaseForUser(data.risk as DailyCaseRiskType);
-        // For daily case, we would need an actual redeem endpoint
-        // For now, simulate with the fetch response
-        if (response?.data?.case?.items?.[0]) {
-          const winningItem = response.data.case.items[0];
-          const casePrice = data.price || 2.5;
-          setDrops([
-            {
-              ...winningItem,
-              color:
-                getPriceColorKey(winningItem.price, casePrice) || "LIGHT_GRAY",
-            },
-          ]);
-          setSpinRound((prev) => prev + 1);
-        }
-      } catch (error) {
-        console.error("Failed to redeem daily case:", error);
-        setIsRedeeming(false);
-        setIsSpinning(false);
-        return;
+      response = await openDailyCaseForUser(data.risk as DailyCaseRiskType);
+      if (response?.data?.skin) {
+        const winningItem = response.data.skin;
+        const casePrice = response.data.dailyCase.price || 2.5;
+        setDrops([
+          {
+            ...winningItem,
+            color:
+              getPriceColorKey(winningItem.price, casePrice) || "LIGHT_GRAY",
+          },
+        ]);
+        setSpinRound((prev) => prev + 1);
       }
     } else if (data.isDepositCase || data.rank) {
       const caseId = data.id;
@@ -153,9 +142,10 @@ const InspectRewardCard = () => {
         setIsSpinning(false);
         return;
       }
-      response = await redeemRankCaseForUser(Number(caseId));
-      if (response?.data?.case?.skins?.[0]) {
-        const winningItem = response.data.case.skins[0];
+      response = await reedemRankOrBonusCase(caseId);
+
+      if (response?.data?.items) {
+        const winningItem = response.data.items[0]; // Assuming the API returns an array of skins, take the first one as the winning item
         const casePrice = data.price || 2.5;
         setDrops([
           {
@@ -166,32 +156,17 @@ const InspectRewardCard = () => {
         ]);
         setSpinRound((prev) => prev + 1);
       }
-    } else {
-      response = await redeemRakeCaseForUser(data.poolType as any);
-      if (response?.data?.openedRakeCase?.skin) {
-        const winningItem = response.data.openedRakeCase.skin;
-        const casePrice = data.rakeCase?.price || 0;
-        setDrops([
-          {
-            ...winningItem,
-            color:
-              getPriceColorKey(winningItem.price, casePrice) || "LIGHT_GRAY",
-          },
-        ]);
-        setSpinRound((prev) => prev + 1);
-      }
     }
+
     setIsRedeeming(false);
   };
-
-  if (!serverInfo) return null;
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
       showHeader
-      className="md:max-h-[850px] md:max-w-[1000px]"
+      className="md:max-h-[850px] md:max-w-[900px]"
       title={
         <div className="flex items-center gap-2">
           <Image
@@ -206,7 +181,7 @@ const InspectRewardCard = () => {
       }
     >
       <SpinnerOverlay
-        isSpinning={isSpinning}
+        isSpinning={!data.inspecting}
         vertical={false}
         className="!min-h-[270px]"
       >
@@ -245,30 +220,28 @@ const InspectRewardCard = () => {
           >
             <Trans id="case.contains.open">Open Case</Trans>
           </Button>
-          <div className="mt-2 flex w-full items-center justify-between sm:mt-0">
-            <div className="z-10 flex items-center gap-4">
-              {(data?.rank || data?.isDepositCase) && (
-                <div className="flex items-center gap-3 rounded bg-dark-3 px-4 py-2 text-sm font-medium text-light-3">
-                  <span>
-                    <Trans id="case.contains.keys">Keys</Trans>
-                  </span>
-                  <span className="flex items-center gap-1 text-yellow-1">
-                    <Key className="size-4" />
-                    {data?.keys ?? 0}
-                  </span>
-                </div>
-              )}
-              {(timeRemaining > 0 || data?.initialTimer) && (
-                <span className="flex items-center gap-1.5 text-sm font-medium text-light-3">
-                  <Clock className="size-4" />
-                  {timeRemaining > 0
-                    ? timeRemaining >= 3600
-                      ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m`
-                      : `${Math.floor(timeRemaining / 60)}m ${timeRemaining % 60}s`
-                    : "Available"}
+          <div className="flex w-full items-center justify-between sm:mt-0">
+            {(data?.rank || data?.isDepositCase) && (
+              <div className="flex items-center gap-3 rounded-lg bg-dark-2 px-4 py-2 text-sm font-semibold text-light-4">
+                <span>
+                  <Trans id="case.contains.keys">Keys</Trans>
                 </span>
-              )}
-            </div>
+                <span className="flex items-center gap-2 text-green-1">
+                  <Key className="size-4" />
+                  {data?.keys ?? 0}
+                </span>
+              </div>
+            )}
+            {(timeRemaining > 0 || data?.initialTimer) && (
+              <span className="flex items-center gap-2 text-sm font-semibold text-light-4">
+                <Clock className="size-4" />
+                {timeRemaining > 0
+                  ? timeRemaining >= 3600
+                    ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m`
+                    : `${Math.floor(timeRemaining / 60)}m ${timeRemaining % 60}s`
+                  : "Available"}
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -277,7 +250,7 @@ const InspectRewardCard = () => {
         <span className="text-xs font-semibold text-light-4">
           <Trans id="case.rewards.contains.items">Items in this case</Trans>
         </span>
-        <div className="hide-scrollbar z-10 grid grid-cols-2 gap-3 overflow-auto sm:grid-cols-4 md:max-h-72 lg:grid-cols-5">
+        <div className="hide-scrollbar z-10 grid grid-cols-2 gap-3 overflow-auto sm:grid-cols-4 md:max-h-72 lg:grid-cols-5 pb-10">
           {getItems()
             .sort(
               (a: CaseSkinInterface, b: CaseSkinInterface) => b.price - a.price,

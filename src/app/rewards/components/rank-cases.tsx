@@ -25,7 +25,7 @@ interface RankCasesProps {
   handleInspectCase: (caseId: string) => void;
   handleOpenCase: (caseId: string) => void;
   userXP: number;
-  rankKeysData?: Record<string, number>;
+  rankKeysData?: Record<string, { keysAmount: number; imageUrl: string }>;
 }
 
 const RankCases: React.FC<RankCasesProps> = ({
@@ -129,8 +129,9 @@ const RankCases: React.FC<RankCasesProps> = ({
                     <div className="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-md">
                       <Image
                         src={
+                          rankKeysData[rank.id.toLowerCase()]?.imageUrl ||
                           rank.caseImageUrl ||
-                          "/assets/rank_cases/case-placeholder.webp"
+                          "/assets/cases/default_case.webp"
                         }
                         alt={`${rank.name} Case`}
                         width={196}
@@ -158,9 +159,11 @@ const RankCases: React.FC<RankCasesProps> = ({
                           </span>
                           <span className="flex items-center gap-2 text-yellow-1">
                             <Key className="size-4 " />
-                            {rankKeysData[rank.id.toLowerCase()] === -1
+                            {rankKeysData[rank.id.toLowerCase()]?.keysAmount ===
+                            -1
                               ? 0
-                              : rankKeysData[rank.id.toLowerCase()] || 0}
+                              : rankKeysData[rank.id.toLowerCase()]
+                                  ?.keysAmount || 0}
                           </span>
                         </>
                       ) : (
@@ -190,7 +193,8 @@ const RankCases: React.FC<RankCasesProps> = ({
                       <Button
                         disabled={
                           userXP < rank.unlockXP ||
-                          (rankKeysData[rank.id.toLowerCase()] || 0) <= 0
+                          (rankKeysData[rank.id.toLowerCase()]?.keysAmount ||
+                            0) <= 0
                         }
                         onClick={() => handleOpenCase(rank.id)}
                         className="flex-1"

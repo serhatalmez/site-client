@@ -29,7 +29,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
     : 100;
 
   return (
-    <div className="relative flex flex-col justify-between w-full h-full py-5 px-6 rounded-xl bg-light-5 border border-white/10">
+    <div className="relative flex flex-col justify-between w-full h-full py-5 px-6 rounded-xl bg-light-5">
       <Button onClick={handleRewardsClick} className="absolute top-5 right-6">
         <Trans id="landing.profile.rewards.button">Rewards</Trans>
       </Button>
