@@ -2,9 +2,10 @@ import {
   FeaturedAndNormalMethodInterface,
   MethodType,
 } from "@/features/wallet/types";
+import Minus from "@/icons/minus.svg";
+import Plus from "@/icons/plus.svg";
 import { useState } from "react";
 import ProviderCard from "./cashier-provider-card";
-
 interface IPaymentCategoryProps {
   title: string;
   cashierType: "DEPOSIT" | "WITHDRAW";
@@ -57,13 +58,13 @@ const PaymentCategory = ({
 
             <div
               onClick={() => setShowAll(!showAll)}
-              className="group flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-light-5 transition-colors hover:bg-light-4/10"
+              className="group flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg px-4 bg-light-5 transition-colors hover:bg-light-4/10"
             >
-              <div className="flex h-6 w-6 items-center justify-center rounded bg-light-4/20 text-light-1">
+              <div className="flex size-8 items-center justify-center rounded bg-light-1 text-light-5">
                 {showAll ? (
-                  <span className="text-lg font-bold leading-none">-</span>
+                  <Minus className="size-4" />
                 ) : (
-                  <span className="text-lg font-bold leading-none">+</span>
+                  <Plus className="size-4" />
                 )}
               </div>
               <span className="text-sm font-semibold text-light-1">

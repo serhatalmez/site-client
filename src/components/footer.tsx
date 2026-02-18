@@ -86,7 +86,7 @@ const Footer = React.memo(({ user }: { user: IUser | null }) => {
                 <div className="text-xs font-bold uppercase text-light-4">
                   {i18n._(section.name)}
                 </div>
-                <div className="flex flex-col gap-3 text-sm font-bold uppercase text-light-3 lg:gap-6">
+                <div className="flex flex-col gap-3 text-sm font-bold text-light-3 lg:gap-6">
                   {section.items.map((item) => {
                     if (item.needsAuth && !me) return null;
 
