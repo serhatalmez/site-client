@@ -240,7 +240,7 @@ const BetResult = () => {
                                 key={caseIndex}
                               >
                                 {caseIndex !== 8 ? (
-                                  <div className="relative w-[56px] min-w-[56px] h-[35px]">
+                                  <div className="relative w-[56px] min-w-[56px] h-[35px] min-h-[35px]">
                                     <Image
                                       src={caseItem.image}
                                       alt={caseItem.name}
