@@ -79,6 +79,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.CASE_SELECTOR]: dynamic(() =>
       import("./case-selector").then((m) => m.default),
     ),
+    [EModalType.LEADERBOARD_DETAILS]: dynamic(() =>
+      import("./leaderboard-details").then((m) => m.default),
+    ),
   };
 
 export default function ModalsWrapper() {

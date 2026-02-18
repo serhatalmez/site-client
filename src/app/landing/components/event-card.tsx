@@ -1,10 +1,10 @@
 import Image from "next/image";
 import React, { useEffect } from "react";
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { EventVariant, Leaderboard } from "@/features/leaderboard/types";
 import { CoinDisplayer } from "@/components/coin-displayer";
+import { Button } from "@/components/ui/button";
+import { EventVariant, Leaderboard } from "@/features/leaderboard/types";
+import { cn } from "@/lib/utils";
 
 interface VariantConfig {
   primaryColor: string;
@@ -24,10 +24,12 @@ const EventCard = ({
   leaderboard,
   isActive,
   onClick,
+  onLearnMore,
 }: {
   leaderboard: Leaderboard;
   isActive: boolean;
   onClick: () => void;
+  onLearnMore: () => void;
 }) => {
   const daysRef = React.useRef<HTMLSpanElement>(null);
   const hoursRef = React.useRef<HTMLSpanElement>(null);
@@ -145,6 +147,10 @@ const EventCard = ({
           variant={config.button.variant}
           className="w-fit mt-auto"
           size={"sm"}
+          onClick={(e) => {
+            e.stopPropagation();
+            onLearnMore();
+          }}
         >
           {config.button.icon && config.button.icon}
           <span className="text-xs">{config.button.text}</span>
