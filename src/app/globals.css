@@ -32,6 +32,16 @@
   border-radius: 16px;
 }
 
+@media (-webkit-min-device-pixel-ratio: 2) {
+  :root {
+    --ui-scale: 0.9;
+  }
+
+  body {
+    zoom: var(--ui-scale) !important;
+  }
+}
+
 body,
 main {
   scrollbar-gutter: stable;
