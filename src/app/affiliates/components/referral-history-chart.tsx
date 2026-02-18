@@ -4,7 +4,7 @@ import type { IAffiliateHistory } from "@/features/affiliates/types";
 import { CoinDisplayer } from "@/components/coin-displayer";
 import { getAffiliateHistory } from "@/features/affiliates/domain";
 import Users from "@/icons/users.svg";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Area,
@@ -16,14 +16,13 @@ import {
   YAxis,
 } from "recharts";
 
-
-
 function getDateRange(period: "all" | "month" | "week") {
   const end = new Date();
   const offsets = { week: 7, month: 30 } as const;
-  const start = period === "all"
-    ? new Date(2020, 0, 1)
-    : new Date(end.getTime() - offsets[period] * 86_400_000);
+  const start =
+    period === "all"
+      ? new Date(2020, 0, 1)
+      : new Date(end.getTime() - offsets[period] * 86_400_000);
 
   return {
     start: start.toISOString().slice(0, 10),
@@ -33,24 +32,67 @@ function getDateRange(period: "all" | "month" | "week") {
 
 function mapHistoryToChart(
   history: IAffiliateHistory[],
-  period: "all" | "month" | "week"
+  period: "all" | "month" | "week",
 ): {
   label: string;
-  value: number;
+  earned: number;
+  wagered: number;
   timestamp: number;
 }[] {
-  const dateOpts: Intl.DateTimeFormatOptions = period === "week"
-    ? { month: "short", day: "numeric" }
-    : { month: "short", year: "2-digit" };
+  if (period === "week" || period === "month") {
+    const years = new Set(history.map((e) => e.date.slice(0, 4)));
+    const multiYear = years.size > 1;
 
-  return history.map((entry) => {
+    return history.map((entry) => {
+      const date = new Date(entry.date);
+      return {
+        label: date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          ...(multiYear ? { year: "numeric" } : {}),
+        }),
+        earned: entry.earned,
+        wagered: entry.wagered,
+        timestamp: date.getTime(),
+      };
+    });
+  }
+
+  const grouped = new Map<
+    string,
+    { earned: number; wagered: number; timestamp: number }
+  >();
+
+  for (const entry of history) {
     const date = new Date(entry.date);
-    return {
-      label: date.toLocaleDateString("en-US", dateOpts),
-      value: entry.earned,
-      timestamp: date.getTime(),
-    };
-  });
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    const existing = grouped.get(key);
+    if (existing) {
+      existing.earned += entry.earned;
+      existing.wagered += entry.wagered;
+    } else {
+      grouped.set(key, {
+        earned: entry.earned,
+        wagered: entry.wagered,
+        timestamp: new Date(date.getFullYear(), date.getMonth(), 1).getTime(),
+      });
+    }
+  }
+
+  return Array.from(grouped.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, { earned, wagered, timestamp }]) => {
+      const date = new Date(timestamp);
+      return {
+        label: date.toLocaleDateString("en-US", {
+          month: "short",
+          year: "numeric",
+        }),
+        earned: Math.round(earned * 100) / 100,
+        wagered: Math.round(wagered * 100) / 100,
+        timestamp,
+      };
+    });
 }
 
 function CustomTooltip({
@@ -58,14 +100,28 @@ function CustomTooltip({
   payload,
 }: {
   active?: boolean;
-  payload?: Array<{ value: number }>;
+  payload?: Array<{ payload: { earned: number; wagered: number } }>;
   label?: string;
 }) {
   if (!active || !payload?.length) return null;
+  const { earned, wagered } = payload[0].payload;
 
   return (
-    <div className="flex items-center rounded-lg px-3 py-1.5 shadow-lg" style={{ background: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(8px)' }}>
-      <CoinDisplayer amount={payload[0].value} size="sm" />
+    <div
+      className="flex flex-col gap-1.5 rounded-lg px-3 py-2 shadow-lg text-xs"
+      style={{
+        background: "rgba(255, 255, 255, 0.1)",
+        backdropFilter: "blur(8px)",
+      }}
+    >
+      <div className="flex items-center gap-2">
+        <span className="text-light-4">Earned</span>
+        <CoinDisplayer amount={earned} size="sm" />
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="text-light-4">Wagered</span>
+        <CoinDisplayer amount={wagered} size="sm" />
+      </div>
     </div>
   );
 }
@@ -98,19 +154,20 @@ function CustomYAxisTick({
   );
 }
 
+type Metric = "earned" | "wagered";
 
 export default function ReferralHistoryChart({
   period,
 }: {
   period: "all" | "month" | "week";
 }) {
-   const { start, end } = useMemo(() => getDateRange(period), [period]);
-   const { data: historyResponse, isLoading } = useQuery({
-     queryKey: ["GET_AFFILIATE_HISTORY", start, end],
-     queryFn: () => getAffiliateHistory(start, end),
-   });
-   const history = historyResponse?.data;
-
+  const [metric, setMetric] = useState<Metric>("earned");
+  const { start, end } = useMemo(() => getDateRange(period), [period]);
+  const { data: historyResponse, isLoading } = useQuery({
+    queryKey: ["GET_AFFILIATE_HISTORY", start, end],
+    queryFn: () => getAffiliateHistory(start, end),
+  });
+  const history = historyResponse?.data;
   const chartData = mapHistoryToChart(history || [], period);
 
   if (!isLoading && chartData.length === 0) {
@@ -127,7 +184,23 @@ export default function ReferralHistoryChart({
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full flex flex-col gap-3">
+      <div className="flex items-center self-end bg-white/5 rounded-lg p-0.5">
+        {(["earned", "wagered"] as Metric[]).map((m) => (
+          <button
+            key={m}
+            onClick={() => setMetric(m)}
+            className={`px-3 py-1 rounded-md text-xs font-semibold capitalize transition-colors ${
+              metric === m
+                ? "bg-white/10 text-white"
+                : "text-light-4 hover:text-white"
+            }`}
+          >
+            {m}
+          </button>
+        ))}
+      </div>
+
       <ResponsiveContainer width="100%" aspect={10 / 9}>
         <AreaChart
           data={chartData}
@@ -159,13 +232,10 @@ export default function ReferralHistoryChart({
             stroke="rgba(255, 255, 255, 0.1)"
             strokeWidth={0.5}
           />
-          <Tooltip
-            content={<CustomTooltip />}
-            cursor={false}
-          />
+          <Tooltip content={<CustomTooltip />} cursor={false} />
           <Area
             type="monotone"
-            dataKey="value"
+            dataKey={metric}
             stroke="#00FF6A"
             strokeWidth={2}
             fill="url(#greenGradient)"
@@ -174,7 +244,12 @@ export default function ReferralHistoryChart({
               const { cx, cy } = props;
               return (
                 <g>
-                  <circle cx={cx} cy={cy} r={15} fill="rgba(255, 255, 255, 0.1)" />
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={15}
+                    fill="rgba(255, 255, 255, 0.1)"
+                  />
                   <circle cx={cx} cy={cy} r={5} fill="#fff" />
                 </g>
               );
