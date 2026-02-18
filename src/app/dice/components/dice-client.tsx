@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -210,6 +211,13 @@ const DiceClient = () => {
           return;
         }
       }
+      
+      const maxBet = serverInfo?.maxBet.DICE || 1000;
+      if (nextBetAmount > maxBet) {
+        toast.error("Max bet limit reached");
+        stopAutobet();
+        return;
+      }
 
       setGameData((prev) => ({
         ...prev,
@@ -223,7 +231,7 @@ const DiceClient = () => {
         }
       }, 350);
     },
-    [autoBetSettings, stopAutobet],
+    [autoBetSettings, stopAutobet, serverInfo],
   );
 
   const handlePlaceBet = useCallback(() => {
