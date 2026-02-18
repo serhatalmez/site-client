@@ -24,4 +24,6 @@ export default ({ src, width, quality }: ImageLoaderProps) => {
   // );
 
   // return `${fullSrc}`;
+
+  return src;
 };
