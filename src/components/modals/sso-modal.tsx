@@ -89,7 +89,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
       contentClassName="p-0"
     >
       <div className="relative grid h-full grid-cols-8 max-md:flex max-md:flex-col">
-        <div className="col-span-5 flex h-full flex-col justify-between max-md:order-2">
+        <div className="col-span-5 flex h-full flex-col max-md:order-2">
           <div className="p-4 flex items-center justify-between border-b border-[#303942]">
             <div className="flex items-center gap-2">
               <p className="font-semibold leading-none text-white">
@@ -107,96 +107,103 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
             </Button>
           </div>
 
-          <div className="flex flex-col gap-4 p-4">
-            <Tabs
-              tabs={[
-                {
-                  name: "Login",
-                  content: <Login inputs={inputs} setInputs={setInputs} />,
-                  onClick: () => {
-                    if (!isLogin) toggleMode();
+          <div className="flex flex-col justify-between h-full gap-1 p-4">
+            <div className="flex flex-col gap-4">
+              <Tabs
+                tabs={[
+                  {
+                    name: "Login",
+                    content: <Login inputs={inputs} setInputs={setInputs} />,
+                    onClick: () => {
+                      if (!isLogin) toggleMode();
+                    },
                   },
-                },
-                {
-                  name: "Register",
-                  content: <Register inputs={inputs} setInputs={setInputs} />,
-                  onClick: () => {
-                    if (isLogin) toggleMode();
+                  {
+                    name: "Register",
+                    content: <Register inputs={inputs} setInputs={setInputs} />,
+                    onClick: () => {
+                      if (isLogin) toggleMode();
+                    },
                   },
-                },
-              ]}
-              variant="gray"
-              currentIndex={isLogin ? 0 : 1}
-              buttonClassName="h-8"
-            />
-            <p className="text-xs font-medium text-light-4">
-              By accessing the site you confirm that you are at least 18 years
-              old and accept the
-              <Link href="/legal?tab=tos" className="text-white">
-                {" "}
-                Terms of Service
-              </Link>
-              .
-            </p>
-            <Button
-              variant={"green"}
-              className="w-full"
-              disabled={isSubmitDisabled}
-              onClick={async () => {
-                let success = false;
+                ]}
+                variant="gray"
+                currentIndex={isLogin ? 0 : 1}
+                buttonClassName="h-8"
+              />
+              <p className="text-xs font-medium text-light-4">
+                By accessing the site you confirm that you are at least 18 years
+                old and accept the
+                <Link href="/legal?tab=tos" className="text-white">
+                  {" "}
+                  Terms of Service
+                </Link>
+                .
+              </p>
+              <Button
+                variant={"green"}
+                className="w-full"
+                disabled={isSubmitDisabled}
+                onClick={async () => {
+                  let success = false;
 
-                if (isLogin) {
-                  success = (await csgoldLogin(inputs.email, inputs.password))
-                    .success;
-                } else {
-                  trackSignup("email");
-                  success = (
-                    await csgoldRegister(
-                      inputs.username!,
-                      inputs.password!,
-                      inputs.email!,
-                      inputs.isSubscribed!,
-                    )
-                  ).success;
-                }
+                  if (isLogin) {
+                    success = (await csgoldLogin(inputs.email, inputs.password))
+                      .success;
+                  } else {
+                    trackSignup("email");
+                    success = (
+                      await csgoldRegister(
+                        inputs.username!,
+                        inputs.password!,
+                        inputs.email!,
+                        inputs.isSubscribed!,
+                      )
+                    ).success;
+                  }
 
-                if (success) {
-                  window.location.reload();
-                }
-              }}
-            >
-              {isLogin ? "Login" : "Register"}
-            </Button>
-            <div className="my-2 flex h-px gap-2.5 w-full items-center justify-center ">
-              <div className="h-px w-full bg-[#303942]"></div>
-              <span className="text-xs font-semibold text-light-4">OR</span>
-              <div className="h-px w-full bg-[#303942]"></div>
+                  if (success) {
+                    window.location.reload();
+                  }
+                }}
+              >
+                {isLogin ? "Login" : "Register"}
+              </Button>
             </div>
-            <div className="flex gap-2 [&_button]:w-full">
-              <Button
-                variant="default"
-                onClick={() => {
-                  navigateTo(
-                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=GOOGLE&redirect=${window.location.origin}`,
-                    false,
-                  );
-                  if (!isLogin) trackSignup("google");
-                }}
-              >
-                <FaGoogle /> Google
-              </Button>
-              <Button
-                variant="default"
-                onClick={() => {
-                  navigateTo(
-                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM&redirect=${window.location.origin}`,
-                    false,
-                  );
-                  if (!isLogin) trackSignup("steam");
-                }}
-              >
-                <FaSteam /> Steam
-              </Button>
+            <div className="flex flex-col gap-4">
+              <div className="my-2 flex h-px gap-2.5 w-full items-center justify-center ">
+                <div className="h-px w-full bg-[#303942]"></div>
+                <span className="text-xs font-semibold text-light-4 whitespace-nowrap">
+                  OR
+                  {!isLogin && <span className="ml-1">⬇︎</span>}
+                </span>
+                <div className="h-px w-full bg-[#303942]"></div>
+              </div>
+              <div className="flex gap-2 [&_button]:w-full">
+                <Button
+                  variant="default"
+                  onClick={() => {
+                    navigateTo(
+                      `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=GOOGLE&redirect=${window.location.origin}`,
+                      false,
+                    );
+                    if (!isLogin) trackSignup("google");
+                  }}
+                >
+                  <FaGoogle /> Google
+                </Button>
+                <Button
+                  variant="default"
+                  onClick={() => {
+                    navigateTo(
+                      `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM&redirect=${window.location.origin}`,
+                      false,
+                    );
+                    if (!isLogin) trackSignup("steam");
+                  }}
+                >
+                  <FaSteam /> Steam
+                </Button>
+              </div>
             </div>
           </div>
         </div>

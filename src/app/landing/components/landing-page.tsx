@@ -99,10 +99,10 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       {!me && (
         <div className="flex w-full flex-col items-center justify-center gap-6 pb-4">
           <DiamondsLogo className="size-16 md:size-20 lg:size-24" />
-          <span className="text-3xl font-bold text-light-1">
+          <span className="text-3xl font-bold max-md:text-2xl max-md:text-center text-light-1">
             New Times, Different Odds
           </span>
-          <span className="text-light-3 text-base font-semibold">
+          <span className="text-light-3 text-base font-semibold max-md:text-center max-md:text-sm">
             CSGODiamonds is back! New ownership merging nostalgia with the best
             playing experience.
           </span>
