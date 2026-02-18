@@ -5,6 +5,7 @@ import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
 } from "../battles/types";
+import { Leaderboard } from "../leaderboard/types";
 import type { IUser } from "../user/types";
 
 enum EModalType {
@@ -33,6 +34,7 @@ enum EModalType {
   "CSGOLD_LINK" = "CSGOLD_LINK",
   "CREATE_AFFILIATE_BRANDING" = "CREATE_AFFILIATE_BRANDING",
   "BET_RESULT" = "BET_RESULT",
+  "LEADERBOARD_DETAILS" = "LEADERBOARD_DETAILS",
 }
 
 type IModalData = {
@@ -92,6 +94,10 @@ type IModalData = {
     code: string | null;
   };
   [EModalType.BET_RESULT]: BetResultModalData;
+
+  [EModalType.LEADERBOARD_DETAILS]: {
+    leaderboard: Leaderboard;
+  };
 };
 
 interface ProvablyFairData {
@@ -115,3 +121,4 @@ interface ModalStore {
 }
 
 export { EModalType, type IModalData, type ModalStore };
+
