@@ -26,7 +26,7 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
   return (
     <div
       className={cn(
-        `relative aspect-[3/4] w-[120px] md:w-[8vw] rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
+        `relative aspect-[3/4] w-[120px] md:w-[9rem] rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
         settings.eventMode !== "xmas" && "overflow-hidden",
         "cursor-pointer hover:translate-y-[-5px] hover:border-white/10",
       )}

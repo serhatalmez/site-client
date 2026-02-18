@@ -16,7 +16,12 @@
   --sb-track-color: transparent;
   --sb-thumb-color: #ffffff;
   --sb-size: 2px;
+
   --ui-scale: 1;
+
+  --sidebar-close-width: 3.55rem;
+  --sidebar-open-width: 340px;
+  --chat-width: 400px;
 }
 
 ::-webkit-scrollbar {
@@ -31,6 +36,14 @@
 ::-webkit-scrollbar-thumb {
   background: var(--sb-thumb-color);
   border-radius: 16px;
+}
+
+/* on retina screens */
+@media (-webkit-min-device-pixel-ratio: 2) {
+  :root {
+    --sidebar-open-width: 260px;
+    --chat-width: 280px;
+  }
 }
 
 body,

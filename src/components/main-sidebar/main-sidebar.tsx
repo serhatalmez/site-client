@@ -88,7 +88,7 @@ export function AppSidebar() {
       className="overflow-hidden"
       style={
         {
-          "--sidebar-width": "270px",
+          "--sidebar-width": "var(--sidebar-open-width)",
         } as React.CSSProperties
       }
     >

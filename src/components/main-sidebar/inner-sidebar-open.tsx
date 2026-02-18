@@ -125,7 +125,7 @@ export function InnerSidebarOpen({
   };
 
   return (
-    <div className="flex flex-col overflow-hidden" style={{ width: "270px" }}>
+    <div className="flex flex-col overflow-hidden w-[var(--sidebar-open-width)]">
       {/* Header */}
       <div
         className={cn(

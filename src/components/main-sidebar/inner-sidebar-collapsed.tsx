@@ -33,10 +33,7 @@ export function InnerSidebarCollapsed({
   const More = useMemo(() => getMore(), []);
 
   return (
-    <div
-      className="flex flex-col h-full overflow-hidden"
-      style={{ width: "3.55rem" }}
-    >
+    <div className="flex flex-col h-full overflow-hidden w-[var(--sidebar-close-width)]">
       {/* Header */}
       <div className="flex h-[80px] w-full flex-col items-center justify-center p-2 flex-shrink-0 border-b border-dark-1 ">
         <Button variant="link" size="icon" onClick={onToggleSidebar}>

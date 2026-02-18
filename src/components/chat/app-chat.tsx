@@ -156,8 +156,7 @@ export function AppChat() {
     <div
       style={
         {
-          "--sidebar-width": "320px",
-          "--sidebar-width-icon": "280px",
+          "--sidebar-width": "var(--chat-width)",
         } as React.CSSProperties
       }
       className={"group/sidebar-wrapper relative flex z-50 h-full"}
