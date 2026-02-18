@@ -52,29 +52,27 @@ const CashierDeposit = ({
           />
         )}
 
-        {!(currentMethod?.category === "CRYPTO") && (
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-light-4">
-              <span>Skins</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
-              {methods &&
-                [
-                  ...methods.SKINS.featured.flatMap((group) => group.methods),
-                  ...methods.SKINS.normal,
-                ].map((method) => (
-                  <ProviderCard
-                    key={method.id}
-                    logo={method.metadata?.icon}
-                    name={method.metadata?.name}
-                    providers={[method.provider]}
-                    disabled={method.disabledCashierMethods.includes("DEPOSIT")}
-                    onClick={() => handleProvider.crypto(method)}
-                  />
-                ))}
-            </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-light-4">
+            <span>Skins</span>
           </div>
-        )}
+          <div className="grid grid-cols-3 gap-2 max-md:grid-cols-1">
+            {methods &&
+              [
+                ...methods.SKINS.featured.flatMap((group) => group.methods),
+                ...methods.SKINS.normal,
+              ].map((method) => (
+                <ProviderCard
+                  key={method.id}
+                  logo={method.metadata?.icon}
+                  name={method.metadata?.name}
+                  providers={[method.provider]}
+                  disabled={method.disabledCashierMethods.includes("DEPOSIT")}
+                  onClick={() => handleProvider.crypto(method)}
+                />
+              ))}
+          </div>
+        </div>
 
         <div className="flex animate-fade-in flex-col gap-4">
           <AffiliateCode />

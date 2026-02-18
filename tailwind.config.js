@@ -256,12 +256,10 @@ module.exports = {
           "0%": {
             transform: "translateX(20%)",
             opacity: "0",
-            scale: "0.7",
           },
           "100%": {
             transform: "translateX(0)",
             opacity: "1",
-            scale: "1",
           },
         },
         "slide-in-left": {
