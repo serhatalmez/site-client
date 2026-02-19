@@ -23,10 +23,10 @@ import {
   numberToColorWihoutBait,
 } from "@/utils/number-to-color";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
 import BetListItem from "./bet-list-item";
 import { getMultiplierColor } from "./helpers/bet-container-utils";
 import { getBetsWithColor } from "./helpers/utils";
-import { CoinDisplayer } from "@/components/coin-displayer";
 
 interface IColorsThatPlayed {
   color: RouletteColorsEnum;
@@ -179,7 +179,7 @@ const BetContainer = ({
 
                     <span className="text-sm font-semibold">
                       {colorsThatPlayed.some((bet) => bet.color === color) ? (
-                        <span className="flex flex-col items-center gap-1">
+                        <span className="flex flex-col items-center gap-1 text-light-2">
                           BET PLACED
                         </span>
                       ) : (
@@ -243,3 +243,4 @@ const BetContainer = ({
 };
 
 export { BetContainer };
+
