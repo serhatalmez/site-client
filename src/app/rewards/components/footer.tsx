@@ -33,7 +33,7 @@ const CreatorProgramBanner = () => {
               <Button
                 variant="ghost"
                 onClick={() =>
-                  window.open("https://discord.gg/BqP5qeUkv6", "_blank")
+                  window.open("https://discord.gg/csgodiamonds", "_blank")
                 }
                 className="flex items-center gap-2 bg-purple-2 font-semibold text-dark-4"
               >

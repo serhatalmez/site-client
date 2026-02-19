@@ -1,14 +1,13 @@
 import { defineMessage } from "@lingui/core/macro";
 
 import CaseBattles from "@/icons/battles.svg";
-import Bluesky from "@/icons/bluesky.svg";
 import Cases from "@/icons/cases.svg";
 import Discord from "@/icons/discord.svg";
+import Instagram from "@/icons/instagram.svg";
 import Mines from "@/icons/mines.svg";
 import Spin from "@/icons/spin.svg";
 import Twitter from "@/icons/twitter.svg";
 import Upgrader from "@/icons/upgrader.svg";
-
 import type { FooterMenuItemType } from "../types/footer";
 
 const Games: FooterMenuItemType[] = [
@@ -127,19 +126,22 @@ const Community: FooterMenuItemType[] = [
       id: "footer.community.twitter",
       message: "Twitter",
     }),
-    href: "https://x.com/csgoldbet",
+    href: "https://x.com/csgodiamondscom",
     external: true,
     icon: Twitter,
   },
   {
-    name: defineMessage({ id: "footer.community.bluesky", message: "Bluesky" }),
-    href: "https://bsky.app/profile/csgold.bsky.social",
+    name: defineMessage({
+      id: "footer.community.instagram",
+      message: "Instagram",
+    }),
+    href: "https://www.instagram.com/csgodiamondscom/",
     external: true,
-    icon: Bluesky,
+    icon: Instagram,
   },
   {
     name: defineMessage({ id: "footer.community.discord", message: "Discord" }),
-    href: "https://discord.gg/Q654UnUqU7",
+    href: "https://discord.gg/csgodiamonds",
     external: true,
     icon: Discord,
   },
