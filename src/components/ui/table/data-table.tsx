@@ -50,6 +50,7 @@ interface DataTableProps<TData, TValue> {
   sortFields?: SortingState;
   headerClassName?: string;
   headClassName?: string;
+  cellClassName?: string;
   onClick?: (row: TData) => void; // Add onClick prop
 }
 
@@ -67,6 +68,7 @@ export function DataTable<TData, TValue>({
   sortFields = [], // Default value for sortFields
   headerClassName,
   headClassName,
+  cellClassName,
   onClick, // Add onClick to props
 }: DataTableProps<TData, TValue>) {
   const setPageSize = onPageSizeChange;
@@ -169,7 +171,7 @@ export function DataTable<TData, TValue>({
                   onClick={() => handleClick(row.original)}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className={cellClassName}>
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext(),

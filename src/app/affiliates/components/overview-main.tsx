@@ -169,6 +169,7 @@ export default function OverviewMain({
             onSortingChange={() => {}}
             headerClassName="bg-dark-2 p-3"
             headClassName="p-4"
+            cellClassName="px-4"
           />
         </div>
       </div>
