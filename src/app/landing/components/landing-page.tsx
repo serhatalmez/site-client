@@ -24,11 +24,6 @@ const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const gameLinks = [
   {
-    name: "Battles",
-    imagePath: "/assets/house_games/battles.webp",
-    path: "/battles",
-  },
-  {
     name: "Dice",
     imagePath: "/assets/house_games/dice.webp",
     path: "/dice",
@@ -77,6 +72,7 @@ const alternativeGameLinks = [
     name: "Battles",
     imagePath: "/assets/house_games/battles.webp",
     path: "/battles",
+    mobileWeight: 99,
   },
   {
     name: "Cases",
@@ -84,12 +80,6 @@ const alternativeGameLinks = [
     path: "/cases",
     isComingSoon: false,
     mobileWeight: 0,
-  },
-  {
-    name: "Battles",
-    imagePath: "/assets/house_games/battles.webp",
-    path: "/battles",
-    mobileWeight: 99,
   },
 ];
 
