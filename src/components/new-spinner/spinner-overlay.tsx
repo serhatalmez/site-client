@@ -13,7 +13,7 @@ const VARIANT_COLORS = {
 } as const;
 
 const ARROW_BASE_CLASSES =
-  "absolute px-2 flex items-center justify-between [&>svg]:h-auto [&>svg]:!size-4 [&>svg]:text-[var(--spinner-selector-color)] ";
+  "absolute px-2 flex items-center justify-between [&>svg]:h-auto [&>svg]:!size-3.5 [&>svg]:text-[var(--spinner-selector-color)] ";
 
 interface SpinnerOverlayProps {
   variant?: "default" | "group" | "team" | "normal";

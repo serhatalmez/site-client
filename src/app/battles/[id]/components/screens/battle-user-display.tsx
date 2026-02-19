@@ -14,22 +14,20 @@ interface BattleUserDisplayProps {
 const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="rounded-full ring-1 ring-offset-8 ring-offset-dark-2 ring-green-1/25 bg-dark-5">
-        {user && (
-          <UserAvatar
-            imageSrc={user.avatar}
-            alt={
-              user.isBot ? botToName(user.seat) : user.username || "User Avatar"
-            }
-            className={cn(
-              "size-12 rounded-full bg-dark-2 text-light-1",
-              user.isBot && BOT_COLORS[user.seat % BOT_COLORS.length],
-            )}
-            size={48}
-            facehashSize={36}
-          />
-        )}
-      </div>
+      {user && (
+        <UserAvatar
+          imageSrc={user.avatar}
+          alt={
+            user.isBot ? botToName(user.seat) : user.username || "User Avatar"
+          }
+          className={cn(
+            "size-12 rounded-full bg-dark-2 text-light-1",
+            user.isBot && BOT_COLORS[user.seat % BOT_COLORS.length],
+          )}
+          size={48}
+          facehashSize={36}
+        />
+      )}
 
       {!user && (
         <div className="text-center text-sm font-semibold text-light-3">
@@ -37,7 +35,11 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
         </div>
       )}
       {user && (
-        <div className="flex items-center justify-center font-semibold text-white gap-0.5">
+        <div className="inline-flex items-center justify-center font-semibold text-white gap-2">
+          <span className="truncate w-full max-w-20 mb-0.5">
+            {formatName(user.seat, user.id, user.username)}
+          </span>
+
           {!user.isBot && (
             <LevelArea
               level={user.currentLevel.level}
@@ -46,10 +48,6 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
               size={"sm"}
             />
           )}
-
-          <span className="truncate w-full">
-            {formatName(user.seat, user.id, user.username)}
-          </span>
         </div>
       )}
     </div>

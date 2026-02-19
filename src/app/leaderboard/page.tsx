@@ -66,7 +66,7 @@ export default function LeaderboardPage() {
             <div className="flex flex-col md:gap-6 gap-3">
               <h1 className="md:text-4xl font-bold text-light-1 inline-flex md:gap-2.5 max-md:flex-col">
                 <CoinDisplayer
-                  amount={leaderboards[activeTab].prizeDistribution.reduce(
+                  amount={leaderboards[activeTab]?.prizeDistribution.reduce(
                     (acc, prize) => acc + prize,
                     0,
                   )}

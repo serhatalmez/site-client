@@ -20,10 +20,10 @@ const SkinColorToClass: Record<string, { glow: string }> = {
 };
 
 const RouletteColorToImage: Record<string, string> = {
-  RED: "/assets/spin_tiles/T.webp",
-  BLACK: "/assets/spin_tiles/CT.webp",
-  BAIT: "/assets/spin_tiles/T_Bait.webp",
-  GOLD: "/assets/spin_tiles/Gold.webp",
+  RED: "/assets/spin_tiles/T.png",
+  BLACK: "/assets/spin_tiles/CT.png",
+  BAIT: "/assets/spin_tiles/T_Bait.png",
+  GOLD: "/assets/spin_tiles/Gold.png",
 };
 
 const LIVE_QUERY_KEYS = {

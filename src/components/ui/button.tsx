@@ -1,3 +1,5 @@
+"use client";
+
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
@@ -5,6 +7,9 @@ import Link from "next/link";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { useAppStore } from "@/features/app/store";
+import { useShallow } from "zustand/react/shallow";
+import { useRouter } from "next/navigation";
 
 const buttonVariants = cva(
   "z-10 inline-flex items-center justify-center text-sm gap-2 whitespace-nowrap rounded-lg font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none disabled:pointer-events-none disabled:text-opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 disabled:cursor-not-allowe disabled:brightness-75",
@@ -61,6 +66,7 @@ export interface ButtonProps
   asChild?: boolean;
   loading?: boolean;
   href?: string;
+  needsAuth?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -73,10 +79,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       disabled = false,
       loading = false,
       href,
+      needsAuth = false,
       ...props
     },
     ref,
   ) => {
+    const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+    const router = useRouter();
+
     const isDisabled = loading || disabled;
 
     // If href is provided, use Link component
@@ -91,6 +101,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               className,
             }),
           )}
+          onClick={(e) => {
+            if (needsAuth && !me) {
+              e.preventDefault();
+
+              router.push("?m=sso_modal"); // Redirect to login page with modal query
+            }
+          }}
         >
           {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
           {props.children}
@@ -112,6 +129,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={isDisabled || loading}
         {...props}
+        onClick={(e) => {
+          if (needsAuth && !me) {
+            e.preventDefault();
+            router.push("?m=sso_modal"); // Redirect to login page with modal query
+          } else {
+            props.onClick?.(e);
+          }
+        }}
       >
         {props.children}
       </Comp>

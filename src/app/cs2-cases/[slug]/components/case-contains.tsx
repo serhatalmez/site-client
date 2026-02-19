@@ -1,3 +1,5 @@
+"use client";
+
 import ItemCard from "@/components/item-card";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { getPriceColorKey } from "@/utils/price-to-color";

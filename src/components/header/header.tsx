@@ -33,6 +33,7 @@ import { ConfigurableSnow } from "../snow-assets";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
 import { CoinDisplayer } from "../coin-displayer";
+import { GlowEffect } from "../glow-effect";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
@@ -152,6 +153,8 @@ const Header = () => {
 
   const [userBalance, setUserBalance] = useState<number | null>(null);
   const lastBalanceRef = useRef<number | null>(null);
+  const [showBalanceGlow, setShowBalanceGlow] = useState(false);
+  const glowTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (
@@ -171,12 +174,35 @@ const Header = () => {
     ) {
       const diff = currentBalance - userBalance;
 
-      if (diff > 0) toggleBalanceUpdate(diff.toFixed(2));
+      if (diff > 0) {
+        toggleBalanceUpdate(diff.toFixed(2));
+
+        // Trigger glow effect
+        setShowBalanceGlow(true);
+
+        // Clear existing timeout if any
+        if (glowTimeoutRef.current) {
+          clearTimeout(glowTimeoutRef.current);
+        }
+
+        // Hide glow after animation completes
+        glowTimeoutRef.current = setTimeout(() => {
+          setShowBalanceGlow(false);
+        }, 2000);
+      }
     }
 
     lastBalanceRef.current = currentBalance;
     setUserBalance(currentBalance);
   }, [me]);
+
+  useEffect(() => {
+    return () => {
+      if (glowTimeoutRef.current) {
+        clearTimeout(glowTimeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="sticky top-0 z-0 mb-0 flex h-[80px] !max-h-[80px] w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding will-change-transform">
@@ -208,9 +234,20 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <motion.div className="bg-dark-1 flex flex-row items-center gap-1.5 rounded-md px-4 h-10">
-                <CoinDisplayer amount={userBalance ?? 0} animate />
-              </motion.div>
+              <div className="relative h-11 p-0.5 rounded-lg">
+                {showBalanceGlow && (
+                  <GlowEffect
+                    colors={["#00ff6a"]}
+                    mode="balance"
+                    blur="medium"
+                    duration={1}
+                    className="rounded-lg"
+                  />
+                )}
+                <div className="bg-dark-1 flex items-center rounded-md z-10 size-full px-4 relative">
+                  <CoinDisplayer amount={userBalance ?? 0} animate />
+                </div>
+              </div>
 
               <Button
                 variant="green"

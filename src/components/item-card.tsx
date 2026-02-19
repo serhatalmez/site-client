@@ -68,7 +68,11 @@ const ItemCard = React.memo<ItemCardProps>(
 
     // Memoize CSS custom properties to prevent object recreation
     const customStyles = useMemo(
-      () => ({ "--main-color": colorSet.main }) as React.CSSProperties,
+      () =>
+        ({
+          "--main-color": colorSet.main,
+          order: index !== undefined ? index : "initial",
+        }) as React.CSSProperties,
       [colorSet.main],
     );
 

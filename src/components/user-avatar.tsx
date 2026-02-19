@@ -31,7 +31,7 @@ const UserAvatar = ({
         height: size,
       }}
       className={cn(
-        "overflow-hidden cursor-pointer select-none",
+        "overflow-hidden cursor-pointer select-none bg-dark-2",
         borderColor && `border border-${borderColor}`,
         rounded ? `rounded-${rounded}` : "rounded-md",
         className,

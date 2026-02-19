@@ -6,15 +6,15 @@ export const getImagePath = (number: number) => {
 
   switch (color) {
     case "red":
-      return `/assets/spin_tiles/T.webp`;
+      return `/assets/spin_tiles/T.png`;
     case "black":
-      return `/assets/spin_tiles/CT.webp`;
+      return `/assets/spin_tiles/CT.png`;
     case "gold":
-      return `/assets/spin_tiles/Gold.webp`;
+      return `/assets/spin_tiles/Gold.png`;
     case "bait_red":
-      return `/assets/spin_tiles/T_Bait.webp`;
+      return `/assets/spin_tiles/T_Bait.png`;
     case "bait_black":
-      return `/assets/spin_tiles/CT_Bait.webp`;
+      return `/assets/spin_tiles/CT_Bait.png`;
   }
 };
 

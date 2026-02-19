@@ -21,12 +21,17 @@ interface RakebackProps {
 }
 
 const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
+  const [claimed, setClaimed] = React.useState(false);
+
   const {
     mutate: claimRakebackMutation,
     isPending,
     isSuccess,
   } = useMutation({
     mutationFn: claimRakeback,
+    onSuccess: () => {
+      setClaimed(true);
+    },
   });
 
   return (
@@ -36,7 +41,7 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
         <div className="p-6 bg-dark-1 flex w-full rounded-lg gap-6 items-center h-full">
           <RakebackEmblem className="size-[50px] shrink-0" />
           <div className="flex flex-col justify-between self-stretch">
-            <p className="text-white font-semibold text-lg inline-flex items-center gap-3">
+            <span className="text-white font-semibold text-lg inline-flex items-center gap-3">
               <Trans id="rewards.rakeback.rakeback">Instant Rakeback</Trans>
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
@@ -53,7 +58,7 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
                   </TooltipTrigger>
                 </Tooltip>
               </TooltipProvider>
-            </p>
+            </span>
             <p className="text-xs text-light-4">
               <Trans id="rewards.rakeback.description">
                 Earn commission from every bet you place.
@@ -71,13 +76,23 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
           </div> */}
           <Button
             variant="green"
-            className="flex-1 max-w-32 ml-auto"
+            className="w-auto ml-auto"
             loading={isPending}
             onClick={() => claimRakebackMutation()}
             disabled={rakeAmount <= 0 || isPending || isSuccess}
           >
-            <Trans id="rewards.rakeback.claim">Claim</Trans>
-            <CoinDisplayer amount={rakeAmount} className="text-black" />
+            {isPending ? (
+              <Trans id="rewards.rakeback.claiming">Claiming...</Trans>
+            ) : isSuccess ? (
+              <Trans id="rewards.rakeback.claimed">Claimed</Trans>
+            ) : rakeAmount > 0 ? (
+              <>
+                <Trans id="rewards.rakeback.claim">Claim</Trans>
+                <CoinDisplayer amount={rakeAmount} className="text-black" />
+              </>
+            ) : (
+              <Trans id="rewards.rakeback.no_rake">No Rake to Claim</Trans>
+            )}
           </Button>
         </div>
         <div className="p-6 bg-dark-1 flex rounded-lg items-center gap-6 whitespace-nowrap">
@@ -86,7 +101,7 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
             <Trans id="rewards.rakeback.vip">VIP Bonus</Trans>
             <TooltipProvider delayDuration={0}>
               <Tooltip>
-                <TooltipContent side="top" className="max-w-xs">
+                <TooltipContent side="top">
                   <p className="text-xs text-light-2">
                     <Trans id="rewards.rakeback.vipTooltip">
                       VIP members receive an exclusive rakeback bonus on all
@@ -101,7 +116,7 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
             </TooltipProvider>
           </p>
           <Button variant="link" className="!px-4">
-            <Trans id="rewards.rakeback.learn_more">Learn More</Trans>
+            <Trans id="rewards.rakeback.coming_soon">Coming Soon</Trans>
           </Button>
         </div>
       </div>

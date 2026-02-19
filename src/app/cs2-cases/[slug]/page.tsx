@@ -1,18 +1,22 @@
+"use client";
+
 import { GameType } from "@/features/site/types";
 
 import CaseContains from "./components/case-contains";
 import GameHeader from "@/components/game-header";
 import { getCaseBySlug } from "@/features/battles/domain";
 import { SpinnerWithControls } from "./components/spinner-with-controls";
+import { useQuery } from "@tanstack/react-query";
+import { useParams } from "next/navigation";
 
-export default async function CasesPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
+export default function CasesPage() {
+  const { slug } = useParams<{ slug: string }>();
 
-  const caseData = (await getCaseBySlug(slug)).data || null;
+  const caseData = useQuery({
+    queryKey: ["caseData", slug],
+    queryFn: () => getCaseBySlug(slug),
+    enabled: !!slug,
+  }).data?.data;
 
   if (!caseData) return null;
 

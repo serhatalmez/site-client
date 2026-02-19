@@ -95,46 +95,40 @@ export function SidebarMenuSection({
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
-        <div className="overflow-hidden gap-4 flex flex-col">
+        <div className="overflow-hidden flex flex-col">
           {Array.isArray(items)
             ? items.map((item) => (
-                <div
-                  key={item.name.id}
-                  className="flex w-full items-center last:mb-4"
-                >
-                  <Link
-                    href={item.href}
-                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-4 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
-                    aria-current={
-                      pathname.startsWith(item.href) ? "true" : "false"
+                <Link
+                  href={item.href}
+                  className="group/section flex w-full items-center justify-start !gap-2 py-2 last:pb-4 first:pt-0 overflow-hidden px-4 text-sm text-light-4 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
+                  aria-current={
+                    pathname.startsWith(item.href) ? "true" : "false"
+                  }
+                  key={item.href}
+                  onClick={(e) => {
+                    if (item.href === "?a=support") {
+                      e.preventDefault();
+                      item.action?.();
+                      return;
                     }
-                    onClick={(e) => {
-                      if (item.href === "?a=support") {
-                        e.preventDefault();
-                        item.action?.();
-                        return;
-                      }
 
-                      if (!isDesktop) {
-                        useAppStore.setState((state) => ({
-                          sidebarStates: {
-                            ...state.sidebarStates,
-                            main: false,
-                          },
-                        }));
-                      }
-                    }}
-                  >
-                    {item.icon && (
-                      <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1" />
-                    )}
-                    <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
-                      {item.href === "?a=support"
-                        ? "Support"
-                        : i18n._(item.name)}
-                    </span>
-                  </Link>
-                </div>
+                    if (!isDesktop) {
+                      useAppStore.setState((state) => ({
+                        sidebarStates: {
+                          ...state.sidebarStates,
+                          main: false,
+                        },
+                      }));
+                    }
+                  }}
+                >
+                  {item.icon && (
+                    <item.icon className="!size-3.5 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1" />
+                  )}
+                  <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
+                    {item.href === "?a=support" ? "Support" : i18n._(item.name)}
+                  </span>
+                </Link>
               ))
             : items}
         </div>

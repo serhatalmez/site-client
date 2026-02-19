@@ -170,7 +170,7 @@ export function AppChat() {
       >
         <Button
           variant={"secondary"}
-          className="absolute !top-[90vh] -left-9 pl-3 -z-10 max-lg:hidden"
+          className="absolute !top-[70vh] -left-9 pl-3 -z-10 max-lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
         >
           <Chat />

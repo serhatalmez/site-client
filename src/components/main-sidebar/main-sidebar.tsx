@@ -105,16 +105,16 @@ export function AppSidebar() {
             variants={{
               enter: (open: boolean) => ({
                 opacity: 0,
-                x: open ? 40 : -40,
+                x: open ? 20 : -20,
               }),
               center: {
                 opacity: 1,
                 x: 0,
-                transition: { delay: 0.3 },
+                transition: { delay: 0.2 },
               },
               exit: (open: boolean) => ({
                 opacity: 0,
-                x: open ? -40 : 40,
+                x: open ? -20 : 20,
                 transition: !open
                   ? { delay: 0.1 }
                   : { delay: 0, duration: 0.1 },
