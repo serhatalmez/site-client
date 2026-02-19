@@ -65,7 +65,7 @@ const RankCard = ({ rank }: RankCardProps) => {
           <div className="h-1.5 w-full rounded-full bg-[#272C3A]"></div>
         </div>
       </div>
-      <div className="flex size-full flex-col gap-6 rounded-lg border border-white/5 p-6 bg-dark-1">
+      <div className="flex size-full flex-col gap-3 rounded-lg border border-white/5 p-6 bg-dark-1">
         <div className="flex w-full flex-col items-center gap-2">
           <div className="flex w-full flex-col gap-0.5">
             <div className="flex w-full items-center gap-2">
@@ -184,10 +184,10 @@ const RewardsLoggedOut = () => {
             <Trans id="rewards.ranks.title.2">Advantages</Trans>
           </h2>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="flex size-full items-center gap-4 rounded-lg border border-white/5 bg-dark-1 p-4">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsHere className="size-6 text-primary" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsHere className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.3">
                       Always Here For You
@@ -203,10 +203,10 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-4 rounded-lg border border-white/5 bg-dark-1 p-4">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsMedal className="size-6 text-primary" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsMedal className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.4">
                       Personal Concierge Service
@@ -222,10 +222,10 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-4 rounded-lg border border-white/5 bg-dark-1 p-4">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsSparks className="size-6 text-primary" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsSparks className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.5">
                       Hassle-Free Benefits
@@ -241,10 +241,10 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-4 rounded-lg border border-white/5 bg-dark-1 p-4">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsBonuses className="size-6 text-primary" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsBonuses className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.6">Bonuses</Trans>
                   </div>
