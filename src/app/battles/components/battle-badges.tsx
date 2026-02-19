@@ -11,8 +11,8 @@ import type { CaseBattleInterface } from "@/features/battles/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
 import Bolt from "@/icons/bolt.svg";
 import Clover from "@/icons/clover.svg";
+import Dice from "@/icons/dice.svg";
 import DiscountIcon from "@/icons/discount.svg";
-import Logo from "@/icons/logo.svg";
 import PortionIcon from "@/icons/portion.svg";
 import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
@@ -107,10 +107,11 @@ const BattleBadges = ({
               <div
                 className={cn(
                   baseClass,
+                  "size-[22px]",
                   "bg-[#4EFFF3]/10 shadow-[inset_0_1px_0px_rgba(78,_255,_243,_0.1)]",
                 )}
               >
-                <Logo className="text-[#4EFFF3] size-3.5" />
+                <Dice className="text-[#4EFFF3] size-2.5" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
