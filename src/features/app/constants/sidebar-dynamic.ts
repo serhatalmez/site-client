@@ -4,11 +4,10 @@ import { Crisp } from "crisp-sdk-web";
 import Affiliates from "@/icons/affiliates.svg";
 import CaseBattles from "@/icons/battles.svg";
 import Cases from "@/icons/cases.svg";
+import RedeemCode from "@/icons/coins_stack.svg";
 import Dice from "@/icons/dice.svg";
-import Leaderboard from "@/icons/leaderboard.svg";
 import Marketplace from "@/icons/marketplace.svg";
 import Mines from "@/icons/mines.svg";
-import RedeemCode from "@/icons/redeem.svg";
 import Rewards from "@/icons/rewards.svg";
 import Spin from "@/icons/spin.svg";
 import SupportIcon from "@/icons/support.svg";
@@ -30,7 +29,7 @@ const iconMap: Record<string, any> = {
   upgrader: Upgrader,
   affiliates: Affiliates,
   rewards: Rewards,
-  leaderboard: Leaderboard,
+  leaderboard: Trophy,
   vault: Vault,
   redeem_code: RedeemCode,
   support: SupportIcon,

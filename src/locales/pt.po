@@ -130,8 +130,8 @@ msgstr "Configurações da conta"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
-#~ msgid "affiliate.banners.create"
-#~ msgstr "Criar"
+msgid "affiliate.banners.create"
+msgstr "Criar"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
@@ -145,8 +145,8 @@ msgstr "Configurações da conta"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
-#~ msgid "affiliate.banners.title"
-#~ msgstr "Banners de Afiliados"
+msgid "affiliate.banners.title"
+msgstr "Banners de Afiliados"
 
 #. js-lingui-explicit-id
 #: src/components/modals/create-affiliate-branding.tsx
@@ -984,6 +984,26 @@ msgstr "Restrinja sua conta temporariamente se você achar que precisa de uma pa
 #: src/app/profile/components/safety.tsx
 msgid "cashier.lock.title"
 msgstr "Bloqueio do caixa"
+
+#. js-lingui-explicit-id
+#: src/components/modals/cashier-modals/tabs/cashier-promocode.tsx
+msgid "cashier.promocode.desc.1"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/cashier-modals/tabs/cashier-promocode.tsx
+msgid "cashier.promocode.desc.2"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/cashier-modals/tabs/cashier-promocode.tsx
+msgid "cashier.promocode.redeem"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/cashier-modals/tabs/cashier-promocode.tsx
+msgid "cashier.promocode.title"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/transactions.tsx
@@ -1842,6 +1862,31 @@ msgstr "Bem-vindo de volta,"
 #~ msgstr "Exclusivo"
 
 #. js-lingui-explicit-id
+#: src/components/modals/leaderboard-details.tsx
+msgid "leaderboard.modal.description"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/leaderboard-details.tsx
+msgid "leaderboard.modal.prizepool"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/leaderboard-details.tsx
+msgid "leaderboard.modal.yourpoints"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/leaderboard-details.tsx
+msgid "leaderboard.modal.yourposition"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/leaderboard-details.tsx
+msgid "leaderboard.modal.yourrewards"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
 msgid "leaderboard.timer.days"
 msgstr "Dias"
@@ -1979,21 +2024,26 @@ msgstr "2. Não compartilhe informações pessoais nem peça detalhes privados d
 
 #. js-lingui-explicit-id
 #: src/app/mines/game/bet-input/mines-bet-container.tsx
+msgid "mines.autoComingSoon"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/mines/game/bet-input/mines-manual-container.tsx
 msgid "mines.number_of_mines"
 msgstr "Número de minas"
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/mines/game/bet-input/mines-manual-container.tsx
 msgid "minesBetContainer.cashout"
 msgstr "Saque"
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/mines/game/bet-input/mines-manual-container.tsx
 msgid "minesBetContainer.placeBet"
 msgstr "Fazer aposta"
 
 #. js-lingui-explicit-id
-#: src/app/mines/game/bet-input/mines-bet-container.tsx
+#: src/app/mines/game/bet-input/mines-manual-container.tsx
 msgid "minesBetContainer.playAmount"
 msgstr "Valor da jogada"
 
@@ -2033,7 +2083,7 @@ msgid "navbar.notifications"
 msgstr "Notificações"
 
 #. js-lingui-explicit-id
-#: src/components/main-sidebar/main-sidebar.tsx
+#: src/components/main-sidebar/inner-sidebar-open.tsx
 msgid "navbar.rewards"
 msgstr "Recompensas"
 
@@ -2741,38 +2791,38 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.amethyst.case"
-msgstr "Capa Ametista Exclusiva"
+#~ msgid "rewards.ranks.amethyst.case"
+#~ msgstr "Capa Ametista Exclusiva"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.amethyst.previous"
-msgstr "Vantagens anteriores"
+#~ msgid "rewards.ranks.amethyst.previous"
+#~ msgstr "Vantagens anteriores"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.amethyst.vip"
-msgstr "Benefícios VIP"
+#~ msgid "rewards.ranks.amethyst.vip"
+#~ msgstr "Benefícios VIP"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.archer.case"
-msgstr "Capa exclusiva Archer"
+#~ msgid "rewards.ranks.archer.case"
+#~ msgstr "Capa exclusiva Archer"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.archer.rakeback"
-msgstr "Caixa com 15% de Rakeback"
+#~ msgid "rewards.ranks.archer.rakeback"
+#~ msgstr "Caixa com 15% de Rakeback"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.centurion.case"
-msgstr "Capa Centurion Exclusiva"
+#~ msgid "rewards.ranks.centurion.case"
+#~ msgstr "Capa Centurion Exclusiva"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.centurion.rakeback"
-msgstr "Caixa de Rakeback de 15%"
+#~ msgid "rewards.ranks.centurion.rakeback"
+#~ msgstr "Caixa de Rakeback de 15%"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
@@ -2796,43 +2846,68 @@ msgstr "Nossa equipe de especialistas está pronta a qualquer hora, dia ou noite
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.emperor.case"
-msgstr "Capa Emperor Exclusiva"
+msgid "rewards.ranks.emerald.vip"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.emperor.previous"
-msgstr "Vantagens anteriores"
+#~ msgid "rewards.ranks.emperor.case"
+#~ msgstr "Capa Emperor Exclusiva"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.emperor.vip"
-msgstr "Benefícios VIP"
+#~ msgid "rewards.ranks.emperor.previous"
+#~ msgstr "Vantagens anteriores"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.gladiator.case"
-msgstr "Caixa Exclusiva do Gladiador"
+#~ msgid "rewards.ranks.emperor.vip"
+#~ msgstr "Benefícios VIP"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.gladiator.rakeback"
-msgstr "Caixa de Rakeback de 15%"
+#~ msgid "rewards.ranks.gladiator.case"
+#~ msgstr "Caixa Exclusiva do Gladiador"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.senator.bonuses"
-msgstr "Bônus Personalizados"
+#~ msgid "rewards.ranks.gladiator.rakeback"
+#~ msgstr "Caixa de Rakeback de 15%"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.senator.case"
-msgstr "Case Senator Exclusivo"
+msgid "rewards.ranks.iron.daily_case"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
-msgid "rewards.ranks.senator.previous"
-msgstr "Benefícios anteriores"
+msgid "rewards.ranks.iron.rakeback"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.platinum.bonuses"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+msgid "rewards.ranks.previous"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+#~ msgid "rewards.ranks.senator.bonuses"
+#~ msgstr "Bônus Personalizados"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+#~ msgid "rewards.ranks.senator.case"
+#~ msgstr "Case Senator Exclusivo"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/logged-out.tsx
+#~ msgid "rewards.ranks.senator.previous"
+#~ msgstr "Benefícios anteriores"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/logged-out.tsx
@@ -2964,7 +3039,7 @@ msgid "sidebar.games.upgrader.desc"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/main-sidebar/main-sidebar.tsx
+#: src/components/main-sidebar/inner-sidebar-open.tsx
 msgid "sidebar.header.casino"
 msgstr "Casino"
 
@@ -2979,7 +3054,7 @@ msgstr "Casino"
 #~ msgstr "Jogos"
 
 #. js-lingui-explicit-id
-#: src/components/main-sidebar/main-sidebar.tsx
+#: src/components/main-sidebar/inner-sidebar-open.tsx
 msgid "sidebar.header.sports"
 msgstr "Esportes"
 
@@ -3067,7 +3142,7 @@ msgid "sidebar.more.vault.desc"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/components/main-sidebar/main-sidebar.tsx
+#: src/components/main-sidebar/inner-sidebar-open.tsx
 msgid "sidebar.section.games"
 msgstr "Jogos"
 
@@ -3077,7 +3152,7 @@ msgstr "Jogos"
 #~ msgstr "Mais"
 
 #. js-lingui-explicit-id
-#: src/components/main-sidebar/main-sidebar.tsx
+#: src/components/main-sidebar/inner-sidebar-open.tsx
 msgid "sidebar.section.platform"
 msgstr "Plataforma"
 
