@@ -8,7 +8,6 @@ import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppStore } from "@/features/app/store";
-import { DiceAutobetDefaultSettings } from "@/features/dice/const";
 import { DiceAutobetSettings } from "@/features/dice/types";
 import Auto from "@/icons/auto.svg";
 import Coin from "@/icons/coin.svg";
@@ -267,4 +266,3 @@ const DiceBetContainer = ({
 };
 
 export { DiceBetContainer };
-

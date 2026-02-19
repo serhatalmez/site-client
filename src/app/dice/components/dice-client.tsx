@@ -29,6 +29,7 @@ const DiceClient = () => {
   const autoBetStateRef = useRef({
     isRunning: false,
     originalBetAmount: 0,
+    currentBetAmount: 0,
   });
   const houseEdge = {
     DICE: 0.05,
@@ -172,12 +173,13 @@ const DiceClient = () => {
   }, []);
 
   const handleAutoBetResult = useCallback(
-    (betResult: DiceBetResult, currentAmount: number) => {
-      const { isRunning, originalBetAmount } = autoBetStateRef.current;
+    (betResult: DiceBetResult) => {
+      const { isRunning, originalBetAmount, currentBetAmount } =
+        autoBetStateRef.current;
 
       if (!isRunning) return;
 
-      let nextBetAmount = currentAmount;
+      let nextBetAmount = currentBetAmount;
 
       if (betResult.won) {
         soundManager.play(SOUND_KEYS.DICE_WIN);
@@ -189,7 +191,7 @@ const DiceClient = () => {
         ) {
           nextBetAmount = Number(
             (
-              currentAmount *
+              currentBetAmount *
               (1 + autoBetSettings.onWin.increaseBy / 100)
             ).toFixed(2),
           );
@@ -207,7 +209,7 @@ const DiceClient = () => {
         ) {
           nextBetAmount = Number(
             (
-              currentAmount *
+              currentBetAmount *
               (1 + autoBetSettings.onLoss.increaseBy / 100)
             ).toFixed(2),
           );
@@ -225,35 +227,58 @@ const DiceClient = () => {
         return;
       }
 
+      autoBetStateRef.current.currentBetAmount = nextBetAmount;
+
       setGameData((prev) => ({
         ...prev,
         amount: nextBetAmount,
       }));
 
-      // Place next bet immediately without any delay
       setTimeout(() => {
-        if (autoBetStateRef.current.isRunning) {
-          handlePlaceBet();
-        }
+        if (!autoBetStateRef.current.isRunning) return;
+        if (!me || !serverInfo) return;
+
+        placeBet({
+          amount: nextBetAmount,
+          multiplier: backendMultiplier,
+          rollType: gameData.rollType,
+          fastAnimation: true,
+        } as DiceBetInterface);
       }, 350);
     },
-    [autoBetSettings, stopAutobet, serverInfo],
+    [
+      autoBetSettings,
+      stopAutobet,
+      serverInfo,
+      me,
+      placeBet,
+      backendMultiplier,
+      gameData.rollType,
+    ],
   );
 
-  const handlePlaceBet = useCallback(() => {
-    if (!isAutoBetting) {
-      soundManager.play(SOUND_KEYS.DICE_PLACE_BET);
-    }
-    if (!me || !serverInfo) return;
-    if (gameData.amount <= 0) return;
-    const betData = {
-      amount: gameData.amount,
-      multiplier: backendMultiplier,
-      rollType: gameData.rollType,
-      fastAnimation: isAutoBetting ? true : gameData.fastAnimation,
-    } as DiceBetInterface;
-    placeBet(betData);
-  }, [me, serverInfo, gameData, backendMultiplier, isAutoBetting, placeBet]);
+  const handlePlaceBet = useCallback(
+    (amountOverride?: number) => {
+      const isAuto = autoBetStateRef.current.isRunning;
+
+      if (!isAuto) {
+        soundManager.play(SOUND_KEYS.DICE_PLACE_BET);
+      }
+      if (!me || !serverInfo) return;
+
+      const finalAmount = amountOverride ?? gameData.amount;
+      if (finalAmount <= 0) return;
+
+      const betData = {
+        amount: finalAmount,
+        multiplier: backendMultiplier,
+        rollType: gameData.rollType,
+        fastAnimation: isAuto ? true : gameData.fastAnimation,
+      } as DiceBetInterface;
+      placeBet(betData);
+    },
+    [me, serverInfo, gameData, backendMultiplier, placeBet],
+  );
 
   const handleStartAutobet = useCallback(() => {
     if (!me || !serverInfo) return;
@@ -262,6 +287,7 @@ const DiceClient = () => {
     autoBetStateRef.current = {
       isRunning: true,
       originalBetAmount: gameData.amount,
+      currentBetAmount: gameData.amount,
     };
 
     setIsAutoBetting(true);
@@ -297,7 +323,7 @@ const DiceClient = () => {
           gameState: "idle",
         }));
 
-        handleAutoBetResult(betResult, gameData.amount);
+        handleAutoBetResult(betResult);
       } else {
         setTimeout(() => {
           setGameData((prev) => ({
@@ -334,7 +360,7 @@ const DiceClient = () => {
         timeoutIdsRef.current.push(timeoutId);
       }
     },
-    [isAutoBetting, gameData.amount, handleAutoBetResult],
+    [isAutoBetting, handleAutoBetResult],
   );
 
   const getWinChance = (multiplier: number, houseEdge = 0.05) => {
