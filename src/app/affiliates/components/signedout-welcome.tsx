@@ -15,7 +15,7 @@ function SignedoutWelcome() {
     <div className="flex size-full justify-center">
       <div className="flex w-full flex-col gap-5 relative">
         <div className="relative flex w-full flex-col gap-6 rounded-xl border border-white/10 bg-dark-4 p-6">
-          <div className="absolute right-0 h-full w-[500px] top-0">
+          <div className="absolute right-0 h-full w-[500px] top-0 max-md:w-full max-md:opacity-20">
             <Image
               src={"/assets/affiliates/promocontainer.webp"}
               alt="Affiliate Promo"
@@ -42,12 +42,12 @@ function SignedoutWelcome() {
           <div className="text-xs font-semibold text-light-4">
             <Trans id="affiliates.logged_out.how_it_works">How It Works</Trans>
           </div>
-          <div className="flex gap-3 w-full">
+          <div className="flex max-md:flex-col gap-3 w-full">
             <div className="flex flex-col overflow-hidden rounded-xl w-full">
               <div className="flex bg-[#002C1D] text-green-5 w-full text-xs px-4 py-3">
                 <Trans id="affiliates.logged_out.step_1">Step 1</Trans>
               </div>
-              <div className="flex flex-col gap-6 p-6 bg-dark-1">
+              <div className="flex flex-col gap-4 p-4 bg-dark-1">
                 <div className="flex gap-2.5 items-center">
                   <Code className="!size-4 text-light-3" />
                   <p className="text-lg text-light-1 font-bold">Create Code</p>
@@ -63,7 +63,7 @@ function SignedoutWelcome() {
               <div className="flex bg-[#002C1D] text-green-5 w-full text-xs px-4 py-3">
                 <Trans id="affiliates.logged_out.step_2">Step 2</Trans>
               </div>
-              <div className="flex flex-col gap-6 p-6 bg-dark-1">
+              <div className="flex flex-col gap-4 p-4 bg-dark-1">
                 <div className="flex gap-2.5 items-center">
                   <Link className="!size-4 text-light-3" />
                   <p className="text-lg text-light-1 font-bold">
@@ -81,7 +81,7 @@ function SignedoutWelcome() {
               <div className="flex bg-[#002C1D] text-green-5 w-full text-xs px-4 py-3">
                 <Trans id="affiliates.logged_out.step_3">Step 3</Trans>
               </div>
-              <div className="flex flex-col gap-6 p-6 bg-dark-1">
+              <div className="flex flex-col gap-4 p-4 bg-dark-1">
                 <div className="flex gap-2.5 items-center">
                   <Tip className="!size-4 text-light-3" />
                   <p className="text-lg text-light-1 font-bold">
@@ -101,7 +101,7 @@ function SignedoutWelcome() {
           <div className="text-xs font-semibold text-light-4">
             <Trans id="affiliates.logged_out.tiers">Tiers</Trans>
           </div>
-          <div className="grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1">
+          <div className="grid grid-cols-3 gap-5 max-md:grid-cols-1">
             {TierList.map((tier, i) => (
               <TierCard key={i} tier={tier} locked={false} />
             ))}

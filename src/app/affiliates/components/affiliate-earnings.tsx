@@ -17,7 +17,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
 
   return (
     <>
-      <div className="flex w-full items-center justify-between rounded-lg bg-[#003625] p-6 h-full">
+      <div className="flex w-full items-center justify-between rounded-lg bg-[#003625] p-6 h-full max-md:col-span-2">
         <div className="flex flex-col justify-between gap-3">
           <div className="flex items-center gap-1">
             <CoinIcon className="size-4" />

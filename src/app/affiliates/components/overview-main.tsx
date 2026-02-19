@@ -68,7 +68,7 @@ export default function OverviewMain({
 
   return (
     <div className="flex w-full flex-col gap-8">
-      <div className="flex w-auto gap-4 bg-dark-1 rounded-lg p-4">
+      <div className="flex w-auto gap-4 rounded-lg p-4 max-md:grid max-md:grid-cols-1">
         <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">
           <div className="relative flex size-16 items-center justify-center">
             <div className="absolute left-0 top-0 size-16 rounded-full border border-green-5 opacity-10"></div>
@@ -84,7 +84,7 @@ export default function OverviewMain({
             </div>
           </div>
         </div>
-        <div className="flex flex-col justify-center gap-1">
+        <div className="flex flex-col justify-around max-md:gap-4">
           <div className="flex items-center gap-2">
             <LevelArea
               level={me.currentLevel.level}
@@ -103,7 +103,7 @@ export default function OverviewMain({
         <span className="text-xs font-semibold text-light-4">
           <Trans id="affiliates.statistics">Statistics</Trans>
         </span>
-        <div className="flex gap-3">
+        <div className="flex gap-3 max-md:flex-col">
           <div className="flex flex-col p-6 gap-6 rounded-lg border border-[#202430] bg-dark-1 w-full">
             <Tabs
               tabs={[
@@ -123,8 +123,8 @@ export default function OverviewMain({
               variant="dark"
             />
           </div>
-          <div className="flex flex-col gap-3 min-w-[300px]">
-            <div className="flex w-full items-center justify-between rounded-lg bg-dark-1 p-6 h-full">
+          <div className="flex flex-col gap-3 min-w-[300px] max-md:grid max-md:grid-cols-2">
+            <div className="flex w-full items-center justify-between rounded-lg bg-dark-1 p-6 h-full max-md:col-span-2">
               <div className="flex flex-col justify-between gap-3">
                 <div className="flex items-center gap-1">
                   <div className="font-bold text-white">{affiliate.code}</div>
