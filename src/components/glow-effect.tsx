@@ -12,7 +12,8 @@ export type GlowEffectProps = {
     | "breathe"
     | "colorShift"
     | "flowHorizontal"
-    | "static";
+    | "static"
+    | "balance";
   blur?:
     | number
     | "softest"
@@ -86,6 +87,17 @@ export function GlowEffect({
         ...(transition ?? {
           ...BASE_TRANSITION,
           repeatType: "mirror" as const,
+        }),
+      },
+    },
+    balance: {
+      background: `${colors[0]}`,
+      scale: [1 * scale, 1.02 * scale, 1 * scale],
+      opacity: [0, 1, 0],
+      transition: {
+        ...(transition ?? {
+          ...BASE_TRANSITION,
+          repeat: Infinity,
         }),
       },
     },

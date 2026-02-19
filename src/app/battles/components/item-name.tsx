@@ -122,7 +122,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
 
       <span
         className={cn(
-          "w-full truncate text-ellipsis px-1 text-sm *:text-center font-semibold text-white text-nowrap",
+          "w-full truncate text-ellipsis px-1 text-sm text-center font-semibold text-white text-nowrap",
           skinNameStyles,
         )}
         style={{ color: colorSet.main }}

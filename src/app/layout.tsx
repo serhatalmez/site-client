@@ -138,7 +138,7 @@ async function AppContent({ children }: { children: React.ReactNode }) {
   return (
     <>
       <UserHydrator user={user} />
-      <CrispWithNoSSR />
+    <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen touch-manipulation">
         {settings.themeName === "diamonds" && <AppSidebar />}

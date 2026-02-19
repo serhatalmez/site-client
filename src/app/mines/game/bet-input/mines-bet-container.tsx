@@ -101,7 +101,7 @@ function MinesBetContainer({
   const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
 
   return (
-    <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
+    <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-8">
       <Tabs
         tabs={[
           {

@@ -72,6 +72,7 @@ const DiceBetContainer = ({
         onTabChange={(index: number) => {
           setSelectedTab(index === 0 ? "manual" : "auto");
         }}
+        buttonClassName="w-full"
         showContent={false}
         variant="gray"
       />

@@ -32,7 +32,7 @@ import { shouldUseGoldItem } from "@/app/battles/lib/spinner";
 const SpinnerWithControls = ({
   caseData,
 }: {
-  caseData: CaseWithSkinsInterface;
+  caseData?: CaseWithSkinsInterface;
 }) => {
   const [caseAmount, setCaseAmount] = useState(1);
 
@@ -161,6 +161,10 @@ const SpinnerWithControls = ({
     },
   });
 
+  if (!caseData) {
+    return null;
+  }
+
   return (
     <div className="grid gap-4 grid-cols-[1fr_4fr] max-md:grid-cols-1 w-full">
       <div className="relative flex flex-col bg-dark-1 rounded-lg p-4 min-w-[300px]">
@@ -198,6 +202,7 @@ const SpinnerWithControls = ({
         <div className="flex mt-4 flex-col gap-2">
           <Button
             variant="green"
+            needsAuth
             className="z-20 flex items-center justify-center w-full"
             onClick={() => {
               if (!caseData.id) return;
@@ -226,6 +231,7 @@ const SpinnerWithControls = ({
               variant={state.isFastSpin ? "toggleEnabled" : "toggleDisabled"}
               size={"icon"}
               className="shrink-0"
+              needsAuth
               onClick={() =>
                 setState((prev) => ({ ...prev, isFastSpin: !prev.isFastSpin }))
               }

@@ -24,6 +24,11 @@ const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const gameLinks = [
   {
+    name: "Battles",
+    imagePath: "/assets/house_games/battles.webp",
+    path: "/battles",
+  },
+  {
     name: "Dice",
     imagePath: "/assets/house_games/dice.webp",
     path: "/dice",
@@ -53,7 +58,6 @@ const gameLinks = [
     path: "/cases",
     mobileWeight: 0,
   },
-
   {
     name: "Upgrader",
     imagePath: "/assets/house_games/upgrader.webp",
@@ -69,6 +73,11 @@ const gameLinks = [
 ];
 
 const alternativeGameLinks = [
+  {
+    name: "Battles",
+    imagePath: "/assets/house_games/battles.webp",
+    path: "/battles",
+  },
   {
     name: "Cases",
     imagePath: "/assets/house_games/cases.webp",
@@ -144,7 +153,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
 
-        <Carousel>
+        <Carousel disableSnap>
           <CarouselContent className="gap-2">
             {(useAlternative ? alternativeGameLinks : gameLinks)
               .sort((a, b) => (isMobile ? b.mobileWeight - a.mobileWeight : 0))

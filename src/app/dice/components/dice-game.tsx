@@ -239,7 +239,7 @@ const DiceGame = ({
               variant="transparent"
               icon={XMarkFull}
               iconClassName="left-2.5"
-              className="text-sm font-bold text-light-1 p-0 px-9"
+              className="text-sm font-bold text-light-1 p-0 pl-9"
             />
           </div>
         </div>
@@ -253,18 +253,15 @@ const DiceGame = ({
               setRoll(newRoll as RollType);
             }}
           >
-            <div className="flex h-8 px-2.5 items-center gap-2">
+            <div className="flex h-8 px-2.5 items-center gap-3">
               <DownArrow
                 className={cn(
                   "text-[#68E699] size-[14px]",
                   roll === ("OVER" as RollType) && "rotate-180",
                 )}
               />
-              <span className="capitalize font-bold text-sm text-light-1">
-                {roll.toLowerCase()}{" "}
-                {roll === ("OVER" as RollType)
-                  ? (100 - percentage).toFixed(0)
-                  : percentage.toFixed(0)}
+              <span className="capitalize font-bold text-sm  text-light-1 tabular-nums">
+                {roll.toLowerCase()}
               </span>
             </div>
           </div>
@@ -292,7 +289,7 @@ const DiceGame = ({
               variant="transparent"
               icon={Percentage}
               iconClassName="left-2.5"
-              className="text-sm font-bold text-light-1 p-0 px-9"
+              className="text-sm font-bold text-light-1 p-0 pl-9"
             />
           </div>
         </div>

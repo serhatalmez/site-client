@@ -70,7 +70,7 @@ const CaseItem = ({
         </TooltipTrigger>
         <TooltipContent>
           <div className="flex flex-col gap-1 items-center">
-            <p className="font-semibold text-light-3 max-w-24 truncate ">
+            <p className="font-semibold text-light-4 max-w-24 truncate ">
               {battleCase.name}
             </p>
             <CoinDisplayer amount={battleCase.price} />

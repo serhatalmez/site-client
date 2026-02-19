@@ -43,7 +43,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
   };
 
   return (
-    <div className={cn("flex w-ful justify-end items-end gap-3 md:gap-12")}>
+    <div className={cn("flex w-full justify-end items-end gap-3 md:gap-12")}>
       {displayOrder.map((orderIndex, idx) => {
         const entry = entries[orderIndex];
         const position = orderIndex + 1;
@@ -52,7 +52,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
           <div
             key={entry.user.id}
             className={
-              "relative flex flex-col items-center justify-end w-full h-full"
+              "relative flex flex-col items-center justify-end w-[calc((100%/3)-0.5rem)] md:w-[calc((100%/3)-2rem)] shrink-0 h-full"
             }
             style={{
               zIndex: position - idx,
@@ -79,7 +79,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
               )}
               {position}
             </div>
-            <div className="flex items-center flex-col w-full gap-px">
+            <div className="flex items-center flex-col w-full gap-px shrink-0">
               <div className="py-3 px-4 bg-light-5 flex items-center justify-between max-md:justify-center w-full">
                 <p className="text-xs font-medium text-light-4 max-md:hidden">
                   User
@@ -89,7 +89,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
                   className="gap-3 max-md:hidden"
                   nameRankClassName="gap-3"
                 />
-                <p className="text-xs truncate font-semibold text-light-4 max-lg:block hidden">
+                <p className="text-xs truncate font-semibold text-light-4 max-md:block hidden">
                   {entry.user.username}
                 </p>
               </div>

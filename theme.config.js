@@ -41,8 +41,8 @@ const themes = {
         { id: "rewards", href: "/rewards" },
         { id: "affiliates", href: "/affiliates" },
         { id: "leaderboard", href: "/leaderboard" },
-        { id: "vault", href: "?m=vault" },
-        { id: "redeem_code", href: "?m=redeem_affiliate" },
+        { id: "vault", href: "?m=vault", needsAuth: true },
+        { id: "redeem_code", href: "?m=redeem_affiliate", needsAuth: true },
         { id: "support", href: "?a=support", hasAction: true },
       ],
       // Event cards configuration

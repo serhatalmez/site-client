@@ -18,6 +18,9 @@ export type CarouselContextType = {
   itemsCount: number;
   setItemsCount: (newItemsCount: number) => void;
   disableDrag: boolean;
+  disableSnap: boolean;
+  isDragging: boolean;
+  setIsDragging: (isDragging: boolean) => void;
 };
 
 const CarouselContext = createContext<CarouselContextType | undefined>(
@@ -37,6 +40,7 @@ export type CarouselProviderProps = {
   initialIndex?: number;
   onIndexChange?: (newIndex: number) => void;
   disableDrag?: boolean;
+  disableSnap?: boolean;
 };
 
 function CarouselProvider({
@@ -44,9 +48,11 @@ function CarouselProvider({
   initialIndex = 0,
   onIndexChange,
   disableDrag = false,
+  disableSnap = false,
 }: CarouselProviderProps) {
   const [index, setIndex] = useState<number>(initialIndex);
   const [itemsCount, setItemsCount] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
 
   const handleSetIndex = (newIndex: number) => {
     setIndex(newIndex);
@@ -65,6 +71,9 @@ function CarouselProvider({
         itemsCount,
         setItemsCount,
         disableDrag,
+        disableSnap,
+        isDragging,
+        setIsDragging,
       }}
     >
       {children}
@@ -79,6 +88,7 @@ export type CarouselProps = {
   index?: number;
   onIndexChange?: (newIndex: number) => void;
   disableDrag?: boolean;
+  disableSnap?: boolean;
   edgeGradient?: boolean;
   edgeGradientClassName?: string;
 };
@@ -90,6 +100,7 @@ function Carousel({
   index: externalIndex,
   onIndexChange,
   disableDrag = false,
+  disableSnap = false,
   edgeGradient = false,
   edgeGradientClassName,
 }: CarouselProps) {
@@ -109,6 +120,7 @@ function Carousel({
       initialIndex={currentIndex}
       onIndexChange={handleIndexChange}
       disableDrag={disableDrag}
+      disableSnap={disableSnap}
     >
       <div className={cn("group/hover relative", className)}>
         <div className="overflow-hidden">{children}</div>
@@ -242,14 +254,26 @@ export type CarouselContentProps = {
   children: ReactNode;
   className?: string;
   transition?: Transition;
+  disableSnap?: boolean;
 };
 
 function CarouselContent({
   children,
   className,
   transition,
+  disableSnap: disableSnapProp = false,
 }: CarouselContentProps) {
-  const { index, setIndex, setItemsCount, disableDrag } = useCarousel();
+  const {
+    index,
+    setIndex,
+    setItemsCount,
+    disableDrag: disableDragContext,
+    disableSnap: disableSnapContext,
+    setIsDragging,
+  } = useCarousel();
+  const disableSnap = disableSnapProp || disableSnapContext;
+  // When disableSnap is enabled, force drag to be enabled
+  const disableDrag = disableSnap ? false : disableDragContext;
   const [visibleItemsCount, setVisibleItemsCount] = useState(1);
   const dragX = useMotionValue(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -287,6 +311,10 @@ function CarouselContent({
   }, [itemsLength, setItemsCount]);
 
   const onDragEnd = () => {
+    if (disableSnap) {
+      return;
+    }
+
     const x = dragX.get();
     const containerWidth = containerRef.current?.clientWidth || 0;
     const itemWidth =
@@ -309,30 +337,52 @@ function CarouselContent({
   return (
     <motion.div
       drag={disableDrag ? false : "x"}
-      dragElastic={disableDrag ? 0 : 0.12}
+      dragElastic={disableDrag ? 0 : disableSnap ? 0 : 0.12}
       dragConstraints={
         disableDrag
           ? undefined
-          : {
-              left: 0,
-              right: 0,
-            }
+          : disableSnap
+            ? { left: -Infinity, right: 0 }
+            : {
+                left: 0,
+                right: 0,
+              }
       }
-      dragMomentum={disableDrag ? undefined : true}
+      dragMomentum={disableDrag ? undefined : disableSnap ? false : true}
       style={{
         x: disableDrag ? undefined : dragX,
       }}
-      animate={{
-        translateX: `-${index * (100 / visibleItemsCount)}%`,
+      animate={
+        disableSnap
+          ? {}
+          : {
+              translateX: `-${index * (100 / visibleItemsCount)}%`,
+            }
+      }
+      onDragStart={() => {
+        setIsDragging(true);
       }}
-      onDragEnd={disableDrag ? undefined : onDragEnd}
-      transition={
-        transition || {
-          damping: 24,
-          stiffness: 120,
-          mass: 0.9,
-          type: "spring",
+      onDragEnd={(event, info) => {
+        setIsDragging(false);
+        if (!disableDrag) {
+          onDragEnd();
         }
+      }}
+      transition={
+        transition ||
+        (disableSnap
+          ? {
+              damping: 50,
+              stiffness: 40,
+              mass: 1.5,
+              type: "spring",
+            }
+          : {
+              damping: 24,
+              stiffness: 120,
+              mass: 0.9,
+              type: "spring",
+            })
       }
       className={cn(
         "flex items-center",
@@ -352,9 +402,20 @@ export type CarouselItemProps = {
 };
 
 function CarouselItem({ children, className }: CarouselItemProps) {
+  const { isDragging } = useCarousel();
+
   return (
     <motion.div
       className={cn("min-w-0 shrink-0 grow-0 overflow-hidden", className)}
+      onClick={(e) => {
+        if (isDragging) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+      style={{
+        pointerEvents: isDragging ? "none" : "auto",
+      }}
     >
       {children}
     </motion.div>

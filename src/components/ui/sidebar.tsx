@@ -83,8 +83,8 @@ const Sidebar = React.forwardRef<
             side={side}
           >
             <div className={cn("flex size-full flex-col", className)}>
-              {children}
-            </div>
+            {children}
+          </div>
           </SheetContent>
         </Sheet>
       );

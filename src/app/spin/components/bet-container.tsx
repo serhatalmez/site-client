@@ -35,17 +35,17 @@ interface IColorsThatPlayed {
 
 const tileImages = {
   [RouletteColorsEnum.RED]: [
-    "/assets/spin_tiles/T.webp",
-    "/assets/spin_tiles/T_Bait.webp",
+    "/assets/spin_tiles/T.png",
+    "/assets/spin_tiles/T_Bait.png",
   ],
   [RouletteColorsEnum.BLACK]: [
-    "/assets/spin_tiles/CT.webp",
-    "/assets/spin_tiles/CT_Bait.webp",
+    "/assets/spin_tiles/CT.png",
+    "/assets/spin_tiles/CT_Bait.png",
   ],
-  [RouletteColorsEnum.GOLD]: ["/assets/spin_tiles/Gold.webp"],
+  [RouletteColorsEnum.GOLD]: ["/assets/spin_tiles/Gold.png"],
   [RouletteColorsEnum.BAIT]: [
-    "/assets/spin_tiles/T_Bait.webp",
-    "/assets/spin_tiles/CT_Bait.webp",
+    "/assets/spin_tiles/T_Bait.png",
+    "/assets/spin_tiles/CT_Bait.png",
   ],
 };
 
