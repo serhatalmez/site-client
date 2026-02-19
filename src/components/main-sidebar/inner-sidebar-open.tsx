@@ -26,7 +26,6 @@ import { Button } from "../ui/button";
 import { Loader } from "../loader";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 import EventCardNew from "./event-card-new";
-import { useFetchInfoUser } from "@/features/rewards/hooks/useFetchInfoUser";
 
 interface RewardsCase {
   id: string;
@@ -39,7 +38,6 @@ interface RewardsCase {
 }
 
 interface InnerSidebarOpenProps {
-  me: any;
   onDailyClaimMutation: (riskType: DailyCaseRiskType) => void;
   onRankCaseViewMutation: (caseId: number, keysAmount: number) => void;
   onToggleSidebar: () => void;
@@ -47,14 +45,12 @@ interface InnerSidebarOpenProps {
 }
 
 export function InnerSidebarOpen({
-  me,
   onDailyClaimMutation,
   onRankCaseViewMutation,
   onToggleSidebar,
   pathname,
 }: InnerSidebarOpenProps) {
   const router = useRouter();
-  const { data: rewardsResponse, isLoading } = useFetchInfoUser(!!me);
 
   const Games = useMemo(() => getGames(), []);
   const More = useMemo(() => getMore(), []);
@@ -65,8 +61,6 @@ export function InnerSidebarOpen({
     platform: true,
     rewards: false,
   });
-
-  const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
   // Merge all reward cases into a single array
   const allRewardsCases = useMemo((): RewardsCase[] => {
@@ -85,36 +79,8 @@ export function InnerSidebarOpen({
       });
     });
 
-    // Bonus cases with keys
-    rewardsResponse?.data?.bonusCases?.forEach((bonusCase: any) => {
-      if ((bonusCase.keysAmount ?? 0) > 0) {
-        cases.push({
-          id: `bonus-${bonusCase.case.id}`,
-          type: "bonus",
-          caseId: bonusCase.case.id,
-          name: bonusCase.case.name,
-          imageUrl: bonusCase.case.imageUrl || "/placeholder-image.png",
-          keysAmount: bonusCase.keysAmount,
-        });
-      }
-    });
-
-    // Level cases with keys
-    rewardsResponse?.data?.levelCases?.forEach((levelCase: any) => {
-      if ((levelCase.keysAmount ?? 0) > 0) {
-        cases.push({
-          id: `level-${levelCase.case.id}`,
-          type: "level",
-          caseId: levelCase.case.id,
-          name: levelCase.case.name,
-          imageUrl: levelCase.case.imageUrl || "/placeholder-image.png",
-          keysAmount: levelCase.keysAmount,
-        });
-      }
-    });
-
     return cases;
-  }, [rewardsResponse]);
+  }, []);
 
   const handleCaseClick = (rewardsCase: RewardsCase) => {
     if (rewardsCase.type === "daily") {
@@ -178,12 +144,7 @@ export function InnerSidebarOpen({
           }
           items={
             <div>
-              {isLoading && (
-                <div className="flex size-full items-center justify-center py-4">
-                  <Loader />
-                </div>
-              )}
-              {!isLoading && allRewardsCases.length > 0 && (
+              {allRewardsCases.length > 0 && (
                 <div className="flex flex-col gap-3 last:mb-3">
                   {allRewardsCases.map((rewardsCase) => (
                     <div
