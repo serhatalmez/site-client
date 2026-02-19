@@ -1,5 +1,6 @@
 import type { IAffiliate } from "@/features/affiliates/types";
 
+import AffiliateFAQ from "./affiliate-faq";
 import TierCard from "./tier-card";
 
 interface TierProps {
@@ -8,64 +9,64 @@ interface TierProps {
   commission: string;
   wagered: number;
   minimumReferrals: number;
-  color: string;
-  gradientColor: string;
 }
 
 const TierList: TierProps[] = [
   {
-    name: "Rookie",
-    icon: "https://cdn.csgold.bet/assets/v2/affiliates/tiers/rank-1.png",
-    commission: "5%",
+    name: "Tier 1",
+    icon: "assets/affiliates/tiers/Tier1.png",
+    commission: "3%",
     wagered: 0,
-    minimumReferrals: 10,
-    color: "#D665FE",
-    gradientColor: "#34283B",
+    minimumReferrals: 1,
   },
   {
-    name: "High Roller",
-    icon: "https://cdn.csgold.bet/assets/v2/affiliates/tiers/rank-2.png",
-    commission: "10%",
-    wagered: 2000,
-    minimumReferrals: 10,
-    color: "#FF8433",
-    gradientColor: "#3B3028",
+    name: "Tier 2",
+    icon: "assets/affiliates/tiers/Tier2.png",
+    commission: "4%",
+    wagered: 5000,
+    minimumReferrals: 5,
   },
   {
-    name: "Ace",
-    icon: "https://cdn.csgold.bet/assets/v2/affiliates/tiers/rank-3.png",
-    commission: "15%",
-    wagered: 15000,
-    minimumReferrals: 10,
-    color: "#5BADF9",
-    gradientColor: "#283958",
+    name: "Tier 3",
+    icon: "assets/affiliates/tiers/Tier3.png",
+    commission: "5%",
+    wagered: 20000,
+    minimumReferrals: 5,
   },
   {
-    name: "Pit Boss",
-    icon: "https://cdn.csgold.bet/assets/v2/affiliates/tiers/rank-4.png",
-    commission: "20%",
+    name: "Tier 4",
+    icon: "assets/affiliates/tiers/Tier4.png",
+    commission: "6%",
     wagered: 50000,
     minimumReferrals: 10,
-    color: "#7454FF",
-    gradientColor: "#312243",
   },
   {
-    name: "Jackpot",
-    icon: "https://cdn.csgold.bet/assets/v2/affiliates/tiers/rank-5.png",
-    commission: "25%",
+    name: "Tier 5",
+    icon: "assets/affiliates/tiers/Tier5.png",
+    commission: "7%",
+    wagered: 100000,
+    minimumReferrals: 10,
+  },
+  {
+    name: "Tier 6",
+    icon: "assets/affiliates/tiers/Tier6.png",
+    commission: "8%",
     wagered: 250000,
-    minimumReferrals: 10,
-    color: "#FFC91A",
-    gradientColor: "#312A22",
+    minimumReferrals: 15,
   },
   {
-    name: "Legend of Luck",
-    icon: "https://cdn.csgold.bet/assets/v2/affiliates/tiers/rank-6.png",
-    commission: "30%",
+    name: "Tier 7",
+    icon: "assets/affiliates/tiers/Tier7.png",
+    commission: "9%",
+    wagered: 500000,
+    minimumReferrals: 15,
+  },
+  {
+    name: "Tier 8",
+    icon: "assets/affiliates/tiers/Tier8.png",
+    commission: "10%",
     wagered: 1000000,
-    minimumReferrals: 10,
-    color: "#5C6EFF",
-    gradientColor: "#222656",
+    minimumReferrals: 20,
   },
 ];
 
@@ -83,14 +84,17 @@ export default function Tiers({ affiliate }: { affiliate: IAffiliate | null }) {
   // }
 
   return (
-    <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
-      {TierList.map((tier, i) => (
-        <TierCard
-          key={i}
-          tier={tier}
-          locked={affiliate ? affiliate.level - 1 < i : true}
-        />
-      ))}
+    <div className="flex flex-col gap-8">
+      <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
+        {TierList.map((tier, i) => (
+          <TierCard
+            key={i}
+            tier={tier}
+            locked={affiliate ? affiliate.level - 1 < i : true}
+          />
+        ))}
+      </div>
+      <AffiliateFAQ />
     </div>
   );
 }

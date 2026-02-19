@@ -10,7 +10,7 @@ import { msg } from "@lingui/core/macro";
 
 export const questions = [
   {
-    title: msg`Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.`,
-    answer: msg`Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.`,
+    title: msg`Which referrals are counted?`,
+    answer: msg`Only referrals that are under your affiliate code and have deposited at least once in the last 30 days are counted.`,
   },
 ];

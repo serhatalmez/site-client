@@ -7,7 +7,7 @@ import Tiers from "@/app/affiliates/components/tiers";
 import { Tabs } from "@/components/tabs";
 import type { IAffiliate } from "@/features/affiliates/types";
 import type { IUser } from "@/features/user/types";
-import Eye from "@/icons/eye.svg";
+import Affiliates from "@/icons/affiliates.svg";
 import TiersIcon from "@/icons/tiers.svg";
 import OverviewMain from "./overview-main";
 
@@ -17,7 +17,7 @@ const Overview = ({ me, affiliate }: { me: IUser; affiliate: IAffiliate }) => {
   const tabs = [
     {
       name: <Trans id="referrals.overview">Overview</Trans>,
-      icon: Eye,
+      icon: Affiliates,
       content: <OverviewMain me={me} affiliate={affiliate} />,
       id: "overview",
     },

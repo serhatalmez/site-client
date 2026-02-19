@@ -7,6 +7,7 @@ import Link from "@/icons/link.svg";
 import Tip from "@/icons/tip-rain.svg";
 import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
+import AffiliateFAQ from "./affiliate-faq";
 import TierCard from "./tier-card";
 
 function SignedoutWelcome() {
@@ -43,7 +44,7 @@ function SignedoutWelcome() {
           </div>
           <div className="flex gap-3 w-full">
             <div className="flex flex-col overflow-hidden rounded-xl w-full">
-              <div className="flex bg-[#2C1100] border-b border-white/10 text-[#FF7700] w-full text-xs px-4 py-3">
+              <div className="flex bg-[#002C1D] text-green-5 w-full text-xs px-4 py-3">
                 <Trans id="affiliates.logged_out.step_1">Step 1</Trans>
               </div>
               <div className="flex flex-col gap-6 p-6 bg-dark-1">
@@ -59,7 +60,7 @@ function SignedoutWelcome() {
               </div>
             </div>
             <div className="flex flex-col overflow-hidden rounded-xl w-full">
-              <div className="flex bg-[#001D2C] border-b border-white/10 text-[#00AAFF] w-full text-xs px-4 py-3">
+              <div className="flex bg-[#002C1D] text-green-5 w-full text-xs px-4 py-3">
                 <Trans id="affiliates.logged_out.step_2">Step 2</Trans>
               </div>
               <div className="flex flex-col gap-6 p-6 bg-dark-1">
@@ -77,7 +78,7 @@ function SignedoutWelcome() {
               </div>
             </div>
             <div className="flex flex-col overflow-hidden rounded-xl w-full">
-              <div className="flex bg-[#002C12] border-b border-white/10 text-[#00FF6A] w-full text-xs px-4 py-3">
+              <div className="flex bg-[#002C1D] text-green-5 w-full text-xs px-4 py-3">
                 <Trans id="affiliates.logged_out.step_3">Step 3</Trans>
               </div>
               <div className="flex flex-col gap-6 p-6 bg-dark-1">
@@ -106,23 +107,7 @@ function SignedoutWelcome() {
             ))}
           </div>
         </div>
-        <div className="flex w-full flex-col gap-4">
-          <div className="text-xs font-semibold text-light-4">
-            <Trans id="affiliates.logged_out.faq">
-              Frequently Asked Questions
-            </Trans>
-          </div>
-          <div className="flex flex-col gap-3">
-            {questions.map((question, index) => (
-              <AccordionItem
-                key={`faq-${index}`}
-                id={`faq-${index}`}
-                title={question.title.message || ""}
-                content={question.answer.message || ""}
-              />
-            ))}
-          </div>
-        </div>
+        <AffiliateFAQ />
       </div>
     </div>
   );
