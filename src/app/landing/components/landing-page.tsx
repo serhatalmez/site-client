@@ -27,37 +27,44 @@ const gameLinks = [
     name: "Dice",
     imagePath: "/assets/house_games/dice.webp",
     path: "/dice",
+    mobileWeight: 0,
   },
   {
     name: "Spin",
     imagePath: "/assets/house_games/spin.webp",
     path: "/spin",
+    mobileWeight: 0,
   },
   {
     name: "Mines",
     imagePath: "/assets/house_games/mines.webp",
     path: "/mines",
+    mobileWeight: 0,
   },
   {
     name: "Battles",
     imagePath: "/assets/house_games/battles.webp",
     path: "/battles",
+    mobileWeight: 99,
   },
   {
     name: "Cases",
     imagePath: "/assets/house_games/cases.webp",
     path: "/cases",
+    mobileWeight: 0,
   },
 
   {
     name: "Upgrader",
     imagePath: "/assets/house_games/upgrader.webp",
     path: "/upgrader",
+    mobileWeight: 0,
   },
   {
     name: "Sports",
     imagePath: "/assets/house_games/sports.webp",
     path: "/match-betting",
+    mobileWeight: 0,
   },
 ];
 
@@ -67,11 +74,13 @@ const alternativeGameLinks = [
     imagePath: "/assets/house_games/cases.webp",
     path: "/cases",
     isComingSoon: false,
+    mobileWeight: 0,
   },
   {
     name: "Battles",
     imagePath: "/assets/house_games/battles.webp",
     path: "/battles",
+    mobileWeight: 99,
   },
 ];
 
@@ -85,6 +94,8 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       me: state.me,
     })),
   );
+
+  const { isMobile } = useDeviceSize();
 
   const { data } = useQuery({
     queryKey: [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES, "createdAt", "desc"],
@@ -135,8 +146,9 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
 
         <Carousel>
           <CarouselContent className="gap-2">
-            {(useAlternative ? alternativeGameLinks : gameLinks).map(
-              (game, index) => (
+            {(useAlternative ? alternativeGameLinks : gameLinks)
+              .sort((a, b) => (isMobile ? b.mobileWeight - a.mobileWeight : 0))
+              .map((game, index) => (
                 <CarouselItem key={index} className="flex-none !pt-2">
                   <GameCard
                     key={index}
@@ -145,8 +157,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
                     imagePath={game.imagePath}
                   />
                 </CarouselItem>
-              ),
-            )}
+              ))}
           </CarouselContent>
         </Carousel>
       </div>
