@@ -8,6 +8,7 @@ import { Modal } from "@/components/modal";
 import { getClientSeedPair } from "@/features/fairness/domains";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { useRouter } from "next/navigation";
 
 import { u } from "motion/react-m";
 import CopyableField from "../copyable-field";
@@ -15,7 +16,7 @@ import { Label } from "../ui/label";
 
 function ProvablyFairModal() {
   const { isOpen, closeModal, data } = useModal(EModalType.PROVABLY_FAIR);
-
+  const router = useRouter();
   const formatDate = (date: string) => {
     return new Date(date).toLocaleString();
   };
@@ -30,6 +31,11 @@ function ProvablyFairModal() {
       refetch();
     }
   }, [data?.callSeedPair, refetch]);
+
+  const redirectToProvablyFair = () => {
+    router.push("/provably-fair");
+    closeModal();
+  };
 
   // Return null if modal should not be shown
   if (!isOpen) return null;
@@ -50,7 +56,7 @@ function ProvablyFairModal() {
       className="!w-[400px]"
     >
       <div>
-        {seedPair?.data && (
+        {seedPair?.data ? (
           <div>
             <div className="flex flex-col gap-4">
               <div className="group flex flex-col gap-3">
@@ -99,6 +105,30 @@ function ProvablyFairModal() {
               </div>
             </div>
           </div>
+        ) : (
+          <>
+            {!data.data?.id && (
+              <div className="flex flex-col items-center justify-center h-16 gap-2 my-2">
+                <span className="text-light-4 text-sm text-center font-medium">
+                  <Trans id="provably-fair-modal.no_data">
+                    No provably fair data available, if you're a visitor, try
+                    logging in and checking again.
+                  </Trans>
+                </span>
+                <p className="text-light-4 text-sm text-center font-medium">
+                  You can also check out our{" "}
+                  <span
+                    className="text-light-2 underline cursor-pointer"
+                    onClick={redirectToProvablyFair}
+                  >
+                    Provably Fair
+                  </span>{" "}
+                  page for more information on how our provably fair system
+                  works.
+                </p>
+              </div>
+            )}
+          </>
         )}
 
         <div className="flex flex-col gap-4 mt-4">
