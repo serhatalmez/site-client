@@ -43,7 +43,7 @@ const UpgraderResult = ({
       onClick={clearSkin}
     >
       <div
-        className="relative flex h-full items-center justify-center pr-16"
+        className="relative flex h-full items-center justify-center 2xl:pr-16"
         // style={{ background: circleBackground }}
       >
         <div className="absolute flex h-full items-center justify-center">

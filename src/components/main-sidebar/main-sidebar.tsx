@@ -124,7 +124,6 @@ export function AppSidebar() {
             custom={open}
           >
             <InnerSidebarOpen
-              me={me}
               pathname={pathname}
               onDailyClaimMutation={(riskType) =>
                 claimDailyCaseMutation.mutate(riskType)

@@ -245,6 +245,9 @@ const GameSpinner = React.memo(function GameSpinner({
 
   const generateInitialItems = useCallback(() => {
     if (!crate) return;
+
+    isGoldenSpinActiveRef.current = false;
+
     // Stable base seed per game/seat/crate to avoid unintended reorders between phases
     const itemSeed = `${gameMode}-${crate.id}-${round}-${seat}`;
     const generatedItems = generateItems({
