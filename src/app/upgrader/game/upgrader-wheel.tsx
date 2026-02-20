@@ -460,7 +460,7 @@ const UpgraderWheel = ({
 
                     <p className="text-light-2 text-sm font-bold">
                       {rollType === "OVER"
-                        ? `${oddsShown.toFixed(4)} - 100.0000`
+                        ? `${(100 - oddsShown).toFixed(4)} - 100.0000`
                         : `0.0000 - ${oddsShown.toFixed(4)}`}
                     </p>
 
