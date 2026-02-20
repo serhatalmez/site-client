@@ -464,8 +464,7 @@ export default function BattleClient() {
                     }));
                   },
                   (serverInfo?.caseTimings?.POST_GAME_SPIN || 5000) +
-                    // (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
-                    10000,
+                    (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
                 );
               } else {
                 return battleBeforeReplay;

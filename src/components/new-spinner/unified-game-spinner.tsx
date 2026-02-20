@@ -148,15 +148,16 @@ const GameSpinner = React.memo(function GameSpinner({
       correctionDuration: isFastSpin
         ? SPINNER_CONSTANTS.FAST_CORRECTION_DURATION
         : SPINNER_CONSTANTS.CORRECTION_DURATION,
-      displayDuration: isGoldenSpin
-        ? (serverInfo?.caseTimings?.NORMAL_DELAY as number)
-        : isFastSpin
-          ? (serverInfo?.caseTimings?.FAST_DELAY as number)
-          : (serverInfo?.caseTimings?.NORMAL_DELAY as number),
+      displayDuration:
+        isCurrentItemGolden && !isGoldenSpinActiveRef.current
+          ? (serverInfo?.caseTimings?.NORMAL_DELAY as number)
+          : isFastSpin
+            ? (serverInfo?.caseTimings?.FAST_DELAY as number)
+            : (serverInfo?.caseTimings?.NORMAL_DELAY as number),
       goldenAnimationDuration: serverInfo?.caseTimings
         ?.GOLDEN_ANIMATION as number,
     }),
-    [isFastSpin, items],
+    [isFastSpin, items, serverInfo, isCurrentItemGolden],
   );
 
   const itemSize = useMemo(
@@ -461,8 +462,11 @@ const GameSpinner = React.memo(function GameSpinner({
           }
         },
         spinTimings.correctionDuration * 1000 +
-          spinTimings.displayDuration +
+          spinTimings.displayDuration * 0.9 +
           extraWaitForOtherGold,
+        isCurrentItemGolden && !isGoldenSpinActiveRef.current
+          ? spinTimings.goldenAnimationDuration
+          : 0,
       );
     },
     [
@@ -496,26 +500,26 @@ const GameSpinner = React.memo(function GameSpinner({
         opacity: 1,
         y: 0,
         scale: 1,
-        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
+        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
       displayItemControls.price.start({
         opacity: 1,
         y: 0,
         scale: 1,
-        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
+        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
     } else {
       displayItemControls.item_name.start({
         opacity: 0,
         y: -12,
         scale: 0.8,
-        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
+        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
       displayItemControls.price.start({
         opacity: 0,
         y: 12,
         scale: 0.8,
-        transition: { duration: 0.4, ease: [0.08, 0.82, 0.17, 1] },
+        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
     }
   }, [displaying, displayItemControls]);

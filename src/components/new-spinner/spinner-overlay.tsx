@@ -133,22 +133,22 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
           >
             <Arrow
               className={cn(
-                "absolute left-0 top-[25%] -translate-y-1/2 z-[999] rotate-90 h-auto !size-[24px] text-[var(--spinner-selector-color)]",
+                "absolute left-0 top-[25%] -translate-y-1/2 z-[999] rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
               )}
             />
             <Arrow
               className={cn(
-                "absolute left-0 top-[75%] -translate-y-1/2 z-[999] rotate-90 h-auto !size-[24px] text-[var(--spinner-selector-color)]",
+                "absolute left-0 top-[75%] -translate-y-1/2 z-[999] rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
               )}
             />
             <Arrow
               className={cn(
-                "absolute right-0 top-[25%] -translate-y-1/2 z-[999] -rotate-90 h-auto !size-[24px] text-[var(--spinner-selector-color)]",
+                "absolute right-0 top-[25%] -translate-y-1/2 z-[999] -rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
               )}
             />
             <Arrow
               className={cn(
-                "absolute right-0 top-[75%] -translate-y-1/2 z-[999] -rotate-90 h-auto !size-[24px] text-[var(--spinner-selector-color)]",
+                "absolute right-0 top-[75%] -translate-y-1/2 z-[999] -rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
               )}
             />
           </div>
