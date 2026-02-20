@@ -17,7 +17,7 @@ interface TierCardProps {
 }
 
 const TierCard: React.FC<TierCardProps> = ({
-  tier: { name, icon, wagered, commission, minimumReferrals, gradientColor },
+  tier: { name, icon, wagered, commission, minimumReferrals },
   locked,
 }) => {
   return (
