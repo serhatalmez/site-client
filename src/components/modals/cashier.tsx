@@ -365,7 +365,7 @@ const Cashier = () => {
       }}
       showHeader={true}
       title={<Trans id="cashier.tittle.1">Wallet</Trans>}
-      className="!p-0 min-w-[850px] max-w-[850px] overflow-visible"
+      className="!p-0 md:min-w-[850px] max-w-[850px] overflow-visible"
       contentClassName="p-0 !overflow-visible"
       fixed
       right={
