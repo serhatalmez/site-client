@@ -68,8 +68,8 @@ const TierCard: React.FC<TierCardProps> = ({
             </div>
           </div>
           <div className="font-semibold text-xs text-light-4">
-            <Trans id="affiliates.tiers.commissionEarned">
-              Commission Earned
+            <Trans id="affiliates.tiers.affiliateWagers">
+              Affiliate Wagers
             </Trans>
           </div>
         </div>
