@@ -1,7 +1,8 @@
 "use client";
 
 import { Tabs } from "@/components/tabs";
-import { TermsOfServiceContent } from "@/features/legal/constants";
+import { PrivacyPolicyContent } from "@/features/legal/constants/privacy-policy";
+import { TermsOfServiceContent } from "@/features/legal/constants/tos";
 import Hidden from "@/icons/hidden.svg";
 import Legal from "@/icons/legal.svg";
 import Question from "@/icons/question.svg";
@@ -30,14 +31,6 @@ const LegalPage = () => {
       name: <Trans id="legal.tab.privacypolicy">Privacy Policy</Trans>,
       icon: Hidden,
     },
-    {
-      name: <Trans id="legal.tab.refundpolicy">Refund Policy</Trans>,
-      icon: Tip,
-    },
-    {
-      name: <Trans id="legal.tab.legalpolicy">Legal Policy</Trans>,
-      icon: Legal,
-    },
   ];
 
   const tabContents = [
@@ -56,16 +49,14 @@ const LegalPage = () => {
       tabParam: "tos",
     },
     {
-      content: <div>Privacy Policy content goes here.</div>,
+      content: (
+        <LegalPoliciesPage
+          key="privacy-policy-page"
+          title={<Trans id="legal.tab.privacypolicy">Privacy Policy</Trans>}
+          content={PrivacyPolicyContent}
+        />
+      ),
       tabParam: "privacypolicy",
-    },
-    {
-      content: <div>Refund Policy content goes here.</div>,
-      tabParam: "refundpolicy",
-    },
-    {
-      content: <div>Legal Policy content goes here.</div>,
-      tabParam: "legalpolicy",
     },
   ];
 
