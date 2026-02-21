@@ -32,7 +32,7 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
               ? `/shared/${theme}/xmas-logo.webp`
               : `/shared/${theme}/logo.webp`
         }
-        alt="CSGOLD"
+        alt="CSGODIAMONDS"
         width={footer ? 220 : 166}
         height={footer ? 60 : 45}
         draggable={false}
@@ -43,3 +43,4 @@ const LogoArea = ({ footer }: { footer?: boolean }) => {
 };
 
 export { LogoArea };
+

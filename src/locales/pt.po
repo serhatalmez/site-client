@@ -30,8 +30,8 @@ msgid "Why can't I claim rain or redeem a code?"
 msgstr ""
 
 #: src/app/faq/constants/questions.ts
-#~ msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
-#~ msgstr "Para reportar um bug, por favor entre no Discord da CSGold e crie um ticket. Forneça uma descrição detalhada do bug, as etapas para reproduzi-lo e quaisquer capturas de tela ou gravações de vídeo relevantes."
+#~ msgid "To report a bug, please join the CSGODIAMONDS discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
+#~ msgstr "Para reportar um bug, por favor entre no Discord da CSGODIAMONDS e crie um ticket. Forneça uma descrição detalhada do bug, as etapas para reproduzi-lo e quaisquer capturas de tela ou gravações de vídeo relevantes."
 
 #: src/features/battles/constants.ts
 msgid "10 .00 - 25.00"
@@ -119,8 +119,8 @@ msgid "User"
 msgstr "Usuário"
 
 #: src/app/faq/constants/questions.ts
-#~ msgid "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
-#~ msgstr "Para entrar em contato com a equipe/suporte da CSGold, entre no Discord da CSGold (clique no ícone no canto inferior esquerdo do chat para entrar) e crie um ticket na aba #support. Um membro da equipe estará lá para ajudar você com sua dúvida o mais rápido possível."
+#~ msgid "To contact the CSGODIAMONDS staff / support. please join the CSGODIAMONDS discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
+#~ msgstr "Para entrar em contato com a equipe/suporte da CSGODIAMONDS, entre no Discord da CSGODIAMONDS (clique no ícone no canto inferior esquerdo do chat para entrar) e crie um ticket na aba #support. Um membro da equipe estará lá para ajudar você com sua dúvida o mais rápido possível."
 
 #: src/app/cases/components/case-header.tsx
 #~ msgid "cases.header.volatility"
@@ -155,7 +155,7 @@ msgstr "Criar"
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
 #~ msgid "affiliate.banners.description"
-#~ msgstr "Alcance um público maior com gráficos CSGOLD personalizados."
+#~ msgstr "Alcance um público maior com gráficos CSGODIAMONDS personalizados."
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
@@ -240,17 +240,17 @@ msgstr "Desbloqueado"
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.1"
-msgstr "Presenteie seus amigos com um bônus de 5% em todos os depósitos em dinheiro que eles fizerem e ganhe com o Programa de Afiliados da CSGOLD!"
+msgstr "Presenteie seus amigos com um bônus de 5% em todos os depósitos em dinheiro que eles fizerem e ganhe com o Programa de Afiliados da CSGODIAMONDS!"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
 #~ msgid "affiliates.logged_out.description.2"
-#~ msgstr "Junte-se à comunidade da CSGOLD ao se cadastrar em CSGOLD.gg. Acesse o Painel de Afiliados da CSGOLD e crie seu código de indicação exclusivo para começar sua jornada."
+#~ msgstr "Junte-se à comunidade da CSGODIAMONDS ao se cadastrar em CSGODIAMONDS.com. Acesse o Painel de Afiliados da CSGODIAMONDS e crie seu código de indicação exclusivo para começar sua jornada."
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
 #~ msgid "affiliates.logged_out.description.3"
-#~ msgstr "Junte-se à comunidade CSGOLD cadastrando-se em CSGOLD.gg. Acesse o Painel de Afiliados da CSGOLD e crie seu código de indicação exclusivo para começar sua jornada."
+#~ msgstr "Junte-se à comunidade CSGODIAMONDS cadastrando-se em CSGODIAMONDS.com. Acesse o Painel de Afiliados da CSGODIAMONDS e crie seu código de indicação exclusivo para começar sua jornada."
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
@@ -1327,10 +1327,10 @@ msgstr ""
 
 #: src/app/faq/constants/questions.ts
 #~ msgid ""
-#~ "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
+#~ "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGODIAMONDS discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
 #~ "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
 #~ msgstr ""
-#~ "Por favor, certifique-se de que seu perfil da Steam é público e que seu link de troca está atualizado e válido. Se isso não funcionar e você ainda estiver com problemas, entre em contato com um de nossos funcionários no Discord da CSGold indo para a aba #support e clicando em \"criar um ticket\", dentro do ticket que você criou, por favor poste o seguinte para que um membro da equipe possa ajudá-lo imediatamente:\n"
+#~ "Por favor, certifique-se de que seu perfil da Steam é público e que seu link de troca está atualizado e válido. Se isso não funcionar e você ainda estiver com problemas, entre em contato com um de nossos funcionários no Discord da CSGODIAMONDS indo para a aba #support e clicando em \"criar um ticket\", dentro do ticket que você criou, por favor poste o seguinte para que um membro da equipe possa ajudá-lo imediatamente:\n"
 #~ "Link do perfil da Steam / Steam ID 64 - e uma explicação detalhada do problema e do que ocorreu."
 
 #: src/features/battles/constants.ts
@@ -1652,8 +1652,8 @@ msgid "hidden.numbers.mode.description"
 msgstr "Oculte sua atividade no site de outros usuários"
 
 #: src/app/faq/constants/questions.ts
-#~ msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
-#~ msgstr "Se você depositou itens ou moeda para obter tokens do site e não os recebeu, crie um ticket de suporte no CSGold discord em #support, descreva a situação no ticket e forneça todas as provas e informações, sejam elas recibos ou trocas recentes. Certifique-se de incluir seu steam ID 64 ou link do perfil da steam para que a equipe saiba qual conta está com problemas e possa creditar para você os tokens que faltam."
+#~ msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGODIAMONDS discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+#~ msgstr "Se você depositou itens ou moeda para obter tokens do site e não os recebeu, crie um ticket de suporte no CSGODIAMONDS discord em #support, descreva a situação no ticket e forneça todas as provas e informações, sejam elas recibos ou trocas recentes. Certifique-se de incluir seu steam ID 64 ou link do perfil da steam para que a equipe saiba qual conta está com problemas e possa creditar para você os tokens que faltam."
 
 #. js-lingui-explicit-id
 #: src/components/info-more-alternative.tsx
@@ -1693,17 +1693,17 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.description.1"
-#~ msgstr "Quer ganhar enquanto joga? Nosso programa de afiliados permite que você faça exatamente isso! Ao indicar amigos para CSGold, você pode ganhar comissões com base na atividade deles. Eles também receberão tres caixas de graça após o primeiro depósito deles,"
+#~ msgstr "Quer ganhar enquanto joga? Nosso programa de afiliados permite que você faça exatamente isso! Ao indicar amigos para CSGODIAMONDS, você pode ganhar comissões com base na atividade deles. Eles também receberão tres caixas de graça após o primeiro depósito deles,"
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.description.2"
-#~ msgstr "Cadastre-se em csgold.gg para criar seu código de indicação exclusivo e acompanhar seu progresso pelo painel de afiliados. Você ganhará comissões começando em 5% como Rookie, sem requisito de desbloqueio, aumentando para 10% como High Roller após atingir 2,000, 15% como Ace ao atingir 15,000, 20% como Pit Boss ao atingir 50,000, 25% como Jackpot ao atingir 250,000 e até 30% como Legend of Luck ao atingir 1 milhão. Cada nível requer no mínimo 10 indicações."
+#~ msgstr "Cadastre-se em CSGODIAMONDS.com para criar seu código de indicação exclusivo e acompanhar seu progresso pelo painel de afiliados. Você ganhará comissões começando em 5% como Rookie, sem requisito de desbloqueio, aumentando para 10% como High Roller após atingir 2,000, 15% como Ace ao atingir 15,000, 20% como Pit Boss ao atingir 50,000, 25% como Jackpot ao atingir 250,000 e até 30% como Legend of Luck ao atingir 1 milhão. Cada nível requer no mínimo 10 indicações."
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.description.3"
-#~ msgstr "Na CSGold, acreditamos em recompensar nossos usuários por sua lealdade e engajamento. Nosso programa de recompensas é estruturado em torno de níveis baseados em XP (pontos de experiência), e cada nível oferece benefícios exclusivos."
+#~ msgstr "Na CSGODIAMONDS, acreditamos em recompensar nossos usuários por sua lealdade e engajamento. Nosso programa de recompensas é estruturado em torno de níveis baseados em XP (pontos de experiência), e cada nível oferece benefícios exclusivos."
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -1713,7 +1713,7 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.description.5"
-#~ msgstr "CSGold oferece suporte a uma ampla variedade de métodos de pagamento para a sua conveniência, incluindo cartões de crédito, criptomoedas e depósitos de skins."
+#~ msgstr "CSGODIAMONDS oferece suporte a uma ampla variedade de métodos de pagamento para a sua conveniência, incluindo cartões de crédito, criptomoedas e depósitos de skins."
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -1723,7 +1723,7 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.description.7"
-#~ msgstr "Na CSGold, levamos a sério a justiça, implementando medidas como algoritmos comprovadamente justos e probabilidades transparentes para garantir igualdade de condições para todos os usuários."
+#~ msgstr "Na CSGODIAMONDS, levamos a sério a justiça, implementando medidas como algoritmos comprovadamente justos e probabilidades transparentes para garantir igualdade de condições para todos os usuários."
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -1743,7 +1743,7 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
 #~ msgid "infoMore.title.1"
-#~ msgstr "CSGold: Sua plataforma definitiva de jogos com skins"
+#~ msgstr "CSGODIAMONDS: Sua plataforma definitiva de jogos com skins"
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -2645,10 +2645,10 @@ msgstr "Carregando..."
 #: src/app/faq/constants/questions.ts
 #~ msgid ""
 #~ "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
-#~ "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
+#~ "If you cannot find how to do this, you can right click the domain header where it says (CSGODIAMONDS) and look for \"mute site\""
 #~ msgstr ""
 #~ "Há uma opção para silenciar os sons ou reduzi-los levemente na página de perfil > configurações.\n"
-#~ "Se você não consegue encontrar como fazer isso, você pode clicar com o botão direito do mouse no cabeçalho do domínio onde está escrito (CSGold) e procurar por \"silenciar site\""
+#~ "Se você não consegue encontrar como fazer isso, você pode clicar com o botão direito do mouse no cabeçalho do domínio onde está escrito (CSGODIAMONDS) e procurar por \"silenciar site\""
 
 #: src/app/profile/components/bets.tsx
 msgid "Game"
@@ -2874,13 +2874,13 @@ msgstr "Como as recompensas são pagas?"
 
 #: src/app/faq/constants/questions.ts
 #~ msgid ""
-#~ "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
+#~ "CSGODIAMONDS uses a secure, randomly generated hash to make all the gamemodes fair. The CSGODIAMONDS system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
 #~ "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
-#~ "No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
+#~ "No one at the CSGODIAMONDS team know the outcome of the games before the round has come to an end. The system will always be provably fair."
 #~ msgstr ""
-#~ "CSGold usa um hash seguro, gerado aleatoriamente, para tornar todos os modos de jogo justos. O sistema CSGold é projetado de forma que ninguém possa saber ou obter o resultado de um jogo ou jogos antes que a rodada tenha terminado.\n"
+#~ "CSGODIAMONDS usa um hash seguro, gerado aleatoriamente, para tornar todos os modos de jogo justos. O sistema CSGODIAMONDS é projetado de forma que ninguém possa saber ou obter o resultado de um jogo ou jogos antes que a rodada tenha terminado.\n"
 #~ "Os jogos são determinados por duas sementes geradas aleatoriamente que, quando combinadas, decidem o resultado para o jogo / rodada.\n"
-#~ "Ninguém na equipe da CSGold sabe o resultado dos jogos antes que a rodada tenha terminado. O sistema sempre será justiça provável."
+#~ "Ninguém na equipe da CSGODIAMONDS sabe o resultado dos jogos antes que a rodada tenha terminado. O sistema sempre será justiça provável."
 
 #: src/constants/rules-cards.ts
 msgid "6. Do not make trades outside the platform related to tips to avoid potential scams."
@@ -2989,7 +2989,7 @@ msgstr "Não verificado"
 #. js-lingui-explicit-id
 #: src/app/profile/components/verification.tsx
 msgid "profile.kyc.verificationChecks"
-msgstr "Todas as verificações e documentos são armazenados e analisados pelo nosso parceiro de verificação, Sumsub.com. Em alguns casos raros de solução de problemas, um funcionário da CSGold os verificará manualmente. CSGold ou Sumsub.com nunca venderão seus dados."
+msgstr "Todas as verificações e documentos são armazenados e analisados pelo nosso parceiro de verificação, Sumsub.com. Em alguns casos raros de solução de problemas, um funcionário da CSGODIAMONDS os verificará manualmente. CSGODIAMONDS ou Sumsub.com nunca venderão seus dados."
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/verification.tsx
@@ -4082,16 +4082,6 @@ msgstr "Gorjeta de chuva"
 #~ msgid "top.three_points"
 #~ msgstr "Pontos"
 
-#. js-lingui-explicit-id
-#: src/app/tos/tos.tsx
-#~ msgid "tos.description.1"
-#~ msgstr "Usar o CSGOLD como plataforma de troca pode resultar no bloqueio da sua conta."
-
-#. js-lingui-explicit-id
-#: src/app/tos/tos.tsx
-#~ msgid "tos.title.1"
-#~ msgstr "Termos de Serviço"
-
 #: src/constants/rules-cards.ts
 msgid "3. Avoid spamming, excessive caps, or flooding the chat with repeated messages."
 msgstr "3. Evite fazer spam, uso excessivo de maiúsculas ou inundar o chat com mensagens repetidas."
@@ -4331,8 +4321,8 @@ msgid "Safe Environment"
 msgstr "Ambiente seguro"
 
 #: src/app/faq/constants/questions.ts
-#~ msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
-#~ msgstr "Isso pode acontecer por você ter um perfil da Steam privado ou não possuir Rust; também pode ser que você não tenha #CSGold no seu nome na Steam. Depois de atualizar seu nome na Steam, certifique-se de sair do site (opção na aba de perfil) e entrar novamente. Se o problema ainda persistir, por favor crie um ticket no Discord da CSGold em #suppormsg."
+#~ msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGODIAMONDS in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGODIAMONDS discord in #suppormsg"
+#~ msgstr "Isso pode acontecer por você ter um perfil da Steam privado ou não possuir Rust; também pode ser que você não tenha #CSGODIAMONDS no seu nome na Steam. Depois de atualizar seu nome na Steam, certifique-se de sair do site (opção na aba de perfil) e entrar novamente. Se o problema ainda persistir, por favor crie um ticket no Discord da CSGODIAMONDS em #suppormsg."
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Wagered"

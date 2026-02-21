@@ -23,7 +23,7 @@ export default function LogoAreaMobile() {
     >
       <Image
         src={`/shared/${theme}/logo-mobile.webp`}
-        alt="CSGOLD"
+        alt="CSGODIAMONDS"
         width={48}
         height={48}
         draggable={false}

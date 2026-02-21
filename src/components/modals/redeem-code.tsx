@@ -56,11 +56,11 @@ const RedeemCodeModal = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      setCode(affiliateData.data?.code || "CSGOLD");
+      setCode(affiliateData.data?.code || "CSGODIAMONDS");
     }
   }, [isSuccess, affiliateData]);
 
-  const displayCode = affiliateData?.data?.code || "CSGOLD";
+  const displayCode = affiliateData?.data?.code || "CSGODIAMONDS";
   const activatedAt = affiliateData?.data?.activatedAt;
 
   const canChangeDate =

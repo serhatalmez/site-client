@@ -188,8 +188,9 @@ const Verification: React.FC = () => {
               <Trans id="profile.kyc.verificationChecks">
                 All verification checks and documents are stored and analysed by
                 our verification partner, Sumsub.com. In some, rare cases of
-                troubleshooting, an employee from CSGold will manually check
-                them. CSGold or Sumsub.com will never sell your data.
+                troubleshooting, an employee from CSGODiamonds will manually
+                check them. CSGODiamonds or Sumsub.com will never sell your
+                data.
               </Trans>
             </span>
             <Button

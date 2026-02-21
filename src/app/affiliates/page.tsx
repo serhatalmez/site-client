@@ -17,7 +17,7 @@ const AffiliatesClient: React.FC = () => {
     queryFn: getMyAffiliate,
     enabled: !!me,
   });
-
+  console.log("affiliate", affiliate, me);
   if (!me) return <SignedoutWelcome />;
 
   if (me && affiliate && affiliate.data && !isLoading)

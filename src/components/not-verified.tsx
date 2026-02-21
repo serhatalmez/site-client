@@ -86,7 +86,7 @@ const NotVerified = () => {
       <div className="rounded-md border border-modal-b bg-dark-4 p-6 text-center shadow-md">
         <Image
           src="https://cdn.csgold.bet/assets/v2/logo.svg"
-          alt="CSGOLD"
+          alt="CSGODIAMONDS"
           width={123}
           height={24}
           className="size-10 w-full"
@@ -144,3 +144,4 @@ const NotVerified = () => {
 };
 
 export { NotVerified };
+
