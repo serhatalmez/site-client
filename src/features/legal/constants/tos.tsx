@@ -1,6 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { LegalPoliciesContent } from "./types";
-
+import { LegalPoliciesContent } from "../types";
 export const TermsOfServiceContent = [
   {
     content: (

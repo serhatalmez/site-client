@@ -1,7 +1,8 @@
 "use client";
 
 import { Tabs } from "@/components/tabs";
-import { TermsOfServiceContent } from "@/features/legal/constants";
+import { PrivacyPolicyContent } from "@/features/legal/constants/privacy-policy";
+import { TermsOfServiceContent } from "@/features/legal/constants/tos";
 import Hidden from "@/icons/hidden.svg";
 import Legal from "@/icons/legal.svg";
 import Question from "@/icons/question.svg";
@@ -56,7 +57,13 @@ const LegalPage = () => {
       tabParam: "tos",
     },
     {
-      content: <div>Privacy Policy content goes here.</div>,
+      content: (
+        <LegalPoliciesPage
+          key="privacy-policy-page"
+          title={<Trans id="legal.tab.privacypolicy">Privacy Policy</Trans>}
+          content={PrivacyPolicyContent}
+        />
+      ),
       tabParam: "privacypolicy",
     },
     {

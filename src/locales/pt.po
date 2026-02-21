@@ -1954,6 +1954,131 @@ msgid "legal.faq.title"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section1.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section1.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section10.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section10.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section11.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section11.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section12.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section12.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section13.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section13.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section2.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section3.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section3.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section4.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section4.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section5.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section5.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section6.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section6.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section7.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section7.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section8.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section8.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section9.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section9.title"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/app/legal/page.tsx
 msgid "legal.tab.faq"
 msgstr ""
@@ -1964,6 +2089,7 @@ msgid "legal.tab.legalpolicy"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/app/legal/page.tsx
 #: src/app/legal/page.tsx
 msgid "legal.tab.privacypolicy"
 msgstr ""
@@ -1980,7 +2106,7 @@ msgid "legal.tab.tos"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section1.content"
 msgstr ""
 
@@ -1990,107 +2116,107 @@ msgstr ""
 #~ msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section10.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section10.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section11.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section11.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section12.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section12.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section13.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section13.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section14.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section14.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section15.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section15.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section16.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section16.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section17.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section17.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section18.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section18.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section19.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section19.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section2.content"
 msgstr ""
 
@@ -2100,382 +2226,382 @@ msgstr ""
 #~ msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section20.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section20.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section21.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section21.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section22.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section22.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section23.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section23.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section24.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section24.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section25.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section25.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section26.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section26.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section27.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section27.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section28.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section28.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section29.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section29.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section3.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section3.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section30.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section30.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section31.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section31.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section32.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section32.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section33.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section33.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section34.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section34.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section35.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section35.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section36.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section36.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section37.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section37.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section38.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section38.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section39.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section39.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section4.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section4.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section40.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section40.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section41.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section41.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section42.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section42.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section43.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section43.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section44.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section44.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section45.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section45.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section46.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section46.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section47.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section47.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section48.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section48.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section49.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section49.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section5.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section5.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section50.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section50.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section6.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section6.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section7.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section7.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section8.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section8.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section9.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section9.title"
 msgstr ""
 
