@@ -119,7 +119,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
     description: siteConfig.description,
-    creator: "@csgoldbet",
+    creator: "@csgodiamondscom",
     images: [siteConfig.ogImage],
   },
   alternates: {
@@ -138,7 +138,7 @@ async function AppContent({ children }: { children: React.ReactNode }) {
   return (
     <>
       <UserHydrator user={user} />
-    <CrispWithNoSSR />
+      <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen touch-manipulation">
         {settings.themeName === "diamonds" && <AppSidebar />}

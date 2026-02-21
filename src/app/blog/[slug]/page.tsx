@@ -30,7 +30,7 @@ export async function generateMetadata({
 
   if (!blogPost) {
     return {
-      title: "Blog Post Not Found - CSGold",
+      title: "Blog Post Not Found - CSGODiamonds",
     };
   }
 
@@ -46,7 +46,7 @@ export async function generateMetadata({
       : undefined;
 
   return {
-    title: `${title} - CSGold`,
+    title: `${title} - CSGODiamonds`,
     description,
     keywords: blogPost.seo?.metaKeywords,
     openGraph: {

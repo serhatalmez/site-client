@@ -44,16 +44,6 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
     },
-    // {
-    //   type: "CSGold",
-    //   icon: CSGoldIcon,
-    //   color: "#4A3D13",
-    //   secondaryColor: "#FFC91A",
-    //   buttonTextColor: "#000000",
-    //   connected: Boolean(me.email && me.hasPassword),
-    //   isActive: true,
-    //   url: "",
-    // },
   ];
 
   return (

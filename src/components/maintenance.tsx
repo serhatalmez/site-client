@@ -35,7 +35,7 @@ const MaintenancePage = () => {
                 ? "https://cdn.csgold.bet/assets/v2/logo.svg"
                 : "https://cdn.csgold.bet/assets/v2/xmas/xmas-logo-v2.svg"
             }
-            alt="CSGOLD"
+            alt="CSGODIAMONDS"
             className="-mb-2"
             width={205}
             height={52}

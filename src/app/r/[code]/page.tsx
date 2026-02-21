@@ -77,7 +77,7 @@ const AffiliateCodePage = () => {
   const { data: codeData } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.CODE_AFFILIATE_INFO, affiliateCode],
     queryFn: () => getCodeAffiliateInfo(affiliateCode),
-    enabled: !!affiliateCode && affiliateCode !== "csgold",
+    enabled: !!affiliateCode && affiliateCode !== "csgodiamonds",
   });
 
   const handleRedeemCode = async () => {
@@ -118,13 +118,13 @@ const AffiliateCodePage = () => {
     <div className="main-padding w-full">
       <h1 className="mb-2 text-xl text-white sm:text-2xl">
         <span className="text-light-1">
-          {affiliateCode.toLowerCase() === "csgold"
+          {affiliateCode.toLowerCase() === "csgodiamonds"
             ? "You've been invited to join"
             : codeData?.data?.username
               ? `${codeData.data.username} invites you to join`
               : "You've been invited to join"}
         </span>
-        <span className="font-semibold text-primary"> CSGODiamonds</span>
+        <span className="font-semibold text-primary"> CSGODIAMONDS</span>
       </h1>
 
       <p className="mb-4 text-xs text-light-2 sm:mb-6 sm:text-sm">

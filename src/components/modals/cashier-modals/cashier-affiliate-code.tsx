@@ -38,7 +38,7 @@ const AffiliateCode = () => {
     queryFn: () => getDailyBonusCap(),
   });
 
-  const displayCode = affiliateData?.data?.code || "CSGOLD";
+  const displayCode = affiliateData?.data?.code || "CSGODIAMONDS";
   const activatedAt = affiliateData?.data?.activatedAt;
   const hasDeposited = affiliateData?.data?.hasDeposited;
 
