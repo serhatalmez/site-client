@@ -64,7 +64,7 @@ const PaymentCategory = ({
               onClick={() => setShowAll(!showAll)}
               className="group flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg px-4 bg-light-5 transition-colors hover:bg-light-4/10"
             >
-              <div className="flex size-8 items-center justify-center rounded bg-light-1 text-light-5">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-light-1 text-light-5">
                 {showAll ? (
                   <Minus className="size-4" />
                 ) : (
