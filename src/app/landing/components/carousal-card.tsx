@@ -8,7 +8,7 @@ import Play from "@/icons/play.svg";
 import Steam from "@/icons/steam_new.svg";
 import { cn } from "@/lib/utils";
 
-type CardVariant = "welcome" | "sportsBetting";
+type CardVariant = "welcome" | "sports_betting" | "coldzera" | "proycon";
 
 interface CarouselCardProps {
   variant?: CardVariant;
@@ -46,7 +46,7 @@ const CarouselCard = ({
       hasBackgroundImage: false,
       imagePath: "",
     },
-    sportsBetting: {
+    sports_betting: {
       background: "bg-[#242B32]",
       badge: {
         text: "Now Live",
@@ -60,7 +60,39 @@ const CarouselCard = ({
       },
       hasBlur: false,
       hasBackgroundImage: true,
-      imagePath: "/assets/sports-betting.webp",
+      imagePath: "/assets/cards/sports.webp",
+    },
+    coldzera: {
+      background: "bg-[#242B32]",
+      badge: {
+        text: "Partnership",
+        className:
+          "text-[#FF2F71] bg-[#FF0051]/10 shadow-[inset_0px_1px_0px_rgba(255,_63,_113,_0.1)]",
+      },
+      title: "Coldzera Official Partner",
+      button: {
+        variant: "green" as const,
+        text: "Learn More",
+      },
+      hasBlur: false,
+      hasBackgroundImage: true,
+      imagePath: "/assets/cards/coldzera.webp",
+    },
+    proycon: {
+      background: "bg-[#242B32]",
+      badge: {
+        text: "Partnership",
+        className:
+          "text-[#FFC12C] bg-[#E4A50C]/10 shadow-[inset_0px_1px_0px_rgba(255,_193,_44,_0.1)]",
+      },
+      title: "Proycon Official Partner",
+      button: {
+        variant: "green" as const,
+        text: "Learn More",
+      },
+      hasBlur: false,
+      hasBackgroundImage: true,
+      imagePath: "/assets/cards/proycon.webp",
     },
   };
 
@@ -72,7 +104,7 @@ const CarouselCard = ({
         className={cn(
           "relative flex size-full flex-col justify-between gap-6 overflow-hidden rounded-xl px-6 py-5",
           config.background,
-          cardVariant === "sportsBetting" && "select-none",
+          cardVariant === "sports_betting" && "select-none",
           className,
         )}
       >
@@ -117,10 +149,14 @@ const CarouselCard = ({
 
   if (mode === "carousel" && carouselContent.length > 0) {
     return (
-      <Carousel className="size-full overflow-hidden !p-0">
+      <Carousel
+        className="size-full overflow-hidden !p-0"
+        autoSlide={true}
+        autoSlideInterval={5000}
+      >
         <CarouselContent>
           {carouselContent.map((cardVariant, index) => (
-            <CarouselItem key={index} className="basis-full">
+            <CarouselItem key={index} className="basis-full px-2">
               {renderCard(cardVariant)}
             </CarouselItem>
           ))}

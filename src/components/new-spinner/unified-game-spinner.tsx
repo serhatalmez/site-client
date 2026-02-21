@@ -148,6 +148,7 @@ const GameSpinner = React.memo(function GameSpinner({
       correctionDuration: isFastSpin
         ? SPINNER_CONSTANTS.FAST_CORRECTION_DURATION
         : SPINNER_CONSTANTS.CORRECTION_DURATION,
+      normalDisplayDuration: serverInfo?.caseTimings?.NORMAL_DELAY as number,
       displayDuration:
         isCurrentItemGolden && !isGoldenSpinActiveRef.current
           ? (serverInfo?.caseTimings?.NORMAL_DELAY as number)
@@ -401,73 +402,69 @@ const GameSpinner = React.memo(function GameSpinner({
         waitForOtherGold &&
         !isCurrentItemGolden &&
         !isGoldenSpinActiveRef.current
-          ? spinTimings.correctionDuration * 1000 +
-            spinTimings.displayDuration +
+          ? spinTimings.normalDisplayDuration +
             spinTimings.goldenAnimationDuration +
-            spinTimings.runningDuration
+            spinTimings.runningDuration +
+            200
           : 0;
 
-      setTimeout(
-        () => {
-          log(
-            `Displaying winning item: finalReveal=${!isCurrentItemGolden || isGoldenSpinActiveRef.current ? "true" : "false"}, goldenIndicative=${isGoldenSpin && isCurrentItemGolden ? "true" : "false"}`,
-          );
+      setTimeout(() => {
+        log(
+          `Displaying winning item: finalReveal=${!isCurrentItemGolden || isGoldenSpinActiveRef.current ? "true" : "false"}, goldenIndicative=${isGoldenSpin && isCurrentItemGolden ? "true" : "false"}`,
+        );
 
-          const isFinalReveal =
-            !isCurrentItemGolden || isGoldenSpinActiveRef.current;
+        const isFinalReveal =
+          !isCurrentItemGolden || isGoldenSpinActiveRef.current;
 
-          if (isFinalReveal) {
-            soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
-            setDisplaying(true);
-            animationStateRef.current = "finished";
-          }
+        if (isFinalReveal) {
+          soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
+          setDisplaying(true);
+          animationStateRef.current = "finished";
+        }
 
-          itemRefs.current[winningIndex]?.setWinning(true);
-        },
-        spinTimings.correctionDuration * 1000 + 150,
-      );
+        itemRefs.current[winningIndex]?.setWinning(true);
 
-      setTimeout(
-        () => {
-          if (!crate) return;
+        setTimeout(
+          () => {
+            if (!crate) return;
 
-          log("Displaying winning item");
-          if (gameMode !== "case") {
-            setDisplaying(false);
-          }
+            log("Displaying winning item");
+            if (gameMode !== "case") {
+              setDisplaying(false);
+            }
 
-          if (isCurrentItemGolden && !isGoldenSpinActiveRef.current) {
-            log("Starting golden spin - switching to golden items");
-            isGoldenSpinActiveRef.current = true;
+            if (isCurrentItemGolden && !isGoldenSpinActiveRef.current) {
+              log("Starting golden spin - switching to golden items");
+              isGoldenSpinActiveRef.current = true;
 
-            // Hide display items and switch to golden items
+              // Hide display items and switch to golden items
 
-            // Generate golden items and start second spin
-            animateItemSwitch(() => {
-              const goldenItemSeed = `${gameMode}-${crate.id}-${round}-${seat}-golden`;
-              return generateItems({
-                seed: goldenItemSeed,
-                crate,
-                isGoldenRound: true,
-                isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
+              // Generate golden items and start second spin
+              animateItemSwitch(() => {
+                const goldenItemSeed = `${gameMode}-${crate.id}-${round}-${seat}-golden`;
+                return generateItems({
+                  seed: goldenItemSeed,
+                  crate,
+                  isGoldenRound: true,
+                  isGoldenActive: isGoldenSpin || debugForceGoldenSpin,
+                });
+              }).then((items) => {
+                // After golden items are loaded, immediately start the second spin
+                currentCenterIndexRef.current = SPINNER_CONSTANTS.START_INDEX;
+                animationStateRef.current = "running";
+
+                // Start the second spin immediately
+                startRunningAnimation(items, winningItem as CaseSkinInterface);
               });
-            }).then((items) => {
-              // After golden items are loaded, immediately start the second spin
-              currentCenterIndexRef.current = SPINNER_CONSTANTS.START_INDEX;
-              animationStateRef.current = "running";
-
-              // Start the second spin immediately
-              startRunningAnimation(items, winningItem as CaseSkinInterface);
-            });
-          }
-        },
-        spinTimings.correctionDuration * 1000 +
-          spinTimings.displayDuration * 0.9 +
-          extraWaitForOtherGold,
-        isCurrentItemGolden && !isGoldenSpinActiveRef.current
-          ? spinTimings.goldenAnimationDuration
-          : 0,
-      );
+            }
+          },
+          200 +
+            extraWaitForOtherGold +
+            (isCurrentItemGolden && !isGoldenSpinActiveRef.current
+              ? spinTimings.goldenAnimationDuration - 200
+              : 0),
+        );
+      }, 50);
     },
     [
       orientation,
@@ -509,18 +506,18 @@ const GameSpinner = React.memo(function GameSpinner({
         transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
     } else {
-      displayItemControls.item_name.start({
-        opacity: 0,
-        y: -12,
-        scale: 0.8,
-        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
-      });
-      displayItemControls.price.start({
-        opacity: 0,
-        y: 12,
-        scale: 0.8,
-        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
-      });
+      // displayItemControls.item_name.start({
+      //   opacity: 0,
+      //   y: -12,
+      //   scale: 0.8,
+      //   transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
+      // });
+      // displayItemControls.price.start({
+      //   opacity: 0,
+      //   y: 12,
+      //   scale: 0.8,
+      //   transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
+      // });
     }
   }, [displaying, displayItemControls]);
 
