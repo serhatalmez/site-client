@@ -157,6 +157,10 @@ const buildMenuItems = (items: any[]): SidebarMenuItemType[] => {
       menuItem.isGambling = true;
     }
 
+    if (item.needsAuth) {
+      menuItem.needsAuth = true;
+    }
+
     if (item.hasAction && item.id === "support") {
       menuItem.action = () => {
         const isCrispOpen = useAppStore.getState().supportOpen;

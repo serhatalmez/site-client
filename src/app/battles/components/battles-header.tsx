@@ -95,6 +95,7 @@ const BattlesHeader = ({
             />
 
             <Button
+            needsAuth
               variant={"green"}
               onClick={() => router.push("/battles/create")}
               className="w-full"

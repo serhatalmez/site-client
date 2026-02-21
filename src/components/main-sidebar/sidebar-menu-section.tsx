@@ -9,11 +9,10 @@ import { useShallow } from "zustand/react/shallow";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 import { ConfigurableSnow } from "../snow-assets";
+import { useRouter } from "next/navigation";
 
 interface SidebarMenuSectionProps {
   title: MessageDescriptor | React.ReactNode;
@@ -40,8 +39,7 @@ export function SidebarMenuSection({
 }: SidebarMenuSectionProps) {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const pathname = usePathname();
-
-  const { openModal } = useModal(EModalType.SSO_MODAL);
+  const router = useRouter();
 
   const { isDesktop } = useDeviceSize();
 
@@ -63,7 +61,7 @@ export function SidebarMenuSection({
         )}
         onClick={() => {
           if (needsAuth && !me) {
-            openModal();
+            router.push("?m=sso_modal");
           } else {
             setOpen(!open);
           }
@@ -106,6 +104,12 @@ export function SidebarMenuSection({
                   }
                   key={item.href}
                   onClick={(e) => {
+                    if ((needsAuth || item.needsAuth) && !me) {
+                      e.preventDefault();
+                      router.push("?m=sso_modal"); 
+                      return;
+                    }
+
                     if (item.href === "?a=support") {
                       e.preventDefault();
                       item.action?.();

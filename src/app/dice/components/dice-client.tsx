@@ -155,13 +155,12 @@ const DiceClient = () => {
 
   const inputDisabled = useMemo(() => {
     return (
-      !me ||
       !serverInfo ||
       gameData.gameState !== "idle" ||
       isAutoBetting ||
       isPlaceBetLoading
     );
-  }, [me, serverInfo, gameData.gameState, isAutoBetting, isPlaceBetLoading]);
+  }, [serverInfo, gameData.gameState, isAutoBetting, isPlaceBetLoading]);
 
   const stopAutobet = useCallback(() => {
     autoBetStateRef.current.isRunning = false;

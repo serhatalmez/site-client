@@ -14,10 +14,8 @@ import type {
   MinesInterface,
   RoundStateInterface,
 } from "@/features/mines/types";
-import { EModalType } from "@/features/modal/types";
 import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
-import { useModal } from "@/hooks/useModal";
 import Auto from "@/icons/auto.svg";
 import Coin from "@/icons/coin.svg";
 import Manual from "@/icons/manual.svg";
@@ -36,10 +34,9 @@ function MinesBetContainer({
   onCashout: (data: MinesInterface) => void;
   onPlaceBet: (data: MinesInterface) => void;
 }) {
-  const { serverInfo, houseEdge, me } = useAppStore(
+  const { serverInfo, houseEdge } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
-      me: state.me,
       houseEdge: state.houseEdge,
     })),
   );
@@ -51,8 +48,6 @@ function MinesBetContainer({
 
   const [localBetAmount, setLocalBetAmount] = useState<number>(0);
   const [minesAmount, setMinesAmount] = useState<number>(1);
-
-  const loginModal = useModal(EModalType.SSO_MODAL);
 
   const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
     mutationFn: placeMinesBet,
@@ -79,13 +74,8 @@ function MinesBetContainer({
     },
   });
 
-  const handlePlay = () => {
+  const handlePlay = (() => {
     soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
-
-    if (!me) {
-      loginModal.openModal();
-      return;
-    }
 
     if (isActiveGame) {
       cashout();
@@ -96,7 +86,7 @@ function MinesBetContainer({
       amount: localBetAmount,
       mines: minesAmount,
     });
-  };
+  });
 
   const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
 

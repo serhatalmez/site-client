@@ -76,6 +76,7 @@ const MinesManualBetContainer = ({
       </div>
 
       <Button
+        needsAuth
         variant={isActiveGame ? "green" : "white"}
         className={cn("w-full rounded-lg !bg-green-5")}
         loading={isCashoutLoading || isPlaceBetLoading}

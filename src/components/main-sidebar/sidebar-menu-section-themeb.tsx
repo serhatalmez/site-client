@@ -12,6 +12,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
+import { useRouter } from "next/navigation";
 
 interface SidebarMenuSectionThemeBProps {
   title?: MessageDescriptor | React.ReactNode;
@@ -31,18 +32,11 @@ export function SidebarMenuSectionThemeB({
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const pathname = usePathname();
   const currentTheme = settings.themeName;
-  const { openModal } = useModal(EModalType.SSO_MODAL);
-
+  const router = useRouter();
   const { isDesktop } = useDeviceSize();
 
   const isMessageDescriptorTitle = isMessageDescriptor(title!);
-
-  const handleAuthClick = () => {
-    if (needsAuth && !me) {
-      openModal();
-    }
-  };
-
+  
   return (
     <div className="space-y-2">
       {title && (
@@ -61,10 +55,9 @@ export function SidebarMenuSectionThemeB({
               <div
                 key={item.name.id}
                 className="w-full"
-                onClick={needsAuth && !me ? handleAuthClick : undefined}
               >
                 <Link
-                  href={needsAuth && !me ? "#" : item.href}
+                  href={item.href}
                   className={cn(
                     "group/section flex items-center gap-3 border-l border-transparent rounded-r-lg p-4 transition-all duration-200",
                     "hover:bg-dark-2 hover:shadow-lg hover:border-primary",
@@ -84,8 +77,10 @@ export function SidebarMenuSectionThemeB({
                       : "false"
                   }
                   onClick={(e) => {
-                    if (needsAuth && !me) {
+                    
+                    if ((needsAuth || item.needsAuth) && !me) {
                       e.preventDefault();
+                      router.push("?m=sso_modal"); 
                       return;
                     }
 

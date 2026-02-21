@@ -105,7 +105,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             if (needsAuth && !me) {
               e.preventDefault();
 
-              router.push("?m=sso_modal"); // Redirect to login page with modal query
+              router.push("?m=sso_modal"); 
             }
           }}
         >
@@ -132,7 +132,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={(e) => {
           if (needsAuth && !me) {
             e.preventDefault();
-            router.push("?m=sso_modal"); // Redirect to login page with modal query
+            router.push("?m=sso_modal"); 
           } else {
             props.onClick?.(e);
           }

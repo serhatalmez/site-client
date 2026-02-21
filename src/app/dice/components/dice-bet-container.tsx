@@ -230,6 +230,7 @@ const DiceBetContainer = ({
       )}
 
       <Button
+        needsAuth
         variant={isAutoBetting ? "red" : "green"}
         className={
           isAutoBetting

@@ -143,6 +143,7 @@ const BetContainer = ({
               className="relative flex flex-col items-center"
             >
               <Button
+                needsAuth
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
                   `relative !shadow-none overflow-hidden z-10 flex h-[96px] lg:h-[62px] py-4 w-full transition-all duration-200 items-center justify-between rounded-lg !p-4 md:flex-row flex-col group`,

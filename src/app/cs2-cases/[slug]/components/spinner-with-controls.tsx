@@ -254,6 +254,7 @@ const SpinnerWithControls = ({
               <Logo />
             </Button>
             <Button
+              needsAuth
               variant={"ghost"}
               size={"sm"}
               className="w-full"

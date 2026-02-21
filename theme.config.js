@@ -17,7 +17,7 @@ const themes = {
       description:
         "CSGODIAMONDS.com is the ultimate destination for cs case opening and spinning. Experience the thrill of opening cases and winning amazing skins.",
       disclaimer:
-        "CSGODIAMONDS.com is independent and not affiliated with, endorsed by, or connected to Rust, Facepunch Studios, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
+        "CSGODiamonds is independent and not affiliated with, endorsed by, or connected to Counter-Strike, Valve LLC, Steam, or any of its subsidiaries or affiliates.",
       ogImage: "https://csgodiamonds.com/og-image.png",
     },
     fonts: {
