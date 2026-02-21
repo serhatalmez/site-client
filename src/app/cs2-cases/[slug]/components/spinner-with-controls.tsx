@@ -1,6 +1,6 @@
 "use client";
 
-import { CaseSpinner } from "@/components/case-spinner";
+import Dice from "@/icons/dice.svg";
 import { useAppStore } from "@/features/app/store";
 import { openDemoCase, openSoloCase } from "@/features/battles/domain";
 import {
@@ -251,7 +251,7 @@ const SpinnerWithControls = ({
               }
               disabled={state.isSpinning || isPending}
             >
-              <Logo />
+              <Dice className="size-4 text-light-4" />
             </Button>
             <Button
               needsAuth
