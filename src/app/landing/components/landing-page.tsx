@@ -50,7 +50,7 @@ const gameLinks = [
   {
     name: "Cases",
     imagePath: "/assets/house_games/cases.webp",
-    path: "/cases",
+    path: "/cs2-cases",
     mobileWeight: 0,
   },
   {

@@ -154,6 +154,7 @@ const AffiliateCodePage = () => {
           }
         />
         <Button
+        variant={"green"}
           onClick={handleRedeemCode}
           disabled={!affiliateCode.trim() || isSubmitting}
           loading={isSubmitting}
