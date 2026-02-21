@@ -661,7 +661,7 @@ msgstr "Fast Spin"
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx
 msgid "battle.options.golden.spin"
-msgstr "Golden Spin"
+msgstr "Diamond Spin"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-form.tsx

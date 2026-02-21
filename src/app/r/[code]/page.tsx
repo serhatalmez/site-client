@@ -124,7 +124,7 @@ const AffiliateCodePage = () => {
               ? `${codeData.data.username} invites you to join`
               : "You've been invited to join"}
         </span>
-        <span className="font-semibold text-primary"> CSGOLD</span>
+        <span className="font-semibold text-primary"> CSGODiamonds</span>
       </h1>
 
       <p className="mb-4 text-xs text-light-2 sm:mb-6 sm:text-sm">

@@ -156,7 +156,7 @@ export function CreateBattleForm() {
                 </Tooltip>
               </TooltipProvider>
               <Label className="text-sm font-semibold text-light-3">
-                <Trans id="battle.options.golden.spin">Golden Spin</Trans>
+                <Trans id="battle.options.golden.spin">Diamond Spin</Trans>
               </Label>
               <Switch
                 checked={isGoldenSpin}
