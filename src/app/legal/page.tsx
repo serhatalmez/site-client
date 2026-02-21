@@ -31,14 +31,6 @@ const LegalPage = () => {
       name: <Trans id="legal.tab.privacypolicy">Privacy Policy</Trans>,
       icon: Hidden,
     },
-    {
-      name: <Trans id="legal.tab.refundpolicy">Refund Policy</Trans>,
-      icon: Tip,
-    },
-    {
-      name: <Trans id="legal.tab.legalpolicy">Legal Policy</Trans>,
-      icon: Legal,
-    },
   ];
 
   const tabContents = [
@@ -65,14 +57,6 @@ const LegalPage = () => {
         />
       ),
       tabParam: "privacypolicy",
-    },
-    {
-      content: <div>Refund Policy content goes here.</div>,
-      tabParam: "refundpolicy",
-    },
-    {
-      content: <div>Legal Policy content goes here.</div>,
-      tabParam: "legalpolicy",
     },
   ];
 

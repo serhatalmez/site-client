@@ -13,16 +13,16 @@ No one at the CSGODiamonds team know the outcome of the games before the round h
 Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred.`,
   },
   {
-    title: msg`I deposited items but I was not c  redited?`,
-    answer: msg`If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGODiamonds discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens.`,
+    title: msg`I deposited items but I was not credited?`,
+    answer: msg`If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket with our 24/7 live support agents or contact CSGODiamonds at support@csgodiamonds, describe the situation in the ticket and provide all proof and knowledge, wether this be receipts or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens.`,
   },
   {
-    title: msg`Why can't I claim faucet or redeem a code?`,
-    answer: msg`This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGODiamonds in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGODiamonds discord in #suppormsg`,
+    title: msg`Why can't I claim rain or redeem a code?`,
+    answer: msg`This may be due to having a private steam profile or not having completed KYC verification, If the problem still persists make sure to contact our live support or at support@csgodiamonds.com`,
   },
   {
     title: msg`How to contact support?`,
-    answer: msg`To contact the CSGODiamonds staff / support. please join the CSGODiamonds discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP.`,
+    answer: msg`To contact the CSGODiamonds staff / support find the support section in the left-sidebar and create a support ticket with our 24/7 live support agents or contact CSGODiamonds at support@csgodiamonds`,
   },
   {
     title: msg`How do I mute sounds?`,

@@ -26,6 +26,10 @@ msgid "Medium Risk"
 msgstr "Risco médio"
 
 #: src/app/faq/constants/questions.ts
+msgid "Why can't I claim rain or redeem a code?"
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
 #~ msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
 #~ msgstr "Para reportar um bug, por favor entre no Discord da CSGold e crie um ticket. Forneça uma descrição detalhada do bug, as etapas para reproduzi-lo e quaisquer capturas de tela ou gravações de vídeo relevantes."
 
@@ -68,6 +72,10 @@ msgstr "Desativado em"
 
 #: src/features/affiliates/constants.ts
 msgid "Which referrals are counted?"
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
+msgid "This may be due to having a private steam profile or not having completed KYC verification, If the problem still persists make sure to contact our live support or at support@csgodiamonds.com"
 msgstr ""
 
 #: src/app/battles/components/detail-overlay.tsx
@@ -1296,6 +1304,10 @@ msgid "4. Report any suspicious behavior or rule violations to moderators."
 msgstr "4. Denuncie qualquer comportamento suspeito ou violação das regras aos moderadores."
 
 #: src/app/faq/constants/questions.ts
+msgid "I deposited items but I was not credited?"
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
 msgid "How do I report a bug?"
 msgstr "Como faço para reportar um bug?"
 
@@ -1377,8 +1389,8 @@ msgid "Newest"
 msgstr ""
 
 #: src/app/faq/constants/questions.ts
-msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGODiamonds in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGODiamonds discord in #suppormsg"
-msgstr ""
+#~ msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGODiamonds in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGODiamonds discord in #suppormsg"
+#~ msgstr ""
 
 #: src/constants/rules-cards.ts
 msgid "No-Spam Policy"
@@ -1543,8 +1555,8 @@ msgstr "Classificação"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.legalpolicy"
-msgstr ""
+#~ msgid "footer.links.legalpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -1568,8 +1580,8 @@ msgstr "Resgatar código"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.refundpolicy"
-msgstr ""
+#~ msgid "footer.links.refundpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -2085,8 +2097,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/legal/page.tsx
-msgid "legal.tab.legalpolicy"
-msgstr ""
+#~ msgid "legal.tab.legalpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/legal/page.tsx
@@ -2096,8 +2108,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/legal/page.tsx
-msgid "legal.tab.refundpolicy"
-msgstr ""
+#~ msgid "legal.tab.refundpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/legal/page.tsx
@@ -2691,6 +2703,10 @@ msgid "minesBetContainer.playAmount"
 msgstr "Valor da jogada"
 
 #: src/app/faq/constants/questions.ts
+msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket with our 24/7 live support agents or contact CSGODiamonds at support@csgodiamonds, describe the situation in the ticket and provide all proof and knowledge, wether this be receipts or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
 msgid "To report a bug, please join the CSGODiamonds discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
 msgstr ""
 
@@ -2833,12 +2849,12 @@ msgid "notification.tip_sent_suffix"
 msgstr "como uma gorjeta para {username}"
 
 #: src/app/faq/constants/questions.ts
-msgid "I deposited items but I was not c  redited?"
-msgstr "Eu depositei itens, mas não recebi crédito?"
+#~ msgid "I deposited items but I was not c  redited?"
+#~ msgstr "Eu depositei itens, mas não recebi crédito?"
 
 #: src/app/faq/constants/questions.ts
-msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGODiamonds discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
-msgstr ""
+#~ msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGODiamonds discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+#~ msgstr ""
 
 #: src/features/battles/constants.ts
 msgid "Extreme Risk"
@@ -3621,8 +3637,8 @@ msgid "rewards.ranks.unlock"
 msgstr "para desbloquear"
 
 #: src/app/faq/constants/questions.ts
-msgid "To contact the CSGODiamonds staff / support. please join the CSGODiamonds discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
-msgstr ""
+#~ msgid "To contact the CSGODiamonds staff / support. please join the CSGODiamonds discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/self-ban.tsx
@@ -4280,6 +4296,10 @@ msgstr "Valor do saque"
 #~ msgid "vault.withdrawLockNote"
 #~ msgstr "Seu cofre está bloqueado no momento. Você não pode sacar fundos até que o período de bloqueio expire."
 
+#: src/app/faq/constants/questions.ts
+msgid "To contact the CSGODiamonds staff / support find the support section in the left-sidebar and create a support ticket with our 24/7 live support agents or contact CSGODiamonds at support@csgodiamonds"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
 msgid "volume.overall"
@@ -4295,8 +4315,8 @@ msgid "1. Use appropriate language and maintain respectful communication at all 
 msgstr "1. Use uma linguagem adequada e mantenha uma comunicação respeitosa o tempo todo."
 
 #: src/app/faq/constants/questions.ts
-msgid "Why can't I claim faucet or redeem a code?"
-msgstr "Por que não consigo receber do faucet ou resgatar um código?"
+#~ msgid "Why can't I claim faucet or redeem a code?"
+#~ msgstr "Por que não consigo receber do faucet ou resgatar um código?"
 
 #: src/features/battles/constants.ts
 msgid "Latest"
