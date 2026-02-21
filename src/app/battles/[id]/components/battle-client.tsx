@@ -464,8 +464,7 @@ export default function BattleClient() {
                     }));
                   },
                   (serverInfo?.caseTimings?.POST_GAME_SPIN || 5000) +
-                    // (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
-                    10000,
+                    (serverInfo?.caseTimings?.POST_GAME_DELAY || 3500),
                 );
               } else {
                 return battleBeforeReplay;
@@ -680,10 +679,10 @@ export default function BattleClient() {
                   transition={{
                     duration: 0.5,
                   }}
-                  className="absolute text-center w-full pt-2 text-light-3 inline-flex items-center justify-center gap-2 text-sm font-semibold z-30"
+                  className="absolute text-center w-full pt-3 text-light-4 inline-flex items-center justify-center gap-2 text-xs font-semibold z-30"
                 >
                   <span className="font-medium">{currentCase?.name}</span>
-                  <CoinDisplayer amount={currentCase?.price || 0} />
+                  <CoinDisplayer amount={currentCase?.price || 0} size={"sm"} />
                 </motion.p>
               )}
             </AnimatePresence>

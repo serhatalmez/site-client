@@ -191,7 +191,8 @@ const RainPopup = () => {
               size={"sm"}
               className="!px-4 !h-8"
               onClick={handleJoinRain}
-              disabled={!me || playerJoined}
+              disabled={playerJoined}
+              needsAuth
             >
               {playerJoined ? (
                 <Trans id="chat.rain.joined">Joined</Trans>

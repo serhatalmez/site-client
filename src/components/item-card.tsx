@@ -108,6 +108,7 @@ const ItemCard = React.memo<ItemCardProps>(
             className,
             index === 0 && "!rounded-t-none",
           )}
+          style={customStyles}
         >
           <Logo className="size-11 text-dark-1 md:size-20" />
         </div>

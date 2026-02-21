@@ -26,8 +26,12 @@ msgid "Medium Risk"
 msgstr "Risco médio"
 
 #: src/app/faq/constants/questions.ts
-msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
-msgstr "Para reportar um bug, por favor entre no Discord da CSGold e crie um ticket. Forneça uma descrição detalhada do bug, as etapas para reproduzi-lo e quaisquer capturas de tela ou gravações de vídeo relevantes."
+msgid "Why can't I claim rain or redeem a code?"
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
+#~ msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
+#~ msgstr "Para reportar um bug, por favor entre no Discord da CSGold e crie um ticket. Forneça uma descrição detalhada do bug, as etapas para reproduzi-lo e quaisquer capturas de tela ou gravações de vídeo relevantes."
 
 #: src/features/battles/constants.ts
 msgid "10 .00 - 25.00"
@@ -65,6 +69,14 @@ msgstr ""
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Deactivated At"
 msgstr "Desativado em"
+
+#: src/features/affiliates/constants.ts
+msgid "Which referrals are counted?"
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
+msgid "This may be due to having a private steam profile or not having completed KYC verification, If the problem still persists make sure to contact our live support or at support@csgodiamonds.com"
+msgstr ""
 
 #: src/app/battles/components/detail-overlay.tsx
 msgid "Odds"
@@ -107,8 +119,8 @@ msgid "User"
 msgstr "Usuário"
 
 #: src/app/faq/constants/questions.ts
-msgid "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
-msgstr "Para entrar em contato com a equipe/suporte da CSGold, entre no Discord da CSGold (clique no ícone no canto inferior esquerdo do chat para entrar) e crie um ticket na aba #support. Um membro da equipe estará lá para ajudar você com sua dúvida o mais rápido possível."
+#~ msgid "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
+#~ msgstr "Para entrar em contato com a equipe/suporte da CSGold, entre no Discord da CSGold (clique no ícone no canto inferior esquerdo do chat para entrar) e crie um ticket na aba #support. Um membro da equipe estará lá para ajudar você com sua dúvida o mais rápido possível."
 
 #: src/app/cases/components/case-header.tsx
 #~ msgid "cases.header.volatility"
@@ -117,6 +129,13 @@ msgstr "Para entrar em contato com a equipe/suporte da CSGold, entre no Discord 
 #: src/app/battles/[id]/components/battle-header.tsx
 #~ msgid "Case Battle"
 #~ msgstr "Batalha de Caixas"
+
+#: src/app/faq/constants/questions.ts
+msgid ""
+"CSGODiamonds uses a secure, randomly generated hash to make all the gamemodes fair. The CSGODiamonds system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
+"Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
+"No one at the CSGODiamonds team know the outcome of the games before the round has come to an end. The system will always be provably fair."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
@@ -239,7 +258,7 @@ msgstr "Presenteie seus amigos com um bônus de 5% em todos os depósitos em din
 #~ msgstr "Lucre com cada aposta feita usando o seu código. Ganhe até 15% do valor apostado pelos seus indicados e saque a qualquer momento."
 
 #. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
+#: src/app/affiliates/components/affiliate-faq.tsx
 msgid "affiliates.logged_out.faq"
 msgstr ""
 
@@ -330,8 +349,13 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/tier-card.tsx
-msgid "affiliates.tiers.commissionEarned"
+msgid "affiliates.tiers.affiliateWagers"
 msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/affiliates/components/tier-card.tsx
+#~ msgid "affiliates.tiers.commissionEarned"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/tier-card.tsx
@@ -1070,6 +1094,12 @@ msgstr ""
 msgid "Price Descending"
 msgstr "Preço decrescente"
 
+#: src/app/faq/constants/questions.ts
+msgid ""
+"There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
+"If you cannot find how to do this, you can right click the domain header where it says (CSGODiamonds) and look for \"mute site\""
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/components/chat/app-chat-embedded-battle.tsx
 msgid "chat.embedded.battle"
@@ -1274,6 +1304,10 @@ msgid "4. Report any suspicious behavior or rule violations to moderators."
 msgstr "4. Denuncie qualquer comportamento suspeito ou violação das regras aos moderadores."
 
 #: src/app/faq/constants/questions.ts
+msgid "I deposited items but I was not credited?"
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
 msgid "How do I report a bug?"
 msgstr "Como faço para reportar um bug?"
 
@@ -1292,12 +1326,12 @@ msgid "250.00 - 500.00"
 msgstr ""
 
 #: src/app/faq/constants/questions.ts
-msgid ""
-"Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
-"Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
-msgstr ""
-"Por favor, certifique-se de que seu perfil da Steam é público e que seu link de troca está atualizado e válido. Se isso não funcionar e você ainda estiver com problemas, entre em contato com um de nossos funcionários no Discord da CSGold indo para a aba #support e clicando em \"criar um ticket\", dentro do ticket que você criou, por favor poste o seguinte para que um membro da equipe possa ajudá-lo imediatamente:\n"
-"Link do perfil da Steam / Steam ID 64 - e uma explicação detalhada do problema e do que ocorreu."
+#~ msgid ""
+#~ "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
+#~ "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
+#~ msgstr ""
+#~ "Por favor, certifique-se de que seu perfil da Steam é público e que seu link de troca está atualizado e válido. Se isso não funcionar e você ainda estiver com problemas, entre em contato com um de nossos funcionários no Discord da CSGold indo para a aba #support e clicando em \"criar um ticket\", dentro do ticket que você criou, por favor poste o seguinte para que um membro da equipe possa ajudá-lo imediatamente:\n"
+#~ "Link do perfil da Steam / Steam ID 64 - e uma explicação detalhada do problema e do que ocorreu."
 
 #: src/features/battles/constants.ts
 msgid "Most Popular"
@@ -1353,6 +1387,10 @@ msgstr ""
 #: src/features/battles/constants.ts
 msgid "Newest"
 msgstr ""
+
+#: src/app/faq/constants/questions.ts
+#~ msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGODiamonds in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGODiamonds discord in #suppormsg"
+#~ msgstr ""
 
 #: src/constants/rules-cards.ts
 msgid "No-Spam Policy"
@@ -1410,6 +1448,12 @@ msgstr ""
 #~ msgid "event_card.weekly_raffle_description"
 #~ msgstr "Aposte e ganhe bilhetes para o sorteio"
 
+#: src/app/faq/constants/questions.ts
+msgid ""
+"Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGODiamonds discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
+"Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/app/faq/components/faq-client.tsx
 #~ msgid "faq.title.1"
@@ -1426,13 +1470,18 @@ msgstr "Sobre nós"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.community.bluesky"
-msgstr "Bluesky"
+#~ msgid "footer.community.bluesky"
+#~ msgstr "Bluesky"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
 msgid "footer.community.discord"
 msgstr "Discord"
+
+#. js-lingui-explicit-id
+#: src/features/app/constants/footer.ts
+msgid "footer.community.instagram"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -1506,8 +1555,8 @@ msgstr "Classificação"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.legalpolicy"
-msgstr ""
+#~ msgid "footer.links.legalpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -1531,8 +1580,8 @@ msgstr "Resgatar código"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.refundpolicy"
-msgstr ""
+#~ msgid "footer.links.refundpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -1603,8 +1652,8 @@ msgid "hidden.numbers.mode.description"
 msgstr "Oculte sua atividade no site de outros usuários"
 
 #: src/app/faq/constants/questions.ts
-msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
-msgstr "Se você depositou itens ou moeda para obter tokens do site e não os recebeu, crie um ticket de suporte no CSGold discord em #support, descreva a situação no ticket e forneça todas as provas e informações, sejam elas recibos ou trocas recentes. Certifique-se de incluir seu steam ID 64 ou link do perfil da steam para que a equipe saiba qual conta está com problemas e possa creditar para você os tokens que faltam."
+#~ msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+#~ msgstr "Se você depositou itens ou moeda para obter tokens do site e não os recebeu, crie um ticket de suporte no CSGold discord em #support, descreva a situação no ticket e forneça todas as provas e informações, sejam elas recibos ou trocas recentes. Certifique-se de incluir seu steam ID 64 ou link do perfil da steam para que a equipe saiba qual conta está com problemas e possa creditar para você os tokens que faltam."
 
 #. js-lingui-explicit-id
 #: src/components/info-more-alternative.tsx
@@ -1718,8 +1767,8 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 
 #: src/features/affiliates/constants.ts
 #: src/features/affiliates/constants.ts
-msgid "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-msgstr ""
+#~ msgid "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+#~ msgstr ""
 
 #: src/features/battles/constants.ts
 msgid "Low Risk"
@@ -1917,24 +1966,150 @@ msgid "legal.faq.title"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section1.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section1.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section10.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section10.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section11.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section11.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section12.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section12.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section13.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section13.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section2.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section3.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section3.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section4.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section4.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section5.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section5.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section6.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section6.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section7.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section7.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section8.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section8.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section9.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/privacy-policy.tsx
+msgid "legal.privacy.section9.title"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/app/legal/page.tsx
 msgid "legal.tab.faq"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/legal/page.tsx
-msgid "legal.tab.legalpolicy"
-msgstr ""
+#~ msgid "legal.tab.legalpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
+#: src/app/legal/page.tsx
 #: src/app/legal/page.tsx
 msgid "legal.tab.privacypolicy"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/legal/page.tsx
-msgid "legal.tab.refundpolicy"
-msgstr ""
+#~ msgid "legal.tab.refundpolicy"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/legal/page.tsx
@@ -1943,23 +2118,503 @@ msgid "legal.tab.tos"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section1.content"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/legal/constants.tsx
-msgid "legal.tos.section1.title"
+#~ msgid "legal.tos.section1.title"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section10.content"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/features/legal/constants.tsx
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section10.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section11.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section11.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section12.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section12.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section13.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section13.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section14.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section14.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section15.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section15.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section16.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section16.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section17.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section17.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section18.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section18.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section19.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section19.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
 msgid "legal.tos.section2.content"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/legal/constants.tsx
-msgid "legal.tos.section2.title"
+#~ msgid "legal.tos.section2.title"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section20.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section20.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section21.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section21.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section22.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section22.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section23.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section23.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section24.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section24.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section25.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section25.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section26.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section26.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section27.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section27.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section28.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section28.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section29.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section29.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section3.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section3.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section30.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section30.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section31.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section31.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section32.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section32.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section33.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section33.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section34.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section34.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section35.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section35.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section36.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section36.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section37.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section37.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section38.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section38.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section39.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section39.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section4.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section4.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section40.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section40.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section41.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section41.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section42.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section42.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section43.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section43.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section44.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section44.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section45.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section45.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section46.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section46.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section47.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section47.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section48.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section48.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section49.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section49.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section5.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section5.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section50.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section50.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section6.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section6.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section7.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section7.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section8.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section8.title"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section9.content"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/features/legal/constants/tos.tsx
+msgid "legal.tos.section9.title"
 msgstr ""
 
 #: src/app/battles/[id]/components/battle-header.tsx
@@ -1988,12 +2643,12 @@ msgid "loading"
 msgstr "Carregando..."
 
 #: src/app/faq/constants/questions.ts
-msgid ""
-"There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
-"If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
-msgstr ""
-"Há uma opção para silenciar os sons ou reduzi-los levemente na página de perfil > configurações.\n"
-"Se você não consegue encontrar como fazer isso, você pode clicar com o botão direito do mouse no cabeçalho do domínio onde está escrito (CSGold) e procurar por \"silenciar site\""
+#~ msgid ""
+#~ "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
+#~ "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
+#~ msgstr ""
+#~ "Há uma opção para silenciar os sons ou reduzi-los levemente na página de perfil > configurações.\n"
+#~ "Se você não consegue encontrar como fazer isso, você pode clicar com o botão direito do mouse no cabeçalho do domínio onde está escrito (CSGold) e procurar por \"silenciar site\""
 
 #: src/app/profile/components/bets.tsx
 msgid "Game"
@@ -2046,6 +2701,14 @@ msgstr "Fazer aposta"
 #: src/app/mines/game/bet-input/mines-manual-container.tsx
 msgid "minesBetContainer.playAmount"
 msgstr "Valor da jogada"
+
+#: src/app/faq/constants/questions.ts
+msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket with our 24/7 live support agents or contact CSGODiamonds at support@csgodiamonds, describe the situation in the ticket and provide all proof and knowledge, wether this be receipts or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+msgstr ""
+
+#: src/app/faq/constants/questions.ts
+msgid "To report a bug, please join the CSGODiamonds discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/xp-breakdown.tsx
@@ -2186,8 +2849,12 @@ msgid "notification.tip_sent_suffix"
 msgstr "como uma gorjeta para {username}"
 
 #: src/app/faq/constants/questions.ts
-msgid "I deposited items but I was not c  redited?"
-msgstr "Eu depositei itens, mas não recebi crédito?"
+#~ msgid "I deposited items but I was not c  redited?"
+#~ msgstr "Eu depositei itens, mas não recebi crédito?"
+
+#: src/app/faq/constants/questions.ts
+#~ msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGODiamonds discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
+#~ msgstr ""
 
 #: src/features/battles/constants.ts
 msgid "Extreme Risk"
@@ -2206,14 +2873,14 @@ msgid "How are bounties rewarded?"
 msgstr "Como as recompensas são pagas?"
 
 #: src/app/faq/constants/questions.ts
-msgid ""
-"CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
-"Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
-"No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
-msgstr ""
-"CSGold usa um hash seguro, gerado aleatoriamente, para tornar todos os modos de jogo justos. O sistema CSGold é projetado de forma que ninguém possa saber ou obter o resultado de um jogo ou jogos antes que a rodada tenha terminado.\n"
-"Os jogos são determinados por duas sementes geradas aleatoriamente que, quando combinadas, decidem o resultado para o jogo / rodada.\n"
-"Ninguém na equipe da CSGold sabe o resultado dos jogos antes que a rodada tenha terminado. O sistema sempre será justiça provável."
+#~ msgid ""
+#~ "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
+#~ "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
+#~ "No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
+#~ msgstr ""
+#~ "CSGold usa um hash seguro, gerado aleatoriamente, para tornar todos os modos de jogo justos. O sistema CSGold é projetado de forma que ninguém possa saber ou obter o resultado de um jogo ou jogos antes que a rodada tenha terminado.\n"
+#~ "Os jogos são determinados por duas sementes geradas aleatoriamente que, quando combinadas, decidem o resultado para o jogo / rodada.\n"
+#~ "Ninguém na equipe da CSGold sabe o resultado dos jogos antes que a rodada tenha terminado. O sistema sempre será justiça provável."
 
 #: src/constants/rules-cards.ts
 msgid "6. Do not make trades outside the platform related to tips to avoid potential scams."
@@ -2497,6 +3164,11 @@ msgstr "Verificação"
 
 #. js-lingui-explicit-id
 #: src/components/modals/provably-fair-modal.tsx
+msgid "provably-fair-modal.no_data"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/components/modals/provably-fair-modal.tsx
 msgid "provably-fair-modal.title"
 msgstr "Informações"
 
@@ -2765,12 +3437,32 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rakeback.tsx
+msgid "rewards.rakeback.claimed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rakeback.tsx
+msgid "rewards.rakeback.claiming"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rakeback.tsx
+msgid "rewards.rakeback.coming_soon"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rakeback.tsx
 msgid "rewards.rakeback.description"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/rakeback.tsx
-msgid "rewards.rakeback.learn_more"
+#~ msgid "rewards.rakeback.learn_more"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/rakeback.tsx
+msgid "rewards.rakeback.no_rake"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2943,6 +3635,10 @@ msgstr "Bônus"
 #: src/app/rewards/components/logged-out.tsx
 msgid "rewards.ranks.unlock"
 msgstr "para desbloquear"
+
+#: src/app/faq/constants/questions.ts
+#~ msgid "To contact the CSGODiamonds staff / support. please join the CSGODiamonds discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/self-ban.tsx
@@ -3600,6 +4296,10 @@ msgstr "Valor do saque"
 #~ msgid "vault.withdrawLockNote"
 #~ msgstr "Seu cofre está bloqueado no momento. Você não pode sacar fundos até que o período de bloqueio expire."
 
+#: src/app/faq/constants/questions.ts
+msgid "To contact the CSGODiamonds staff / support find the support section in the left-sidebar and create a support ticket with our 24/7 live support agents or contact CSGODiamonds at support@csgodiamonds"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/app/profile/components/overview-settings.tsx
 msgid "volume.overall"
@@ -3615,8 +4315,8 @@ msgid "1. Use appropriate language and maintain respectful communication at all 
 msgstr "1. Use uma linguagem adequada e mantenha uma comunicação respeitosa o tempo todo."
 
 #: src/app/faq/constants/questions.ts
-msgid "Why can't I claim faucet or redeem a code?"
-msgstr "Por que não consigo receber do faucet ou resgatar um código?"
+#~ msgid "Why can't I claim faucet or redeem a code?"
+#~ msgstr "Por que não consigo receber do faucet ou resgatar um código?"
 
 #: src/features/battles/constants.ts
 msgid "Latest"
@@ -3631,8 +4331,8 @@ msgid "Safe Environment"
 msgstr "Ambiente seguro"
 
 #: src/app/faq/constants/questions.ts
-msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
-msgstr "Isso pode acontecer por você ter um perfil da Steam privado ou não possuir Rust; também pode ser que você não tenha #CSGold no seu nome na Steam. Depois de atualizar seu nome na Steam, certifique-se de sair do site (opção na aba de perfil) e entrar novamente. Se o problema ainda persistir, por favor crie um ticket no Discord da CSGold em #suppormsg."
+#~ msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
+#~ msgstr "Isso pode acontecer por você ter um perfil da Steam privado ou não possuir Rust; também pode ser que você não tenha #CSGold no seu nome na Steam. Depois de atualizar seu nome na Steam, certifique-se de sair do site (opção na aba de perfil) e entrar novamente. Se o problema ainda persistir, por favor crie um ticket no Discord da CSGold em #suppormsg."
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Wagered"
@@ -3657,6 +4357,10 @@ msgstr ""
 #: src/app/battles/components/detail-overlay.tsx
 msgid "Ticket Range"
 msgstr "Intervalo de ingressos"
+
+#: src/features/affiliates/constants.ts
+msgid "Only referrals that are under your affiliate code and have deposited at least once in the last 30 days are counted."
+msgstr ""
 
 #: src/components/modals/rules-card-modal.tsx
 msgid "Game Rules"

@@ -21,6 +21,8 @@ export type CarouselContextType = {
   disableSnap: boolean;
   isDragging: boolean;
   setIsDragging: (isDragging: boolean) => void;
+  autoSlide: boolean;
+  autoSlideInterval: number;
 };
 
 const CarouselContext = createContext<CarouselContextType | undefined>(
@@ -41,6 +43,8 @@ export type CarouselProviderProps = {
   onIndexChange?: (newIndex: number) => void;
   disableDrag?: boolean;
   disableSnap?: boolean;
+  autoSlide?: boolean;
+  autoSlideInterval?: number;
 };
 
 function CarouselProvider({
@@ -49,6 +53,8 @@ function CarouselProvider({
   onIndexChange,
   disableDrag = false,
   disableSnap = false,
+  autoSlide = false,
+  autoSlideInterval = 5000,
 }: CarouselProviderProps) {
   const [index, setIndex] = useState<number>(initialIndex);
   const [itemsCount, setItemsCount] = useState<number>(0);
@@ -63,6 +69,22 @@ function CarouselProvider({
     setIndex(initialIndex);
   }, [initialIndex]);
 
+  useEffect(() => {
+    if (!autoSlide || isDragging || itemsCount === 0) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setIndex((prevIndex) => {
+        const nextIndex = (prevIndex + 1) % itemsCount;
+        onIndexChange?.(nextIndex);
+        return nextIndex;
+      });
+    }, autoSlideInterval);
+
+    return () => clearInterval(interval);
+  }, [autoSlide, autoSlideInterval, isDragging, itemsCount, onIndexChange]);
+
   return (
     <CarouselContext.Provider
       value={{
@@ -74,6 +96,8 @@ function CarouselProvider({
         disableSnap,
         isDragging,
         setIsDragging,
+        autoSlide,
+        autoSlideInterval,
       }}
     >
       {children}
@@ -91,6 +115,8 @@ export type CarouselProps = {
   disableSnap?: boolean;
   edgeGradient?: boolean;
   edgeGradientClassName?: string;
+  autoSlide?: boolean;
+  autoSlideInterval?: number;
 };
 
 function Carousel({
@@ -103,6 +129,8 @@ function Carousel({
   disableSnap = false,
   edgeGradient = false,
   edgeGradientClassName,
+  autoSlide = false,
+  autoSlideInterval = 5000,
 }: CarouselProps) {
   const [internalIndex, setInternalIndex] = useState<number>(initialIndex);
   const isControlled = externalIndex !== undefined;
@@ -121,6 +149,8 @@ function Carousel({
       onIndexChange={handleIndexChange}
       disableDrag={disableDrag}
       disableSnap={disableSnap}
+      autoSlide={autoSlide}
+      autoSlideInterval={autoSlideInterval}
     >
       <div className={cn("group/hover relative", className)}>
         <div className="overflow-hidden">{children}</div>

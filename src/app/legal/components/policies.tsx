@@ -8,10 +8,15 @@ const LegalPoliciesPage = ({ title, content }: LegalPoliciesPageProps) => {
       </div>
       {content.map((policy, index) => (
         <div key={index} className="flex flex-col gap-2.5">
-          <span className="text-light-3 font-semibold">{policy.title}</span>
-          <div className="text-light-4 text-sm font-semibold leading-relaxed">
-            {policy.content}
-          </div>
+          {policy.title && (
+            <span className="text-light-3 font-semibold">{policy.title}</span>
+          )}
+
+          {policy.content && (
+            <div className="text-light-4 text-sm font-semibold leading-relaxed">
+              {policy.content}
+            </div>
+          )}
         </div>
       ))}
     </div>

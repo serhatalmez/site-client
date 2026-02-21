@@ -65,20 +65,6 @@ const AboutUs: FooterMenuItemType[] = [
     }),
     href: "/legal?tab=privacypolicy",
   },
-  {
-    name: defineMessage({
-      id: "footer.links.refundpolicy",
-      message: "Refund Policy",
-    }),
-    href: "/legal?tab=refundpolicy",
-  },
-  {
-    name: defineMessage({
-      id: "footer.links.legalpolicy",
-      message: "Legal Policy",
-    }),
-    href: "/legal?tab=legalpolicy",
-  },
 ];
 
 const Links: FooterMenuItemType[] = [

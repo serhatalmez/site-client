@@ -127,15 +127,15 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         ) : (
           <CarouselCard variant="welcome" className="max-md:hidden" />
         )}
-        <CarouselCard variant="sportsBetting" className="max-md:hidden" />
-        <div className="md:hidden w-full">
-          <CarouselCard
-            mode="carousel"
-            carouselContent={
-              me ? ["sportsBetting"] : ["welcome", "sportsBetting"]
-            }
-          />
-        </div>
+
+        <CarouselCard
+          mode="carousel"
+          carouselContent={
+            me
+              ? ["sports_betting", "coldzera", "proycon"]
+              : ["welcome", "sports_betting", "coldzera", "proycon"]
+          }
+        />
       </div>
 
       <div className="relative flex h-max flex-col gap-1">
