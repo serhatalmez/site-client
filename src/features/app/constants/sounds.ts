@@ -48,7 +48,7 @@ const SOUND_PATHS = {
   [SOUND_KEYS.ROULETTE_TICK]: "/sound/tick.ogg",
   [SOUND_KEYS.PLINKO_PAYOUT]: "/sound/payout.ogg",
   [SOUND_KEYS.GOLD_BAG]: "/sound/gold-bag.ogg",
-  [SOUND_KEYS.GOLD_SPIN]: "/sound/battle/gold-spin-new-reverb.ogg",
+  [SOUND_KEYS.GOLD_SPIN]: "/sound/battle/gold-spin.ogg",
   [SOUND_KEYS.RACE_COUNTDOWN]: "/sound/race-countdown2.ogg",
   [SOUND_KEYS.BATTLES_CLICK]: "/sound/battle/new-new-tick.ogg",
 
