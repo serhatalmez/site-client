@@ -50,7 +50,7 @@ const Games = {
     name: msg`Sports`,
     labelDefault: "Match Betting",
     icon: MatchBettingIcon,
-    routes: ["/match-betting"],
+    routes: ["/sports"],
   },
 };
 

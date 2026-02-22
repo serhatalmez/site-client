@@ -155,7 +155,7 @@ export default function OverviewMain({
         <span className="text-xs font-semibold text-light-4">
           <Trans id="affiliates.referredList">Referred List</Trans>
         </span>
-        <div className="flex h-auto w-full gap-4 rounded-t-lg overflow-hidden border-gray-b bg-dark-1">
+        <div className="flex h-auto w-full gap-4 rounded-t-lg overflow-hidden border-gray-b bg-dark-1 p-2">
           <DataTable
             data={data}
             columns={columns}
@@ -167,7 +167,7 @@ export default function OverviewMain({
             onCurrentPageChange={setPage}
             onPageSizeChange={setPageSize}
             onSortingChange={() => {}}
-            headerClassName="bg-dark-2 p-3"
+            headerClassName="bg-dark-1"
             headClassName="p-4"
             cellClassName="px-4"
           />

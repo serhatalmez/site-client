@@ -20,7 +20,7 @@ import { Button } from "./ui/button";
 const hasChristmasDecorations = [
   // "/",
   "/battles",
-  "/match-betting",
+  "/sports",
   "/upgrader",
   "/mines",
   "/cases",
@@ -39,7 +39,7 @@ const PageWrapper = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const isMatchBetting =
-    pathname.startsWith("/match-betting") || pathname.startsWith("/ehweb");
+    pathname.startsWith("/sports") || pathname.startsWith("/ehweb");
 
   const paddingYClass = isMatchBetting ? "!p-0" : "";
 

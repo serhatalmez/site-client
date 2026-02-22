@@ -40,7 +40,7 @@ const renderBlock = (block: any) => {
               <a
                 key={span._key}
                 href={linkDef.href}
-                className="text-primary hover:text-yellow-1 underline"
+                className="text-light-2 hover:text-yellow-1 underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -101,18 +101,18 @@ const renderBlock = (block: any) => {
   // Apply block-level styling
   switch (block.style) {
     case "h1":
-      return <h1 className="text-xl font-bold text-light-1">{content}</h1>;
+      return <h1 className="text-xl font-bold text-light-3">{content}</h1>;
     case "h2":
-      return <h2 className="text-lg font-semibold text-light-1">{content}</h2>;
+      return <h2 className="text-lg font-semibold text-light-3">{content}</h2>;
     case "h3":
       return (
-        <h3 className="text-base font-semibold text-light-1">{content}</h3>
+        <h3 className="text-base font-semibold text-light-3">{content}</h3>
       );
     case "h4":
-      return <h4 className="text-sm font-semibold text-light-1">{content}</h4>;
+      return <h4 className="text-sm font-semibold text-light-2">{content}</h4>;
     case "blockquote":
       return (
-        <blockquote className="border-l-4 border-gray-400 pl-4 italic text-light-2">
+        <blockquote className="border-l-4 border-gray-400 pl-4 italic text-inherit">
           {content}
         </blockquote>
       );
@@ -121,12 +121,12 @@ const renderBlock = (block: any) => {
         const listClass =
           block.listItem === "bullet" ? "list-disc" : "list-decimal";
         return (
-          <li className={`ml-6 ${listClass} text-sm text-light-2`}>
+          <li className={`ml-6 ${listClass} text-sm text-inherit`}>
             {content}
           </li>
         );
       }
-      return <p className="text-light-2 text-sm">{content}</p>;
+      return <p className="text-inherit text-sm">{content}</p>;
   }
 };
 

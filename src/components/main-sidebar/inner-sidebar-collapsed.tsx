@@ -46,7 +46,7 @@ export function InnerSidebarCollapsed({
         <div className="flex flex-col items-stretch gap-1.5 w-full bg-dark-1 rounded-[10px] p-1">
           <Button
             variant={
-              !pathname?.startsWith("/match-betting") ? "white" : "ghost"
+              !pathname?.startsWith("/sports") ? "white" : "ghost"
             }
             onClick={() => router.push("/")}
             className="w-auto h-auto !aspect-square"
@@ -56,8 +56,8 @@ export function InnerSidebarCollapsed({
           </Button>
 
           <Button
-            variant={pathname?.startsWith("/match-betting") ? "white" : "ghost"}
-            onClick={() => router.push("/match-betting")}
+            variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
+            onClick={() => router.push("/sports")}
             className="w-auto h-auto !aspect-square"
             size="xs"
           >

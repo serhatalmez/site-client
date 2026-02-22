@@ -111,7 +111,7 @@ export function InnerSidebarOpen({
         <div className="flex w-full flex-nowrap gap-1 overflow-hidden rounded-[10px] bg-dark-1 p-1">
           <Button
             variant={
-              !pathname?.startsWith("/match-betting") ? "white" : "ghost"
+              !pathname?.startsWith("/sports") ? "white" : "ghost"
             }
             onClick={() => router.push("/")}
             className="h-10 gap-1.5 rounded-lg font-semibold text-xs flex-1"
@@ -121,8 +121,8 @@ export function InnerSidebarOpen({
           </Button>
 
           <Button
-            variant={pathname?.startsWith("/match-betting") ? "white" : "ghost"}
-            onClick={() => router.push("/match-betting")}
+            variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
+            onClick={() => router.push("/sports")}
             className="h-10 gap-1.5 rounded-lg font-semibold text-xs flex-1"
             size="xs"
           >

@@ -60,7 +60,7 @@ const gameLinks = [
   {
     name: "Sports",
     imagePath: "/assets/house_games/sports.webp",
-    path: "/match-betting",
+    path: "/sports",
     mobileWeight: 0,
   },
 ];
