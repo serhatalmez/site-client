@@ -446,7 +446,7 @@ msgstr "Fast Spin"
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
 msgid "battle.badge.goldenSpin"
-msgstr "Gold Spin"
+msgstr "Diamond Spin"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx

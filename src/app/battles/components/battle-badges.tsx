@@ -115,7 +115,7 @@ const BattleBadges = ({
               </div>
             </TooltipTrigger>
             <TooltipContent>
-              <Trans id="battle.badge.goldenSpin">Gold Spin</Trans>
+              <Trans id="battle.badge.goldenSpin">Diamond Spin</Trans>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
