@@ -22,7 +22,9 @@ export const sanityFetch = <T>(
   params?: QueryParams,
   options: SanityFetchOptions = {},
 ) =>
-  client.fetch<T>(query, params ?? {}, {
+  client.fetch<T>(query, 
+    
+    params ?? {}, {
     next: {
       revalidate: 60,
       ...options.next,
