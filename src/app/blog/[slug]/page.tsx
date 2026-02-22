@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { portableTextComponents } from "@/components/portable-text";
-import { client } from "@/lib/sanity/client";
+import { sanityFetch } from "@/lib/sanity/client";
 import { urlForImage } from "@/lib/sanity/image";
 import {
   BLOG_POST_BY_SLUG_QUERY,
@@ -24,7 +24,7 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const blogPost = (await client.fetch(BLOG_POST_BY_SLUG_QUERY, {
+  const blogPost = (await sanityFetch(BLOG_POST_BY_SLUG_QUERY, {
     slug,
   })) as unknown as BlogPost;
 
@@ -73,7 +73,7 @@ export async function generateMetadata({
 
 async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const blogPost = (await client.fetch(BLOG_POST_BY_SLUG_QUERY, {
+  const blogPost = (await sanityFetch(BLOG_POST_BY_SLUG_QUERY, {
     slug,
   })) as unknown as BlogPost;
 

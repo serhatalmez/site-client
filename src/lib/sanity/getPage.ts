@@ -1,14 +1,16 @@
-import { client } from "@/lib/sanity/client";
+import { sanityFetch } from "@/lib/sanity/client";
 
 import { PAGE_DESCRIPTION_QUERY, PAGE_FAQ_QUERY, PAGE_QUERY } from "./queries";
 import type { PageSettings } from "./sanity";
 
 export async function getPageBySlug(slug: string) {
-  const page = await client.fetch(PAGE_QUERY, { slug });
-  return page;
+  return sanityFetch<PageSettings | null>(PAGE_QUERY, { slug });
 }
 
 export async function getFaqBySlug(slug: string) {
-  const faqData = await client.fetch(PAGE_FAQ_QUERY, { slug });
-  return faqData?.faq || null;
+  const faqData = await sanityFetch<Pick<PageSettings, "faq"> | null>(
+    PAGE_FAQ_QUERY,
+    { slug },
+  );
+  return faqData?.faq ?? null;
 }

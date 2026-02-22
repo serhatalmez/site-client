@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 import { BlogCard } from "@/components/blog-card";
-import { client } from "@/lib/sanity/client";
+import { sanityFetch } from "@/lib/sanity/client";
 import { ALL_BLOG_POSTS_QUERY } from "@/lib/sanity/queries";
 import { BlogPost } from "@/lib/sanity/sanity";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 async function BlogListPage() {
-  const blogPosts = (await client.fetch(
+  const blogPosts = (await sanityFetch(
     ALL_BLOG_POSTS_QUERY,
   )) as unknown as BlogPost[];
 
