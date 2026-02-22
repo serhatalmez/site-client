@@ -397,6 +397,7 @@ const Bets: React.FC = () => {
           onSortingChange={onSortingChange}
           sortFields={sortFields}
           onClick={handleRowClick}
+          headClassName="text-light-2 !font-normal"
         />
       </div>
     </div>

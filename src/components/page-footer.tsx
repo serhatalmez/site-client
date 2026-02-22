@@ -3,7 +3,6 @@ import { getPageBySlug } from "@/lib/sanity/getPage";
 import { PageSettings } from "@/lib/sanity/sanity";
 import PageDescription from "./page-description";
 
-import PageFAQ from "./page-faq";
 
 export default async function PageFooter({ page }: { page: string }) {
   const data = await getPageBySlug(page);
@@ -13,9 +12,9 @@ export default async function PageFooter({ page }: { page: string }) {
       {data?.pageDescription && (
         <PageDescription
           data={data.pageDescription as PageSettings["pageDescription"]}
+          faqData={data?.faq as PageSettings["faq"]}
         />
       )}
-      {data?.faq && <PageFAQ data={data?.faq as PageSettings["faq"]} />}
     </>
   );
 }

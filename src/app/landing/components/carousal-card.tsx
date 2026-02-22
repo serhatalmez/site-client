@@ -4,7 +4,7 @@ import { Carousel, CarouselContent, CarouselItem, useCarousel } from "@/componen
 import { Button } from "@/components/ui/button";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Gem from "@/icons/gem.svg";
+import Coin from "@/icons/coin.svg";
 import NoPurchase from "@/icons/no_purchase.svg";
 import Steam from "@/icons/steam_new.svg";
 import { cn } from "@/lib/utils";
@@ -85,6 +85,9 @@ const CarouselCard = ({
       button: {
         variant: "green" as const,
         text: "Play Now",
+        onClick: () => {
+          router.push("/match-betting");
+        },
       },
       hasBlur: false,
       hasBackgroundImage: true,
@@ -101,6 +104,9 @@ const CarouselCard = ({
       button: {
         variant: "green" as const,
         text: "Learn More",
+        onClick: () => {
+          router.push("/blog/coldzera-partnership-csgodiamons-rebrand");
+        },
       },
       hasBlur: false,
       hasBackgroundImage: true,
@@ -117,6 +123,9 @@ const CarouselCard = ({
       button: {
         variant: "green" as const,
         text: "Learn More",
+        onClick: () => {
+          router.push("/blog/csgodiamond-partnership-procyon-esports");
+        },
       },
       hasBlur: false,
       hasBackgroundImage: true,
@@ -144,7 +153,7 @@ const CarouselCard = ({
       },
       title: (
         <span className="flex items-center gap-2">
-          <Gem className="!size-4" />
+          <Coin className="!size-4" />
           150,000 Up For Grabs
         </span>
       ),
