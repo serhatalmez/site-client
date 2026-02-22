@@ -10,11 +10,13 @@ import type { IUser } from "@/features/user/types";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 
+import CloseIcon from "@/icons/close.svg";
+import React from "react";
 import ChristmasDecorations from "./christmas-decorations";
 import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
-
+import { Button } from "./ui/button";
 const hasChristmasDecorations = [
   // "/",
   "/battles",
@@ -33,7 +35,7 @@ const PageWrapper = ({
   user: IUser | null;
 }) => {
   const pathname = usePathname();
-
+  const [showAnnouncement, setShowAnnouncement] = React.useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const isMatchBetting =
@@ -74,8 +76,29 @@ const PageWrapper = ({
           </div>
         ))}
 
-      <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
+      <div className="sticky top-0 z-[99] flex flex-col w-full justify-center bg-transparent">
         <Header />
+        {pathname === "/" && showAnnouncement && (
+          <div className="bg-[#00FF6A] w-full p-3 ">
+            <div className="flex items-center justify-between">
+              <p className="text-dark-2 font-bold text-xs pointer-events-none select-none">
+                CSGold has rebranded to CSGODiamonds, welcome to this exciting
+                new era! Try our platform today.
+              </p>
+
+              <Button
+                variant="link"
+                size="sm"
+                className="text-dark-2 font-bold text-xs hover:text-dark-1"
+                onClick={() => {
+                  setShowAnnouncement(false);
+                }}
+              >
+                <CloseIcon className="size-3.5" />
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
 
       <LazyMotion features={domAnimation}>
@@ -100,3 +123,4 @@ const PageWrapper = ({
 };
 
 export { PageWrapper };
+

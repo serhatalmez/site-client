@@ -109,8 +109,6 @@ const RainPopup = () => {
   }, [me, rain]);
 
   useEffect(() => {
-    // i wanna show like 40m 10s like this
-
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
       const difference = endDate.getTime() - new Date().getTime();
@@ -181,8 +179,8 @@ const RainPopup = () => {
           </div>
           <CoinDisplayer amount={rain.updatedPrize} animate />
         </div>
-        {me ? (
-          <div className="flex gap-1.5">
+        <div className="flex gap-1.5">
+          {me && (
             <Button
               variant="ghost"
               className="!h-8"
@@ -195,24 +193,22 @@ const RainPopup = () => {
             >
               <TipRain className="size-4" />
             </Button>
-            <Button
-              variant={"green"}
-              size={"sm"}
-              className="!px-4 !h-8"
-              onClick={handleJoinRain}
-              disabled={playerJoined}
-              needsAuth
-            >
-              {playerJoined ? (
-                <Trans id="chat.rain.joined">Joined</Trans>
-              ) : (
-                <Trans id="chat.rain.join">Join</Trans>
-              )}
-            </Button>
-          </div>
-        ) : (
-          <div>&nbsp;</div>
-        )}
+          )}
+          <Button
+            variant={"green"}
+            size={"sm"}
+            className="!px-4 !h-8"
+            onClick={handleJoinRain}
+            disabled={playerJoined}
+            needsAuth
+          >
+            {playerJoined ? (
+              <Trans id="chat.rain.joined">Joined</Trans>
+            ) : (
+              <Trans id="chat.rain.join">Join</Trans>
+            )}
+          </Button>
+        </div>
       </div>
       {showCaptcha && (
         <div className="flex w-full flex-col items-center justify-center gap-3 p-1 px-3 pb-1.5 transition-all">
