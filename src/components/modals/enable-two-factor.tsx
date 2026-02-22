@@ -100,7 +100,7 @@ const EnableTwoFactor = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Locked className="size-4 text-light-2" />
-            <span className="text-sm font-semibold">Enable 2FA</span>
+            <span className="text-sm font-semibold text-light-2">Enable 2FA</span>
           </div>
           <div
             className="cursor-pointer text-light-4 transition-colors hover:text-light-3"
