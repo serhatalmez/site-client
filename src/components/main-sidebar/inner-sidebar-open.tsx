@@ -145,7 +145,7 @@ export function InnerSidebarOpen({
           items={
             <div>
               {allRewardsCases.length > 0 && (
-                <div className="flex flex-col gap-3 last:mb-3">
+                <div className="flex flex-col gap-4 last:mb-3">
                   {allRewardsCases.map((rewardsCase) => (
                     <div
                       key={rewardsCase.id}
