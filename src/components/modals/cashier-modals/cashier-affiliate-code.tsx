@@ -78,7 +78,7 @@ const AffiliateCode = () => {
                       <Coin className="size-3 text-primary" />
                       <span className="font-semibold text-white">
                         <Trans id="cashier.affiliate.depositBonus.1">
-                          5% Deposit Bonus
+                          2.5% Deposit Bonus
                         </Trans>
                       </span>
                     </div>

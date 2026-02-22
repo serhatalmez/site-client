@@ -1283,8 +1283,13 @@ msgstr "Transforme seus melhores momentos no cassino em recompensas. Compartilhe
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
-msgid "creatorProgram.discordInfo"
-msgstr "Entre no nosso Discord para mais informações"
+#~ msgid "creatorProgram.discordInfo"
+#~ msgstr "Entre no nosso Discord para mais informações"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/footer.tsx
+msgid "creatorProgram.emailInfo"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
@@ -2847,6 +2852,11 @@ msgstr "Você enviou"
 #: src/lib/parseNotification.tsx
 msgid "notification.tip_sent_suffix"
 msgstr "como uma gorjeta para {username}"
+
+#. js-lingui-explicit-id
+#: src/components/not-verified.tsx
+msgid "notVerified.message"
+msgstr ""
 
 #: src/app/faq/constants/questions.ts
 #~ msgid "I deposited items but I was not c  redited?"

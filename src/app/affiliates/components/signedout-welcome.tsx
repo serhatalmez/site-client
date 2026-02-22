@@ -30,7 +30,7 @@ function SignedoutWelcome() {
           </div>
           <div className="z-[51] font-medium text-xs text-light-4">
             <Trans id="affiliates.logged_out.description.1">
-              Gift your friends a 5% bonus on all their cash deposits and earn
+              Gift your friends a 5% bonus on their first cash deposits and earn
               with CSGODIAMONDS&apos;s Affiliate Program!
             </Trans>
           </div>

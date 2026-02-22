@@ -985,12 +985,12 @@ msgstr "All"
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
 msgid "cashier.affiliate.depositBonus"
-msgstr "5% Bonus"
+msgstr "2.5% Bonus"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
 msgid "cashier.affiliate.depositBonus.1"
-msgstr "5% Deposit Bonus"
+msgstr "2.5% Deposit Bonus"
 
 #. js-lingui-explicit-id
 #: src/components/modals/cashier-modals/cashier-affiliate-code.tsx
@@ -1293,8 +1293,13 @@ msgstr "Turn your best casino moments into rewards. Share your wins, reactions, 
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
-msgid "creatorProgram.discordInfo"
-msgstr "Join our Discord for more info"
+#~ msgid "creatorProgram.discordInfo"
+#~ msgstr "Join our Discord for more info"
+
+#. js-lingui-explicit-id
+#: src/app/rewards/components/footer.tsx
+msgid "creatorProgram.emailInfo"
+msgstr "Send an email for more info"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
@@ -2859,6 +2864,11 @@ msgstr "You have sent "
 #: src/lib/parseNotification.tsx
 msgid "notification.tip_sent_suffix"
 msgstr " as a tip to {username}"
+
+#. js-lingui-explicit-id
+#: src/components/not-verified.tsx
+msgid "notVerified.message"
+msgstr "Please verify your email in order to continue"
 
 #: src/app/faq/constants/questions.ts
 #~ msgid "I deposited items but I was not c  redited?"
