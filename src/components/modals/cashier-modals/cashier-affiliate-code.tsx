@@ -117,7 +117,7 @@ const AffiliateCode = () => {
         </span>
         <div className="flex gap-1 items-center">
           <div className="rounded-full bg-green-5/10 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)] px-3 py-1 text-xs font-medium text-green-5">
-            <Trans id="cashier.affiliate.depositBonus">5% Bonus</Trans>
+            <Trans id="cashier.affiliate.depositBonus">2.5% Bonus</Trans>
           </div>
           <div className="rounded-full bg-[#4EFFF3]/10 px-3 py-1 text-xs font-medium text-[#4EFFF3] shadow-[inset_0px_1px_0px_rgba(78,_255,_243,_0.1)]">
             <Trans id="cashier.affiliate.freeCases.1cls"> + 3 Free Cases</Trans>
