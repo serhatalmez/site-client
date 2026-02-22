@@ -107,7 +107,10 @@ const SpinnerWithControls = ({
         ((state.isFastSpin
           ? serverInfo.caseTimings.FAST_SPIN
           : serverInfo.caseTimings.NORMAL_SPIN) || 8000) +
-          (anyGoldenSpin ? serverInfo.caseTimings.NORMAL_SPIN : 0) || 8000,
+          (anyGoldenSpin
+            ? serverInfo.caseTimings.NORMAL_SPIN +
+              serverInfo.caseTimings.GOLDEN_ANIMATION
+            : 0) || 8000,
       );
     },
   });
@@ -156,7 +159,10 @@ const SpinnerWithControls = ({
         ((state.isFastSpin
           ? serverInfo.caseTimings.FAST_SPIN
           : serverInfo.caseTimings.NORMAL_SPIN) || 8000) +
-          (anyGoldenSpin ? serverInfo.caseTimings.NORMAL_SPIN : 0) || 8000,
+          (anyGoldenSpin
+            ? serverInfo.caseTimings.NORMAL_SPIN +
+              serverInfo.caseTimings.GOLDEN_ANIMATION
+            : 0) || 8000,
       );
     },
   });
@@ -300,4 +306,3 @@ const SpinnerWithControls = ({
 };
 
 export { SpinnerWithControls };
-
