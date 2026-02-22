@@ -1,14 +1,11 @@
 import Image from "next/image";
 
-import { Carousel, CarouselContent, CarouselItem } from "@/components/carousel";
+import { Carousel, CarouselContent, CarouselItem, useCarousel } from "@/components/carousel";
 import { Button } from "@/components/ui/button";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Play from "@/icons/play.svg";
 import Steam from "@/icons/steam_new.svg";
-import { cn } from "@/lib/utils";
-
-type CardVariant = "welcome" | "sports_betting" | "coldzera" | "proycon";
+import { cn } from "@/lib/utils";type CardVariant = "welcome" | "sports_betting" | "coldzera" | "proycon";
 
 interface CarouselCardProps {
   variant?: CardVariant;
@@ -16,6 +13,30 @@ interface CarouselCardProps {
   carouselContent?: CardVariant[];
   className?: string;
 }
+
+const CustomIndicator = () => {
+  const { index, itemsCount, setIndex } = useCarousel();
+
+  return (
+    <div className="absolute bottom-6 right-8 z-10 flex space-x-1.5">
+      {Array.from({ length: itemsCount }, (_, i) => (
+        <Button
+          key={i}
+          variant="ghost"
+          size="icon"
+          onClick={(e) => {
+            e.stopPropagation();
+            setIndex(i);
+          }}
+          className={cn(
+            "!h-2 !w-2 !min-w-0 !p-0 rounded-full transition-all duration-300",
+            index === i ? "!bg-white" : "!bg-white/40 hover:!bg-white/60",
+          )}
+        />
+      ))}
+    </div>
+  );
+};
 
 const CarouselCard = ({
   variant = "welcome",
@@ -85,7 +106,7 @@ const CarouselCard = ({
         className:
           "text-[#FFC12C] bg-[#E4A50C]/10 shadow-[inset_0px_1px_0px_rgba(255,_193,_44,_0.1)]",
       },
-      title: "Proycon Official Partner",
+      title: "Procyon Official Partner",
       button: {
         variant: "green" as const,
         text: "Learn More",
@@ -161,6 +182,7 @@ const CarouselCard = ({
             </CarouselItem>
           ))}
         </CarouselContent>
+        <CustomIndicator />
       </Carousel>
     );
   }
