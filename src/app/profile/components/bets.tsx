@@ -288,9 +288,7 @@ const Bets: React.FC = () => {
         data.data[0].rows[0].content = {
           case: {
             name: rowData?.case?.name || "Unknown Case",
-            image:
-              rowData?.case?.imageUrl ||
-              "https://cdn.csgold.bet/test-cases/5-Welfare.webp",
+            image: rowData?.case?.imageUrl,
             value: rowData?.case?.price || 0,
             amount: rowData?.amount || 1,
           },
