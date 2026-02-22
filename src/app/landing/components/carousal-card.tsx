@@ -86,7 +86,7 @@ const CarouselCard = ({
         variant: "green" as const,
         text: "Play Now",
         onClick: () => {
-          router.push("/match-betting");
+          router.push("/sports");
         },
       },
       hasBlur: false,
