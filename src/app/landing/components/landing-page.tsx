@@ -130,11 +130,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
 
         <CarouselCard
           mode="carousel"
-          carouselContent={
-            me
-              ? ["sports_betting", "coldzera", "proycon"]
-              : ["welcome", "sports_betting", "coldzera", "proycon"]
-          }
+          carouselContent={["sports_betting", "play_today", "leaderboard", "coldzera", "proycon"]}
         />
       </div>
 

@@ -4,8 +4,15 @@ import { Carousel, CarouselContent, CarouselItem, useCarousel } from "@/componen
 import { Button } from "@/components/ui/button";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import ChevronRight from "@/icons/chevron.svg";
+import Gem from "@/icons/gem.svg";
+import NoPurchase from "@/icons/no_purchase.svg";
 import Steam from "@/icons/steam_new.svg";
-import { cn } from "@/lib/utils";type CardVariant = "welcome" | "sports_betting" | "coldzera" | "proycon";
+import { cn } from "@/lib/utils";
+import { Arrow } from "@radix-ui/react-select";
+import { ArrowRight, ChevronDown } from "lucide-react";
+
+type CardVariant = "welcome" | "sports_betting" | "coldzera" | "proycon" | "play_today" | "leaderboard";
 
 interface CarouselCardProps {
   variant?: CardVariant;
@@ -54,7 +61,7 @@ const CarouselCard = ({
         className:
           "text-light-2 bg-light-2/10 shadow-[inset_0px_1px_0px_rgba(186,_206,_255,_0.1)]",
       },
-      title: "Leader Platform in Trading & Unboxing",
+      title: "The Best Unboxing Experience",
       button: {
         variant: "brokenWhite" as const,
         icon: <Steam className="!size-[16px]" />,
@@ -64,8 +71,8 @@ const CarouselCard = ({
         },
       },
       hasBlur: true,
-      hasBackgroundImage: false,
-      imagePath: "",
+      hasBackgroundImage: true,
+      imagePath: "/assets/cards/welcome.webp",
     },
     sports_betting: {
       background: "bg-[#242B32]",
@@ -115,6 +122,41 @@ const CarouselCard = ({
       hasBackgroundImage: true,
       imagePath: "/assets/cards/proycon.webp",
     },
+    play_today: {
+      background: "bg-[#242B32]",
+      badge: {
+        text: "No Purchase Required",
+        className:
+          "text-[#00FF6A] bg-[#00FF6A]/10 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]",
+        icon: <NoPurchase className="text-[#00FF6A]" />,
+      },
+      title: "Play For Free Today",
+      hasBlur: false,
+      hasBackgroundImage: true,
+      imagePath: "/assets/cards/play_today.webp",
+    },
+    leaderboard: {
+      background: "bg-[#242B32]",
+      badge: {
+        text: "Join Today",
+        className:
+          "text-[#FFC12C] bg-[#FFC12C]/10 shadow-[inset_0px_1px_0px_rgba(255,_193,_44,_0.1)]",
+      },
+      title: (
+        <span className="flex items-center gap-2">
+          <Gem className="!size-4" />
+          150,000 Up For Grabs
+        </span>
+      ),
+      button: {
+        variant: "green" as const,
+        text: "Enter Now",
+        rightIcon: <ChevronDown className="!size-4 -rotate-90" />,
+      },
+      hasBlur: false,
+      hasBackgroundImage: true,
+      imagePath: "/assets/cards/leaderboard.webp",
+    },
   };
 
   const renderCard = (cardVariant: CardVariant) => {
@@ -146,24 +188,30 @@ const CarouselCard = ({
         <div className="flex flex-col gap-4">
           <div
             className={cn(
-              "w-fit gap-1 rounded-full px-3 py-1 text-sm font-semibold",
+              "w-fit flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold",
               config.badge.className,
             )}
           >
+            {config.badge.icon && config.badge.icon}
             {config.badge.text}
           </div>
           <div className="text-lg md:text-xl font-bold text-light-1">
             {config.title}
           </div>
         </div>
-        <Button
-          variant={config.button.variant}
-          className="w-fit gap-3"
-          onClick={config.button.onClick}
-        >
-          {config.button.icon && config.button.icon}
-          <span className="text-base">{config.button.text}</span>
-        </Button>
+        {config.button ? (
+          <Button
+            variant={config.button.variant}
+            className="w-fit gap-3"
+            onClick={config.button.onClick}
+          >
+            {config.button.icon && config.button.icon}
+            <span className="text-base">{config.button.text}</span>
+            {config.button.rightIcon && config.button.rightIcon}
+          </Button>
+        ) : (
+          <div className="h-10 invisible" />
+        )}
       </div>
     );
   };
