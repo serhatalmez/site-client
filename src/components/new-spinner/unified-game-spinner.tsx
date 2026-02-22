@@ -506,18 +506,18 @@ const GameSpinner = React.memo(function GameSpinner({
         transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
     } else {
-      // displayItemControls.item_name.start({
-      //   opacity: 0,
-      //   y: -12,
-      //   scale: 0.8,
-      //   transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
-      // });
-      // displayItemControls.price.start({
-      //   opacity: 0,
-      //   y: 12,
-      //   scale: 0.8,
-      //   transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
-      // });
+      displayItemControls.item_name.start({
+        opacity: 0,
+        y: -12,
+        scale: 0.8,
+        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
+      });
+      displayItemControls.price.start({
+        opacity: 0,
+        y: 12,
+        scale: 0.8,
+        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
+      });
     }
   }, [displaying, displayItemControls]);
 
