@@ -17,11 +17,11 @@ import { useModal } from "@/hooks/useModal";
 import Info from "@/icons/info_filled.svg";
 import { cn } from "@/lib/utils";
 
-import CreatorLeaderboardPage from "./components/creator-lb-page";
-import { Leaderboard } from "./components/leaderboard";
-import { LBHeaderTimer } from "./components/lb-header-timer";
 import { CoinDisplayer } from "@/components/coin-displayer";
 import { TextMorph } from "@/components/text-morph";
+import CreatorLeaderboardPage from "./components/creator-lb-page";
+import { LBHeaderTimer } from "./components/lb-header-timer";
+import { Leaderboard } from "./components/leaderboard";
 
 export default function LeaderboardPage() {
   const [activeTab, setActiveTab] = useState(0);
@@ -62,7 +62,7 @@ export default function LeaderboardPage() {
               ]}
             />
           </div>
-          <div className="flex items-start gap-3 w-full justify-between">
+          <div className="flex gap-3 w-full justify-between">
             <div className="flex flex-col md:gap-6 gap-3">
               <h1 className="md:text-4xl font-bold text-light-1 inline-flex md:gap-2.5 max-md:flex-col">
                 <CoinDisplayer
@@ -85,11 +85,7 @@ export default function LeaderboardPage() {
               </p>
             </div>
 
-            <div className="md:absolute right-4 top-4 max-md:scale-75">
-              <LBHeaderTimer
-                endDate={leaderboards[activeTab]?.endDate || null}
-              />
-            </div>
+            <LBHeaderTimer endDate={leaderboards[activeTab]?.endDate || null} />
           </div>
         </div>
         <Leaderboard data={leaderboards[activeTab]} />

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React, { useEffect } from "react";
 
+import { LBHeaderTimer } from "@/app/leaderboard/components/lb-header-timer";
 import { CoinDisplayer } from "@/components/coin-displayer";
 import { Button } from "@/components/ui/button";
 import { EventVariant, Leaderboard } from "@/features/leaderboard/types";
@@ -130,69 +131,40 @@ const EventCard = ({
           />
         </div>
       )}
-      <div className="z-50 flex h-full flex-col">
-        <h1 className="text-lg flex-col font-bold text-light-1 inline-flex">
-          <CoinDisplayer
-            amount={leaderboard.type === "DAILY" ? 5000 : 25000}
-            animate
-            size={"xl"}
-          />
-          <span>{leaderboard.name}</span>
-        </h1>
+      <div className="z-50 flex h-full flex-col w-full justify-between max-md:min-h-32">
+        <div className="flex flex-col h-full w-full">
+          <h1 className="text-lg font-bold text-light-1 inline-flex gap-1">
+            <CoinDisplayer
+              amount={leaderboard.type === "DAILY" ? 5000 : 25000}
+              animate
+              size={"xl"}
+            />
+            <span>{leaderboard.name}</span>
+          </h1>
 
-        <div className="text-light-4 text-xs font-medium mt-2">
-          {leaderboard.metadata?.description || config.description}
-        </div>
-        <Button
-          variant={config.button.variant}
-          className="w-fit mt-auto"
-          size={"sm"}
-          onClick={(e) => {
-            e.stopPropagation();
-            onLearnMore();
-          }}
-        >
-          {config.button.icon && config.button.icon}
-          <span className="text-xs">{config.button.text}</span>
-        </Button>
-      </div>
-      <div className="relative z-50 size-[110px] aspect-square">
-        <div className="absolute z-50 flex size-full flex-col items-center justify-center text-light-1">
-          <span className="text-xs font-semibold text-[#727D96]">Ends in:</span>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-0.5 font-bold">
-              <span className="text-sm text-white" ref={daysRef}></span>
-              <span className="text-light-2 text-xs">D</span>
-            </div>
-            <div className="flex items-center gap-0.5 font-bold">
-              <span className="text-sm text-white" ref={hoursRef}></span>
-              <span className="text-light-2 text-xs">H</span>
-            </div>
+          <div className="text-light-4 text-xs font-medium mt-2">
+            {leaderboard.metadata?.description || config.description}
           </div>
         </div>
-        <svg className="bg-dark-2 size-full -rotate-90 rounded-full">
-          <circle
-            cx="55"
-            cy="55"
-            r="52.5"
-            stroke="#404A60"
-            strokeWidth="5"
-            fill="none"
+        <div className="flex items-center w-full justify-between gap-1">
+          <Button
+            variant={config.button.variant}
+            className="w-fit mt-auto"
+            size={"sm"}
+            onClick={(e) => {
+              e.stopPropagation();
+              onLearnMore();
+            }}
+          >
+            {config.button.icon && config.button.icon}
+            <span className="text-xs">{config.button.text}</span>
+          </Button>
+          <LBHeaderTimer
+            endDate={leaderboard.endDate}
+            showText={false}
+            textSize="sm"
           />
-          <circle
-            ref={progressRef}
-            cx="55"
-            cy="55"
-            r="52.5"
-            stroke={config.primaryColor}
-            strokeWidth="5"
-            fill="none"
-            strokeDasharray={336}
-            strokeDashoffset={336}
-            strokeLinecap="round"
-            className="transition-all duration-300"
-          />
-        </svg>
+        </div>
       </div>
     </div>
   );
