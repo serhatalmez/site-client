@@ -8,11 +8,14 @@ class SoundManager {
   private globalVolume: number = 0.25;
   private gainNode!: GainNode;
   private readonly volumeKey = "globalVolume";
+  private activeSounds: Set<AudioBufferSourceNode> = new Set();
+  private readonly maxConcurrentSounds = 2;
 
   constructor() {
     if (isBrowser() && window.AudioContext) {
-      this.audioContext = new (window.AudioContext ||
-        window.webkitAudioContext)();
+      this.audioContext = new (
+        window.AudioContext || window.webkitAudioContext
+      )();
       this.gainNode = this.audioContext.createGain();
       this.gainNode.connect(this.audioContext.destination);
 
@@ -81,14 +84,28 @@ class SoundManager {
   }
 
   private _playSound(key: SoundKey): void {
+    // Stop the oldest sound if we've reached the max concurrent limit
+    if (this.activeSounds.size >= this.maxConcurrentSounds) {
+      const oldestSound = this.activeSounds.values().next().value;
+      if (oldestSound) {
+        try {
+          oldestSound.stop();
+        } catch (e) {
+          // Sound may already be stopped
+        }
+        this.activeSounds.delete(oldestSound);
+      }
+    }
+
     const buffer = this.soundBuffers.get(key);
     if (buffer) {
       const source = this.createNewAudioSource(key);
       source.start();
+      this.activeSounds.add(source);
 
       source.onended = () => {
+        this.activeSounds.delete(source);
         source.disconnect();
-        source.stop();
       };
     }
   }
