@@ -23,7 +23,9 @@ const sendChatMessage = async ({
 };
 
 const hideChatMessage = async (messageId: number) => {
-  await axios.patch(`https://rainabuse-api.csgold.gg/chat/${messageId}/hide`);
+  await axios.patch(
+    `https://rainabuse-api.csgodiamonds.com/chat/${messageId}/hide`,
+  );
 };
 
 export { getChatMessages, hideChatMessage, sendChatMessage };
