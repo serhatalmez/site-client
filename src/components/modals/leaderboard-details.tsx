@@ -99,7 +99,7 @@ const LeaderboardDetailsModal = () => {
             <p className="text-light-1 font-semibold">
               {myData.position !== -1 && myData.position !== 0
                 ? myData.position
-                : "No position"}
+                : "N/A"}
             </p>
           </div>
         </div>
