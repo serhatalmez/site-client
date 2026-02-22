@@ -16,9 +16,9 @@ export default function DiceLayout({
   return (
     <div className="flex flex-col gap-4 main-padding w-full">
       {children}
-      <Suspense>
+      {/* <Suspense>
         <PageFooter page="/mines" />
-      </Suspense>
+      </Suspense> */}
     </div>
   );
 }
