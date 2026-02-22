@@ -13,9 +13,11 @@ export function BattlesList({ battles, isHistory }: BattlesListProps) {
   return (
     <div className="flex w-full flex-col gap-3">
       {battles.map((battle, index) => (
-        <div key={`battle-${battle.id}-${index}`}>
-          <BattleTile battle={battle} isHistory={isHistory} />
-        </div>
+        <BattleTile
+          battle={battle}
+          isHistory={isHistory}
+          key={`battle-${battle.id}-${index}`}
+        />
       ))}
     </div>
   );

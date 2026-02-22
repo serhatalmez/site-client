@@ -1,46 +1,42 @@
 import {
   BattleTeamColors,
-  EBattlePlayerMode,
+  BattlePlayerMode,
 } from "@/features/battles/constants";
 
-export const getPriceColor = (playerMode: EBattlePlayerMode, seat: number) => {
+export const getPriceColor = (playerMode: BattlePlayerMode, seat: number) => {
   if (!playerMode) return "";
 
-  if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
-    return seat < 2
-      ? "bg-[#25392E] text-green-1"
-      : "bg-[#463124] text-[#FF9640]";
+  if (playerMode === BattlePlayerMode.TWO_V_TWO) {
+    return seat < 2 ? "text-green-1" : "text-[#FF9640]";
   }
 
-  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
-    return seat < 3
-      ? "bg-[#25392E] text-green-1"
-      : "bg-[#463124] text-[#FF9640]";
+  if (playerMode === BattlePlayerMode.THREE_V_THREE) {
+    return seat < 3 ? "text-green-1" : "text-[#FF9640]";
   }
 
   switch (seat) {
     case 0:
-      return "bg-[#25392E] text-green-1";
+      return "text-green-1";
     case 1:
-      return "bg-[#463124] text-[#FF9640]";
+      return "text-[#FF9640]";
     case 2:
-      return "bg-[#38325A] text-purple-2";
+      return "text-purple-2";
     case 3:
-      return "bg-red-4 text-red-2";
+      return "text-red-2";
     default:
       return "";
   }
 };
 
 export const getPlayerModeColor = (
-  playerMode: EBattlePlayerMode,
+  playerMode: BattlePlayerMode,
   seat: number,
 ) => {
-  if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
+  if (playerMode === BattlePlayerMode.TWO_V_TWO) {
     return seat < 2 ? BattleTeamColors[0] : BattleTeamColors[1];
   }
 
-  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
+  if (playerMode === BattlePlayerMode.THREE_V_THREE) {
     return seat < 3 ? BattleTeamColors[0] : BattleTeamColors[1];
   }
 
@@ -48,16 +44,16 @@ export const getPlayerModeColor = (
 };
 
 export const getPlayerModeTieStyles = (
-  playerMode: EBattlePlayerMode,
+  playerMode: BattlePlayerMode,
   seat: number,
 ) => {
   if (!playerMode) return "";
 
-  if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
+  if (playerMode === BattlePlayerMode.TWO_V_TWO) {
     return seat < 2 ? "bg-[#33FF61]" : "bg-[#FFC91A]";
   }
 
-  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
+  if (playerMode === BattlePlayerMode.THREE_V_THREE) {
     return seat < 3 ? "bg-[#33FF61]" : "bg-[#FFC91A]";
   }
 
@@ -76,16 +72,16 @@ export const getPlayerModeTieStyles = (
 };
 
 export const getPlayerModeTileColor = (
-  playerMode: EBattlePlayerMode,
+  playerMode: BattlePlayerMode,
   seat: number,
 ) => {
   if (!playerMode) return "";
 
-  if (playerMode === EBattlePlayerMode.TWO_V_TWO) {
+  if (playerMode === BattlePlayerMode.TWO_V_TWO) {
     return seat < 2 ? "#33FF61" : "#FFC91A";
   }
 
-  if (playerMode === EBattlePlayerMode.THREE_V_THREE) {
+  if (playerMode === BattlePlayerMode.THREE_V_THREE) {
     return seat < 3 ? "#33FF61" : "#FFC91A";
   }
 

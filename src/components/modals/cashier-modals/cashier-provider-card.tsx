@@ -14,7 +14,7 @@ interface IProviderCardProps {
   giftcard?: boolean;
   active?: boolean;
   className?: string;
-  provider?: string;
+  providers?: string[];
   acceptedPaymentMethods?: {
     name: string;
     icon: string;
@@ -32,15 +32,6 @@ const capitalizeWords = (str: string) => {
   return str;
 };
 
-// Constants for colors
-const cryptoColors = {
-  USDC: "border-2 border-[#2775CA50] bg-[#2775CA25]",
-  USDT: "border-2 border-[#50AF9550] bg-[#243430]",
-  ETH: "border-2 border-[#1E90FF50] bg-[#1E90FF25]",
-  LTC: "border-2 border-[#94949450] bg-[#94949450]",
-  BTC: "border-2 border-[#f69c3d50] bg-[#f69c3d25]",
-};
-
 const ProviderCard = ({
   logo,
   name,
@@ -48,7 +39,7 @@ const ProviderCard = ({
   onClick,
   className,
   active,
-  provider,
+  providers,
   showProvider = false,
   acceptedPaymentMethods,
 }: IProviderCardProps) => {
@@ -59,44 +50,40 @@ const ProviderCard = ({
   return (
     <div
       className={cn(
-        `relative flex h-14 w-full items-center justify-between overflow-hidden rounded-lg bg-dark-1 py-3 px-4 gap-3 transition-colors duration-200`,
-        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-        active && cryptoColors[name as keyof typeof cryptoColors],
+        `relative flex h-14 w-full items-center overflow-hidden rounded-lg bg-light-5 py-3 px-4 gap-3 transition-colors duration-200`,
+        disabled ? "cursor-not-allowed opacity-30 bg-dark-1" : "cursor-pointer",
         className,
         "group hover:bg-light-5",
-        hasPaymentMethods && "pt-1.5 px-2 gap-3",
       )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      <div
-        className={cn(
-          "flex gap-3 items-center justify-center",
-          hasPaymentMethods && "gap-1.5  sm:mt-1 -mt-5 ",
-        )}
-      >
+      <div className={cn("flex gap-3 items-center justify-center")}>
         <Image
           src={logo}
           alt="provider-logo"
           width={32}
           height={32}
-          className="size-4 object-contain md:size-8"
+          className="size-4 object-contain md:size-8 md:min-h-8 md:min-w-8"
           draggable={false}
         />
-        <div className="w-full truncate text-[clamp(0.875rem,1vw,1rem)] font-medium text-white md:text-sm">
-          {capitalizeWords(name)}
-        </div>
       </div>
 
-      {showProvider && provider && (
-        <div
-          className={cn(
-            "text-xs rounded-full font-medium px-2 py-1 truncate",
-            ProviderColorClasses[provider.toUpperCase()],
-          )}
-        >
-          {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
+      <div className="flex flex-col ">
+        <div className="w-full truncate font-semibold text-light-1 text-sm">
+          {capitalizeWords(name)}
         </div>
-      )}
+        {showProvider && providers && (
+          <div className={cn("text-[10px] font-medium truncate text-light-4")}>
+            {providers
+              .map(
+                (provider) =>
+                  provider.charAt(0).toUpperCase() +
+                  provider.slice(1).toLowerCase(),
+              )
+              .join(", ")}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

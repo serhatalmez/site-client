@@ -1,8 +1,8 @@
-import Link from "next/link";
-import Image from "next/image";
-import { BlogPost } from "@/lib/sanity/sanity";
 import { urlForImage } from "@/lib/sanity/image";
+import { BlogPost } from "@/lib/sanity/sanity";
 import { formatDate } from "@/lib/utils";
+import Image from "next/image";
+import Link from "next/link";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -38,7 +38,7 @@ export function BlogCard({ post }: BlogCardProps) {
           )}
 
           {/* Title */}
-          <h2 className="text-xl font-bold text-light-1 mb-3 line-clamp-2 hover:text-yellow-2 transition-colors">
+          <h2 className="text-xl font-bold text-light-1 mb-3 line-clamp-2 hover:text-primary transition-colors">
             {post.title}
           </h2>
 
@@ -51,7 +51,7 @@ export function BlogCard({ post }: BlogCardProps) {
 
           {/* Read More */}
           <div className="mt-4">
-            <span className="text-light-1 text-xs font-bold hover:text-yellow-2 transition-colors">
+            <span className="text-light-1 text-xs font-bold hover:text-primary transition-colors">
               Read More
             </span>
           </div>

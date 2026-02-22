@@ -48,6 +48,10 @@ interface DataTableProps<TData, TValue> {
   onPageSizeChange: (pageSize: number) => void;
   onSortingChange: (sortFields: SortingState) => void;
   sortFields?: SortingState;
+  headerClassName?: string;
+  headClassName?: string;
+  cellClassName?: string;
+  onClick?: (row: TData) => void; // Add onClick prop
 }
 
 export function DataTable<TData, TValue>({
@@ -62,6 +66,10 @@ export function DataTable<TData, TValue>({
   onSortingChange,
   isLoading = false,
   sortFields = [], // Default value for sortFields
+  headerClassName,
+  headClassName,
+  cellClassName,
+  onClick, // Add onClick to props
 }: DataTableProps<TData, TValue>) {
   const setPageSize = onPageSizeChange;
   const setCurrentPage = onCurrentPageChange;
@@ -114,15 +122,21 @@ export function DataTable<TData, TValue>({
     manualSorting: true, // Enable manual sorting
   });
 
+  const handleClick = (row: TData) => {
+    if (onClick) {
+      onClick(row);
+    }
+  };
+
   return (
-    <div className="w-full space-y-4 text-white">
+    <div className="w-full space-y-4 text-light-4">
       <ScrollArea className="h-auto min-h-64">
         <Table className="relative">
-          <TableHeader>
+          <TableHeader className={headerClassName}>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className={headClassName}>
                     {header.isPlaceholder ? null : (
                       <div
                         {...{
@@ -154,9 +168,10 @@ export function DataTable<TData, TValue>({
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
                   className="cursor-pointer"
+                  onClick={() => handleClick(row.original)}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className={cellClassName}>
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext(),
@@ -166,10 +181,10 @@ export function DataTable<TData, TValue>({
                 </TableRow>
               ))
             ) : (
-              <TableRow>
+              <TableRow onClick={() => handleClick(data[0])}>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-24 text-center text-white"
+                  className="h-24 !text-center text-white"
                 >
                   {isLoading ? (
                     <Loader />

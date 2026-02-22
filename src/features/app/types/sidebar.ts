@@ -8,6 +8,8 @@ interface SidebarMenuItemType {
   needsAuth?: boolean;
   isGambling?: boolean;
   action?: () => void;
+  description?: MessageDescriptor; // For themeB sidebar descriptions
 }
 
 export type { SidebarMenuItemType };
+

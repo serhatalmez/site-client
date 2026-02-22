@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { BetResultModalData } from "@/components/modals/bet-result";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
 } from "../battles/types";
+import { Leaderboard } from "../leaderboard/types";
 import type { IUser } from "../user/types";
 
 enum EModalType {
@@ -31,6 +33,8 @@ enum EModalType {
   "PASSWORD_RESET" = "PASSWORD_RESET",
   "CSGOLD_LINK" = "CSGOLD_LINK",
   "CREATE_AFFILIATE_BRANDING" = "CREATE_AFFILIATE_BRANDING",
+  "BET_RESULT" = "BET_RESULT",
+  "LEADERBOARD_DETAILS" = "LEADERBOARD_DETAILS",
 }
 
 type IModalData = {
@@ -47,7 +51,7 @@ type IModalData = {
     previous: "CREATE" | "BATTLE" | null;
   };
   [EModalType.INSPECT_REWARD_CASE]: {
-    response: {
+    response?: {
       data: {
         items: CaseSkinInterface[];
         rakeCase?: {
@@ -55,7 +59,18 @@ type IModalData = {
         };
       } | null;
     };
-    rank: string | null;
+    id: string | number;
+    name: string;
+    imageUrl: string;
+    price: number;
+    items?: CaseSkinInterface[];
+    timer?: string | number;
+    rank?: string | null;
+    keys?: number;
+    initialTimer?: number;
+    poolType?: string;
+    isDepositCase?: boolean;
+    isDaily?: boolean;
     inspecting: boolean;
   };
   [EModalType.OTHER_PROFILE]: {
@@ -77,6 +92,11 @@ type IModalData = {
   };
   [EModalType.CREATE_AFFILIATE_BRANDING]: {
     code: string | null;
+  };
+  [EModalType.BET_RESULT]: BetResultModalData;
+
+  [EModalType.LEADERBOARD_DETAILS]: {
+    leaderboard: Leaderboard;
   };
 };
 
@@ -101,3 +121,4 @@ interface ModalStore {
 }
 
 export { EModalType, type IModalData, type ModalStore };
+

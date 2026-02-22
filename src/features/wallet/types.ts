@@ -1,17 +1,3 @@
-interface TransactionMetadataInterface {
-  type: "CRYPTO" | "FIAT";
-  name: string;
-  icon: string;
-  description?: string;
-  network: string;
-  networkIcon: string;
-  defaultCurrency: string;
-  acceptedPaymentMethods?: {
-    name: string;
-    icon: string;
-  }[];
-}
-
 enum WithdrawFeeLevelEnum {
   HIGH = "HIGH",
   MEDIUM = "MEDIUM",
@@ -28,52 +14,102 @@ interface RequiredWagerResponseType {
   wagerToWithdraw: number;
 }
 
-interface WalletMethodType {
-  id: string;
-  key: string;
-  provider: string;
-  category: string;
-  subCategory: string;
-  disabledCashierMethods: string[];
-  metadata: TransactionMetadataInterface;
-  subCatagory: string;
-  multipliers: {
-    onDeposit: number;
-    onWithdraw: number;
-  };
-  minAmount: {
-    onDeposit: number;
-    onWithdraw: number;
-  };
-  maxAmount: {
-    onDeposit: number;
-    onWithdraw: number;
-  };
-  coinData?: {
-    networkFee: number;
-    coinPrice: number;
-  };
+interface BaseTransactionMetadataInterface {
+  name: string;
+  icon: string;
+  acceptedPaymentMethods: Omit<
+    BaseTransactionMetadataInterface,
+    "acceptedPaymentMethods"
+  >[];
+  disabledCountries?: string[];
+  enabledCountries?: string[];
+  currency?: string;
+  description?: string;
+  sortWeight?: number;
+  groups?: string[];
 }
 
-interface WalletCryptoMethodType extends WalletMethodType {
+interface CryptoTransactionMetadataInterface extends BaseTransactionMetadataInterface {
+  type: "CRYPTO";
+  network: string;
+  networkIcon: string;
+}
+
+interface FiatTransactionMetadataInterface extends BaseTransactionMetadataInterface {
+  type: "FIAT";
+  defaultCurrency: string;
+}
+
+type TransactionMetadataType =
+  | BaseTransactionMetadataInterface
+  | CryptoTransactionMetadataInterface
+  | FiatTransactionMetadataInterface;
+
+type MethodType = {
+  coinData?:
+    | {
+        coinPrice: number;
+      }
+    | undefined;
+  id: string;
+  key: string;
+  provider:
+    | "CSGOLD"
+    | "FIREBLOCKS"
+    | "SKINSBACK"
+    | "KINGUIN"
+    | "NICHECLEAR"
+    | "PULSE"
+    | "VERSOLITE"
+    | "SWAPPED";
+  category: "CRYPTO" | "SKINS" | "FIAT";
+  subCategory: string | null;
+  disabledCashierMethods: ("DEPOSIT" | "WITHDRAW")[];
+  minAmount: {
+    onWithdraw: number;
+    onDeposit: number;
+  };
+  metadata: TransactionMetadataType;
+};
+
+interface WalletCryptoMethodType extends MethodType {
   networks: {
     id: string;
     key: string;
     icon: string;
     name: string;
     coinData?: {
-      networkFee: number;
       coinPrice: number;
     };
   }[];
 }
+
+interface FeaturedAndNormalMethodInterface {
+  featured: {
+    group: {
+      id: string;
+      name: string;
+      image: string;
+      sortWeight: number;
+    };
+    methods: MethodType[];
+  }[];
+  normal: MethodType[];
+}
+
+type WalletMethodsType = Record<
+  "CRYPTO" | "SKINS" | "FIAT",
+  FeaturedAndNormalMethodInterface
+>;
 
 export { WithdrawFeeLevelEnum };
 
 export type {
   CryptoAddressResponseType,
   RequiredWagerResponseType,
-  TransactionMetadataInterface,
+  WalletMethodsType,
+  MethodType,
   WalletCryptoMethodType,
-  WalletMethodType,
+  CryptoTransactionMetadataInterface,
+  FeaturedAndNormalMethodInterface,
 };

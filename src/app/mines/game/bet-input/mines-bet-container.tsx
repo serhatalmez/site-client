@@ -1,10 +1,10 @@
 "use client";
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
+import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
@@ -14,14 +14,16 @@ import type {
   MinesInterface,
   RoundStateInterface,
 } from "@/features/mines/types";
-import { EModalType } from "@/features/modal/types";
 import { GameType } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
-import { useModal } from "@/hooks/useModal";
+import Auto from "@/icons/auto.svg";
 import Coin from "@/icons/coin.svg";
+import Manual from "@/icons/manual.svg";
+import { cn } from "@/lib/utils";
 import { trackBet } from "@/utils/google";
-
+import { Trans as TransMacro } from "@lingui/react/macro";
 import MinesAmountInput from "./mines-amount-input";
+import MinesManualBetContainer from "./mines-manual-container";
 
 function MinesBetContainer({
   round,
@@ -32,10 +34,9 @@ function MinesBetContainer({
   onCashout: (data: MinesInterface) => void;
   onPlaceBet: (data: MinesInterface) => void;
 }) {
-  const { serverInfo, houseEdge, me } = useAppStore(
+  const { serverInfo, houseEdge } = useAppStore(
     useShallow((state) => ({
       serverInfo: state.serverInfo,
-      me: state.me,
       houseEdge: state.houseEdge,
     })),
   );
@@ -47,8 +48,6 @@ function MinesBetContainer({
 
   const [localBetAmount, setLocalBetAmount] = useState<number>(0);
   const [minesAmount, setMinesAmount] = useState<number>(1);
-
-  const loginModal = useModal(EModalType.SSO_MODAL);
 
   const { mutate: placeBet, isPending: isPlaceBetLoading } = useMutation({
     mutationFn: placeMinesBet,
@@ -75,13 +74,8 @@ function MinesBetContainer({
     },
   });
 
-  const handleClick = () => {
+  const handlePlay = (() => {
     soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
-
-    if (!me) {
-      loginModal.openModal();
-      return;
-    }
 
     if (isActiveGame) {
       cashout();
@@ -92,77 +86,58 @@ function MinesBetContainer({
       amount: localBetAmount,
       mines: minesAmount,
     });
-  };
+  });
 
-  function handleSetMinesAmount(amount: number) {
-    soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
-    setMinesAmount(amount);
-  }
+  const [selectedTab, setSelectedTab] = useState<"manual" | "auto">("manual");
 
   return (
-    <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-6">
-      <div className="flex w-full flex-col gap-3">
-        <p className="text-sm font-medium text-light-2">
-          <Trans id="minesBetContainer.playAmount">Play Amount</Trans>
-        </p>
-
-        <BetInput
-          betAmount={localBetAmount}
-          onBetAmountChange={setLocalBetAmount}
-          variant="seperated"
-          maxAmount={maxBet}
-          minAmount={minBet}
-          inputClassName="w-full flex items-center justify-center py-1.5 md:py-3"
-          disabled={isActiveGame}
-        />
-      </div>
-      <div className="flex w-full flex-col gap-3">
-        <p className="text-sm font-medium text-light-2">
-          <Trans id="mines.number_of_mines">Number of Mines</Trans>
-        </p>
-        <MinesAmountInput
-          amount={minesAmount}
-          updateAmount={handleSetMinesAmount}
-          disabled={isActiveGame}
-        />
-      </div>
-
-      <Button
-        variant={isActiveGame ? "green" : "default"}
-        className="w-full rounded-lg"
-        loading={isCashoutLoading || isPlaceBetLoading}
-        onClick={() => handleClick()}
-
-        disabled={
-          isActiveGame
-            ? isCashoutLoading || !round.betAmount || !round.currentMultiplier
-            : isPlaceBetLoading ||
-              !localBetAmount ||
-              localBetAmount < minBet ||
-              localBetAmount > maxBet ||
-              !minesAmount
-        }
-      >
-        {isActiveGame ? (
-          <Trans id="minesBetContainer.cashout">Cashout</Trans>
-        ) : (
-          <Trans id="minesBetContainer.placeBet">Place Bet</Trans>
-        )}
-      </Button>
-      {isActiveGame && round.currentMultiplier > 0 && round.betAmount > 0 && (
-        <div className=" flex w-full items-center justify-center gap-2.5">
-          <p className="font-bold text-green-1">
-            {round.currentMultiplier.toFixed(2)} x
-          </p>
-
-          <span className="flex items-center gap-1">
-            <Coin className="size-[18px]" />
-            <p className="font-bold text-white">
-              {(round.betAmount * round.currentMultiplier).toFixed(2)}
-            </p>
-          </span>
-        </div>
-      )}
+    <div className="relative flex w-full flex-col items-start justify-start gap-3 bg-transparent md:gap-8">
+      <Tabs
+        tabs={[
+          {
+            name: <TransMacro id="sidebar.mines.tab.manual">Manual</TransMacro>,
+            icon: Manual,
+            content: (
+              <MinesManualBetContainer
+                data={{
+                  localBetAmount,
+                  setLocalBetAmount,
+                  maxBet,
+                  minBet,
+                  isActiveGame,
+                  minesAmount,
+                  setMinesAmount,
+                  round,
+                  onPlaceBet,
+                  onCashout,
+                  isCashoutLoading,
+                  isPlaceBetLoading,
+                  handlePlay,
+                }}
+              />
+            ),
+          },
+          {
+            name: <TransMacro id="sidebar.mines.tab.auto">Auto</TransMacro>,
+            icon: Auto,
+            content: (
+              // coming soon
+              <div className="flex h-36 w-full gap-3 items-center justify-center rounded-lg bg-dark-2">
+                <p className="text-xs text-light-3 font-medium">
+                  <TransMacro id="mines.autoComingSoon">
+                    Auto mode coming soon!
+                  </TransMacro>
+                </p>
+              </div>
+            ),
+          },
+        ]}
+        contentClassName="h-full overflow-visible"
+        containerClassName="w-full"
+        disabled={isActiveGame}
+        currentIndex={0}
+        variant="gray"
+      />
     </div>
   );
 }

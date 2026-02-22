@@ -61,32 +61,12 @@ const Tabs: Array<TabsItem> = [
     icon: ChatIcon,
     type: "action",
     action: () => {
-      useAppStore.setState((state) => ({
-        sidebarStates: {
-          ...state.sidebarStates,
-          chat: !state.sidebarStates.chat,
-        },
-      }));
-    },
-  },
-  {
-    name: "Support",
-    icon: SupportIcon,
-    type: "action",
-    action: () => {
-      const isCrispOpen = useAppStore.getState().supportOpen;
-
-      useAppStore.setState((state) => ({
-        ...state,
-        supportOpen: !isCrispOpen,
-      }));
-
-      if (isCrispOpen) {
-        Crisp.chat.hide();
-      } else {
-        Crisp.chat.show();
-        Crisp.chat.open();
-      }
+        useAppStore.setState((state) => ({
+          sidebarStates: {
+            ...state.sidebarStates,
+            chat: !state.sidebarStates.chat,
+          },
+        }));
     },
   },
 ];
@@ -136,7 +116,7 @@ const AppMobileNavbar = () => {
       ref={navbarRef}
       className="fixed -bottom-px z-50 flex w-full flex-col items-center"
     >
-      <div className="relative left-0 z-40 flex w-full items-center justify-center gap-2 rounded-t-lg border-t border-dark-1 bg-dark-2 lg:hidden">
+      <div className="relative left-0 z-40 flex w-full items-center justify-center gap-2 rounded-t-lg  bg-dark-2 lg:hidden">
         {Tabs.map((item, index) => {
           if (item.type === "popup") {
             if (currentTab === item.name) {
@@ -151,7 +131,7 @@ const AppMobileNavbar = () => {
         })}
       </div>
 
-      <div className="relative z-50 flex h-16 w-full items-center justify-center gap-2 bg-dark-3 lg:hidden">
+      <div className="relative z-50 flex h-16 w-full items-center justify-center gap-2 bg-dark-2 lg:hidden">
         {Tabs.map((item, index) => {
           return (
             <MobileNavbarItem

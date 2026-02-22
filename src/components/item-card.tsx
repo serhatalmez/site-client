@@ -5,11 +5,12 @@ import { ItemName } from "@/app/battles/components/item-name";
 import { Imgproxy } from "@/components/imgproxy";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
-import DiceNoBorder from "@/icons/dice_no_border.svg";
+import Logo from "@/icons/logo.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatOdds } from "@/utils/format-odds";
 import type { PRICE_COLORS } from "@/utils/price-to-color";
+import { CoinDisplayer } from "./coin-displayer";
 
 interface ItemCardProps {
   item?: CaseSkinInterface;
@@ -17,10 +18,11 @@ interface ItemCardProps {
   onClick?: () => void;
   className?: string;
   showTickets?: boolean;
+  index?: number;
 }
 
 const ItemCard = React.memo<ItemCardProps>(
-  ({ item, upgrader, onClick, className, showTickets = true }) => {
+  ({ item, upgrader, onClick, className, showTickets = true, index }) => {
     // Memoize computed values to prevent recalculation on every render
     const { colorSet, formattedOdds, formattedPrice } = useMemo(() => {
       if (!item) {
@@ -66,7 +68,11 @@ const ItemCard = React.memo<ItemCardProps>(
 
     // Memoize CSS custom properties to prevent object recreation
     const customStyles = useMemo(
-      () => ({ "--main-color": colorSet.main }) as React.CSSProperties,
+      () =>
+        ({
+          "--main-color": colorSet.main,
+          order: index !== undefined ? index : "initial",
+        }) as React.CSSProperties,
       [colorSet.main],
     );
 
@@ -98,15 +104,13 @@ const ItemCard = React.memo<ItemCardProps>(
       return (
         <div
           className={cn(
-            "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
+            "group relative z-10 bg-dark-3 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
             className,
+            index === 0 && "!rounded-t-none",
           )}
-          style={{
-            background: GRADE_TO_COLORS.unknown.background,
-            border: `1px solid ${GRADE_TO_COLORS.unknown.stroke}`,
-          }}
+          style={customStyles}
         >
-          <DiceNoBorder className="size-11 text-dark-2 md:size-20" />
+          <Logo className="size-11 text-dark-1 md:size-20" />
         </div>
       );
     }
@@ -114,8 +118,9 @@ const ItemCard = React.memo<ItemCardProps>(
     return (
       <div
         className={cn(
-          "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-2 py-3 transition-all hover:brightness-110 border-b-2 border-[var(--main-color)]",
+          "group relative z-10 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg bg-dark-3 py-3 transition-all hover:brightness-110",
           className,
+          index === 0 && "rounded-t-none",
         )}
         style={customStyles}
         onClick={onClick}
@@ -123,7 +128,9 @@ const ItemCard = React.memo<ItemCardProps>(
         <div className="flex w-full cursor-pointer items-center justify-center py-3">
           {ticketDisplay}
 
-          <div className="relative z-[100] aspect-[106/97] h-[90px] w-full max-w-[120px]">
+          <div className="relative z-[100] aspect-[106/97] h-[90px] w-full max-w-[120px] flex items-center justify-center">
+            <div className="absolute size-10 bg-[var(--main-color)] opacity-50 blur-lg rounded-full" />
+
             <Imgproxy
               id={`item-card-${item.id}`}
               src={item.imageUrl}
@@ -144,19 +151,8 @@ const ItemCard = React.memo<ItemCardProps>(
             className="mb-1 w-full text-center"
           />
 
-          <div className="flex flex-row items-center gap-1.5 text-white">
-            <Image
-              src="/icons/coin.svg"
-              alt=""
-              className="size-3.5"
-              width={16}
-              height={16}
-            />
-            <span className="text-sm font-bold">{formattedPrice}</span>
-          </div>
+          <CoinDisplayer amount={item.price} />
         </div>
-
-        <div className="absolute inset-x-0 bottom-0 h-1/2 w-full bg-gradient-to-t from-[var(--main-color)] to-transparent opacity-20 blur-md" />
       </div>
     );
   },

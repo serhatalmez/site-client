@@ -10,6 +10,7 @@ import { NotificationCodeEnum } from "@/features/notification/types";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 import { LevelToTier } from "@/utils/level-to-tier";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const parseNotification = (notification: NotificationInterface) => {
   if (notification.additionalData) {
@@ -24,21 +25,16 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <div>
+          <>
             <Trans id="notification.payment_in_progress">
               Your {provider ? provider + " " : ""}
               {way}
               {amount > 0 ? " of " : ""} is in progress.
             </Trans>
             {amount > 0 && (
-              <>
-                <Coin className="mb-0.5 ml-1 inline size-3" />
-                <span className="mx-1 text-xs font-semibold text-light-1">
-                  {commafy(amount)}
-                </span>
-              </>
+              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
             )}
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.PAYMENT_SUCCESSFUL: {
@@ -51,21 +47,16 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <div>
+          <>
             <Trans id="notification.payment_successful">
               Your {provider ? provider + " " : ""}
               {way}
               {amount > 0 ? " of " : ""} has been credited.
             </Trans>
             {amount > 0 && (
-              <>
-                <Coin className="mb-0.5 ml-1 inline size-3" />
-                <span className="mx-1 text-xs font-semibold text-light-1">
-                  {commafy(amount)}
-                </span>
-              </>
+              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
             )}
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.PAYMENT_FAILED: {
@@ -78,21 +69,16 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <div>
+          <>
             <Trans id="notification.payment_failed">
               Your {provider ? provider + " " : ""}
               {way}
               {amount > 0 ? " of " : ""} has failed.
             </Trans>
             {amount > 0 && (
-              <>
-                <Coin className="mb-0.5 ml-1 inline size-3" />
-                <span className="mx-1 text-xs font-semibold text-light-1">
-                  {commafy(amount)}
-                </span>
-              </>
+              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
             )}
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.PAYMENT_MANUAL_APPROVAL_PENDING: {
@@ -105,108 +91,91 @@ const parseNotification = (notification: NotificationInterface) => {
             : "withdrawal";
         const amount = notification.additionalData.amount;
         return (
-          <div>
+          <>
             <Trans id="notification.payment_manual_approval_pending">
               Your {provider ? provider + " " : ""}
               {way}
               {amount > 0 ? " of " : ""} is pending manual approval.
             </Trans>
             {amount > 0 && (
-              <>
-                <Coin className="mb-0.5 ml-1 inline size-3" />
-                <span className="mx-1 text-xs font-semibold text-light-1">
-                  {commafy(amount)}
-                </span>
-              </>
+              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
             )}
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.LEADERBOARD_REWARD: {
         const amount = notification.additionalData.amount;
         const place = notification.additionalData.place;
         return (
-          <div>
+          <>
             <Trans id="notification.leaderboard_reward">
               You have received{" "}
             </Trans>
-            <Coin className="mb-0.5 ml-1 inline size-3" />
-            <span className="mx-1 text-xs font-semibold text-light-1">
-              {commafy(amount)}
-            </span>
+            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
             <Trans id="notification.leaderboard_reward_suffix">
               {" "}
               for placing #{place} in the weekly leaderboard
             </Trans>
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.RAFFLE_REWARD: {
         const amount = notification.additionalData.amount;
         return (
-          <div>
+          <>
             <Trans id="notification.raffle_reward">You have received </Trans>
-            <Coin className="mb-0.5 ml-1 inline size-3" />
-            <span className="mx-1 text-xs font-semibold text-light-1">
-              {commafy(amount)}
-            </span>
+            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+
             <Trans id="notification.raffle_reward_suffix">
               {" "}
               for participating in the raffle
             </Trans>
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.PROMOCODE: {
         const amount = notification.additionalData.amount;
         return (
-          <div>
+          <>
             <Trans id="notification.promocode">
               You have received a promo code worth{" "}
             </Trans>
-            <Coin className="mb-0.5 ml-1 inline size-3" />
-            <span className="mx-1 text-xs font-semibold text-light-1">
-              {commafy(amount)}
-            </span>
-          </div>
+            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+          </>
         );
       }
       case NotificationCodeEnum.STAFF_CREDIT: {
         const amount = notification.additionalData.amount;
         return (
-          <div>
+          <>
             <Trans id="notification.staff_credit">
               You have received staff credit worth{" "}
             </Trans>
-            <Coin className="mb-0.5 ml-1 inline size-3" />
-            <span className="mx-1 text-xs font-semibold text-light-1">
-              {commafy(amount)}
-            </span>
-          </div>
+            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+          </>
         );
       }
       case NotificationCodeEnum.TIP_RECEIVED: {
         const amount = notification.additionalData.amount;
         const username = notification.additionalData.username;
         return (
-          <div>
+          <>
             <Trans id="notification.tip_received">You have received a </Trans>
-            <Coin className="mb-0.5 ml-1 inline size-3" />
-            <span className="mx-1 text-xs font-semibold text-light-1">
-              {commafy(amount)}
-            </span>
+            {amount > 0 && (
+              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+            )}
             <Trans id="notification.tip_received_suffix">
               {" "}
               tip from {username}
             </Trans>
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.TIP_SENT: {
         const amount = notification.additionalData.amount;
         const username = notification.additionalData.username;
         return (
-          <div>
+          <>
             <Trans id="notification.tip_sent">You have sent </Trans>
             <Coin className="mb-0.5 ml-1 inline size-3" />
             <span className="mx-1 text-xs font-semibold text-light-1">
@@ -216,7 +185,7 @@ const parseNotification = (notification: NotificationInterface) => {
               {" "}
               as a tip to {username}
             </Trans>
-          </div>
+          </>
         );
       }
       case NotificationCodeEnum.LEVEL_UNLOCKED: {

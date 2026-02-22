@@ -7,8 +7,10 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
 import { Imgproxy } from "@/components/imgproxy";
 import { Button } from "@/components/ui/button";
+import VolatilityDisplayer from "@/components/volatility-displayer";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
@@ -16,7 +18,6 @@ import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { getVolatilityLevel } from "@/app/cases/utils/volatility";
 
 interface CreationCaseProps {
   content: CaseWithSkinsInterface;
@@ -32,10 +33,6 @@ const CreationCase = ({
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
-
-  const volatility = content.volatility ?? 0;
-
-  const volatilityLevel = getVolatilityLevel(volatility);
 
   const amount = useMemo(() => {
     return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
@@ -78,17 +75,15 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full sm:w-full md:w-full flex-col hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
-        items-center cursor-pointer bg-dark-2 justify-center rounded-lg`,
+        `z-5 relative flex w-full min-w-0 flex-col !p-3 hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
+        items-center cursor-pointer bg-dark-1 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}
     >
-      <div className="relative flex size-full flex-col items-center pb-4">
+      <div className="relative flex flex-col items-center gap-4 min-w-0 w-full">
         <div
-          className="pb-6"
           onClick={(e) => {
             if (!haveAmount) return;
-
             e.stopPropagation();
             e.preventDefault();
             openModal({
@@ -101,92 +96,34 @@ const CreationCase = ({
             id={`case-${content.id}`}
             src={content.imageUrl}
             alt={content.name}
-            className="z-1 relative scale-110"
-            pictureClassName="py-6"
+            className="z-1 relative size-32 -my-4"
           />
         </div>
 
         <div
           className={twMerge(
-            "flex flex-col w-full items-center justify-center px-3",
+            "flex flex-col items-center w-full justify-center px-2 gap-1 min-w-0",
           )}
         >
-          <span className="max-w-full truncate text-center text-sm font-medium leading-tight text-light-2">
+          <span className="w-full truncate text-center text-sm font-semibold leading-tight text-light-4">
             {content.name}
           </span>
-          <span className="mt-2 flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white">
-            <Coin className="size-[18px]" />
-            {commafy(content.price)}
-          </span>
 
-          <div className="mt-4 flex w-full flex-col">
-            <div className="relative flex h-1 w-full gap-1">
-              <div
-                className={cn("w-full rounded-l-lg bg-light-5", {
-                  "bg-green-1": volatilityLevel === "L",
-                })}
-              />
-              <div
-                className={cn("w-full bg-light-5", {
-                  "bg-yellow-1": volatilityLevel === "M",
-                })}
-              />
-              <div
-                className={cn("w-full bg-light-5", {
-                  "bg-yellow-3": volatilityLevel === "H",
-                })}
-              />
-              <div
-                className={cn("w-full bg-light-5 rounded-r-lg", {
-                  "bg-red-1": volatilityLevel === "E",
-                })}
-              />
-
-              <div
-                className="absolute -bottom-0.5 h-2 w-0.5 bg-white"
-                style={{ left: `${volatility * 100}%` }}
-              />
-            </div>
-            <div className="mt-2 flex w-full gap-1 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "L",
-                })}
-              >
-                L
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "M",
-                })}
-              >
-                M
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "H",
-                })}
-              >
-                H
-              </span>
-              <span
-                className={cn({
-                  "!text-light-1": volatilityLevel === "E",
-                })}
-              >
-                E
-              </span>
-            </div>
-          </div>
+          <CoinDisplayer amount={content.price} />
         </div>
+
+        <VolatilityDisplayer
+          volatility={content.volatility}
+          showLabels={!haveAmount}
+        />
       </div>
 
       {haveAmount && (
-        <div className="relative flex h-8 w-full items-center justify-center px-2 pb-6 pt-2">
+        <div className="relative flex mt-4 h-8 w-full items-center justify-center min-w-0">
           {amount === undefined || amount <= 0 ? (
             <Button
-              variant="green"
-              className="!h-8 w-full text-sm font-semibold"
+              variant="default"
+              className="!h-8 w-full text-sm font-semibold rounded-lg"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
@@ -196,12 +133,11 @@ const CreationCase = ({
           ) : (
             <div
               className={twMerge(
-                "flex bg-dark-2 w-full items-center justify-between rounded !h-9",
+                "flex bg-dark-2 w-full items-center justify-between rounded-lg !h-9 min-w-0 p-2",
               )}
             >
               <Button
-                variant="ghost"
-                size="sm-icon"
+                variant="link"
                 onClick={() => {
                   updateAmount(amount !== 0 ? amount - 1 : 0);
                 }}
@@ -210,12 +146,17 @@ const CreationCase = ({
               </Button>
               <input
                 type="number"
-                value={amount}
-                className="w-12 text-center font-bold text-white"
+                value={amount || 0}
+                className="w-10 text-center font-bold text-white bg-transparent border-none outline-none"
                 onChange={(e) => {
                   const newAmount = parseInt(e.target.value, 10);
 
                   if (newAmount < 0 || newAmount > 100) {
+                    return;
+                  }
+
+                  if (isNaN(newAmount)) {
+                    updateAmount(0);
                     return;
                   }
 
@@ -224,8 +165,7 @@ const CreationCase = ({
               />
 
               <Button
-                variant="ghost"
-                size="sm-icon"
+                variant="link"
                 onClick={() => {
                   updateAmount(amount + 1);
                 }}

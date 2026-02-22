@@ -6,16 +6,19 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { EBattleMode } from "@/features/battles/constants";
+import { BattleMode } from "@/features/battles/constants";
 import type { CaseBattleInterface } from "@/features/battles/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
 import Bolt from "@/icons/bolt.svg";
 import Clover from "@/icons/clover.svg";
+import Dice from "@/icons/dice.svg";
 import DiscountIcon from "@/icons/discount.svg";
-import Logo from "@/icons/logo.svg";
 import PortionIcon from "@/icons/portion.svg";
 import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
+import { cn } from "@/lib/utils";
+
+const baseClass = "flex items-center justify-center rounded-full p-1";
 
 const BattleBadges = ({
   battle,
@@ -30,12 +33,11 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Bolt className="size-3.5 fill-yellow-2 text-yellow-2" />
+              <div className={cn(baseClass, "bg-[#463D20] size-[22px]")}>
+                <Bolt className="size-2.5 fill-primary text-yellow-2" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
-              {" "}
               <Trans id="battle.badge.fastSpin">Fast Spin</Trans>
             </TooltipContent>
           </Tooltip>
@@ -46,7 +48,7 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
+              <div className={cn(baseClass, "bg-red-4")}>
                 <TierLocked className="size-3.5 text-red-1" />
               </div>
             </TooltipTrigger>
@@ -60,7 +62,7 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
+              <div className={cn(baseClass, "bg-purple-1/20")}>
                 <BattleCursed className="size-3.5 text-purple-2" />
               </div>
             </TooltipTrigger>
@@ -70,12 +72,12 @@ const BattleBadges = ({
           </Tooltip>
         </TooltipProvider>
       )}
-      {battle.battleMode === EBattleMode.TERMINAL && (
+      {battle.battleMode === BattleMode.TERMINAL && (
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Warning className="size-3.5 text-yellow-2" />
+              <div className={cn(baseClass, "bg-yellow-4")}>
+                <Warning className="size-3.5 text-primary" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
@@ -84,11 +86,11 @@ const BattleBadges = ({
           </Tooltip>
         </TooltipProvider>
       )}
-      {battle.battleMode === EBattleMode.JACKPOT && (
+      {battle.battleMode === BattleMode.JACKPOT && (
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
+              <div className={cn(baseClass, "bg-green-4")}>
                 <Clover className="size-3.5 text-green-1" />
               </div>
             </TooltipTrigger>
@@ -102,12 +104,18 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Logo className="size-3.5 text-yellow-2" />
+              <div
+                className={cn(
+                  baseClass,
+                  "size-[22px]",
+                  "bg-[#4EFFF3]/10 shadow-[inset_0_1px_0px_rgba(78,_255,_243,_0.1)]",
+                )}
+              >
+                <Dice className="text-[#4EFFF3] size-2.5" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
-              <Trans id="battle.badge.goldenSpin">Gold Spin</Trans>
+              <Trans id="battle.badge.goldenSpin">Diamond Spin</Trans>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
@@ -116,11 +124,8 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center gap-2 rounded-full bg-[#15324D] p-2 pr-3">
-                <PortionIcon className="size-full text-[#47A6FF]" />
-                <div className="text-xs font-medium text-[#47A6FF]">
-                  {(battle.percentFunded * 100).toFixed(0)}%
-                </div>
+              <div className={cn(baseClass, "bg-[#15324D]")}>
+                <PortionIcon className="size-3.5 text-[#47A6FF]" />
               </div>
             </TooltipTrigger>
             <TooltipContent>
@@ -137,13 +142,8 @@ const BattleBadges = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="flex items-center gap-2 rounded-full bg-[#15324D] p-2 pr-3">
-                <DiscountIcon className="size-full text-[#47A6FF]" />
-                <div className="text-xs font-medium text-[#47A6FF]">
-                  {battle.percentPaid < 1
-                    ? `${(100 - battle.percentPaid * 100).toFixed(0)}%`
-                    : "No Discount"}
-                </div>
+              <div className={cn(baseClass, "bg-[#15324D]")}>
+                <DiscountIcon className="size-3.5 text-[#47A6FF]" />
               </div>
             </TooltipTrigger>
             <TooltipContent>

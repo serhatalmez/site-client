@@ -1,120 +1,109 @@
 /** @type {import('tailwindcss').Config} */
 
+// Import theme configuration
+const { getTheme } = require("./theme.config.js");
+const currentTheme = getTheme();
+
+const plugin = require("tailwindcss/plugin");
+
+function _presets() {
+  const shapes = ["circle", "ellipse"];
+  const pos = {
+    c: "center",
+    t: "top",
+    b: "bottom",
+    l: "left",
+    r: "right",
+    tl: "top left",
+    tr: "top right",
+    bl: "bottom left",
+    br: "bottom right",
+  };
+  let result = {};
+  for (const shape of shapes)
+    for (const [posName, posValue] of Object.entries(pos))
+      result[`${shape}-${posName}`] = `${shape} at ${posValue}`;
+
+  return result;
+}
+
+const radialGradientPlugin = plugin(
+  function ({ matchUtilities, theme }) {
+    matchUtilities(
+      {
+        // map to bg-radient-[*]
+        "bg-radient": (value) => ({
+          "background-image": `radial-gradient(${value},var(--tw-gradient-stops))`,
+        }),
+      },
+      { values: theme("radialGradients") },
+    );
+  },
+  {
+    theme: {
+      radialGradients: _presets(),
+    },
+  },
+);
+
+// Map font names to CSS variables
+const fontVariableMap = {
+  euclid: "--font-euclid",
+  hype1800: "--font-hype1800",
+  bungee: "--font-bungee",
+};
+
+const primaryFontVar =
+  fontVariableMap[currentTheme.fonts.primary] || "--font-euclid";
+
 module.exports = {
   darkMode: true,
   content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      borderRadius: currentTheme.borderRadius || {}, // Theme-specific border radius
       fontFamily: {
         bungee: ["var(--font-bungee)"],
         euclid: ["var(--font-euclid)"],
+        hype1800: ["var(--font-hype1800)"],
+        primary: [`var(${primaryFontVar})`], // Dynamic primary font from theme
+      },
+      height: {
+        vh: "calc(100vh / var(--ui-scale))", // Theme-aware height using CSS variable for scaling
+        svh: "calc(100svh / var(--ui-scale))", // Theme-aware height using CSS variable for scaling
+        screen: "calc(100dvh / var(--ui-scale))", // Theme-aware height using CSS variable for scaling
+      },
+      width: {
+        vw: "calc(100vw / var(--ui-scale))", // Theme-aware width using CSS variable for scaling
+        svw: "calc(100svw / var(--ui-scale))", // Theme-aware width using CSS variable for scaling
+        screen: "calc(100dvw / var(--ui-scale))", // Theme-aware width using CSS variable for scaling
       },
       colors: {
-        yellow: {
-          1: "#FDD869",
-          2: "#FFC91A",
-          3: "#E4A50C",
-          4: "#4A3D13",
-        },
-        dark: {
-          1: "#202430",
-          2: "#181A22",
-          3: "#15171E",
-          4: "#13141B",
-          5: "#101117",
-        },
-        light: {
-          1: "#FFFFFF",
-          2: "#9DA6C0",
-          3: "#707689",
-          4: "#5A6071",
-          5: "#313643",
-        },
-        red: {
-          1: "#FF7676",
-          2: "#FF4D4D",
-          3: "#B14141",
-          4: "#4A1E20",
-        },
-        green: {
-          1: "#58F67B",
-          2: "#71E42A",
-          3: "#51D600",
-          4: "#21482C",
-        },
-        purple: {
-          1: "#6B39FF",
-          2: "#9C7BFF",
-        },
-        "gold-light": "#FFD94A",
-        "gold-light-1": "#F5BE39",
+        // Dynamic theme colors from theme.config.js
+        yellow: currentTheme.colors.yellow,
+        dark: currentTheme.colors.dark,
+        light: currentTheme.colors.light,
+        red: currentTheme.colors.red,
+        green: currentTheme.colors.green,
+        purple: currentTheme.colors.purple,
+        header: currentTheme.colors.header,
+        chat: currentTheme.colors.chat,
+        primary: currentTheme.colors.primary,
+
+        site: currentTheme.colors.site,
+        // Theme-aware primary and accent colors
+        "gold-light": currentTheme.colors.primary.light,
+        "gold-light-1": currentTheme.colors.primary.hover,
         "light-blue": "#51A8FF",
         foreground: "#838593",
-        "gray-b": "#1D1E25",
-        "light-b": "#191B24",
-
-        "modal-b": "#1D202A",
-
         "success-toast": "#57f77a",
         "info-toast": "#ffc919",
         "error-toast": "#ff2d30",
-
-        transparent: "transparent",
-        background: "hsl(var(--background))",
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        chart: {
-          1: "hsl(var(--chart-1))",
-          2: "hsl(var(--chart-2))",
-          3: "hsl(var(--chart-3))",
-          4: "hsl(var(--chart-4))",
-          5: "hsl(var(--chart-5))",
-        },
-        sidebar: {
-          DEFAULT: "#15171E",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "#5a607135",
-          ring: "hsl(var(--sidebar-ring))",
-        },
       },
       boxShadow: {
-        // PRIMARY BUTTON
-        "buttons-primary-default":
-          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(228, 165, 12, 1)",
-        "buttons-primary-hover":
-          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(218, 172, 62, 1)",
-        "buttons-primary-active":
-          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset",
-        // SECONDARY BUTTON
+        // Theme-aware shadows (primary button, switch, glow)
+        ...currentTheme.boxShadow,
+        // SECONDARY BUTTON (theme-neutral)
         "buttons-secondary-default":
           "0px 1px 0px 0px rgba(39, 44, 58, 1) inset",
         "buttons-secondary-hover": "0px 1px 0px 0px rgba(46, 52, 70, 1) inset",
@@ -134,14 +123,11 @@ module.exports = {
         // SWITCH DEFAULT
         "switch-default":
           "0px 1.2px 0px 0px #444958, 0px 0.6px 0px 0px #7D859E inset",
-        "switch-primary":
-          "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
 
-        // ADDITIONAL SHADOWS
+        // ADDITIONAL SHADOWS (theme-neutral)
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         "dark-2-box":
           "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
-        "gold-glow": "0px 0px 10px 0px rgba(255, 201, 26, 0.5)",
         "top-three":
           "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
         "lb-entries": "0px 2px 0px #1B1E28, inset 0px 1.5px 0px #272C3A",
@@ -151,26 +137,17 @@ module.exports = {
         "item-shadow": "0px 13px 8px #00000075",
       },
       backgroundImage: {
-        "maintenance-artwork":
-          'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
-        "maintenance-bg":
-          'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
+        // Theme-aware backgrounds
+        ...currentTheme.backgroundImage,
         "roulette-gradient":
           "linear-gradient(90deg, #11100F 0%, transparent 20%)",
-        "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
         "bait-card": "linear-gradient(180deg, #D32F2F 0%, #D32F2F 100%)",
         "white-card": "linear-gradient(180deg, #ffffff 0%, #ffffff 100%)",
         "dark-card": "linear-gradient(180deg, #212631 0%, #212631 100%)",
-        "gold-stripe":
-          "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
-        "gold-stripe-announcement":
-          "repeating-linear-gradient(45deg, #F4B62010 0px, #0d0d0d 1px, #0d0d0d 5px)",
         "fade-to-background":
           "linear-gradient(180deg, rgba(19, 20, 27, 0) 0%, #121319 100%)",
         "white-fade-to-background":
           "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0) 100%)",
-        "qr-secret":
-          "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
         "affiliates-banner":
           "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
         "landing-banner":
@@ -179,13 +156,10 @@ module.exports = {
           "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
         "battle-border-green":
           "linear-gradient(to right, #71E42A 0%, transparent 10%, transparent 90%, #71E42A 100%)",
-        "battle-border-yellow":
-          "linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)",
         "battle-border-red":
           "linear-gradient(to right, #FF4D4D 0%, transparent 10%, transparent 90%, #FF4D4D 100%)",
         "spin-card-ct":
           "radial-gradient(192.92% 192.92% at -55.42% -98.33%, #657597 0%, #212631 100%)",
-        "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
         "spin-overlay":
           "linear-gradient(90deg, #13141B 0%, transparent 30%, transparent 70%, #13141B 100%)",
         "profile-progress":
@@ -208,6 +182,7 @@ module.exports = {
         "mines-tile-icon-pending":
           "mines-tile-icon-pending 1s cubic-bezier(0.4, 0, 0.2, 1) forwards",
         "wiggle-y": "wiggleY 1s ease-in-out infinite",
+        "slow-spin": "spin 2s linear infinite",
       },
       keyframes: {
         "icon-transition": {
@@ -286,12 +261,10 @@ module.exports = {
           "0%": {
             transform: "translateX(20%)",
             opacity: "0",
-            scale: "0.7",
           },
           "100%": {
             transform: "translateX(0)",
             opacity: "1",
-            scale: "1",
           },
         },
         "slide-in-left": {
@@ -346,13 +319,12 @@ module.exports = {
       },
       gridTemplateColumns: {
         leaderboard:
-          "minmax(48px, 0fr) minmax(120px, 4fr) minmax(140px, 1fr) minmax(120px, 1fr)",
+          "minmax(80px, 0fr) minmax(240px, 4fr) minmax(40px, 1fr) minmax(10px, 1fr)",
         drops: "repeat(auto-fill, minmax(calc(9rem), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
         "item-cards-horizontal": "repeat(auto-fill, minmax(10rem, 1fr))",
         "landing-grid": "0.4fr 1fr 0.4fr",
-        "leaderboard-grid": "0.5fr 1fr 1fr 1fr",
         "3x-auto": "auto auto auto",
         auto: "auto",
       },
@@ -370,6 +342,7 @@ module.exports = {
     require("tailwindcss-mixins"),
     require("tailwindcss-animate"),
     require("twglow"),
+    radialGradientPlugin,
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");
     },

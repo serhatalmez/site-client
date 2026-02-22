@@ -55,6 +55,14 @@ const patchClientSeed = async (clientSeed: string) => {
   ).data;
 };
 
+const getDiceHistory = async (page: number, limit: number) => {
+  return (
+    await api.get<APIResponse<GameHistory>>("/fairness/dice/history", {
+      params: { page, limit },
+    })
+  ).data;
+};
+
 export {
   getBattleHistory,
   getCaseHistory,
@@ -63,4 +71,5 @@ export {
   getRouletteHistory,
   getUpgraderHistory,
   patchClientSeed,
+  getDiceHistory,
 };

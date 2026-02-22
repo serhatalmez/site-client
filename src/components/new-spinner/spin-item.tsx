@@ -16,47 +16,45 @@ import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
 import { Imgproxy } from "../imgproxy";
-
-// Create motion Image component
-const MotionImage = motion(Image);
+import SpritePlayer from "../sprite-player";
+import { SpriteSheetAnimation } from "../sprite-sheet-animation";
+import { MotionImage } from "../motion-image";
 
 // Animation variants for item image
 const IMAGE_VARIANTS: Variants = {
   inactive: {
-    scale: 0.95,
-    opacity: 0.7,
+    scale: 1,
+    opacity: 0.6,
     y: 0,
-    filter: "brightness(0.85)",
+    filter: "brightness(0.5)",
     transition: {
-      duration: 0.1,
+      duration: 0.2,
     },
   },
   active: {
-    scale: 1.05,
+    scale: 1.2,
     opacity: 1,
     y: 0,
     filter: "brightness(1)",
     transition: {
-      duration: 0.1,
+      duration: 0.2,
     },
   },
   winning: {
-    scale: 1.1,
+    scale: 1.2,
     opacity: 1,
-    y: [0, -8, 0],
-    filter: ["brightness(1)", "brightness(1.5)", "brightness(1)"],
+    filter: ["brightness(1)", "brightness(1.1)", "brightness(1)"],
     transition: {
       duration: 0.25,
-      ease: "easeInOut",
+      ease: "easeOut",
       y: {
-        duration: 2.5,
+        duration: 2,
         repeat: Infinity,
-        ease: "easeInOut",
+        ease: "easeOut",
       },
       filter: {
-        duration: 2.5,
+        duration: 2,
         repeat: Infinity,
-        ease: "easeInOut",
       },
     },
   },
@@ -81,7 +79,6 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
 
     const divRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement | null>(null);
-
     const colorSet = item
       ? GRADE_TO_COLORS[
           (item.color as keyof typeof GRADE_TO_COLORS) || "unknown"
@@ -137,26 +134,30 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
 
     return (
       <div
-        className={cn(className, "spin-item relative")}
+        className={cn(
+          className,
+          active && "opacity-100",
+          "spin-item relative before:content-[''] before:block before:pb-[75%]",
+        )}
         ref={divRef}
         style={
           !isGoldItem
             ? isWinning
               ? ({
                   "--item-color": colorSet.main,
-                  "--gradient-size": "40%",
-                  "--gradient-opacity": "0.6",
+                  "--gradient-size": "45%",
+                  "--gradient-opacity": "0.75",
                 } as React.CSSProperties)
               : active
                 ? ({
                     "--item-color": colorSet.main,
-                    "--gradient-size": "40%",
-                    "--gradient-opacity": "0.6",
+                    "--gradient-size": "45%",
+                    "--gradient-opacity": "0.5",
                   } as React.CSSProperties)
                 : ({
                     "--item-color": colorSet.main,
                     "--gradient-size": "40%",
-                    "--gradient-opacity": "0.1",
+                    "--gradient-opacity": "0.05",
                   } as React.CSSProperties)
             : undefined
         }
@@ -185,45 +186,43 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
         {/* Gold Animation with DotLottie - only for gold winning items */}
         {isGoldItem && (
           <>
-            {!isWinning && (
-              <MotionImage
-                src={item.imageUrl}
-                alt={`${item.name} skin`}
-                fill
-                className="absolute object-contain drop-shadow-lg"
-                draggable={false}
-                variants={IMAGE_VARIANTS}
-                animate={currentVariant}
-                initial="inactive"
+            {/* <SpritePlayer
+              pause={!isWinning}
+              src={"/assets/goldspin_sprite.webp"}
+              frameWidth={600}
+              frameHeight={600}
+              width={200}
+              height={200}
+              frameCount={76}
+              cols={10}
+              fps={24}
+              loop={true}
+            /> */}
+            <motion.div
+              variants={IMAGE_VARIANTS}
+              animate={currentVariant}
+              initial="inactive"
+            >
+              <SpriteSheetAnimation
+                pause={!isWinning}
+                src={"/assets/goldspin_sprite.webp"}
+                frameDuration={30}
+                className="!size-36"
+                totalFrames={76}
+                width={200}
+                height={200}
+                columns={10}
+                loop={false}
               />
-            )}
-            <video
-              ref={videoRef}
-              src="/assets/battles/gold.webm"
-              preload="auto"
-              playsInline
-              muted
-              className="absolute size-[200px] !bg-transparent"
-              onLoadedMetadata={(e) => {
-                e.currentTarget.currentTime = 0;
-              }}
-              onEnded={(e) => {
-                e.currentTarget.currentTime = 0;
-                e.currentTarget.pause();
-              }}
-              onPlay={() => {
-                soundManager.play(SOUND_KEYS.GOLD_SPIN);
-              }}
-            />
+            </motion.div>
           </>
         )}
 
         {/* Main item image - render for non-gold items or gold non-winning items */}
         {!isGoldItem && (
-          <MotionImage
+          <motion.img
             src={item.imageUrl}
             alt={`${item.name} skin`}
-            fill
             className="absolute object-contain drop-shadow-2xl"
             draggable={false}
             variants={IMAGE_VARIANTS}

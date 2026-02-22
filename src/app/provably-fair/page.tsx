@@ -9,7 +9,7 @@ import { verifiers } from "@/app/provably-fair/constants/verifiers";
 import CopyableField from "@/components/copyable-field";
 import { Button } from "@/components/ui/button";
 import { BattlePlayerModeTexts } from "@/features/battles/constants";
-import { getCase } from "@/features/battles/domain";
+// import { getCase } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
@@ -22,6 +22,7 @@ import type {
   IBattleResult,
   ProvablyFair,
 } from "./types/provably";
+import { getCaseBySlug } from "@/features/battles/domain";
 
 const ProbablyFair: React.FC = () => {
   const { openModal: openCaseInspectorModal } = useModal(
@@ -38,7 +39,7 @@ const ProbablyFair: React.FC = () => {
   const [columns, setColumns] = React.useState<ColumnDef<ProvablyFair>[]>([]);
 
   const handleClickCase = async (caseOpened: string) => {
-    const caseData = await getCase(caseOpened);
+    const caseData = await getCaseBySlug(caseOpened);
     openCaseInspectorModal({ content: caseData.data });
   };
 

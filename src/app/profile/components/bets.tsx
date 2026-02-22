@@ -6,17 +6,25 @@ import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
+import { BetResultModalData } from "@/components/modals/bet-result";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
 import { Games } from "@/features/app/constants/games";
-import { getCase } from "@/features/battles/domain";
+import { BattlePlayerModeTexts } from "@/features/battles/constants";
+import { getCaseBySlug } from "@/features/battles/domain";
+import { RouletteColorToImage } from "@/features/landing/constants";
+import { BET_RESULT_MOCK_DATA } from "@/features/modal/bet-result";
 import { EModalType } from "@/features/modal/types";
 import {
   PROFILE_QUERY_KEYS,
   STATUS_COLORS,
 } from "@/features/profile/constants";
-import { type IGameTransaction } from "@/features/profile/types";
+import {
+  GameDetailsType,
+  type IGameTransaction,
+} from "@/features/profile/types";
 import type { GameType } from "@/features/site/types";
 import { getGameTransactions } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
@@ -25,7 +33,7 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
-
+import Image from "next/image";
 export const getGameIcon = (gameType: GameType) => {
   const game = Games[gameType];
   if (game) {
@@ -45,7 +53,7 @@ const formatTransactionTime = (time: number): string => {
 
 const Bets: React.FC = () => {
   const handleClickCase = async (caseOpened: string) => {
-    const caseData = await getCase(caseOpened);
+    const caseData = await getCaseBySlug(caseOpened);
     openCaseInspectorModal({ content: caseData.data });
   };
   const [page, setPage] = React.useState(1);
@@ -78,8 +86,8 @@ const Bets: React.FC = () => {
   const columns: ColumnDef<IGameTransaction>[] = [
     {
       cell: ({ row }) => (
-        <span className="flex w-full justify-start text-sm font-semibold text-light-2">
-          {row.original.gameId}
+        <span className="flex w-full justify-start text-sm text-light-4">
+          {row.original.id}
         </span>
       ),
       header: "ID",
@@ -87,11 +95,11 @@ const Bets: React.FC = () => {
     {
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <span className="size-3 text-light-2">
-            {getGameIcon(row.original.gameType as GameType)}
+          <span className="size-3 text-light-4">
+            {getGameIcon(row.original.type as GameType)}
           </span>
-          <span className="text-sm font-semibold text-light-2">
-            {stringCleaner(row.original.gameType)}
+          <span className="text-sm text-light-4">
+            {stringCleaner(row.original.type as GameType)}
           </span>
         </div>
       ),
@@ -99,14 +107,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <div className="flex items-center gap-1">
-          <span>
-            <Coin />
-          </span>
-          <span className="text-sm font-bold text-light-1">
-            {commafy(row.original.betAmount)}
-          </span>
-        </div>
+        <CoinDisplayer amount={row.getValue<number>("amount")} />
       ),
       header: t`Amount`,
       accessorKey: "betAmount",
@@ -116,7 +117,7 @@ const Bets: React.FC = () => {
       cell: ({ row }) => (
         <span
           className={cn(
-            "text-light-2 text-sm font-semibold",
+            "text-light-4 text-sm",
             row.original.profit > 0
               ? STATUS_COLORS.COMPLETED
               : STATUS_COLORS.FAILED,
@@ -139,9 +140,9 @@ const Bets: React.FC = () => {
           </span>
           <span
             className={cn(
-              "text-sm font-bold",
+              "text-sm",
               row.original.profit <= 0
-                ? "text-light-1"
+                ? "text-light-4"
                 : STATUS_COLORS.COMPLETED,
             )}
           >
@@ -155,55 +156,19 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <span className="text-sm font-semibold text-light-2">
-          {formatTransactionTime(row.original.createdAt)}
+        <span className="text-sm text-light-4 !text-right w-full">
+          {row.original.createdAt
+            ? formatTransactionTime(
+                row.original.createdAt instanceof Date
+                  ? row.original.createdAt.getTime()
+                  : row.original.createdAt,
+              )
+            : ""}
         </span>
       ),
       header: () => <span className="flex w-full justify-end">{t`TIME`}</span>,
       accessorKey: "createdAt",
       enableSorting: true,
-    },
-    {
-      id: "case",
-      cell: ({ row }) => {
-        if (!row.original.caseOpened) return null;
-        return (
-          <Button
-            onClick={() => handleClickCase(row.original.caseOpened!)}
-            size={"xs-icon"}
-            variant={"ghost"}
-            className="text-sm font-semibold text-light-2"
-          >
-            <Cases /> Case
-          </Button>
-        );
-      },
-      header: ({ table }) => {
-        const hasAnyCaseData = table
-          .getRowModel()
-          .rows.some((row) => row.original.caseOpened);
-        return hasAnyCaseData ? t`Case` : null;
-      },
-    },
-    {
-      id: "skinResult",
-      cell: ({ row }) => {
-        if (!row.original.result?.name) return null;
-
-        return (
-          <div className="w-28">
-            <span className="truncate pr-2 text-sm font-semibold text-light-2">
-              {row.original.result.name}
-            </span>
-          </div>
-        );
-      },
-      header: ({ table }) => {
-        const hasAnyResultData = table
-          .getRowModel()
-          .rows.some((row) => row.original.result?.name);
-        return hasAnyResultData ? t`Result` : null;
-      },
     },
   ];
 
@@ -220,16 +185,207 @@ const Bets: React.FC = () => {
     })),
   ];
 
+  const { openModal } = useModal(EModalType.BET_RESULT);
+
+  const handleRowClick = (row: IGameTransaction) => {
+    switch (row.type) {
+      case "DICE": {
+        const rowData = row.details as Extract<
+          GameDetailsType,
+          { type: "DICE" }
+        >;
+        let data = BET_RESULT_MOCK_DATA.DICE as BetResultModalData;
+        data.time = new Date();
+        data.data[0].rows[0].content = (
+          <CoinDisplayer amount={rowData.amount} />
+        );
+        data.data[1].rows[0].content = rowData.winChance;
+        data.data[1].rows[1].content = rowData.rollType;
+        data.data[2].rows[0].content = (
+          <CoinDisplayer
+            className={cn(row.profit < 0 ? "text-red-2" : "text-green-5")}
+            amount={row.profit}
+          />
+        );
+        data.data[2].rows[1].content = rowData.multiplier.toFixed(2);
+        data.data[3].rows[0].content = row.id;
+        openModal(data);
+        break;
+      }
+      case "ROULETTE": {
+        const rowData = row.details as Extract<
+          GameDetailsType,
+          { type: "ROULETTE" }
+        >;
+        const imgBetOn =
+          RouletteColorToImage[rowData.bets[0].color as string] || null;
+        const imgWinning = rowData.winningSide
+          ? RouletteColorToImage[rowData.winningSide as string] || null
+          : null;
+        let data = BET_RESULT_MOCK_DATA.ROULETTE as BetResultModalData;
+        data.time = new Date();
+        data.data[0].rows[0].content = <CoinDisplayer amount={row.amount} />;
+        data.data[1].rows[0].content = rowData.bets[0].multiplier;
+        data.data[1].rows[0].icon = imgBetOn ? (
+          <Image
+            alt="Bet On"
+            className="size-4"
+            src={imgBetOn}
+            width={16}
+            height={16}
+          />
+        ) : null;
+        data.data[1].rows[1].content =
+          rowData.winningSide?.toLowerCase() || "N/A";
+        data.data[1].rows[1].icon = imgWinning ? (
+          <Image
+            alt="Winning Side"
+            className="size-4"
+            src={imgWinning}
+            width={16}
+            height={16}
+          />
+        ) : null;
+        data.data[2].rows[0].content = (
+          <CoinDisplayer
+            className={cn(row.profit < 0 ? "text-red-2" : "text-green-5")}
+            amount={row.profit}
+          />
+        );
+        data.data[2].rows[1].content = rowData.bets[0].multiplier.toFixed(2);
+        data.data[3].rows[0].content = row.id;
+        openModal(data);
+        break;
+      }
+      case "MINES": {
+        const rowData = row.details as Extract<
+          GameDetailsType,
+          { type: "MINES" }
+        >;
+        let data = BET_RESULT_MOCK_DATA.MINES as BetResultModalData;
+        data.time = new Date();
+        data.data[0].rows[0].content = <CoinDisplayer amount={row.amount} />;
+        data.data[1].rows[0].content = rowData.minesCount + " Mines";
+        data.data[2].rows[0].content = (
+          <CoinDisplayer
+            className={cn(row.profit < 0 ? "text-red-2" : "text-green-5")}
+            amount={row.profit}
+          />
+        );
+        data.data[2].rows[1].content =
+          row.profit < 0 ? "0.00" : rowData.multiplier.toFixed(2);
+        data.data[3].rows[0].content = row.id;
+        openModal(data);
+        break;
+      }
+      case "CASES": {
+        const rowData = row.details as Extract<
+          GameDetailsType,
+          { type: "CASES" }
+        >;
+        let data = BET_RESULT_MOCK_DATA.CASES as BetResultModalData;
+        data.time = new Date();
+        data.data[0].rows[0].content = {
+          case: {
+            name: rowData?.case?.name || "Unknown Case",
+            image: rowData?.case?.imageUrl,
+            value: rowData?.case?.price || 0,
+            amount: rowData?.amount || 1,
+          },
+        };
+        data.data[1].rows[0].content = <CoinDisplayer amount={row.amount} />;
+        data.data[2].rows[0].content = {
+          item:
+            rowData?.skin?.map((skin) => ({
+              name: skin?.name,
+              image: skin?.imageUrl,
+              value: skin?.price || 0,
+            })) || [],
+        };
+
+        data.data[3].rows[0].content = (
+          <CoinDisplayer
+            className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
+            amount={row.profit}
+          />
+        );
+        data.data[4].rows[0].content = row.id;
+        openModal(data);
+        break;
+      }
+      case "CASE_BATTLES": {
+        const rowData = row.details as Extract<
+          GameDetailsType,
+          { type: "CASE_BATTLES" }
+        >;
+        let data = BET_RESULT_MOCK_DATA.CASE_BATTLES as BetResultModalData;
+        const flatCases = rowData.cases.reduce<any[]>((acc, caseItem) => {
+          return acc.concat(
+            Array(caseItem.amount || 1).fill({
+              name: caseItem.case.name,
+              image: caseItem.case.imageUrl,
+              value: caseItem.case.price,
+            }),
+          );
+        }, []);
+        data.time = new Date();
+        data.data[0].rows[0].content = <CoinDisplayer amount={row.amount} />;
+        data.data[1].rows[0].content = `${rowData.battleMode.toLowerCase()} - ${BattlePlayerModeTexts[rowData.userMode]}`;
+        data.data[2].rows[0].content = {
+          cases: flatCases,
+        };
+        data.data[3].rows[0].content = (
+          <CoinDisplayer
+            className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
+            amount={row.profit}
+          />
+        );
+        data.data[4].rows[0].content = row.id;
+        openModal(data);
+        break;
+      }
+      case "UPGRADER": {
+        const rowData = row.details as Extract<
+          GameDetailsType,
+          { type: "UPGRADER" }
+        >;
+        let data = BET_RESULT_MOCK_DATA.UPGRADER as BetResultModalData;
+        data.time = new Date();
+        data.data[0].rows[0].content = (
+          <CoinDisplayer amount={rowData.amount} />
+        );
+        data.data[1].rows[0].content = rowData.rollType;
+        data.data[1].rows[1].content = rowData.winChance;
+        data.data[2].rows[0].content = {
+          item: [
+            {
+              name: rowData.skin.name,
+              image: rowData.skin.image,
+              value: rowData.skin.price,
+            },
+          ],
+        };
+        data.data[3].rows[0].content = (
+          <CoinDisplayer
+            className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
+            amount={row.profit}
+          />
+        );
+        data.data[3].rows[1].content = rowData.multiplier.toFixed(2);
+        data.data[4].rows[0].content = row.id;
+        openModal(data);
+        break;
+      }
+    }
+  };
+
   return (
-    <div className="size-full gap-6 rounded-lg bg-dark-1 p-4 pb-6">
-      <Tabs
-        tabsClassName="w-full bg-dark-2 p-1 gap-1"
-        buttonClassName="gap-2"
-        tabs={playsTabs}
-      />
-      <div className="size-full">
+    <div className="size-full bg-dark-1 p-4 pb-6 rounded-xl">
+      <Tabs variant="gray" buttonClassName="gap-2 h-9" tabs={playsTabs} />
+
+      <div className="size-full px-4">
         <DataTable
-          data={data?.data?.transactions || []}
+          data={data?.data?.bets || []}
           columns={columns}
           pageSize={pageSize}
           isLoading={loading}
@@ -240,6 +396,8 @@ const Bets: React.FC = () => {
           onPageSizeChange={setPageSize}
           onSortingChange={onSortingChange}
           sortFields={sortFields}
+          onClick={handleRowClick}
+          headClassName="text-light-2 !font-normal"
         />
       </div>
     </div>

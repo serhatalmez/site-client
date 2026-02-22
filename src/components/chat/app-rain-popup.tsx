@@ -15,11 +15,13 @@ import { useSocket } from "@/hooks/useSocket";
 import { useTurnstile } from "@/hooks/useTurnstile";
 import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
+import InfoFilled from "@/icons/info_filled.svg";
+import TipRain from "@/icons/tip-rain.svg";
 import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
-
 import { settings } from "@/utils/settings";
 import AnimatedNumber from "../animated-number";
+import { CoinDisplayer } from "../coin-displayer";
 import { ConfigurableSnow } from "../snow-assets";
 import { TurnstileComponent } from "../turnstile";
 import { Button } from "../ui/button";
@@ -30,7 +32,7 @@ const RainPopup = () => {
       me: state.me,
     })),
   );
-
+  const { openModal } = useModal(EModalType.INFO_MODAL);
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const [showCaptcha, setShowCaptcha] = useState<boolean>(false);
@@ -107,8 +109,6 @@ const RainPopup = () => {
   }, [me, rain]);
 
   useEffect(() => {
-    // i wanna show like 40m 10s like this
-
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
       const difference = endDate.getTime() - new Date().getTime();
@@ -146,67 +146,72 @@ const RainPopup = () => {
       const time = calculateTimeLeft();
 
       if (timeLeftRef.current) {
-        timeLeftRef.current.textContent = `${time.timeString}`;
+        timeLeftRef.current.style.width = `${time.progress}%`;
       }
     }, 1000);
 
     return () => clearInterval(timer);
   }, [rain]);
 
+  const handleRainPopupClick = () => {
+    openModal({
+      type: "RAIN",
+    });
+  };
+
   return (
-    <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg border-light-2 bg-dark-2">
-      {settings.eventMode === "xmas" && (
-        <ConfigurableSnow
-          variant="3" // center
-          size="small"
-          className="absolute !w-24 top-1 right-4 z-50 -translate-y-1/2"
-        />
-      )}
-      <div className="relative flex h-14 w-full items-center justify-between rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold px-3 py-2 ">
-        <div className="absolute size-full overflow-hidden rounded-t-lg">
-          <Image
-            src={RainDots}
-            alt=""
-            fill
-            className="object-cover opacity-35"
-            draggable={false}
-            loading="lazy"
-          />
-        </div>
-        <div className="flex flex-col items-start justify-center">
-          <span className="font-bungee text-2xl leading-tight text-light-1">
-            RAIN
-          </span>
-          <div className="flex items-center justify-start gap-1">
-            <Circle className="size-1.5 fill-yellow-2 text-yellow-2" />
-            <span className="font-bungee text-xs text-yellow-2">LIVE</span>
+    <div className="absolute top-5 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-dark-1">
+      {/* Timer progress bar */}
+      <div className="absolute bottom-0 flex items-start w-full h-px bg-light-4 rounded-4xl">
+        <div
+          ref={timeLeftRef}
+          className="h-full bg-green-5 rounded-4xl transition-all duration-500"
+        ></div>
+      </div>
+      <div className="relative flex w-full items-center justify-between">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-2">
+            <InfoFilled
+              className="size-[12px] text-light-2 cursor-pointer"
+              onClick={handleRainPopupClick}
+            />
+            <span className="font-semibold text-xs text-light-2">RAIN</span>
           </div>
+          <CoinDisplayer amount={rain.updatedPrize} animate />
         </div>
-        <div className="flex items-center justify-start gap-1 rounded-md bg-white/30 px-3 py-1.5 font-medium text-light-1 backdrop-blur-md">
-          <Coin />
-          <AnimatedNumber
-            value={rain.updatedPrize}
-            className="!mx-0 !text-sm"
-          />
+        <div className="flex gap-1.5">
+          {me && (
+            <Button
+              variant="ghost"
+              className="!h-8"
+              size={"sm-icon"}
+              onClick={() => {
+                if (rainTipModal) {
+                  rainTipModal.openModal();
+                }
+              }}
+            >
+              <TipRain className="size-4" />
+            </Button>
+          )}
+          <Button
+            variant={"green"}
+            size={"sm"}
+            className="!px-4 !h-8"
+            onClick={handleJoinRain}
+            disabled={playerJoined}
+            needsAuth
+          >
+            {playerJoined ? (
+              <Trans id="chat.rain.joined">Joined</Trans>
+            ) : (
+              <Trans id="chat.rain.join">Join</Trans>
+            )}
+          </Button>
         </div>
       </div>
-      <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5 transition-all">
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-1 font-medium text-light-3">
-            <Clock className="size-3.5 text-yellow-2" />
-            <span className="text-xs text-yellow-2" ref={timeLeftRef}></span>
-          </div>
-          <div className="flex items-center gap-1 font-medium text-light-3">
-            <User className="size-4" />
-            {rain.entries && rain.entries.length > 0 ? (
-              <span className="text-xs font-medium">{rain.entries.length}</span>
-            ) : (
-              <span className="text-xs font-medium">0</span>
-            )}
-          </div>
-        </div>
-
-        {showCaptcha ? (
+      {showCaptcha && (
+        <div className="flex w-full flex-col items-center justify-center gap-3 p-1 px-3 pb-1.5 transition-all">
           <div className="flex w-full flex-col items-center justify-center">
             <div className="origin-center scale-[0.85]">
               <TurnstileComponent
@@ -220,40 +225,8 @@ const RainPopup = () => {
               />
             </div>
           </div>
-        ) : (
-          <>
-            {me && (
-              <div className="flex w-full gap-1.5">
-                <Button
-                  variant="secondary"
-                  size={"sm"}
-                  className="w-full"
-                  onClick={() => {
-                    if (rainTipModal) {
-                      rainTipModal.openModal();
-                    }
-                  }}
-                >
-                  <Trans id="chat.rain.tip">Tip Rain</Trans>
-                </Button>
-                <Button
-                  className="w-full"
-                  variant={"flat"}
-                  size={"sm"}
-                  onClick={handleJoinRain}
-                  disabled={!me || playerJoined}
-                >
-                  {playerJoined ? (
-                    <Trans id="chat.rain.joined">Joined</Trans>
-                  ) : (
-                    <Trans id="chat.rain.join">Join</Trans>
-                  )}
-                </Button>
-              </div>
-            )}
-          </>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

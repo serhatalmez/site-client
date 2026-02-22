@@ -13,6 +13,7 @@ interface IAffiliate {
   waitingClaimAmount: number;
   minClaimAmount: number;
   totalClaimed: number;
+  activeUsersCount: number;
   createdAt: Date;
 }
 
@@ -37,8 +38,15 @@ interface UsedAffiliateCode {
   hasDeposited: boolean;
 }
 
+interface IAffiliateHistory {
+  wagered: number;
+  earned: number;
+  date: string;
+}
+
 export type {
   IAffiliate,
+  IAffiliateHistory,
   IAffiliateReferral,
   IAffiliateReferralResponse,
   UsedAffiliateCode,

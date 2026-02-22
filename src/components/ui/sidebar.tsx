@@ -18,6 +18,7 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
 
+import { settings } from "@/utils/settings";
 import { Sheet, SheetContent } from "./sheet";
 
 const SIDEBAR_WIDTH_MOBILE = "16rem";
@@ -46,7 +47,6 @@ const Sidebar = React.forwardRef<
     ref,
   ) => {
     const { isDesktop } = useDeviceSize();
-
     const [state, setState] = React.useState<"expanded" | "collapsed">(
       "expanded",
     );
@@ -74,17 +74,17 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="z-[200] mt-[60px] max-h-[calc(100vh-60px)] max-w-[--sidebar-width] bg-dark-5 p-0 text-sidebar-foreground max-lg:mt-[61px] max-lg:max-h-[calc(100vh-124px)]"
+            className="z-[200] mt-[79px] max-h-[calc(100vh-79px)] max-w-[--sidebar-width] bg-dark-4 p-0 text-sidebar-foreground max-lg:max-h-[calc(100vh-141px)]"
             style={
               {
-                "--sidebar-width": "100%",
+                "--sidebar-width": "270px",
               } as React.CSSProperties
             }
             side={side}
           >
             <div className={cn("flex size-full flex-col", className)}>
-              {children}
-            </div>
+            {children}
+          </div>
           </SheetContent>
         </Sheet>
       );
@@ -102,7 +102,7 @@ const Sidebar = React.forwardRef<
         {/* This is what handles the sidebar gap on desktop */}
         <div
           className={cn(
-            "relative h-svh w-[--sidebar-width] bg-transparent transition-[width] duration-300 ease-in-out",
+            "relative h-svh w-[--sidebar-width] bg-transparent transition-[width] duration-500 ease-in-out",
             "group-data-[collapsible=offcanvas]:w-0",
             "group-data-[side=right]:rotate-180",
             "group-data-[collapsible=icon]:w-[--sidebar-width-icon]",
@@ -111,18 +111,18 @@ const Sidebar = React.forwardRef<
         {/* Remove hidden from here to enable the sidebar on mobile */}
         <div
           className={cn(
-            "fixed inset-y-0 z-10 h-svh w-[--sidebar-width] transition-[left,right,width] duration-300 ease-in-out max-md:fixed md:flex",
+            "fixed inset-y-0 z-10 h-svh w-[--sidebar-width] transition-[left,right,width] duration-500 max-md:fixed md:flex",
             side === "left"
               ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
               : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
-            "group-data-[collapsible=icon]:w-[--sidebar-width-icon] border-dark-1  group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            "group-data-[collapsible=icon]:w-[--sidebar-width-icon] border-dark-1 group-data-[side=left]:border-r group-data-[side=right]:border-l",
             className,
           )}
           {...props}
         >
           <div
             data-sidebar="sidebar"
-            className="flex size-full flex-col bg-dark-5"
+            className="flex size-full flex-col bg-chat-background"
           >
             {children}
           </div>
@@ -252,7 +252,7 @@ const SidebarMenuItem = React.forwardRef<
 SidebarMenuItem.displayName = "SidebarMenuItem";
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded text-left text-sm font-semibold outline-none transition-all focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50  data-[active=true]:text-light-1 group-data-[collapsible=icon]:px-3 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:data-[active=true]:!text-yellow-2 ",
+  "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded text-left text-sm font-semibold outline-none transition-all focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50  data-[active=true]:text-light-1 group-data-[collapsible=icon]:px-3 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:data-[active=true]:!text-primary ",
   {
     variants: {
       variant: {

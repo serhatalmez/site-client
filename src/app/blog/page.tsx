@@ -1,17 +1,18 @@
 import { Metadata } from "next";
 
-import { BlogPost } from "@/lib/sanity/sanity";
 import { BlogCard } from "@/components/blog-card";
+import { sanityFetch } from "@/lib/sanity/client";
 import { ALL_BLOG_POSTS_QUERY } from "@/lib/sanity/queries";
-import { client } from "@/lib/sanity/client";
+import { BlogPost } from "@/lib/sanity/sanity";
 
 export const metadata: Metadata = {
-  title: "Blog - CSGold",
-  description: "Latest news, updates, and insights from CSGold gaming platform",
+  title: "Blog - CSGODiamonds.com",
+  description:
+    "Latest news, updates, and insights from CSGODiamonds gaming platform",
 };
 
 async function BlogListPage() {
-  const blogPosts = (await client.fetch(
+  const blogPosts = (await sanityFetch(
     ALL_BLOG_POSTS_QUERY,
   )) as unknown as BlogPost[];
 
@@ -20,7 +21,7 @@ async function BlogListPage() {
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-4xl md:text-3xl font-bold text-light-1">
-          CSGOLD.gg Blog
+          CSGODIAMONDS.com Blog
         </h1>
       </div>
 

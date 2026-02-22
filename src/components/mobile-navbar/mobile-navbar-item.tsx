@@ -28,12 +28,12 @@ const MobileNavbarItem: React.FC<MobileNavbarItemProps> = ({
       onClick={onClick}
       className="relative flex size-16 cursor-pointer flex-col items-center justify-center p-2"
     >
-      {isActive && <div className="absolute top-0 h-0.5 w-full bg-yellow-2" />}
+      {isActive && <div className="absolute top-0 h-0.5 w-full bg-primary" />}
       <div className="flex size-6 items-center justify-center">
         <Icon
           className={twMerge(
             "transition-all duration-200 ease-in-out size-6",
-            isActive ? "text-yellow-2" : "text-light-3",
+            isActive ? "text-primary" : "text-light-3",
             item.name === "Rewards" && "text-green-1",
           )}
         />
@@ -41,7 +41,7 @@ const MobileNavbarItem: React.FC<MobileNavbarItemProps> = ({
       {/* <span
         className={twMerge(
           "text-[10px] font-medium transition-all duration-200 ease-in-out",
-          isActive ? "text-yellow-2" : "text-light-2",
+          isActive ? "text-primary" : "text-light-2",
           item.name === "Rewards" && "text-green-1",
         )}
       >
@@ -53,3 +53,4 @@ const MobileNavbarItem: React.FC<MobileNavbarItemProps> = ({
 
 export { MobileNavbarItem };
 export type { MobileNavbarItemProps, TabsItem };
+

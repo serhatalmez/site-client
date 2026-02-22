@@ -1,9 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import GameHeader from "@/components/game-header";
 import { useAppStore } from "@/features/app/store";
+import { GameType } from "@/features/site/types";
 import {
   type RouletteBet,
   RouletteColorsEnum,
@@ -16,12 +19,13 @@ import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
 import { getTimeOffset } from "@/utils/get-time-offset";
 
+import { settings } from "@/utils/settings";
 import { BetComponent } from "./components/bet-input-component";
 import { Game } from "./components/game";
 import { Header } from "./components/header/header";
 
 function SpinClient() {
-  useJoinRoom("roulette");
+  const socket = useJoinRoom("roulette");
 
   const [history, setHistory] = useState<number[]>([]);
 
@@ -223,9 +227,13 @@ function SpinClient() {
   const isHistoryLoading = history.length === 0;
   const isCountsLoading = Object.values(counts).every((count) => count === 0);
   const isLoading = isHistoryLoading || isCountsLoading;
+  const router = useRouter();
+
+  if (settings.theme.disabledGames.includes("spin")) return router.push("/");
 
   return (
-    <div className="-mt-4 flex w-full flex-col items-center lg:-mt-8 min-h-[calc(100vh-60px)]">
+    <div className="flex min-h-[calc(100vh-60px)] w-full flex-col items-center">
+      <GameHeader game={GameType.ROULETTE} />
       <Game
         round={round}
         startingAt={startingAt}

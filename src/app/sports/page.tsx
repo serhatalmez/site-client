@@ -10,6 +10,7 @@ import { useAppStore } from "@/features/app/store";
 import { getToken } from "@/features/match-betting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import customTheme from "./theme.json";
 
 export default function MatchBettingCatchAll() {
   const appStore = useAppStore();
@@ -32,6 +33,33 @@ export default function MatchBettingCatchAll() {
   }, [sidebarStates, isMobile]);
 
   const cashierModal = useModal(EModalType.CASHIER);
+
+  useEffect(() => {
+    const originalFetch = window.fetch;
+
+    window.fetch = async (...args) => {
+      const [resource, config] = args;
+
+      if (
+        typeof resource === "string" &&
+        resource.includes("csgold/theme.json")
+      ) {
+        console.log("Theme Intercepted! Serving custom colors.");
+
+        return new Response(JSON.stringify(customTheme), {
+          status: 200,
+          statusText: "OK",
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+
+      return originalFetch(resource, config);
+    };
+
+    return () => {
+      window.fetch = originalFetch;
+    };
+  }, []);
 
   const init = async () => {
     if (isInitializedRef.current) return;

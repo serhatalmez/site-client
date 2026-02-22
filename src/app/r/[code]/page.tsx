@@ -77,7 +77,7 @@ const AffiliateCodePage = () => {
   const { data: codeData } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.CODE_AFFILIATE_INFO, affiliateCode],
     queryFn: () => getCodeAffiliateInfo(affiliateCode),
-    enabled: !!affiliateCode && affiliateCode !== "csgold",
+    enabled: !!affiliateCode && affiliateCode !== "csgodiamonds",
   });
 
   const handleRedeemCode = async () => {
@@ -118,13 +118,13 @@ const AffiliateCodePage = () => {
     <div className="main-padding w-full">
       <h1 className="mb-2 text-xl text-white sm:text-2xl">
         <span className="text-light-1">
-          {affiliateCode.toLowerCase() === "csgold"
+          {affiliateCode.toLowerCase() === "csgodiamonds"
             ? "You've been invited to join"
             : codeData?.data?.username
               ? `${codeData.data.username} invites you to join`
               : "You've been invited to join"}
         </span>
-        <span className="font-semibold text-yellow-2"> CSGOLD</span>
+        <span className="font-semibold text-primary"> CSGODIAMONDS</span>
       </h1>
 
       <p className="mb-4 text-xs text-light-2 sm:mb-6 sm:text-sm">
@@ -154,6 +154,7 @@ const AffiliateCodePage = () => {
           }
         />
         <Button
+        variant={"green"}
           onClick={handleRedeemCode}
           disabled={!affiliateCode.trim() || isSubmitting}
           loading={isSubmitting}
@@ -189,7 +190,7 @@ const AffiliateCodePage = () => {
             </div>
             <div className="flex flex-col gap-1 text-center xs:text-left sm:gap-2">
               <h3 className="text-sm font-semibold sm:text-base">
-                <span className="text-yellow-2">
+                <span className="text-primary">
                   {offer.title.split(" ")[0]}
                 </span>{" "}
                 <span className="text-light-1">

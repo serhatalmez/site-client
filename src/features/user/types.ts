@@ -1,4 +1,3 @@
-import type { LevelTier } from "@/features/app/constants/level";
 import type { LevelInfo } from "@/types/level";
 
 enum EUserRoles {
@@ -77,11 +76,7 @@ interface IRedeemCodeForm {
 interface IProfileUser {
   avatar: string;
   username: string;
-  currentLevel: {
-    Level: number;
-    Tier: LevelTier;
-    XP: number;
-  };
+  currentLevel: LevelInfo;
   id: string;
   isPrivate: boolean;
   isBlocked: boolean;
@@ -123,11 +118,12 @@ interface IKYCInfo {
 
 export { EUserRoles };
 
-export type {
-  IKYCInfo,
-  IMinUser,
-  IProfileUser,
-  IRedeemCodeForm,
-  ISearchUser,
-  IUser,
-};
+  export type {
+    IKYCInfo,
+    IMinUser,
+    IProfileUser,
+    IRedeemCodeForm,
+    ISearchUser,
+    IUser
+  };
+

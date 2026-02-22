@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { getGameIcon } from "@/app/profile/components/bets";
@@ -9,22 +8,19 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Games } from "@/features/app/constants/games";
-import {
-  ItemTypeToClass,
-  SkinColorToClass,
-} from "@/features/landing/constants";
+import { SkinColorToClass } from "@/features/landing/constants";
 import type { FeedItem } from "@/features/landing/types";
 import type { GameType } from "@/features/site/types";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 interface WinsFeedItemCardProps {
   item: FeedItem;
   children: React.ReactNode;
-  index: number;
 }
 
-const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
+const WinsFeedItemCard = ({ item, children }: WinsFeedItemCardProps) => {
   const router = useRouter();
 
   const handleGameRedirect = (gameType: GameType) => {
@@ -55,43 +51,23 @@ const WinsFeedItemCard = ({ item, children, index }: WinsFeedItemCardProps) => {
         >
           <div
             className={cn(
-              "flex gap-2.5 h-[70px] min-w-52 items-center rounded-lg border-2 p-3 duration-300 ease-in-out animate-slide-in-bottom",
-              item.kind !== "SKINS"
-                ? ItemTypeToClass[
-                    item.additionalInfo.gameType === "ROULETTE"
-                      ? item.additionalInfo.color || "RED"
-                      : item.gameType || "COINS"
-                  ]
-                : SkinColorToClass[item.items[0].colorKey || "GRAY"].background,
+              "flex gap-3 h-[70px] w-[150px] items-center bg-dark-1 rounded-xl p-4 duration-300 ease-in-out",
             )}
-            style={{
-              animationDelay: `${index * 50}ms`,
-            }}
           >
             <div className="flex items-center justify-center">{children}</div>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-1">
-                <Image
-                  className={"h-[9px] min-w-[7px]"}
-                  src={
-                    item.user.username === "Bot"
-                      ? `/assets/gladiator.webp`
-                      : `/assets/${item.user.currentTier.toLowerCase()}.webp`
-                  }
-                  alt={item.user.currentTier}
-                  width={8}
-                  height={9}
-                />
-                <span className="text-xs font-semibold text-light-2">
-                  {item.user.username}
-                </span>
-              </div>
-              <span className="flex items-center gap-1.5 text-xs font-bold text-light-1">
-                <Coin className="inline size-3" />
-                {item.kind === "COINS"
-                  ? item.amount
-                  : (item.items[0]?.price ?? 0)}
+            <div className="flex flex-col gap-1 min-w-0 text-left">
+              <span className="text-xs font-semibold text-light-4 truncate">
+                {item.user.username}
               </span>
+
+              <CoinDisplayer
+                amount={
+                  item.kind === "COINS"
+                    ? item.amount
+                    : (item.items[0]?.price ?? 0)
+                }
+                size={"sm"}
+              />
             </div>
           </div>
         </TooltipTrigger>

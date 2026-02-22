@@ -7,6 +7,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
+import UserAvatar from "@/components/user-avatar";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -22,23 +23,23 @@ const WelcomeBanner = () => {
     if (me) {
       return (
         <>
-          <Image
-            src={me.avatar}
+          <UserAvatar
+            imageSrc={me.avatar}
             alt={me.username}
-            width={48}
-            height={48}
-            unoptimized
-            className="rounded-lg border border-white/20"
+            size={48}
+            rounded="lg"
+            className="border border-white/20"
           />
+
           <div className="flex flex-col gap-1">
-            <span className="text-sm text-yellow-2">
+            <span className="text-sm text-primary">
               <Trans id="landing.user.section.tittle.1">Welcome back,</Trans>
             </span>
             <div className="flex items-center gap-2 text-balance font-bold text-white">
               <span>{me.username}</span>
               <LevelArea
-                level={me.currentLevel.Level}
-                rank={me.currentLevel.Tier}
+                level={me.currentLevel.level}
+                rank={me.currentLevel.tier}
                 role={me.role}
                 size="sm"
               />
@@ -54,7 +55,7 @@ const WelcomeBanner = () => {
           <span className="font-bold text-white">
             <Trans id="landing.auth.options">Sign Up / Login</Trans>
           </span>
-          <span className="text-sm text-yellow-2">
+          <span className="text-sm text-primary">
             <Trans id="landing.auth.start"> & start farming rewards</Trans>
           </span>
         </div>
@@ -65,20 +66,20 @@ const WelcomeBanner = () => {
     );
   };
 
-  const currentTier = me?.currentLevel.Tier.toLowerCase() || "centurion";
-  const nextTier = me?.nextTier.Tier.toLowerCase() || "senator";
+  const currentTier = me?.currentLevel.tier.toLowerCase() || "iron";
+  const nextTier = me?.nextTier.tier.toLowerCase() || "bronze";
   const xpProgress = me
-    ? ((me.xp / me.nextTier.XP) * 100).toFixed(2) + "%"
+    ? ((me.xp / me.nextTier.xp) * 100).toFixed(2) + "%"
     : "50%";
-  const currentXP = me ? me.currentLevel.XP.toLocaleString("en") : 420;
-  const nextXP = me ? me.nextTier.XP.toLocaleString("en") : 6969;
+  const currentXP = me ? me.currentLevel.xp.toLocaleString("en") : 420;
+  const nextXP = me ? me.nextTier.xp.toLocaleString("en") : 6969;
 
   return (
     <div className="relative flex h-32 w-full rounded border border-white/10 bg-dark-1 max-md:h-auto">
       {/* Glow */}
       <div className="absolute z-10 grid size-full grid-cols-3 overflow-hidden">
         <div className="ml-16 size-16 bg-white blur-3xl"></div>
-        <div className="-mb-24 size-32 self-end justify-self-center text-yellow-2 blur-3xl max-md:hidden"></div>
+        <div className="-mb-24 size-32 self-end justify-self-center text-primary blur-3xl max-md:hidden"></div>
         <div className="-mb-24 ml-16 size-32 self-end justify-self-center bg-green-2 blur-3xl max-md:-mr-24 max-md:ml-auto"></div>
       </div>
 
@@ -107,7 +108,7 @@ const WelcomeBanner = () => {
             />
             <div className="flex h-2 w-full place-self-center rounded-full bg-dark-2  ">
               <div
-                className="h-full rounded-full bg-yellow-2 shadow-gold-glow"
+                className="h-full rounded-full bg-primary shadow-primary-glow"
                 style={{ width: xpProgress }}
               ></div>
             </div>
@@ -123,14 +124,14 @@ const WelcomeBanner = () => {
           </div>
           <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:place-self-center">
             <span className="font-medium">
-              {me ? me.currentLevel.Tier : "centurion"}
+              {me ? me.currentLevel.tier : "centurion"}
             </span>
             <span className="font-semibold text-white/30">
-              <span className="text-yellow-2">{currentXP}</span> /{" "}
+              <span className="text-primary">{currentXP}</span> /{" "}
               <span className="text-white">{nextXP} XP</span>
             </span>
             <span className="font-medium">
-              {me ? me.nextTier.Tier : "senator"}
+              {me ? me.nextTier.tier : "senator"}
             </span>
           </div>
         </div>

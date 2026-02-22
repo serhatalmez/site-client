@@ -6,15 +6,18 @@ import { createPortal } from "react-dom";
 
 import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { AnimatePresence } from "motion/react";
 
 // Modal registry: map modal type to component (use dynamic import for heavy/rare modals)
 const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
   {
     [EModalType.CHANGE_USERNAME_REMINDER]: dynamic(() =>
-      import("./change-username-reminder-modal").then((m) => m.default),
+      import("@/components/modals/change-username-reminder").then(
+        (m) => m.default,
+      ),
     ),
     [EModalType.TIP_USER]: dynamic(() =>
-      import("./tip-modal").then((m) => m.default),
+      import("@/components/modals/tip-modal").then((m) => m.default),
     ),
     [EModalType.BIG_WIN]: dynamic(() =>
       import("@/components/modals/big-win").then((m) => m.default),
@@ -70,6 +73,15 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.CREATE_AFFILIATE_BRANDING]: dynamic(() =>
       import("./create-affiliate-branding").then((m) => m.default),
     ),
+    [EModalType.BET_RESULT]: dynamic(() =>
+      import("./bet-result").then((m) => m.default),
+    ),
+    [EModalType.CASE_SELECTOR]: dynamic(() =>
+      import("./case-selector").then((m) => m.default),
+    ),
+    [EModalType.LEADERBOARD_DETAILS]: dynamic(() =>
+      import("./leaderboard-details").then((m) => m.default),
+    ),
   };
 
 export default function ModalsWrapper() {
@@ -105,7 +117,7 @@ export default function ModalsWrapper() {
   if (!mounted) return null;
 
   return createPortal(
-    <>
+    <AnimatePresence>
       {Object.entries(modals)
         .filter(([_, isOpen]) => isOpen)
         .map(([type, _], idx) => {
@@ -119,7 +131,7 @@ export default function ModalsWrapper() {
             </Suspense>
           );
         })}
-    </>,
+    </AnimatePresence>,
     document.body,
   );
 }

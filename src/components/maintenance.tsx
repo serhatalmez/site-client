@@ -4,6 +4,7 @@ import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import Discord from "@/icons/discord.svg";
+import Instagram from "@/icons/instagram.svg";
 import Twitter from "@/icons/twitter.svg";
 import { settings } from "@/utils/settings";
 
@@ -34,7 +35,7 @@ const MaintenancePage = () => {
                 ? "https://cdn.csgold.bet/assets/v2/logo.svg"
                 : "https://cdn.csgold.bet/assets/v2/xmas/xmas-logo-v2.svg"
             }
-            alt="CSGOLD"
+            alt="CSGODIAMONDS"
             className="-mb-2"
             width={205}
             height={52}
@@ -55,7 +56,10 @@ const MaintenancePage = () => {
               variant={"secondary"}
               size={"icon"}
               onClick={() => {
-                window.open("https://discord.com/invite/csgoldbet", "_blank");
+                window.open(
+                  "https://discord.com/invite/csgodiamonds",
+                  "_blank",
+                );
               }}
             >
               <Discord className="!size-6" />
@@ -64,10 +68,22 @@ const MaintenancePage = () => {
               variant={"secondary"}
               size={"icon"}
               onClick={() => {
-                window.open("https://x.com/csgoldbet", "_blank");
+                window.open("https://x.com/csgodiamondscom", "_blank");
               }}
             >
               <Twitter className="!size-6" />
+            </Button>
+            <Button
+              variant={"secondary"}
+              size={"icon"}
+              onClick={() => {
+                window.open(
+                  "https://www.instagram.com/csgodiamondscom/",
+                  "_blank",
+                );
+              }}
+            >
+              <Instagram className="!size-6" />
             </Button>
           </div>
         </div>
@@ -77,3 +93,4 @@ const MaintenancePage = () => {
 };
 
 export { MaintenancePage };
+

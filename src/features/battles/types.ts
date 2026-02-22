@@ -1,14 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { LevelInfo } from "@/features/app/constants/level";
+import type { LevelInfo } from "@/types/level";
 
 import type { EUserRoles } from "../user/types";
 import type {
   BattleGamemodeForm,
+  BattleMode,
+  BattlePlayerMode,
   BattleStates,
-  CASE_TAGS,
-  EBattleMode,
-  EBattlePlayerMode,
 } from "./constants";
+
+type VolatilityLevel = "L" | "M" | "H" | "E";
 
 interface RakeCaseInterface {
   id: string;
@@ -68,16 +69,18 @@ interface CaseSkinAdditionalData {
   stickers?: CaseSkinSticker[];
   pattern?: number;
   float?: number;
+  roundIndex?: number;
 }
 
 interface CaseInterface {
   id: number;
   name: string;
+  slug: string;
   createdAt: Date;
   updatedAt: Date;
   price: number;
   imageUrl: string;
-  tags: (keyof typeof CASE_TAGS)[];
+  tags: string[];
   isRankCase: boolean;
 }
 
@@ -112,8 +115,8 @@ interface CaseBattleInterface {
   id: string;
   createdBy: string;
   gameId: number;
-  userMode: EBattlePlayerMode;
-  battleMode: EBattleMode;
+  userMode: BattlePlayerMode;
+  battleMode: BattleMode;
   state: BattleStates;
   joinCost: number;
   eosBlockId: number | null;
@@ -132,8 +135,12 @@ interface CaseBattleInterface {
 }
 
 interface RankCaseResponse {
-  caseInfo: CaseInterface;
+  case: CaseWithSkinsInterface;
   timer: string;
+}
+
+interface RankCaseRedeemResponse {
+  totalWin: number;
   items: CaseSkinInterface[];
 }
 
@@ -143,15 +150,15 @@ interface RakeCaseResponse {
     skin: CaseSkinInterface;
     rakeCase: RakeCaseInterface;
   };
-  period: TPrizePoolPeriod;
+  period: string;
   newPrizePoolAmount: number;
 }
 
 interface BattlesStore {
   selectedCases: CaseWithSkinsInterface[];
-  selectedVersus: EBattlePlayerMode;
-  previousMode: EBattleMode;
-  selectedMode: EBattleMode;
+  selectedVersus: BattlePlayerMode;
+  previousMode: BattleMode;
+  selectedMode: BattleMode;
   isPrivate: boolean;
   isGoldenSpin: boolean;
   isFastSpin: boolean;
@@ -162,51 +169,46 @@ interface BattlesStore {
   fundedPercentage?: number;
 }
 
-export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
-
-export interface SortOptionConfig {
-  nameDefault: string;
-  nameId: string;
-  sortFunction: (a: CaseBattleInterface, b: CaseBattleInterface) => number;
-  icon: React.ElementType;
-}
-
 interface OpenCaseResponse {
   drops: { items: CaseSkinInterface[] }[];
   transactionId: number;
 }
 
-type TPrizePoolPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
-type TPrizePoolType = "daily" | "weekly" | "monthly";
+type DailyCaseRiskType = "low" | "medium" | "high";
 
-interface PrizePoolInfo {
-  period: TPrizePoolPeriod;
-  rakeCase: RakeCaseInterface;
-  isDecaying: boolean;
-  timer: string;
-  redeemable: number;
-  amount: number;
-  poolType?: TPrizePoolType;
+interface DailyCaseInterface {
+  id: string;
+  price: number;
+  items: CaseSkinInterface[];
+  risk: DailyCaseRiskType;
 }
 
-interface Info {
-  id: number;
-  name: string;
-  imageUrl?: string;
+interface DailyCaseOpenResponse {
+  totalWin: number;
+  skin: CaseSkinInterface;
+  dailyCase: DailyCaseInterface;
+  dailyCaseOpeningId: number;
+}
+
+interface DailyInterface {
+  case: DailyCaseInterface;
+  timer: number;
+}
+
+interface LevelCase {
+  case: CaseInterface;
+  timer: number;
   keysAmount?: number;
-  timer?: Date | number | string;
-  items?: CaseSkinInterface[];
-  skins?: CaseSkinInterface[];
 }
 
 interface RewardsInfoResponse {
-  depositCases: Info[];
-  rankCases: Info[];
-  rakeCases: {
-    daily?: PrizePoolInfo;
-    weekly?: PrizePoolInfo;
-    monthly?: PrizePoolInfo;
+  dailyCase: {
+    amount: number;
+    timer: string;
   };
+  rakeback: number;
+  levelCases: LevelCase[];
+  bonusCases: Omit<LevelCase, "timer">[];
 }
 
 type RakeCaseData = {
@@ -220,12 +222,12 @@ type BattleGamemodeFormType = {
   titleDefault: string;
   type: BattleGamemodeForm;
   icon: React.FC<React.SVGProps<SVGSVGElement>>;
-  gamemode: EBattleMode;
+  gamemode: BattleMode;
   descriptionId: string;
   descriptionDefault: string;
   data: {
     label: string;
-    value: EBattlePlayerMode;
+    value: BattlePlayerMode;
   }[];
 };
 
@@ -237,14 +239,18 @@ export type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
   CreateBattleCaseInterface,
+  DailyCaseInterface,
+  DailyInterface,
   DetailedBattleUserInterface,
-  Info,
+  LevelCase,
   OpenCaseResponse,
-  PrizePoolInfo,
   RakeCaseData,
   RakeCaseResponse,
   RankCaseResponse,
   RewardsInfoResponse,
   TieBreakerUserInterface,
-  TPrizePoolType,
+  DailyCaseRiskType,
+  DailyCaseOpenResponse,
+  RankCaseRedeemResponse,
+  VolatilityLevel,
 };

@@ -639,7 +639,7 @@ export type ALL_BLOG_POSTS_QUERYResult = Array<{
     hotspot: SanityImageHotspot | null;
     crop: SanityImageCrop | null;
   } | null;
-  publishedAt: string | null;
+  publishedAt: string;
   _createdAt: string;
   _updatedAt: string;
 }>;

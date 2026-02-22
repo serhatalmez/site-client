@@ -9,11 +9,10 @@ import { useShallow } from "zustand/react/shallow";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 import { ConfigurableSnow } from "../snow-assets";
+import { useRouter } from "next/navigation";
 
 interface SidebarMenuSectionProps {
   title: MessageDescriptor | React.ReactNode;
@@ -22,6 +21,7 @@ interface SidebarMenuSectionProps {
   setOpen: (open: boolean) => void;
   needsAuth?: boolean;
   hasSnow?: boolean;
+  className?: string;
 }
 
 function isMessageDescriptor(obj: unknown): obj is MessageDescriptor {
@@ -35,19 +35,19 @@ export function SidebarMenuSection({
   setOpen,
   needsAuth,
   hasSnow,
+  className,
 }: SidebarMenuSectionProps) {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const pathname = usePathname();
-
-  const { openModal } = useModal(EModalType.SSO_MODAL);
+  const router = useRouter();
 
   const { isDesktop } = useDeviceSize();
 
   const isMessageDescriptorTitle = isMessageDescriptor(title);
 
   return (
-    <div className={"relative rounded-md bg-dark-2"}>
-      {(settings.eventMode === "xmas" && hasSnow) && (
+    <div className={"relative rounded-lg bg-dark-1 select-none"}>
+      {settings.eventMode === "xmas" && hasSnow && (
         <ConfigurableSnow
           variant="1" // center
           size="small"
@@ -55,17 +55,20 @@ export function SidebarMenuSection({
         />
       )}
       <div
-        className="flex cursor-pointer items-center justify-between p-4 text-light-3 transition-all ease-in-out hover:text-light-2 group-data-[collapsible=icon]:justify-center"
+        className={cn(
+          "flex cursor-pointer items-center justify-between p-4 text-light-3 transition-all ease-in-out hover:text-light-2",
+          className,
+        )}
         onClick={() => {
           if (needsAuth && !me) {
-            openModal();
+            router.push("?m=sso_modal");
           } else {
             setOpen(!open);
           }
         }}
       >
         <div
-          className={cn("text-xs font-semibold udivpercase", {
+          className={cn("text-xs font-semibold uppercase", {
             truncate: isMessageDescriptorTitle,
           })}
         >
@@ -74,7 +77,7 @@ export function SidebarMenuSection({
         {(!needsAuth || me) && (
           <ChevronDown
             className={cn(
-              "size-3.5 min-w-max transition-all duration-200 ease-in-out",
+              "size-4 min-w-max transition-all duration-200 ease-in-out",
               {
                 "rotate-180": open,
                 "group-data-[collapsible=icon]:hidden":
@@ -86,50 +89,50 @@ export function SidebarMenuSection({
       </div>
       <div
         className={cn(
-          "grid transition-all duration-300 ease-in-out overflow-hidden",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          "grid transition-all duration-300 ease-in-out overflow-hidden ease-[cubic-bezier(0.8,-0.4,0.5,1)]",
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
-        <div className="overflow-hidden">
+        <div className="overflow-hidden flex flex-col">
           {Array.isArray(items)
             ? items.map((item) => (
-                <div
-                  key={item.name.id}
-                  className="flex h-10 w-full items-center last:mb-2"
-                >
-                  <Link
-                    href={item.href}
-                    className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 text-sm text-light-3 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
-                    aria-current={
-                      pathname.startsWith(item.href) ? "true" : "false"
+                <Link
+                  href={item.href}
+                  className="group/section flex w-full items-center justify-start !gap-2 py-2 last:pb-4 first:pt-0 overflow-hidden px-4 text-sm text-light-4 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
+                  aria-current={
+                    pathname.startsWith(item.href) ? "true" : "false"
+                  }
+                  key={item.href}
+                  onClick={(e) => {
+                    if ((needsAuth || item.needsAuth) && !me) {
+                      e.preventDefault();
+                      router.push("?m=sso_modal"); 
+                      return;
                     }
-                    onClick={(e) => {
-                      if (item.href === "?a=support") {
-                        e.preventDefault();
-                        item.action?.();
-                        return;
-                      }
 
-                      if (!isDesktop) {
-                        useAppStore.setState((state) => ({
-                          sidebarStates: {
-                            ...state.sidebarStates,
-                            main: false,
-                          },
-                        }));
-                      }
-                    }}
-                  >
-                    {item.icon && (
-                      <item.icon className="!size-4 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-yellow-2" />
-                    )}
-                    <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
-                      {item.href === "?a=support"
-                        ? "Support"
-                        : i18n._(item.name)}
-                    </span>
-                  </Link>
-                </div>
+                    if (item.href === "?a=support") {
+                      e.preventDefault();
+                      item.action?.();
+                      return;
+                    }
+
+                    if (!isDesktop) {
+                      useAppStore.setState((state) => ({
+                        sidebarStates: {
+                          ...state.sidebarStates,
+                          main: false,
+                        },
+                      }));
+                    }
+                  }}
+                >
+                  {item.icon && (
+                    <item.icon className="!size-3.5 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1" />
+                  )}
+                  <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
+                    {item.href === "?a=support" ? "Support" : i18n._(item.name)}
+                  </span>
+                </Link>
               ))
             : items}
         </div>

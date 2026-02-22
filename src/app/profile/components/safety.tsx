@@ -29,11 +29,7 @@ const Safety: React.FC = () => {
   };
 
   return (
-    <div className="flex w-full flex-col gap-6 rounded-lg bg-dark-2 p-6">
-      <span className="text-sm font-semibold text-light-3">
-        {" "}
-        <Trans id="profile.statistics">Statistics</Trans>
-      </span>
+    <div className="flex w-full flex-col gap-6">
       <div className="flex w-full flex-col gap-2">
         <ProfileButtonItem
           title={<Trans id="cashier.lock.title">Cashier Lock</Trans>}
@@ -71,7 +67,7 @@ const Safety: React.FC = () => {
           className="max-md:flex-col max-md:items-start"
           content={
             <div className="flex items-center gap-2 max-md:w-full max-md:flex-col">
-              <div className="flex items-center gap-0.5 rounded-md bg-dark-3 p-0.5 max-md:w-full">
+              <div className="flex items-center gap-0.5 rounded-xl bg-[#14171E] p-0.5 max-md:w-full">
                 {PROFILE_WITHDRAW_LOCK_TIMES.map((item) => (
                   <Button
                     variant={selectedTime === item.value ? "default" : "ghost"}
@@ -84,8 +80,9 @@ const Safety: React.FC = () => {
                 ))}
               </div>
               <Button
+                variant={"white"}
                 size="lg"
-                className="px-6 max-md:w-full"
+                className="px-4 max-md:w-full"
                 onClick={handleConfirm}
               >
                 <Trans id="profile.lock">Lock</Trans>

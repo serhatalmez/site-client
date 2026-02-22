@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import useMeasure from "react-use-measure";
+import { TransitionPanel } from "./transition-panel";
 
 interface TabItem {
   name: string | React.ReactNode;
@@ -17,7 +19,6 @@ interface TabsProps {
   defaultIndex?: number;
   currentIndex?: number;
   isInsideModal?: boolean; // Artık kullanılmıyor ama API için bıraktım
-  animatedBackgroundClassName?: string;
   containerClassName?: string;
   tabNameClassName?: string;
   buttonClassName?: string;
@@ -27,6 +28,10 @@ interface TabsProps {
   renderContent?: (index: number) => React.ReactNode;
   disabled?: boolean;
   mode?: "horizontal" | "vertical" | "forced-vertical";
+  variant?: "default" | "dark" | "gray";
+  selectedButtonClassName?: string;
+  additionalContent?: React.ReactNode;
+  contentClassName?: string;
 }
 
 // Mode-based variants
@@ -37,10 +42,28 @@ const containerVariants = {
 };
 
 const tabListVariants = {
-  horizontal: "flex-wrap md:flex-nowrap gap-2 w-full",
+  horizontal: "flex-wrap md:flex-nowrap gap-1 w-full",
   vertical:
-    "flex-wrap gap-2 w-full pb-1.5 md:flex-col md:min-w-[185px] md:w-auto",
-  "forced-vertical": "flex-col gap-2 min-w-[160px] w-auto",
+    "flex-wrap gap-1 w-full pb-1.5 md:flex-col md:min-w-[185px] md:w-auto",
+  "forced-vertical": "flex-col gap-1 min-w-[160px] w-auto",
+};
+
+const tabVariants = {
+  default: {
+    tabList: "bg-dark-1 text-black",
+    tabButton: "hover:bg-[#30393D] hover:text-[#A4B1CE] text-light-2",
+    selectedTabButton: "bg-light-1 text-black",
+  },
+  gray: {
+    tabList: "bg-dark-2 text-black",
+    tabButton: "hover:bg-[#30393D] hover:text-[#A4B1CE] text-light-3",
+    selectedTabButton: "bg-light-1 text-black",
+  },
+  dark: {
+    tabList: "bg-dark-2",
+    tabButton: "hover:bg-[#30393D] hover:text-[#A4B1CE] text-light-4",
+    selectedTabButton: "bg-dark-1 text-light-2 ",
+  },
 };
 
 const tabButtonVariants = {
@@ -59,16 +82,20 @@ const Tabs = ({
   tabsClassName,
   renderContent,
   tabNameClassName,
-  animatedBackgroundClassName,
   isInsideModal = false, // kullanılmıyor
   showContent = true,
   disabled = false,
   mode = "horizontal",
+  variant = "default",
+  selectedButtonClassName,
+  additionalContent,
+  contentClassName,
 }: TabsProps) => {
   // State for selected tab
   const [selectedIndex, setSelectedIndex] = useState(
     currentIndex ?? defaultIndex,
   );
+  const [ref, bounds] = useMeasure();
 
   // Controlled mode: keep selectedIndex in sync with currentIndex
   useEffect(() => {
@@ -89,9 +116,10 @@ const Tabs = ({
     <div className={cn(containerVariants[mode], containerClassName)}>
       <div
         className={cn(
-          "relative flex overflow-hidden rounded-xl bg-dark-2 p-1.5",
+          "relative flex overflow-hidden rounded-[10px] gap-1 p-1",
           tabListVariants[mode],
           tabsClassName,
+          tabVariants[variant].tabList,
         )}
       >
         {tabs.map((tab, index) => {
@@ -101,16 +129,16 @@ const Tabs = ({
             <button
               key={"tab.name" + index}
               className={cn(
-                "flex-grow relative cursor-pointer select-none py-2 px-3 text-sm font-semibold rounded-md flex items-center justify-center gap-2 outline-none",
+                "flex-grow relative cursor-pointer select-none h-10 p-3 font-semibold rounded-lg flex items-center justify-center gap-2 outline-none",
                 "transition-colors duration-150",
-                "text-light-4",
+                "text-black",
                 "group",
                 tabButtonVariants[mode],
                 buttonClassName,
                 disabled && "opacity-50 pointer-events-none",
-                isSelected &&
-                  cn("bg-dark-1 text-white", animatedBackgroundClassName),
-                !isSelected && "hover:bg-dark-1/50 hover:text-white",
+                isSelected && tabVariants[variant].selectedTabButton,
+                !isSelected && tabVariants[variant].tabButton,
+                isSelected && selectedButtonClassName,
               )}
               tabIndex={disabled ? -1 : 0}
               role="tab"
@@ -129,19 +157,11 @@ const Tabs = ({
               type="button"
             >
               {tab.icon && (
-                <tab.icon
-                  className={cn(
-                    "!size-4 group-hover:!text-yellow-2",
-                    isSelected && "text-yellow-2",
-                    tabNameClassName,
-                  )}
-                />
+                <tab.icon className={cn("!size-4", tabNameClassName)} />
               )}
               <span
                 className={cn(
-                  "transition-colors duration-150",
-                  "group-hover:text-white",
-                  isSelected && "text-white",
+                  "transition-colors text-xs duration-150",
                   tabNameClassName,
                 )}
               >
@@ -151,14 +171,45 @@ const Tabs = ({
           );
         })}
       </div>
-
+      {additionalContent}
       {showContent && (
         <div
           className={cn(
             isVertical ? "flex-1 w-full" : "relative w-full overflow-hidden",
+            contentClassName,
           )}
         >
-          <div
+          <TransitionPanel
+            activeIndex={selectedIndex}
+            aria-labelledby={
+              tabs[selectedIndex]?.id
+                ? `tab-${tabs[selectedIndex]?.id}`
+                : `tab-${selectedIndex}`
+            }
+            // transition={{ duration: 0.2, ease: "easeInOut" }}
+            // variants={{
+            //   enter: {
+            //     opacity: 0,
+            //     filter: "blur(4px)",
+            //     position: "initial",
+            //   },
+            //   center: {
+            //     opacity: 1,
+            //     filter: "blur(0px)",
+            //   },
+            //   exit: {
+            //     opacity: 0,
+            //     filter: "blur(4px)",
+            //   },
+            // }}
+          >
+            {tabs.map((tab, index) => (
+              <div key={index} className={cn("w-full")} ref={ref}>
+                {tab.content}
+              </div>
+            ))}
+          </TransitionPanel>
+          {/* <div
             className="w-full"
             id={
               tabs[selectedIndex]?.id
@@ -173,7 +224,7 @@ const Tabs = ({
             }
           >
             {tabs[selectedIndex]?.content}
-          </div>
+          </div> */}
         </div>
       )}
 
@@ -183,3 +234,4 @@ const Tabs = ({
 };
 
 export { Tabs };
+

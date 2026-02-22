@@ -8,7 +8,6 @@ export default function CreateBattlePage() {
     <div className="main-padding flex w-full flex-col items-center gap-6">
       <CreateBattleHeader />
       <CreateBattleForm />
-      <CreateBattleCases />
       <CreateBattleFooter />
     </div>
   );

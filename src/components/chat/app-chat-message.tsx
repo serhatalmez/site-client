@@ -17,6 +17,7 @@ import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
 import { cn } from "@/lib/utils";
 
+import { settings } from "@/utils/settings";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent } from "../ui/popover";
 import { ChatEmbeddedBattle } from "./app-chat-embedded-battle";
@@ -45,7 +46,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     );
 
     const messageClassNames = twMerge(
-      `relative flex w-full cursor-pointer transition-all duration-300 ease-in-out`,
+      `relative cursor-pointer transition-all duration-300 ease-in-out`,
       message.type === EMessageType.RAIN && "!p-0",
       message.type === EMessageType.BIG_WIN && "!p-0",
     );
@@ -66,24 +67,28 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
       );
     }, [message]);
 
+    const currentTheme = settings.themeName;
+
     return (
       <Popover>
-        <PopoverTrigger className={messageClassNames}>
+        <PopoverTrigger className={messageClassNames} asChild>
           <div
-            className={
-              "break-word relative size-full grow whitespace-pre-wrap break-all"
-            }
+            className={cn(
+              "relative size-full grow whitespace-pre-wrap break-word",
+              currentTheme.sidebarTheme === "themeB" && "flex flex-col gap-1",
+            )}
           >
             {isMessageUserOrSystem && (
               <div
                 className={cn(
-                  "mr-2 flex items-center gap-2 text-xs",
+                  "mr-2 flex items-center text-xs",
                   isThereMessage && "float-left",
                 )}
               >
                 {message.type === EMessageType.USER && (
                   <DisplayUser
                     user={message.user}
+                    avatarRounded="full"
                     avatarSize={24}
                     truncateAt={176}
                   />
@@ -113,7 +118,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   size={"icon"}
                   className="text-light-3 hover:text-light-2"
                 >
-                  <User size={18} />
+                  <User />
                 </Button>
                 <Button
                   onClick={handleMessageClick}
@@ -121,7 +126,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   className="text-light-3 hover:text-light-2"
                   size={"icon"}
                 >
-                  <AtSign size={18} />
+                  <AtSign />
                 </Button>
                 {(me?.role === "OWNER" ||
                   me?.role === "ADMINISTRATOR" ||
@@ -137,7 +142,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                     className="text-light-3 hover:text-light-2"
                     size={"icon"}
                   >
-                    <Trash size={18} />
+                    <Trash />
                   </Button>
                 )}
               </PopoverContent>
@@ -164,7 +169,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             {message.type === EMessageType.USER &&
               message.additionalData?.type === "EMBEDDED_BATTLE" && (
                 <ChatEmbeddedBattle
-                  url={`https://csgold.gg/battles/${message.additionalData.battleData.battleID}`}
+                  url={`https://csgodiamonds.com/battles/${message.additionalData.battleData.battleID}`}
                   summary={{
                     userMode: message.additionalData.battleData.userMode,
                     gameMode: message.additionalData.battleData.gameMode,
@@ -182,3 +187,4 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 ChatMessage.displayName = "ChatMessage";
 
 export { ChatMessage };
+

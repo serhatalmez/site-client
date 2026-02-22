@@ -11,6 +11,7 @@ import type {
 import Coin from "@/icons/coin.svg";
 import Points from "@/icons/points.svg";
 
+import UserAvatar from "@/components/user-avatar";
 import { LBHeaderTimer } from "./lb-header-timer";
 import { LeaderboardEntriesTable } from "./leaderboard-entries";
 interface CreatorLeaderboardPageProps {
@@ -96,12 +97,11 @@ const CreatorLeaderboardPage = ({
             </TextBoxComponent>
           )}
         </div>
-        <div className="size-32 rounded-full bg-yellow-2 max-md:order-1">
-          <Image
-            src={creatorData.affiliate.avatar || ""}
+        <div className="size-32 rounded-full bg-primary max-md:order-1">
+          <UserAvatar
+            imageSrc={creatorData.affiliate.avatar}
             alt={creatorData.affiliate.username || "Creator Avatar"}
-            width={128}
-            height={128}
+            size={128}
             className="rounded-full object-cover"
           />
         </div>

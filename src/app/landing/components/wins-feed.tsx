@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import React, { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 
 import { Loader } from "@/components/loader";
 import {
@@ -15,12 +16,13 @@ import { GameType } from "@/features/site/types";
 import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
 
+import Dice from "@/icons/dice.svg";
+import Mines from "@/icons/mines.svg";
 import WinsFeedItemCard from "./wins-feed-item-card";
 
 // Constants
 const MAX_ITEMS = 20;
-const MINES_TILE_IMAGE =
-  "https://cdn.csgold.bet/assets/v2/landing/mines_tile_card.webp";
+const CARD_SHIFT_PX = 162;
 
 const createFeedItems = (event: WinsEvent): FeedItem[] => {
   const base = {
@@ -40,7 +42,8 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
         kind: "COINS",
         amount:
           event.additionalInfo.gameType === GameType.MINES ||
-          event.additionalInfo.gameType === GameType.ROULETTE
+          event.additionalInfo.gameType === GameType.ROULETTE ||
+          event.additionalInfo.gameType === GameType.DICE
             ? event.additionalInfo.amount
             : event.amount,
         additionalInfo: event.additionalInfo,
@@ -90,6 +93,7 @@ const createFeedItems = (event: WinsEvent): FeedItem[] => {
 
 const WinsFeed: React.FC = () => {
   const [feedItems, setFeedItems] = useState<FeedItem[]>([]);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
 
   const { data, isLoading } = useQuery({
     queryKey: ["LAST_DROPS"],
@@ -97,10 +101,13 @@ const WinsFeed: React.FC = () => {
   });
 
   const handleWinEvent = useCallback((event: WinsEvent | WinsEvent[]) => {
+    const newItems = Array.isArray(event)
+      ? event.flatMap(createFeedItems)
+      : createFeedItems(event);
+    const newIds = newItems.map((item) => item.id);
+
+    setRecentIds(newIds);
     setFeedItems((prevItems) => {
-      const newItems = Array.isArray(event)
-        ? event.flatMap(createFeedItems)
-        : createFeedItems(event);
       return [...newItems, ...prevItems].slice(0, MAX_ITEMS);
     });
   }, []);
@@ -112,59 +119,85 @@ const WinsFeed: React.FC = () => {
     handleWinEvent(data.data);
   }, [data]);
 
+  useEffect(() => {
+    if (recentIds.length === 0) return;
+    const timer = setTimeout(() => {
+      setRecentIds([]);
+    }, 450);
+
+    return () => clearTimeout(timer);
+  }, [recentIds]);
+
   return (
-    <div className="hide-scrollbar flex w-full gap-3 overflow-x-auto">
-      {feedItems.map((it, i) => (
-        <WinsFeedItemCard item={it} key={it.id} index={i}>
-          {it.kind === "COINS" ? (
-            <div className="flex size-full items-center justify-center">
-              {it.gameType === "MINES" && (
-                <Image
-                  src={MINES_TILE_IMAGE}
-                  alt="Mines Tile"
-                  width={32}
-                  className="z-20"
-                  height={32}
-                />
-              )}
+    <div
+      className="hide-scrollbar flex w-full gap-2 overflow-x-auto"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%)",
+        maskImage:
+          "linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%)",
+      }}
+    >
+      <AnimatePresence initial={false}>
+        {feedItems.map((it) => {
+          const isNew = recentIds.includes(it.id);
 
-              {it.gameType === "ROULETTE" && (
-                <Image
-                  src={
-                    RouletteColorToImage[
-                      it.additionalInfo.gameType === "ROULETTE"
-                        ? it.additionalInfo.color
-                        : "RED"
-                    ]
-                  }
-                  alt="Mines Tile"
-                  width={32}
-                  className="z-20"
-                  height={32}
-                />
-              )}
+          return (
+            <motion.div
+              key={it.id}
+              layout="position"
+              initial={isNew ? { x: -CARD_SHIFT_PX } : false}
+              animate={{ x: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+            >
+              <WinsFeedItemCard item={it}>
+                {it.kind === "COINS" ? (
+                  <div className="flex size-full items-center justify-center shrink-0">
+                    {it.gameType === "MINES" && (
+                      <Mines className="inline size-8 text-light-4" />
+                    )}
+                    {it.additionalInfo.gameType === "DICE" && (
+                      <Dice className="inline size-8 text-light-4" />
+                    )}
 
-              {/* <Coin className="inline size-8" /> */}
-            </div>
-          ) : (
-            <div className="relative flex size-full items-center justify-center">
-              <Image
-                src={it.items[0]?.imageUrl}
-                alt="skin"
-                width={56}
-                className="z-20"
-                height={48}
-              />
-              <div
-                className={cn(
-                  "absolute size-4 bg-white blur z-10",
-                  SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
+                    {it.gameType === "ROULETTE" && (
+                      <Image
+                        src={
+                          RouletteColorToImage[
+                            it.additionalInfo.gameType === "ROULETTE"
+                              ? it.additionalInfo.color
+                              : "RED"
+                          ]
+                        }
+                        alt="Roulette Tile"
+                        width={32}
+                        className="z-20"
+                        height={32}
+                      />
+                    )}
+                  </div>
+                ) : (
+                  <div className="relative flex size-full items-center justify-center shrink-0">
+                    <Image
+                      src={it.items[0]?.imageUrl}
+                      alt="skin"
+                      width={56}
+                      className="z-20"
+                      height={48}
+                    />
+                    <div
+                      className={cn(
+                        "absolute size-3 opacity-75 bg-white blur z-10",
+                        SkinColorToClass[it.items[0].colorKey || "GRAY"].glow,
+                      )}
+                    ></div>
+                  </div>
                 )}
-              ></div>
-            </div>
-          )}
-        </WinsFeedItemCard>
-      ))}
+              </WinsFeedItemCard>
+            </motion.div>
+          );
+        })}
+      </AnimatePresence>
 
       {isLoading && <Loader />}
     </div>

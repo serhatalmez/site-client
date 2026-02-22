@@ -1,7 +1,7 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Label } from "@/components/ui/label";
@@ -13,8 +13,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
-import { BATTLE_GAMEMODES, EBattleMode } from "@/features/battles/constants";
+import { BattlePlayerMode } from "@/features/battles/constants";
+import { BATTLE_GAMEMODES, BattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
@@ -28,6 +28,7 @@ import Warning from "@/icons/warning.svg";
 import CreateBattleGamemodeItem from "./cb-gamemode-item";
 import CreateBattleFormItem from "./create-battle-form-item";
 import CreateBattleFormItemWPercentage from "./create-battle-form-item-w-percentage";
+import { CreateBattleCases } from "./create-battle-cases";
 export function CreateBattleForm() {
   const {
     selectedCases,
@@ -57,9 +58,27 @@ export function CreateBattleForm() {
     })),
   );
 
+  const playerMode = useMemo(() => {
+    if (selectedMode === BattleMode.JACKPOT) {
+      return selectedVersus === BattlePlayerMode.TWO_V_TWO ||
+        selectedVersus === BattlePlayerMode.THREE_V_THREE
+        ? BattleMode.TEAM
+        : BattleMode.NORMAL;
+    }
+
+    if (
+      selectedVersus === BattlePlayerMode.TWO_V_TWO ||
+      selectedVersus === BattlePlayerMode.THREE_V_THREE
+    ) {
+      return BattleMode.TEAM;
+    }
+
+    return BattleMode.GROUP;
+  }, [selectedMode, selectedVersus]);
+
   const [selectedGamePlayerMode, setSelectedGamePlayerMode] = useState<
-    EBattleMode.NORMAL | EBattleMode.GROUP | EBattleMode.TEAM
-  >(EBattleMode.NORMAL);
+    BattleMode.NORMAL | BattleMode.GROUP | BattleMode.TEAM
+  >(playerMode);
 
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -71,12 +90,13 @@ export function CreateBattleForm() {
       acc + (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
     0,
   );
+
   return (
-    <div className="flex h-auto w-full flex-col items-center gap-6">
-      <div className="flex w-full flex-col gap-4">
-        <div className="font-medium text-light-2">
+    <div className="flex h-auto w-full flex-col items-center gap-8">
+      <div className="flex w-full flex-col gap-3">
+        <span className="font-semibold text-xs text-light-3">
           <Trans id="battle.create.gamemode">Gamemode</Trans>
-        </div>
+        </span>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
           {BATTLE_GAMEMODES.map((mode, index) => (
             <CreateBattleGamemodeItem
@@ -95,34 +115,36 @@ export function CreateBattleForm() {
               onSelect={(value, playerMode) => {
                 setSelectedGamePlayerMode(
                   value as
-                    | EBattleMode.NORMAL
-                    | EBattleMode.GROUP
-                    | EBattleMode.TEAM,
+                    | BattleMode.NORMAL
+                    | BattleMode.GROUP
+                    | BattleMode.TEAM,
                 );
                 const isSpecialMode =
-                  selectedMode === EBattleMode.JACKPOT ||
-                  selectedMode === EBattleMode.TERMINAL;
+                  selectedMode === BattleMode.JACKPOT ||
+                  selectedMode === BattleMode.TERMINAL;
 
                 useBattlesStore.setState({
-                  ...(!isSpecialMode && { selectedMode: value as EBattleMode }),
-                  selectedVersus: playerMode as EBattlePlayerMode,
+                  ...(!isSpecialMode && { selectedMode: value as BattleMode }),
+                  selectedVersus: playerMode as BattlePlayerMode,
                 });
               }}
             />
           ))}
         </div>
       </div>
-      <div className="flex w-full flex-col gap-4">
+      <CreateBattleCases />
+
+      <div className="flex w-full flex-col gap-3">
         <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
-          <div className="font-medium text-light-2">
+          <span className="font-semibold text-xs text-light-3">
             <Trans id="battle.options">Battle Options</Trans>
-          </div>
+          </span>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-light-2" />
+                    <InfoFilled className="size-3.5 text-light-3" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -133,8 +155,8 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold text-light-2">
-                <Trans id="battle.options.golden.spin">Golden Spin</Trans>
+              <Label className="text-sm font-semibold text-light-3">
+                <Trans id="battle.options.golden.spin">Diamond Spin</Trans>
               </Label>
               <Switch
                 checked={isGoldenSpin}
@@ -148,7 +170,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-light-2" />
+                    <InfoFilled className="size-3.5 text-light-3" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -159,7 +181,7 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold text-light-2">
+              <Label className="text-sm font-semibold text-light-3">
                 <Trans id="battle.options.fast.spin.2">Fast Spin</Trans>
               </Label>
               <Switch
@@ -201,7 +223,6 @@ export function CreateBattleForm() {
             }
             state={isPrivate}
             hoverBg="bg-[#29181D]"
-            hoverBorder="border-[#5D292B]"
             hoverText="text-[#FF7676]"
             Icon={TierLocked}
             setState={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
@@ -217,12 +238,11 @@ export function CreateBattleForm() {
             }
             state={isCrazy}
             hoverBg="bg-[#232034]"
-            hoverBorder="border-[#473C68]"
             hoverText="text-[#9C7BFF]"
             Icon={BattleCursed}
-            disabled={selectedMode === EBattleMode.GROUP}
+            disabled={selectedMode === BattleMode.GROUP}
             setState={() => {
-              if (selectedMode !== EBattleMode.GROUP) {
+              if (selectedMode !== BattleMode.GROUP) {
                 useBattlesStore.setState({
                   isCrazy: !isCrazy,
                 });
@@ -240,19 +260,18 @@ export function CreateBattleForm() {
                 Whoever wins the last round wins the entire battle.
               </Trans>
             }
-            state={selectedMode === EBattleMode.TERMINAL}
+            state={selectedMode === BattleMode.TERMINAL}
             hoverBg="bg-[#292418]"
-            hoverBorder="border-[#614A11]"
             hoverText="text-[#E4A50C]"
             Icon={Warning}
-            disabled={selectedMode === EBattleMode.GROUP}
+            disabled={selectedMode === BattleMode.GROUP}
             setState={() => {
-              if (selectedMode !== EBattleMode.GROUP) {
+              if (selectedMode !== BattleMode.GROUP) {
                 useBattlesStore.setState({
                   selectedMode:
-                    selectedMode === EBattleMode.TERMINAL
+                    selectedMode === BattleMode.TERMINAL
                       ? selectedGamePlayerMode
-                      : EBattleMode.TERMINAL,
+                      : BattleMode.TERMINAL,
                 });
               }
             }}
@@ -267,19 +286,18 @@ export function CreateBattleForm() {
                 Compete for the jackpot prize pool.
               </Trans>
             }
-            state={selectedMode === EBattleMode.JACKPOT}
+            state={selectedMode === BattleMode.JACKPOT}
             hoverBg="bg-[#1E302B]"
-            hoverBorder="border-[#21482C]"
             hoverText="text-[#58F67B]"
             Icon={Clover}
-            disabled={selectedMode === EBattleMode.GROUP}
+            disabled={selectedMode === BattleMode.GROUP}
             setState={() => {
-              if (selectedMode !== EBattleMode.GROUP) {
+              if (selectedMode !== BattleMode.GROUP) {
                 useBattlesStore.setState({
                   selectedMode:
-                    selectedMode === EBattleMode.JACKPOT
+                    selectedMode === BattleMode.JACKPOT
                       ? selectedGamePlayerMode
-                      : EBattleMode.JACKPOT,
+                      : BattleMode.JACKPOT,
                 });
               }
             }}

@@ -40,7 +40,7 @@ export default function NotificationButton({
     >
       <Notification />
       {readCount > 0 && (
-        <div className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-yellow-2 text-[10px] text-black">
+        <div className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] text-black">
           {readCount > 0 ? (readCount > 99 ? "99+" : readCount) : ""}
         </div>
       )}

@@ -1,27 +1,24 @@
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { useState } from "react";
 
 import { Imgproxy } from "@/components/imgproxy";
 import { ConfigurableSnow } from "@/components/snow-assets";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
+import Image from "next/image";
 
 interface GameCardProps {
   path: string;
   imagePath: string;
-  isComingSoon?: boolean;
+  title: string;
 }
 
-const GameCard: React.FC<GameCardProps> = ({
-  path,
-  imagePath,
-  isComingSoon = false,
-}) => {
+const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
   const router = useRouter();
+  const [isDragging, setIsDragging] = useState(false);
 
   const handleClick = () => {
-    if (!isComingSoon) {
+    if (!isDragging) {
       router.push(path);
     }
   };
@@ -29,13 +26,13 @@ const GameCard: React.FC<GameCardProps> = ({
   return (
     <div
       className={cn(
-        `relative h-[220px] w-[147px] flex-none rounded-lg transition-transform duration-200 ease-in-out`,
+        `relative aspect-[3/4] w-[120px] md:w-[9rem] rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
         settings.eventMode !== "xmas" && "overflow-hidden",
-        isComingSoon
-          ? "cursor-default"
-          : "cursor-pointer hover:translate-y-[-5px]",
+        "cursor-pointer hover:translate-y-[-5px] hover:border-white/10",
       )}
       onClick={handleClick}
+      onDragStart={() => setIsDragging(true)}
+      onDragEnd={() => setIsDragging(false)}
     >
       {settings.eventMode === "xmas" && (
         <>
@@ -43,28 +40,20 @@ const GameCard: React.FC<GameCardProps> = ({
             <ConfigurableSnow
               variant="4"
               size="small"
-              className="absolute !w-16 top-1.5 left-0 z-10 -translate-y-1/2"
+              className="absolute !w-16 top-1.5 left-0 z-0 -translate-y-1/2"
             />
           )}
         </>
       )}
-      <Imgproxy
+      <div className="absolute bottom-2 md:bottom-4 left-0 w-full text-center z-50 uppercase text-lg lg:text-2xl font-bold text-light-1">
+        {title}
+      </div>
+      <Image
         src={imagePath}
         alt="Game mode"
         fill
-        className={`rounded-lg object-cover ${isComingSoon ? "blur-sm" : ""}`}
+        className={`rounded-lg object-cover`}
       />
-      {isComingSoon && (
-        <div className="absolute inset-0 flex items-center justify-center rounded-lg ">
-          <Image
-            src="/assets/house_games/coming-soon.webp"
-            alt="Coming Soon"
-            fill
-            className="rounded-lg object-cover opacity-70"
-            priority
-          />
-        </div>
-      )}
     </div>
   );
 };

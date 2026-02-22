@@ -5,16 +5,17 @@ import {
   getPlayerModeTileColor,
 } from "@/app/battles/utils/color-utils";
 import { LevelArea } from "@/components/level-area";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
+import type { BattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { formatName } from "@/utils/format-name";
 
+import UserAvatar from "@/components/user-avatar";
 import { TILE_WIDTH } from "./og-post-game";
 
 export interface TieBreakerUserProps {
   user: TieBreakerUserInterface;
-  mode: EBattlePlayerMode;
+  mode: BattlePlayerMode;
   displayWinner: boolean;
   ref?: React.Ref<HTMLDivElement>;
 }
@@ -29,10 +30,8 @@ const TieBreakerUser = ({
     <div
       ref={ref}
       className={cn(
-        "flex h-[72px] w-[120px] items-center justify-center relative transition-all duration-300 align-middle",
+        "flex h-[72px] w-[120px] items-center justify-center relative align-middle",
         getPlayerModeTieStyles(mode, user.seat),
-        // displayWinner &&
-        //   user.isWinner &&
       )}
       style={{
         width:
@@ -43,69 +42,42 @@ const TieBreakerUser = ({
     >
       <div
         className={cn(
-          "absolute z-20 h-full w-0 border-b-2 transition-all duration-700 border-transparent",
-          user.isWinner && displayWinner && "w-[2000px]",
+          "absolute z-20 h-full w-full border-b-2 border-transparent transition-all",
           getPlayerModeTieStyles(mode, user.seat),
         )}
-        style={
-          user.isWinner && displayWinner
-            ? {
-                transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
-                boxShadow: `0px 0px 32px 10px ${getPlayerModeTileColor(mode, user.seat)}80`,
-              }
-            : {
-                transitionTimingFunction: "cubic-bezier(0.65, 0, 0.35, 1)",
-                boxShadow: "none",
-              }
-        }
+        style={{
+          boxShadow:
+            user.isWinner && displayWinner
+              ? `0px 0px 32px 10px ${getPlayerModeTileColor(mode, user.seat)}80`
+              : "none",
+          filter:
+            user.isWinner && displayWinner
+              ? "blur(0px) brightness(1.4)"
+              : "blur(0px) brightness(1)",
+        }}
       />
 
-      <div
-        className={cn(
-          "absolute flex size-full items-center justify-center overflow-hidden opacity-20 z-10 transition-all duration-500 ease-in-out",
-          user.isWinner && "z-[25]",
-          user.isWinner && displayWinner && "w-[600px]",
-        )}
-      >
-        <div
-          className="relative h-[120px] w-full"
-          style={{
-            background:
-              "repeating-linear-gradient(120deg,transparent,transparent 10px,white 10px,white 20px)",
-            mask: "radial-gradient(ellipse at center, black 30%, transparent 70%)",
-            WebkitMask:
-              "radial-gradient(ellipse at center, black 30%, transparent 70%)",
-          }}
-        ></div>
-      </div>
-      <div className="flex items-center gap-3">
-        <Image
-          src={
-            user.avatar ||
-            "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
-          }
+      <div className="flex items-center gap-3 z-50">
+        <UserAvatar
+          imageSrc={user.avatar}
           alt="Avatar"
-          width={32}
-          height={32}
-          className={cn(
-            "z-10 size-8 rounded-md transition-all duration-300",
-            user.isWinner && "z-[25]",
-          )}
+          size={32}
+          className="size-8 rounded-full animate-fade-in"
         />
+
         {displayWinner && user.isWinner && (
-          <div
-            className={cn(
-              "z-10 flex items-center gap-2 text-sm font-semibold text-light-1",
-              user.isWinner && "z-[25]",
-            )}
-          >
-            {user && formatName(user.seat, user.id, user.username)}
-            <LevelArea
-              level={user.currentLevel.Level || 0}
-              rank={user.role === "BOT" ? "Gladiator" : user.currentLevel.Tier}
-              role={user.role === "BOT" ? "BOT" : user.role}
-              size={"sm"}
-            />
+          <div className="flex items-center gap-2 text-sm font-semibold text-black animate-fade-in max-w-full overflow-hidden shrink min-w-0">
+            <div className="truncate max-w-[80px]">
+              {user && formatName(user.seat, user.id, user.username)}
+            </div>
+            <div className="shrink-0 flex-none">
+              <LevelArea
+                level={user.currentLevel.level || 0}
+                rank={user.currentLevel.tier}
+                role={user.role === "BOT" ? "BOT" : user.role}
+                size={"sm"}
+              />
+            </div>
           </div>
         )}
       </div>

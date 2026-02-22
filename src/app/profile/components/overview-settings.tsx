@@ -120,112 +120,79 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   };
 
   return (
-    <div className="flex size-full flex-col gap-8 rounded-lg bg-dark-2 p-6 pb-12">
-      <span className="text-sm font-semibold text-light-3">
-        <Trans id="account.settings">Account Settings</Trans>
-      </span>
-      <div className="flex w-full flex-col gap-8">
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <User className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">
-              <Trans id="username">Username</Trans>
-            </span>
-            <TooltipProvider delayDuration={0}>
-              <Tooltip>
-                <TooltipTrigger>
-                  <InfoFilled className="size-5 text-light-4" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>
-                    <Trans id="username.change.info">
-                      You can change your username only once every 14 days.
-                    </Trans>
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          </div>
-          <div className="flex w-full flex-row items-start gap-4">
-            {/* <div className="flex w-fit flex-col gap-4">
-              <span className="text-xs font-semibold text-light-3">Avatar</span>
-              <div className="flex items-center gap-2.5">
-                <Image
-                  src={me.avatar}
-                  alt="avatar"
-                  width={48}
-                  height={48}
-                  className="rounded"
-                />
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="h-full px-6 py-3 text-light-4"
-                  // TODO IMPLEMENT UPLOAD AVATAR
-                >
-                  Upload Photo
-                </Button>
-              </div>
-            </div> */}
-            <div className="flex w-full flex-col gap-4">
-              {/* <span className="text-xs font-semibold text-light-3">
-                Username
-              </span> */}
-              <div className="flex items-center gap-2.5">
-                <Input
-                  className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
-                  onChange={(e) => setUsernameToSet(e.target.value)}
-                  value={usernameToSet}
-                  placeholder={i18n._(
-                    t({
-                      id: "username.placeholder",
-                      message: "Enter your username",
-                    }),
-                  )}
-                  error={
-                    usernameToSet.length < 6 || usernameToSet.length > 20
-                      ? "Username must be between 6 and 20 characters"
-                      : ""
-                  }
-                />
-                <Button
-                  variant="green"
-                  size="sm"
-                  className="h-full px-6 py-3 max-md:w-full"
-                  onClick={updateUsername}
-                >
-                  <Trans id="username.change">Change Username</Trans>
-                </Button>
-              </div>
-              {/* <Button
-                onClick={() => resetPasswordModal.openModal()}
-                size={"sm"}
-                className="h-full px-6 py-3 max-md:w-full"
+    <>
+      <div className="flex size-full flex-col gap-3">
+        <span className="text-xs font-semibold text-light-4">
+          <Trans id="account.settings">Account Settings</Trans>
+        </span>
+        <div className="flex w-full flex-col gap-6 bg-dark-1 rounded-xl p-4">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-light-4">
+                <Trans id="username">Username</Trans>
+              </span>
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <InfoFilled className="size-3 text-light-4" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>
+                      <Trans id="username.change.info">
+                        You can change your username only once every 14 days.
+                      </Trans>
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Input
+                variant={"tertiary"}
+                className="h-12 w-full"
+                onChange={(e) => setUsernameToSet(e.target.value)}
+                value={usernameToSet}
+                placeholder={i18n._(
+                  t({
+                    id: "username.placeholder",
+                    message: "Enter your username",
+                  }),
+                )}
+                error={
+                  usernameToSet.length < 6 || usernameToSet.length > 20
+                    ? "Username must be between 6 and 20 characters"
+                    : ""
+                }
+              />
+              <Button
+                variant="white"
+                size="sm"
+                className="h-full px-6 py-3 font-semibold max-md:w-full"
+                onClick={updateUsername}
               >
-                Change Password
-              </Button> */}
+                <Trans id="username.change">Change Username</Trans>
+              </Button>
             </div>
           </div>
-        </div>
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Link className="size-5 text-light-2" />
-              <span className="text-sm font-semibold text-light-2">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-light-4">
                 <Trans id="trade.url">Trade URL</Trans>
               </span>
+
+              <span
+                className="cursor-pointer text-xs font-semibold text-light-4 underline transition-colors hover:text-light-4"
+                onClick={findMyTradeUrl}
+              >
+                <Trans id="trade.link.find">FIND YOUR TRADE LINK HERE</Trans>
+              </span>
             </div>
-            <span
-              className="cursor-pointer text-xs font-semibold text-light-5 underline transition-colors hover:text-light-4"
-              onClick={findMyTradeUrl}
-            >
-              <Trans id="trade.link.find">FIND YOUR TRADE LINK HERE</Trans>
-            </span>
-          </div>
-          <div className="flex w-full items-center gap-4">
-            <div className="flex w-full items-center gap-3">
+
+            <div className="flex w-full items-center gap-2">
               <Input
-                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
+                variant={"tertiary"}
+                className="h-12 w-full"
                 onChange={(e) => setTradeLink(e.target.value)}
                 value={tradeLink}
                 placeholder={i18n._(
@@ -236,27 +203,24 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 )}
               />
               <Button
-                variant="secondary"
+                variant="white"
                 size="sm"
-                className="h-full px-6 py-3"
+                className="h-full px-6 py-3 font-semibold"
                 onClick={updateTradeUrl}
               >
                 <Trans id="trade.link.save">Save</Trans>
               </Button>
             </div>
           </div>
-        </div>
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <Link className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">
+          <div className="flex flex-col gap-3">
+            <span className="text-xs font-semibold text-light-4">
               <Trans id="client.seed">Client Seed</Trans>
             </span>
-          </div>
-          <div className="flex w-full items-center gap-4">
-            <div className="flex w-full items-center gap-3">
+
+            <div className="flex w-full items-center gap-2">
               <Input
-                className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
+                variant={"tertiary"}
+                className="h-12 w-full font-semibold"
                 onChange={(e) => setClientSeed(e.target.value)}
                 value={clientSeed}
                 placeholder={i18n._(
@@ -267,9 +231,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 )}
               />
               <Button
-                variant="secondary"
+                variant="white"
                 size="sm"
-                className="h-full px-6 py-3"
+                className="h-full px-6 py-3 font-semibold"
                 onClick={() => {
                   changeClientSeed.mutate(clientSeed);
                 }}
@@ -279,6 +243,11 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             </div>
           </div>
         </div>
+      </div>
+      <div className="flex flex-col gap-3">
+        <span className="text-xs font-semibold text-light-4">
+          <Trans id="account.platform.settings">Platform Settings</Trans>
+        </span>
         <div className="flex flex-col gap-2">
           <ProfileButtonItem
             title={<Trans id="volume.overall">Overall Volume</Trans>}
@@ -287,15 +256,15 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Adjust the overall volume of the site
               </Trans>
             }
-            icon={<Volume className="size-5 text-light-2" />}
+            icon={<Volume className="size-4 text-light-2" />}
             content={
-              <>
-                <MuteIcon className="!size-4 text-light-2" />
+              <div className="flex items-center w-full gap-3">
+                <MuteIcon className="!size-[18px] text-light-3" />
                 <VolumeSliderSimple className="!h-px" />
-                <span className="text-sm font-semibold tabular-nums text-light-2">
+                <span className="text-sm font-semibold tabular-nums text-light-3">
                   {Math.round(volume * 100)}%
                 </span>
-              </>
+              </div>
             }
             isActive={false}
           />
@@ -306,7 +275,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Hide your site activity from other users
               </Trans>
             }
-            icon={<Anonymous className="size-5 text-light-2" />}
+            icon={<Anonymous className="size-4 text-light-2" />}
             content={
               <Switch
                 checked={me?.isAnon}
@@ -323,7 +292,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Hide your site activity from other users
               </Trans>
             }
-            icon={<Hidden className="size-5 text-light-2" />}
+            icon={<Hidden className="size-4 text-light-2" />}
             content={
               <Switch
                 checked={me?.isPrivate}
@@ -344,21 +313,21 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 Increase your accounts security by enabling 2FA
               </Trans>
             }
-            icon={<FaLock className="size-5 text-light-2" />}
+            icon={<FaLock className="size-4 text-light-2" />}
             contentClassName="max-md:w-full"
             className="max-md:flex-col max-md:items-start"
             content={
               <Button
                 variant="green"
                 size="sm"
-                className="size-full px-6 py-3"
+                className="px-6 py-5 font-semibold"
                 onClick={enableTwoFactorModal.openModal}
                 disabled={me?.twoFactorEnabled}
               >
                 {me?.twoFactorEnabled ? (
-                  <Trans id="enabled">Enabled</Trans>
+                  <Trans id="2fa-enabled">2FA Enabled</Trans>
                 ) : (
-                  <Trans id="enable">Enable</Trans>
+                  <Trans id="enable-2fa">Enable 2FA</Trans>
                 )}
               </Button>
             }
@@ -366,7 +335,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
           />
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

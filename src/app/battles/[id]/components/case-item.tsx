@@ -7,25 +7,33 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
+import { tr } from "motion/react-m";
+import { Imgproxy } from "@/components/imgproxy";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const CaseItem = ({
   index,
   battleCase,
   currentRound,
-  details,
   isTile,
   isBattleFinished,
 }: {
   index: number;
   battleCase: CaseWithSkinsInterface;
   currentRound: number;
-  details?: boolean;
   isTile: boolean;
   isBattleFinished?: boolean;
 }) => {
   const caseInspectorModal = useModal(EModalType.CASE_INSPECTOR);
 
-  const isActive = index === currentRound;
+  const isActive = index === currentRound && !isBattleFinished;
+  // const isActive = true;
 
   const handleViewCase = (crate: CaseWithSkinsInterface) => {
     caseInspectorModal.openModal({
@@ -34,51 +42,42 @@ const CaseItem = ({
   };
 
   return (
-    <div
-      className={twMerge(
-        "flex h-[60px] items-center justify-start gap-1 transition-all hover:cursor-pointer px-3 opacity-40 group",
-        isActive && isTile === false && "z-20 px-2",
-        isActive && "opacity-100",
-      )}
-      onClick={() => handleViewCase(battleCase)}
-    >
-      <div
-        className={cn(
-          "flex w-[74px] h-[43px] items-center justify-center  transition-all -mx-[22px]",
-          isActive &&
-            isTile === false &&
-            " justify-start w-[118px] h-[60px] mb-2",
-          isActive && isTile !== false && "scale-[1.6] mb-2 px-2",
-        )}
-      >
-        <Image
-          src={battleCase.imageUrl}
-          alt=""
-          className="relative object-contain transition-all duration-300 group-hover:brightness-[1.2]"
-          width={100}
-          height={100}
-          unoptimized
-          priority
-          draggable={false}
-        />
-      </div>
-
-      <div
-        className={cn(
-          "relative left-[-6px] flex-col gap-1 hidden ",
-          isActive && isTile === false && "flex",
-        )}
-      >
-        <div className="mt-1 w-full truncate text-xs font-medium text-light-2">
-          {battleCase.name}
-        </div>
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
-          <Coin className="size-3.5" />
-
-          <div>{battleCase.price}</div>
-        </div>
-      </div>
-    </div>
+    <TooltipProvider delayDuration={0}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div
+            className={twMerge(
+              "relative flex items-center justify-center transition-all hover:cursor-pointer group hover:bg-[#171B20] rounded-lg p-2",
+              isActive && isTile === false && "z-20",
+              isActive && "bg-dark-1",
+              !isTile ? "w-[56px] h-[56px]" : "w-[80px] h-[80px]",
+            )}
+            onClick={() => handleViewCase(battleCase)}
+          >
+            <div
+              className={cn(
+                "transition-all duration-300 group-hover:brightness-[1.2]",
+              )}
+            >
+              <Imgproxy
+                src={battleCase.imageUrl}
+                alt="case"
+                width={90}
+                height={90}
+              />
+            </div>
+          </div>
+        </TooltipTrigger>
+        <TooltipContent>
+          <div className="flex flex-col gap-1 items-center">
+            <p className="font-semibold text-light-4 max-w-24 truncate ">
+              {battleCase.name}
+            </p>
+            <CoinDisplayer amount={battleCase.price} />
+          </div>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 };
 

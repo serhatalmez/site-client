@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { Trans } from "@lingui/react/macro";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { useQuery } from "@tanstack/react-query";
@@ -20,23 +21,26 @@ import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
 import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
+import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
-
 import { settings } from "@/utils/settings";
+
 import AnimatedNumber from "../animated-number";
 import DisplayUser from "../display-user";
 import { ConfigurableSnow } from "../snow-assets";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
+import { CoinDisplayer } from "../coin-displayer";
+import { GlowEffect } from "../glow-effect";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
 
   useSocketListeners();
   const router = useRouter();
-
+  const currentTheme = settings.themeName;
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
   const twoFactorVerifyModal = useModal(EModalType.VERIFY_TWO_FACTOR);
@@ -118,9 +122,11 @@ const Header = () => {
     });
   }
 
-  function handleSignInClick() {
+  function handleSignInClick(register: boolean = false) {
     if (me) return;
-    loginModal.openModal();
+    loginModal.openModal({
+      mode: register ? "register" : "login",
+    });
   }
 
   const handleChatBarChange = () => {
@@ -147,6 +153,8 @@ const Header = () => {
 
   const [userBalance, setUserBalance] = useState<number | null>(null);
   const lastBalanceRef = useRef<number | null>(null);
+  const [showBalanceGlow, setShowBalanceGlow] = useState(false);
+  const glowTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (
@@ -166,16 +174,43 @@ const Header = () => {
     ) {
       const diff = currentBalance - userBalance;
 
-      if (diff > 0) toggleBalanceUpdate(diff.toFixed(2));
+      if (diff > 0) {
+        toggleBalanceUpdate(diff.toFixed(2));
+
+        // Trigger glow effect
+        setShowBalanceGlow(true);
+
+        // Clear existing timeout if any
+        if (glowTimeoutRef.current) {
+          clearTimeout(glowTimeoutRef.current);
+        }
+
+        // Hide glow after animation completes
+        glowTimeoutRef.current = setTimeout(() => {
+          setShowBalanceGlow(false);
+        }, 2000);
+      }
     }
 
     lastBalanceRef.current = currentBalance;
     setUserBalance(currentBalance);
   }, [me]);
 
+  useEffect(() => {
+    return () => {
+      if (glowTimeoutRef.current) {
+        clearTimeout(glowTimeoutRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <div className="relative top-0 mb-0 flex w-full justify-center border-b border-dark-1 bg-dark-4 bg-clip-padding">
-      <div className="main-padding flex h-[60px] w-full flex-row items-center justify-between">
+    <div className="sticky top-0 z-0 mb-0 flex h-[80px] !max-h-[80px] w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding will-change-transform">
+      <div
+        className={
+          "main-padding flex h-[80px] w-full flex-row items-center justify-between"
+        }
+      >
         <div className="flex items-center gap-3">
           <Button
             variant="link"
@@ -199,45 +234,46 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex flex-row items-center gap-1.5 rounded-md bg-dark-1 px-4 py-2">
-                <Coin className="!size-3.5" />
-                <AnimatedNumber
-                  value={userBalance}
-                  className="text-sm font-semibold text-white"
-                  formatter={commafy}
-                  animate={true}
-                  staticOnInitial={true}
-                  animateOnIncrease={true}
-                />
+              <div className="relative h-11 p-0.5 rounded-lg">
+                {showBalanceGlow && (
+                  <GlowEffect
+                    colors={["#00ff6a"]}
+                    mode="balance"
+                    blur="medium"
+                    duration={1}
+                    className="rounded-lg"
+                  />
+                )}
+                <div className="bg-dark-1 flex items-center rounded-md z-10 size-full px-4 relative">
+                  <CoinDisplayer amount={userBalance ?? 0} animate />
+                </div>
               </div>
 
               <Button
                 variant="green"
                 size="sm-icon"
-                className="mb-0.5 flex md:hidden"
+                className=" flex md:hidden"
                 onClick={handleDepositPress}
               >
                 <Plus className="!size-3" />
               </Button>
               <Button
                 variant="green"
-                className="mb-0.5 hidden relative px-6 md:flex"
-                size="sm"
+                className="relative   hidden px-6 md:flex"
                 onClick={handleDepositPress}
               >
                 {settings.eventMode === "xmas" && (
                   <ConfigurableSnow
                     variant="2" // center
                     size="small"
-                    className="absolute !w-16 top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+                    className="absolute left-1/2 top-1 z-0 !w-16 -translate-x-1/2 -translate-y-1/2"
                   />
                 )}
                 <Trans id="header.button.deposit">Deposit</Trans>
               </Button>
               <Button
                 variant="ghost"
-                className="hidden px-4 md:flex"
-                size="sm"
+                className="hidden px-4 md:flex "
                 onClick={handleWithdrawPress}
               >
                 <Trans id="header.button.withdraw">Withdraw</Trans>
@@ -251,39 +287,39 @@ const Header = () => {
           {me ? (
             <div className="flex flex-row items-center gap-2">
               <NotificationsContainer />
-              <Button
-                onClick={handleChatBarChange}
-                variant="ghost"
-                className="size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
-              >
-                <Chat />
-              </Button>
               <div
                 onClick={() => {
                   router.push("/profile");
                 }}
                 className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
               >
-                <DisplayUser user={me} className="gap-2" avatarOnly noLevel />
+                <DisplayUser
+                  user={me}
+                  className="gap-2"
+                  avatarRounded="full"
+                  avatarSize={40}
+                  avatarOnly
+                  noLevel
+                />
               </div>
             </div>
           ) : (
             <div className="flex items-center">
               <Button
-                onClick={handleChatBarChange}
                 variant="ghost"
-                className="relative right-0 mr-2 size-8 cursor-pointer items-center justify-center max-lg:hidden xl:size-9"
-              >
-                <Chat />
-              </Button>
-
-              <Button
-                variant="default"
-                className="relative px-3 xl:px-4"
+                className="relative h-9 px-6"
                 size="sm"
-                onClick={handleSignInClick}
+                onClick={() => handleSignInClick(true)}
               >
-                <Trans id="header.button.signIn">Sign In</Trans>
+                <Trans id="header.button.register">Register</Trans>
+              </Button>
+              <Button
+                variant="green"
+                className="relative h-9 px-6"
+                size="sm"
+                onClick={() => handleSignInClick(false)}
+              >
+                <Trans id="header.button.startPlaying">Start Playing</Trans>
               </Button>
             </div>
           )}
@@ -294,4 +330,3 @@ const Header = () => {
 };
 
 export { Header };
-

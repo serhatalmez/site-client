@@ -9,7 +9,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleMode, BattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { GameType } from "@/features/site/types";
@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
+import { CoinDisplayer } from "@/components/coin-displayer";
+import { SlidingNumber } from "@/components/sliding-number";
 
 export function CreateBattleFooter() {
   const router = useRouter();
@@ -60,11 +62,11 @@ export function CreateBattleFooter() {
 
   const totalMaxPayout = useMemo(() => {
     const versusModeToMultiplier = {
-      [EBattlePlayerMode.ONE_V_ONE]: 2,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
-      [EBattlePlayerMode.TWO_V_TWO]: 4,
-      [EBattlePlayerMode.THREE_V_THREE]: 6,
+      [BattlePlayerMode.ONE_V_ONE]: 2,
+      [BattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
+      [BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
+      [BattlePlayerMode.TWO_V_TWO]: 4,
+      [BattlePlayerMode.THREE_V_THREE]: 6,
     };
 
     return selectedCases.reduce((total, currentCase) => {
@@ -95,8 +97,8 @@ export function CreateBattleFooter() {
       if (res && res.data && res.data.id) {
         useBattlesStore.setState({
           selectedCases: [],
-          selectedVersus: EBattlePlayerMode.ONE_V_ONE,
-          selectedMode: EBattleMode.NORMAL,
+          selectedVersus: BattlePlayerMode.ONE_V_ONE,
+          selectedMode: BattleMode.NORMAL,
           isPrivate: false,
           isGoldenSpin: false,
           isFastSpin: false,
@@ -158,13 +160,13 @@ export function CreateBattleFooter() {
 
   return (
     <div className="flex size-full items-center justify-end rounded">
-      <div className="flex gap-4 xl:gap-8">
-        <div className="flex items-center gap-2.5">
-          <span className="text-sm text-light-2">
+      <div className="flex gap-8">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-medium text-light-3">
             {" "}
             <Trans id="battle.footer.join_cost">Join Cost</Trans>
           </span>
-          <span className="relative flex items-center gap-1 text-white">
+          {/* <span className="relative flex items-center gap-1 text-white">
             <Coin className="size-4" />
             {isDiscounted && discountPercentage ? (
               <span className="text-light-4 line-through">
@@ -193,13 +195,21 @@ export function CreateBattleFooter() {
                   : commafy(finalCost);
               })()}
             </span>
-          </span>
+          </span> */}
+          <CoinDisplayer
+            animate
+            amount={
+              isDiscounted && discountPercentage
+                ? Math.floor(totalCost * (1 - discountPercentage) * 100) / 100
+                : totalCost
+            }
+          />
         </div>
-        <div className="flex items-center gap-2.5">
-          <span className="text-sm text-light-2">
+        <div className="flex items-center gap-2.5 font-bold text-sm text-white">
+          <span className="text-sm font-medium text-light-3">
             <Trans id="battle.footer.rounds">Rounds</Trans>
           </span>
-          <span className="font-bold text-white">{totalRounds}</span>
+          <SlidingNumber value={totalRounds} maxDecimalPlaces={0} />
         </div>
         <div className="relative flex gap-2">
           <Button

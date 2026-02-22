@@ -3,8 +3,8 @@ import { cva } from "class-variance-authority";
 import Image from "next/image";
 import React from "react";
 
-import type { LevelTier } from "@/features/app/constants/level";
 import { cn } from "@/lib/utils";
+import { LevelTier } from "@/types/level";
 
 const levelAreaVariants = cva(
   "group/rank flex cursor-pointer items-center justify-center font-semibold",
@@ -12,29 +12,27 @@ const levelAreaVariants = cva(
     variants: {
       variant: {
         default: "border border-gray-b bg-dark-1 text-white",
-        gladiator:
-          "bg-[linear-gradient(90deg,_#554530_0%,_#3a3021_100%)] text-[#EFBB6F]",
-        archer:
-          "bg-[linear-gradient(90deg,_#562F1F_0%,_#371e13_100%)] text-[#B0532E]",
-        centurion:
-          "bg-[linear-gradient(90deg,_#384521_0%,_#1a2110_100%)] text-[#ABCC79]",
-        senator:
-          "bg-[linear-gradient(90deg,_#1B2950_0%,_#141d39_100%)] text-[#1C4BCE]",
-        amethyst:
-          "bg-[linear-gradient(90deg,_#63181B_0%,_#411617_100%)] text-[#D33F44]",
-        emperor:
-          "bg-[linear-gradient(90deg,_#5B585B_0%,_#363536_100%)] text-[#BBBBBB]",
-        moderator:
-          "bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-[#00B2FF]",
-        administrator:
-          "bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-gold-light-1",
-        owner:
-          "bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-gold-light-1",
-        bot: "bg-[linear-gradient(90deg,_rgba(255,255,255,0.1)_0%,_rgba(255,255,255,0.05)_100%)] text-gold-light-1",
+        iron: "text-[#998D8B]",
+        bronze: "text-[#CD7F32]",
+        silver: "text-[#C7C7FF]",
+        gold: "text-[#FFCA2C]",
+        platinum: "text-[#84F3FF]",
+        sapphire: "text-[#434DFF]",
+        emerald: "text-[#23FE73]",
+        ruby: "text-[#FF5255]",
+        amethyst: "text-[#BB3AFF]",
+        obsidian: "text-[#7B57FF]",
+        ether: "text-[#37AEFF]",
+        atlas: "text-[#FF621E]",
+        moderator: "text-[#00B2FF]",
+        administrator: "text-gold-light-1",
+        owner: "text-gold-light-1",
+        bot: "text-gold-light-1",
       },
       size: {
-        default: "rounded-lg p-1",
-        sm: "rounded-md p-1",
+        default: "rounded-lg",
+        sm: "rounded-md",
+        md: "rounded-md",
       },
     },
     defaultVariants: {
@@ -43,9 +41,11 @@ const levelAreaVariants = cva(
   },
 );
 interface LevelAreaProps
-  extends React.ButtonHTMLAttributes<HTMLDivElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLDivElement>,
     VariantProps<typeof levelAreaVariants> {
   level: number;
+  size?: "sm" | "md" | "default";
   rank?: LevelTier;
   showLevel?: boolean;
   role?: string;
@@ -76,8 +76,9 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
       >
         <div
           className={cn(
-            "relative flex size-4 items-center justify-center",
+            "relative flex size-5 items-center justify-center",
             size === "sm" && "size-3",
+            size === "md" && "size-4",
             showLevel && "w-auto gap-1 px-1.5",
             size === "sm" && showLevel && "px-1",
           )}
@@ -86,15 +87,13 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
             <>
               <Image
                 className={cn(
-                  "h-[14px] scale-[0.8]",
-                  size === "sm" && "scale-[0.7]",
                   !showLevel &&
                     "opacity-100 group-hover/rank:opacity-0 transition-opacity",
                 )}
-                src={`/assets/${rank.toLowerCase()}.webp`}
+                src={`/assets/ranks/${level}.webp`}
                 alt={rank}
-                width={12}
-                height={14}
+                width={18}
+                height={18}
                 objectFit="contain"
               />
               {(!showLevel && (
@@ -131,3 +130,4 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
 LevelArea.displayName = "LevelArea";
 
 export { LevelArea };
+

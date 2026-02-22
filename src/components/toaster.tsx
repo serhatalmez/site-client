@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import ErrorToaster from "@/icons/error_toaster.svg";
-import InfoToaster from "@/icons/info_toaster.svg";
-import SuccessToaster from "@/icons/success_toaster.svg";
+import InfoToaster from "@/icons/info_filled.svg";
+import SuccessToaster from "@/icons/check.svg";
+import Close from "@/icons/close.svg";
+import { useAppStore } from "@/features/app/store";
 
 import { Button } from "./ui/button";
 
@@ -48,10 +51,10 @@ const ToastTimer = ({
   return (
     <div
       className={twMerge(
-        "h-px bg-red-500",
-        type === "success" && "bg-success-toast",
-        type === "info" && "bg-info-toast",
-        type === "error" && "bg-error-toast",
+        "h-0.5 bg-red-2",
+        type === "success" && "bg-green-2",
+        type === "info" && "bg-yellow-2",
+        type === "error" && "bg-red-2",
       )}
       style={{ width: `${widthPercentage}%` }}
     ></div>
@@ -60,6 +63,11 @@ const ToastTimer = ({
 
 const Toaster = () => {
   const [mounted, setMounted] = useState(false);
+  const { isChatOpen } = useAppStore(
+    useShallow((state) => ({
+      isChatOpen: state.sidebarStates.chat,
+    })),
+  );
 
   useEffect(() => {
     setMounted(true);
@@ -71,7 +79,8 @@ const Toaster = () => {
     <ToasterHot
       position="bottom-right"
       containerStyle={{
-        bottom: "80px",
+        bottom: "12px",
+        right: isChatOpen ? "calc(var(--chat-width) + 12px)" : "12px",
         zIndex: 99999,
       }}
       toastOptions={{
@@ -89,56 +98,44 @@ const Toaster = () => {
           >
             <div
               className={twMerge(
-                "relative w-full max-w-96 overflow-hidden rounded-md border border-dark-1 bg-dark-2 opacity-0 transition-all",
+                "relative w-full max-w-96 overflow-hidden rounded-lg bg-dark-1 opacity-0 transition-all",
                 t.visible ? "opacity-100" : "opacity-0",
               )}
             >
-              <ToastTimer id={t.id} createdAt={t.createdAt} type={type} />
-              <div
-                className={twMerge(
-                  "-z-1 absolute -left-2 -top-2 size-16 rounded-full opacity-20 blur-[20px]",
-                  type === "success" && "bg-success-toast",
-                  type === "info" && "bg-info-toast",
-                  type === "error" && "bg-error-toast",
-                )}
-              />
+              <div className="z-10 flex justify-between pl-5 pt-3 pb-4 relative">
+                <div
+                  className={twMerge(
+                    "text-sm font-semibold flex flex-row justify-center items-center gap-5",
+                    type === "success" && "text-green-2",
+                    type === "info" && "text-yellow-2",
+                    type === "error" && "text-red-2",
+                  )}
+                >
+                  {type === "success" && <SuccessToaster className="size-5" />}
 
-              <div className="z-10 flex justify-between p-3">
-                <div className="flex flex-col items-start gap-1">
-                  <div className={`flex items-center justify-center gap-2`}>
-                    {type === "success" && (
-                      <SuccessToaster className="size-4" />
-                    )}
+                  {type === "info" && <InfoToaster className="size-5" />}
 
-                    {type === "info" && <InfoToaster className="size-4" />}
-
-                    {type === "error" && <ErrorToaster className="size-4" />}
-
-                    <p
-                      className={twMerge(
-                        "text-sm font-semibold",
-                        type === "success" && "text-success-toast",
-                        type === "info" && "text-info-toast",
-                        type === "error" && "text-error-toast",
-                      )}
-                    >
-                      {type.toUpperCase()}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col items-start text-sm">
-                    <p className="text-white">{resolveValue(t.message, t)}</p>
+                  {type === "error" && <ErrorToaster className="size-5" />}
+                  <div className="flex flex-col items-start gap-1.5">
+                    <p className="capitalize">{type}</p>
+                    <div className="flex flex-col items-start text-xs">
+                      <p className="text-light-1/90  font-medium">
+                        {resolveValue(t.message, t)}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 <Button
-                  variant="secondary"
+                  variant="link"
                   size="xs-icon"
+                  className="absolute top-4 right-5"
                   onClick={() => toast.dismiss(t.id)}
                 >
-                  X
+                  <Close className="!size-3 text-light-4" />
                 </Button>
               </div>
+              <ToastTimer id={t.id} createdAt={t.createdAt} type={type} />
             </div>
           </div>
         );

@@ -4,6 +4,7 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
+import { levelData } from "@/features/app/constants/level";
 import Advantages from "@/icons/advantages.svg";
 import Checkbox from "@/icons/check.svg";
 import Rank from "@/icons/rank.svg";
@@ -12,8 +13,10 @@ import RewardsHere from "@/icons/rewards_here.svg";
 import RewardsMedal from "@/icons/rewards_medal.svg";
 import RewardsSparks from "@/icons/rewards_sparks.svg";
 import { cn } from "@/lib/utils";
+import type { LevelInfo, LevelTier } from "@/types/level";
 import { rankToColor } from "@/utils/role-to-color";
 
+import CreatorProgramBanner from "./footer";
 import LoggedOutBanner from "./logged-out-banner";
 interface RankInfo {
   id: string;
@@ -23,101 +26,26 @@ interface RankInfo {
   topics: string[] | React.ReactNode[];
 }
 
-const RANK_DATA: RankInfo[] = [
-  {
-    id: "gladiator",
-    name: "Gladiator",
-    imageUrl: "/assets/gladiator.webp",
-    xpAmount: 0,
-    topics: [
-      <Trans key="gladiator-case" id="rewards.ranks.gladiator.case">
-        Exclusive Gladiator Case
-      </Trans>,
-      <Trans key="gladiator-rakeback" id="rewards.ranks.gladiator.rakeback">
-        15% Rakeback Case
-      </Trans>,
-    ],
-  },
-  {
-    id: "archer",
-    name: "Archer",
-    imageUrl: "/assets/archer.webp",
-    xpAmount: 58000,
-    topics: [
-      <Trans key="archer-case" id="rewards.ranks.archer.case">
-        Exclusive Archer Case
-      </Trans>,
-      <Trans key="archer-rakeback" id="rewards.ranks.archer.rakeback">
-        15% Rakeback Case
-      </Trans>,
-    ],
-  },
-  {
-    id: "centurion",
-    name: "Centurion",
-    imageUrl: "/assets/centurion.webp",
-    xpAmount: 878000,
-    topics: [
-      <Trans key="centurion-case" id="rewards.ranks.centurion.case">
-        Exclusive Centurion Case
-      </Trans>,
-      <Trans key="centurion-rakeback" id="rewards.ranks.centurion.rakeback">
-        15% Rakeback Case
-      </Trans>,
-    ],
-  },
-  {
-    id: "senator",
-    name: "Senator",
-    imageUrl: "/assets/senator.webp",
-    xpAmount: 9500000,
-    topics: [
-      <Trans key="senator-case" id="rewards.ranks.senator.case">
-        Exclusive Senator Case
-      </Trans>,
-      <Trans key="senator-previous" id="rewards.ranks.senator.previous">
-        Previous Perks
-      </Trans>,
-      <Trans key="senator-bonuses" id="rewards.ranks.senator.bonuses">
-        Tailored Bonuses
-      </Trans>,
-    ],
-  },
-  {
-    id: "amethyst",
-    name: "Amethyst",
-    imageUrl: "/assets/amethyst.webp",
-    xpAmount: 40000000,
-    topics: [
-      <Trans key="amethyst-case" id="rewards.ranks.amethyst.case">
-        Exclusive Amethyst Case
-      </Trans>,
-      <Trans key="amethyst-previous" id="rewards.ranks.amethyst.previous">
-        Previous Perks
-      </Trans>,
-      <Trans key="amethyst-vip" id="rewards.ranks.amethyst.vip">
-        VIP Perks
-      </Trans>,
-    ],
-  },
-  {
-    id: "emperor",
-    name: "Emperor",
-    imageUrl: "/assets/emperor.webp",
-    xpAmount: 300000000,
-    topics: [
-      <Trans key="emperor-case" id="rewards.ranks.emperor.case">
-        Exclusive Emperor Case
-      </Trans>,
-      <Trans key="emperor-previous" id="rewards.ranks.emperor.previous">
-        Previous Perks
-      </Trans>,
-      <Trans key="emperor-vip" id="rewards.ranks.emperor.vip">
-        VIP Perks
-      </Trans>,
-    ],
-  },
-];
+const rank_perks: Record<string, React.ReactNode[]> = {
+  iron: [
+    <Trans key="iron-rakeback" id="rewards.ranks.iron.rakeback">
+      15% Rakeback Case
+    </Trans>,
+    <Trans key="iron-daily-case" id="rewards.ranks.iron.daily_case">
+      Daily Case
+    </Trans>,
+  ],
+  platinum: [
+    <Trans key="platinum-bonuses" id="rewards.ranks.platinum.bonuses">
+      Tailored Bonuses
+    </Trans>,
+  ],
+  emerald: [
+    <Trans key="emerald-vip" id="rewards.ranks.emerald.vip">
+      VIP Perks
+    </Trans>,
+  ],
+};
 
 // RankCard Component
 interface RankCardProps {
@@ -137,12 +65,7 @@ const RankCard = ({ rank }: RankCardProps) => {
           <div className="h-1.5 w-full rounded-full bg-[#272C3A]"></div>
         </div>
       </div>
-      <div
-        className="flex size-full flex-col gap-6 rounded border border-[#323849] p-6"
-        style={{
-          background: `radial-gradient(50% 65% at 0% 0%, ${rankToColor(rank.id)} 10%, #1E212B 100%)`,
-        }}
-      >
+      <div className="flex size-full flex-col gap-3 rounded-lg border border-white/5 p-6 bg-dark-1">
         <div className="flex w-full flex-col items-center gap-2">
           <div className="flex w-full flex-col gap-0.5">
             <div className="flex w-full items-center gap-2">
@@ -152,27 +75,12 @@ const RankCard = ({ rank }: RankCardProps) => {
         </div>
         <div className="flex w-full flex-col gap-4">
           <div className="mb-1 flex items-center gap-1.5">
-            <div className="font-semibold text-light-3">
+            <div className="font-semibold text-light-3 text-sm">
               {(() => {
-                let displayXP;
-                if (rank.xpAmount >= 1000000) {
-                  const value = rank.xpAmount / 1000000;
-                  displayXP =
-                    value % 1 === 0
-                      ? `${value.toFixed(0)}M`
-                      : `${value.toFixed(1)}M`;
-                } else if (rank.xpAmount >= 1000) {
-                  const value = rank.xpAmount / 1000;
-                  displayXP =
-                    value % 1 === 0
-                      ? `${value.toFixed(0)}k`
-                      : `${value.toFixed(1)}k`;
-                } else {
-                  displayXP = rank.xpAmount.toString();
-                }
+                let displayXP = rank.xpAmount / 100;
                 return (
                   <>
-                    {displayXP} XP{" "}
+                    {displayXP} Points{" "}
                     <Trans id="rewards.ranks.unlock">to unlock</Trans>
                   </>
                 );
@@ -193,20 +101,51 @@ const RankCard = ({ rank }: RankCardProps) => {
 
 // Main Component
 const RewardsLoggedOut = () => {
+  const rank_data: RankInfo[] = (() => {
+    const tierMap = new Map<LevelTier, LevelInfo>();
+
+    levelData.forEach((level) => {
+      const existing = tierMap.get(level.tier);
+      if (!existing || level.level < existing.level) {
+        tierMap.set(level.tier, level);
+      }
+    });
+
+    return Array.from(tierMap.values())
+      .sort((a, b) => a.level - b.level)
+      .map((level, index) => {
+        const additionalPerks = rank_perks[level.tier.toLowerCase()] || [];
+        const topics: React.ReactNode[] = [
+          `Exclusive ${level.tier} Case`,
+          ...(index > 0
+            ? [
+                <Trans key="previous-perks" id="rewards.ranks.previous">
+                  Previous Perks
+                </Trans>,
+              ]
+            : []),
+          ...additionalPerks,
+        ];
+
+        return {
+          id: level.tier.toLowerCase(),
+          name: level.tier,
+          imageUrl: `/assets/ranks/${level.level}.webp`,
+          xpAmount: level.xp,
+          topics,
+        };
+      });
+  })();
+
   return (
     <div className="size-full min-h-screen w-full items-center justify-center">
-      <div className=" my-2 flex size-full w-full flex-col gap-12 text-white">
-        <div className="flex flex-col gap-12 text-white">
-          <LoggedOutBanner />
-        </div>
-        <div className="flex flex-col gap-8">
+      <div className="flex size-full w-full flex-col gap-8 mt-4 text-white">
+        <LoggedOutBanner />
+        <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xl font-semibold">
-              <Rank className="mt-1 text-yellow-2" />
-              <div>
-                <Trans id="rewards.ranks.title.1">Ranking System</Trans>
-              </div>
-            </div>
+            <h2 className="text-xs text-light-4 font-semibold">
+              <Trans id="rewards.ranks.title.1">Ranking System</Trans>
+            </h2>
             <div className="flex items-center gap-2">
               <Button
                 variant={"secondary"}
@@ -235,30 +174,27 @@ const RewardsLoggedOut = () => {
             </div>
           </div>
           <div className="ranks-to-scroll hide-scrollbar flex w-full gap-3 overflow-x-scroll">
-            {RANK_DATA.map((rank) => (
+            {rank_data.map((rank) => (
               <RankCard key={rank.id} rank={rank} />
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-2 text-xl font-semibold">
-            <Advantages className="mt-1 text-yellow-2" />
-            <div>
-              <Trans id="rewards.ranks.title.2">The Advantages</Trans>
-            </div>
-          </div>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-xs text-light-4 font-semibold">
+            <Trans id="rewards.ranks.title.2">Advantages</Trans>
+          </h2>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsHere className="size-6 text-yellow-2" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsHere className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.3">
                       Always Here For You
                     </Trans>
                   </div>
                 </div>
-                <div className="text-sm text-foreground">
+                <div className="text-xs font-medium text-light-3">
                   <Trans id="rewards.ranks.description.1">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
@@ -267,17 +203,17 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsMedal className="size-6 text-yellow-2" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsMedal className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.4">
                       Personal Concierge Service
                     </Trans>
                   </div>
                 </div>
-                <div className="text-sm text-foreground">
+                <div className="text-xs font-medium text-light-3">
                   <Trans id="rewards.ranks.description.2">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
@@ -286,17 +222,17 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsSparks className="size-6 text-yellow-2" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsSparks className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.5">
                       Hassle-Free Benefits
                     </Trans>
                   </div>
                 </div>
-                <div className="text-sm text-foreground">
+                <div className="text-xs font-medium text-light-3">
                   <Trans id="rewards.ranks.description.3">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
@@ -305,15 +241,15 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <RewardsBonuses className="size-6 text-yellow-2" />
+            <div className="flex size-full items-center gap-3 rounded-lg border border-white/5 bg-dark-1 p-4">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <RewardsBonuses className="size-5 text-light-1" />
                   <div className="font-semibold text-white">
                     <Trans id="rewards.ranks.title.6">Bonuses</Trans>
                   </div>
                 </div>
-                <div className="text-sm text-foreground">
+                <div className="text-xs font-medium text-light-3">
                   <Trans id="rewards.ranks.description.4">
                     Our expert team stands ready at any hour, day or night, to
                     provide personalized assistance and ensure you have
@@ -324,6 +260,7 @@ const RewardsLoggedOut = () => {
             </div>
           </div>
         </div>
+        <CreatorProgramBanner />
       </div>
     </div>
   );

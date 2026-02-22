@@ -25,7 +25,7 @@ const Games: SidebarMenuItemType[] = [
   },
   {
     name: defineMessage({ id: "sidebar.games.cases", message: "Cases" }),
-    href: "/cases",
+    href: "/cs2-cases",
     icon: Cases,
   },
   {

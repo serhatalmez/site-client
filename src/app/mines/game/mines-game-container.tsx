@@ -65,7 +65,7 @@ export default function MinesGameContainer({
   return (
     <div
       className={cn(
-        "relative flex flex-col text-center items-center justify-center px-6 py-12",
+        "relative flex flex-col text-center items-center justify-center rounded-xl p-6",
       )}
       onClick={handleClick}
     >
@@ -78,15 +78,17 @@ export default function MinesGameContainer({
 
       <div
         className={cn(
-          "grid grid-cols-5 md:gap-x-[8px] gap-x-[5px] gap-y-[10px] pb-1 md:pb-0",
-          round.isPostGame && "opacity-20",
+          "grid grid-cols-5 gap-x-[8px] gap-y-[12px] pb-1 md:pb-0 transition-opacity",
+          round.isPostGame && "opacity-20 delay-1000",
         )}
       >
         {tiles.map((tile, i) => (
           <MinesTile
             key={i}
+            index={i}
             isMine={tile.isMine}
             isRevealed={tile.isRevealed}
+            roundEnded={round.isPostGame}
             isPending={tile.isPending}
             onClick={() => {
               if (round.state !== MinesGameStates.PLAYING) return;

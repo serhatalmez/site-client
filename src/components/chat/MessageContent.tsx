@@ -4,6 +4,8 @@ import React, { useCallback, useMemo } from "react";
 import { emojis } from "@/features/chat/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
+import { cn } from "@/lib/utils";
+import { settings } from "@/utils/settings";
 
 const emojiMap = new Map(emojis.map((emoji) => [emoji.key, emoji.path]));
 
@@ -58,7 +60,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
               <span key={index}>
                 {textParts.map((textPart, textIndex) =>
                   textPart.toLowerCase() === `@${readerName}`.toLowerCase() ? (
-                    <span key={textIndex} className="text-yellow-2">
+                    <span key={textIndex} className="text-green-1">
                       {textPart}
                     </span>
                   ) : (
@@ -92,19 +94,21 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
       [message, parseMessageWithEmojisAndMentions, readerName],
     );
 
+    const currentTheme = settings.themeName;
+
     return (
-      <div
-        className={`w-full text-left text-sm font-medium leading-6 text-light-2  ${
-          containsMention
-            ? "bg-gradient-to-r from-yellow-2/10 to-yellow-2/0"
-            : ""
-        }`}
+      <span
+        className={cn(
+          "w-full text-left text-sm font-semibold leading-6 text-light-3",
+
+          currentTheme.sidebarTheme === "themeB" && "p-2 !font-normal",
+        )}
         style={{
           wordBreak: "break-word",
         }}
       >
         {messageContent}
-      </div>
+      </span>
     );
   },
 );

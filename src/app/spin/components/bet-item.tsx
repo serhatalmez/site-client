@@ -1,26 +1,23 @@
 import AnimatedNumber from "@/components/animated-number";
+import { CoinDisplayer } from "@/components/coin-displayer";
 import DisplayUser from "@/components/display-user";
 import type { RouletteBet, RouletteRound } from "@/features/spin/types";
 import { RouletteStatesEnum } from "@/features/spin/types";
 import Pin from "@/icons/pin.svg";
 import { cn } from "@/lib/utils";
 
-const colorsToOwnBetColor: Record<string, { pin: string; bg: string }> = {
+const colorsToOwnBetColor: Record<string, { bg: string }> = {
   RED: {
-    pin: "text-[#60697E]",
-    bg: "bg-light-5",
-  },
-  BLACK: {
-    pin: "text-[#4A527F]",
     bg: "bg-[#2B304E]",
   },
+  BLACK: {
+    bg: "bg-[#30363A]",
+  },
   GOLD: {
-    pin: "text-[#685A4D]",
-    bg: "bg-[#37302A]",
+    bg: "bg-[#2F5749]",
   },
   BAIT: {
-    pin: "text-[#7D4F4F]",
-    bg: "bg-[#452C2C]",
+    bg: "bg-[#292141]",
   },
 };
 
@@ -49,11 +46,6 @@ const BetItem = ({
         isMe && colorsToOwnBetColor[color]?.bg,
       )}
     >
-      {isMe && (
-        <div className="absolute -left-2 -top-2 z-[100] flex size-4 items-center justify-center">
-          <Pin className={cn("size-4", colorsToOwnBetColor[color]?.pin)} />
-        </div>
-      )}
       <DisplayUser
         user={{
           username: bet.username,
@@ -68,24 +60,24 @@ const BetItem = ({
         mobileBreak
       />
       <div className="flex items-center gap-1">
-        {round.state === RouletteStatesEnum.FINISHED ? (
-          isWinning ? (
-            <>
-              <span className="text-sm font-semibold text-green-1">+</span>
-              <span className="text-sm font-semibold text-green-1">
-                <AnimatedNumber value={bet.amount} />
-              </span>
-            </>
-          ) : (
-            <span className="text-sm font-semibold text-light-1 opacity-30">
-              <AnimatedNumber value={bet.amount} />
-            </span>
-          )
-        ) : (
-          <span className="text-sm font-semibold text-light-1">
-            <AnimatedNumber value={bet.amount} />
-          </span>
-        )}
+        <span
+          className={cn("text-sm font-semibold text-green-1 hidden", {
+            block: round.state === RouletteStatesEnum.FINISHED && isWinning,
+          })}
+        >
+          +
+        </span>
+
+        <span
+          className={cn("text-sm font-semibold text-light-1", {
+            "text-green-1":
+              round.state === RouletteStatesEnum.FINISHED && isWinning,
+            "opacity-30":
+              round.state === RouletteStatesEnum.FINISHED && !isWinning,
+          })}
+        >
+          <CoinDisplayer amount={bet.amount} animate size={"sm"} />
+        </span>
       </div>
     </div>
   );

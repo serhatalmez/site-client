@@ -6,58 +6,81 @@ import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Games } from "@/features/app/constants/games";
 import { EModalType } from "@/features/modal/types";
-import type { GameType } from "@/features/site/types";
+import { GameType } from "@/features/site/types";
 import { useModal } from "@/hooks/useModal";
-import Safety from "@/icons/safety.svg";
+import SafeIcon from "@/icons/safe.svg";
 
 export default function GameHeader({
   game,
   hideTitle = false,
+  hideRight,
   children,
+  left,
+  additionalData,
 }: {
   game: GameType;
   hideTitle?: boolean;
+  hideRight?: boolean;
   children?: React.ReactNode;
+  left?: React.ReactNode;
+  additionalData?: any;
 }) {
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const router = useRouter();
   const gameProps = Games[game];
+  const selectedTheme = process.env.NEXT_PUBLIC_SITE_THEME;
 
   const handleOpenModal = () => {
     openModal({
       game,
       callSeedPair: true,
+      data: additionalData,
     });
   };
 
   return (
-    <div className="flex w-full items-center justify-between relative">
-      <div className="flex items-center gap-3">
-        <Button onClick={() => router.back()} variant={"dark"} size={"sm-icon"}>
-          <ChevronLeft />
-        </Button>
+    <div className="flex w-full items-center justify-between relative gap-3">
+      {left ? (
+        left
+      ) : (
+        <div className="flex items-center gap-2.5">
+          {selectedTheme === "diamonds" ? (
+            <gameProps.icon className="text-light-1 size-[18px]" />
+          ) : (
+            <Button
+              onClick={() => router.back()}
+              variant={"dark"}
+              size={"sm-icon"}
+            >
+              <ChevronLeft />
+            </Button>
+          )}
 
-        <div className="flex gap-1.5 items-center">
-          {/* <gameProps.icon className="!size-5 text-white" /> */}
           {!hideTitle && (
-            <p className="font-semibold text-lg text-white">
+            <p className="font-semibold text-lg text-light-1 leading-none">
               {gameProps?.name.message}
             </p>
           )}
         </div>
-      </div>
+      )}
       {children}
-      <div className="flex items-center gap-1.5">
-        <VolumeSlider
-          className="relative w-max"
-          buttonSize="sm-icon"
-          variant="dark"
-        />
-
-        <Button variant="dark" size="sm-icon" onClick={handleOpenModal}>
-          <Safety />
-        </Button>
-      </div>
+      {!hideRight && (
+        <div className="flex items-center gap-4 ml-auto">
+          {/* <Button variant="link" onClick={handleOpenModal}>
+            <Link className="size-3.5" />
+          </Button> */}
+          <VolumeSlider side="bottom" align="end" />
+          <Button
+            variant="secondary"
+            size="xs"
+            className="text-green-1"
+            onClick={handleOpenModal}
+          >
+            <SafeIcon className="size-3.5" />
+            <span>Fairness</span>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

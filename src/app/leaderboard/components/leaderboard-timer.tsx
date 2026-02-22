@@ -63,7 +63,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
         {/* Days */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
           <span
-            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-yellow-2"
+            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-primary"
             ref={daysRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
@@ -74,7 +74,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
         {/* Hours */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
           <span
-            className="w-full text-center text-sm  font-semibold uppercase tabular-nums leading-4 text-yellow-2"
+            className="w-full text-center text-sm  font-semibold uppercase tabular-nums leading-4 text-primary"
             ref={hoursRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
@@ -85,7 +85,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
         {/* Minutes */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
           <span
-            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-yellow-2"
+            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-primary"
             ref={minutesRef}
           ></span>
           <span className="text-xs leading-3 tracking-tight text-white">

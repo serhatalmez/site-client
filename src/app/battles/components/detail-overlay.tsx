@@ -67,7 +67,7 @@ function DetailOverlay({
       {itemData.caseUrl && itemData.caseName && (
         <Image
           src={itemData.caseUrl || ""}
-          alt={itemData.caseName ?? "csgold case"}
+          alt={itemData.caseName ?? "csgodiamonds case"}
           className="absolute left-1/2 top-1/2 w-full max-w-[200px] -translate-x-1/2 -translate-y-1/2 object-contain object-center"
           unoptimized
           width={48}

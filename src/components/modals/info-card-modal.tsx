@@ -127,9 +127,9 @@ const InfoCardModal = () => {
                   {gameInfo.features.map((feature, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex items-center justify-center gap-1.5 rounded bg-dark-1 p-3"
+                      className="shadow-gray flex items-center justify-center gap-1.5 rounded bg-dark-1"
                     >
-                      <feature.icon className="size-3.5 text-yellow-2" />
+                      <feature.icon className="size-3.5 text-primary" />
                       <span className="text-xs leading-none text-light-2">
                         <Trans
                           id={feature.textId}
@@ -172,9 +172,9 @@ const InfoCardModal = () => {
                   {gameInfo.keyInfo.map((info, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
+                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
                     >
-                      <p className="mb-1 text-sm font-bold text-yellow-2">
+                      <p className="mb-1 text-sm font-bold text-primary">
                         <Trans id={info.nameId} message={info.nameDefault} />
                       </p>
                       <p className="text-gray-t mb-2 text-xs">
@@ -191,7 +191,7 @@ const InfoCardModal = () => {
                   {gameInfo.multipliers.map((mult, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
+                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
                     >
                       <p className="text-sm text-white">
                         <Trans id={mult.nameId} message={mult.nameDefault} />
@@ -232,7 +232,7 @@ const InfoCardModal = () => {
                   {gameInfo.categories.map((category, index) => (
                     <div
                       key={index}
-                      className="shadow-gray rounded bg-dark-1 p-3 text-center"
+                      className="shadow-gray rounded bg-dark-1 text-center"
                     >
                       <p className="text-sm text-white">
                         <Trans
@@ -263,9 +263,9 @@ const InfoCardModal = () => {
                   {gameInfo.pointSystem.map((info, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
+                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
                     >
-                      <p className="mb-1 text-sm font-bold text-yellow-2">
+                      <p className="mb-1 text-sm font-bold text-primary">
                         <Trans id={info.nameId} message={info.nameDefault} />
                       </p>
                       <p className="text-gray-t mb-2 text-xs">
@@ -282,25 +282,28 @@ const InfoCardModal = () => {
                   {gameInfo.rainsPerHour.map((tip, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex items-center justify-between rounded bg-dark-1 p-3"
+                      className="flex items-center justify-between rounded-lg bg-dark-2 p-4"
                     >
-                      <span className="text-sm text-white">
+                      <span className="text-xs text-white font-medium">
                         <Trans id={tip.nameId} message={tip.nameDefault} />{" "}
                         deposited
                       </span>
-                      <div className="flex items-center gap-2">
-                        <Clock className="size-3.5 text-yellow-2" />
-                        <span className="text-xs font-normal text-yellow-2">
-                          {tip.descriptionId && tip.descriptionDefault ? (
-                            <Trans
-                              id={tip.descriptionId}
-                              message={tip.descriptionDefault}
-                            />
-                          ) : (
-                            tip.description
-                          )}
-                        </span>
-                      </div>
+                      {tip.description ||
+                        (tip.descriptionId && tip.descriptionDefault && (
+                          <div className="flex items-center gap-1">
+                            <Clock className="size-3 text-light-3" />
+                            <span className="text-xs font-medium text-primary">
+                              {tip.descriptionId && tip.descriptionDefault ? (
+                                <Trans
+                                  id={tip.descriptionId}
+                                  message={tip.descriptionDefault}
+                                />
+                              ) : (
+                                tip.description
+                              )}
+                            </span>
+                          </div>
+                        ))}
                     </div>
                   ))}
                 </div>
@@ -311,7 +314,7 @@ const InfoCardModal = () => {
                   {gameInfo.tips.map((tip, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-3"
+                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
                     >
                       <p className="text-sm text-white">
                         <Trans id={tip.nameId} message={tip.nameDefault} />
@@ -330,9 +333,9 @@ const InfoCardModal = () => {
                   {gameInfo.gameStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="rounded bg-dark-4 p-3 text-center transition-colors duration-200 hover:border-yellow-2"
+                      className="rounded bg-dark-4 text-center transition-colors duration-200 hover:border-primary"
                     >
-                      <stat.icon className="mx-auto mb-2 size-5 text-yellow-2" />
+                      <stat.icon className="mx-auto mb-2 size-5 text-primary" />
                       <p className="text-sm font-medium text-light-2">
                         <Trans id={stat.titleId} message={stat.titleDefault} />
                       </p>

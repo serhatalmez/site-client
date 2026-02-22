@@ -7,7 +7,6 @@ interface CreateBattleFormItemProps {
   description: string | React.ReactNode;
   state: boolean;
   hoverBg: string;
-  hoverBorder: string;
   hoverText: string;
   Icon: React.ComponentType<{ className?: string }>;
   setState: () => void;
@@ -18,7 +17,6 @@ const CreateBattleFormItem = ({
   description,
   state,
   hoverBg,
-  hoverBorder,
   hoverText,
   Icon,
   setState,
@@ -27,10 +25,10 @@ const CreateBattleFormItem = ({
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-colors relative duration-200 ease-out cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 py-6 px-6",
-        state && `${hoverBg} ${hoverBorder}`,
-        !state && "hover:bg-[#202430] hover:border-[#202430]",
-        // selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
+        "flex w-full h-full transition-colors relative duration-200 ease-out cursor-pointer gap-4 rounded-lg bg-dark-1 p-4",
+        state && `${hoverBg}`,
+        !state && "hover:bg-light-5",
+        // selectedMode === BattleMode.GROUP && "cursor-not-allowed",
       )}
       onClick={setState}
     >
@@ -43,7 +41,7 @@ const CreateBattleFormItem = ({
           </Trans>
         </div>
       )}
-      <div className="flex items-center">
+      <div className="flex items-center px-2">
         <Icon
           className={cn(
             "size-6 transition-colors duration-200 ease-out ",
@@ -51,11 +49,11 @@ const CreateBattleFormItem = ({
           )}
         />
       </div>
-      <div className="flex flex-col gap-3">
-        <div className="font-bold text-white">{title}</div>
+      <div className="flex flex-col gap-1">
+        <div className="font-bold text-sm text-white">{title}</div>
         <div
           className={cn(
-            "text-sm text-[#707689] transition-colors font-medium duration-200 ease-out",
+            "text-xs text-[#707689] transition-colors font-medium duration-200 ease-out",
             state ? hoverText : "text-[#707689]",
           )}
         >

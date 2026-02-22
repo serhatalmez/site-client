@@ -6,6 +6,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { IParticipant } from "@/features/leaderboard/types";
+
 import Coin from "@/icons/coin.svg";
 
 interface ParticipantEntryProps {
@@ -31,10 +32,7 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
           user={{
             username: item.user.username,
             avatar: item.user.avatar,
-            currentLevel: {
-              Level: 5,
-              Tier: "Gladiator",
-            },
+            currentLevel: item.user.currentLevel,
           }}
           avatarSize={24}
           usernameClassName="!font-semibold text-light-1 text-base w-full !max-w-full"
@@ -47,7 +45,7 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
         <div className="flex items-center gap-2">
           <Coin className="size-4" />
           <div className="flex items-center justify-end gap-1">
-            <span className="text-sm font-medium uppercase leading-tight text-yellow-2">
+            <span className="text-sm font-medium uppercase leading-tight text-primary">
               {totalWager >= 1_000_000
                 ? (totalWager / 1_000_000).toFixed(2) + "M"
                 : totalWager >= 1_000
@@ -64,7 +62,7 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-yellow-2">
+              <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-primary">
                 <Coin className="size-3.5" />
                 <span>
                   {prize >= 1_000_000

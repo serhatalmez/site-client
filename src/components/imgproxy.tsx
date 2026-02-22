@@ -23,7 +23,7 @@ const imgproxyEndpoint =
 // This will not work for assets you using locally and not exist on main domain,
 // if you want to use imgproxy for local development, you need to set up a local imgproxy server.
 const imgproxyBaseUrl =
-  process.env.NEXT_PUBLIC_IMGPROXY_BASE_URL || "https://csgold.gg";
+  process.env.NEXT_PUBLIC_IMGPROXY_BASE_URL || "https://csgodiamonds.com";
 
 export const Imgproxy = ({
   className,

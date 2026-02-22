@@ -53,7 +53,7 @@ const Cart = () => {
             <Trans id="cart.title">Cart</Trans>
           </span>
         </div>
-        <div className="flex items-center gap-1 text-center font-bold text-yellow-2">
+        <div className="flex items-center gap-1 text-center font-bold text-primary">
           <Coin />
           {(cart.totalPrice > 0 ? cart.totalPrice : 0).toFixed(2)}
           {isMobile && (
@@ -107,3 +107,4 @@ const Cart = () => {
 };
 
 export { Cart };
+

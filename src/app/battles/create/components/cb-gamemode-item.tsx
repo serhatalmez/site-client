@@ -10,25 +10,25 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { BattleGamemodeForm } from "@/features/battles/constants";
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleMode, BattlePlayerMode } from "@/features/battles/constants";
 import InfoFilled from "@/icons/info_filled.svg";
 
 interface CreateBattleGamemodeItemProps {
   itemType: BattleGamemodeForm;
   itemTitleId: string;
   itemTitleDefault: string;
-  itemGamemode: EBattleMode | string;
+  itemGamemode: BattleMode | string;
   itemDescriptionId: string;
   itemDescriptionDefault: string;
   itemIcon: React.FC<React.SVGProps<SVGSVGElement>>;
-  selectedMode: EBattleMode;
-  selectedVersus: EBattlePlayerMode;
+  selectedMode: BattleMode;
+  selectedVersus: BattlePlayerMode;
   isCrazy?: boolean;
   data: {
     label: string;
     value: string;
   }[];
-  onSelect: (value: string, playerMode: EBattlePlayerMode) => void;
+  onSelect: (value: string, playerMode: BattlePlayerMode) => void;
 }
 
 const BorderColorsForTitleType = {
@@ -65,28 +65,27 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
 }) => {
   const isSelectable = useMemo(() => {
     if (
-      itemGamemode === EBattleMode.TERMINAL &&
-      selectedMode === EBattleMode.GROUP
+      itemGamemode === BattleMode.TERMINAL &&
+      selectedMode === BattleMode.GROUP
     ) {
       return false;
     }
 
-    if (isCrazy && itemGamemode === EBattleMode.GROUP) {
+    if (isCrazy && itemGamemode === BattleMode.GROUP) {
       return false;
     }
 
     if (
-      itemGamemode === EBattleMode.GROUP &&
-      selectedMode === EBattleMode.TERMINAL
+      itemGamemode === BattleMode.GROUP &&
+      selectedMode === BattleMode.TERMINAL
     ) {
       return false;
     }
 
     if (
-      (itemGamemode === EBattleMode.JACKPOT &&
-        selectedMode === EBattleMode.GROUP) ||
-      (itemGamemode === EBattleMode.GROUP &&
-        selectedMode === EBattleMode.JACKPOT)
+      (itemGamemode === BattleMode.JACKPOT &&
+        selectedMode === BattleMode.GROUP) ||
+      (itemGamemode === BattleMode.GROUP && selectedMode === BattleMode.JACKPOT)
     ) {
       return false;
     }
@@ -97,8 +96,8 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   const hasSelectedVersus = data.some((item) => item.value === selectedVersus);
 
   const isSpecialMode =
-    selectedMode === EBattleMode.TERMINAL ||
-    selectedMode === EBattleMode.JACKPOT ||
+    selectedMode === BattleMode.TERMINAL ||
+    selectedMode === BattleMode.JACKPOT ||
     isCrazy;
 
   const shouldHighlight =
@@ -108,7 +107,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   const isValidPlayerMode = (playerMode: string) => {
     if (
       itemTitleDefault === "Group" &&
-      playerMode === EBattlePlayerMode.TWO_V_TWO
+      playerMode === BattlePlayerMode.TWO_V_TWO
     ) {
       return false;
     }
@@ -118,83 +117,80 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   return (
     <div
       className={twMerge(
-        "flex flex-col gap-6 p-6 border-l-2 w-full bg-dark-3 rounded transition-colors duration-200 ease-out",
-        BorderColorsForTitleType[itemType],
-        !shouldHighlight && "border-transparent",
-        !isSelectable && "opacity-50 cursor-not-allowed",
+        "flex items-center justify-center gap-4 p-4 w-full bg-light-5 rounded-lg border-transparent transition-colors duration-200 ease-out",
+        shouldHighlight && BorderColorsForTitleType[itemType],
+        !shouldHighlight && "bg-dark-1",
+        !isSelectable && "opacity-50 pointer-events-none",
       )}
-      style={
-        shouldHighlight && isSelectable
-          ? {
-              background: `linear-gradient(90deg, ${GradientColorForTitleType[itemType]} 0%, #181A22 50%)`,
-            }
-          : {}
-      }
     >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <ItemIcon
-            className={twMerge(
-              "text-[#707689] transition-colors duration-200 ease-out",
-              shouldHighlight && IconColorsForTitleType[itemType],
-            )}
-          />
-          <div
-            className={twMerge(
-              "font-bold text-white",
-              !isSelectable && "text-gray-500",
-            )}
-          >
-            <Trans id={itemTitleId} message={itemTitleDefault} />
-          </div>
-        </div>
-        <TooltipProvider delayDuration={0}>
-          <Tooltip>
-            <TooltipTrigger>
-              <InfoFilled className="size-5 text-light-5" />
-            </TooltipTrigger>
-            <TooltipContent>
-              <Trans id={itemDescriptionId} message={itemDescriptionDefault} />
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </div>
-      <div
+      <ItemIcon
         className={twMerge(
-          "flex w-fit items-center gap-1 rounded-md bg-dark-1 p-1 pb-1.5",
-          !shouldHighlight && "bg-dark-2 border-none",
+          "text-light-4 transition-colors duration-200 ease-out size-6 mx-4",
+          shouldHighlight && IconColorsForTitleType[itemType],
         )}
-      >
-        {data.map((item) => {
-          const isValid = isValidPlayerMode(item.value);
-          return (
-            <Button
-              key={item.value}
-              size="sm"
-              variant={
-                (selectedMode === itemGamemode &&
-                  selectedVersus === item.value) ||
-                (isSpecialMode &&
-                  selectedVersus === item.value &&
-                  itemTitleDefault !== "Group")
-                  ? "default"
-                  : "ghost"
-              }
-              onClick={() => {
-                if (isSelectable && isValid) {
-                  onSelect(itemGamemode, item.value as EBattlePlayerMode);
+      />
+      <div className="flex flex-col gap-2 w-full">
+        <span
+          className={twMerge(
+            "font-bold text-light-4 text-sm flex items-start gap-2 w-full justify-between",
+            shouldHighlight && "text-white",
+          )}
+        >
+          <Trans id={itemTitleId} message={itemTitleDefault} />
+          <TooltipProvider delayDuration={0}>
+            <Tooltip>
+              <TooltipTrigger>
+                <InfoFilled className="size-4" />
+              </TooltipTrigger>
+              <TooltipContent>
+                <Trans
+                  id={itemDescriptionId}
+                  message={itemDescriptionDefault}
+                />
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        </span>
+
+        <div
+          className={twMerge(
+            "flex w-fit items-center gap-1 rounded-xl bg-dark-2 p-1 border border-transparent",
+            !shouldHighlight && "border-dark-1",
+          )}
+        >
+          {data.map((item) => {
+            const isValid = isValidPlayerMode(item.value);
+            return (
+              <Button
+                key={item.value}
+                size="xs"
+                variant={
+                  (selectedMode === itemGamemode &&
+                    selectedVersus === item.value) ||
+                  (isSpecialMode &&
+                    selectedVersus === item.value &&
+                    itemTitleDefault !== "Group")
+                    ? "default"
+                    : "ghost"
                 }
-              }}
-              className={twMerge(
-                "font-semibold",
-                (!isValid || !isSelectable) && "opacity-50 cursor-not-allowed",
-              )}
-              disabled={!isValid || !isSelectable}
-            >
-              {item.label}
-            </Button>
-          );
-        })}
+                onClick={() => {
+                  if (isSelectable && isValid) {
+                    onSelect(itemGamemode, item.value as BattlePlayerMode);
+                  }
+                }}
+                className={twMerge(
+                  "font-semibold !h-7",
+                  (!isValid || !isSelectable) &&
+                    "opacity-50 cursor-not-allowed",
+                  !shouldHighlight && "text-light-4",
+                )}
+                disabled={!isValid || !isSelectable}
+              >
+                {item.label}
+              </Button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

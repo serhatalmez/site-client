@@ -17,18 +17,30 @@ const roleToColor = (role: EUserRoles) => {
 
 const rankToGradient = (rank: string) => {
   switch (rank.toLowerCase()) {
-    case "gladiator":
-      return "from-[#f9c67c]";
-    case "archer":
-      return "from-[#a97156]";
-    case "centurion":
-      return "from-[#bcd81d]";
-    case "senator":
-      return "from-[#2c5cde]";
+    case "iron":
+      return "from-[#998D8B]";
+    case "bronze":
+      return "from-[#FFAA62]";
+    case "silver":
+      return "from-[#C7C7FF]";
+    case "gold":
+      return "from-[#FFCA2C]";
+    case "platinum":
+      return "from-[#84F3FF]";
+    case "sapphire":
+      return "from-[#434DFF]";
+    case "emerald":
+      return "from-[#23FE73]";
+    case "ruby":
+      return "from-[#FF5255]";
     case "amethyst":
-      return "from-[#de363f]";
-    case "emperor":
-      return "from-[#cdb7d3]";
+      return "from-[#BB3AFF]";
+    case "obsidian":
+      return "from-[#7B57FF]";
+    case "ether":
+      return "from-[#37AEFF]";
+    case "atlas":
+      return "from-[#FF621E]";
     default:
       return "from-[#fff]";
   }
@@ -36,40 +48,34 @@ const rankToGradient = (rank: string) => {
 
 const rankToColor = (rank: string) => {
   switch (rank.toLowerCase()) {
-    case "gladiator":
-      return "#3B352C";
-    case "archer":
-      return "#41322E";
-    case "centurion":
-      return "#373B2C";
-    case "senator":
-      return "#283052";
+    case "iron":
+      return "#998D8B";
+    case "bronze":
+      return "#FFAA62";
+    case "silver":
+      return "#C7C7FF";
+    case "gold":
+      return "#FFCA2C";
+    case "platinum":
+      return "#84F3FF";
+    case "sapphire":
+      return "#434DFF";
+    case "emerald":
+      return "#23FE73";
+    case "ruby":
+      return "#FF5255";
     case "amethyst":
-      return "#3B2C2C";
-    case "emperor":
-      return "#5b585c";
+      return "#BB3AFF";
+    case "obsidian":
+      return "#7B57FF";
+    case "ether":
+      return "#37AEFF";
+    case "atlas":
+      return "#FF621E";
     default:
-      return "#5b585c";
+      return "#fff";
   }
 };
 
-const rankToBorder = (rank: string) => {
-  switch (rank.toLowerCase()) {
-    case "gladiator":
-      return "border-[#f9c67c]";
-    case "archer":
-      return "border-[#a97156]";
-    case "centurion":
-      return "border-[#bcd81d]";
-    case "senator":
-      return "border-[#2c5cde]";
-    case "amethyst":
-      return "border-[#de363f]";
-    case "emperor":
-      return "border-[#cdb7d3]";
-    default:
-      return "border-[#fff]";
-  }
-};
+export { rankToColor, rankToGradient, roleToColor };
 
-export { rankToBorder, rankToColor, rankToGradient, roleToColor };

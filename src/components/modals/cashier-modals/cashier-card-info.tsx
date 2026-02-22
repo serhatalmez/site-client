@@ -194,27 +194,29 @@ const CashierCardInfo = ({
         <div className="flex w-full flex-col items-center gap-3">
           <div className="flex w-full items-center gap-4">
             <Input
+              variant={"tertiary"}
               value={coinAmount}
               onChange={onCoinAmountChange}
               type="number"
-              className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+              className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-4"
               placeholder="0.00"
-              icon={<Coin className="ml-1 size-[18px]" />}
+              icon={Coin}
               data-clarity-mask="true"
             />
 
             <div className="text-sm text-light-2">=</div>
             <Input
+              variant={"tertiary"}
               value={fiatAmount}
               onChange={onFiatAmountChange}
               type="number"
-              className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+              className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-4"
               placeholder="0.00"
-              icon={
+              icon={() => (
                 <span className="ml-2 text-sm font-semibold text-yellow-1">
                   $
                 </span>
-              }
+              )}
               data-clarity-mask="true"
             />
           </div>
@@ -233,8 +235,9 @@ const CashierCardInfo = ({
                 CPF Number
               </span>
               <Input
+                variant={"tertiary"}
                 value={cpfNumber}
-                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-4"
                 placeholder="CPF Number"
                 onChange={(e) => setCpfNumber(e.target.value)}
                 data-clarity-mask="true"
@@ -249,6 +252,7 @@ const CashierCardInfo = ({
               First Name
             </span>
             <Input
+              variant={"tertiary"}
               value={firstName}
               className="h-12"
               placeholder="John"
@@ -261,6 +265,7 @@ const CashierCardInfo = ({
               Last Name
             </span>
             <Input
+              variant={"tertiary"}
               value={lastName}
               className="h-12"
               placeholder="Doe"
@@ -272,6 +277,7 @@ const CashierCardInfo = ({
         <div className="flex w-full flex-col gap-3">
           <span className="text-xs font-semibold text-light-3">Email</span>
           <Input
+            variant={"tertiary"}
             value={email}
             className="h-12"
             placeholder="email@example.com"

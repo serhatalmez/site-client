@@ -19,21 +19,12 @@ import { getCashierTransactions } from "@/features/wallet/domain";
 import CasesIcon from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
 import LeaderboardIcon from "@/icons/leaderboard.svg";
+import { cn } from "@/lib/utils";
 import {
   formatTransactionTime,
   stringCleaner,
 } from "@/utils/string-formatters";
-
-const TransactionAmount = ({ amount }: { amount: number | null }) => {
-  if (amount === null) return <span>N/A</span>;
-
-  return (
-    <div className="flex items-center gap-1.5">
-      <Coin className="size-4" />
-      <span>{amount.toLocaleString()}</span>
-    </div>
-  );
-};
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const TransactionStatus = ({ status }: { status: TransactionStatus }) => (
   <span className={`font-medium`}>{stringCleaner(status)}</span>
@@ -50,21 +41,33 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     header: t`Type`,
     cell: ({ row }) => {
       const type = row.getValue<string>("type");
-      return stringCleaner(type);
+      return <span className="font-medium">{stringCleaner(type)}</span>;
     },
     enableSorting: false,
   },
   {
     accessorKey: "amount",
     header: t`Amount`,
-    cell: ({ row }) => <TransactionAmount amount={row.getValue("amount")} />,
+    cell: ({ row }) => (
+      <CoinDisplayer amount={row.getValue<number>("amount")} />
+    ),
     enableSorting: true,
   },
   {
     accessorKey: "status",
     header: t`Result`,
     cell: ({ row }) => (
-      <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
+      <p
+        className={cn(
+          "text-light-3",
+          row.getValue<TransactionStatus>("status") === "COMPLETED" &&
+            "text-green-5",
+          row.getValue<TransactionStatus>("status") === "FAILED" &&
+            "text-red-2",
+        )}
+      >
+        <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
+      </p>
     ),
     enableSorting: false,
   },
@@ -145,19 +148,15 @@ const Transactions = () => {
   const CashierTabs = [
     ...CASHIER_TRANSACTIONS_TABS.map(({ type, icon: Icon, trueType }) => ({
       name: type,
-      icon: Icon,
+      // icon: Icon,
       onClick: () => handleTypeChange(trueType),
     })),
   ];
 
   return (
-    <div className="size-full gap-6 rounded-lg bg-dark-1 p-4 pb-6">
-      <Tabs
-        tabsClassName="w-full bg-dark-2 p-1 gap-1"
-        buttonClassName="gap-2"
-        tabs={CashierTabs}
-      />
-      <div className="size-full">
+    <div className="size-full bg-dark-1 p-4 rounded-xl">
+      <Tabs variant="gray" buttonClassName="h-9" tabs={CashierTabs} />
+      <div className="size-full px-4">
         <DataTable
           data={data?.data?.transactions ?? []}
           columns={columns}

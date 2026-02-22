@@ -45,19 +45,13 @@ const RainTip = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      title={
-        <div className="flex items-center gap-2 text-lg font-bold text-white">
-          <TipIcon className="text-light-3" />
-          <span>
-            <Trans id="tip.title" message="Rain Tip" />
-          </span>
-        </div>
-      }
-      className="flex !max-w-[570px] border border-dark-1 bg-dark-2 p-6"
+      titleIcon={<TipIcon className="text-light-3" />}
+      title={<Trans id="tip.title" message="Rain Tip" />}
+      className="flex"
     >
       <div className="flex flex-col items-center">
-        <div className="flex w-full flex-col gap-6">
-          <div className="text-sm font-semibold text-light-4">
+        <div className="flex w-full flex-col gap-4">
+          <div className="text-xs font-semibold text-light-4">
             <Trans
               id="tip.description"
               message="Tip the rain pool to increase the prize pool for everyone!"
@@ -65,20 +59,19 @@ const RainTip = () => {
           </div>
 
           <div className="relative flex w-full items-center justify-between gap-2">
-            <div className="flex size-full items-center rounded bg-dark-4 px-4">
-              <Coin />
-              <Input
-                type="text"
-                id="tipAmount"
-                value={tipAmount}
-                onChange={handleInputChange}
-                inputMode="decimal"
-                placeholder={i18n._({
-                  id: "tip.amount",
-                })}
-                className="h-[44px] w-full rounded-md bg-transparent px-2 text-sm font-semibold placeholder:text-light-5"
-              />
-            </div>
+            <Input
+              icon={Coin}
+              type="text"
+              id="tipAmount"
+              value={tipAmount}
+              onChange={handleInputChange}
+              inputMode="decimal"
+              placeholder={i18n._({
+                id: "tip.amount",
+              })}
+              inputSize={"lg"}
+              variant={"tertiary"}
+            />
             <div>
               <Button
                 className="mb-0.5 h-10 w-full font-bold"

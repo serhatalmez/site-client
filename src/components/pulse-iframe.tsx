@@ -10,7 +10,7 @@ export default function PulseIframe() {
         allow="accelerometer; autoplay; camera; encrypted-media; gyroscope; payment; clipboard-read; clipboard-write"
         width="100%"
         height="100%"
-        style={{ border: "none", borderRadius: "16px" }}
+        style={{ border: "none", borderRadius: "16px", minHeight: "450px" }}
       />
     </div>
   );

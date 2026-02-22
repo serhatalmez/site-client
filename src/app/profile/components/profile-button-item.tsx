@@ -13,13 +13,13 @@ const ProfileButtonItem: React.FC<ProfileButtonItemProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-6 border-2 border-transparent rounded-lg bg-dark-1 p-6",
+        "flex items-center justify-between gap-6 border-2 border-transparent rounded-xl bg-dark-1 p-6",
         isActive && "border-white/10 bg-[#342D1B]",
         className,
       )}
     >
       <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 text-light-2">
           {icon}
           <span className="break-keep text-sm font-semibold text-light-2">
             {title}

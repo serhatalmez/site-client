@@ -8,84 +8,49 @@ import { useModal } from "@/hooks/useModal";
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
+import DiceIcon from "@/icons/dice.svg";
+import MinesIcon from "@/icons/mines.svg";
 import PlinkoIcon from "@/icons/plinko.svg";
 import RouletteIcon from "@/icons/spin.svg";
 import { commafy } from "@/utils/commafy";
 
+import { CoinDisplayer } from "../coin-displayer";
 import { LevelArea } from "../level-area";
 const chatGameMessages = {
   ROULETTE: {
     displayName: <Trans id="chat.game.roulette">Roulette</Trans>,
     icon: RouletteIcon,
     routes: ["/", "/roulette"],
-    message: [
-      <Trans key="while" id="chat.game.roulette.while">
-        while
-      </Trans>,
-      <Trans key="spinning" id="chat.game.roulette.spinning">
-        spinning
-      </Trans>,
-      <Trans key="the" id="chat.game.roulette.the">
-        the
-      </Trans>,
-      "%GAME%",
-    ],
   },
   PLINKO: {
     displayName: <Trans id="chat.game.plinko">Plinko</Trans>,
     icon: PlinkoIcon,
     routes: ["/plinko"],
-    message: [
-      <Trans key="while" id="chat.game.plinko.while">
-        while
-      </Trans>,
-      <Trans key="dropping" id="chat.game.plinko.dropping">
-        dropping
-      </Trans>,
-      "%GAME%",
-      <Trans key="balls" id="chat.game.plinko.balls">
-        balls
-      </Trans>,
-    ],
   },
   CASE_BATTLES: {
     displayName: <Trans id="chat.game.casebattles">Case Battles</Trans>,
     icon: BattlesIcon,
     routes: ["/battles"],
-    message: [
-      <Trans key="during" id="chat.game.casebattles.during">
-        during
-      </Trans>,
-      "%GAME%",
-    ],
   },
   CASES: {
     displayName: <Trans id="chat.game.cases">Cases</Trans>,
     icon: CasesIcon,
     routes: ["/cases"],
-    message: [
-      <Trans key="during" id="chat.game.cases.during">
-        during
-      </Trans>,
-      <Trans key="opening" id="chat.game.cases.opening">
-        opening
-      </Trans>,
-      "%GAME%",
-    ],
+  },
+  MINES: {
+    displayName: <Trans id="chat.game.mines">Mines</Trans>,
+    icon: MinesIcon,
+    routes: ["/mines"],
+  },
+  DICE: {
+    displayName: <Trans id="chat.game.dice">Dice</Trans>,
+    icon: DiceIcon,
+    routes: ["/dice"],
   },
   UPGRADER: {
     displayName: <Trans id="chat.game.upgrader">Upgrader</Trans>,
     icon: CasesIcon,
     routes: ["/upgrader"],
-    message: [
-      <Trans key="during" id="chat.game.upgrader.during">
-        during
-      </Trans>,
-      <Trans key="spinning" id="chat.game.upgrader.spinning">
-        spinning
-      </Trans>,
-      "%GAME%",
-    ],
   },
 };
 
@@ -101,62 +66,53 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
 
   if (!gameMode) return null;
   return (
-    <div className="relative flex w-full flex-col gap-4 rounded-lg border border-light-5 bg-gradient-to-r from-dark-1 to-[#292F40] p-3">
-      <div className="absolute left-0 top-0 size-full overflow-hidden">
+    <div className="relative flex w-full flex-col gap-4 rounded-lg border-l-2 border-green-5 bg-gradient-to-r from-[#114730] to-dark-1 p-3 pl-14">
+      <div className="absolute left-0 top-0 h-full w-[52px]">
         <Image
-          src="https://cdn.csgold.bet/assets/v2/chat/polkadot.png"
-          alt=""
+          src={"/assets/chat/chat_trophy.webp"}
+          alt="trophy"
           fill
-          className="object-cover opacity-30 bg-blend-color-dodge"
+          className="h-full w-full object-cover"
         />
       </div>
-      <div className="z-10 flex items-center gap-1.5">
-        {gameMode && (
-          <>
-            <gameMode.icon className="size-3 text-yellow-2" />
-            <span className="text-xs font-semibold text-light-1">
-              {gameMode.displayName}
-            </span>
-          </>
-        )}
-      </div>
-      <div className="z-10 -mt-2 flex flex-wrap items-center gap-2 gap-x-1 break-words text-xs font-semibold text-light-2">
-        {users?.map((user, index) => (
-          <div
-            key={index}
-            className="flex w-fit items-center justify-center gap-1 text-light-2"
-            onClick={() =>
-              otherProfile.openModal({
-                userId: user.id,
-              })
-            }
-          >
-            <Image
-              className="rounded"
-              src={user.avatar}
-              alt={user?.username ?? "User Avatar"}
-              width={14}
-              height={14}
-            />
-            {user.username}
-            <LevelArea
-              level={user.currentLevel.Level}
-              rank={user.currentLevel.Tier}
-              role={user.role}
-              size="sm"
-            />
+      <div className="z-10 flex flex-col gap-2 text-xs font-semibold text-light-1">
+        <div className="flex items-center gap-1">
+          {users?.map((user, index) => (
+            <div
+              key={index}
+              className="flex w-fit items-center justify-center gap-2 text-light-1"
+              onClick={() =>
+                otherProfile.openModal({
+                  userId: user.id,
+                })
+              }
+            >
+              <LevelArea
+                level={user.currentLevel.level}
+                rank={user.currentLevel.tier}
+                role={user.role}
+                size={"md"}
+              />
+              <p className="text-sm">{user.username}</p>
 
-            {index < (users.length ?? 0) - 1 && (
-              <span className="text-light-2"> & </span>
+              {index < (users.length ?? 0) - 1 && (
+                <span className="text-light-2"> & </span>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="flex justify-between items-center">
+          <CoinDisplayer amount={prize} animate />
+          <div className="z-10 flex items-center gap-1.5 text-light-3">
+            {gameMode && (
+              <>
+                <gameMode.icon className="size-3" />
+                <span className="text-xs font-medium">
+                  {gameMode.displayName}
+                </span>
+              </>
             )}
           </div>
-        ))}
-        <span>
-          <Trans id="chat.user.won">won</Trans>
-        </span>
-        <div className="flex items-center gap-1 break-words text-white">
-          <Coin />
-          <span>{commafy(prize)}</span>
         </div>
       </div>
     </div>

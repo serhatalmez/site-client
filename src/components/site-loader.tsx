@@ -5,6 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 
+import SpritePlayer from "./sprite-player";
 import { SpriteSheetAnimation } from "./sprite-sheet-animation";
 
 const SiteLoader = () => {
@@ -15,15 +16,14 @@ const SiteLoader = () => {
       )}
     >
       <SpriteSheetAnimation
-        frameDuration={14}
-        height={360}
-        location={"/assets/logo_sprite.webp"}
-        startFrame={0}
-        totalFrames={150}
-        isLooping={true}
-        width={360}
-        rows={14}
-        columns={11}
+        src={"/assets/logo_sprite.webp"}
+        frameDuration={30}
+        className="!size-96"
+        totalFrames={76}
+        width={384}
+        height={384}
+        columns={10}
+        loop={true}
       />
     </div>
   );

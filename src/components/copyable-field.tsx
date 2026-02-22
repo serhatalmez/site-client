@@ -68,7 +68,7 @@ const CopyableField = ({
         className={cn(
           "truncate text-sm font-semibold",
           className,
-          color || "text-light-5",
+          color || "text-light-4",
         )}
         title={text || "Not available"}
       >

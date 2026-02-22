@@ -1,16 +1,25 @@
 import { ConfigurableSnow } from "@/components/snow-assets";
+import ClockIcon from "@/icons/clock.svg";
+import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 import { useEffect, useRef } from "react";
 
 interface LBHeaderTimerProps {
   endDate: string | null;
+  showText?: boolean;
+  textSize?: "sm" | "lg";
 }
 
-const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
+const LBHeaderTimer = ({
+  endDate,
+  showText = true,
+  textSize = "lg",
+}: LBHeaderTimerProps) => {
   const daysRef = useRef<HTMLSpanElement>(null);
   const hoursRef = useRef<HTMLSpanElement>(null);
   const minutesRef = useRef<HTMLSpanElement>(null);
   const secondsRef = useRef<HTMLSpanElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateTimer = () => {
@@ -42,6 +51,14 @@ const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
         if (hoursRef.current) hoursRef.current.textContent = hours;
         if (minutesRef.current) minutesRef.current.textContent = minutes;
         if (secondsRef.current) secondsRef.current.textContent = seconds;
+
+        const totalMinutes = 1440; // TODO: This should be dynamic based on event duration
+        const remainingMinutes =
+          parseInt(hours) * 60 + parseInt(minutes) + parseInt(seconds) / 60;
+        const progress = (remainingMinutes / totalMinutes) * 100;
+        if (progressRef.current) {
+          progressRef.current.style.width = `${progress}%`;
+        }
       }
     };
 
@@ -51,7 +68,7 @@ const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
     return () => clearInterval(timer);
   }, [endDate]);
   return (
-    <div className="relative pointer-events-none flex w-fit select-none items-center justify-center gap-4 rounded-full bg-dark-1 px-6 py-3">
+    <div className="relative pointer-events-none flex flex-col select-none items-center justify-center gap-2 h-full">
       {settings.eventMode === "xmas" && (
         <ConfigurableSnow
           variant="2" // center
@@ -59,37 +76,120 @@ const LBHeaderTimer = ({ endDate }: LBHeaderTimerProps) => {
           className="absolute !w-20 top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
         />
       )}
-      <div className="flex items-center gap-2 uppercase">
-        <span
-          className="text-lg font-bold tabular-nums text-light-2"
-          ref={daysRef}
-        ></span>
-        <span className="text-base text-light-3 max-md:text-[10px]">DAYS</span>
+      {showText && (
+        <p className="text-light-4 text-sm font-semibold">Ends in:</p>
+      )}
+      <div className="flex items-center gap-2">
+        <ClockIcon className="size-4 text-light-4 mt-0.5" />
+        <div className="flex items-center justify-center gap-4 font-bungee">
+          <div className="flex items-center gap-0.5 uppercase">
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              ref={daysRef}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              00
+            </span>
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              D
+            </span>
+          </div>
+          <div className="flex items-center gap-0.5 uppercase">
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              ref={hoursRef}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              00
+            </span>
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              H
+            </span>
+          </div>
+          <div className="flex items-center gap-0.5 uppercase">
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              ref={minutesRef}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              00
+            </span>
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              M
+            </span>
+          </div>
+          <div className="flex items-center gap-0.5 uppercase">
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              ref={secondsRef}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              00
+            </span>
+            <span
+              className={cn(
+                "text-lg font-bold tabular-nums text-light-1",
+                textSize === "sm" ? "text-sm" : "text-lg",
+              )}
+              style={{
+                textShadow: "0px 3px 0 #707070",
+              }}
+            >
+              S
+            </span>
+          </div>
+        </div>
       </div>
-      <div className="flex items-center gap-2 uppercase">
-        <span
-          className="text-lg font-bold tabular-nums text-light-2"
-          ref={hoursRef}
-        ></span>
-        <span className="text-base text-light-3 max-md:text-[10px]">HOURS</span>
-      </div>
-      <div className="flex items-center gap-2 uppercase">
-        <span
-          className="text-lg font-bold tabular-nums text-light-2"
-          ref={minutesRef}
-        ></span>
-        <span className="text-base text-light-3 max-md:text-[10px]">
-          MINUTES
-        </span>
-      </div>
-      <div className="flex items-center gap-2 uppercase">
-        <span
-          className="text-lg font-bold tabular-nums text-light-2"
-          ref={secondsRef}
-        ></span>
-        <span className="text-base text-light-3 max-md:text-[10px]">
-          SECONDS
-        </span>
+      <div className="w-full bg-dark-1 rounded-full h-1">
+        <div
+          ref={progressRef}
+          className="bg-green-5 h-full rounded-full transition-all"
+          style={{ width: "0%" }}
+        />
       </div>
     </div>
   );

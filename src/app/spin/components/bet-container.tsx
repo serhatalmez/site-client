@@ -19,12 +19,11 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackBet, trackButtonClick } from "@/utils/google";
 import {
   colorToClassName,
-  colorToPlayedClassName,
-  colorToTileImageBorderClassName,
   getBaitAdditionalColor,
   numberToColorWihoutBait,
 } from "@/utils/number-to-color";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
 import BetListItem from "./bet-list-item";
 import { getMultiplierColor } from "./helpers/bet-container-utils";
 import { getBetsWithColor } from "./helpers/utils";
@@ -36,17 +35,17 @@ interface IColorsThatPlayed {
 
 const tileImages = {
   [RouletteColorsEnum.RED]: [
-    "/assets/spin_tiles/T.webp",
-    "/assets/spin_tiles/T_Bait.webp",
+    "/assets/spin_tiles/T.png",
+    "/assets/spin_tiles/T_Bait.png",
   ],
   [RouletteColorsEnum.BLACK]: [
-    "/assets/spin_tiles/CT.webp",
-    "/assets/spin_tiles/CT_Bait.webp",
+    "/assets/spin_tiles/CT.png",
+    "/assets/spin_tiles/CT_Bait.png",
   ],
-  [RouletteColorsEnum.GOLD]: ["/assets/spin_tiles/Gold.webp"],
+  [RouletteColorsEnum.GOLD]: ["/assets/spin_tiles/Gold.png"],
   [RouletteColorsEnum.BAIT]: [
-    "/assets/spin_tiles/T_Bait.webp",
-    "/assets/spin_tiles/CT_Bait.webp",
+    "/assets/spin_tiles/T_Bait.png",
+    "/assets/spin_tiles/CT_Bait.png",
   ],
 };
 
@@ -136,7 +135,7 @@ const BetContainer = ({
 
   return (
     <div className="mt-3 flex w-full flex-col gap-3 lg:mt-8">
-      <div className="grid grid-cols-4 justify-normal gap-2 lg:gap-3">
+      <div className="grid grid-cols-4 justify-normal gap-2">
         {Object.values(RouletteColorsEnum).map((color, index) => {
           return (
             <div
@@ -144,22 +143,21 @@ const BetContainer = ({
               className="relative flex flex-col items-center"
             >
               <Button
+                needsAuth
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
-                  `relative !opacity-100 !shadow-none overflow-hidden z-10 flex  w-full transition-all duration-200
-                  items-center justify-between rounded-lg px-4 sm:h-[160px] h-[160px] md:h-[96px] lg:h-[60px] md:flex-row flex-col  md:py-0 py-4 md:w-full group`,
+                  `relative !shadow-none overflow-hidden z-10 flex h-[96px] lg:h-[62px] py-4 w-full transition-all duration-200 items-center justify-between rounded-lg !p-4 md:flex-row flex-col group`,
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold" | "bait",
                   ),
-                  colorsThatPlayed.some((bet) => bet.color === color) &&
-                    colorToPlayedClassName(
-                      color.toLowerCase() as "red" | "black" | "gold" | "bait",
-                    ),
+                )}
+                data-placed={colorsThatPlayed.some(
+                  (bet) => bet.color === color,
                 )}
                 disabled={round.state !== RouletteStatesEnum.PREPARATION}
               >
-                <div className="flex size-full flex-col items-center justify-center lg:flex-row lg:justify-between">
-                  <div className="flex w-auto flex-col items-center gap-4 text-base md:flex-row lg:mt-0 ">
+                <div className="flex size-full flex-col items-center justify-center lg:flex-row lg:justify-between max-lg:gap-2">
+                  <div className="flex w-auto flex-col items-center lg:gap-4 text-base lg:flex-row lg:mt-0 ">
                     <div className="inline-flex items-center">
                       {tileImages[color].map((tileImage, idx) => (
                         <Image
@@ -167,16 +165,7 @@ const BetContainer = ({
                           className={cn(
                             "relative z-0 size-8",
                             color,
-                            idx !== 0 &&
-                              "-ml-2 rounded-[18px] size-[36px] z-10",
-                            idx !== 0 &&
-                              colorToTileImageBorderClassName(
-                                color.toLowerCase() as
-                                  | "red"
-                                  | "black"
-                                  | "gold"
-                                  | "bait",
-                              ),
+                            idx !== 0 && "-ml-2 rounded-full size-8 z-10",
                           )}
                           width={32}
                           height={32}
@@ -189,17 +178,14 @@ const BetContainer = ({
                       ))}
                     </div>
 
-                    <span className="truncate text-sm text-white/60">
+                    <span className="text-sm font-semibold">
                       {colorsThatPlayed.some((bet) => bet.color === color) ? (
-                        <div className="flex flex-col items-center gap-4 md:flex-row">
-                          <div className="flex flex-col items-center gap-1 md:flex-row">
-                            <span className="flex text-white/50 ">BET</span>
-                            <span className="flex text-white/50 ">PLACED</span>
-                          </div>
-                        </div>
+                        <span className="flex flex-col items-center gap-1 text-light-2">
+                          BET PLACED
+                        </span>
                       ) : (
-                        <span className="flex flex-col items-center gap-1 text-white/50 md:flex-row md:items-start">
-                          <Trans id="spin.colors.play">PLAY </Trans>
+                        <span className="font-semibold text-light-1">
+                          <Trans id="spin.colors.bet">BET</Trans>{" "}
                           <span>
                             {
                               rouletteColors[
@@ -212,21 +198,16 @@ const BetContainer = ({
                     </span>
                   </div>
 
-                  <div className="flex flex-col items-center lg:flex-row lg:gap-4">
+                  <div className="flex flex-col items-center lg:flex-row lg:gap-2">
                     {colorsThatPlayed.some((bet) => bet.color === color) && (
-                      <div className="flex items-center gap-1">
-                        <span className="text-sm text-white">
-                          <AnimatedNumber
-                            value={
-                              colorsThatPlayed.find(
-                                (bet) => bet.color === color,
-                              )?.amount || 0
-                            }
-                            showCoins
-                            className="mt-1.5"
-                          />
-                        </span>
-                      </div>
+                      <CoinDisplayer
+                        amount={
+                          colorsThatPlayed.find((bet) => bet.color === color)
+                            ?.amount || 0
+                        }
+                        animate
+                        size={"sm"}
+                      />
                     )}
                     <div
                       className={cn(
@@ -241,7 +222,7 @@ const BetContainer = ({
                   </div>
                 </div>
               </Button>
-              <div className="mt-3 flex w-full justify-center">
+              <div className="mt-2 flex w-full justify-center">
                 <BetListItem
                   key={color}
                   color={color}
@@ -263,3 +244,4 @@ const BetContainer = ({
 };
 
 export { BetContainer };
+

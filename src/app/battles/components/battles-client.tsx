@@ -3,15 +3,17 @@
 import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
+import {
+  BATTLE_LIST_SORT_OPTIONS,
+  BATTLES_QUERY_KEYS,
+} from "@/features/battles/constants";
 import { getActiveBattles, getMeBattles } from "@/features/battles/domain";
 import type {
   CaseBattleInterface,
   DetailedBattleUserInterface,
-  SortOption,
 } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
@@ -20,20 +22,37 @@ import { getPaginationRange } from "@/utils/pagination";
 
 import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
-import { BattlesSkeleton } from "./battles-skeleton";
+import Loading from "@/app/loading";
+import { socket } from "@/config/socket";
+import { ERoomType } from "@/features/app/constants/rooms";
 
 export function BattlesClient() {
   const queryClient = useQueryClient();
 
-  const [currentSort, setCurrentSort] = useState<SortOption>("LATEST");
+  const [currentSort, setCurrentSort] =
+    useState<keyof typeof BATTLE_LIST_SORT_OPTIONS>("LATEST");
   const [activeTab, setActiveTab] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
 
   useJoinRoom("case");
 
+  useEffect(() => {
+    socket.emit("join_room", {
+      roomType: ERoomType.SERVICE,
+      value: "case",
+    });
+
+    return () => {
+      socket.emit("leave_room", {
+        roomType: ERoomType.SERVICE,
+        value: "case",
+      });
+    };
+  }, []);
+
   const getSortParams = (
-    sortOption: SortOption,
+    sortOption: keyof typeof BATTLE_LIST_SORT_OPTIONS,
   ): { sortBy: string; sortType: "asc" | "desc" } => {
     switch (sortOption) {
       case "LATEST":
@@ -240,34 +259,34 @@ export function BattlesClient() {
 
       {activeTab === 0 ? (
         isLoading || !data?.data ? (
-          <BattlesSkeleton count={5} isHistory={false} />
+          <Loading />
         ) : (
           <BattlesList battles={data?.data} />
         )
       ) : (
         <>
           {isLoading ? (
-            <BattlesSkeleton count={5} isHistory={true} />
+            <Loading />
           ) : historyData?.data && historyData.data?.battles.length > 0 ? (
             <div className="flex flex-col gap-4">
               <BattlesList
                 battles={historyData?.data.battles}
                 isHistory={true}
               />
-              <div className="mt-4 flex flex-col items-center justify-between p-4 sm:flex-row">
+              <div className="flex flex-col items-center justify-between sm:flex-row">
                 <div className="flex w-full items-center justify-between">
-                  <div className="flex-1 text-sm text-muted-foreground">
+                  <span className="text-sm text-light-4 font-medium">
                     {historyData?.data?.battles.length > 0 ? (
                       <>
-                        <Trans id="battles.total"> Total Battles </Trans>
-                        <span className="text-white">
-                          {historyData?.data?.battles.length}{" "}
+                        <span className="text-white font-semibold">
+                          {historyData?.data?.battles.length}
                         </span>{" "}
+                        <Trans id="battles.total">Total Battles</Trans>
                       </>
                     ) : (
                       <Trans id="battles.no_entries">No entries found</Trans>
                     )}
-                  </div>
+                  </span>
                 </div>
                 <div className="flex w-full items-center justify-end gap-2">
                   <div className="flex items-center space-x-1 rounded p-1">
@@ -284,7 +303,7 @@ export function BattlesClient() {
                         pageNum === -1 ? (
                           <span
                             key={`ellipsis-${index}`}
-                            className="px-2 text-muted-foreground"
+                            className="px-2 text-light-4"
                           >
                             ...
                           </span>

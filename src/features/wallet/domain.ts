@@ -4,7 +4,7 @@ import { api } from "@/config/api";
 import type {
   CryptoAddressResponseType,
   RequiredWagerResponseType,
-  WalletMethodType,
+  WalletMethodsType,
   WithdrawFeeLevelEnum,
 } from "@/features/wallet/types";
 import type { APIResponse } from "@/types/api";
@@ -27,7 +27,7 @@ const tipUser = async ({
 
 const getMethods = async (region: string) => {
   return (
-    await api.get<APIResponse<WalletMethodType[]>>(
+    await api.get<APIResponse<WalletMethodsType>>(
       `wallet/methods?region=${region}`,
     )
   ).data;

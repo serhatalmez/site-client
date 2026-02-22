@@ -385,7 +385,7 @@ const DebugContainer = ({
             type="checkbox"
             checked={toggle.checked}
             onChange={(e) => toggle.onChange(e.target.checked)}
-            className="size-3 rounded border-dark-3 bg-dark-2 text-yellow-2 focus:ring-yellow-2"
+            className="size-3 rounded border-dark-3 bg-dark-2 text-primary focus:ring-primary"
           />
           {toggle.label}
         </label>

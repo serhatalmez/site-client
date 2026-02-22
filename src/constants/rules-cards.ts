@@ -2,7 +2,7 @@ import { msg } from "@lingui/core/macro";
 import { Ban } from "lucide-react";
 
 import Support from "@/icons/support.svg";
-import UserSafety from "@/icons/user-safety.svg";
+import UserSafety from "@/icons/safe.svg";
 
 const GameRulesCards = {
   CHAT: {

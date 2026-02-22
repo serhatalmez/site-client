@@ -9,6 +9,8 @@ interface ItemNameProps {
   spinItem?: boolean;
   color?: string;
   displayWearContainer?: boolean;
+  itemNameStyles?: string;
+  skinNameStyles?: string;
 }
 
 interface ItemComponents {
@@ -79,6 +81,8 @@ export const ItemName: React.FC<ItemNameProps> = ({
   color,
   spinItem,
   displayWearContainer = true,
+  itemNameStyles = "text-light-3",
+  skinNameStyles,
 }) => {
   breakLine = breakLine || spinItem;
 
@@ -91,41 +95,37 @@ export const ItemName: React.FC<ItemNameProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center size-auto gap-0.5 relative",
+        "flex items-center size-auto relative",
         breakLine ? "flex-col" : "flex-row items-center",
         spinItem && "flex-col justify-center",
         className,
       )}
     >
       {displayWearContainer && (
-        <div
+        <span
           className={cn(
-            "flex w-full flex-row justify-center gap-1 truncate font-medium text-white !leading-tight",
-            spinItem ? "max-md:text-xs text-sm" : "text-xs",
+            "inline-flex w-full flex-row justify-center gap-1 truncate font-medium text-white text-xs",
+            itemNameStyles,
           )}
         >
           {components.isStatTrak && (
-            <div className="truncate font-medium text-[#CF6A32]">ST</div>
+            <span className="truncate text-[#CF6A32]">ST</span>
           )}
 
           {components.isSouvenir && (
-            <div className="truncate font-medium text-yellow-3">SV</div>
+            <span className="truncate text-yellow-3">SV</span>
           )}
 
-          <div className={"truncate font-medium text-foreground"}>
-            {components.weaponName}
-          </div>
-        </div>
+          <span className={"truncate"}>{components.weaponName}</span>
+        </span>
       )}
 
       <span
         className={cn(
-          "w-full truncate text-ellipsis px-2 text-center font-semibold text-white !leading-tight",
-          spinItem ? "max-md:text-sm text-base" : "text-sm",
+          "w-full truncate text-ellipsis px-1 text-sm text-center font-semibold text-white text-nowrap",
+          skinNameStyles,
         )}
-        style={{
-          color: colorSet?.main || "white",
-        }}
+        style={{ color: colorSet.main }}
       >
         {components.skinName}
       </span>

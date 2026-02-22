@@ -22,8 +22,7 @@ const resultCircleStyles = (type: UpgraderResultType) => {
     default:
       return {
         mainBackground: "linear-gradient(180deg, #393939 0%, #1F1F1F 100%)",
-        middleCircleBackground:
-          "radial-gradient(50% 50% at 50% 50%, #1C1E27 0%, #15171D 100%)",
+        middleCircleBackground: "#0E1212",
         circleBackground: "linear-gradient(180deg, #20232D 0%, #15171E 100%)",
       };
   }
@@ -52,4 +51,5 @@ export const UPGRADER_QUERY_KEYS = {
   SKINS: "UPGRADER_SKINS",
 };
 
-export { FAST_SPIN_DURATION, resultCircleStyles, SPIN_DURATION, WheelColorset, MAX_TICKET };
+export { FAST_SPIN_DURATION, MAX_TICKET, resultCircleStyles, SPIN_DURATION, WheelColorset };
+

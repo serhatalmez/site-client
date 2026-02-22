@@ -3,6 +3,7 @@ import type { SortingState } from "@tanstack/react-table";
 import {
   getBattleHistory,
   getCaseHistory,
+  getDiceHistory,
   getMinesHistory,
   getRouletteHistory,
   getUpgraderHistory,
@@ -42,18 +43,7 @@ Note: The BAIT dual classification system (T or CT) takes effect after May 27, 2
 </iframe>',
     history: getRouletteHistory,
   },
-
-  /*   {
-    title: "Plinko",
-    description: `Our Plinko game ensures fairness by using a combination of server-generated randomness and chosen client seed.<br /><br />
-When a new round starts, our server creates a random seed receives the set client seed. We combine our secret server seed with this public seed to generate the final random number for the Plinko drop.<br /><br />
-In our Plinko game:<br />
-• The ball can land in any of the slots, each with a different payout.`,
-    iframe:
-      '<iframe  scrolling="no" title="Untitled" src="https://codepen.io/zntj/embed/GRVWWVm?default-tab=js%2Cresult&theme-id=dark"  loading="lazy">\
-</iframe>',
-    history: getPlinkoHistory,
-  }, */ {
+ {
     title: "Case Battle",
     description: `Our Case Battle game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
 When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
@@ -105,6 +95,18 @@ If the Server Seed appears in red in the table, it’s shown as a hash; reveal t
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/myeXqgd?default-tab=html%2Cresult&theme-id=dark' </iframe>",
     history: getUpgraderHistory,
+  },
+  {
+    title: "Dice",
+    description: `Our Dice game ensures fairness by using a combination of server-generated randomness and chosen client seed.<br /><br />
+    We combine our secret server seed with your client seed to generate a fair and verifiable random number for each roll.<br /><br />
+    In our Dice game:<br />
+    • A random number from 0.00 to 99.99 is generated.<br />
+    • If the rolled number falls within your selected target range, you win the corresponding payout multiplier.<br /><br />
+    If you see a red Server Seed in the table below, it's in hashed form. To view the unhashed version, visit your profile and change your client seed.<br /><br />`,
+    iframe:
+      "<iframe src='https://codepen.io/zntj/embed/azZeNJP?default-tab=html%2Cresult&theme-id=dark'></iframe>",
+    history: getDiceHistory,
   },
 ];
 

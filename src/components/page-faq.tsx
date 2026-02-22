@@ -14,7 +14,7 @@ export default function PageFAQ({ data }: Props) {
   if (!data?.faqTitle || !data?.faqItems) return <></>;
 
   return (
-    <div className="relative bg-dark-2 rounded-lg p-4 pb-0 overflow-hidden">
+    <div className="relative bg-dark-1 rounded-lg p-4 pb-0 overflow-hidden">
       <input type="checkbox" id="faq-expand-toggle" className="peer hidden" />
 
       <label

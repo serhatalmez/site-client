@@ -21,7 +21,7 @@ import type { VaultType } from "@/features/vault/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import Deposit from "@/icons/deposit.svg";
-import Lock from "@/icons/lock.svg";
+import Lock from "@/icons/tier_locked.svg";
 import Withdraw from "@/icons/withdraw.svg";
 import { commafy } from "@/utils/commafy";
 
@@ -34,6 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { CoinDisplayer } from "../coin-displayer";
 
 const Vault = () => {
   const { isOpen, closeModal } = useModal(EModalType.VAULT);
@@ -73,6 +74,7 @@ const Vault = () => {
         return;
       }
       setVault(response.data);
+      setAmount("0");
     },
   });
 
@@ -85,6 +87,7 @@ const Vault = () => {
       }
 
       setVault(response.data);
+      setAmount("0");
     },
   });
 
@@ -118,12 +121,12 @@ const Vault = () => {
       if (Number(amount) > balance) {
         return;
       }
-      await depositVault.mutate(amount);
+      depositVault.mutate(amount);
     } else {
       if (Number(amount) > Number(vaultBalance)) {
         return;
       }
-      await withdrawVault.mutate(amount);
+      withdrawVault.mutate(amount);
     }
 
     setAmount("0");
@@ -159,68 +162,79 @@ const Vault = () => {
 
   return (
     <Modal
-      className="absolute flex md:top-24 md:!max-w-[25rem]"
+      className="md:!w-[25rem]"
       isOpen={isOpen}
       onClose={closeModal}
-      title={<Trans id="vault.myVault">My Vault</Trans>}
-      layoutClassName="md:!justify-center"
+      title={<Trans id="vault.gemVault">Gem Vault</Trans>}
+      fixed
     >
       <div className="flex size-full flex-col">
         <Tabs
           currentIndex={currentIndex}
           onTabChange={setCurrentIndex}
+          buttonClassName="h-8 rounded-lg"
+          tabsClassName="rounded-xl"
+          variant="gray"
+          additionalContent={
+            <div className="flex w-full items-center justify-between mb-2">
+              <div className="flex w-full flex-col gap-3">
+                <Label className="text-light-4 text-xs font-semibold">
+                  <Trans id="vault.accountBalance">Account Balance</Trans>
+                </Label>
+                <CoinDisplayer amount={Number(balance)} size={"lg"} />
+              </div>
+              <div className="flex w-full flex-col gap-3 items-end">
+                <Label className="text-light-4 text-xs font-semibold">
+                  <Trans id="vault.vaultBalance">Vault Balance</Trans>
+                </Label>
+                <CoinDisplayer amount={Number(vaultBalance)} size={"lg"} />
+              </div>
+            </div>
+          }
           tabs={[
             {
               name: <Trans id="vault.deposit">Deposit</Trans>,
               icon: Deposit,
               content: (
-                <div className="flex w-full flex-col gap-6">
-                  <div className="flex w-full flex-col gap-3">
-                    <div className="flex w-full flex-col gap-1">
-                      <Label>
-                        {" "}
-                        <Trans id="vault.accountBalance">Account balance</Trans>
-                      </Label>
-                      <div className="flex items-center gap-1">
-                        <Coin className="size-6" />
-                        <span className="text-xl font-semibold text-white">
-                          {commafy(balance ?? 0)}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
+                <div className="flex w-full flex-col gap-4">
                   <div className="flex flex-col gap-3">
-                    <Label>
+                    <Label className="text-light-4 font-semibold text-xs">
                       <Trans id="vault.depositAmount">Deposit Amount</Trans>
                     </Label>
 
-                    <div className="flex flex-row gap-3">
-                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
-                        <Coin className="mr-1 size-8 text-yellow-2" />
-                        <Input
-                          value={amount}
-                          onChange={(e) => setAmount(e.target.value)}
-                          variant="transparent"
-                          placeholder={i18n._({
-                            id: "vault.input.amount",
-                            message: "Type amount",
-                          })}
-                          type="number"
-                          min="0"
-                        />
-                        <Button variant="ghost" onClick={handleMaxClick}>
-                          Max
-                        </Button>
-                      </div>
+                    <div className="flex flex-row gap-2">
+                      <Input
+                        value={amount}
+                        icon={Coin}
+                        inputSize={"lg"}
+                        onChange={(e) => setAmount(e.target.value)}
+                        placeholder={i18n._({
+                          id: "vault.input.amount",
+                          message: "Type amount",
+                        })}
+                        variant={"tertiary"}
+                        type="number"
+                        min="0"
+                        right={
+                          <Button
+                            variant="ghost"
+                            onClick={handleMaxClick}
+                            className="pr-1"
+                          >
+                            Max
+                          </Button>
+                        }
+                      />
 
                       <Button
-                        className="w-24"
+                        className="h-10 min-w-24"
                         onClick={handleTransaction}
+                        variant={"green"}
                         disabled={
                           !amount ||
                           Number(amount) <= 0 ||
-                          Number(amount) > balance
+                          Number(amount) > balance ||
+                          depositVault.isPending
                         }
                       >
                         <Trans id="vault.deposit">Deposit</Trans>
@@ -229,14 +243,18 @@ const Vault = () => {
                   </div>
 
                   <div>
-                    <Label>
+                    <Label className="text-light-4 font-semibold text-xs">
                       <Trans id="vault.lockVault">Lock Vault</Trans>
                     </Label>
 
-                    <div className="mt-2 flex flex-row gap-3">
-                      <div className="flex w-full gap-3">
+                    <div className="mt-2 flex flex-row gap-2">
+                      <div className="flex w-full gap-1">
                         <Select onValueChange={(value) => setDays(value)}>
-                          <SelectTrigger wrapperClassName="w-full">
+                          <SelectTrigger
+                            wrapperClassName="w-full"
+                            variant="secondaryNew"
+                            className="hover:bg-dark-2"
+                          >
                             <SelectValue placeholder="0" />
                           </SelectTrigger>
                           <SelectContent>
@@ -248,7 +266,11 @@ const Vault = () => {
                           </SelectContent>
                         </Select>
                         <Select onValueChange={(value) => setHours(value)}>
-                          <SelectTrigger wrapperClassName="w-full">
+                          <SelectTrigger
+                            wrapperClassName="w-full"
+                            variant="secondaryNew"
+                            className="hover:bg-dark-2"
+                          >
                             <SelectValue placeholder="0" />
                           </SelectTrigger>
                           <SelectContent>
@@ -267,7 +289,8 @@ const Vault = () => {
                         disabled={
                           isLocked() ||
                           (!days && !hours) ||
-                          Number(days) * 24 + Number(hours) > 720
+                          Number(days) * 24 + Number(hours) > 720 ||
+                          lockVault.isPending
                         }
                         className="h-10 min-w-24"
                       >
@@ -281,18 +304,14 @@ const Vault = () => {
                         {new Date(lockUntil).toLocaleString()}
                       </span>
                     )}
-                    <div className="mt-6 flex flex-col gap-1.5">
-                      <Label>
-                        <Trans id="vault.note">Note</Trans>
-                      </Label>
-                      <p className="text-xs text-foreground">
-                        <Trans id="vault.noteDescription">
-                          Your vault will be locked until the selected time
-                          period ends. You won&apos;t be able to withdraw your
-                          funds.
-                        </Trans>
-                      </p>
-                    </div>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <p className="text-xs text-light-4 font-medium leading-relaxed">
+                      <Trans id="vault.noteDescription">
+                        Your vault will be locked until the selected time period
+                        ends. You won&apos;t be able to withdraw your funds.
+                      </Trans>
+                    </p>
                   </div>
                 </div>
               ),
@@ -301,46 +320,37 @@ const Vault = () => {
               name: <Trans id="vault.withdraw">Withdraw</Trans>,
               icon: Withdraw,
               content: (
-                <div className="flex w-full flex-col gap-6 pb-1">
-                  <div className="flex w-full flex-col gap-3">
-                    <div className="flex w-full flex-col gap-1">
-                      <Label>
-                        <Trans id="vault.balance">Vault balance</Trans>
-                      </Label>
-                      <div className="flex items-center gap-1">
-                        <Coin className="size-6" />
-                        <span className="text-xl font-semibold text-white">
-                          {commafy(Number(vaultBalance) ?? 0)}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                <div className="flex w-full flex-col gap-4">
                   <div className="flex flex-col gap-3">
-                    <Label>
-                      <Trans id="vault.depositAmount">Deposit Amount</Trans>
+                    <Label className="text-light-4 text-xs font-semibold">
+                      <Trans id="vault.withdrawAmount">Withdraw Amount</Trans>
                     </Label>
 
-                    <div className="flex flex-row gap-3">
-                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
-                        <Coin className="mr-1 size-8 text-yellow-2" />
-                        <Input
-                          value={amount}
-                          onChange={(e) => setAmount(e.target.value)}
-                          variant="transparent"
-                          placeholder={i18n._({
-                            id: "vault.input.amount",
-                            message: "Type amount",
-                          })}
-                          type="number"
-                          min="0"
-                        />
-                        <Button variant="ghost" onClick={handleMaxClick}>
-                          Max
-                        </Button>
-                      </div>
+                    <div className="flex flex-row gap-2">
+                      <Input
+                        value={amount}
+                        inputSize={"lg"}
+                        variant={"tertiary"}
+                        icon={Coin}
+                        onChange={(e) => setAmount(e.target.value)}
+                        right={
+                          <Button
+                            variant="ghost"
+                            onClick={handleMaxClick}
+                            className="pr-1"
+                          >
+                            Max
+                          </Button>
+                        }
+                        placeholder={i18n._({
+                          id: "vault.input.amount",
+                          message: "Type amount",
+                        })}
+                        type="number"
+                        min="0"
+                      />
 
                       <Button
-                        className="w-32"
                         onClick={handleTransaction}
                         disabled={
                           !amount ||
@@ -348,6 +358,7 @@ const Vault = () => {
                           Number(amount) > Number(vaultBalance) ||
                           isLocked()
                         }
+                        className="h-10 min-w-24"
                       >
                         <Trans id="vault.withdraw">Withdraw</Trans>
                       </Button>

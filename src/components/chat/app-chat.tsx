@@ -23,15 +23,20 @@ import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
 
+import Chat from "@/icons/chat.svg";
+import { settings } from "@/utils/settings";
 import { Sidebar, SidebarContent } from "../ui/sidebar";
 import { ChatMessage } from "./app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
 import { RainPopup } from "./app-rain-popup";
+import { RainPopupSecondary } from "./app-rain-secondary";
 import { ChatInput } from "./chat-input";
+import { Button } from "../ui/button";
 
 export function AppChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [messages, setMessages] = useState<IChatMessage[]>([]);
+  const [isOpen, setIsOpen] = useState(true);
 
   const { me, onlines } = useAppStore(
     useShallow((state) => ({
@@ -102,24 +107,30 @@ export function AppChat() {
     }
   }, [messages, scrollToBottom]);
 
-  const { sidebarStates } = useAppStore(
-    useShallow((state) => ({ sidebarStates: state.sidebarStates })),
-  );
-
-  const open = useMemo(() => {
-    return sidebarStates.chat;
-  }, [sidebarStates]);
-
   const { isDesktop } = useDeviceSize();
+
+  useEffect(() => {
+    setIsOpen(isDesktop);
+  }, [isDesktop]);
+
+  useEffect(() => {
+    const unsubscribe = useAppStore.subscribe((state, prevState) => {
+      if (state.sidebarStates.chat !== prevState.sidebarStates.chat) {
+        setIsOpen(state.sidebarStates.chat);
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   useEffect(() => {
     useAppStore.setState((state) => ({
       sidebarStates: {
         ...state.sidebarStates,
-        chat: !isDesktop ? false : true,
+        chat: isOpen,
       },
     }));
-  }, [isDesktop]);
+  }, [isOpen]);
 
   const handleMention = (username: string) => {
     if (inputRef.current) {
@@ -139,55 +150,59 @@ export function AppChat() {
     }
   };
 
+  const currentTheme = settings.themeName;
+
   return (
     <div
       style={
         {
-          "--sidebar-width": "320px",
-          "--sidebar-width-icon": "280px",
+          "--sidebar-width": "var(--chat-width)",
         } as React.CSSProperties
       }
-      className={"group/sidebar-wrapper flex min-h-svh"}
+      className={"group/sidebar-wrapper relative flex z-50 h-full"}
     >
       <Sidebar
-        className="overflow-hidden !bg-dark-5"
+        className="bg-chat-background"
         collapsible="offcanvas"
         side="right"
-        open={open}
-        setOpen={(open) => {
-          useAppStore.setState((state) => ({
-            sidebarStates: {
-              ...state.sidebarStates,
-              chat: open,
-            },
-          }));
-        }}
+        open={isOpen}
+        setOpen={setIsOpen}
       >
+        <Button
+          variant={"secondary"}
+          className="absolute !top-[70vh] -left-9 pl-3 -z-10 max-lg:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <Chat />
+        </Button>
         <div
           className={
-            "relative z-20 flex h-[60px] flex-row items-center justify-between px-3"
+            "relative z-20 h-20 max-h-20 flex border-b border-dark-1 flex-col items-center justify-between px-4"
           }
         >
-          <div className="relative flex w-full items-center justify-between text-sm">
-            <ChatOverlay />
-            <RainPopup />
+          <div className="flex items-center w-full justify-between h-20 px-1">
             <span className="pl-3 text-base font-semibold text-white">
               Chat
             </span>
-            <span className="flex items-center gap-2 pr-3">
+            <div className="flex items-center gap-2 pr-3">
               <div className="relative size-1.5 rounded-full bg-green-1" />
               <span className="flex items-center gap-2 text-center text-sm font-medium text-light-3">
                 <Trans id="chat.players_count">Online: </Trans>
                 <span className="font-semibold text-white">{onlines.chat}</span>
               </span>
-            </span>
+            </div>
+          </div>
+          <div className="relative flex w-full items-center justify-between text-sm">
+            <ChatOverlay />
+            {currentTheme === "diamonds" && <RainPopup />}
+            {currentTheme === "silo" && <RainPopupSecondary />}
           </div>
         </div>
-        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden px-6 pb-6">
-          <div className="relative flex w-full flex-col items-center gap-3 px-0">
+        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden px-4 pb-4">
+          <div className="relative flex w-full flex-col items-center gap-2 px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] gap-3 w-full flex-col overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
                 <ChatMessage

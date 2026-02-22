@@ -14,6 +14,7 @@ import PrizeIcon from "@/icons/rewards_medal.svg";
 import UsersIcon from "@/icons/users.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 const OverviewStatistics = () => {
   const { data, isFetching } = useQuery({
@@ -51,18 +52,17 @@ const OverviewStatistics = () => {
     },
   ];
   return (
-    <div className="flex w-full flex-col gap-6 rounded-lg bg-dark-2 p-6">
-      <span className="text-sm font-semibold text-light-3">
-        {" "}
+    <div className="flex w-full flex-col gap-3">
+      <span className="text-xs font-semibold text-light-4">
         <Trans id="profile.stats.title">Statistics</Trans>
       </span>
       <div className="flex min-h-20 w-full items-center justify-center">
-        <div className="grid size-full grid-cols-2 gap-4 lg:grid-cols-5">
+        <div className="grid size-full grid-cols-2 gap-2 lg:grid-cols-5">
           {PROFILE_STATS_CONFIG.map((statistic, index) => (
             <div
               key={index}
               className={cn(
-                "flex w-full flex-col justify-center gap-4 rounded-lg bg-dark-1 p-4",
+                "flex w-full flex-col justify-center items-center gap-4 rounded-lg bg-dark-1 p-4",
                 // if its Total Wagered, it should be 2 columns in max-md
                 statistic.key === "totalWagered" && "col-span-2 lg:col-span-1",
               )}
@@ -73,13 +73,12 @@ const OverviewStatistics = () => {
                   {statistic.label}
                 </span>
               </div>
-              <span className="flex items-center gap-2 font-bold text-light-2">
+              <span className="flex items-center gap-2 font-bold text-light-1">
                 {isFetching ? (
                   <Loader2 className="size-6 animate-spin rounded-full" />
                 ) : (
                   <>
-                    {" "}
-                    <Coin /> {commafy(data?.data?.[statistic.key] ?? 0)}
+                    <CoinDisplayer amount={data?.data?.[statistic.key] || 0} />
                   </>
                 )}
               </span>

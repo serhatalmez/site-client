@@ -1,7 +1,8 @@
 import { DepositData } from "@/types/google";
-import type { EBattlePlayerMode } from "../battles/constants";
+import type { BattlePlayerMode } from "../battles/constants";
 
 enum GameType {
+  DICE = "DICE",
   ROULETTE = "ROULETTE",
   CASE_BATTLES = "CASE_BATTLES",
   MINES = "MINES",
@@ -14,12 +15,8 @@ interface CaseTimingsInterface {
   IDLE_DURATION: number;
   NORMAL_SPIN: number;
   NORMAL_DELAY: number;
-  GOLDEN_SPIN: number;
-  GOLDEN_DELAY: number;
   FAST_SPIN: number;
   FAST_DELAY: number;
-  FAST_GOLDEN_SPIN: number;
-  FAST_GOLDEN_DELAY: number;
   POST_GAME_SPIN: number;
   POST_GAME_DELAY: number;
   CENTER_DELAY: number;
@@ -43,8 +40,10 @@ interface IServerInfo {
     ROULETTE: number;
     UPGRADER: number;
     MINES: number;
+    DICE: number;
   };
   maxBet: {
+    DICE: number;
     MINES: number;
     UPGRADER: number;
     ROULETTE: {
@@ -54,11 +53,11 @@ interface IServerInfo {
       BAIT: number;
     };
     CASES: {
-      [EBattlePlayerMode.ONE_V_ONE]: number;
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: number;
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: number;
-      [EBattlePlayerMode.TWO_V_TWO]: number;
-      [EBattlePlayerMode.THREE_V_THREE]: number;
+      [BattlePlayerMode.ONE_V_ONE]: number;
+      [BattlePlayerMode.ONE_V_ONE_V_ONE]: number;
+      [BattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: number;
+      [BattlePlayerMode.TWO_V_TWO]: number;
+      [BattlePlayerMode.THREE_V_THREE]: number;
     };
   };
   maxPayout: {

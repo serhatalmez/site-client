@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
-import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import type { UpgraderInputProps } from "@/features/upgrader/types";
 import Bolt from "@/icons/bolt.svg";
 import UpgradeIcon from "@/icons/upgrader.svg";
+import { cn } from "@/lib/utils";
 
 import UpgraderRollChanger from "./upgrader-roll-changer";
 
@@ -33,14 +33,15 @@ const UpgraderInput = ({
   }, [amount]);
 
   return (
-    <div className="z-50 flex h-full flex-col items-center justify-center gap-3 rounded-b-xl bg-dark-2 p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
-      <div className="flex flex-col gap-3">
-        <div className="text-sm font-medium text-light-2">
-          <Trans id="upgrader.playAmount">Play Amount</Trans>
+    <div className="bg-dark-1 z-50 flex h-full flex-col items-center justify-center gap-4 rounded-b-xl p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
+      <div className="flex flex-col gap-3 w-full">
+        <div className="text-xs font-semibold  text-light-4">
+          <Trans id="upgrader.playAmount">Bet Amount</Trans>
         </div>
         <BetInput
           variant="no-extra-buttons"
           minAmount={minBet}
+          inputVariant="tertiary"
           maxAmount={maxBet}
           betAmount={amount}
           onBetAmountChange={setAmount}
@@ -52,21 +53,21 @@ const UpgraderInput = ({
           setTempValue={setTempValue}
         />
       </div>
-      <div className="flex w-full gap-3">
-        <UpgraderRollChanger
-          rollType={rollType}
-          setRollType={setRollType}
-          odds={odds}
-          disabled={disabled}
-          setOdds={setOdds}
-          minBet={minBet}
-          maxBet={maxBet}
-          skinValue={skinValue || null}
-        />
-      </div>
+
+      <UpgraderRollChanger
+        rollType={rollType}
+        setRollType={setRollType}
+        odds={odds}
+        disabled={disabled}
+        setOdds={setOdds}
+        minBet={minBet}
+        maxBet={maxBet}
+        skinValue={skinValue || null}
+      />
+
       <div className="flex w-full items-center justify-between gap-3">
         <Button
-          variant="flat"
+          variant="green"
           className="w-full"
           disabled={
             disabled ||
@@ -77,18 +78,20 @@ const UpgraderInput = ({
           onClick={handlePlay}
         >
           <div className="flex items-center gap-2">
-            <UpgradeIcon className="size-4" />
+            {/* <UpgradeIcon className="size-4" /> */}
             <Trans id="upgrader.play">Upgrade</Trans>
           </div>
         </Button>
         <Button
-          variant={fastMode ? "toggleEnabled" : "toggleDisabled"}
+          variant={"ghost"}
           size={"icon"}
           className="shrink-0"
           onClick={() => setFastMode(!fastMode)}
           disabled={disabled}
         >
-          <Bolt className="size-4" />
+          <Bolt
+            className={cn("text-light-4 size-4", fastMode && "text-green-5")}
+          />
         </Button>
       </div>
     </div>

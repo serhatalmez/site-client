@@ -11,6 +11,7 @@ import { useModal } from "@/hooks/useModal";
 import CloseIcon from "@/icons/close.svg";
 import Rules from "@/icons/rules.svg";
 import { cn } from "@/lib/utils";
+import { msg } from "@lingui/core/macro";
 
 interface IGameRules {
   title: MessageDescriptor;
@@ -35,52 +36,31 @@ const RulesCardModal = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      className={cn(
-        "bg-dark-2 border !border-dark-1 rounded p-6 pt-5",
-        gameInfo?.className,
-      )}
+      className={cn(gameInfo?.className)}
+      title={i18n._(gameInfo?.title || msg`Game Rules`)}
     >
-      {gameInfo && (
-        <div className="flex flex-col gap-6">
-          <div className="flex w-full items-center gap-2">
-            <Rules className="-ml-0.5 size-5 text-light-3" />
-            <span className="w-full text-base font-semibold text-white">
-              {i18n._(gameInfo.title)}
-            </span>
+      {gameInfo && gameInfo.rules && (
+        <div className="flex flex-col gap-3">
+          {gameInfo.rules.map((rule, index) => (
+            <div key={index} className="text-xs font-medium text-light-4">
+              {i18n._(rule)}
+            </div>
+          ))}
+        </div>
+      )}
+      {gameInfo && gameInfo.features && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {gameInfo.features.map((feature, index) => (
             <div
-              className="cursor-pointer text-light-5 transition-colors hover:text-yellow-2"
-              onClick={() => {
-                closeModal();
-                setGameInfo(null);
-              }}
+              key={index}
+              className="flex items-center justify-center text-light-2 gap-2 rounded-lg bg-dark-2 p-4"
             >
-              <CloseIcon className="size-3 text-light-5" />
+              <feature.icon className="size-3.5" />
+              <span className="text-sm font-semibold leading-none">
+                {i18n._(feature.text)}
+              </span>
             </div>
-          </div>
-          {gameInfo.rules && (
-            <div className="flex flex-col gap-5">
-              {gameInfo.rules.map((rule, index) => (
-                <div key={index} className="text-sm font-bold text-light-3">
-                  {i18n._(rule)}
-                </div>
-              ))}
-            </div>
-          )}
-          {gameInfo.features && (
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {gameInfo.features.map((feature, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-center gap-2 rounded-3xl border border-light-5 px-4 py-2"
-                >
-                  <feature.icon className="size-3.5 text-yellow-2" />
-                  <span className="text-xs font-medium leading-none text-light-1">
-                    {i18n._(feature.text)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
+          ))}
         </div>
       )}
     </Modal>

@@ -14,6 +14,7 @@ import { RouletteStatesEnum } from "@/features/spin/types";
 import { cn } from "@/lib/utils";
 
 import BetItem from "./bet-item";
+import { CoinDisplayer } from "@/components/coin-displayer";
 
 function BetListItem({
   color,
@@ -39,7 +40,7 @@ function BetListItem({
     <div className="flex h-fit w-full flex-col items-start rounded-lg p-0">
       <div
         className={cn(
-          "z-20 flex h-16 lg:h-12 flex-col justify-center lg:flex-row w-full items-center lg:justify-between gap-3 rounded-lg bg-dark-2 p-4",
+          "z-20 flex h-16 lg:h-12 flex-col justify-center lg:flex-row w-full items-center lg:justify-between gap-3 rounded-lg bg-[#181D22] p-4",
           betsWithColor.length > 0 && "rounded-b-none",
           index === 0 && "max-lg:rounded-tl-lg",
           index === 3 && "max-lg:rounded-tr-lg",
@@ -47,7 +48,7 @@ function BetListItem({
           index === 3 && betsWithColor.length === 0 && "max-lg:rounded-br-lg",
         )}
       >
-        <div className="text-nowrap text-[10px] font-semibold text-light-4 lg:text-xs">
+        <div className="text-nowrap font-medium text-light-3 text-xs">
           {betsWithColor.length} <Trans id="spin.players_count">Players</Trans>
         </div>
         <div className="flex items-center gap-1">
@@ -62,12 +63,12 @@ function BetListItem({
                 "opacity-30",
             )}
           >
-            <AnimatedNumber
-              className="gap-1"
-              value={
+            <CoinDisplayer
+              amount={
                 betsWithColor.reduce((acc, bet) => acc + bet.amount, 0) || 0
               }
-              showCoins
+              animate
+              size={"sm"}
             />
           </span>
         </div>

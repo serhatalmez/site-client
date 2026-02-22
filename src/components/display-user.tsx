@@ -1,22 +1,19 @@
 "use client";
+import { useAppStore } from "@/features/app/store";
+import Anon from "@/icons/anonymous.svg";
+import { Avatar, AvatarFallback, AvatarImage } from "facehash";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import type { LevelTier } from "@/features/app/constants/level";
-import { useAppStore } from "@/features/app/store";
-import Anon from "@/icons/anonymous.svg";
-
+import { LevelInfo } from "@/types/level";
 import { LevelArea } from "./level-area";
 
 type IShortUser = {
   id?: string;
   username?: string;
   avatar?: string;
-  currentLevel?: {
-    Level: number;
-    Tier: LevelTier;
-  };
+  currentLevel?: LevelInfo;
   isAnon?: boolean;
   role?: string;
   placeholder?: boolean;
@@ -76,30 +73,50 @@ const DisplayUser = ({
     >
       <div className={twMerge("flex items-center gap-2", className)}>
         {user.avatar && user.username && !isAnon && (
-          <Image
-            src={
-              user.avatar ??
-              "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
-            }
-            alt={user.username}
-            width={avatarSize || 32}
-            height={avatarSize || 32}
-            className={twMerge(
-              "overflow-hidden",
-              borderColor && `border border-${borderColor}`,
-              avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
-              onClick && "cursor-pointer",
-            )}
+          <Avatar
             onClick={onClick}
-          />
+            style={{
+              width: avatarSize || 24,
+              height: avatarSize || 24,
+            }}
+          >
+            <AvatarImage
+              src={user.avatar}
+              alt={user.username}
+              width={avatarSize || 24}
+              height={avatarSize || 24}
+              className={twMerge(
+                "overflow-hidden",
+                borderColor && `border border-${borderColor}`,
+                avatarRounded ? `rounded-${avatarRounded}` : "rounded-full",
+                onClick && "cursor-pointer",
+              )}
+            />
+            <AvatarFallback name={user.username} />
+          </Avatar>
+          // <Image
+          //   src={
+          //   }
+          //   alt={user.username}
+          //   width={avatarSize || 32}
+          //   height={avatarSize || 32}
+          //   className={twMerge(
+          //     "overflow-hidden",
+          //     borderColor && `border border-${borderColor}`,
+          //     avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
+          //     onClick && "cursor-pointer",
+          //   )}
+          //   onClick={onClick}
+          // />
         )}
         {!noLevel && user.currentLevel && !isAnon && !user.placeholder && (
           <LevelArea
-            level={user.currentLevel.Level}
-            rank={user.currentLevel.Tier}
+            level={user.currentLevel.level}
+            rank={user.currentLevel.tier}
             role={user.role}
             size={levelSize}
             showLevel={showLevel}
+            className="!bg-transparent !bg-[linear-gradient(180deg,_rgba(0%,_0%,_0%,_0%)_0%,_rgba(0%,_0%,_0%,_0%)_100%)] !p-0"
           />
         )}
         {isAnon && (

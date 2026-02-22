@@ -35,23 +35,21 @@ function calculateTiming(
   isGold: boolean,
   isFastSpin: boolean,
   caseTimings: CaseTimingsInterface,
-): { duration: number } {
+): { duration: number; tieDuration: number } {
   const {
-    FAST_GOLDEN_SPIN,
-    GOLDEN_SPIN,
     FAST_SPIN,
     FAST_DELAY,
     NORMAL_SPIN,
     NORMAL_DELAY,
     GOLDEN_ANIMATION,
-    CENTER_DELAY,
+    POST_GAME_SPIN,
+    POST_GAME_DELAY,
   } = caseTimings;
 
   let duration = 0;
   let delay = 0;
-  let extraDelay = (CENTER_DELAY || 0) + 350;
 
-  if (isFastSpin) {
+  if (isFastSpin && !(isGoldenSpin && isGold)) {
     duration = FAST_SPIN || 2000;
     delay = FAST_DELAY || 1500;
   } else {
@@ -59,13 +57,15 @@ function calculateTiming(
     delay = NORMAL_DELAY || 2000;
   }
 
+  let extraDelay = 0;
   if (isGoldenSpin && isGold) {
-    extraDelay =
-      GOLDEN_ANIMATION +
-        (isFastSpin ? FAST_GOLDEN_SPIN + 1000 : GOLDEN_SPIN + 2000) || 0;
+    extraDelay = GOLDEN_ANIMATION + (NORMAL_SPIN + NORMAL_DELAY) || 0;
   }
 
-  return { duration: duration + delay + extraDelay };
+  return {
+    duration: duration + delay + extraDelay,
+    tieDuration: POST_GAME_SPIN + POST_GAME_DELAY,
+  };
 }
 
 export default getRoundTiming;

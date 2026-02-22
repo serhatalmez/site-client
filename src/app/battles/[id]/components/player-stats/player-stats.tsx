@@ -6,23 +6,29 @@ import React, { useMemo } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
+import {
+  BattlePlayerMode,
+  BattleStates,
+  BOT_COLORS,
+} from "@/features/battles/constants";
 import type { DetailedBattleUserInterface } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
 import { XpToLevel } from "@/utils/xp-to-level";
 
-import { getPlayerModeColor, getPriceColor } from "../../../utils/color-utils";
+import UserAvatar from "@/components/user-avatar";
+import { getPlayerModeColor } from "../../../utils/color-utils";
 
 interface PlayerStatsProps {
   user: DetailedBattleUserInterface;
   seat: number;
   className?: string;
-  playerMode: EBattlePlayerMode;
+  playerMode: BattlePlayerMode;
   amount: {
     amount: number;
     type: "coins" | "percentage";
   };
+  state: string;
 }
 
 const PlayerStats: React.FC<PlayerStatsProps> = ({
@@ -30,11 +36,13 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   seat,
   amount,
   playerMode,
+  className,
+  state,
 }) => {
-  const [playerModeToColor, priceColor] = useMemo(() => {
+  const [playerModeToColor] = useMemo(() => {
     return [
       getPlayerModeColor(playerMode, seat),
-      getPriceColor(playerMode, seat),
+      // getPriceColor(playerMode, seat),
     ];
   }, [playerMode, seat]);
 
@@ -44,56 +52,70 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   return (
     <div
       className={cn(
-        cn(
-          "flex size-full flex-col items-center gap-3 rounded bg-dark-1 max-md:pb-0 max-md:!justify-between md:flex-row md:justify-start md:px-3 py-2",
-          isUserEmpty && "max-md:justify-start",
-          playerMode === "THREE_V_THREE" && "md:flex-col !py-0 !px-0",
-        ),
+        "sticky z-50 md:justify-center top-0 flex flex-col h-full items-center rounded-t-lg bg-dark-1 max-md:!justify-between md:flex-row md:px-4 py-3",
+        isUserEmpty && "max-md:justify-start",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat >= 3 &&
+          "max-md:mt-12",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          "md:flex-col !py-0.5 !pb-2",
+        playerModeToColor,
+        playerMode === BattlePlayerMode.TWO_V_TWO &&
+          (seat === 0 || seat === 2 ? "!rounded-r-none" : "!rounded-l-none"),
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat % 3 === 0 &&
+          "!rounded-r-none",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat % 3 === 1 &&
+          "!rounded-l-none !rounded-r-none",
+        playerMode === BattlePlayerMode.THREE_V_THREE &&
+          seat % 3 === 2 &&
+          "!rounded-l-none",
+        className,
       )}
     >
       <>
         <div
           className={cn(
-            "flex w-full gap-3 flex-col items-center md:flex-row",
-            playerMode === "THREE_V_THREE" &&
-              "justify-center items-center px-3 pt-3 pb-1",
+            "flex w-full flex-col items-center md:flex-row gap-2",
+            playerMode === BattlePlayerMode.THREE_V_THREE &&
+              "justify-center items-center px-3 py-2",
           )}
         >
-          <Image
-            src={
-              user.avatar ||
-              `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
-            }
-            alt="Avatar"
+          <UserAvatar
+            imageSrc={user.avatar}
+            alt={isBot ? botToName(seat) : user.username || "User Avatar"}
             className={cn(
-              "size-full h-8 w-8 rounded border",
-              user && playerModeToColor,
+              "size-full h-6 w-6 rounded-full bg-dark-2 text-light-1",
+              isBot && BOT_COLORS[seat % BOT_COLORS.length],
             )}
-            width={32}
-            height={32}
+            size={24}
+            facehashSize={18}
           />
 
           <div
             className={cn(
-              "flex flex-col items-center gap-2 truncate max-md:w-full md:flex-row",
-              playerMode === "THREE_V_THREE" && "justify-between",
+              "flex flex-col items-center truncate max-md:w-full md:flex-row gap-1",
+              playerMode === BattlePlayerMode.THREE_V_THREE &&
+                "justify-between",
             )}
           >
             {!isUserEmpty && (
               <LevelArea
                 level={XpToLevel(user.xp || 0)}
-                rank={isBot ? "Gladiator" : user.currentLevel.Tier}
+                rank={isBot ? "Iron" : user.currentLevel.tier}
                 role={isBot ? "BOT" : user.role}
               />
             )}
 
             <span
-              className={
-                "w-full truncate text-ellipsis text-xs font-semibold text-white max-md:px-2 max-md:text-center md:justify-start md:text-sm"
-              }
+              className={cn(
+                "w-full truncate max-w-24 text-xs font-medium text-light-1 max-md:px-2 max-md:text-center md:justify-start md:text-sm",
+                isUserEmpty && "text-light-3",
+              )}
             >
               {isUserEmpty ? (
-                <Trans id="battle.waiting_for_player">Waiting for player</Trans>
+                <Trans id="battle.waiting">Waiting</Trans>
               ) : isBot ? (
                 botToName(seat)
               ) : (
@@ -104,21 +126,23 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
             </span>
           </div>
         </div>
-
-        <div
-          className={cn(
-            "inline-flex items-center gap-1.5 leading-none px-1.5 py-1 md:rounded max-md:w-[100%] max-md:py-2 justify-center rounded-b",
-            playerMode === "THREE_V_THREE" && "w-full h-8",
-
-            priceColor,
-          )}
-        >
-          <AnimatedNumber
-            value={amount.amount}
-            showCoins={amount.type === "coins"}
-          />
-          {amount.type === "percentage" && <p className="text-xs ">%</p>}
-        </div>
+        {!isUserEmpty && (
+          <span
+            className={cn(
+              "inline-flex items-center font-bold gap-1 text-white",
+              state === BattleStates.FINISHED && "text-green-5",
+            )}
+          >
+            <AnimatedNumber
+              value={amount.amount}
+              className="text-sm"
+              showCoins={amount.type === "coins"}
+            />
+            {amount.type === "percentage" && (
+              <span className="text-xs ">%</span>
+            )}
+          </span>
+        )}
       </>
     </div>
   );

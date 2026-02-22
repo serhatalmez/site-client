@@ -26,7 +26,7 @@ function MinesClient() {
       me: state.me,
     })),
   );
-
+  const currentTheme = settings.themeName;
   const [round, setRound] = useState<RoundStateInterface>({
     betAmount: 0,
     minesCount: 1,
@@ -39,6 +39,7 @@ function MinesClient() {
     isPostGame: false,
     state: MinesGameStates.PREGAME,
   });
+  const [isBusting, setIsBusting] = useState(false);
 
   const { data: sessionResponse } = useQuery({
     enabled: !!me,
@@ -71,8 +72,32 @@ function MinesClient() {
     updateRound(sessionResponse.data);
   }, [sessionResponse]);
 
+  useEffect(() => {
+    if (isBusting) {
+      const timer = setTimeout(() => {
+        setRound((prev) => ({
+          ...prev,
+          state: MinesGameStates.FINISHED,
+          isPostGame: true,
+        }));
+        setIsBusting(false);
+      }, 300);
+
+      return () => clearTimeout(timer);
+    }
+  }, [isBusting]);
+
   function updateRound(gameInfo: MinesInterface | null, cashout = false) {
     if (!gameInfo) return;
+
+    const isBustedNow =
+      gameInfo.state === MinesGameStates.FINISHED &&
+      gameInfo.multiplier === 0 &&
+      !cashout;
+
+    if (isBustedNow) {
+      setIsBusting(true);
+    }
 
     setRound((prev) => ({
       betAmount: gameInfo.amount,
@@ -86,29 +111,26 @@ function MinesClient() {
             ),
       currentMultiplier: gameInfo.currentMultiplier || 0,
       nextMultiplier: gameInfo.nextMultiplier || 0,
-      revealedTiles: gameInfo.rounds
-        .map((round) => round.field)
-        .filter((field) => !gameInfo.mines?.includes(field)),
+      revealedTiles: gameInfo.rounds.map((round) => round.field),
       isPostGame:
         gameInfo.state === MinesGameStates.FINISHED &&
-        prev.state === MinesGameStates.PLAYING,
-      isBusted:
-        gameInfo.state === MinesGameStates.FINISHED &&
         prev.state === MinesGameStates.PLAYING &&
-        gameInfo.multiplier === 0 &&
-        !cashout,
-      state: gameInfo.state || MinesGameStates.PREGAME,
+        !isBustedNow,
+      isBusted: isBustedNow,
+      state: isBustedNow
+        ? MinesGameStates.PLAYING
+        : gameInfo.state || MinesGameStates.PREGAME,
     }));
   }
 
   return (
-    <div className="relative flex w-full flex-col gap-3 transition-all">
+    <div className="relative flex w-full flex-col gap-4 transition-all">
       <link rel="preload" href="/assets/mines/images/fish.webp" as="image" />
       <link rel="preload" href="/assets/mines/images/crab.webp" as="image" />
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <GameHeader game={GameType.MINES} />
-      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-lg bg-dark-2 md:flex-row md:items-start">
+      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-xl bg-dark-1 md:flex-row md:items-start">
         {settings.eventMode === "xmas" && (
           <ConfigurableSnow
             variant="2" // center
@@ -116,7 +138,7 @@ function MinesClient() {
             className="hidden 2xl:block absolute !w-20 top-1 left-6 z-0 -translate-y-1/2"
           />
         )}
-        <div className="z-10 p-6 max-md:w-full md:min-w-[320px] lg:min-w-[460px]">
+        <div className="z-10 p-6 max-md:w-full md:min-w-[360px]">
           <MinesBetContainer
             round={round}
             onCashout={(data: MinesInterface) => {
@@ -128,9 +150,10 @@ function MinesClient() {
           />
         </div>
 
-        <div className="relative z-10 w-full overflow-hidden rounded-lg rounded-l-none bg-dark-3">
+        <div className="relative z-10 w-full overflow-hidden rounded-xl bg-dark-5">
           <MinesGameContainer
             tileClickHandler={(index: number) => {
+              if (isBusting || round.isBusted) return;
               setRound((prev) => ({
                 ...prev,
                 pendingTiles: [...(prev.pendingTiles || []), index],

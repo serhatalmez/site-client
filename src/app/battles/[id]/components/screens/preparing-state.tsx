@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
+import { Check, Loader, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -13,6 +13,7 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatName } from "@/utils/format-name";
+import BattleUserDisplay from "./battle-user-display";
 
 interface PreparingStateProps {
   battleId?: string;
@@ -105,122 +106,128 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   return (
     <div
       className={cn(
-        "absolute z-30 flex size-full items-center justify-center",
+        "z-30 flex w-full items-center justify-center flex-col gap-4 relative h-[200px] md:h-[350px]",
         className,
       )}
     >
-      <div className="relative flex size-full items-center justify-center">
+      <div
+        className={cn(
+          "size-64 bg-radient-circle-c to-transparent absolute rounded-full",
+          user.username ? "from-green-1/10" : "from-light-3/10",
+        )}
+        style={{
+          WebkitMask:
+            "radial-gradient(circle at 50% 50%, black -25%, transparent 60%)",
+          mask: "radial-gradient(circle at 50% 50%, black -25%, transparent 60%)",
+        }}
+      />
+      <div className="flex flex-col justify-center items-center uppercase">
+        <span
+          className={cn(
+            user.username ? "text-green-1" : "text-light-3",
+            "font-bold text-2xl",
+          )}
+        >
+          {user.username ? (
+            <Trans id="battles.preparing.ready">Ready</Trans>
+          ) : (
+            <Trans id="battles.preparing.waiting">Waiting</Trans>
+          )}
+        </span>
+        {/* <span className="text-light-1 font-semibold text-xs mt-0.5">
+          {user.username ? (
+            <Trans id="battles.preparing.player.ready">For Battle</Trans>
+          ) : (
+            <Trans id="battles.preparing.player.joining">For Player</Trans>
+          )}
+        </span> */}
         {user.username ? (
-          <div className="relative flex flex-col items-center gap-3 md:gap-6">
-            {localClientId === user.id && isSelf && playerCount === 1 && (
-              <Button
-                variant="ghost"
-                size="hug-sm"
-                className="absolute -bottom-14 !font-medium"
-                onClick={handleCancelBattle}
-              >
-                <Trans id="battles.cancel.battle">Cancel Battle</Trans>
-              </Button>
-            )}
-
-            <Image
-              src={
-                user.avatar
-                  ? user.avatar
-                  : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
-              }
-              loading="eager"
-              alt="user avatar"
-              className="size-12 rounded-2xl border-2 border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)] md:size-[72px]"
-              width={72}
-              height={72}
-            />
-
-            <div className="text-balance text-center font-bold text-white max-md:text-xs md:text-base">
-              {formatName(user.seat, user.id, user.username)}
-            </div>
-
-            {(!isSelf ||
-              !(
-                localClientId === user.id &&
-                isSelf &&
-                playerCount !== slots
-              )) && (
-              <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
-                <Checkbox className="size-4" />{" "}
-                <Trans id="battles.ready">Ready</Trans>
-              </div>
-            )}
-
-            {localClientId === user.id && isSelf && playerCount !== slots && (
-              <Button
-                loading={loading}
-                onClick={handleFillBots}
-                mobileSize={"sm"}
-                className="max-md:!text-xs"
-                size="hug-sm"
-              >
-                <Bot className="size-[18px] max-md:hidden" />
-                <Trans id="battles.preparing.fill.bots">Fill Bots</Trans>
-              </Button>
-            )}
-          </div>
+          <Check className="size-8 text-green-1 mt-4" />
         ) : (
-          <div className="flex flex-col items-center justify-center gap-3 md:gap-6">
-            <Loader2 className=" size-10 animate-spin text-yellow-2 md:size-[72px]" />
-            <div className="text-center text-xs font-medium text-light-3 md:text-base">
-              <Trans id="battles.awaiting.player">Awaiting player</Trans>
-            </div>
-            {isSelf && isFunded && (
-              <Button
-                onClick={handleJoinBattle}
-                size="hug-sm"
-                className={cn(!isSelf && "md:min-w-24", "max-md:!text-xs")}
-                mobileSize={"sm"}
-                loading={loading}
-              >
-                <span className={cn(loading && "hidden")}>
-                  <Trans id="battles.join">Join</Trans>
-                </span>
-              </Button>
+          <Loader
+            className={cn(
+              user.username ? "text-green-1" : "text-light-3",
+              "size-8 mt-4 animate-slow-spin",
             )}
+          />
+        )}
+      </div>
+      {user.username ? (
+        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[60%] mt-6">
+          {localClientId === user.id && isSelf && playerCount !== slots && (
             <Button
-              onClick={isSelf ? handleFillBotOnSeat : handleJoinBattle}
-              size="hug-sm"
+              loading={loading}
+              onClick={handleFillBots}
+              variant={"green"}
+              className="max-md:!text-xs"
+              size="sm"
+            >
+              <Bot className="size-[18px] max-md:hidden" />
+              <Trans id="battles.preparing.fill.bots">Fill Bots</Trans>
+            </Button>
+          )}
+
+          {localClientId === user.id && isSelf && playerCount === 1 && (
+            <Button
+              variant="link"
+              className="!font-medium"
+              onClick={handleCancelBattle}
+            >
+              <Trans id="battles.cancel.battle">Cancel Battle</Trans>
+            </Button>
+          )}
+        </div>
+      ) : (
+        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[60%] mt-6">
+          {/* {isSelf && isFunded && (
+            <Button
+              onClick={handleJoinBattle}
+              size="sm"
               className={cn(!isSelf && "md:min-w-24", "max-md:!text-xs")}
-              mobileSize={"sm"}
               loading={loading}
             >
               <span className={cn(loading && "hidden")}>
-                {isSelf ? (
-                  <Trans id="battles.fill.bots">Fill Bot</Trans>
-                ) : (
-                  <Trans id="battles.join">Join</Trans>
-                )}
+                <Trans id="battles.join">Join</Trans>
               </span>
             </Button>
+          )} */}
+          <Button
+            onClick={isSelf ? handleFillBotOnSeat : handleJoinBattle}
+            size="sm"
+            className={cn("max-md:!text-xs px-4")}
+            loading={loading}
+          >
+            {isSelf ? (
+              <Trans id="battles.fill.bots">Fill Bot</Trans>
+            ) : (
+              <>
+                <Trans id="battles.join_for">Join</Trans>{" "}
+                <span className="inline-flex items-center">
+                  <Coin className="size-3 mr-1" />
+                  {commafy(joinPrice!)}
+                </span>
+              </>
+            )}
+          </Button>
 
-            {!isSelf ||
-              (isFunded && (
-                <div
-                  className={cn(
-                    "flex items-center justify-center gap-1 text-xs font-bold text-white md:gap-2 md:text-base",
-                    isFunded && "text-green-1",
+          {!isSelf ||
+            (isFunded && (
+              <div
+                className={cn(
+                  "flex items-center justify-center gap-1 text-xs font-bold text-white md:gap-2 md:text-base",
+                  isFunded && "text-green-1",
+                )}
+              >
+                <Coin className="size-3 md:size-4" />
+                <div>
+                  {commafy(
+                    isFunded ? joinPrice! * (1 - percentFunded!)! : joinPrice!,
                   )}
-                >
-                  <Coin className="size-3 md:size-4" />
-                  <div>
-                    {commafy(
-                      isFunded
-                        ? joinPrice! * (1 - percentFunded!)!
-                        : joinPrice!,
-                    )}
-                  </div>
                 </div>
-              ))}
-          </div>
-        )}
-      </div>
+              </div>
+            ))}
+        </div>
+      )}
     </div>
   );
 };
