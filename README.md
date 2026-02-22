@@ -1,5 +1,7 @@
 # Translations Guide
 
+##
+
 ## Regular Text Translation
 
 For simple text translations without variables:
