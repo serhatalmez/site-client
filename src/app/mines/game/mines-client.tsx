@@ -150,7 +150,7 @@ function MinesClient() {
           />
         </div>
 
-        <div className="relative z-10 w-full overflow-hidden rounded-l-xl bg-dark-5">
+        <div className="relative z-10 w-full overflow-hidden rounded-xl bg-dark-5">
           <MinesGameContainer
             tileClickHandler={(index: number) => {
               if (isBusting || round.isBusted) return;
