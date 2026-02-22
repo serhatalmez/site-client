@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 const CashierPromocode = ({
   redirectToDepositTab,
 }: {
-  redirectToDepositTab: () => void;
+  redirectToDepositTab: (groupId?: string, providerId?: string) => void;
 }) => {
   const [promocode, setPromocode] = useState("");
 
@@ -39,7 +39,7 @@ const CashierPromocode = ({
           </Trans>
           <div
             className="underline text-light-2 cursor-pointer"
-            onClick={redirectToDepositTab}
+            onClick={() => redirectToDepositTab("paypal", "KINGUIN")}
           >
             <Trans id="cashier.promocode.desc.2">Go here →</Trans>
           </div>

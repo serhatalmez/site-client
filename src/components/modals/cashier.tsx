@@ -241,9 +241,25 @@ const Cashier = () => {
     },
   });
 
-  const redirectToDepositTab = () => {
+  const redirectToDepositTab = (groupId?: string, providerId?: string) => {
     setCashierType("DEPOSIT");
-    setCurrentMethodId("");
+    let targetMethodId = "";
+
+    if (groupId && providerId && methods?.FIAT?.featured) {
+      const targetGroup = methods.FIAT.featured.find(
+        (g) => g.group.id === groupId,
+      );
+      if (targetGroup) {
+        const targetMethod = targetGroup.methods.find(
+          (m) => m.provider === providerId,
+        );
+        if (targetMethod) {
+          targetMethodId = targetMethod.id;
+        }
+      }
+    }
+
+    setCurrentMethodId(targetMethodId);
   };
 
   // Effects
