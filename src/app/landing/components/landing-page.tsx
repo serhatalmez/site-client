@@ -57,12 +57,6 @@ const gameLinks = [
     path: "/upgrader",
     mobileWeight: 0,
   },
-  {
-    name: "Sports",
-    imagePath: "/assets/house_games/sports.webp",
-    path: "/sports",
-    mobileWeight: 0,
-  },
 ];
 
 const alternativeGameLinks = [
@@ -167,6 +161,69 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
 
+      {useAlternative ? (
+        me ? (
+          <WelcomeBanner />
+        ) : (
+          <WelcomeBannerAlternative />
+        )
+      ) : (
+        <WelcomeBanner />
+      )}
+
+      <div className="relative flex h-max flex-col gap-6">
+        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
+          <CsgoldVector className="size-[14px]" />
+          <span className="uppercase">
+            <Trans id="landing.title.1">House Games</Trans>
+          </span>
+        </div>
+        {isMobile ? (
+          <Carousel
+            opts={{
+              align: "start",
+              containScroll: "trimSnaps",
+              skipSnaps: true,
+            }}
+          >
+            <CarouselContent>
+              {(useAlternative ? alternativeGameLinks : gameLinks).map(
+                (game, index) => (
+                  <CarouselItem key={index} className="basis-6/6 sm:basis-1/3">
+                    <GameCard
+                      path={game.path}
+                      imagePath={game.imagePath}
+                    />
+                  </CarouselItem>
+                ),
+              )}
+            </CarouselContent>
+            <CarouselPrevious className="left-0" />
+            <CarouselNext className="right-0" />
+          </Carousel>
+        ) : (
+          <div className="flex flex-col gap-4 rounded md:flex-row">
+            {(useAlternative ? alternativeGameLinks : gameLinks).map(
+              (game, index) => (
+                <GameCard
+                  key={index}
+                  path={game.path}
+                  imagePath={game.imagePath}
+                  // isComingSoon={game.isComingSoon}
+                />
+              ),
+            )}
+          </div>
+        )}
+      </div>
+      {/* <div className="relative flex h-max flex-col gap-6">
+        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
+          <span className="uppercase">
+            <Trans id="landing.live_drops.title">Live Drops</Trans>
+          </span>
+        </div>
+        <WinsFeed />
+      </div> */}
       <CreatorLeaderboard />
     </div>
   );
