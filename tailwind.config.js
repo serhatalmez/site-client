@@ -139,11 +139,6 @@ module.exports = {
       backgroundImage: {
         // Theme-aware backgrounds
         ...currentTheme.backgroundImage,
-        // Theme-neutral backgrounds
-        "maintenance-artwork":
-          'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
-        "maintenance-bg":
-          'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
         "roulette-gradient":
           "linear-gradient(90deg, #11100F 0%, transparent 20%)",
         "bait-card": "linear-gradient(180deg, #D32F2F 0%, #D32F2F 100%)",

@@ -20,8 +20,6 @@ import { CreatorLeaderboard } from "./landing-leaderboard";
 import ProfileCard from "./profile-card";
 import WinsFeed from "./wins-feed";
 
-const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
-
 const gameLinks = [
   {
     name: "Dice",
