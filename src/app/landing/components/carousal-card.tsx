@@ -4,13 +4,12 @@ import { Carousel, CarouselContent, CarouselItem, useCarousel } from "@/componen
 import { Button } from "@/components/ui/button";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import ChevronRight from "@/icons/chevron.svg";
 import Gem from "@/icons/gem.svg";
 import NoPurchase from "@/icons/no_purchase.svg";
 import Steam from "@/icons/steam_new.svg";
 import { cn } from "@/lib/utils";
-import { Arrow } from "@radix-ui/react-select";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 type CardVariant = "welcome" | "sports_betting" | "coldzera" | "proycon" | "play_today" | "leaderboard";
 
@@ -52,6 +51,7 @@ const CarouselCard = ({
   className,
 }: CarouselCardProps) => {
   const loginModal = useModal(EModalType.SSO_MODAL);
+  const router = useRouter();
 
   const variants: Record<CardVariant, any> = {
     welcome: {
@@ -152,6 +152,9 @@ const CarouselCard = ({
         variant: "green" as const,
         text: "Enter Now",
         rightIcon: <ChevronDown className="!size-4 -rotate-90" />,
+        onClick: () => {
+          router.push("/leaderboard");
+        },
       },
       hasBlur: false,
       hasBackgroundImage: true,
@@ -175,7 +178,7 @@ const CarouselCard = ({
           <div className="absolute -right-20 top-32 size-[260px] rounded-full bg-[#D9D9D9] blur-3xl"></div>
         )}
         {config.hasBackgroundImage && config.imagePath && (
-          <div className="pointer-events-none right-0 absolute md:right-0 top-0 size-full">
+          <div className="pointer-events-none absolute right-0 top-0 size-full z-0">
             <Image
               src={config.imagePath}
               alt="Sports Betting"
@@ -185,7 +188,7 @@ const CarouselCard = ({
             />
           </div>
         )}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 relative z-10">
           <div
             className={cn(
               "w-fit flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold",
@@ -202,7 +205,7 @@ const CarouselCard = ({
         {config.button ? (
           <Button
             variant={config.button.variant}
-            className="w-fit gap-3"
+            className="w-fit gap-3 relative z-10"
             onClick={config.button.onClick}
           >
             {config.button.icon && config.button.icon}
