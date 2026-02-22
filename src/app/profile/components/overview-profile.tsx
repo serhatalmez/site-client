@@ -28,7 +28,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
   });
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-6 bg-dark-1 p-3 rounded-xl">
+    <div className="box-border flex size-full flex-col items-center gap-6 bg-dark-1 p-[1.25rem] rounded-xl">
       <div className="w-full lg:flex justify-between gap-6">
         <div className="col-span-2 flex items-center gap-4 lg:flex lg:items-center lg:gap-4">
           <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">

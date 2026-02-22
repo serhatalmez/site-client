@@ -14,7 +14,7 @@ export default function PageDescription({ data }: Props) {
   if (!data?.descriptionTitle || !data?.descriptionContentList) return <></>;
 
   return (
-    <div className="relative bg-dark-2 rounded-lg p-4 pb-0 overflow-hidden">
+    <div className="relative bg-dark-1 rounded-lg p-4 pb-0 overflow-hidden">
       <input type="checkbox" id="desc-expand-toggle" className="peer hidden" />
 
       <label
