@@ -21,10 +21,10 @@ import User from "@/icons/user.svg";
 import RainDots from "@/public/assets/chat/rain-dots.png";
 import { settings } from "@/utils/settings";
 import AnimatedNumber from "../animated-number";
+import { CoinDisplayer } from "../coin-displayer";
 import { ConfigurableSnow } from "../snow-assets";
 import { TurnstileComponent } from "../turnstile";
 import { Button } from "../ui/button";
-import { CoinDisplayer } from "../coin-displayer";
 
 const RainPopup = () => {
   const { me } = useAppStore(
@@ -32,7 +32,7 @@ const RainPopup = () => {
       me: state.me,
     })),
   );
-
+  const { openModal } = useModal(EModalType.INFO_MODAL);
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const [showCaptcha, setShowCaptcha] = useState<boolean>(false);
@@ -155,6 +155,12 @@ const RainPopup = () => {
     return () => clearInterval(timer);
   }, [rain]);
 
+  const handleRainPopupClick = () => {
+    openModal({
+      type: "RAIN",
+    });
+  };
+
   return (
     <div className="absolute top-5 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-dark-1">
       {/* Timer progress bar */}
@@ -167,7 +173,10 @@ const RainPopup = () => {
       <div className="relative flex w-full items-center justify-between">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2">
-            <InfoFilled className="size-[12px] text-light-2" />
+            <InfoFilled
+              className="size-[12px] text-light-2 cursor-pointer"
+              onClick={handleRainPopupClick}
+            />
             <span className="font-semibold text-xs text-light-2">RAIN</span>
           </div>
           <CoinDisplayer amount={rain.updatedPrize} animate />
@@ -227,3 +236,4 @@ const RainPopup = () => {
 };
 
 export { RainPopup };
+

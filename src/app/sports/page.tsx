@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import root from "react-shadow";
 import { useShallow } from "zustand/react/shallow";
 
@@ -10,8 +10,10 @@ import { useAppStore } from "@/features/app/store";
 import { getToken } from "@/features/match-betting/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import customTheme from "./theme.json";
 
 export default function MatchBettingCatchAll() {
+  const appStore = useAppStore();
   const btRef = useRef<{ kill?: () => void } | null>(null);
   const isInitializedRef = useRef(false);
   const shadowContainerRef = useRef<HTMLDivElement | null>(null);
@@ -31,6 +33,33 @@ export default function MatchBettingCatchAll() {
   }, [sidebarStates, isMobile]);
 
   const cashierModal = useModal(EModalType.CASHIER);
+
+  useEffect(() => {
+    const originalFetch = window.fetch;
+
+    window.fetch = async (...args) => {
+      const [resource, config] = args;
+
+      if (
+        typeof resource === "string" &&
+        resource.includes("csgold/theme.json")
+      ) {
+        console.log("Theme Intercepted! Serving custom colors.");
+
+        return new Response(JSON.stringify(customTheme), {
+          status: 200,
+          statusText: "OK",
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+
+      return originalFetch(resource, config);
+    };
+
+    return () => {
+      window.fetch = originalFetch;
+    };
+  }, []);
 
   const init = async () => {
     if (isInitializedRef.current) return;
@@ -52,7 +81,7 @@ export default function MatchBettingCatchAll() {
         const newTokenRes = await getToken();
         return newTokenRes?.data?.token || data.token;
       },
-      themeName: "csgold-tile",
+      themeName: "csgold",
       lang: "en-x-sweepstk",
       target: mountNode,
       betSlipOffsetTop: 60,
@@ -70,7 +99,7 @@ export default function MatchBettingCatchAll() {
         btRef.current?.kill?.();
         void init();
       },
-      OnRecharge: () => {
+      onRecharge: () => {
         cashierModal.openModal({
           type: "DEPOSIT",
         });
@@ -165,13 +194,21 @@ export default function MatchBettingCatchAll() {
     requestAnimationFrame(animate);
   }, [chatOpen]);
 
+  if (typeof appStore.region !== "string" || appStore.region === "") {
+    return null;
+  }
+
   return (
     <div className="max-w-full w-full">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>
       <Script
-        src="https://csgold.sptpub.com/bt-renderer.min.js"
+        src={
+          appStore.region === "US"
+            ? `https://sports.csgold.gg/sportsbook.min.js`
+            : `https://csgold.sptpub.com/bt-renderer.min.js`
+        }
         strategy="afterInteractive"
         onLoad={() => {
           if (!isInitializedRef.current) void init();

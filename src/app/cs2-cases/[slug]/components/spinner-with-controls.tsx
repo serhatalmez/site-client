@@ -1,6 +1,5 @@
 "use client";
 
-import Dice from "@/icons/dice.svg";
 import { useAppStore } from "@/features/app/store";
 import { openDemoCase, openSoloCase } from "@/features/battles/domain";
 import {
@@ -8,6 +7,7 @@ import {
   CaseWithSkinsInterface,
 } from "@/features/battles/types";
 import { GameType } from "@/features/site/types";
+import Dice from "@/icons/dice.svg";
 import { trackBet } from "@/utils/google";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 import { useMutation } from "@tanstack/react-query";
@@ -15,19 +15,19 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 // import Spinner from "./case-spinner";
+import { shouldUseGoldItem } from "@/app/battles/lib/spinner";
+import { Imgproxy } from "@/components/imgproxy";
+import { SpinnerOverlay } from "@/components/new-spinner/spinner-overlay";
+import GameSpinner from "@/components/new-spinner/unified-game-spinner";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import Bolt from "@/icons/bolt.svg";
+import Coin from "@/icons/coin.svg";
+import Demo from "@/icons/demo.svg";
 import Logo from "@/icons/logo.svg";
 import { commafy } from "@/utils/commafy";
-import Coin from "@/icons/coin.svg";
 import { Trans } from "@lingui/react/macro";
-import Demo from "@/icons/demo.svg";
 import Image from "next/image";
-import { Imgproxy } from "@/components/imgproxy";
-import GameSpinner from "@/components/new-spinner/unified-game-spinner";
-import { SpinnerOverlay } from "@/components/new-spinner/spinner-overlay";
-import { shouldUseGoldItem } from "@/app/battles/lib/spinner";
 
 const SpinnerWithControls = ({
   caseData,
@@ -176,7 +176,7 @@ const SpinnerWithControls = ({
             id={`case-${caseData.id}`}
             src={caseData.imageUrl}
             alt={caseData.name}
-            className="z-1 relative w-52"
+            className="z-1 relative w-52 -mt-3 pb-4"
           />
         </div>
 
@@ -300,3 +300,4 @@ const SpinnerWithControls = ({
 };
 
 export { SpinnerWithControls };
+

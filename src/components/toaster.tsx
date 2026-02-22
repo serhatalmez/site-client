@@ -51,10 +51,10 @@ const ToastTimer = ({
   return (
     <div
       className={twMerge(
-        "h-0.5 bg-red-1",
-        type === "success" && "bg-green-1",
-        type === "info" && "bg-yellow-1",
-        type === "error" && "bg-red-1",
+        "h-0.5 bg-red-2",
+        type === "success" && "bg-green-2",
+        type === "info" && "bg-yellow-2",
+        type === "error" && "bg-red-2",
       )}
       style={{ width: `${widthPercentage}%` }}
     ></div>
@@ -98,42 +98,38 @@ const Toaster = () => {
           >
             <div
               className={twMerge(
-                "relative w-full max-w-96 overflow-hidden rounded-lg bg-light-5 opacity-0 transition-all",
+                "relative w-full max-w-96 overflow-hidden rounded-lg bg-dark-1 opacity-0 transition-all",
                 t.visible ? "opacity-100" : "opacity-0",
               )}
             >
-              <div className="z-10 flex justify-between p-4 pb-5">
-                <div className="flex flex-col items-start gap-3">
-                  <div
-                    className={twMerge(
-                      "text-sm font-semibold inline-flex justify-center items-center gap-2",
-                      type === "success" && "text-green-1",
-                      type === "info" && "text-yellow-1",
-                      type === "error" && "text-red-1",
-                    )}
-                  >
-                    {type === "success" && (
-                      <SuccessToaster className="size-3.5" />
-                    )}
+              <div className="z-10 flex justify-between pl-5 pt-3 pb-4 relative">
+                <div
+                  className={twMerge(
+                    "text-sm font-semibold flex flex-row justify-center items-center gap-5",
+                    type === "success" && "text-green-2",
+                    type === "info" && "text-yellow-2",
+                    type === "error" && "text-red-2",
+                  )}
+                >
+                  {type === "success" && <SuccessToaster className="size-5" />}
 
-                    {type === "info" && <InfoToaster className="size-3.5" />}
+                  {type === "info" && <InfoToaster className="size-5" />}
 
-                    {type === "error" && <ErrorToaster className="size-3.5" />}
-
+                  {type === "error" && <ErrorToaster className="size-5" />}
+                  <div className="flex flex-col items-start gap-1.5">
                     <p className="capitalize">{type}</p>
-                  </div>
-
-                  <div className="flex flex-col items-start text-sm">
-                    <p className="text-light-1 font-medium">
-                      {resolveValue(t.message, t)}
-                    </p>
+                    <div className="flex flex-col items-start text-xs">
+                      <p className="text-light-1/90  font-medium">
+                        {resolveValue(t.message, t)}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 <Button
                   variant="link"
                   size="xs-icon"
-                  className="absolute top-4 right-4"
+                  className="absolute top-4 right-5"
                   onClick={() => toast.dismiss(t.id)}
                 >
                   <Close className="!size-3 text-light-4" />
