@@ -506,6 +506,7 @@ const GameSpinner = React.memo(function GameSpinner({
         transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
     } else {
+      if (gameMode !== "case") return;
       displayItemControls.item_name.start({
         opacity: 0,
         y: -12,

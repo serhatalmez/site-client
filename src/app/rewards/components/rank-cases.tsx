@@ -52,7 +52,7 @@ const RankCases: React.FC<RankCasesProps> = ({
         id: level.tier.toLowerCase(),
         name: level.tier,
         gradientColor: rankToColor(level.tier),
-        iconUrl: `/assets/ranks/${level.level}.webp`,
+        iconUrl: rankKeysData[level.tier.toLowerCase()]?.imageUrl,
         requirement: level.xp === 0 ? "New User" : String(level.xp),
         unlockXP: level.xp,
         rakebackPercentage: 15,
