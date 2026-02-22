@@ -66,9 +66,11 @@ const TieBreakerUser = ({
         />
 
         {displayWinner && user.isWinner && (
-          <div className="flex items-center gap-2 text-sm font-semibold text-black animate-fade-in truncate">
-            <div>{user && formatName(user.seat, user.id, user.username)}</div>
-            <div>
+          <div className="flex items-center gap-2 text-sm font-semibold text-black animate-fade-in max-w-full overflow-hidden shrink min-w-0">
+            <div className="truncate max-w-[80px]">
+              {user && formatName(user.seat, user.id, user.username)}
+            </div>
+            <div className="shrink-0 flex-none">
               <LevelArea
                 level={user.currentLevel.level || 0}
                 rank={user.currentLevel.tier}
