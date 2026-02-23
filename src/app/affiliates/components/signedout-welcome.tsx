@@ -53,9 +53,8 @@ function SignedoutWelcome() {
                   <p className="text-lg text-light-1 font-bold">Create Code</p>
                 </div>
                 <p className="text-light-3 font-semibold text-sm">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s.
+                  Join the CSGODiamonds community and get a unique, customizable
+                  referral code from the Affiliates dashboard.
                 </p>
               </div>
             </div>
@@ -71,9 +70,8 @@ function SignedoutWelcome() {
                   </p>
                 </div>
                 <p className="text-light-3 font-semibold text-sm">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s.
+                  Every new player using your affiliate code receives special
+                  bonuses including 3 free cases and a deposit bonus.
                 </p>
               </div>
             </div>
@@ -89,9 +87,9 @@ function SignedoutWelcome() {
                   </p>
                 </div>
                 <p className="text-light-3 font-semibold text-sm">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s.
+                  Profit from each friend's activity under your code. Earn up to
+                  10% of play value placed by your referrals and redeem at any
+                  time.
                 </p>
               </div>
             </div>
