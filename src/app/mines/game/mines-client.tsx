@@ -130,12 +130,12 @@ function MinesClient() {
       <link rel="preload" href="/icons/logo-simple.svg" as="image" />
 
       <GameHeader game={GameType.MINES} />
-      <div className="flex w-full relative flex-1 flex-col-reverse items-center justify-center rounded-xl bg-dark-1 md:flex-row md:items-start">
+      <div className="relative flex w-full flex-1 flex-col-reverse items-center justify-center rounded-xl bg-dark-1 md:flex-row md:items-start">
         {settings.eventMode === "xmas" && (
           <ConfigurableSnow
             variant="2" // center
             size="small"
-            className="hidden 2xl:block absolute !w-20 top-1 left-6 z-0 -translate-y-1/2"
+            className="absolute left-6 top-1 z-0 hidden !w-20 -translate-y-1/2 2xl:block"
           />
         )}
         <div className="z-10 p-6 max-md:w-full md:min-w-[360px]">

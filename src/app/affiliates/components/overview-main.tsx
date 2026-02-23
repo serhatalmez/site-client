@@ -104,7 +104,7 @@ export default function OverviewMain({
           <Trans id="affiliates.statistics">Statistics</Trans>
         </span>
         <div className="flex gap-3 max-md:flex-col">
-          <div className="flex flex-col p-6 gap-6 rounded-lg border border-[#202430] bg-dark-1 w-full">
+          <div className="flex w-full flex-col gap-6 rounded-lg border border-[#202430] bg-dark-1 p-6">
             <Tabs
               tabs={[
                 {
@@ -123,13 +123,13 @@ export default function OverviewMain({
               variant="dark"
             />
           </div>
-          <div className="flex flex-col gap-3 min-w-[300px] max-md:grid max-md:grid-cols-2">
-            <div className="flex w-full items-center justify-between rounded-lg bg-dark-1 p-6 h-full max-md:col-span-2">
+          <div className="flex min-w-[300px] flex-col gap-3 max-md:grid max-md:grid-cols-2">
+            <div className="flex size-full items-center justify-between rounded-lg bg-dark-1 p-6 max-md:col-span-2">
               <div className="flex flex-col justify-between gap-3">
                 <div className="flex items-center gap-1">
                   <div className="font-bold text-white">{affiliate.code}</div>
                 </div>
-                <div className="text-sm text-light-3 font-semibold whitespace-nowrap">
+                <div className="whitespace-nowrap text-sm font-semibold text-light-3">
                   <Trans id="affiliate.banners.title">Affiliate Banners</Trans>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function OverviewMain({
         <span className="text-xs font-semibold text-light-4">
           <Trans id="affiliates.referredList">Referred List</Trans>
         </span>
-        <div className="flex h-auto w-full gap-4 rounded-t-lg overflow-hidden border-gray-b bg-dark-1 p-2">
+        <div className="border-gray-b flex h-auto w-full gap-4 overflow-hidden rounded-t-lg bg-dark-1 p-2">
           <DataTable
             data={data}
             columns={columns}

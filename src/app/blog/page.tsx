@@ -20,29 +20,29 @@ async function BlogListPage() {
     <div className="main-padding">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-4xl md:text-3xl font-bold text-light-1">
+        <h1 className="text-4xl font-bold text-light-1 md:text-3xl">
           CSGODIAMONDS.com Blog
         </h1>
       </div>
 
       {/* Blog Posts Grid */}
       {blogPosts && blogPosts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {blogPosts.map((post) => (
             <BlogCard key={post._id} post={post} />
           ))}
         </div>
       ) : (
         /* Empty State */
-        <div className="text-center py-16">
+        <div className="py-16 text-center">
           <div className="mb-6">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-dark-4 flex items-center justify-center">
+            <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-dark-4">
               <span className="text-2xl">📝</span>
             </div>
-            <h3 className="text-xl font-semibold text-light-1 mb-2">
+            <h3 className="mb-2 text-xl font-semibold text-light-1">
               No Blog Posts Yet
             </h3>
-            <p className="text-light-2 max-w-md mx-auto">
+            <p className="mx-auto max-w-md text-light-2">
               We're working on creating amazing content for you. Check back soon
               for updates!
             </p>

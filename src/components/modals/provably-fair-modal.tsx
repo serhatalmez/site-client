@@ -60,10 +60,10 @@ function ProvablyFairModal() {
           <div>
             <div className="flex flex-col gap-4">
               <div className="group flex flex-col gap-3">
-                <Label className="text-light-4 text-xs font-semibold">
+                <Label className="text-xs font-semibold text-light-4">
                   Client Seed
                 </Label>
-                <div className="p-4 bg-dark-2 rounded-lg">
+                <div className="rounded-lg bg-dark-2 p-4">
                   <CopyableField
                     text={seedPair.data.currentSeed.clientSeed}
                     label="clientSeed"
@@ -71,10 +71,10 @@ function ProvablyFairModal() {
                 </div>
               </div>
               <div className="group flex flex-col gap-3">
-                <Label className="text-light-4 text-xs font-semibold">
+                <Label className="text-xs font-semibold text-light-4">
                   Server Seed
                 </Label>
-                <div className="p-4 bg-dark-2 rounded-lg">
+                <div className="rounded-lg bg-dark-2 p-4">
                   <CopyableField
                     text={seedPair.data.currentSeed.serverSeed}
                     label="serverSeed"
@@ -82,10 +82,10 @@ function ProvablyFairModal() {
                 </div>
               </div>
               <div className="group flex flex-col gap-3">
-                <Label className="text-light-4 text-xs font-semibold">
+                <Label className="text-xs font-semibold text-light-4">
                   Nonce
                 </Label>
-                <div className="p-4 bg-dark-2 rounded-lg">
+                <div className="rounded-lg bg-dark-2 p-4">
                   <CopyableField
                     text={seedPair.data.currentSeed.nonce.toString()}
                     label="nonce"
@@ -93,10 +93,10 @@ function ProvablyFairModal() {
                 </div>
               </div>
               <div className="group flex flex-col gap-3">
-                <Label className="text-light-4 text-xs font-semibold">
+                <Label className="text-xs font-semibold text-light-4">
                   Next Server Seed
                 </Label>
-                <div className="p-4 bg-dark-2 rounded-lg">
+                <div className="rounded-lg bg-dark-2 p-4">
                   <CopyableField
                     text={seedPair.data.nextSeed.serverSeed}
                     label="nextServerSeed"
@@ -108,17 +108,17 @@ function ProvablyFairModal() {
         ) : (
           <>
             {!data.data?.id && (
-              <div className="flex flex-col items-center justify-center h-16 gap-2 my-2">
-                <span className="text-light-4 text-sm text-center font-medium">
+              <div className="my-2 flex h-16 flex-col items-center justify-center gap-2">
+                <span className="text-center text-sm font-medium text-light-4">
                   <Trans id="provably-fair-modal.no_data">
                     No provably fair data available, if you're a visitor, try
                     logging in and checking again.
                   </Trans>
                 </span>
-                <p className="text-light-4 text-sm text-center font-medium">
+                <p className="text-center text-sm font-medium text-light-4">
                   You can also check out our{" "}
                   <span
-                    className="text-light-2 underline cursor-pointer"
+                    className="cursor-pointer text-light-2 underline"
                     onClick={redirectToProvablyFair}
                   >
                     Provably Fair
@@ -131,13 +131,13 @@ function ProvablyFairModal() {
           </>
         )}
 
-        <div className="flex flex-col gap-4 mt-4">
+        <div className="mt-4 flex flex-col gap-4">
           {data.data?.id && (
             <div className="group flex flex-col gap-3">
-              <Label className="text-light-4 text-xs font-semibold">
+              <Label className="text-xs font-semibold text-light-4">
                 {data?.game || "Game"} ID
               </Label>
-              <div className="p-4 bg-dark-2 rounded-lg">
+              <div className="rounded-lg bg-dark-2 p-4">
                 <CopyableField text={data.data.id} label="coinflipId" />
               </div>
             </div>
@@ -145,10 +145,10 @@ function ProvablyFairModal() {
 
           {data.data?.eosBlockId && (
             <div className="group flex flex-col gap-3">
-              <Label className="text-light-4 text-xs font-semibold">
+              <Label className="text-xs font-semibold text-light-4">
                 EOS Block ID
               </Label>
-              <div className="p-4 bg-dark-2 rounded-lg">
+              <div className="rounded-lg bg-dark-2 p-4">
                 <CopyableField
                   text={data.data.eosBlockId.toString()}
                   label="blockId"
@@ -159,10 +159,10 @@ function ProvablyFairModal() {
 
           {data.data?.serverSeed && (
             <div className="group flex flex-col gap-3">
-              <Label className="text-light-4 text-xs font-semibold">
+              <Label className="text-xs font-semibold text-light-4">
                 Server Seed
               </Label>
-              <div className="p-4 bg-dark-2 rounded-lg">
+              <div className="rounded-lg bg-dark-2 p-4">
                 <CopyableField text={data.data.serverSeed} label="serverSeed" />
               </div>
             </div>
@@ -170,10 +170,10 @@ function ProvablyFairModal() {
 
           {data.data?.showPbSeed && data.data?.publicSeed && (
             <div className="group flex flex-col gap-3">
-              <Label className="text-light-4 text-xs font-semibold">
+              <Label className="text-xs font-semibold text-light-4">
                 Public Seed
               </Label>
-              <div className="p-4 bg-dark-2 rounded-lg">
+              <div className="rounded-lg bg-dark-2 p-4">
                 <CopyableField text={data.data.publicSeed} label="publicSeed" />
               </div>
             </div>
@@ -181,10 +181,10 @@ function ProvablyFairModal() {
 
           {data.data?.showCreationTime && (
             <div className="group flex flex-col gap-3">
-              <Label className="text-light-4 text-xs font-semibold">
+              <Label className="text-xs font-semibold text-light-4">
                 Created At
               </Label>
-              <div className="p-4 bg-dark-2 rounded-lg">
+              <div className="rounded-lg bg-dark-2 p-4">
                 <CopyableField
                   text={
                     data.data?.timestampCreatedAt

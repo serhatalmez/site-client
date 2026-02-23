@@ -341,7 +341,6 @@ module.exports = {
   plugins: [
     require("tailwindcss-mixins"),
     require("tailwindcss-animate"),
-    require("twglow"),
     radialGradientPlugin,
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");

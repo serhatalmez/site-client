@@ -108,7 +108,7 @@ function CustomTooltip({
 
   return (
     <div
-      className="flex flex-col gap-1.5 rounded-lg px-3 py-2 shadow-lg text-xs"
+      className="flex flex-col gap-1.5 rounded-lg px-3 py-2 text-xs shadow-lg"
       style={{
         background: "rgba(255, 255, 255, 0.1)",
         backdropFilter: "blur(8px)",
@@ -172,7 +172,7 @@ export default function ReferralHistoryChart({
 
   if (!isLoading && chartData.length === 0) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[280px]">
+      <div className="flex h-full min-h-[280px] items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <Users className="size-3.5 text-light-4" />
           <span className="text-xs font-semibold text-light-4">
@@ -184,13 +184,13 @@ export default function ReferralHistoryChart({
   }
 
   return (
-    <div className="w-full flex flex-col gap-3">
-      <div className="flex items-center self-end bg-white/5 rounded-lg p-0.5">
+    <div className="flex w-full flex-col gap-3">
+      <div className="flex items-center self-end rounded-lg bg-white/5 p-0.5">
         {(["earned", "wagered"] as Metric[]).map((m) => (
           <button
             key={m}
             onClick={() => setMetric(m)}
-            className={`px-3 py-1 rounded-md text-xs font-semibold capitalize transition-colors ${
+            className={`rounded-md px-3 py-1 text-xs font-semibold capitalize transition-colors ${
               metric === m
                 ? "bg-white/10 text-white"
                 : "text-light-4 hover:text-white"

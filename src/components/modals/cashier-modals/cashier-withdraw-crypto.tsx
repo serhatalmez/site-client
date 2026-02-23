@@ -100,7 +100,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
   };
 
   return (
-    <div className="flex size-full animate-slide-in-bottom flex-col gap-4 px-4 pb-4 -mt-4">
+    <div className="-mt-4 flex size-full animate-slide-in-bottom flex-col gap-4 px-4 pb-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Button
@@ -111,7 +111,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
             <ChevronLeft className="-ml-1" />
             Back
           </Button>
-          <p className="text-base text-light-1 font-semibold">
+          <p className="text-base font-semibold text-light-1">
             Withdraw with {method.metadata.name}
           </p>
         </div>

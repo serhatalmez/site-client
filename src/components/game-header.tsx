@@ -39,13 +39,13 @@ export default function GameHeader({
   };
 
   return (
-    <div className="flex w-full items-center justify-between relative gap-3">
+    <div className="relative flex w-full items-center justify-between gap-3">
       {left ? (
         left
       ) : (
         <div className="flex items-center gap-2.5">
           {selectedTheme === "diamonds" ? (
-            <gameProps.icon className="text-light-1 size-[18px]" />
+            <gameProps.icon className="size-[18px] text-light-1" />
           ) : (
             <Button
               onClick={() => router.back()}
@@ -57,7 +57,7 @@ export default function GameHeader({
           )}
 
           {!hideTitle && (
-            <p className="font-semibold text-lg text-light-1 leading-none">
+            <p className="text-lg font-semibold leading-none text-light-1">
               {gameProps?.name.message}
             </p>
           )}
@@ -65,7 +65,7 @@ export default function GameHeader({
       )}
       {children}
       {!hideRight && (
-        <div className="flex items-center gap-4 ml-auto">
+        <div className="ml-auto flex items-center gap-4">
           {/* <Button variant="link" onClick={handleOpenModal}>
             <Link className="size-3.5" />
           </Button> */}

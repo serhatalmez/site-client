@@ -68,7 +68,7 @@ const LeaderboardDetailsModal = () => {
     >
       <div className="flex gap-4">
         <div className="flex flex-col gap-4">
-          <p className="text-light-2 text-[10px] font-bold">
+          <p className="text-[10px] font-bold text-light-2">
             <Trans id="leaderboard.modal.prizepool">PRIZE POOL</Trans>
           </p>
           <CoinDisplayer amount={leaderboardData?.prizePool || 0} size="xl" />
@@ -90,20 +90,20 @@ const LeaderboardDetailsModal = () => {
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <div className="px-4 py-3 gap-3 flex flex-col items-center bg-dark-2 rounded-lg w-full h-full">
+        <div className="flex size-full flex-col items-center gap-3 rounded-lg bg-dark-2 px-4 py-3">
           <p className="text-xs font-medium text-light-3">
             <Trans id="leaderboard.modal.yourposition">Your Position</Trans>
           </p>
           <div className="flex items-center gap-2 text-base">
             <Trophy className="size-4 text-green-5" />
-            <p className="text-light-1 font-semibold">
+            <p className="font-semibold text-light-1">
               {myData.position !== -1 && myData.position !== 0
                 ? myData.position
                 : "N/A"}
             </p>
           </div>
         </div>
-        <div className="px-4 py-3 gap-3 flex flex-col items-center bg-dark-2 rounded-lg w-full h-full">
+        <div className="flex size-full flex-col items-center gap-3 rounded-lg bg-dark-2 px-4 py-3">
           <p className="text-xs font-medium text-light-3">
             <Trans id="leaderboard.modal.yourrewards">Your Rewards</Trans>
           </p>
@@ -111,7 +111,7 @@ const LeaderboardDetailsModal = () => {
             <CoinDisplayer amount={myData.winnings} size="lg" />
           </div>
         </div>
-        <div className="px-4 py-3 gap-3 flex flex-col items-center bg-dark-2 rounded-lg w-full h-full">
+        <div className="flex size-full flex-col items-center gap-3 rounded-lg bg-dark-2 px-4 py-3">
           <p className="text-xs font-medium text-light-3">
             <Trans id="leaderboard.modal.yourpoints">Your Points</Trans>
           </p>
@@ -119,7 +119,7 @@ const LeaderboardDetailsModal = () => {
             <Points className="size-4 text-green-5" />
             <AnimatedNumber
               value={myData.points}
-              className="text-light-1 text-base font-semibold"
+              className="text-base font-semibold text-light-1"
             />
           </div>
         </div>

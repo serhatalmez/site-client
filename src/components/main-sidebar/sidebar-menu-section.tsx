@@ -2,7 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { i18n } from "@lingui/core";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname , useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -12,7 +12,6 @@ import type { SidebarMenuItemType } from "@/features/app/types/sidebar";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 import { ConfigurableSnow } from "../snow-assets";
-import { useRouter } from "next/navigation";
 
 interface SidebarMenuSectionProps {
   title: MessageDescriptor | React.ReactNode;
@@ -46,12 +45,12 @@ export function SidebarMenuSection({
   const isMessageDescriptorTitle = isMessageDescriptor(title);
 
   return (
-    <div className={"relative rounded-lg bg-dark-1 select-none"}>
+    <div className={"relative select-none rounded-lg bg-dark-1"}>
       {settings.eventMode === "xmas" && hasSnow && (
         <ConfigurableSnow
           variant="1" // center
           size="small"
-          className="absolute !w-10 top-1 left-1.5 z-0 -translate-y-1/2"
+          className="absolute left-1.5 top-1 z-0 !w-10 -translate-y-1/2"
         />
       )}
       <div
@@ -93,12 +92,12 @@ export function SidebarMenuSection({
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
-        <div className="overflow-hidden flex flex-col">
+        <div className="flex flex-col overflow-hidden">
           {Array.isArray(items)
             ? items.map((item) => (
                 <Link
                   href={item.href}
-                  className="group/section flex w-full items-center justify-start !gap-2 py-2 last:pb-4 first:pt-0 overflow-hidden px-4 text-sm text-light-4 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out group-data-[collapsible=icon]:!px-3"
+                  className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 py-2 text-sm text-light-4 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out first:pt-0 last:pb-4 group-data-[collapsible=icon]:!px-3"
                   aria-current={
                     pathname.startsWith(item.href) ? "true" : "false"
                   }

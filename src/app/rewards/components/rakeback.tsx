@@ -36,12 +36,12 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
 
   return (
     <div className="mb-8 flex w-full flex-col gap-3">
-      <span className="text-xs text-light-4 font-semibold">Rakeback</span>
+      <span className="text-xs font-semibold text-light-4">Rakeback</span>
       <div className="relative flex gap-4 max-md:flex-col">
-        <div className="p-6 bg-dark-1 flex w-full rounded-lg gap-6 items-center h-full">
+        <div className="flex size-full items-center gap-6 rounded-lg bg-dark-1 p-6">
           <RakebackEmblem className="size-[50px] shrink-0" />
           <div className="flex flex-col justify-between self-stretch">
-            <span className="text-white font-semibold text-lg inline-flex items-center gap-3">
+            <span className="inline-flex items-center gap-3 text-lg font-semibold text-white">
               <Trans id="rewards.rakeback.rakeback">Instant Rakeback</Trans>
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
@@ -76,7 +76,7 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
           </div> */}
           <Button
             variant="green"
-            className="w-auto ml-auto"
+            className="ml-auto w-auto"
             loading={isPending}
             onClick={() => claimRakebackMutation()}
             disabled={rakeAmount <= 0 || isPending || isSuccess}
@@ -95,9 +95,9 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
             )}
           </Button>
         </div>
-        <div className="p-6 bg-dark-1 flex rounded-lg items-center gap-6 whitespace-nowrap">
+        <div className="flex items-center gap-6 whitespace-nowrap rounded-lg bg-dark-1 p-6">
           <VIPEmblem className="size-[50px]" />
-          <p className="text-white font-semibold text-lg inline-flex items-center gap-3">
+          <p className="inline-flex items-center gap-3 text-lg font-semibold text-white">
             <Trans id="rewards.rakeback.vip">VIP Bonus</Trans>
             <TooltipProvider delayDuration={0}>
               <Tooltip>

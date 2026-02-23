@@ -78,28 +78,28 @@ const GoogleEventsTest = () => {
       <div className="space-y-2">
         <button
           onClick={testButtonClick}
-          className="w-full px-3 py-2 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+          className="w-full rounded bg-blue-600 px-3 py-2 text-xs text-white transition-colors hover:bg-blue-700"
         >
           Test Button Click Event
         </button>
 
         <button
           onClick={testBetEvent}
-          className="w-full px-3 py-2 text-xs bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
+          className="w-full rounded bg-green-600 px-3 py-2 text-xs text-white transition-colors hover:bg-green-700"
         >
           Test Bet Event (Roulette)
         </button>
 
         <button
           onClick={testDepositEvent}
-          className="w-full px-3 py-2 text-xs bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors"
+          className="w-full rounded bg-purple-600 px-3 py-2 text-xs text-white transition-colors hover:bg-purple-700"
         >
           Test Deposit Event
         </button>
 
         <button
           onClick={testSignupEvent}
-          className="w-full px-3 py-2 text-xs bg-orange-600 text-white rounded hover:bg-orange-700 transition-colors"
+          className="w-full rounded bg-orange-600 px-3 py-2 text-xs text-white transition-colors hover:bg-orange-700"
         >
           Test Signup Event
         </button>

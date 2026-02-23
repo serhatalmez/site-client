@@ -152,7 +152,7 @@ const WinsFeed: React.FC = () => {
             >
               <WinsFeedItemCard item={it}>
                 {it.kind === "COINS" ? (
-                  <div className="flex size-full items-center justify-center shrink-0">
+                  <div className="flex size-full shrink-0 items-center justify-center">
                     {it.gameType === "MINES" && (
                       <Mines className="inline size-8 text-light-4" />
                     )}
@@ -177,7 +177,7 @@ const WinsFeed: React.FC = () => {
                     )}
                   </div>
                 ) : (
-                  <div className="relative flex size-full items-center justify-center shrink-0">
+                  <div className="relative flex size-full shrink-0 items-center justify-center">
                     <Image
                       src={it.items[0]?.imageUrl}
                       alt="skin"

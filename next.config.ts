@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-// eslint-disable-next-line import/no-extraneous-dependencies
-import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -72,7 +70,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+ 
 const withBundleAnalyzer = require("@next/bundle-analyzer")({
   enabled: process.env.ANALYZE === "true",
 });

@@ -187,7 +187,7 @@ const CaseSelector = () => {
                   <SelectTrigger
                     size="sm"
                     variant="secondaryNew"
-                    className="h-10 shadow-none text-light-2"
+                    className="h-10 text-light-2 shadow-none"
                   >
                     <SelectValue
                       placeholder={i18n._(RISK_OPTIONS["ALL"].label)}
@@ -211,7 +211,7 @@ const CaseSelector = () => {
                   <SelectTrigger
                     size="sm"
                     variant="secondaryNew"
-                    className="h-10 shadow-none text-light-2"
+                    className="h-10 text-light-2 shadow-none"
                   >
                     <SelectValue
                       placeholder={<Trans id="sort.by">Sort By</Trans>}
@@ -246,15 +246,15 @@ const CaseSelector = () => {
         </div>
         <div className="bg-0 z-30 flex w-full flex-col gap-3 sm:flex-row md:justify-between">
           <div className="flex w-full justify-between gap-8 max-sm:mb-2">
-            <span className="text-xs text-light-4 font-semibold">
+            <span className="text-xs font-semibold text-light-4">
               <Trans id="case.selector.rounds">Rounds</Trans>
-              <span className="font-bold text-sm text-white">
+              <span className="text-sm font-bold text-white">
                 {totalRounds}
               </span>
             </span>
 
             <div className="flex items-center gap-2.5">
-              <span className="text-xs text-light-4 font-semibold">
+              <span className="text-xs font-semibold text-light-4">
                 {" "}
                 <Trans id="case.selector.joinCost">Join Cost</Trans>
               </span>

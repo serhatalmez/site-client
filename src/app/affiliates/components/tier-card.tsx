@@ -67,7 +67,7 @@ const TierCard: React.FC<TierCardProps> = ({
               {commafy(wagered)}
             </div>
           </div>
-          <div className="font-semibold text-xs text-light-4">
+          <div className="text-xs font-semibold text-light-4">
             <Trans id="affiliates.tiers.affiliateWagers">
               Affiliate Wagers
             </Trans>

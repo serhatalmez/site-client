@@ -100,8 +100,8 @@ const NotVerified = () => {
 
   return (
     <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-dark-5/50">
-      <div className="bg-dark-1 rounded-xl w-full md:w-[390px] flex flex-col">
-        <div className="p-4 gap-2 border-b border-light-5 w-full flex items-center justify-between ">
+      <div className="flex w-full flex-col rounded-xl bg-dark-1 md:w-[390px]">
+        <div className="flex w-full items-center justify-between gap-2 border-b border-light-5 p-4 ">
           <span className="font-semibold text-light-1">Verify Email</span>
           <Button
             variant="link"
@@ -114,7 +114,7 @@ const NotVerified = () => {
           </Button>
         </div>
         <div className="flex w-full flex-col gap-4 p-4">
-          <span className="text-xs text-light-4 font-medium">
+          <span className="text-xs font-medium text-light-4">
             <Trans id="notVerified.message">
               Please verify your email in order to continue
             </Trans>
@@ -124,10 +124,10 @@ const NotVerified = () => {
             value={me.email || ""}
             icon={Mail}
             disabled
-            className="disabled:text-opacity-100 h-12"
+            className="h-12 disabled:text-opacity-100"
             right={
               <div
-                className="text-light-4 text-sm font-semibold h-10 flex items-center justify-center mr-1 cursor-pointer"
+                className="mr-1 flex h-10 cursor-pointer items-center justify-center text-sm font-semibold text-light-4"
                 onClick={() => {
                   handleTabChange("remove");
                 }}
@@ -187,7 +187,7 @@ const NotVerified = () => {
               onClick={() => {
                 handleTabChange("resend");
               }}
-              className="w-full text-center p-0"
+              className="w-full p-0 text-center"
             >
               Cancel
             </Button>

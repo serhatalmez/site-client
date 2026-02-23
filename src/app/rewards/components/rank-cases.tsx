@@ -62,7 +62,7 @@ const RankCases: React.FC<RankCasesProps> = ({
   return (
     <div className="mb-8 flex w-full flex-col">
       <div className="mb-3 flex items-center justify-between">
-        <span className="text-xs text-light-4 font-semibold">Level Cases</span>
+        <span className="text-xs font-semibold text-light-4">Level Cases</span>
         <div className="flex gap-4">
           <Button
             variant="link"
@@ -95,7 +95,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       >
         <CarouselContent className="gap-3">
           {ranks.map((rank, index) => (
-            <CarouselItem key={rank.id} className="flex-none min-w-[239px]">
+            <CarouselItem key={rank.id} className="min-w-[239px] flex-none">
               <div className="flex flex-col items-center gap-4">
                 <div className="relative flex w-full flex-row items-center gap-3">
                   <div className="relative size-6">
@@ -142,7 +142,7 @@ const RankCases: React.FC<RankCasesProps> = ({
                   </div>
 
                   <div className="flex flex-col">
-                    <h3 className="text-center mb-4 text-lg font-bold text-white">
+                    <h3 className="mb-4 text-center text-lg font-bold text-white">
                       {rank.name}
                     </h3>
 

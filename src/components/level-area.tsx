@@ -11,7 +11,7 @@ const levelAreaVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-gray-b bg-dark-1 text-white",
+        default: "border-gray-b border bg-dark-1 text-white",
         iron: "text-[#998D8B]",
         bronze: "text-[#CD7F32]",
         silver: "text-[#C7C7FF]",

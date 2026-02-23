@@ -50,12 +50,12 @@ const BattleUser = memo(
               size={32}
               facehashSize={28}
               rounded="full"
-              className="text-light-1 bg-dark-2"
+              className="bg-dark-2 text-light-1"
             />
           </div>
         ) : (
           <div
-            className="flex size-8 shrink-0 aspect-square items-center ring-2 ring-dark-1 justify-center rounded-full bg-dark-4 select-none"
+            className="flex aspect-square size-8 shrink-0 select-none items-center justify-center rounded-full bg-dark-4 ring-2 ring-dark-1"
             style={{ zIndex: 10 + index }}
           >
             <span className="text-base font-semibold text-light-4">?</span>

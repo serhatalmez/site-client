@@ -13,7 +13,7 @@ interface CaseContainsProps {
 const CaseContains = ({ skins, casePrice }: CaseContainsProps) => {
   return (
     <div className="flex w-full flex-col gap-3">
-      <p className="font-semibold text-light-3 text-xs">
+      <p className="text-xs font-semibold text-light-3">
         {msg`Case Contains`.message}
       </p>
       <div className="grid grid-cols-item-cards-horizontal gap-4">

@@ -61,11 +61,11 @@ const UpgraderRollChanger = ({
   return (
     <div className="flex w-full flex-row gap-2">
       <div className="flex w-full flex-col gap-3">
-        <div className="text-light-4 text-xs font-semibold">
+        <div className="text-xs font-semibold text-light-4">
           <Trans id="upgrader.rolltype">Roll Type</Trans>
         </div>
-        <div className="bg-dark-2 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 h-12 max-md:justify-between">
-          <div className="text-light-4 pointer-events-none w-12 select-none text-xs font-semibold">
+        <div className="flex h-12 w-full items-center justify-between gap-2 rounded-lg bg-dark-2 p-2 pl-4 max-md:justify-between">
+          <div className="pointer-events-none w-12 select-none text-xs font-semibold text-light-4">
             {rollType === "UNDER" ? (
               <Trans id="upgrader.roll.under">UNDER</Trans>
             ) : (
@@ -86,16 +86,16 @@ const UpgraderRollChanger = ({
       </div>
 
       <div className="flex w-full flex-col gap-3">
-        <div className="text-light-4 text-xs font-semibold">
+        <div className="text-xs font-semibold text-light-4">
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>
         </div>
-        <div className="bg-dark-2 flex w-full items-center justify-between gap-2 rounded-lg p-2 pl-4 h-12 max-md:justify-between">
+        <div className="flex h-12 w-full items-center justify-between gap-2 rounded-lg bg-dark-2 p-2 pl-4 max-md:justify-between">
           <div
             ref={inputRef}
             contentEditable={!disabled}
             suppressContentEditableWarning={true}
             style={{ textAlign: "left" }}
-            className="text-light-4 z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold outline-none"
+            className="z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-4 outline-none"
             onBlur={(e) => {
               const value = e.currentTarget.textContent || "";
               const numValue = parseFloat(value);
@@ -171,7 +171,7 @@ const UpgraderRollChanger = ({
                   ? tempOdds.toFixed(2)
                   : tempOdds;
             })()}
-            <span className="text-light-4 text-sm font-semibold">%</span>
+            <span className="text-sm font-semibold text-light-4">%</span>
           </div>
           {/* <Button
             variant={"grayNew"}

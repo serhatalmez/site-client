@@ -46,7 +46,7 @@ export default function LeaderboardPage() {
   return (
     <div className="relative flex w-full justify-center">
       <div className="main-padding relative flex w-full flex-col items-center gap-16">
-        <div className="flex flex-col w-full gap-8 relative">
+        <div className="relative flex w-full flex-col gap-8">
           <div className="flex w-full items-center justify-between max-md:flex-col">
             <Tabs
               onTabChange={(index) => setActiveTab(index)}
@@ -62,9 +62,9 @@ export default function LeaderboardPage() {
               ]}
             />
           </div>
-          <div className="flex gap-3 w-full justify-between">
-            <div className="flex flex-col md:gap-6 gap-3">
-              <h1 className="md:text-4xl font-bold text-light-1 inline-flex md:gap-2.5 max-md:flex-col">
+          <div className="flex w-full justify-between gap-3">
+            <div className="flex flex-col gap-3 md:gap-6">
+              <h1 className="inline-flex font-bold text-light-1 max-md:flex-col md:gap-2.5 md:text-4xl">
                 <CoinDisplayer
                   amount={leaderboards[activeTab]?.prizeDistribution.reduce(
                     (acc, prize) => acc + prize,
@@ -79,7 +79,7 @@ export default function LeaderboardPage() {
                 </TextMorph>
               </h1>
 
-              <p className="text-sm text-light-4 max-w-screen-sm leading-6 font-medium">
+              <p className="max-w-screen-sm text-sm font-medium leading-6 text-light-4">
                 {leaderboards[activeTab]?.metadata?.description ||
                   t`No description available.`}
               </p>

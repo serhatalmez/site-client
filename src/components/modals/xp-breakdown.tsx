@@ -70,27 +70,27 @@ const XPBreakdown = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title="XP Breakdown"
-      className="md:max-w-[755px] overflow-scroll"
+      className="overflow-scroll md:max-w-[755px]"
     >
       <div className="flex w-full flex-col gap-4">
-        <span className="text-xs text-light-4 font-medium">
+        <span className="text-xs font-medium text-light-4">
           A small description of how verifying the results and stuff like that
           works. A small description of how verifying the results and stuff like
           that works
         </span>
-        <div className="flex flex-col bg-dark-3 rounded-lg overflow-hidden">
+        <div className="flex flex-col overflow-hidden rounded-lg bg-dark-3">
           <div className="max-h-[50vh] overflow-y-auto overflow-x-hidden">
-            <div className="grid grid-cols-5 text-xs font-medium text-light-4 sticky top-0 z-10 bg-dark-3 rounded-t-lg">
+            <div className="sticky top-0 z-10 grid grid-cols-5 rounded-t-lg bg-dark-3 text-xs font-medium text-light-4">
               <div className="col-span-1 px-6 py-3">Tier</div>
               <div className="col-span-1 py-3">Level</div>
               <div className="col-span-2 py-3">Total XP</div>
-              <div className="col-span-1 text-right px-6 py-3">Keys</div>
+              <div className="col-span-1 px-6 py-3 text-right">Keys</div>
             </div>
             {data.map((item, index) => (
               <div
                 key={index}
                 className={
-                  "grid grid-cols-5 items-center text-sm text-light-2 cursor-pointer bg-dark-2 transition-colors font-semibold"
+                  "grid cursor-pointer grid-cols-5 items-center bg-dark-2 text-sm font-semibold text-light-2 transition-colors"
                 }
                 onClick={() => {
                   const element = document.getElementById(`accordion-${index}`);
@@ -100,7 +100,7 @@ const XPBreakdown = () => {
                 }}
               >
                 <div
-                  className="col-span-1 px-6 py-3 flex items-center gap-2"
+                  className="col-span-1 flex items-center gap-2 px-6 py-3"
                   style={{
                     color: rankToColor(item.rank),
                   }}
@@ -119,7 +119,7 @@ const XPBreakdown = () => {
                   {formatNumber(item.xpRange.firstXp)} -{" "}
                   {formatNumber(item.xpRange.lastXp)}
                 </div>
-                <div className="col-span-1 text-right px-6 py-3">
+                <div className="col-span-1 px-6 py-3 text-right">
                   {item.levels.reduce(
                     (acc, level) => acc + level.keysAmount,
                     0,
@@ -131,10 +131,10 @@ const XPBreakdown = () => {
                     {item.levels.map((level) => (
                       <div
                         key={level.level}
-                        className="grid grid-cols-5 items-center text-sm text-light-2 font-semibold bg-dark-3"
+                        className="grid grid-cols-5 items-center bg-dark-3 text-sm font-semibold text-light-2"
                       >
                         <div
-                          className="col-span-1 px-6 py-3 flex items-center gap-2"
+                          className="col-span-1 flex items-center gap-2 px-6 py-3"
                           style={{ color: rankToColor(item.rank) }}
                         >
                           <Image
@@ -150,7 +150,7 @@ const XPBreakdown = () => {
                         <div className="col-span-2 py-3">
                           {formatNumber(level.xp)} XP
                         </div>
-                        <div className="col-span-1 text-right px-6 py-3 font-bold">
+                        <div className="col-span-1 px-6 py-3 text-right font-bold">
                           {level.keysAmount} Keys
                         </div>
                       </div>

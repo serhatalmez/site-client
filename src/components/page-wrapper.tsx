@@ -66,9 +66,9 @@ const PageWrapper = ({
       <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
         <Header />
         {pathname === "/" && showAnnouncement && (
-          <div className="bg-[#00FF6A] w-full p-3 ">
+          <div className="w-full bg-[#00FF6A] p-3 ">
             <div className="flex items-center justify-between">
-              <p className="text-dark-2 font-bold text-xs pointer-events-none select-none">
+              <p className="pointer-events-none select-none text-xs font-bold text-dark-2">
                 CSGold has rebranded to CSGODiamonds, welcome to this exciting
                 new era! Try our platform today.
               </p>
@@ -76,7 +76,7 @@ const PageWrapper = ({
               <Button
                 variant="link"
                 size="sm"
-                className="text-dark-2 font-bold text-xs hover:text-dark-1"
+                className="text-xs font-bold text-dark-2 hover:text-dark-1"
                 onClick={() => {
                   setShowAnnouncement(false);
                 }}

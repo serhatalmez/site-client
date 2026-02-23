@@ -208,7 +208,7 @@ function CarouselNavigation({
         }}
       >
         <ChevronLeft
-          className="stroke-zinc-600 dark:stroke-zinc-50"
+          className="dark:stroke-zinc-50 stroke-zinc-600"
           size={16}
         />
       </button>
@@ -233,7 +233,7 @@ function CarouselNavigation({
         }}
       >
         <ChevronRight
-          className="stroke-zinc-600 dark:stroke-zinc-50"
+          className="dark:stroke-zinc-50 stroke-zinc-600"
           size={16}
         />
       </button>

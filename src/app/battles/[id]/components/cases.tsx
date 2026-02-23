@@ -26,10 +26,10 @@ export default function Cases({
 
   return (
     <div
-      className={"relative flex h-full overflow-hidden truncate justify-start"}
+      className={"relative flex h-full justify-start overflow-hidden truncate"}
     >
       {battle?.state === BattleStates.PLAYING && (
-        <div className="bg-dark-1 absolute right-1.5 top-1 p-1 px-2 rounded-lg text-xs font-semibold text-light-4 z-50">
+        <div className="absolute right-1.5 top-1 z-50 rounded-lg bg-dark-1 p-1 px-2 text-xs font-semibold text-light-4">
           <p>
             {currentRound + 1}/{flatCases.length}
           </p>

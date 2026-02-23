@@ -183,7 +183,7 @@ const UpgraderWheel = ({
   }, [oddsShown, rollType]);
 
   return (
-    <div className="bg-dark-1 flex justify-center rounded-t-2xl p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
+    <div className="flex justify-center rounded-t-2xl bg-dark-1 p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
       <div className="relative aspect-square w-full max-w-96 2xl:size-72">
         <div className="mx-auto aspect-square 2xl:absolute 2xl:left-1/2 2xl:top-1/2 2xl:size-[130%] 2xl:-translate-x-1/2 2xl:-translate-y-1/2">
           <div
@@ -204,7 +204,7 @@ const UpgraderWheel = ({
             <div className="pointer-events-none absolute inset-0 z-10 rounded-full"></div>
 
             {/* Outer ring with progress circle */}
-            <div className="relative size-full rounded-full bg-light-5 p-4 overflow-visible">
+            <div className="relative size-full overflow-visible rounded-full bg-light-5 p-4">
               <svg
                 viewBox="0 0 120 120"
                 className={cn(
@@ -376,8 +376,8 @@ const UpgraderWheel = ({
               <div className="relative size-full rounded-full bg-dark-1 p-1">
                 {/* Wheel pointer */}
                 <div className="absolute left-0 top-0 size-full">
-                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-t-full border-x-[14px] border-b-[24px] rounded-lg border-x-transparent border-b-black blur-sm"></div>
-                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent rounded-xl border-b-white"></div>
+                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-lg rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent border-b-black blur-sm"></div>
+                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 rounded-xl rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent border-b-white"></div>
                 </div>
 
                 {/* Spinning wheel */}
@@ -394,7 +394,7 @@ const UpgraderWheel = ({
                       }}
                     >
                       {/* 3D effect overlay */}
-                      <div className="absolute z-10 size-full bg-[#0E1212] flex items-center justify-center">
+                      <div className="absolute z-10 flex size-full items-center justify-center bg-[#0E1212]">
                         <div
                           className={cn(
                             "size-48 rounded-full blur-xl ",
@@ -458,7 +458,7 @@ const UpgraderWheel = ({
                       />
                     </div>
 
-                    <p className="text-light-2 text-sm font-bold">
+                    <p className="text-sm font-bold text-light-2">
                       {rollType === "OVER"
                         ? `${(100 - oddsShown).toFixed(4)} - 100.0000`
                         : `0.0000 - ${oddsShown.toFixed(4)}`}

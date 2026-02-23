@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 
 function LoggedOutBanner() {
   return (
-    <div className="relative flex flex-col gap-4 rounded mt-4 md:overflow-hidden">
+    <div className="relative mt-4 flex flex-col gap-4 rounded md:overflow-hidden">
       <div className="z-50 text-2xl font-semibold">
         <Trans id="rewards.loggedOut.title.1">Enjoy Premier Rewards at </Trans>
         CSGODIAMONDS!
       </div>
-      <div className="z-50 text-sm text-light-4 font-medium lg:w-2/3">
+      <div className="z-50 text-sm font-medium text-light-4 lg:w-2/3">
         <Trans id="rewards.loggedOut.description">
           Tailored to suit players of all types, our program allows you to
           progress through levels and unlock daily, weekly, and monthly cases.

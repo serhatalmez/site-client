@@ -275,10 +275,10 @@ export function BattlesClient() {
               />
               <div className="flex flex-col items-center justify-between sm:flex-row">
                 <div className="flex w-full items-center justify-between">
-                  <span className="text-sm text-light-4 font-medium">
+                  <span className="text-sm font-medium text-light-4">
                     {historyData?.data?.battles.length > 0 ? (
                       <>
-                        <span className="text-white font-semibold">
+                        <span className="font-semibold text-white">
                           {historyData?.data?.battles.length}
                         </span>{" "}
                         <Trans id="battles.total">Total Battles</Trans>

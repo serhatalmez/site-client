@@ -82,10 +82,10 @@ const BetResult = () => {
       className="w-full md:w-[600px]"
     >
       <div className="flex w-full flex-col">
-        <div className="flex justify-between items-center p-4 border-b border-light-5">
+        <div className="flex items-center justify-between border-b border-light-5 p-4">
           <div className="flex items-center gap-2">
             <p className="font-semibold text-light-1">{resultData.title}</p>
-            <p className="font-medium text-xs text-light-4">
+            <p className="text-xs font-medium text-light-4">
               {resultData.time?.toLocaleString()}
             </p>
           </div>
@@ -98,7 +98,7 @@ const BetResult = () => {
                   key={rowIndex}
                   className={cn("flex flex-col gap-2 w-full")}
                 >
-                  <p className="text-xs text-light-4 font-semibold">
+                  <p className="text-xs font-semibold text-light-4">
                     {row.title}
                   </p>
                   <div
@@ -126,8 +126,8 @@ const BetResult = () => {
                     )}
 
                     {row.type === "verify" && (
-                      <div className="flex items-center size-full rounded-lg gap-2">
-                        <div className="text-sm font-medium text-light-4 size-full p-3.5 pl-4 rounded-lg bg-dark-2">
+                      <div className="flex size-full items-center gap-2 rounded-lg">
+                        <div className="size-full rounded-lg bg-dark-2 p-3.5 pl-4 text-sm font-medium text-light-4">
                           {typeof row.content === "string" ||
                           typeof row.content === "number"
                             ? row.content
@@ -150,10 +150,10 @@ const BetResult = () => {
                       row.content &&
                       typeof row.content === "object" &&
                       "item" in row.content && (
-                        <div className="flex flex-col gap-2 w-full">
+                        <div className="flex w-full flex-col gap-2">
                           {row.content.item?.map((item, itemIndex) => (
                             <div
-                              className="flex justify-between w-full items-center p-1"
+                              className="flex w-full items-center justify-between p-1"
                               key={itemIndex}
                             >
                               <div className="flex items-center gap-4">
@@ -167,7 +167,7 @@ const BetResult = () => {
                                   <ItemName
                                     breakLine
                                     name={item.name || ""}
-                                    className="w-full items-start text-white gap-2"
+                                    className="w-full items-start gap-2 text-white"
                                     itemNameStyles="justify-start !text-light-4"
                                     skinNameStyles="px-0 text-left !text-light-2"
                                   />
@@ -175,7 +175,7 @@ const BetResult = () => {
                               </div>
                               <CoinDisplayer
                                 amount={item.value}
-                                className="text-green-5 pr-2"
+                                className="pr-2 text-green-5"
                               />
                             </div>
                           ))}
@@ -186,8 +186,8 @@ const BetResult = () => {
                       row.content &&
                       typeof row.content === "object" &&
                       "case" in row.content && (
-                        <div className="flex items-center w-full rounded-lg gap-2">
-                          <div className="text-sm font-medium text-light-4 size-full p-2 pl-4 rounded-lg bg-dark-2">
+                        <div className="flex w-full items-center gap-2 rounded-lg">
+                          <div className="size-full rounded-lg bg-dark-2 p-2 pl-4 text-sm font-medium text-light-4">
                             <div className="flex items-center gap-4">
                               <Image
                                 src={row.content.case?.image || ""}
@@ -236,20 +236,20 @@ const BetResult = () => {
                             ?.slice(0, 9)
                             .map((caseItem, caseIndex) => (
                               <div
-                                className="flex justify-between items-center w-full"
+                                className="flex w-full items-center justify-between"
                                 key={caseIndex}
                               >
                                 {caseIndex !== 8 ? (
-                                  <div className="relative w-[56px] min-w-[56px] h-[35px] min-h-[35px]">
+                                  <div className="relative h-[35px] min-h-[35px] w-[56px] min-w-[56px]">
                                     <Image
                                       src={caseItem.image}
                                       alt={caseItem.name}
                                       fill
-                                      className="scale-[1.5]"
+                                      className="scale-150"
                                     />
                                   </div>
                                 ) : (
-                                  <p className="text-light-4 text-xs">
+                                  <p className="text-xs text-light-4">
                                     +{" "}
                                     {row.content &&
                                     typeof row.content === "object" &&

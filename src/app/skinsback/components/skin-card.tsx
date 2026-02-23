@@ -153,7 +153,7 @@ const SkinCard = ({
 
         <div className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center">
           <span
-            className="absolute h-[90px] w-[90px] rounded-full opacity-20 blur-2xl"
+            className="absolute size-[90px] rounded-full opacity-20 blur-2xl"
             style={{ backgroundColor: rarityColor }}
           />
           <Image
@@ -220,7 +220,7 @@ const SkinCard = ({
                 />
               )}
             </div>
-            <span className="flex-shrink-0 whitespace-nowrap text-[10px] text-light-3">
+            <span className="shrink-0 whitespace-nowrap text-[10px] text-light-3">
               {wearShort}
               {skin.float
                 ? ` · ${parseFloat(skin.float).toFixed(3)}`

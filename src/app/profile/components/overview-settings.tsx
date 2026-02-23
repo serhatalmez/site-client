@@ -125,7 +125,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
         <span className="text-xs font-semibold text-light-4">
           <Trans id="account.settings">Account Settings</Trans>
         </span>
-        <div className="flex w-full flex-col gap-6 bg-dark-1 rounded-xl p-4">
+        <div className="flex w-full flex-col gap-6 rounded-xl bg-dark-1 p-4">
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-light-4">
@@ -258,7 +258,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             }
             icon={<Volume className="size-4 text-light-2" />}
             content={
-              <div className="flex items-center w-full gap-3">
+              <div className="flex w-full items-center gap-3">
                 <MuteIcon className="!size-[18px] text-light-3" />
                 <VolumeSliderSimple className="!h-px" />
                 <span className="text-sm font-semibold tabular-nums text-light-3">

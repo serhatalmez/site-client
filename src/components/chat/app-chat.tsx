@@ -159,7 +159,7 @@ export function AppChat() {
           "--sidebar-width": "var(--chat-width)",
         } as React.CSSProperties
       }
-      className={"group/sidebar-wrapper relative flex z-50 h-full"}
+      className={"group/sidebar-wrapper relative z-50 flex h-full"}
     >
       <Sidebar
         className="bg-chat-background"
@@ -170,17 +170,17 @@ export function AppChat() {
       >
         <Button
           variant={"secondary"}
-          className="absolute !top-[70vh] -left-9 pl-3 -z-10 max-lg:hidden"
+          className="absolute !top-[70vh] -left-9 -z-10 pl-3 max-lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
         >
           <Chat />
         </Button>
         <div
           className={
-            "relative z-20 h-20 max-h-20 flex border-b border-dark-1 flex-col items-center justify-between px-4"
+            "relative z-20 flex h-20 max-h-20 flex-col items-center justify-between border-b border-dark-1 px-4"
           }
         >
-          <div className="flex items-center w-full justify-between h-20 px-1">
+          <div className="flex h-20 w-full items-center justify-between px-1">
             <span className="pl-3 text-base font-semibold text-white">
               Chat
             </span>
@@ -202,7 +202,7 @@ export function AppChat() {
           <div className="relative flex w-full flex-col items-center gap-2 px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] gap-3 w-full flex-col overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
                 <ChatMessage

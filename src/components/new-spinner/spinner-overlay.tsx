@@ -1,5 +1,4 @@
-import { memo, useMemo } from "react";
-import React from "react";
+import React, { memo, useMemo } from "react";
 
 import Arrow from "@/icons/arrow.svg";
 import { cn } from "@/lib/utils";

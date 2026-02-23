@@ -60,7 +60,7 @@ const AffiliateCode = () => {
   return (
     <div className="flex w-full animate-fade-in flex-col gap-3">
       <div className="flex w-full items-center gap-3">
-        <span className="text-xs font-semibold text-light-4 flex items-center gap-1">
+        <span className="flex items-center gap-1 text-xs font-semibold text-light-4">
           <Trans id="profile.affiliate.referralCode">Referral Code</Trans>
           <TooltipProvider delayDuration={100}>
             <Tooltip>
@@ -70,7 +70,7 @@ const AffiliateCode = () => {
               <TooltipContent
                 side="top"
                 align="center"
-                className="max-w-72 bg-dark-1 p-0 shadow-lg border border-light-5"
+                className="max-w-72 border border-light-5 bg-dark-1 p-0 shadow-lg"
               >
                 <div className="flex flex-col gap-3 p-3">
                   <div className="flex items-center justify-between">
@@ -115,8 +115,8 @@ const AffiliateCode = () => {
             </Tooltip>
           </TooltipProvider>
         </span>
-        <div className="flex gap-1 items-center">
-          <div className="rounded-full bg-green-5/10 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)] px-3 py-1 text-xs font-medium text-green-5">
+        <div className="flex items-center gap-1">
+          <div className="rounded-full bg-green-5/10 px-3 py-1 text-xs font-medium text-green-5 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]">
             <Trans id="cashier.affiliate.depositBonus">2.5% Bonus</Trans>
           </div>
           <div className="rounded-full bg-[#4EFFF3]/10 px-3 py-1 text-xs font-medium text-[#4EFFF3] shadow-[inset_0px_1px_0px_rgba(78,_255,_243,_0.1)]">

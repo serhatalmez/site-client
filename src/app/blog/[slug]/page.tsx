@@ -30,7 +30,7 @@ export async function generateMetadata({
 
   if (!blogPost) {
     return {
-      title: "Blog Post Not Found - CSGODiamonds",
+      title: "Blog Post Not Found - CSGold",
     };
   }
 
@@ -46,7 +46,7 @@ export async function generateMetadata({
       : undefined;
 
   return {
-    title: `${title} - CSGODiamonds`,
+    title: `${title} - CSGold`,
     description,
     keywords: blogPost.seo?.metaKeywords,
     openGraph: {
@@ -89,7 +89,7 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
         <nav className="mb-4">
           <Link
             href="/blog"
-            className="text-light-1 hover:text-primary text-sm font-medium transition-colors"
+            className="text-sm font-medium text-light-1 transition-colors hover:text-primary"
           >
             Back to Blog
           </Link>
@@ -97,12 +97,12 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
       </div>
 
       <article className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="mx-auto max-w-4xl">
           {/* Article Header */}
           <header className="mb-2">
             {/* Featured Image */}
             {blogPost.image?.asset && (
-              <div className="relative h-64 md:h-96 w-full overflow-hidden rounded-lg mb-3">
+              <div className="relative mb-3 h-64 w-full overflow-hidden rounded-lg md:h-96">
                 <Image
                   src={urlForImage(blogPost.image)
                     .width(1200)
@@ -124,7 +124,7 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
               {blogPost.publishedAt && (
                 <time
                   dateTime={blogPost.publishedAt}
-                  className="text-light-3 text-sm font-normal block"
+                  className="block text-sm font-normal text-light-3"
                 >
                   {formatDate(blogPost.publishedAt)}
                 </time>
@@ -132,13 +132,13 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-light-1 mb-4 leading-tight">
+            <h1 className="mb-4 text-3xl font-bold leading-tight text-light-1 md:text-4xl lg:text-5xl">
               {blogPost.title}
             </h1>
 
             {/* Excerpt */}
             {blogPost.excerpt && (
-              <p className="text-lg text-light-2 leading-relaxed max-w-3xl">
+              <p className="max-w-3xl text-lg leading-relaxed text-light-2">
                 {blogPost.excerpt}
               </p>
             )}
@@ -147,7 +147,7 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Article Content */}
           {blogPost.content && (
             <div className="prose prose-invert prose-lg max-w-none">
-              <div className="text-light-2 leading-relaxed [&>*]:mb-1.5 [&>h1]:text-light-1 [&>h2]:text-light-1 [&>h3]:text-light-1 [&>h4]:text-light-1 [&>h5]:text-light-1 [&>h6]:text-light-1">
+              <div className="leading-relaxed text-light-2 [&>*]:mb-1.5 [&>h1]:text-light-1 [&>h2]:text-light-1 [&>h3]:text-light-1 [&>h4]:text-light-1 [&>h5]:text-light-1 [&>h6]:text-light-1">
                 <PortableText
                   value={blogPost.content}
                   components={portableTextComponents}

@@ -7,8 +7,7 @@ import CoinIcon from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { CoinDisplayer } from "@/components/coin-displayer";
 import { SlidingNumber } from "@/components/sliding-number";
-import { AnimatePresence } from "motion/react";
-import { motion } from "motion/react";
+import { AnimatePresence , motion } from "motion/react";
 import { GlowEffect } from "@/components/glow-effect";
 
 export default function MinesPostgameScreen({
@@ -37,7 +36,7 @@ export default function MinesPostgameScreen({
       {round.isPostGame && (
         <motion.div
           className={
-            "absolute inset-0 z-10 flex flex-col items-center justify-center select-none gap-1"
+            "absolute inset-0 z-10 flex select-none flex-col items-center justify-center gap-1"
           }
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { delay: 1 } }}

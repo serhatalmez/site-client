@@ -156,7 +156,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <span className="text-sm text-light-4 !text-right w-full">
+        <span className="w-full !text-right text-sm text-light-4">
           {row.original.createdAt
             ? formatTransactionTime(
                 row.original.createdAt instanceof Date
@@ -380,7 +380,7 @@ const Bets: React.FC = () => {
   };
 
   return (
-    <div className="size-full bg-dark-1 p-4 pb-6 rounded-xl">
+    <div className="size-full rounded-xl bg-dark-1 p-4 pb-6">
       <Tabs variant="gray" buttonClassName="gap-2 h-9" tabs={playsTabs} />
 
       <div className="size-full px-4">

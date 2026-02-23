@@ -84,9 +84,9 @@ export function BattleHeader({
         }}
       />
 
-      <div className="relative rounded-lg flex w-full items-center justify-between bg-dark-1 flex-col py-1.5 max-md:pt-0">
-        <div className="flex size-full items-center justify-between px-6 h-[64px]">
-          <div className="max-md:hidden absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 bg-dark-4 rounded-xl md:w-[484px]">
+      <div className="relative flex w-full flex-col items-center justify-between rounded-lg bg-dark-1 py-1.5 max-md:pt-0">
+        <div className="flex size-full h-[64px] items-center justify-between px-6">
+          <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-xl bg-dark-4 max-md:hidden md:w-[484px]">
             <Cases
               flatCases={flatCases}
               currentRound={currentRound}
@@ -94,10 +94,10 @@ export function BattleHeader({
               battle={battle}
             />
           </div>
-          <div className="flex items-center gap-4 justify-center">
+          <div className="flex items-center justify-center gap-4">
             <div className={cn("inline-flex items-center gap-2", colorText)}>
               <Icon className="size-3" />
-              <span className="font-semibold text-sm capitalize text-white">
+              <span className="text-sm font-semibold capitalize text-white">
                 {i18n._(modeTextConfig.label)}
               </span>
             </div>
@@ -108,18 +108,18 @@ export function BattleHeader({
                 battle.state !== BattleStates.PLAYING && "max-md:hidden",
               )}
             />
-            <span className="text-sm font-medium max-md:hidden text-light-3">
+            <span className="text-sm font-medium text-light-3 max-md:hidden">
               {statusText}
             </span>
           </div>
-          <div className="flex items-center gap-4 justify-center">
+          <div className="flex items-center justify-center gap-4">
             <BattleBadges
               battle={battle}
               className="flex items-center justify-end gap-2 text-sm font-medium"
             />
-            <div className="inline-block my-1 w-0.5 rounded-full self-stretch bg-light-5" />
-            <div className="inline-flex gap-2 items-end">
-              <span className="text-sm font-medium max-md:hidden text-light-3">
+            <div className="my-1 inline-block w-0.5 self-stretch rounded-full bg-light-5" />
+            <div className="inline-flex items-end gap-2">
+              <span className="text-sm font-medium text-light-3 max-md:hidden">
                 <Trans id="battle.cost">Battle Cost</Trans>
               </span>
 
@@ -133,7 +133,7 @@ export function BattleHeader({
           </div>
         </div>
         <div className="w-full px-1.5 pt-0 md:hidden">
-          <div className="bg-dark-4 rounded-lg">
+          <div className="rounded-lg bg-dark-4">
             <Cases
               flatCases={flatCases}
               currentRound={currentRound}

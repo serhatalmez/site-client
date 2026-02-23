@@ -68,19 +68,19 @@ const LBHeaderTimer = ({
     return () => clearInterval(timer);
   }, [endDate]);
   return (
-    <div className="relative pointer-events-none flex flex-col select-none items-center justify-center gap-2 h-full">
+    <div className="pointer-events-none relative flex h-full select-none flex-col items-center justify-center gap-2">
       {settings.eventMode === "xmas" && (
         <ConfigurableSnow
           variant="2" // center
           size="small"
-          className="absolute !w-20 top-1 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+          className="absolute left-1/2 top-1 z-0 !w-20 -translate-x-1/2 -translate-y-1/2"
         />
       )}
       {showText && (
-        <p className="text-light-4 text-sm font-semibold">Ends in:</p>
+        <p className="text-sm font-semibold text-light-4">Ends in:</p>
       )}
       <div className="flex items-center gap-2">
-        <ClockIcon className="size-4 text-light-4 mt-0.5" />
+        <ClockIcon className="mt-0.5 size-4 text-light-4" />
         <div className="flex items-center justify-center gap-4 font-bungee">
           <div className="flex items-center gap-0.5 uppercase">
             <span
@@ -184,10 +184,10 @@ const LBHeaderTimer = ({
           </div>
         </div>
       </div>
-      <div className="w-full bg-dark-1 rounded-full h-1">
+      <div className="h-1 w-full rounded-full bg-dark-1">
         <div
           ref={progressRef}
-          className="bg-green-5 h-full rounded-full transition-all"
+          className="h-full rounded-full bg-green-5 transition-all"
           style={{ width: "0%" }}
         />
       </div>

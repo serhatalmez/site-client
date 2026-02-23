@@ -234,7 +234,7 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="relative h-11 p-0.5 rounded-lg">
+              <div className="relative h-11 rounded-lg p-0.5">
                 {showBalanceGlow && (
                   <GlowEffect
                     colors={["#00ff6a"]}
@@ -244,7 +244,7 @@ const Header = () => {
                     className="rounded-lg"
                   />
                 )}
-                <div className="bg-dark-1 flex items-center rounded-md z-10 size-full px-4 relative">
+                <div className="relative z-10 flex size-full items-center rounded-md bg-dark-1 px-4">
                   <CoinDisplayer amount={userBalance ?? 0} animate />
                 </div>
               </div>

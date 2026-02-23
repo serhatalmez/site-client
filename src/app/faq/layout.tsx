@@ -10,7 +10,7 @@ export async function generateMetadata() {
 
 export default function FAQLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 w-full main-padding items-center">
+    <div className="main-padding flex w-full flex-col items-center gap-4">
       {children}
       <Suspense>
         <PageFooter page="/faq" />

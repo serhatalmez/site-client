@@ -38,7 +38,7 @@ const SkinCardThemeB = ({
 
   return (
     <div
-      className="duration-[400ms] group relative flex flex-col justify-center min-h-[240px] cursor-pointer gap-4 overflow-hidden rounded p-4 drop-shadow-sm transition-all hover:translate-y-[-10px] hover:border-primary hover:shadow-lg"
+      className="duration-[400ms] group relative flex min-h-[240px] cursor-pointer flex-col justify-center gap-4 overflow-hidden rounded p-4 drop-shadow-sm transition-all hover:translate-y-[-10px] hover:border-primary hover:shadow-lg"
       onClick={() => addToCart(skin)}
       style={
         {
@@ -78,7 +78,7 @@ const SkinCardThemeB = ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-1 items-center">
+      <div className="flex flex-col items-center gap-1">
         <span className="text-xs font-bold text-light-1">
           {weaponName.includes(" | ")
             ? weaponName.split(" | ")[1]
@@ -86,7 +86,7 @@ const SkinCardThemeB = ({
               ? weaponName.replace("Sticker | ", "")
               : weaponName}
         </span>
-        <div className="flex items-center gap-2 justify-center">
+        <div className="flex items-center justify-center gap-2">
           <Coin className="size-[16px]" />
           <span className="text-xs font-bold text-light-1">
             {Number(skin.price).toLocaleString("en-US", {

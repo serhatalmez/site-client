@@ -55,8 +55,8 @@ const WinsFeedItemCard = ({ item, children }: WinsFeedItemCardProps) => {
             )}
           >
             <div className="flex items-center justify-center">{children}</div>
-            <div className="flex flex-col gap-1 min-w-0 text-left">
-              <span className="text-xs font-semibold text-light-4 truncate">
+            <div className="flex min-w-0 flex-col gap-1 text-left">
+              <span className="truncate text-xs font-semibold text-light-4">
                 {item.user.username}
               </span>
 

@@ -48,7 +48,7 @@ function BetListItem({
           index === 3 && betsWithColor.length === 0 && "max-lg:rounded-br-lg",
         )}
       >
-        <div className="text-nowrap font-medium text-light-3 text-xs">
+        <div className="text-nowrap text-xs font-medium text-light-3">
           {betsWithColor.length} <Trans id="spin.players_count">Players</Trans>
         </div>
         <div className="flex items-center gap-1">

@@ -37,7 +37,7 @@ export function AccordionItem({
         <span>{title}</span>
         <ChevronDownIcon className="size-5 text-light-3 peer-checked:rotate-90" />
       </label>
-      <div className="max-h-0 overflow-hidden peer-checked:max-h-[99999px] transition-all duration-300 ease-in-out">
+      <div className="max-h-0 overflow-hidden transition-all duration-300 ease-in-out peer-checked:max-h-[99999px]">
         {typeof content === "string" ? (
           <div
             className={twMerge(

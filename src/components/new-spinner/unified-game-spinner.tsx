@@ -708,7 +708,7 @@ const GameSpinner = React.memo(function GameSpinner({
       />
       {winningItem && (
         <div
-          className={`absolute top-1/2 z-[999] h-[calc(var(--spinner-item-size)+40px)] pb-2 -translate-y-1/2 flex w-full flex-col items-center justify-between`}
+          className={`absolute top-1/2 z-[999] flex h-[calc(var(--spinner-item-size)+40px)] w-full -translate-y-1/2 flex-col items-center justify-between pb-2`}
         >
           <>
             <motion.div

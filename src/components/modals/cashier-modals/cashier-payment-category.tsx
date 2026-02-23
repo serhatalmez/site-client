@@ -35,7 +35,7 @@ const PaymentCategory = ({
   };
 
   return (
-    <div className="flex flex-col gap-4 animate-fade-in">
+    <div className="flex animate-fade-in flex-col gap-4">
       <span className="text-xs font-semibold text-light-4">{title}</span>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -62,7 +62,7 @@ const PaymentCategory = ({
 
             <div
               onClick={() => setShowAll(!showAll)}
-              className="group flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg px-4 bg-light-5 transition-colors hover:bg-light-4/10"
+              className="group flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg bg-light-5 px-4 transition-colors hover:bg-light-4/10"
             >
               <div className="flex size-8 items-center justify-center rounded-lg bg-light-1 text-light-5">
                 {showAll ? (

@@ -90,7 +90,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
     >
       <div className="relative grid h-full grid-cols-8 max-md:flex max-md:flex-col">
         <div className="col-span-5 flex h-full flex-col max-md:order-2">
-          <div className="p-4 flex items-center justify-between border-b border-[#303942]">
+          <div className="flex items-center justify-between border-b border-[#303942] p-4">
             <div className="flex items-center gap-2">
               <p className="font-semibold leading-none text-white">
                 {isLogin ? "Welcome Back" : "Register"}
@@ -107,7 +107,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
             </Button>
           </div>
 
-          <div className="flex flex-col justify-between h-full gap-1 p-4">
+          <div className="flex h-full flex-col justify-between gap-1 p-4">
             <div className="flex flex-col gap-4">
               <Tabs
                 tabs={[
@@ -170,9 +170,9 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
               </Button>
             </div>
             <div className="flex flex-col gap-4">
-              <div className="my-2 flex h-px gap-2.5 w-full items-center justify-center ">
+              <div className="my-2 flex h-px w-full items-center justify-center gap-2.5 ">
                 <div className="h-px w-full bg-[#303942]"></div>
-                <span className="text-xs font-semibold text-light-4 whitespace-nowrap">
+                <span className="whitespace-nowrap text-xs font-semibold text-light-4">
                   OR
                   {!isLogin && <span className="ml-1">⬇︎</span>}
                 </span>
@@ -262,7 +262,7 @@ const Register = ({
         ] as const
       ).map((field) => (
         <div className="flex flex-col gap-3" key={field.name}>
-          <Label className="text-light-3 font-semibold text-xs">
+          <Label className="text-xs font-semibold text-light-3">
             {field.placeholder}
           </Label>
           <Input
@@ -322,7 +322,7 @@ const Login = ({
         ] as const
       ).map((field) => (
         <div className="flex flex-col gap-3" key={field.name}>
-          <Label className="text-light-3 font-semibold text-xs">
+          <Label className="text-xs font-semibold text-light-3">
             {field.placeholder}
           </Label>
           <Input

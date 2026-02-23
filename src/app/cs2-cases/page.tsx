@@ -78,10 +78,10 @@ export default async function CasesPage(props: {
       }) || [];
 
   return (
-    <div className="relative w-full min-h-screen">
+    <div className="relative min-h-screen w-full">
       <Header />
 
-      <div className="w-full mt-4">
+      <div className="mt-4 w-full">
         {filteredAndSortedCases.length > 0 ? (
           <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-cases-page">
             {filteredAndSortedCases.map((_case, index) => (

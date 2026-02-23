@@ -81,7 +81,7 @@ const DiceGame = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col gap-8 justify-between overflow-hidden rounded-l-xl p-6 py-8 pr-0 bg-[#11141A]">
+    <div className="relative flex w-full flex-col justify-between gap-8 overflow-hidden rounded-l-xl bg-[#11141A] p-6 py-8 pr-0">
       <div className="absolute left-0 top-0 size-full">
         <Image
           src={"/assets/dice/board-bg.png"}
@@ -106,7 +106,7 @@ const DiceGame = ({
 
       {/* Main Dice Game Area */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center !pr-6">
-        <div className="bg-dark-6 border border-[#262A2F] relative h-16 rounded-3xl w-full mt-4">
+        <div className="relative mt-4 h-16 w-full rounded-3xl border border-[#262A2F] bg-dark-6">
           <div className="flex h-full items-center justify-center px-4">
             <div
               className={cn(
@@ -176,48 +176,48 @@ const DiceGame = ({
 
           <div className="absolute -top-[26px] left-0 flex w-full justify-between px-5 text-sm font-medium text-light-3">
             <div
-              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              className="flex h-[26px] cursor-pointer flex-col items-center justify-between"
               onClick={() => handlePercentageChange(1)}
             >
               <span>0</span>
-              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              <Triangle className="h-1.5 w-2 text-[#262A2F]" />
             </div>
             <div
-              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              className="flex h-[26px] cursor-pointer flex-col items-center justify-between"
               onClick={() => handlePercentageChange(25)}
             >
               <span>25</span>
-              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              <Triangle className="h-1.5 w-2 text-[#262A2F]" />
             </div>
             <div
-              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              className="flex h-[26px] cursor-pointer flex-col items-center justify-between"
               onClick={() => handlePercentageChange(50)}
             >
               <span>50</span>
-              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              <Triangle className="h-1.5 w-2 text-[#262A2F]" />
             </div>
             <div
-              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              className="flex h-[26px] cursor-pointer flex-col items-center justify-between"
               onClick={() => handlePercentageChange(75)}
             >
               <span>75</span>
-              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              <Triangle className="h-1.5 w-2 text-[#262A2F]" />
             </div>
             <div
-              className="flex flex-col justify-between items-center h-[26px] cursor-pointer"
+              className="flex h-[26px] cursor-pointer flex-col items-center justify-between"
               onClick={() => handlePercentageChange(99)}
             >
               <span>99</span>
-              <Triangle className="w-2 h-1.5 text-[#262A2F]" />
+              <Triangle className="h-1.5 w-2 text-[#262A2F]" />
             </div>
           </div>
         </div>
       </div>
 
       <div className="relative z-10 flex w-full items-end justify-between gap-2.5 !pr-6">
-        <div className="flex flex-col gap-3 w-full">
-          <div className="text-xs text-light-4 font-semibold">Multiplier</div>
-          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
+        <div className="flex w-full flex-col gap-3">
+          <div className="text-xs font-semibold text-light-4">Multiplier</div>
+          <div className="flex items-center gap-1 rounded-lg bg-dark-1 p-2 transition-colors duration-200 hover:bg-dark-6">
             <Input
               type="number"
               step="1"
@@ -239,36 +239,36 @@ const DiceGame = ({
               variant="transparent"
               icon={XMarkFull}
               iconClassName="left-2.5"
-              className="text-sm font-bold text-light-1 p-0 pl-9"
+              className="p-0 pl-9 text-sm font-bold text-light-1"
             />
           </div>
         </div>
-        <div className="flex flex-col gap-3 w-full select-none">
-          <div className="text-xs text-light-4 font-semibold">Roll</div>
+        <div className="flex w-full select-none flex-col gap-3">
+          <div className="text-xs font-semibold text-light-4">Roll</div>
           <div
-            className="flex items-center gap-1 p-2 rounded-lg cursor-pointer select-none bg-dark-1 hover:bg-dark-6 transition-colors duration-200"
+            className="flex cursor-pointer select-none items-center gap-1 rounded-lg bg-dark-1 p-2 transition-colors duration-200 hover:bg-dark-6"
             onClick={() => {
               if (disabled) return;
               const newRoll = roll === ("OVER" as RollType) ? "UNDER" : "OVER";
               setRoll(newRoll as RollType);
             }}
           >
-            <div className="flex h-8 px-2.5 items-center gap-3">
+            <div className="flex h-8 items-center gap-3 px-2.5">
               <DownArrow
                 className={cn(
                   "text-[#68E699] size-[14px]",
                   roll === ("OVER" as RollType) && "rotate-180",
                 )}
               />
-              <span className="capitalize font-bold text-sm  text-light-1 tabular-nums">
+              <span className="text-sm font-bold capitalize  tabular-nums text-light-1">
                 {roll.toLowerCase()}
               </span>
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-3 w-full">
-          <div className="text-xs text-light-4 font-semibold">Win Chance</div>
-          <div className="flex items-center gap-1 p-2 rounded-lg bg-dark-1 hover:bg-dark-6 transition-colors duration-200">
+        <div className="flex w-full flex-col gap-3">
+          <div className="text-xs font-semibold text-light-4">Win Chance</div>
+          <div className="flex items-center gap-1 rounded-lg bg-dark-1 p-2 transition-colors duration-200 hover:bg-dark-6">
             <Input
               type="number"
               step="0.01"
@@ -289,7 +289,7 @@ const DiceGame = ({
               variant="transparent"
               icon={Percentage}
               iconClassName="left-2.5"
-              className="text-sm font-bold text-light-1 p-0 pl-9"
+              className="p-0 pl-9 text-sm font-bold text-light-1"
             />
           </div>
         </div>

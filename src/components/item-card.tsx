@@ -128,8 +128,8 @@ const ItemCard = React.memo<ItemCardProps>(
         <div className="flex w-full cursor-pointer items-center justify-center py-3">
           {ticketDisplay}
 
-          <div className="relative z-[100] aspect-[106/97] h-[90px] w-full max-w-[120px] flex items-center justify-center">
-            <div className="absolute size-10 bg-[var(--main-color)] opacity-50 blur-lg rounded-full" />
+          <div className="relative z-[100] flex aspect-[106/97] h-[90px] w-full max-w-[120px] items-center justify-center">
+            <div className="absolute size-10 rounded-full bg-[var(--main-color)] opacity-50 blur-lg" />
 
             <Imgproxy
               id={`item-card-${item.id}`}

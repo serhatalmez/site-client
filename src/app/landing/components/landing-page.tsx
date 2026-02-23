@@ -101,10 +101,10 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       {!me && (
         <div className="flex w-full flex-col items-center justify-center gap-6 pb-4">
           <DiamondsLogo className="size-16 md:size-20 lg:size-24" />
-          <span className="text-3xl font-bold max-md:text-2xl max-md:text-center text-light-1">
+          <span className="text-3xl font-bold text-light-1 max-md:text-center max-md:text-2xl">
             New Times, Different Odds
           </span>
-          <span className="text-light-3 text-base font-semibold max-md:text-center max-md:text-sm">
+          <span className="text-base font-semibold text-light-3 max-md:text-center max-md:text-sm">
             CSGODiamonds is back! New ownership merging nostalgia with the best
             playing experience.
           </span>
@@ -127,7 +127,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
       </div>
 
       <div className="relative flex h-max flex-col gap-1">
-        <p className="font-semibold text-light-3 text-xs">
+        <p className="text-xs font-semibold text-light-3">
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
 
@@ -149,7 +149,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         </Carousel>
       </div>
       <div className="relative flex h-max flex-col gap-3">
-        <p className="font-semibold text-light-3 text-xs">
+        <p className="text-xs font-semibold text-light-3">
           <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
         </p>
         <div className="flex w-full flex-col gap-3">

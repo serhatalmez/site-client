@@ -155,12 +155,13 @@ const DiceClient = () => {
 
   const inputDisabled = useMemo(() => {
     return (
+      !me ||
       !serverInfo ||
       gameData.gameState !== "idle" ||
       isAutoBetting ||
       isPlaceBetLoading
     );
-  }, [serverInfo, gameData.gameState, isAutoBetting, isPlaceBetLoading]);
+  }, [me, serverInfo, gameData.gameState, isAutoBetting, isPlaceBetLoading]);
 
   const stopAutobet = useCallback(() => {
     autoBetStateRef.current.isRunning = false;
@@ -381,7 +382,7 @@ const DiceClient = () => {
     <div className="relative flex w-full flex-col gap-4 transition-all">
       <GameHeader game={GameType.DICE} />
 
-      <div className="flex md:h-[500px] w-full overflow-hidden rounded-xl max-md:flex-col-reverse bg-dark-1">
+      <div className="flex w-full overflow-hidden rounded-xl bg-dark-1 max-md:flex-col-reverse md:h-[500px]">
         <DiceBetContainer
           placeBet={handleStartAutobet}
           placeManualBet={handlePlaceBet}

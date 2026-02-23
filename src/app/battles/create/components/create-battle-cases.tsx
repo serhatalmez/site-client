@@ -59,13 +59,13 @@ export function CreateBattleCases() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <span className="font-semibold text-xs text-light-3">
+      <span className="text-xs font-semibold text-light-3">
         <Trans id="battle.create.cases">Cases</Trans>
       </span>
 
       <div className="grid grid-cols-[repeat(auto-fill,_minmax(133px,_1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(160px,_1fr))]">
         <div
-          className="relative z-10 flex w-full cursor-pointer flex-col items-center justify-center rounded-lg h-[245.5px] bg-dark-1 hover:bg-light-5 transition-all"
+          className="relative z-10 flex h-[245.5px] w-full cursor-pointer flex-col items-center justify-center rounded-lg bg-dark-1 transition-all hover:bg-light-5"
           onClick={() => openModal("open")}
         >
           <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-light-4">

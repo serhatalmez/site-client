@@ -3,12 +3,12 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import { FaGoogle } from "react-icons/fa";
+import Discord from "@/icons/discord.svg";
 
 const CreatorProgramBanner = () => {
   return (
     <div className="flex w-full flex-col gap-3">
-      <span className="text-xs text-light-4 font-semibold">
+      <span className="text-xs font-semibold text-light-4">
         Creator Program
       </span>
       <div className="relative overflow-hidden rounded-lg bg-dark-1">
@@ -21,7 +21,7 @@ const CreatorProgramBanner = () => {
                 </h2>
               </div>
 
-              <p className="w-full text-sm text-light-4 font-medium">
+              <p className="w-full text-sm font-medium text-light-4">
                 <Trans id="creatorProgram.description">
                   Turn your best casino moments into rewards. Share your wins,
                   reactions, and unforgettable experiences.
@@ -31,18 +31,18 @@ const CreatorProgramBanner = () => {
 
             <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Button
-                variant="default"
+                variant="ghost"
                 onClick={() =>
-                  (window.location.href = "mailto:marketing@csgodiamonds.com")
+                  window.open("https://discord.gg/csgodiamonds", "_blank")
                 }
-                className="flex items-center gap-2 bg-[#4285F4] font-semibold text-white hover:bg-[#3367D6]"
+                className="flex items-center gap-2 bg-purple-2 font-semibold text-dark-4"
               >
-                <FaGoogle className="size-4" />
+                <Discord className="size-4" />
                 <Trans id="creatorProgram.applyNow">Apply Now</Trans>
               </Button>
-              <span className="text-xs text-light-4 font-medium">
-                <Trans id="creatorProgram.emailInfo">
-                  Send an email for more info
+              <span className="text-xs font-medium text-light-4">
+                <Trans id="creatorProgram.discordInfo">
+                  Join our Discord for more info
                 </Trans>
               </span>
             </div>

@@ -67,7 +67,7 @@ const RedeemCode = () => {
       <span className="text-xs font-semibold text-light-4">
         Redeem Giftcard
       </span>
-      <div className="items-center flex size-full gap-3">
+      <div className="flex size-full items-center gap-3">
         <Input
           variant={"tertiary"}
           type="text"

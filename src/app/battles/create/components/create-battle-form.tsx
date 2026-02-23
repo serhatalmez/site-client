@@ -13,8 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import { BattlePlayerMode } from "@/features/battles/constants";
-import { BATTLE_GAMEMODES, BattleMode } from "@/features/battles/constants";
+import { BattlePlayerMode , BATTLE_GAMEMODES, BattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
@@ -94,7 +93,7 @@ export function CreateBattleForm() {
   return (
     <div className="flex h-auto w-full flex-col items-center gap-8">
       <div className="flex w-full flex-col gap-3">
-        <span className="font-semibold text-xs text-light-3">
+        <span className="text-xs font-semibold text-light-3">
           <Trans id="battle.create.gamemode">Gamemode</Trans>
         </span>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
@@ -136,7 +135,7 @@ export function CreateBattleForm() {
 
       <div className="flex w-full flex-col gap-3">
         <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
-          <span className="font-semibold text-xs text-light-3">
+          <span className="text-xs font-semibold text-light-3">
             <Trans id="battle.options">Battle Options</Trans>
           </span>
           <div className="flex flex-row gap-4">
@@ -156,7 +155,7 @@ export function CreateBattleForm() {
                 </Tooltip>
               </TooltipProvider>
               <Label className="text-sm font-semibold text-light-3">
-                <Trans id="battle.options.golden.spin">Diamond Spin</Trans>
+                <Trans id="battle.options.golden.spin">Golden Spin</Trans>
               </Label>
               <Switch
                 checked={isGoldenSpin}

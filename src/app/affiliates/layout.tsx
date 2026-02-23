@@ -13,7 +13,7 @@ export default function AffiliatesLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 main-padding w-full">
+    <div className="main-padding flex w-full flex-col gap-4">
       {children}
       <Suspense>
         <PageFooter page="/affiliates" />

@@ -14,7 +14,7 @@ export default function LeaderboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 w-full">
+    <div className="flex w-full flex-col gap-4">
       {children}
       <div className="main-padding">
         <Suspense>

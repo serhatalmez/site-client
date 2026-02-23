@@ -78,7 +78,7 @@ const CashierCardInfo = ({
         message: "Deposit link created successfully, redirecting...",
       });
     },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     
     onError: (error: any) => {
       setMessage({
         type: "error",

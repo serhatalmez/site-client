@@ -25,7 +25,7 @@ import { CoinDisplayer } from "@/components/coin-displayer";
 
 const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
-    <div className="flex md:flex-col max-md:gap-2 items-center">
+    <div className="flex items-center max-md:gap-2 md:flex-col">
       <CoinDisplayer
         size={"lg"}
         amount={
@@ -39,7 +39,7 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
 
     <Button
       href={`/battles/${battle.id}`}
-      className="md:w-32 shrink-0"
+      className="shrink-0 md:w-32"
       variant={battle.state === BattleStates.FINISHED ? "secondary" : "default"}
     >
       {battle.state === BattleStates.FINISHED ? (
@@ -137,7 +137,7 @@ const BattleTile = ({
   }, [battle.winners, me]);
 
   return (
-    <div className="flex h-full flex-row gap-2 w-full min-w-0 overflow-hidden">
+    <div className="flex size-full min-w-0 flex-row gap-2 overflow-hidden">
       {isHistory && (
         <div className="hidden md:flex">
           <WinLossIndicator isWinner={isWinner} />
@@ -152,7 +152,7 @@ const BattleTile = ({
         )}
         style={tileStyle}
       >
-        <div className="max-md:w-full shrink-0 w-52">
+        <div className="w-52 shrink-0 max-md:w-full">
           <BattleUsers
             battle={battle}
             users={users}
@@ -160,7 +160,7 @@ const BattleTile = ({
             isHistory={isHistory}
           />
         </div>
-        <div className="relative h-full flex w-full z-20 items-start max-md:items-center justify-start overflow-hidden rounded-xl bg-dark-4 min-w-0">
+        <div className="relative z-20 flex size-full min-w-0 items-start justify-start overflow-hidden rounded-xl bg-dark-4 max-md:items-center">
           <Cases
             flatCases={flatCases}
             currentRound={currentRound - 1}
@@ -170,7 +170,7 @@ const BattleTile = ({
           />
         </div>
 
-        <div className="shrink-0 max-md:w-full w-60">
+        <div className="w-60 shrink-0 max-md:w-full">
           <BattleInfo battle={battle} />
         </div>
       </div>

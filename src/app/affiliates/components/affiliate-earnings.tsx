@@ -17,7 +17,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
 
   return (
     <>
-      <div className="flex w-full items-center justify-between rounded-lg bg-[#003625] p-6 h-full max-md:col-span-2">
+      <div className="flex size-full items-center justify-between rounded-lg bg-[#003625] p-6 max-md:col-span-2">
         <div className="flex flex-col justify-between gap-3">
           <div className="flex items-center gap-1">
             <CoinIcon className="size-4" />
@@ -25,7 +25,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
               {affiliate.waitingClaimAmount}
             </div>
           </div>
-          <div className="text-sm text-light-3 font-semibold whitespace-nowrap">
+          <div className="whitespace-nowrap text-sm font-semibold text-light-3">
             <Trans id="affiliate.earnings.available">Available Earnings</Trans>
           </div>
         </div>
@@ -39,12 +39,12 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
           </Button>
         </div>
       </div>
-      <div className="flex w-full flex-col rounded-lg bg-dark-1 p-6 gap-3 h-full">
+      <div className="flex size-full flex-col gap-3 rounded-lg bg-dark-1 p-6">
         <div className="flex items-center gap-1">
           <CoinIcon className="size-4 text-primary" />
           <div className="font-bold text-white">{affiliate.totalEarnings}</div>
         </div>
-        <div className="text-sm text-light-3 font-semibold whitespace-nowrap">
+        <div className="whitespace-nowrap text-sm font-semibold text-light-3">
           <Trans id="affiliate.earnings.total">Total Earnings</Trans>
         </div>
       </div>

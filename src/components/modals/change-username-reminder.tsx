@@ -67,7 +67,7 @@ export default function ChangeUsernameReminder() {
           <span className="text-xs font-semibold text-light-4">Username</span>
         </div>
 
-        <div className="flex flex-row gap-2 items-center">
+        <div className="flex flex-row items-center gap-2">
           <Input
             value={usernameInput}
             onChange={(e) => setUsernameInput(e.target.value)}

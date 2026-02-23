@@ -52,7 +52,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
           <div
             key={entry.user.id}
             className={
-              "relative flex flex-col items-center justify-end w-[calc((100%/3)-0.5rem)] md:w-[calc((100%/3)-2rem)] shrink-0 h-full"
+              "relative flex h-full w-[calc((100%/3)-0.5rem)] shrink-0 flex-col items-center justify-end md:w-[calc((100%/3)-2rem)]"
             }
             style={{
               zIndex: position - idx,
@@ -74,13 +74,13 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
                   alt="crown"
                   width={48}
                   height={48}
-                  className="absolute -top-6 -left-2"
+                  className="absolute -left-2 -top-6"
                 />
               )}
               {position}
             </div>
-            <div className="flex items-center flex-col w-full gap-px shrink-0">
-              <div className="py-3 px-4 bg-light-5 flex items-center justify-between max-md:justify-center w-full">
+            <div className="flex w-full shrink-0 flex-col items-center gap-px">
+              <div className="flex w-full items-center justify-between bg-light-5 px-4 py-3 max-md:justify-center">
                 <p className="text-xs font-medium text-light-4 max-md:hidden">
                   User
                 </p>
@@ -89,15 +89,15 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
                   className="gap-3 max-md:hidden"
                   nameRankClassName="gap-3"
                 />
-                <p className="text-xs truncate font-semibold text-light-4 max-md:block hidden">
+                <p className="hidden truncate text-xs font-semibold text-light-4 max-md:block">
                   {entry.user.username}
                 </p>
               </div>
-              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full max-lg:flex-col">
+              <div className="flex w-full items-center justify-between bg-dark-1 px-4 py-3 max-lg:flex-col">
                 <p className="text-xs font-medium text-light-4">Prize</p>
                 <CoinDisplayer amount={entry.prize} />
               </div>
-              <div className="py-3 px-4 bg-dark-1 flex items-center justify-between w-full rounded-b-xl  max-lg:flex-col">
+              <div className="flex w-full items-center justify-between rounded-b-xl bg-dark-1 px-4 py-3  max-lg:flex-col">
                 <p className="text-xs font-medium text-light-4">Points</p>
                 <PointDisplayer
                   points={entry.totalPoints}

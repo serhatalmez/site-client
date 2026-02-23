@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import type { ComponentType } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FixedSizeListProps } from "react-window";
-// eslint-disable-next-line import/no-extraneous-dependencies
+ 
 import { FixedSizeList as _FixedSizeList } from "react-window";
 import { useShallow } from "zustand/react/shallow";
 
@@ -381,7 +381,7 @@ const Cashier = () => {
       }}
       showHeader={true}
       title={<Trans id="cashier.tittle.1">Wallet</Trans>}
-      className="!p-0 md:min-w-[850px] max-w-[850px] overflow-visible"
+      className="max-w-[850px] overflow-visible !p-0 md:min-w-[850px]"
       contentClassName="p-0 !overflow-visible"
       fixed
       right={
@@ -423,7 +423,7 @@ const Cashier = () => {
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col gap-4 mt-4">
+        <div className="mt-4 flex w-full flex-col gap-4">
           <div className="flex w-full flex-col gap-4 p-4 pt-0">
             {currentMethod?.subCategory !== "GIFTCARD" &&
               (currentMethod?.category !== "CRYPTO" ||

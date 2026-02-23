@@ -74,7 +74,7 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="z-[200] mt-[79px] max-h-[calc(100vh-79px)] max-w-[--sidebar-width] bg-dark-4 p-0 text-sidebar-foreground max-lg:max-h-[calc(100vh-141px)]"
+            className="text-sidebar-foreground z-[200] mt-[79px] max-h-[calc(100vh-79px)] max-w-[--sidebar-width] bg-dark-4 p-0 max-lg:max-h-[calc(100vh-141px)]"
             style={
               {
                 "--sidebar-width": "270px",
@@ -93,7 +93,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className="group peer hidden shrink-0 text-sidebar-foreground lg:block"
+        className="text-sidebar-foreground group peer hidden shrink-0 lg:block"
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-side={side}

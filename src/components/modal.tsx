@@ -47,7 +47,7 @@ const Modal = memo(
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="fixed inset-0 max-md:top-[80px] z-[100] flex md:items-center items-end justify-center bg-dark-5/50 text-white"
+                className="fixed inset-0 z-[100] flex items-end justify-center bg-dark-5/50 text-white max-md:top-[80px] md:items-center"
               />
             </Dialog.Overlay>
             <Dialog.Content forceMount asChild>
@@ -74,7 +74,7 @@ const Modal = memo(
               >
                 <div className="flex size-full flex-col">
                   {showHeader && title && (
-                    <div className="shrink-0 p-4 flex items-center justify-between border-b border-[#303942]">
+                    <div className="flex shrink-0 items-center justify-between border-b border-[#303942] p-4">
                       <div className="flex items-center gap-2">
                         {titleIcon && (
                           <span className="size-5 text-light-3">

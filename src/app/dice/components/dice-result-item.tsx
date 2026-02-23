@@ -36,7 +36,7 @@ const DiceResultItem = ({
   show = true,
 }: Partial<DiceResultItemProps>) => {
   return (
-    <div className="absolute pointer-events-none -top-1.5 z-50 flex left-0 w-full -translate-y-1/2 items-center px-4">
+    <div className="pointer-events-none absolute -top-1.5 left-0 z-50 flex w-full -translate-y-1/2 items-center px-4">
       <div
         className={cn(
           "relative transition-all duration-200",

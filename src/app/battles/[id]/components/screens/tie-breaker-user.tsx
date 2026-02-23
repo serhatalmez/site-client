@@ -57,20 +57,20 @@ const TieBreakerUser = ({
         }}
       />
 
-      <div className="flex items-center gap-3 z-50">
+      <div className="z-50 flex items-center gap-3">
         <UserAvatar
           imageSrc={user.avatar}
           alt="Avatar"
           size={32}
-          className="size-8 rounded-full animate-fade-in"
+          className="size-8 animate-fade-in rounded-full"
         />
 
         {displayWinner && user.isWinner && (
-          <div className="flex items-center gap-2 text-sm font-semibold text-black animate-fade-in max-w-full overflow-hidden shrink min-w-0">
-            <div className="truncate max-w-[80px]">
+          <div className="flex min-w-0 max-w-full shrink animate-fade-in items-center gap-2 overflow-hidden text-sm font-semibold text-black">
+            <div className="max-w-[80px] truncate">
               {user && formatName(user.seat, user.id, user.username)}
             </div>
-            <div className="shrink-0 flex-none">
+            <div className="flex-none shrink-0">
               <LevelArea
                 level={user.currentLevel.level || 0}
                 rank={user.currentLevel.tier}

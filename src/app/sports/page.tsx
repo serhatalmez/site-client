@@ -199,7 +199,7 @@ export default function MatchBettingCatchAll() {
   }
 
   return (
-    <div className="max-w-full w-full">
+    <div className="w-full max-w-full">
       <root.div ref={shadowContainerRef}>
         <div ref={mountRef} />
       </root.div>

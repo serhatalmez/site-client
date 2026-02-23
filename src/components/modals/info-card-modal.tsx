@@ -284,7 +284,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="flex items-center justify-between rounded-lg bg-dark-2 p-4"
                     >
-                      <span className="text-xs text-white font-medium">
+                      <span className="text-xs font-medium text-white">
                         <Trans id={tip.nameId} message={tip.nameDefault} />{" "}
                         deposited
                       </span>

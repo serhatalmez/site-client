@@ -43,7 +43,7 @@ const GameCardThemeC: React.FC<GameCardProps> = ({
             <ConfigurableSnow
               variant="4"
               size="small"
-              className="absolute !w-16 top-1.5 left-0 z-0 -translate-y-1/2"
+              className="absolute left-0 top-1.5 z-0 !w-16 -translate-y-1/2"
             />
           )}
         </>

@@ -205,7 +205,7 @@ export function CreateBattleFooter() {
             }
           />
         </div>
-        <div className="flex items-center gap-2.5 font-bold text-sm text-white">
+        <div className="flex items-center gap-2.5 text-sm font-bold text-white">
           <span className="text-sm font-medium text-light-3">
             <Trans id="battle.footer.rounds">Rounds</Trans>
           </span>

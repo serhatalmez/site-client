@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 
 import { BetResultModalData } from "@/components/modals/bet-result";
 import type {

@@ -28,8 +28,8 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
   });
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-6 bg-dark-1 p-[1.25rem] rounded-xl">
-      <div className="w-full lg:flex justify-between gap-6">
+    <div className="box-border flex size-full flex-col items-center gap-6 rounded-xl bg-dark-1 p-5">
+      <div className="w-full justify-between gap-6 lg:flex">
         <div className="col-span-2 flex items-center gap-4 lg:flex lg:items-center lg:gap-4">
           <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">
             <div className="relative flex size-16 items-center justify-center">
@@ -86,7 +86,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
             className="size-3.5 cursor-pointer text-light-4"
           />
 
-          <span className="font-semibold text-light-1 text-xs">
+          <span className="text-xs font-semibold text-light-1">
             {commafyNoDecimal(me.xp)} XP
           </span>
         </div>
@@ -96,7 +96,7 @@ const OverviewProfile: React.FC<OverviewItemProps> = ({ me }) => {
             style={{ width: `${me.levelProgress}%` }}
           />
         </div>
-        <span className="font-semibold text-light-4 text-xs shrink-0">
+        <span className="shrink-0 text-xs font-semibold text-light-4">
           {commafyNoDecimal(me.nextLevel.xp)} XP
         </span>
       </div>

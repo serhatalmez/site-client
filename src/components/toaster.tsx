@@ -102,7 +102,7 @@ const Toaster = () => {
                 t.visible ? "opacity-100" : "opacity-0",
               )}
             >
-              <div className="z-10 flex justify-between pl-5 pt-3 pb-4 relative">
+              <div className="relative z-10 flex justify-between pb-4 pl-5 pt-3">
                 <div
                   className={twMerge(
                     "text-sm font-semibold flex flex-row justify-center items-center gap-5",
@@ -119,7 +119,7 @@ const Toaster = () => {
                   <div className="flex flex-col items-start gap-1.5">
                     <p className="capitalize">{type}</p>
                     <div className="flex flex-col items-start text-xs">
-                      <p className="text-light-1/90  font-medium">
+                      <p className="font-medium  text-light-1/90">
                         {resolveValue(t.message, t)}
                       </p>
                     </div>
@@ -129,7 +129,7 @@ const Toaster = () => {
                 <Button
                   variant="link"
                   size="xs-icon"
-                  className="absolute top-4 right-5"
+                  className="absolute right-5 top-4"
                   onClick={() => toast.dismiss(t.id)}
                 >
                   <Close className="!size-3 text-light-4" />

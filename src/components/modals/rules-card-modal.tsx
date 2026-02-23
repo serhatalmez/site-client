@@ -53,7 +53,7 @@ const RulesCardModal = () => {
           {gameInfo.features.map((feature, index) => (
             <div
               key={index}
-              className="flex items-center justify-center text-light-2 gap-2 rounded-lg bg-dark-2 p-4"
+              className="flex items-center justify-center gap-2 rounded-lg bg-dark-2 p-4 text-light-2"
             >
               <feature.icon className="size-3.5" />
               <span className="text-sm font-semibold leading-none">

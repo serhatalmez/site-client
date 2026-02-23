@@ -106,7 +106,7 @@ const GiftcardContent = ({
             <ChevronLeft className="-ml-1" />
             Back
           </Button>
-          <p className="text-base text-light-1 font-semibold">
+          <p className="text-base font-semibold text-light-1">
             Deposit with {provider.name === "KINGUIN" ? "Paypal" : "Giftcards"}
           </p>
         </div>
@@ -142,7 +142,7 @@ const GiftcardContent = ({
                 )}
               </SelectContent>
             </Select>
-            <div className="size-8 min-h-8 min-w-8 bg-light-1 rounded-lg flex items-center justify-center">
+            <div className="flex size-8 min-h-8 min-w-8 items-center justify-center rounded-lg bg-light-1">
               <Plus className="size-4 text-dark-1" />
             </div>
           </div>

@@ -131,9 +131,9 @@ const EventCard = ({
           />
         </div>
       )}
-      <div className="z-50 flex h-full flex-col w-full justify-between max-md:min-h-32">
-        <div className="flex flex-col h-full w-full">
-          <h1 className="text-lg font-bold text-light-1 inline-flex gap-1">
+      <div className="z-50 flex size-full flex-col justify-between max-md:min-h-32">
+        <div className="flex size-full flex-col">
+          <h1 className="inline-flex gap-1 text-lg font-bold text-light-1">
             <CoinDisplayer
               amount={leaderboard.type === "DAILY" ? 5000 : 25000}
               animate
@@ -142,14 +142,14 @@ const EventCard = ({
             <span>{leaderboard.name}</span>
           </h1>
 
-          <div className="text-light-4 text-xs font-medium mt-2">
+          <div className="mt-2 text-xs font-medium text-light-4">
             {leaderboard.metadata?.description || config.description}
           </div>
         </div>
-        <div className="flex items-center w-full justify-between gap-1">
+        <div className="flex w-full items-center justify-between gap-1">
           <Button
             variant={config.button.variant}
-            className="w-fit mt-auto"
+            className="mt-auto w-fit"
             size={"sm"}
             onClick={(e) => {
               e.stopPropagation();

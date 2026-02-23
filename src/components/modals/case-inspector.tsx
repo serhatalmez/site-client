@@ -25,20 +25,20 @@ const CaseInspector = () => {
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}
-      className="md:w-[620px] lg:w-[960px] !p-0"
+      className="!p-0 md:w-[620px] lg:w-[960px]"
     >
-      <div className="flex w-full items-start justify-between p-6 gap-6">
+      <div className="flex w-full items-start justify-between gap-6 p-6">
         <div className="flex flex-row items-center gap-3">
           <Imgproxy
             src={data?.content?.imageUrl || ""}
             alt={data?.content?.name || ""}
-            className="w-32 rounded-md inline-block align-middle"
+            className="inline-block w-32 rounded-md align-middle"
           />
           <div className="flex flex-col gap-2">
             <p className="text-lg font-semibold text-light-3">
               {data?.content?.name}
             </p>
-            <span className="font-semibold text-light-1 inline-flex items-center gap-2">
+            <span className="inline-flex items-center gap-2 font-semibold text-light-1">
               <Coin className="size-[18px]" />
               {data?.content?.price?.toFixed(2)}
             </span>

@@ -10,7 +10,7 @@ interface BlogCardProps {
 
 export function BlogCard({ post }: BlogCardProps) {
   return (
-    <article className="bg-dark-2 rounded-lg overflow-hidden hover:bg-dark-1 transition-colors duration-300">
+    <article className="overflow-hidden rounded-lg bg-dark-2 transition-colors duration-300 hover:bg-dark-1">
       <Link href={`/blog/${post.slug?.current}`} className="block">
         {/* Featured Image */}
         {post.image?.asset && (
@@ -31,27 +31,27 @@ export function BlogCard({ post }: BlogCardProps) {
           {post.publishedAt && (
             <time
               dateTime={post.publishedAt}
-              className="text-sm text-light-3 mb-2 block"
+              className="mb-2 block text-sm text-light-3"
             >
               {formatDate(post.publishedAt)}
             </time>
           )}
 
           {/* Title */}
-          <h2 className="text-xl font-bold text-light-1 mb-3 line-clamp-2 hover:text-primary transition-colors">
+          <h2 className="mb-3 line-clamp-2 text-xl font-bold text-light-1 transition-colors hover:text-primary">
             {post.title}
           </h2>
 
           {/* Excerpt */}
           {post.excerpt && (
-            <p className="text-light-2 text-sm line-clamp-3 leading-relaxed">
+            <p className="line-clamp-3 text-sm leading-relaxed text-light-2">
               {post.excerpt}
             </p>
           )}
 
           {/* Read More */}
           <div className="mt-4">
-            <span className="text-light-1 text-xs font-bold hover:text-primary transition-colors">
+            <span className="text-xs font-bold text-light-1 transition-colors hover:text-primary">
               Read More
             </span>
           </div>

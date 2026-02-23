@@ -13,7 +13,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { levelData } from "@/features/app/constants/level";
 import { useAppStore } from "@/features/app/store";
-import type { LevelCase } from "@/features/battles/types";
+import type { LevelCase , DailyCaseRiskType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
@@ -30,7 +30,6 @@ import {
   fetchRankcaseForUser,
   fetchDailyCaseForUser,
 } from "@/features/rewards/domain";
-import type { DailyCaseRiskType } from "@/features/battles/types";
 import DailyCasesDisplay from "./case-display";
 import CreatorProgramBanner from "./footer";
 import Rakeback from "./rakeback";
@@ -151,10 +150,10 @@ const Rewards = () => {
         userAvatarUrl={me?.avatar ?? ""}
       />
 
-      <div className="flex justify-between mb-3 w-full">
-        <p className="text-xs text-light-4 font-semibold">Daily Cases</p>
+      <div className="mb-3 flex w-full justify-between">
+        <p className="text-xs font-semibold text-light-4">Daily Cases</p>
         <p>
-          <span className="text-xs text-light-3 font-semibold mr-2">
+          <span className="mr-2 text-xs font-semibold text-light-3">
             Next claim value:
           </span>
           <CoinDisplayer

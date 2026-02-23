@@ -172,8 +172,8 @@ const SpinnerWithControls = ({
   }
 
   return (
-    <div className="grid gap-4 grid-cols-[1fr_4fr] max-md:grid-cols-1 w-full">
-      <div className="relative flex flex-col bg-dark-1 rounded-lg p-4 min-w-[300px]">
+    <div className="grid w-full grid-cols-[1fr_4fr] gap-4 max-md:grid-cols-1">
+      <div className="relative flex min-w-[300px] flex-col rounded-lg bg-dark-1 p-4">
         <div className="flex flex-col items-center gap-2">
           <div className="text-center text-lg font-semibold">
             {caseData?.name}
@@ -182,11 +182,11 @@ const SpinnerWithControls = ({
             id={`case-${caseData.id}`}
             src={caseData.imageUrl}
             alt={caseData.name}
-            className="z-1 relative w-52 -mt-3 pb-4"
+            className="z-1 relative -mt-3 w-52 pb-4"
           />
         </div>
 
-        <div className="flex items-center gap-2 h-auto w-full">
+        <div className="flex h-auto w-full items-center gap-2">
           <Tabs
             tabs={Array.from({ length: 4 }, (_, i) => ({
               name: `${i + 1}`,
@@ -205,11 +205,11 @@ const SpinnerWithControls = ({
           />
         </div>
 
-        <div className="flex mt-4 flex-col gap-2">
+        <div className="mt-4 flex flex-col gap-2">
           <Button
             variant="green"
             needsAuth
-            className="z-20 flex items-center justify-center w-full"
+            className="z-20 flex w-full items-center justify-center"
             onClick={() => {
               if (!caseData.id) return;
 

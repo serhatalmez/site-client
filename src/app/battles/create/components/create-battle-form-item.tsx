@@ -50,7 +50,7 @@ const CreateBattleFormItem = ({
         />
       </div>
       <div className="flex flex-col gap-1">
-        <div className="font-bold text-sm text-white">{title}</div>
+        <div className="text-sm font-bold text-white">{title}</div>
         <div
           className={cn(
             "text-xs text-[#707689] transition-colors font-medium duration-200 ease-out",

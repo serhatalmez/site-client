@@ -21,7 +21,7 @@ const Upgrader_Dummy_Data: BetResultModalData = {
       rows: [
         {
           title: "Roll",
-          icon: <Triangle className="text-green-5 size-3 rotate-180" />,
+          icon: <Triangle className="size-3 rotate-180 text-green-5" />,
           content: "Under",
           type: "default",
         },
@@ -60,7 +60,7 @@ const Upgrader_Dummy_Data: BetResultModalData = {
         },
         {
           title: "Multiplier",
-          icon: <XMarkFull className="text-light-3 size-3" />,
+          icon: <XMarkFull className="size-3 text-light-3" />,
           content: "1.85",
           type: "default",
         },

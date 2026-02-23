@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 import { useModalStore } from "@/features/modal/store";
 import type { EModalType } from "@/features/modal/types";
 

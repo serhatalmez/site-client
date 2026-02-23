@@ -221,7 +221,7 @@ const BetInput = ({
       />
 
       {variant === "seperated" && (
-        <div className="flex items-center justify-between gap-0.5 w-full">
+        <div className="flex w-full items-center justify-between gap-0.5">
           <Button
             variant="ghost"
             className={cn(

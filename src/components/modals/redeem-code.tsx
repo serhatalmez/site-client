@@ -81,7 +81,7 @@ const RedeemCodeModal = () => {
       isOpen={redeemModal.isOpen}
       onClose={redeemModal.closeModal}
       title={t`Redeem Code`}
-      className="md:w-[390px] !overflow-hidden"
+      className="!overflow-hidden md:w-[390px]"
       contentClassName="overflow-hidden"
     >
       <Tabs
@@ -94,7 +94,7 @@ const RedeemCodeModal = () => {
             content: (
               <div className="flex w-full flex-col gap-6 overflow-hidden">
                 <div className="flex flex-col">
-                  <p className="text-xs text-light-3 font-medium">
+                  <p className="text-xs font-medium text-light-3">
                     {affiliateData?.data?.code ? (
                       <>
                         <Trans id="redeem_code.current_code">
@@ -140,14 +140,14 @@ const RedeemCodeModal = () => {
                   </p>
                 </div>
 
-                <div className="flex w-full items-center gap-2 z-50">
+                <div className="z-50 flex w-full items-center gap-2">
                   <div className="flex !max-h-10 flex-1 items-center rounded-lg bg-dark-2 p-3">
                     <Input
                       type="text"
                       onChange={(e) => setCode(e.target.value)}
                       value={code}
                       variant="transparent"
-                      className="pl-0 text-xs z-50"
+                      className="z-50 pl-0 text-xs"
                       disabled={
                         redeemCodeMutation.isSuccess ||
                         redeemCodeMutation.isPending ||
@@ -189,7 +189,7 @@ const RedeemCodeModal = () => {
             content: (
               <div className="flex w-full flex-col gap-6 overflow-hidden">
                 <div className="flex flex-col">
-                  <p className="text-xs text-light-3 font-medium">
+                  <p className="text-xs font-medium text-light-3">
                     <Trans id="redeem_code.promocode_description">
                       Enter a promotional code to redeem rewards. Do not share
                       your promo code with others.
@@ -204,7 +204,7 @@ const RedeemCodeModal = () => {
                       onChange={(e) => setPromoCode(e.target.value)}
                       value={promoCode}
                       inputSize={"lg"}
-                      className="pl-0 text-xs z-50"
+                      className="z-50 pl-0 text-xs"
                       variant="transparent"
                       disabled={
                         promoCodeMutation.isSuccess ||
@@ -242,11 +242,11 @@ const RedeemCodeModal = () => {
         ]}
         defaultIndex={0}
       />
-      <div className="flex justify-center relative h-20 z-10 -left-4 w-[calc(100%+2rem)] pointer-events-none">
-        <div className="flex justify-center items-center">
+      <div className="pointer-events-none relative -left-4 z-10 flex h-20 w-[calc(100%+2rem)] justify-center">
+        <div className="flex items-center justify-center">
           <RewardsEmblem className="size-12" />
         </div>
-        <div className="absolute -bottom-[70px] opacity-20 w-[473px] h-[144px]">
+        <div className="absolute -bottom-[70px] h-[144px] w-[473px] opacity-20">
           <Image
             src="/assets/rewards/redeem_code_artwork.png"
             alt="Redeem Code Artwork"
@@ -254,7 +254,7 @@ const RedeemCodeModal = () => {
             objectFit="contain"
           />
         </div>
-        <div className="absolute bottom-[-230px] blur-[34px] opacity-20 size-[300px] left-1/2 -translate-x-1/2 rounded-full bg-green-5"></div>
+        <div className="absolute bottom-[-230px] left-1/2 size-[300px] -translate-x-1/2 rounded-full bg-green-5 opacity-20 blur-[34px]"></div>
       </div>
     </Modal>
   );

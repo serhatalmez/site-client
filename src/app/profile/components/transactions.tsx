@@ -154,7 +154,7 @@ const Transactions = () => {
   ];
 
   return (
-    <div className="size-full bg-dark-1 p-4 rounded-xl">
+    <div className="size-full rounded-xl bg-dark-1 p-4">
       <Tabs variant="gray" buttonClassName="h-9" tabs={CashierTabs} />
       <div className="size-full px-4">
         <DataTable

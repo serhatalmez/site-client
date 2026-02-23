@@ -29,16 +29,16 @@ const CashierPromocode = ({
   });
 
   return (
-    <div className="relative flex w-full py-6 flex-col items-center justify-center gap-5 transition-all duration-300 ease-in-out bg-dark-2 rounded-lg">
+    <div className="relative flex w-full flex-col items-center justify-center gap-5 rounded-lg bg-dark-2 py-6 transition-all duration-300 ease-in-out">
       <RewardsEmblem className="size-12" />
-      <div className="flex flex-col gap-3 items-center justify-center font-semibold text-light-1">
+      <div className="flex flex-col items-center justify-center gap-3 font-semibold text-light-1">
         <Trans id="cashier.promocode.title">Redeem Promocode</Trans>
-        <span className="font-medium text-xs text-light-4 flex items-center gap-1">
+        <span className="flex items-center gap-1 text-xs font-medium text-light-4">
           <Trans id="cashier.promocode.desc.1">
             Trying to redeem a Giftcard?
           </Trans>
           <div
-            className="underline text-light-2 cursor-pointer"
+            className="cursor-pointer text-light-2 underline"
             onClick={() => redirectToDepositTab("paypal", "KINGUIN")}
           >
             <Trans id="cashier.promocode.desc.2">Go here →</Trans>
@@ -51,7 +51,7 @@ const CashierPromocode = ({
           placeholder="Enter your promocode"
           value={promocode}
           onChange={(e) => setPromocode(e.target.value)}
-          className="w-full md:min-w-[375px] h-10 text-xs"
+          className="h-10 w-full text-xs md:min-w-[375px]"
         />
         <Button
           className="h-10"

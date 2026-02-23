@@ -26,7 +26,7 @@ const SheetOverlay = React.forwardRef<
 ));
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
-const sheetVariants = cva(`fixed z-50 gap-4 border-dark-1 bg-background p-6`, {
+const sheetVariants = cva(`bg-background fixed z-50 gap-4 border-dark-1 p-6`, {
   variants: {
     side: {
       top: "inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",

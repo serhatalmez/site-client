@@ -35,8 +35,8 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
         </div>
       )}
       {user && (
-        <div className="inline-flex items-center justify-center font-semibold text-white gap-2">
-          <span className="truncate w-full max-w-20 mb-0.5">
+        <div className="inline-flex items-center justify-center gap-2 font-semibold text-white">
+          <span className="mb-0.5 w-full max-w-20 truncate">
             {formatName(user.seat, user.id, user.username)}
           </span>
 

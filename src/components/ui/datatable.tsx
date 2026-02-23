@@ -132,7 +132,7 @@ export default function DataTable({
             ))}
           </TableBody>
         </Table>
-        <div className="flex items-center justify-between border-t border-gray-b p-4">
+        <div className="border-gray-b flex items-center justify-between border-t p-4">
           <div className="text-sm text-gray-500">
             Showing {startIndex + 1} to{" "}
             {Math.min(endIndex, filteredData.length)} of {filteredData.length}{" "}

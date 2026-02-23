@@ -160,22 +160,22 @@ const RainPopup = () => {
   };
 
   return (
-    <div className="absolute top-5 z-20 flex w-full flex-col items-center border-light-2 overflow-hidden rounded-lg pl-4 pr-3.5 py-3 bg-dark-1">
+    <div className="absolute top-5 z-20 flex w-full flex-col items-center overflow-hidden rounded-lg border-light-2 bg-dark-1 py-3 pl-4 pr-3.5">
       {/* Timer progress bar */}
-      <div className="absolute bottom-0 flex items-start w-full h-px bg-light-4 rounded-4xl">
+      <div className="rounded-4xl absolute bottom-0 flex h-px w-full items-start bg-light-4">
         <div
           ref={timeLeftRef}
-          className="h-full bg-green-5 rounded-4xl transition-all duration-500"
+          className="rounded-4xl h-full bg-green-5 transition-all duration-500"
         ></div>
       </div>
       <div className="relative flex w-full items-center justify-between">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2">
             <InfoFilled
-              className="size-[12px] text-light-2 cursor-pointer"
+              className="size-[12px] cursor-pointer text-light-2"
               onClick={handleRainPopupClick}
             />
-            <span className="font-semibold text-xs text-light-2">RAIN</span>
+            <span className="text-xs font-semibold text-light-2">RAIN</span>
           </div>
           <CoinDisplayer amount={rain.updatedPrize} animate />
         </div>
@@ -197,7 +197,7 @@ const RainPopup = () => {
           <Button
             variant={"green"}
             size={"sm"}
-            className="!px-4 !h-8"
+            className="!h-8 !px-4"
             onClick={handleJoinRain}
             disabled={playerJoined}
             needsAuth

@@ -69,7 +69,7 @@ const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
         return (
           <div
             key={type}
-            className="relative flex w-full md:max-w-[400px] flex-row items-center rounded-lg bg-dark-1 p-4 pr-6 h-full"
+            className="relative flex size-full flex-row items-center rounded-lg bg-dark-1 p-4 pr-6 md:max-w-[400px]"
           >
             <div className="mr-6 flex w-32 flex-none items-center justify-center">
               <Image
@@ -83,7 +83,7 @@ const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
               />
             </div>
 
-            <div className="flex flex-1 flex-col gap-4 h-full py-3">
+            <div className="flex h-full flex-1 flex-col gap-4 py-3">
               <div className="flex w-full items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Bolt
@@ -102,7 +102,7 @@ const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
                 </Button>
               </div>
 
-              <div className="flex w-full max-w-[240px] flex-col gap-2 mt-auto">
+              <div className="mt-auto flex w-full max-w-[240px] flex-col gap-2">
                 <div className="flex w-full flex-row gap-2">
                   <Button
                     onClick={() => handleClaimCase(type)}
@@ -111,7 +111,7 @@ const DailyCasesDisplay: React.FC<DailyCasesDisplayProps> = ({
                   >
                     {isLocked ? (
                       <>
-                        <Locked className="size-4 mr-2" />
+                        <Locked className="mr-2 size-4" />
                         {timer ? formatTimeRemaining(timer) : "00:00"}
                       </>
                     ) : (

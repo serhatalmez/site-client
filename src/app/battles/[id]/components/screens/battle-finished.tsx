@@ -68,7 +68,7 @@ function BattleFinished({
   return (
     <div
       ref={containerRef}
-      className={`absolute z-20 flex size-full bg-[#162722] flex-col items-center justify-center gap-4 overflow-hidden animate-in`}
+      className={`absolute z-20 flex size-full flex-col items-center justify-center gap-4 overflow-hidden bg-[#162722] animate-in`}
     >
       <div className="flex animate-fade-in-up flex-col items-center gap-5 opacity-0">
         <div className="text-xs font-semibold text-light-3">
@@ -105,7 +105,7 @@ function BattleFinished({
       </Button>
       <div
         className={
-          "size-[36rem] bg-radient-circle-c to-transparent absolute rounded-full from-green-1/60 -top-[26rem]"
+          "absolute -top-[26rem] size-[36rem] rounded-full from-green-1/60 to-transparent bg-radient-circle-c"
         }
         style={{
           WebkitMask:

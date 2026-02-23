@@ -14,7 +14,7 @@ export default function CasesLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 main-padding w-full">
+    <div className="main-padding flex w-full flex-col gap-4">
       {children}
       <Suspense>
         <PageFooter page="/cs2-cases" />

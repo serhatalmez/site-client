@@ -40,12 +40,12 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
             <ConfigurableSnow
               variant="4"
               size="small"
-              className="absolute !w-16 top-1.5 left-0 z-10 -translate-y-1/2"
+              className="absolute left-0 top-1.5 z-10 !w-16 -translate-y-1/2"
             />
           )}
         </>
       )}
-      <div className="absolute bottom-2 md:bottom-4 left-0 w-full text-center z-50 uppercase text-lg lg:text-2xl font-bold text-light-1">
+      <div className="absolute bottom-2 left-0 z-50 w-full text-center text-lg font-bold uppercase text-light-1 md:bottom-4 lg:text-2xl">
         {title}
       </div>
       <Image

@@ -29,11 +29,11 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
     : 100;
 
   return (
-    <div className="relative flex flex-col justify-between w-full h-full py-5 px-6 rounded-xl bg-light-5">
-      <Button onClick={handleRewardsClick} className="absolute top-5 right-6">
+    <div className="relative flex size-full flex-col justify-between rounded-xl bg-light-5 px-6 py-5">
+      <Button onClick={handleRewardsClick} className="absolute right-6 top-5">
         <Trans id="landing.profile.rewards.button">Rewards</Trans>
       </Button>
-      <div className="flex justify-between items-center">
+      <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="flex size-14 min-h-14 min-w-14 items-center justify-center">
             <div className="relative flex size-14 items-center justify-center">
@@ -50,11 +50,11 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
             </div>
           </div>
           <div className="flex flex-col">
-            <p className="font-bold text-lg text-light-1">{user.username}</p>
+            <p className="text-lg font-bold text-light-1">{user.username}</p>
             <LevelArea
               level={user.currentLevel.level}
               rank={user.currentLevel.tier}
-              className="!p-0 w-fit -ml-1.5"
+              className="-ml-1.5 w-fit !p-0"
               showLevel
             />
           </div>
@@ -62,16 +62,16 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
       </div>
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-3">
-          <p className="uppercase text-[10px] text-light-4 font-semibold">
+          <p className="text-[10px] font-semibold uppercase text-light-4">
             <Trans id="landing.profile.your_progress">Your Progress</Trans>
           </p>
-          <p className="font-bold text-light-1 text-sm">
+          <p className="text-sm font-bold text-light-1">
             {xpProgress.toFixed(2)}%
           </p>
         </div>
         <div className="flex items-center gap-3">
           <div
-            className="flex items-center gap-1 px-2 py-1.5 bg-white/20 rounded-full"
+            className="flex items-center gap-1 rounded-full bg-white/20 px-2 py-1.5"
             style={{
               backgroundColor: rankToColor(user.currentLevel.tier) + "33",
             }}
@@ -82,7 +82,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
               size="md"
             />
             <p
-              className="text-xs text-white font-semibold"
+              className="text-xs font-semibold text-white"
               style={{
                 color: rankToColor(user.currentLevel.tier),
               }}
@@ -90,14 +90,14 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
               {user.currentLevel.tier}
             </p>
           </div>
-          <div className="flex rounded-lg bg-dark-2 h-2.5 w-full">
+          <div className="flex h-2.5 w-full rounded-lg bg-dark-2">
             <div
-              className="rounded-lg bg-white h-2.5 shadow-[0_0_10px_rgba(255,255,255,0.6)]"
+              className="h-2.5 rounded-lg bg-white shadow-[0_0_10px_rgba(255,255,255,0.6)]"
               style={{ width: `${xpProgress}%` }}
             ></div>
           </div>
           <div
-            className="flex items-center gap-1 px-2 py-1.5 bg-white/20 rounded-full"
+            className="flex items-center gap-1 rounded-full bg-white/20 px-2 py-1.5"
             style={{
               backgroundColor: nextRewardLevel
                 ? rankToColor(nextRewardLevel.tier) + "33"
@@ -116,7 +116,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
               size="md"
             />
             <p
-              className="text-xs text-white font-semibold"
+              className="text-xs font-semibold text-white"
               style={{
                 color: rankToColor(
                   nextRewardLevel

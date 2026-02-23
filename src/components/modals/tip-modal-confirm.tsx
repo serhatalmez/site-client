@@ -46,7 +46,7 @@ function TipModalConfirm({
                   alt={receiverProfile.username}
                   size={24}
                   rounded="md"
-                  className="text-light-1 bg-dark-2"
+                  className="bg-dark-2 text-light-1"
                 />
                 <LevelArea
                   level={XpToLevel(receiverProfile.currentLevel?.xp || 0)}
@@ -68,12 +68,12 @@ function TipModalConfirm({
           </div>
         </div>
 
-        <div className="flex flex-col h-full justify-between gap-3">
+        <div className="flex h-full flex-col justify-between gap-3">
           <span className="text-xs font-semibold text-light-4">
             <Trans id="tip.modal.confirmation_amount">Tip Amount</Trans>
           </span>
 
-          <div className="flex items-center gap-2 h-6">
+          <div className="flex h-6 items-center gap-2">
             <CoinIcon className="size-4" />
             <div className="text-md  font-bold text-light-1">{amount}</div>
           </div>

@@ -11,7 +11,7 @@ export async function generateMetadata() {
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-4 main-padding w-full">
+    <div className="main-padding flex w-full flex-col gap-4">
       <BattlesClient />
       <Suspense>
         <PageFooter page="/cs2-case-battles" />

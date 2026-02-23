@@ -69,7 +69,7 @@ const ProviderCard = ({
       </div>
 
       <div className="flex flex-col ">
-        <div className="w-full truncate font-semibold text-light-1 text-sm">
+        <div className="w-full truncate text-sm font-semibold text-light-1">
           {capitalizeWords(name)}
         </div>
         {showProvider && providers && (

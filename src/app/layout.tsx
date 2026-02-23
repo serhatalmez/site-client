@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable no-console */
+ 
+ 
 import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
@@ -119,7 +119,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
     description: siteConfig.description,
-    creator: "@csgodiamondscom",
+    creator: "@csgoldbet",
     images: [siteConfig.ogImage],
   },
   alternates: {
@@ -138,7 +138,7 @@ async function AppContent({ children }: { children: React.ReactNode }) {
   return (
     <>
       <UserHydrator user={user} />
-      <CrispWithNoSSR />
+    <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen touch-manipulation max-md:overflow-x-hidden">
         {settings.themeName === "diamonds" && <AppSidebar />}

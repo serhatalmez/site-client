@@ -17,7 +17,7 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
           height={12}
           unoptimized
         />
-        <div className="text-xs font-medium leading-none whitespace-nowrap text-[#EBB72B]">
+        <div className="whitespace-nowrap text-xs font-medium leading-none text-[#EBB72B]">
           {currentTier.name}
         </div>
       </div>
@@ -37,7 +37,7 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
           height={12}
           unoptimized
         />
-        <div className="text-xs font-medium leading-none whitespace-nowrap text-[#EBB72B]">
+        <div className="whitespace-nowrap text-xs font-medium leading-none text-[#EBB72B]">
           {nextTier.name}
         </div>
       </div>

@@ -9,11 +9,11 @@ const coinDisplayerVariants = cva(
   {
     variants: {
       size: {
-        sm: "text-xs [&_svg]:size-2.5 gap-1.5",
+        sm: "gap-1.5 text-xs [&_svg]:size-2.5",
         md: "text-sm [&_svg]:size-3.5",
         lg: "text-base [&_svg]:size-4",
-        xl: "text-lg [&_svg]:size-[18px] gap-2.5",
-        "3xl": "text-4xl [&_svg]:size-6.5 gap-3",
+        xl: "gap-2.5 text-lg [&_svg]:size-[18px]",
+        "3xl": "[&_svg]:size-6.5 gap-3 text-4xl",
       },
     },
     defaultVariants: {

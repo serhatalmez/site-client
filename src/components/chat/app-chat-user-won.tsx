@@ -72,7 +72,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
           src={"/assets/chat/chat_trophy.webp"}
           alt="trophy"
           fill
-          className="h-full w-full object-cover"
+          className="size-full object-cover"
         />
       </div>
       <div className="z-10 flex flex-col gap-2 text-xs font-semibold text-light-1">
@@ -101,7 +101,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
             </div>
           ))}
         </div>
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between">
           <CoinDisplayer amount={prize} animate />
           <div className="z-10 flex items-center gap-1.5 text-light-3">
             {gameMode && (

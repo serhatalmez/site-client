@@ -129,7 +129,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
           shouldHighlight && IconColorsForTitleType[itemType],
         )}
       />
-      <div className="flex flex-col gap-2 w-full">
+      <div className="flex w-full flex-col gap-2">
         <span
           className={twMerge(
             "font-bold text-light-4 text-sm flex items-start gap-2 w-full justify-between",

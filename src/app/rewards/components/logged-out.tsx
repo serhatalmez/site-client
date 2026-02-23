@@ -65,7 +65,7 @@ const RankCard = ({ rank }: RankCardProps) => {
           <div className="h-1.5 w-full rounded-full bg-[#272C3A]"></div>
         </div>
       </div>
-      <div className="flex size-full flex-col gap-3 rounded-lg border border-white/5 p-6 bg-dark-1">
+      <div className="flex size-full flex-col gap-3 rounded-lg border border-white/5 bg-dark-1 p-6">
         <div className="flex w-full flex-col items-center gap-2">
           <div className="flex w-full flex-col gap-0.5">
             <div className="flex w-full items-center gap-2">
@@ -75,7 +75,7 @@ const RankCard = ({ rank }: RankCardProps) => {
         </div>
         <div className="flex w-full flex-col gap-4">
           <div className="mb-1 flex items-center gap-1.5">
-            <div className="font-semibold text-light-3 text-sm">
+            <div className="text-sm font-semibold text-light-3">
               {(() => {
                 let displayXP = rank.xpAmount / 100;
                 return (
@@ -139,11 +139,11 @@ const RewardsLoggedOut = () => {
 
   return (
     <div className="size-full min-h-screen w-full items-center justify-center">
-      <div className="flex size-full w-full flex-col gap-8 mt-4 text-white">
+      <div className="mt-4 flex size-full w-full flex-col gap-8 text-white">
         <LoggedOutBanner />
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs text-light-4 font-semibold">
+            <h2 className="text-xs font-semibold text-light-4">
               <Trans id="rewards.ranks.title.1">Ranking System</Trans>
             </h2>
             <div className="flex items-center gap-2">
@@ -180,7 +180,7 @@ const RewardsLoggedOut = () => {
           </div>
         </div>
         <div className="flex flex-col gap-3">
-          <h2 className="text-xs text-light-4 font-semibold">
+          <h2 className="text-xs font-semibold text-light-4">
             <Trans id="rewards.ranks.title.2">Advantages</Trans>
           </h2>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">

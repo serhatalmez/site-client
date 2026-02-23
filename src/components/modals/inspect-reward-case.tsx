@@ -242,7 +242,7 @@ const InspectRewardCard = () => {
         <span className="text-xs font-semibold text-light-4">
           <Trans id="case.rewards.contains.items">Items in this case</Trans>
         </span>
-        <div className="hide-scrollbar z-10 grid grid-cols-2 gap-3 overflow-auto sm:grid-cols-4 md:max-h-72 lg:grid-cols-5 pb-10">
+        <div className="hide-scrollbar z-10 grid grid-cols-2 gap-3 overflow-auto pb-10 sm:grid-cols-4 md:max-h-72 lg:grid-cols-5">
           {getItems()
             .sort(
               (a: CaseSkinInterface, b: CaseSkinInterface) => b.price - a.price,

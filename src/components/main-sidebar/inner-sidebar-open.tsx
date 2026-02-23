@@ -91,7 +91,7 @@ export function InnerSidebarOpen({
   };
 
   return (
-    <div className="flex flex-col overflow-hidden w-[var(--sidebar-open-width)]">
+    <div className="flex w-[var(--sidebar-open-width)] flex-col overflow-hidden">
       {/* Header */}
       <div
         className={cn(
@@ -114,7 +114,7 @@ export function InnerSidebarOpen({
               !pathname?.startsWith("/sports") ? "white" : "ghost"
             }
             onClick={() => router.push("/")}
-            className="h-10 gap-1.5 rounded-lg font-semibold text-xs flex-1"
+            className="h-10 flex-1 gap-1.5 rounded-lg text-xs font-semibold"
             size="xs"
           >
             <TransMacro id="sidebar.header.casino">Casino</TransMacro>
@@ -123,7 +123,7 @@ export function InnerSidebarOpen({
           <Button
             variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
             onClick={() => router.push("/sports")}
-            className="h-10 gap-1.5 rounded-lg font-semibold text-xs flex-1"
+            className="h-10 flex-1 gap-1.5 rounded-lg text-xs font-semibold"
             size="xs"
           >
             <TransMacro id="sidebar.header.sports">Sports</TransMacro>
@@ -132,12 +132,12 @@ export function InnerSidebarOpen({
       </div>
 
       {/* Content */}
-      <div className="hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-2 pb-4 px-4 pt-4 flex-1">
+      <div className="hide-scrollbar flex flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden p-4">
         <SidebarMenuSection
           title={
             <div className="flex items-center gap-2 overflow-hidden">
               <GiftIcon className="size-4 text-green-5" />
-              <span className="text-green-5 capitalize">
+              <span className="capitalize text-green-5">
                 <TransMacro id="navbar.rewards">Rewards</TransMacro>
               </span>
             </div>
@@ -152,13 +152,13 @@ export function InnerSidebarOpen({
                       className="group/section flex cursor-pointer items-center justify-between px-4 transition-all duration-200 hover:text-light-1"
                       onClick={() => handleCaseClick(rewardsCase)}
                     >
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex min-w-0 items-center gap-2">
                         <Image
                           src={rewardsCase.imageUrl}
                           alt={rewardsCase.name}
                           width={24}
                           height={24}
-                          className="object-contain flex-shrink-0"
+                          className="shrink-0 object-contain"
                         />
                         <span className="truncate text-sm font-semibold text-light-3 transition-colors duration-150 group-hover/section:text-light-1">
                           {rewardsCase.name}
@@ -166,7 +166,7 @@ export function InnerSidebarOpen({
                       </div>
 
                       {rewardsCase.keysAmount > 0 && (
-                        <div className="flex items-center gap-1 flex-shrink-0">
+                        <div className="flex shrink-0 items-center gap-1">
                           <Key className="size-3 text-primary" />
                           <span className="text-xs font-bold text-primary">
                             {rewardsCase.keysAmount}

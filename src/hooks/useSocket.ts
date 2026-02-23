@@ -7,7 +7,7 @@ interface SocketConfig<T> {
   handler?: (data: T) => void;
   emit?: string;
   emitData?: unknown;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   dependencies?: any[];
   enabled?: boolean;
 }

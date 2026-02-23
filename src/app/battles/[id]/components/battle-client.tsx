@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+ 
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
@@ -679,7 +679,7 @@ export default function BattleClient() {
                   transition={{
                     duration: 0.5,
                   }}
-                  className="absolute text-center w-full pt-3 text-light-4 inline-flex items-center justify-center gap-2 text-xs font-semibold z-30"
+                  className="absolute z-30 inline-flex w-full items-center justify-center gap-2 pt-3 text-center text-xs font-semibold text-light-4"
                 >
                   <span className="font-medium">{currentCase?.name}</span>
                   <CoinDisplayer amount={currentCase?.price || 0} size={"sm"} />
@@ -774,7 +774,7 @@ export default function BattleClient() {
                 >
                   {teamUsers.team1.map((user, index) => (
                     <div
-                      className="flex flex-col w-full gap-0.5 relative"
+                      className="relative flex w-full flex-col gap-0.5"
                       key={`player-container-${user.id}`}
                     >
                       <PlayerStats
@@ -812,7 +812,7 @@ export default function BattleClient() {
                 >
                   {teamUsers.team2.map((user, index) => (
                     <div
-                      className="flex flex-col w-full gap-0.5 relative"
+                      className="relative flex w-full flex-col gap-0.5"
                       key={`player-container-${user.id}`}
                     >
                       <PlayerStats

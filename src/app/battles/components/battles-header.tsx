@@ -57,7 +57,7 @@ const BattlesHeader = ({
             <ConfigurableSnow
               variant="2" // center
               size="small"
-              className="hidden 2xl:block absolute !w-16 top-1 left-28 z-50 -translate-y-1/2"
+              className="absolute left-28 top-1 z-50 hidden !w-16 -translate-y-1/2 2xl:block"
             />
           )}
 
@@ -95,7 +95,6 @@ const BattlesHeader = ({
             />
 
             <Button
-            needsAuth
               variant={"green"}
               onClick={() => router.push("/battles/create")}
               className="w-full"

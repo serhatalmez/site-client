@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 "use client";
 
 import { Trans } from "@lingui/react/macro";
@@ -80,7 +80,7 @@ const CreationCase = ({
         draggable && "cursor-move",
       )}
     >
-      <div className="relative flex flex-col items-center gap-4 min-w-0 w-full">
+      <div className="relative flex w-full min-w-0 flex-col items-center gap-4">
         <div
           onClick={(e) => {
             if (!haveAmount) return;
@@ -96,7 +96,7 @@ const CreationCase = ({
             id={`case-${content.id}`}
             src={content.imageUrl}
             alt={content.name}
-            className="z-1 relative size-32 -my-4"
+            className="z-1 relative -my-4 size-32"
           />
         </div>
 
@@ -119,11 +119,11 @@ const CreationCase = ({
       </div>
 
       {haveAmount && (
-        <div className="relative flex mt-4 h-8 w-full items-center justify-center min-w-0">
+        <div className="relative mt-4 flex h-8 w-full min-w-0 items-center justify-center">
           {amount === undefined || amount <= 0 ? (
             <Button
               variant="default"
-              className="!h-8 w-full text-sm font-semibold rounded-lg"
+              className="!h-8 w-full rounded-lg text-sm font-semibold"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
@@ -147,7 +147,7 @@ const CreationCase = ({
               <input
                 type="number"
                 value={amount || 0}
-                className="w-10 text-center font-bold text-white bg-transparent border-none outline-none"
+                className="w-10 border-none bg-transparent text-center font-bold text-white outline-none"
                 onChange={(e) => {
                   const newAmount = parseInt(e.target.value, 10);
 

@@ -40,7 +40,7 @@ const renderBlock = (block: any) => {
               <a
                 key={span._key}
                 href={linkDef.href}
-                className="text-light-2 hover:text-yellow-1 underline"
+                className="text-light-2 underline hover:text-yellow-1"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -52,7 +52,7 @@ const renderBlock = (block: any) => {
               <Link
                 key={span._key}
                 href={linkDef.href}
-                className="text-primary hover:text-yellow-1 underline"
+                className="text-primary underline hover:text-yellow-1"
               >
                 {content}
               </Link>
@@ -69,7 +69,7 @@ const renderBlock = (block: any) => {
               break;
             case "code":
               content = (
-                <code key={span._key} className="bg-dark-1 px-1 rounded">
+                <code key={span._key} className="rounded bg-dark-1 px-1">
                   {content}
                 </code>
               );
@@ -126,7 +126,7 @@ const renderBlock = (block: any) => {
           </li>
         );
       }
-      return <p className="text-inherit text-sm">{content}</p>;
+      return <p className="text-sm text-inherit">{content}</p>;
   }
 };
 

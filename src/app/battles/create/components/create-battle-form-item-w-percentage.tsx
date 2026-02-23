@@ -141,7 +141,7 @@ const CreateBattleFormItemWPercentage = ({
       </div>
       {state && (
         <div className="flex justify-between gap-12 rounded-b-lg bg-light-5 p-4 pl-8 max-md:flex-col">
-          <div className="flex gap-3 flex-col">
+          <div className="flex flex-col gap-3">
             <div className="text-sm font-semibold text-light-1">
               {title} <Trans id="battle.create.amount">Amount</Trans>
             </div>

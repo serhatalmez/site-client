@@ -55,7 +55,7 @@ const DiceBetContainer = ({
   const minBet = 0.1;
 
   return (
-    <div className="flex w-full md:!max-w-[360px] flex-col gap-6 p-6 ">
+    <div className="flex w-full flex-col gap-6 p-6 md:!max-w-[360px] ">
       <Tabs
         tabs={[
           {
@@ -98,7 +98,7 @@ const DiceBetContainer = ({
               <Trans id="diceBetContainer.onWin">On Win</Trans>
             </p>
 
-            <div className="bg-dark-2 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+            <div className="flex w-full items-center justify-between gap-1 rounded-lg bg-dark-2 p-0.5">
               <Tabs
                 tabs={[
                   {
@@ -130,7 +130,7 @@ const DiceBetContainer = ({
                 }}
                 showContent={false}
               />
-              <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
+              <div className="flex size-full items-center justify-center gap-2 pr-0.5">
                 <Input
                   icon={Percentage}
                   type="number"
@@ -157,7 +157,7 @@ const DiceBetContainer = ({
               <Trans id="diceBetContainer.onLose">On Lose</Trans>
             </p>
 
-            <div className="bg-dark-2 flex w-full items-center justify-between gap-1 rounded-lg p-0.5">
+            <div className="flex w-full items-center justify-between gap-1 rounded-lg bg-dark-2 p-0.5">
               <Tabs
                 tabs={[
                   {
@@ -189,7 +189,7 @@ const DiceBetContainer = ({
                 }}
                 showContent={false}
               />
-              <div className="flex items-center h-full justify-center gap-2 w-full pr-0.5">
+              <div className="flex size-full items-center justify-center gap-2 pr-0.5">
                 <Input
                   icon={Percentage}
                   type="number"
@@ -230,12 +230,11 @@ const DiceBetContainer = ({
       )}
 
       <Button
-        needsAuth
         variant={isAutoBetting ? "red" : "green"}
         className={
           isAutoBetting
             ? "!bg-red-5 w-full rounded-lg"
-            : "!bg-green-5 w-full rounded-lg"
+            : "w-full rounded-lg !bg-green-5"
         }
         loading={isPlaceBetLoading && !isAutoBetting}
         onClick={() => {

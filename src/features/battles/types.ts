@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 import type { LevelInfo } from "@/types/level";
 
 import type { EUserRoles } from "../user/types";

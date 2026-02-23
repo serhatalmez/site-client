@@ -15,17 +15,17 @@ export const portableTextComponents: PortableTextComponents = {
               alt={value.alt || "Blog image"}
               width={800}
               height={450}
-              className="w-full h-auto"
+              className="h-auto w-full"
               sizes="(max-width: 800px) 100vw, 800px"
             />
           </div>
           {value.caption && (
-            <p className="text-center text-sm text-light-3 mt-2">
+            <p className="mt-2 text-center text-sm text-light-3">
               {value.caption}
             </p>
           )}
           {value.attribution && (
-            <p className="text-center text-xs text-light-4 mt-1">
+            <p className="mt-1 text-center text-xs text-light-4">
               Credit: {value.attribution}
             </p>
           )}
@@ -37,12 +37,12 @@ export const portableTextComponents: PortableTextComponents = {
       return (
         <div className="my-8">
           {value.filename && (
-            <div className="bg-dark-3 px-4 py-2 text-sm text-light-2 border-b border-dark-2 rounded-t-lg">
+            <div className="rounded-t-lg border-b border-dark-2 bg-dark-3 px-4 py-2 text-sm text-light-2">
               {value.filename}
             </div>
           )}
           <pre
-            className={`overflow-x-auto p-4 bg-dark-2 text-light-1 text-sm ${
+            className={`overflow-x-auto bg-dark-2 p-4 text-sm text-light-1 ${
               value.filename ? "rounded-b-lg" : "rounded-lg"
             }`}
           >
@@ -75,11 +75,11 @@ export const portableTextComponents: PortableTextComponents = {
               title={value.title || "YouTube video"}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
-              className="absolute inset-0 w-full h-full"
+              className="absolute inset-0 size-full"
             />
           </div>
           {value.title && (
-            <p className="text-center text-sm text-light-3 mt-2">
+            <p className="mt-2 text-center text-sm text-light-3">
               {value.title}
             </p>
           )}
@@ -122,15 +122,15 @@ export const portableTextComponents: PortableTextComponents = {
 
       return (
         <div
-          className={`my-6 p-4 border-l-4 rounded-r-lg ${getCalloutStyles(value.type || "note")}`}
+          className={`my-6 rounded-r-lg border-l-4 p-4 ${getCalloutStyles(value.type || "note")}`}
         >
           <div className="flex items-start gap-3">
-            <span className="text-lg flex-shrink-0 mt-0.5">
+            <span className="mt-0.5 shrink-0 text-lg">
               {getCalloutIcon(value.type || "note")}
             </span>
-            <div className="flex-grow">
+            <div className="grow">
               {value.title && (
-                <h4 className="font-semibold mb-2">{value.title}</h4>
+                <h4 className="mb-2 font-semibold">{value.title}</h4>
               )}
               <p className="text-sm leading-relaxed">{value.content}</p>
             </div>
@@ -144,9 +144,9 @@ export const portableTextComponents: PortableTextComponents = {
 
       return (
         <div className="my-8 overflow-x-auto">
-          <table className="min-w-full border-collapse border border-dark-3 rounded-lg overflow-hidden">
+          <table className="min-w-full border-collapse overflow-hidden rounded-lg border border-dark-3">
             {value.caption && (
-              <caption className="text-light-2 text-sm mb-2 text-left">
+              <caption className="mb-2 text-left text-sm text-light-2">
                 {value.caption}
               </caption>
             )}
@@ -161,7 +161,7 @@ export const portableTextComponents: PortableTextComponents = {
                     return (
                       <TagName
                         key={cellIndex}
-                        className={`border-r border-dark-3 last:border-r-0 px-4 py-3 text-sm ${
+                        className={`border-r border-dark-3 px-4 py-3 text-sm last:border-r-0 ${
                           cell.isHeader
                             ? "bg-dark-2 font-semibold text-light-1"
                             : "bg-dark-4 text-light-2"
@@ -191,7 +191,7 @@ export const portableTextComponents: PortableTextComponents = {
           href={value?.href}
           rel={rel}
           target={rel ? "_blank" : undefined}
-          className="text-yellow-1 hover:text-primary underline transition-colors"
+          className="text-yellow-1 underline transition-colors hover:text-primary"
         >
           {children}
         </a>
@@ -201,7 +201,7 @@ export const portableTextComponents: PortableTextComponents = {
     internalLink: ({ children, value }) => {
       // For internal links, you'd want to use Next.js Link component
       return (
-        <span className="text-yellow-1 hover:text-primary underline cursor-pointer transition-colors">
+        <span className="cursor-pointer text-yellow-1 underline transition-colors hover:text-primary">
           {children}
         </span>
       );
@@ -210,31 +210,31 @@ export const portableTextComponents: PortableTextComponents = {
 
   block: {
     h1: ({ children }) => (
-      <h1 className="text-3xl font-bold text-light-1 mb-6 mt-8">{children}</h1>
+      <h1 className="mb-6 mt-8 text-3xl font-bold text-light-1">{children}</h1>
     ),
     h2: ({ children }) => (
-      <h2 className="text-2xl font-bold text-light-1 mb-5 mt-7">{children}</h2>
+      <h2 className="mb-5 mt-7 text-2xl font-bold text-light-1">{children}</h2>
     ),
     h3: ({ children }) => (
-      <h3 className="text-xl font-bold text-light-1 mb-4 mt-6">{children}</h3>
+      <h3 className="mb-4 mt-6 text-xl font-bold text-light-1">{children}</h3>
     ),
     h4: ({ children }) => (
-      <h4 className="text-lg font-semibold text-light-1 mb-3 mt-5">
+      <h4 className="mb-3 mt-5 text-lg font-semibold text-light-1">
         {children}
       </h4>
     ),
     h5: ({ children }) => (
-      <h5 className="text-base font-semibold text-light-1 mb-3 mt-4">
+      <h5 className="mb-3 mt-4 text-base font-semibold text-light-1">
         {children}
       </h5>
     ),
     h6: ({ children }) => (
-      <h6 className="text-sm font-semibold text-light-1 mb-3 mt-4">
+      <h6 className="mb-3 mt-4 text-sm font-semibold text-light-1">
         {children}
       </h6>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-yellow-1 pl-6 py-2 my-6 italic text-light-2 bg-dark-4 rounded-r-lg">
+      <blockquote className="my-6 rounded-r-lg border-l-4 border-yellow-1 bg-dark-4 py-2 pl-6 italic text-light-2">
         {children}
       </blockquote>
     ),
@@ -245,12 +245,12 @@ export const portableTextComponents: PortableTextComponents = {
 
   list: {
     bullet: ({ children }) => (
-      <ul className="list-disc list-inside mb-4 space-y-2 text-light-2 pl-4">
+      <ul className="mb-4 list-inside list-disc space-y-2 pl-4 text-light-2">
         {children}
       </ul>
     ),
     number: ({ children }) => (
-      <ol className="list-decimal list-inside mb-4 space-y-2 text-light-2 pl-4">
+      <ol className="mb-4 list-inside list-decimal space-y-2 pl-4 text-light-2">
         {children}
       </ol>
     ),

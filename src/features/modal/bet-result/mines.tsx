@@ -37,7 +37,7 @@ const Mines_Dummy_Data: BetResultModalData = {
         },
         {
           title: "Multiplier",
-          icon: <XMarkFull className="text-light-3 size-3" />,
+          icon: <XMarkFull className="size-3 text-light-3" />,
           content: "1.85",
           type: "default",
         },

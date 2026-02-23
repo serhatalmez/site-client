@@ -176,15 +176,15 @@ const Vault = () => {
           tabsClassName="rounded-xl"
           variant="gray"
           additionalContent={
-            <div className="flex w-full items-center justify-between mb-2">
+            <div className="mb-2 flex w-full items-center justify-between">
               <div className="flex w-full flex-col gap-3">
-                <Label className="text-light-4 text-xs font-semibold">
+                <Label className="text-xs font-semibold text-light-4">
                   <Trans id="vault.accountBalance">Account Balance</Trans>
                 </Label>
                 <CoinDisplayer amount={Number(balance)} size={"lg"} />
               </div>
-              <div className="flex w-full flex-col gap-3 items-end">
-                <Label className="text-light-4 text-xs font-semibold">
+              <div className="flex w-full flex-col items-end gap-3">
+                <Label className="text-xs font-semibold text-light-4">
                   <Trans id="vault.vaultBalance">Vault Balance</Trans>
                 </Label>
                 <CoinDisplayer amount={Number(vaultBalance)} size={"lg"} />
@@ -198,7 +198,7 @@ const Vault = () => {
               content: (
                 <div className="flex w-full flex-col gap-4">
                   <div className="flex flex-col gap-3">
-                    <Label className="text-light-4 font-semibold text-xs">
+                    <Label className="text-xs font-semibold text-light-4">
                       <Trans id="vault.depositAmount">Deposit Amount</Trans>
                     </Label>
 
@@ -243,7 +243,7 @@ const Vault = () => {
                   </div>
 
                   <div>
-                    <Label className="text-light-4 font-semibold text-xs">
+                    <Label className="text-xs font-semibold text-light-4">
                       <Trans id="vault.lockVault">Lock Vault</Trans>
                     </Label>
 
@@ -306,7 +306,7 @@ const Vault = () => {
                     )}
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <p className="text-xs text-light-4 font-medium leading-relaxed">
+                    <p className="text-xs font-medium leading-relaxed text-light-4">
                       <Trans id="vault.noteDescription">
                         Your vault will be locked until the selected time period
                         ends. You won&apos;t be able to withdraw your funds.
@@ -322,7 +322,7 @@ const Vault = () => {
               content: (
                 <div className="flex w-full flex-col gap-4">
                   <div className="flex flex-col gap-3">
-                    <Label className="text-light-4 text-xs font-semibold">
+                    <Label className="text-xs font-semibold text-light-4">
                       <Trans id="vault.withdrawAmount">Withdraw Amount</Trans>
                     </Label>
 

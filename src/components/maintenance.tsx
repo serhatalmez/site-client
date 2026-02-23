@@ -26,7 +26,7 @@ const MaintenancePage = () => {
             height={650}
           />
         </div>
-        <div className="absolute bottom-0 left-0 flex h-2/5 w-full justify-center bg-maintenance-artwork bg-cover bg-center md:hidden" />
+        <div className="bg-maintenance-artwork absolute bottom-0 left-0 flex h-2/5 w-full justify-center bg-cover bg-center md:hidden" />
 
         <div className="flex flex-col items-center gap-6 max-md:gap-7">
           <Image

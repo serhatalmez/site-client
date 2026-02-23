@@ -33,8 +33,8 @@ const UpgraderInput = ({
   }, [amount]);
 
   return (
-    <div className="bg-dark-1 z-50 flex h-full flex-col items-center justify-center gap-4 rounded-b-xl p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
-      <div className="flex flex-col gap-3 w-full">
+    <div className="z-50 flex h-full flex-col items-center justify-center gap-4 rounded-b-xl bg-dark-1 p-6 2xl:rounded-b-none 2xl:rounded-l-xl">
+      <div className="flex w-full flex-col gap-3">
         <div className="text-xs font-semibold  text-light-4">
           <Trans id="upgrader.playAmount">Bet Amount</Trans>
         </div>

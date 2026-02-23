@@ -187,7 +187,7 @@ const CarouselCard = ({
           <div className="absolute -right-20 top-32 size-[260px] rounded-full bg-[#D9D9D9] blur-3xl"></div>
         )}
         {config.hasBackgroundImage && config.imagePath && (
-          <div className="pointer-events-none absolute right-0 top-0 size-full z-0">
+          <div className="pointer-events-none absolute right-0 top-0 z-0 size-full">
             <Image
               src={config.imagePath}
               alt="Sports Betting"
@@ -197,7 +197,7 @@ const CarouselCard = ({
             />
           </div>
         )}
-        <div className="flex flex-col gap-4 relative z-10">
+        <div className="relative z-10 flex flex-col gap-4">
           <div
             className={cn(
               "w-fit flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold",
@@ -207,14 +207,14 @@ const CarouselCard = ({
             {config.badge.icon && config.badge.icon}
             {config.badge.text}
           </div>
-          <div className="text-lg md:text-xl font-bold text-light-1">
+          <div className="text-lg font-bold text-light-1 md:text-xl">
             {config.title}
           </div>
         </div>
         {config.button ? (
           <Button
             variant={config.button.variant}
-            className="w-fit gap-3 relative z-10"
+            className="relative z-10 w-fit gap-3"
             onClick={config.button.onClick}
           >
             {config.button.icon && config.button.icon}
@@ -222,7 +222,7 @@ const CarouselCard = ({
             {config.button.rightIcon && config.button.rightIcon}
           </Button>
         ) : (
-          <div className="h-10 invisible" />
+          <div className="invisible h-10" />
         )}
       </div>
     );

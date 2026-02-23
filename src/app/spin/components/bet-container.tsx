@@ -143,7 +143,6 @@ const BetContainer = ({
               className="relative flex flex-col items-center"
             >
               <Button
-                needsAuth
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
                   `relative !shadow-none overflow-hidden z-10 flex h-[96px] lg:h-[62px] py-4 w-full transition-all duration-200 items-center justify-between rounded-lg !p-4 md:flex-row flex-col group`,
@@ -156,8 +155,8 @@ const BetContainer = ({
                 )}
                 disabled={round.state !== RouletteStatesEnum.PREPARATION}
               >
-                <div className="flex size-full flex-col items-center justify-center lg:flex-row lg:justify-between max-lg:gap-2">
-                  <div className="flex w-auto flex-col items-center lg:gap-4 text-base lg:flex-row lg:mt-0 ">
+                <div className="flex size-full flex-col items-center justify-center max-lg:gap-2 lg:flex-row lg:justify-between">
+                  <div className="flex w-auto flex-col items-center text-base lg:mt-0 lg:flex-row lg:gap-4 ">
                     <div className="inline-flex items-center">
                       {tileImages[color].map((tileImage, idx) => (
                         <Image

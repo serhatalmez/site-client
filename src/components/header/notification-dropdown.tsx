@@ -70,7 +70,7 @@ const NotificationDropDown = ({
           className,
         )}
       >
-        <div className="relative flex w-full justify-between pl-4 p-2 border-b border-[#303942]">
+        <div className="relative flex w-full justify-between border-b border-[#303942] p-2 pl-4">
           <div className="flex items-center gap-2 font-semibold text-light-1">
             <Trans id="navbar.notifications">Notifications</Trans>
           </div>
@@ -80,7 +80,7 @@ const NotificationDropDown = ({
             </Button>
           )}
         </div>
-        <div className="flex flex-col gap-1 overflow-x-hidden overflow-y-scroll px-4 h-full pb-3">
+        <div className="flex h-full flex-col gap-1 overflow-x-hidden overflow-y-scroll px-4 pb-3">
           {notifications.map((notification) => (
             <NotificationCard
               key={notification.id}

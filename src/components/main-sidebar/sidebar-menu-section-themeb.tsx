@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { i18n } from "@lingui/core";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname , useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -12,7 +12,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
-import { useRouter } from "next/navigation";
 
 interface SidebarMenuSectionThemeBProps {
   title?: MessageDescriptor | React.ReactNode;

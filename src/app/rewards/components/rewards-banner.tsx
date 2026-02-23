@@ -31,10 +31,10 @@ const RewardsBanner = ({
   );
 
   return (
-    <div className="relative mx-auto flex w-full Items-center justify-center  overflow-hidden py-8">
+    <div className="Items-center relative mx-auto flex w-full justify-center  overflow-hidden py-8">
       <div className="z-10 flex flex-col items-center">
         <p className="mb-6">
-          <span className="text-xs text-light-4 font-medium">
+          <span className="text-xs font-medium text-light-4">
             <Trans id="rewards.banner.welcome">Welcome back,</Trans>
           </span>{" "}
           <span className="text-xs font-bold text-light-4">{username}</span>

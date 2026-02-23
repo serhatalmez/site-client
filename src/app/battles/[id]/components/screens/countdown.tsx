@@ -52,12 +52,12 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
       )}
     >
       <motion.div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-green-5"
+        className="absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-green-5"
         initial={{ width: "33%" }}
         animate={{ width: "0%" }}
         transition={{ duration: countFrom, ease: "linear" }}
       />
-      <div className="absolute bottom-[-420px] left-1/2 -translate-x-1/2 size-[476px] rounded-full bg-green-5/20 blur-[100px]"></div>
+      <div className="absolute bottom-[-420px] left-1/2 size-[476px] -translate-x-1/2 rounded-full bg-green-5/20 blur-[100px]"></div>
       <p className="text-xs font-semibold text-light-2">Game starts in</p>
       <div
         className={cn("z-20 text-[56px] font-regular text-green-5 font-bungee")}
@@ -66,7 +66,7 @@ function Countdown({ eosBlockId, publicSeed, countFrom = 3 }: CountDownProps) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs text-light-3 font-medium">
+        <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs font-medium text-light-3">
           <Eos className="size-[18px]" />{" "}
           <Trans id="battles.waiting_for_eos">Waiting for EOS Block</Trans>
         </div>

@@ -48,7 +48,7 @@ const MinesManualBetContainer = ({
   }
 
   return (
-    <div className="flex flex-col gap-6 h-full">
+    <div className="flex h-full flex-col gap-6">
       <div className="flex w-full flex-col gap-3">
         <p className="text-xs font-semibold text-light-2">
           <Trans id="minesBetContainer.playAmount">Bet Amount</Trans>
@@ -76,7 +76,6 @@ const MinesManualBetContainer = ({
       </div>
 
       <Button
-        needsAuth
         variant={isActiveGame ? "green" : "white"}
         className={cn("w-full rounded-lg !bg-green-5")}
         loading={isCashoutLoading || isPlaceBetLoading}

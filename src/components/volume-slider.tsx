@@ -51,7 +51,7 @@ const VolumeSlider = ({
       <PopoverContent
         side={side}
         align={align}
-        className="w-48 p-3 bg-dark-1 border-light-5 shadow-gray"
+        className="shadow-gray w-48 border-light-5 bg-dark-1 p-3"
       >
         <div className="flex items-center gap-3">
           <button

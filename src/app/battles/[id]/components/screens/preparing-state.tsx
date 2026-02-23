@@ -121,7 +121,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           mask: "radial-gradient(circle at 50% 50%, black -25%, transparent 60%)",
         }}
       />
-      <div className="flex flex-col justify-center items-center uppercase">
+      <div className="flex flex-col items-center justify-center uppercase">
         <span
           className={cn(
             user.username ? "text-green-1" : "text-light-3",
@@ -142,7 +142,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           )}
         </span> */}
         {user.username ? (
-          <Check className="size-8 text-green-1 mt-4" />
+          <Check className="mt-4 size-8 text-green-1" />
         ) : (
           <Loader
             className={cn(
@@ -153,7 +153,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
         )}
       </div>
       {user.username ? (
-        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[60%] mt-6">
+        <div className="absolute top-[60%] mt-6 flex flex-col items-center gap-2 md:gap-4">
           {localClientId === user.id && isSelf && playerCount !== slots && (
             <Button
               loading={loading}
@@ -178,7 +178,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           )}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-2 md:gap-4 absolute top-[60%] mt-6">
+        <div className="absolute top-[60%] mt-6 flex flex-col items-center gap-2 md:gap-4">
           {/* {isSelf && isFunded && (
             <Button
               onClick={handleJoinBattle}
@@ -203,7 +203,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               <>
                 <Trans id="battles.join_for">Join</Trans>{" "}
                 <span className="inline-flex items-center">
-                  <Coin className="size-3 mr-1" />
+                  <Coin className="mr-1 size-3" />
                   {commafy(joinPrice!)}
                 </span>
               </>

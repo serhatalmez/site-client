@@ -2,8 +2,8 @@ import { create } from "zustand";
 
 import { EModalType } from "@/features/modal/types";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
+ 
 type ModalStore = {
   modals: Record<EModalType, boolean>;
   datas: Record<EModalType, any>;
