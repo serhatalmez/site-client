@@ -50,6 +50,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const [hasUrl, setHasUrl] = useState(false);
     const [embedUrl, setEmbedUrl] = useState<string | null>(null);
     const [embedError, setEmbedError] = useState(false);
+    const [isSending, setIsSending] = useState(false);
 
     const BATTLE_URL_REGEX = /https:\/\/csgold\.gg\/battles\/([A-Za-z0-9-]+)/g;
 
@@ -123,19 +124,28 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
       [handleInputChange],
     );
 
-    const handleSendMessage = useCallback(() => {
+    const handleSendMessage = useCallback(async () => {
+      if (isSending) return;
       if (inputRef.current && inputRef.current.value.trim() !== "") {
-        onSendMessage.mutate({
-          room: EChatRoom.EN,
-          message: inputRef.current.value.trim(),
-        });
+        setIsSending(true);
+        try {
+          await onSendMessage.mutateAsync({
+            room: EChatRoom.EN,
+            message: inputRef.current.value.trim(),
+          });
+        } catch (error) {
+        } finally {
+          setIsSending(false);
+        }
       }
-    }, [inputRef, onSendMessage]);
+    }, [inputRef, onSendMessage, isSending]);
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
       if (event.key === "Enter" && inputRef.current) {
         event.preventDefault();
-        handleSendMessage();
+        if (!isSending) {
+          handleSendMessage();
+        }
       }
     };
 
@@ -203,14 +213,14 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
               placeholder={placeHolderText}
               className={cn(
                 "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-none placeholder:text-[#383C44] text-light-2",
-                !me && "placeholder:text-light-4 caret-light-5",
+                (!me || isSending) && "placeholder:text-light-4 caret-light-5",
               )}
               onChange={(e) => handleInputChange(e.target.value)}
               onKeyDown={handleKeyDown}
               ref={inputRef}
               rows={1}
               maxLength={160}
-              disabled={!me}
+              disabled={!me || isSending}
             />
           </div>
 
@@ -221,7 +231,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           )}
 
           <Popover>
-            <PopoverTrigger disabled={!me} asChild>
+            <PopoverTrigger disabled={!me || isSending} asChild>
               <Button variant="link">
                 <Emoji className="!size-4" />
               </Button>
@@ -244,7 +254,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
                 "bg-red-500/20 hover:bg-red-500/30 border-red-500/40",
             )}
             onClick={handleSendMessage}
-            disabled={!me}
+            disabled={!me || isSending}
           >
             <SendIcon
               className={cn(
