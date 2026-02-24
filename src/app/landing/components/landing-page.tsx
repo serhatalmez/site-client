@@ -10,7 +10,7 @@ import { Carousel, CarouselContent, CarouselItem } from "@/components/carousel";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
-import { getActiveBattles } from "@/features/battles/domain";
+import { getBattleHighlights } from "@/features/battles/domain";
 import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
 import CarouselCard from "./carousal-card";
@@ -95,9 +95,9 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
   const { isMobile } = useDeviceSize();
 
   const { data } = useQuery({
-    queryKey: [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES, "createdAt", "desc"],
+    queryKey: [BATTLES_QUERY_KEYS.GET_BATTLE_HIGHLIGHTS],
     queryFn: async () => {
-      return await getActiveBattles("createdAt", "desc");
+      return await getBattleHighlights();
     },
   });
 
