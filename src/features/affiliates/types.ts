@@ -13,6 +13,7 @@ interface IAffiliate {
   waitingClaimAmount: number;
   minClaimAmount: number;
   totalClaimed: number;
+  activeReferrals: number;
   activeUsersCount: number;
   createdAt: Date;
 }
