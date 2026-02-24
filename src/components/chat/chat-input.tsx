@@ -2,6 +2,7 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import type { RefObject } from "react";
+import VerifiedIcon from "@/icons/verified.svg";
 import {
   forwardRef,
   useCallback,

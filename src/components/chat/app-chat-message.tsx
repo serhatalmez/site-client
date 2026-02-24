@@ -91,6 +91,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                     avatarRounded="full"
                     avatarSize={24}
                     truncateAt={176}
+                    chatBadge
                   />
                 )}
               </div>

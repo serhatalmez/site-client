@@ -128,12 +128,12 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
 
         <CarouselCard
           mode="carousel"
-          carouselContent={["leaderboard", "sports_betting", "play_today", "coldzera", "proycon"]}
+          carouselContent={["sports_betting", "leaderboard", "coldzera", "play_today", "proycon"]}
         />
       </div>
 
       <div className="relative flex h-max flex-col gap-1">
-        <p className="font-semibold text-light-3 text-xs">
+        <p className="font-semibold text-light-3 text-xs">  
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
 
