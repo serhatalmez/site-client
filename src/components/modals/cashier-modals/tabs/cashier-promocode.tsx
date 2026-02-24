@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 const CashierPromocode = ({
   redirectToDepositTab,
 }: {
-  redirectToDepositTab: (groupId?: string, providerId?: string) => void;
+  redirectToDepositTab: (method: string, provider: string) => void;
 }) => {
   const [promocode, setPromocode] = useState("");
 

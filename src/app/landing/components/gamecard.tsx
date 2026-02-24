@@ -26,7 +26,7 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
   return (
     <div
       className={cn(
-        `relative h-[220px] w-[147px] flex-none rounded-lg transition-transform duration-200 ease-in-out`,
+        `relative aspect-[3/4] w-[120px] md:w-[9rem] rounded-lg transition-transform border border-transparent duration-200 ease-in-out`,
         settings.eventMode !== "xmas" && "overflow-hidden",
         "cursor-pointer hover:translate-y-[-5px] hover:border-white/10",
       )}
@@ -40,7 +40,7 @@ const GameCard: React.FC<GameCardProps> = ({ path, imagePath, title }) => {
             <ConfigurableSnow
               variant="4"
               size="small"
-              className="absolute left-0 top-1.5 z-10 !w-16 -translate-y-1/2"
+              className="absolute left-0 top-1.5 z-0 !w-16 -translate-y-1/2"
             />
           )}
         </>

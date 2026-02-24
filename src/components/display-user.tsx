@@ -1,9 +1,11 @@
 "use client";
 import { useAppStore } from "@/features/app/store";
 import Anon from "@/icons/anonymous.svg";
+import Verified from "@/icons/verified.svg";
 import { Avatar, AvatarFallback, AvatarImage } from "facehash";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
+import { cn } from "@/lib/utils";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelInfo } from "@/types/level";
@@ -37,6 +39,7 @@ const DisplayUser = ({
   nameRankClassName,
   mobileBreak,
   showLevel,
+  chatBadge,
 }: {
   user: IShortUser;
   avatarOnly?: boolean;
@@ -55,6 +58,7 @@ const DisplayUser = ({
   nameRankClassName?: string;
   mobileBreak?: boolean;
   showLevel?: boolean;
+  chatBadge?: boolean;
 }) => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
@@ -109,15 +113,24 @@ const DisplayUser = ({
           //   onClick={onClick}
           // />
         )}
-        {!noLevel && user.currentLevel && !isAnon && !user.placeholder && (
-          <LevelArea
-            level={user.currentLevel.level}
-            rank={user.currentLevel.tier}
-            role={user.role}
-            size={levelSize}
-            showLevel={showLevel}
-            className="!bg-transparent !bg-[linear-gradient(180deg,_rgba(0%,_0%,_0%,_0%)_0%,_rgba(0%,_0%,_0%,_0%)_100%)] !p-0"
-          />
+        {chatBadge && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(user.role || "") && !isAnon ? (
+          <Verified className={cn(
+            "size-[18px] shrink-0",
+            user.role === "MODERATOR" && "text-green-1",
+            user.role === "ADMINISTRATOR" && "text-yellow-1",
+            user.role === "OWNER" && "text-red-1"
+          )} />
+        ) : (
+          !noLevel && user.currentLevel && !isAnon && !user.placeholder && (
+            <LevelArea
+              level={user.currentLevel.level}
+              rank={user.currentLevel.tier}
+              role={user.role}
+              size={levelSize}
+              showLevel={showLevel}
+              className="!bg-transparent !bg-[linear-gradient(180deg,_rgba(0%,_0%,_0%,_0%)_0%,_rgba(0%,_0%,_0%,_0%)_100%)] !p-0"
+            />
+          )
         )}
         {isAnon && (
           <div
@@ -135,7 +148,7 @@ const DisplayUser = ({
         <div className="flex min-w-0 flex-col">
           <div
             className={twMerge(
-              "flex items-center min-w-0 gap-2 text-xs w-fit",
+              "flex items-center min-w-0 gap-1 text-xs w-fit",
               type === "vertical" && "mt-3",
               usernameType === "col" && "flex-col gap-1 mt-0",
               nameRankClassName,

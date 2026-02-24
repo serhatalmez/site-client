@@ -30,7 +30,7 @@ function SignedoutWelcome() {
           </div>
           <div className="z-[51] text-xs font-medium text-light-4">
             <Trans id="affiliates.logged_out.description.1">
-              Gift your friends a 5% bonus on their first cash deposits and earn
+              Gift your friends a 5% bonus on all their cash deposits and earn
               with CSGODIAMONDS&apos;s Affiliate Program!
             </Trans>
           </div>
@@ -53,9 +53,8 @@ function SignedoutWelcome() {
                   <p className="text-lg font-bold text-light-1">Create Code</p>
                 </div>
                 <p className="text-sm font-semibold text-light-3">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s.
+                  Join the CSGODiamonds community and get a unique, customizable
+                  referral code from the Affiliates dashboard.
                 </p>
               </div>
             </div>
@@ -71,9 +70,8 @@ function SignedoutWelcome() {
                   </p>
                 </div>
                 <p className="text-sm font-semibold text-light-3">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s.
+                  Every new player using your affiliate code receives special
+                  bonuses including 3 free cases and a deposit bonus.
                 </p>
               </div>
             </div>
@@ -89,9 +87,9 @@ function SignedoutWelcome() {
                   </p>
                 </div>
                 <p className="text-sm font-semibold text-light-3">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s.
+                  Profit from each friend's activity under your code. Earn up to
+                  10% of play value placed by your referrals and redeem at any
+                  time.
                 </p>
               </div>
             </div>

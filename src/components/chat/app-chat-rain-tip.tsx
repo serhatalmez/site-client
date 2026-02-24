@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 
 import { EModalType } from "@/features/modal/types";
-import type { IMinUser } from "@/features/user/types";
+import type { MinUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
@@ -10,7 +10,7 @@ import { commafy } from "@/utils/commafy";
 import { LevelArea } from "../level-area";
 
 interface IChatRainTipProps {
-  user: IMinUser;
+  user: MinUser;
   prize: number;
 }
 

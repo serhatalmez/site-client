@@ -10,7 +10,7 @@ import { Modal } from "@/components/modal";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { getUserById } from "@/features/user/domain";
-import type { IProfileUser } from "@/features/user/types";
+import type { ProfileUser } from "@/features/user/types";
 import { tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import TipRainIcon from "@/icons/tip-rain.svg";
@@ -23,7 +23,7 @@ function TipModal() {
 
   const [tipAmount, setTipAmount] = useState("");
   const [receiverProfile, setReceiverProfile] = useState<
-    IProfileUser | undefined
+    ProfileUser | undefined
   >(undefined);
   const [openConfirmation, setOpenConfirmation] = useState(false);
 

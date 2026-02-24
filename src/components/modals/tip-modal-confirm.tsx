@@ -4,7 +4,7 @@ import { CheckIcon, ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
 
-import type { IProfileUser } from "@/features/user/types";
+import type { ProfileUser } from "@/features/user/types";
 import CoinIcon from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { XpToLevel } from "@/utils/xp-to-level";
@@ -15,7 +15,7 @@ import DashedWarningBox from "../ui/dashed-warning-box";
 import UserAvatar from "../user-avatar";
 
 interface TipModalConfirmProps {
-  receiverProfile?: IProfileUser;
+  receiverProfile?: ProfileUser;
   onConfirm: () => void;
   onBack: () => void;
   amount: string;

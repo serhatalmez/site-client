@@ -1,7 +1,7 @@
  
 import type { LevelInfo } from "@/types/level";
 
-import type { EUserRoles } from "../user/types";
+import type { UserRoles } from "../user/types";
 import type {
   BattleGamemodeForm,
   BattleMode,
@@ -33,7 +33,7 @@ interface DetailedBattleUserInterface extends BattleUserInterface {
   username: string;
   avatar: string;
   xp: number;
-  role: EUserRoles | "BOT";
+  role: UserRoles | "BOT";
   currentLevel: LevelInfo;
   isBot: boolean;
 

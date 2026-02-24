@@ -135,7 +135,7 @@ const EventCard = ({
         <div className="flex size-full flex-col">
           <h1 className="inline-flex gap-1 text-lg font-bold text-light-1">
             <CoinDisplayer
-              amount={leaderboard.type === "DAILY" ? 5000 : 25000}
+              amount={leaderboard.type === "DAILY" ? 2500 : 25000}
               animate
               size={"xl"}
             />

@@ -1,13 +1,13 @@
 import { api } from "@/config/api";
-import type { IProfileUser, IUser } from "@/features/user/types";
+import type { ProfileUser, FullUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
 const getMe = async () => {
-  return (await api.get<APIResponse<IUser>>("user")).data;
+  return (await api.get<APIResponse<FullUser>>("user")).data;
 };
 
 const getUserById = async (userId: string) => {
-  return (await api.get<APIResponse<IProfileUser>>(`user/profile/${userId}`))
+  return (await api.get<APIResponse<ProfileUser>>(`user/profile/${userId}`))
     .data;
 };
 

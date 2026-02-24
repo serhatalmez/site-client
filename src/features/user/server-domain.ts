@@ -1,7 +1,7 @@
 import axios from "axios";
 import { cookies } from "next/headers";
 
-import type { IUser } from "@/features/user/types";
+import type { FullUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
 export const getMeServer = async () => {
@@ -9,7 +9,7 @@ export const getMeServer = async () => {
   const cookieHeader = cookieStore.toString();
 
   try {
-    const response = await axios.get<APIResponse<IUser>>(
+    const response = await axios.get<APIResponse<FullUser>>(
       `${process.env.NEXT_PUBLIC_API_BASE_URL}/user`,
       {
         headers: {

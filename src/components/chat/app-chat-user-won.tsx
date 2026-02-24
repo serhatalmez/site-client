@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import type { GameType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
-import type { IMinUser } from "@/features/user/types";
+import type { MinUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
@@ -55,7 +55,7 @@ const chatGameMessages = {
 };
 
 interface IChatUserWon {
-  users: IMinUser[] | undefined;
+  users: MinUser[] | undefined;
   game: GameType;
   prize: number;
 }

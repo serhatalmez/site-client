@@ -1,6 +1,5 @@
 "use client";
 
- 
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
 import Link from "next/link";
@@ -16,10 +15,10 @@ import { LogoArea } from "./app-siderbar-logo-area";
 import { Imgproxy } from "./imgproxy";
 import { LanguageSelector } from "./language-selector";
 
-import { IUser } from "@/features/user/types";
+import { FullUser } from "@/features/user/types";
 import { useSiteConfig } from "@/hooks/useSiteConfig";
 
-const Footer = React.memo(({ user }: { user: IUser | null }) => {
+const Footer = React.memo(({ user }: { user: FullUser | null }) => {
   const { me: storeMe } = useAppStore(
     useShallow((state) => ({ me: state.me })),
   );

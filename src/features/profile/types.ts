@@ -8,7 +8,7 @@ import { CaseSkinInterface, CaseWithSkinsInterface } from "../battles/types";
 import { RollType } from "../dice/types";
 import { RouletteColorsEnum } from "../spin/types";
 import { RollType as RollTypeUpgrader } from "../upgrader/types";
-import type { IMinUser, IUser } from "../user/types";
+import type { MinUser, FullUser } from "../user/types";
 
 interface IGameTransaction {
   id: number;
@@ -58,8 +58,8 @@ type TransactionDetailsType =
     }
   | {
       type: "TIP";
-      fromUser?: IMinUser;
-      toUser?: IMinUser;
+      fromUser?: MinUser;
+      toUser?: MinUser;
     }
   | {
       type: "CASHIER";
@@ -233,7 +233,7 @@ interface SetSettingsResponseInterface {
 }
 
 interface OverviewItemProps {
-  me: IUser;
+  me: FullUser;
 }
 
 interface ProfileButtonItemProps {

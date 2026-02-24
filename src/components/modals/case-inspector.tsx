@@ -55,7 +55,7 @@ const CaseInspector = () => {
         </Button>
       </div>
       {data && (
-        <div className="grid size-full grid-cols-2 gap-3 overflow-y-auto px-4 pb-4 md:max-h-[650px] md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid size-full max-h-[60vh] grid-cols-2 gap-3 overflow-y-auto overscroll-contain px-4 pb-4 md:max-h-[650px] md:grid-cols-3 lg:grid-cols-6">
           {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
             item.color = getPriceColorKey(item.price, data.content?.price);
             // i remove caseUrl here so we dont leak the round result in battles.

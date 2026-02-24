@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
-import type { IUser } from "@/features/user/types";
+import type { FullUser } from "@/features/user/types";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 
@@ -16,11 +16,11 @@ import ChristmasDecorations from "./christmas-decorations";
 import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
-
+import { Button } from "./ui/button";
 const hasChristmasDecorations = [
-  "/",
+  // "/",
   "/battles",
-  "/match-betting",
+  "/sports",
   "/upgrader",
   "/mines",
   "/cases",
@@ -32,16 +32,16 @@ const PageWrapper = ({
   user,
 }: {
   children: ReactNode;
-  user: IUser | null;
+  user: FullUser | null;
 }) => {
   const pathname = usePathname();
   const [showAnnouncement, setShowAnnouncement] = React.useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const isMatchBetting =
-    pathname.startsWith("/match-betting") || pathname.startsWith("/sports");
+    pathname.startsWith("/sports") || pathname.startsWith("/ehweb");
 
-  const paddingYClass = isMatchBetting ? "" : "py-4 lg:py-8";
+  const paddingYClass = isMatchBetting ? "!p-0" : "";
 
   useEffect(() => {
     if (containerRef.current) {
@@ -63,7 +63,20 @@ const PageWrapper = ({
       {settings.eventMode === "xmas" &&
         hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
 
-      <div className="sticky top-0 z-[99] flex w-full justify-center bg-transparent">
+      {pathname === "/" ||
+        (pathname === "/rewards" && (
+          <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20">
+            <Image
+              src="/assets/landing-bg.png"
+              alt="Landing Background"
+              layout="fill"
+              objectFit="cover"
+              objectPosition="top"
+            />
+          </div>
+        ))}
+
+      <div className="sticky top-0 z-[99] flex w-full flex-col justify-center bg-transparent">
         <Header />
         {pathname === "/" && showAnnouncement && (
           <div className="w-full bg-[#00FF6A] p-3 ">
@@ -87,24 +100,24 @@ const PageWrapper = ({
           </div>
         )}
       </div>
-      <div className="w-full">
-        <LazyMotion features={domAnimation}>
-          <m.div
-            key={pathname} // Add key to trigger animation on route change
-            animate={{ opacity: 1, translateY: 0 }}
-            initial={{ opacity: 0, translateY: 30 }}
-            transition={{ duration: 0.5 }}
-            className={cn(
-              "hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center",
-              paddingYClass,
-            )}
-          >
-            {children}
-            <DebugPanel />
-          </m.div>
-        </LazyMotion>
-        <Footer user={user} />
-      </div>
+
+      <LazyMotion features={domAnimation}>
+        <m.div
+          key={pathname} // Add key to trigger animation on route change
+          animate={{ opacity: 1, translateY: 0 }}
+          initial={{ opacity: 0, translateY: 10 }}
+          exit={{ opacity: 0, translateY: 20, transition: { duration: 0 } }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
+          className={cn(
+            "hide-scrollbar flex min-h-[calc(100vh-30px)] w-full justify-center",
+            paddingYClass,
+          )}
+        >
+          {children}
+          <DebugPanel />
+        </m.div>
+      </LazyMotion>
+      <Footer user={user} />
     </div>
   );
 };

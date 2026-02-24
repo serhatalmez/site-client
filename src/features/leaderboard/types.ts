@@ -1,4 +1,4 @@
-import type { IMinUser } from "@/features/user/types";
+import type { MinUser } from "@/features/user/types";
 import type { LevelInfo } from "@/types/level";
 
 type EventVariant = "DAILY" | "WEEKLY";
@@ -73,7 +73,7 @@ interface LeaderboardRaffle {
 
 interface IParticipant {
   totalAmount: string;
-  user: IMinUser;
+  user: MinUser;
 }
 
 interface CreatorLeaderboard {
@@ -84,7 +84,7 @@ interface CreatorLeaderboard {
   description: string;
   prizeDistribution: number[];
   totalSize: number;
-  affiliate: IMinUser;
+  affiliate: MinUser;
 }
 
 interface TicketInfo {

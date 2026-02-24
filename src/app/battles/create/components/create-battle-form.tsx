@@ -13,9 +13,13 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import { BattlePlayerMode , BATTLE_GAMEMODES, BattleMode } from "@/features/battles/constants";
+import {
+  BattlePlayerMode,
+  BATTLE_GAMEMODES,
+  BattleMode,
+} from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
-import { EUserRoles } from "@/features/user/types";
+import { UserRoles } from "@/features/user/types";
 import BattleCursed from "@/icons/battle_cursed.svg";
 import Clover from "@/icons/clover.svg";
 import DiscountIcon from "@/icons/discount.svg";
@@ -193,7 +197,7 @@ export function CreateBattleForm() {
             </div>
 
             {/* OLD Funded mode switch */}
-            {/* {me?.role == EUserRoles.YOUTUBER && (
+            {/* {me?.role == UserRoles.YOUTUBER && (
               <div className="flex flex-row items-center gap-2">
                 <Label className="text-sm">Funded Battle</Label>
                 <Switch
@@ -328,9 +332,9 @@ export function CreateBattleForm() {
               useBattlesStore.setState({ discountPercentage: value });
             }}
           />
-          {(me?.role == EUserRoles.YOUTUBER ||
-            me?.role == EUserRoles.ADMINISTRATOR ||
-            me?.role == EUserRoles.OWNER) && (
+          {(me?.role == UserRoles.YOUTUBER ||
+            me?.role == UserRoles.ADMINISTRATOR ||
+            me?.role == UserRoles.OWNER) && (
             <CreateBattleFormItemWPercentage
               title={
                 <Trans id="battle.options.sponsored.title">Sponsored</Trans>

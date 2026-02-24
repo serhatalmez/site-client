@@ -3,7 +3,7 @@ import type { LevelInfo } from "@/types/level";
 
 import type { CheckEmailInterface, IEnableTwoFactor } from "../auth/types";
 import type { GameType, IServerInfo } from "../site/types";
-import type { IUser } from "../user/types";
+import type { FullUser } from "../user/types";
 
 type ClosableTabs = "plinkoHistory";
 
@@ -20,7 +20,7 @@ interface INewXp {
 }
 
 interface AppStore {
-  me: IUser | null;
+  me: FullUser | null;
   emailData: CheckEmailInterface | null;
   isSiteLoading: boolean;
   fontFamily: string;

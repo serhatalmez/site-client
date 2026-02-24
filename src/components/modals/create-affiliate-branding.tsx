@@ -111,12 +111,14 @@ export default function CreateAffiliateBranding() {
           />
           <div
             style={{
-              top: "80.85%",
-              left: "26%",
-              width: "46%",
-              rotate: "0.5deg",
-              textAlign: "center",
               position: "absolute",
+              top: "66.89%",
+              left: "45%",
+              width: "54.54%",
+              height: "9.18%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               color: "white",
               fontSize: "1.5rem",
               fontWeight: "bold",
@@ -137,13 +139,16 @@ export default function CreateAffiliateBranding() {
             />
             <div
               style={{
-                top: "52.5%",
-                textAlign: "center",
-                width: "45%",
-                left: "8.5%",
                 position: "absolute",
+                top: "63%",
+                left: "34.34%",
+                width: "31.36%",
+                height: "16.68%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 color: "white",
-                fontSize: "1rem",
+                fontSize: "0.75rem",
                 fontWeight: "bold",
               }}
             >
@@ -160,16 +165,17 @@ export default function CreateAffiliateBranding() {
               height={1080}
             />
             <div
-              className="absolute text-xl font-bold text-white"
               style={{
-                top: "67.5%",
-                textAlign: "center",
-                left: "14%",
                 position: "absolute",
-                width: "72%",
-                rotate: "1deg",
+                top: "62.15%",
+                left: "38.8%",
+                width: "55.75%",
+                height: "16.68%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 color: "white",
-                fontSize: "1.5rem",
+                fontSize: "1.2rem",
                 fontWeight: "bold",
               }}
             >

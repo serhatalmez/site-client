@@ -1,5 +1,5 @@
 import type { GameType } from "@/features/site/types";
-import type { IMinUser } from "@/features/user/types";
+import type { MinUser } from "@/features/user/types";
 
 // ColorKey type matching the backend
 type ColorKey = "GOLD" | "RED" | "PINK" | "BLUE" | "LIGHT_BLUE" | "GRAY";
@@ -7,7 +7,7 @@ type ColorKey = "GOLD" | "RED" | "PINK" | "BLUE" | "LIGHT_BLUE" | "GRAY";
 interface FeedItemBase {
   id: string;
   gameType: string;
-  user: Pick<IMinUser, "username" | "avatar"> & { currentTier: string };
+  user: Pick<MinUser, "username" | "avatar"> & { currentTier: string };
   ts: number;
   kind: string;
   additionalInfo: GameAdditionalInfo;
@@ -63,7 +63,7 @@ type WinsEvent =
   | {
       kind: "SKINS";
       gameType: GameType;
-      user: Pick<IMinUser, "username" | "avatar" | "id"> & {
+      user: Pick<MinUser, "username" | "avatar" | "id"> & {
         currentTier: string;
       };
       additionalInfo: GameAdditionalInfo;
@@ -71,7 +71,7 @@ type WinsEvent =
   | {
       kind: "COINS";
       gameType: GameType;
-      user: Pick<IMinUser, "username" | "avatar" | "id"> & {
+      user: Pick<MinUser, "username" | "avatar" | "id"> & {
         currentTier: string;
       };
       amount: number;

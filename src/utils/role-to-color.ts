@@ -1,14 +1,14 @@
-import { EUserRoles } from "@/features/user/types";
+import { UserRoles } from "@/features/user/types";
 
-const roleToColor = (role: EUserRoles) => {
+const roleToColor = (role: UserRoles) => {
   switch (role) {
-    case EUserRoles.USER:
+    case UserRoles.USER:
       return "#fff";
-    case EUserRoles.MODERATOR:
+    case UserRoles.MODERATOR:
       return "#9F58F6";
-    case EUserRoles.ADMINISTRATOR:
+    case UserRoles.ADMINISTRATOR:
       return "#58F67B";
-    case EUserRoles.OWNER:
+    case UserRoles.OWNER:
       return "#F5BE39";
     default:
       return "#fff";

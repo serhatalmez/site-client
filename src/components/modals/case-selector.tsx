@@ -234,9 +234,9 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full flex-1 overflow-y-scroll rounded-2xl bg-dark-4 p-2 pb-0">
+        <div className="w-full flex-1 overflow-hidden rounded-2xl bg-dark-4 p-2 pb-2.5">
           <div
-            className="grid grid-cols-2 gap-2 overflow-hidden  overflow-y-scroll sm:h-[424px] sm:w-[980px] 
+            className="grid h-[50vh] grid-cols-2 gap-2 overflow-y-auto overscroll-contain sm:h-[424px] sm:w-[980px] 
           sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(180px,_1fr))]"
           >
             {filteredCases.map((battleCase) => (

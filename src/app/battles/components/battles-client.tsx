@@ -16,7 +16,6 @@ import type {
   DetailedBattleUserInterface,
 } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
-import { useJoinRoom } from "@/hooks/useSocketRoom";
 import type { APIResponse } from "@/types/api";
 import { getPaginationRange } from "@/utils/pagination";
 
@@ -34,8 +33,6 @@ export function BattlesClient() {
   const [activeTab, setActiveTab] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
-
-  useJoinRoom("case");
 
   useEffect(() => {
     socket.emit("join_room", {

@@ -1,19 +1,16 @@
 import type { LevelInfo } from "@/types/level";
 
-enum EUserRoles {
+enum UserRoles {
   USER = "USER",
   UNVERIFIED = "UNVERIFIED_USER",
   MODERATOR = "MODERATOR",
   ADMINISTRATOR = "ADMINISTRATOR",
   OWNER = "OWNER",
+  BOT = "BOT",
   YOUTUBER = "YOUTUBER",
 }
 
-interface IRedeemCodeForm {
-  code: string;
-}
-
-interface IUser {
+interface FullUser {
   id: string;
   avatar: string;
   username: string;
@@ -69,11 +66,7 @@ interface IUser {
   supportHash: string;
 }
 
-interface IRedeemCodeForm {
-  code: string;
-}
-
-interface IProfileUser {
+interface ProfileUser {
   avatar: string;
   username: string;
   currentLevel: LevelInfo;
@@ -90,8 +83,8 @@ interface IProfileUser {
   createdAt: string;
 }
 
-type IMinUser = Pick<
-  IUser,
+type MinUser = Pick<
+  FullUser,
   | "steamId"
   | "id"
   | "avatar"
@@ -102,13 +95,6 @@ type IMinUser = Pick<
   | "currentLevel"
 >;
 
-interface ISearchUser {
-  username: string;
-  userId: string;
-  avatar: string;
-  steamId: string;
-}
-
 interface IKYCInfo {
   firstName: string;
   lastName: string;
@@ -116,14 +102,6 @@ interface IKYCInfo {
   dob: string;
 }
 
-export { EUserRoles };
+export { UserRoles };
 
-  export type {
-    IKYCInfo,
-    IMinUser,
-    IProfileUser,
-    IRedeemCodeForm,
-    ISearchUser,
-    IUser
-  };
-
+export type { MinUser, ProfileUser, FullUser };

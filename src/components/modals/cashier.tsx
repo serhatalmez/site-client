@@ -261,6 +261,7 @@ const Cashier = () => {
 
     setCurrentMethodId(targetMethodId);
   };
+  
 
   // Effects
   useEffect(() => {

@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 import { Trans } from "@lingui/react/macro";
 import { LegalPoliciesContent } from "../types";
 export const TermsOfServiceContent = [
@@ -751,7 +752,7 @@ export const TermsOfServiceContent = [
     content: (
       <Trans id="legal.tos.section33.content">
         CSGODiamonds.com is made available to users "as is" and on an "when
-        available" basis, without assurances that specific outcomes will be
+        available&quot; basis, without assurances that specific outcomes will be
         achieved through its use.
       </Trans>
     ),

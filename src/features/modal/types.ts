@@ -6,7 +6,7 @@ import type {
   CaseWithSkinsInterface,
 } from "../battles/types";
 import { Leaderboard } from "../leaderboard/types";
-import type { IUser } from "../user/types";
+import type { FullUser } from "../user/types";
 
 enum EModalType {
   "CHANGE_USERNAME_REMINDER" = "CHANGE_USERNAME_REMINDER",
@@ -75,7 +75,7 @@ type IModalData = {
   };
   [EModalType.OTHER_PROFILE]: {
     userId: string;
-    userData?: IUser;
+    userData?: FullUser;
   };
   [EModalType.TIP_USER]: {
     userIdentifier: string;

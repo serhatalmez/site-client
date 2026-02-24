@@ -2,13 +2,13 @@ import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
 import UserAvatar from "@/components/user-avatar";
 import { levelData } from "@/features/app/constants/level";
-import { IMinUser } from "@/features/user/types";
+import { MinUser } from "@/features/user/types";
 import { rankToColor } from "@/utils/role-to-color";
 import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 interface ProfileCardProps {
-  user: IMinUser;
+  user: MinUser;
 }
 
 const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {

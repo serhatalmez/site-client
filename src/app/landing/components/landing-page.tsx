@@ -10,7 +10,7 @@ import { Carousel, CarouselContent, CarouselItem } from "@/components/carousel";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
-import { getActiveBattles } from "@/features/battles/domain";
+import { getBattleHighlights } from "@/features/battles/domain";
 import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
 import CarouselCard from "./carousal-card";
@@ -57,6 +57,12 @@ const gameLinks = [
     path: "/upgrader",
     mobileWeight: 0,
   },
+  {
+    name: "Sports",
+    imagePath: "/assets/house_games/sports.webp",
+    path: "/sports",
+    mobileWeight: 0,
+  },
 ];
 
 const alternativeGameLinks = [
@@ -89,9 +95,9 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
   const { isMobile } = useDeviceSize();
 
   const { data } = useQuery({
-    queryKey: [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES, "createdAt", "desc"],
+    queryKey: [BATTLES_QUERY_KEYS.GET_BATTLE_HIGHLIGHTS],
     queryFn: async () => {
-      return await getActiveBattles("createdAt", "desc");
+      return await getBattleHighlights();
     },
   });
 
@@ -122,12 +128,12 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
 
         <CarouselCard
           mode="carousel"
-          carouselContent={["sports_betting", "play_today", "leaderboard", "coldzera", "proycon"]}
+          carouselContent={["sports_betting", "leaderboard", "coldzera", "play_today", "proycon"]}
         />
       </div>
 
       <div className="relative flex h-max flex-col gap-1">
-        <p className="text-xs font-semibold text-light-3">
+        <p className="text-xs font-semibold text-light-3">  
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
 
@@ -161,69 +167,6 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
         </div>
       </div>
 
-      {useAlternative ? (
-        me ? (
-          <WelcomeBanner />
-        ) : (
-          <WelcomeBannerAlternative />
-        )
-      ) : (
-        <WelcomeBanner />
-      )}
-
-      <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
-          <CsgoldVector className="size-[14px]" />
-          <span className="uppercase">
-            <Trans id="landing.title.1">House Games</Trans>
-          </span>
-        </div>
-        {isMobile ? (
-          <Carousel
-            opts={{
-              align: "start",
-              containScroll: "trimSnaps",
-              skipSnaps: true,
-            }}
-          >
-            <CarouselContent>
-              {(useAlternative ? alternativeGameLinks : gameLinks).map(
-                (game, index) => (
-                  <CarouselItem key={index} className="basis-6/6 sm:basis-1/3">
-                    <GameCard
-                      path={game.path}
-                      imagePath={game.imagePath}
-                    />
-                  </CarouselItem>
-                ),
-              )}
-            </CarouselContent>
-            <CarouselPrevious className="left-0" />
-            <CarouselNext className="right-0" />
-          </Carousel>
-        ) : (
-          <div className="flex flex-col gap-4 rounded md:flex-row">
-            {(useAlternative ? alternativeGameLinks : gameLinks).map(
-              (game, index) => (
-                <GameCard
-                  key={index}
-                  path={game.path}
-                  imagePath={game.imagePath}
-                  // isComingSoon={game.isComingSoon}
-                />
-              ),
-            )}
-          </div>
-        )}
-      </div>
-      {/* <div className="relative flex h-max flex-col gap-6">
-        <div className="relative z-10 flex items-center gap-1.5 font-semibold text-light-2">
-          <span className="uppercase">
-            <Trans id="landing.live_drops.title">Live Drops</Trans>
-          </span>
-        </div>
-        <WinsFeed />
-      </div> */}
       <CreatorLeaderboard />
     </div>
   );

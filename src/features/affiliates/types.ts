@@ -1,4 +1,4 @@
-import type { IMinUser } from "../user/types";
+import type { MinUser } from "../user/types";
 
 interface IAffiliate {
   id: string;
@@ -13,6 +13,7 @@ interface IAffiliate {
   waitingClaimAmount: number;
   minClaimAmount: number;
   totalClaimed: number;
+  activeReferrals: number;
   activeUsersCount: number;
   createdAt: Date;
 }
@@ -24,7 +25,7 @@ interface IAffiliateReferral {
   deactivatedAt: null | string;
   totalWagered: number;
   totalDeposited: number;
-  user: IMinUser;
+  user: MinUser;
 }
 
 interface IAffiliateReferralResponse {

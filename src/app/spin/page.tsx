@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import GameHeader from "@/components/game-header";
@@ -16,17 +16,16 @@ import {
   type RoulleteProvablyFair,
 } from "@/features/spin/types";
 import { useSocket } from "@/hooks/useSocket";
-import { useJoinRoom } from "@/hooks/useSocketRoom";
 import { getTimeOffset } from "@/utils/get-time-offset";
 
 import { settings } from "@/utils/settings";
 import { BetComponent } from "./components/bet-input-component";
 import { Game } from "./components/game";
 import { Header } from "./components/header/header";
+import { ERoomType } from "@/features/app/constants/rooms";
+import { socket } from "@/config/socket";
 
 function SpinClient() {
-  const socket = useJoinRoom("roulette");
-
   const [history, setHistory] = useState<number[]>([]);
 
   const [round, setRound] = useState<RouletteRound>({
@@ -53,6 +52,20 @@ function SpinClient() {
     [RouletteColorsEnum.GOLD]: 0,
     [RouletteColorsEnum.BAIT]: 0,
   });
+
+  useEffect(() => {
+    socket.emit("join_room", {
+      roomType: ERoomType.SERVICE,
+      value: "roulette",
+    });
+
+    return () => {
+      socket.emit("leave_room", {
+        roomType: ERoomType.SERVICE,
+        value: "roulette",
+      });
+    };
+  }, []);
 
   const [startingAt, setStartingAt] = useState<number>(0);
 
@@ -220,14 +233,14 @@ function SpinClient() {
     })),
   );
 
-  if (!serverInfo) {
-    return null;
-  }
-
   const isHistoryLoading = history.length === 0;
   const isCountsLoading = Object.values(counts).every((count) => count === 0);
   const isLoading = isHistoryLoading || isCountsLoading;
   const router = useRouter();
+
+  if (!serverInfo) {
+    return null;
+  }
 
   if (settings.theme.disabledGames.includes("spin")) return router.push("/");
 

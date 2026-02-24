@@ -1,4 +1,20 @@
 {
+  "name": "@csgodiamonds/client",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "format": "npx eslint . --fix",
+    "lint": "eslint .",
+    "knip": "knip",
+    "lcompile": "lingui compile",
+    "lextract": "lingui extract",
+    "prebuild": "yarn typegen && yarn lextract && yarn lcompile",
+    "prepare": "husky install",
+    "typegen": "sanity typegen generate",
+    "start": "next start"
+  },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
     "@imgproxy/imgproxy-js-core": "^1.4.0",
@@ -77,30 +93,12 @@
     "@types/seedrandom": "^3.0.8",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.1.6",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-tailwindcss": "^3.18.2",
     "eslint-plugin-unused-imports": "^4.4.1",
     "knip": "^5.50.5",
     "sass": "^1.77.8",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.8.3"
-  },
-  "name": "csgold-client-v1",
-  "private": true,
-  "scripts": {
-    "build": "next build",
-    "deploy:dev": "npx sst deploy --stage dev",
-    "deploy:prod": "npx sst deploy --stage production",
-    "dev": "next dev",
-    "format": "next lint . --fix && prettier '**/*.{json,yaml}' --write --ignore-path .gitignore",
-    "knip": "knip",
-    "lcompile": "lingui compile",
-    "lextract": "lingui extract",
-    "lint": "eslint .",
-    "prebuild": "yarn typegen && yarn lextract && yarn lcompile",
-    "prepare": "husky install",
-    "sso": "aws sso login --sso-session=csgold",
-    "start": "next start",
-    "typegen": "sanity typegen generate"
-  },
-  "version": "0.1.1"
+  }
 }

@@ -6,12 +6,18 @@ import { useState } from "react";
 import Tiers from "@/app/affiliates/components/tiers";
 import { Tabs } from "@/components/tabs";
 import type { IAffiliate } from "@/features/affiliates/types";
-import type { IUser } from "@/features/user/types";
+import type { FullUser } from "@/features/user/types";
 import Affiliates from "@/icons/affiliates.svg";
 import TiersIcon from "@/icons/tiers.svg";
 import OverviewMain from "./overview-main";
 
-const Overview = ({ me, affiliate }: { me: IUser; affiliate: IAffiliate }) => {
+const Overview = ({
+  me,
+  affiliate,
+}: {
+  me: FullUser;
+  affiliate: IAffiliate;
+}) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const tabs = [

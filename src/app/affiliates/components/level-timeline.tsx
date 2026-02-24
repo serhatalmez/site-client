@@ -10,16 +10,20 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
   return (
     <div className="flex w-full items-center gap-4">
       <div className="flex items-center gap-2">
-        <Image
-          src={currentTier.icon}
-          alt="tier"
-          width={12}
-          height={12}
-          unoptimized
-        />
-        <div className="whitespace-nowrap text-xs font-medium leading-none text-[#EBB72B]">
-          {currentTier.name}
-        </div>
+        {currentTier && (
+          <>
+            <Image
+              src={currentTier.icon}
+              alt="tier"
+              width={12}
+              height={12}
+              unoptimized
+            />
+            <div className="whitespace-nowrap text-xs font-medium leading-none text-[#EBB72B]">
+              {currentTier.name}
+            </div>
+          </>
+        )}
       </div>
       <div className="h-2 w-[200px] rounded bg-dark-1">
         <div
@@ -30,16 +34,20 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
         />
       </div>
       <div className="flex items-center gap-2">
-        <Image
-          src={nextTier.icon}
-          alt="tier"
-          width={12}
-          height={12}
-          unoptimized
-        />
-        <div className="whitespace-nowrap text-xs font-medium leading-none text-[#EBB72B]">
-          {nextTier.name}
-        </div>
+        {nextTier && (
+          <>
+            <Image
+              src={nextTier.icon}
+              alt="tier"
+              width={12}
+              height={12}
+              unoptimized
+            />
+            <div className="whitespace-nowrap text-xs font-medium leading-none text-[#EBB72B]">
+              {nextTier.name}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import type {
   BattleMode,
   BattlePlayerMode,
 } from "@/features/battles/constants";
-import type { IMinUser } from "@/features/user/types";
+import type { MinUser } from "@/features/user/types";
 
 enum EChatRoom {
   HR = "HR",
@@ -23,13 +23,13 @@ type IChatMessageBase = {
   type: EMessageType;
   room: EChatRoom;
   createdAt: string;
-  user?: IMinUser;
+  user?: MinUser;
 };
 
 type IChatMessage =
   | (IChatMessageBase & {
       type: EMessageType.USER;
-      user: IMinUser;
+      user: MinUser;
       message?: string;
       additionalData?: MessageAdditionalData;
     })
@@ -47,7 +47,7 @@ type MessageAdditionalData =
     } & (
       | {
           tip: true;
-          user: IMinUser;
+          user: MinUser;
           amount: number;
         }
       | {
@@ -72,7 +72,7 @@ type MessageAdditionalData =
         type: GameType;
         caseName?: string;
       };
-      users: IMinUser[];
+      users: MinUser[];
       prize: number;
     };
 

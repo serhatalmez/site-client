@@ -133,7 +133,7 @@ export const PrivacyPolicyContent = [
     ),
   },
   {
-    title: <Trans id="legal.privacy.section11.title">Children's Privacy</Trans>,
+    title: <Trans id="legal.privacy.section11.title">Children&apos;s Privacy</Trans>,
     content: (
       <Trans id="legal.privacy.section11.content">
         Our Website is not intended for individuals under the age of 18, and we
@@ -167,7 +167,7 @@ export const PrivacyPolicyContent = [
         please email us at support@csgodiamonds.com or write to us at:
         CSGODiamonds.com is operated by Opuline LTD (Reg. Number: HE459095),
         located at Kalymnou 1, Larnaca, Cyprus. If you are a resident in the
-        EEA, the "data controller" responsible for your personal information is
+        EEA, the &quot;data controller&quot; responsible for your personal information is
         Opuline LTD (Reg. Number: HE459095), located at Kalymnou 1, Larnaca,
         Cyprus.
       </Trans>

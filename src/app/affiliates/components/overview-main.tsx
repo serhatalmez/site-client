@@ -9,7 +9,7 @@ import type {
 } from "@/features/affiliates/types";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { EModalType } from "@/features/modal/types";
-import type { IUser } from "@/features/user/types";
+import type { FullUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 
 import { useQuery } from "@tanstack/react-query";
@@ -30,7 +30,7 @@ export default function OverviewMain({
   me,
   affiliate,
 }: {
-  me: IUser;
+  me: FullUser;
   affiliate: IAffiliate;
 }) {
   const { isMobile, isTablet } = useDeviceSize();

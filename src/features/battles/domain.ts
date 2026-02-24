@@ -68,6 +68,21 @@ const getMeBattles = async (
   }
 };
 
+const getBattleHighlights = async () => {
+  try {
+    return (
+      await api.get<APIResponse<CaseBattleInterface[]>>(
+        "/case/battle/highlights",
+      )
+    ).data;
+  } catch {
+    return {
+      success: false,
+      data: [],
+    };
+  }
+};
+
 const getBattleWithId = async ({ id }: { id: string }) => {
   try {
     return (
@@ -228,6 +243,7 @@ export {
   cancelBattle,
   createBattle,
   getActiveBattles,
+  getBattleHighlights,
   getBattleWithId,
   getCaseById,
   getCaseBySlug,
