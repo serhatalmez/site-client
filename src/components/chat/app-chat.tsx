@@ -70,6 +70,12 @@ export function AppChat() {
     setMessages((prevMessages) => [...prevMessages, message]);
   };
 
+  const handleHideMessage = ({ messageId }: { messageId: number }) => {
+    setMessages((prevMessages) =>
+      prevMessages.filter((m) => m.id !== messageId),
+    );
+  };
+
   const handleOnlineCount = (count: number) => {
     setOnlines({ chat: count });
   };
@@ -87,6 +93,11 @@ export function AppChat() {
   useSocket({
     event: "chat:new_embedded",
     handler: handleNewMessage,
+  });
+
+  useSocket({
+    event: "chat:hide_message",
+    handler: handleHideMessage,
   });
 
   const { setOnlines } = useAppStore(

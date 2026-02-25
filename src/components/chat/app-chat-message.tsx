@@ -135,9 +135,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   <Button
                     onClick={async () => {
                       await hideChatMessage(message.id);
-                      toast.success(
-                        "Message hidden successfully, just refresh!",
-                      );
+                      toast.success("Message hidden successfully");
                     }}
                     variant="secondary"
                     className="text-light-3 hover:text-light-2"
