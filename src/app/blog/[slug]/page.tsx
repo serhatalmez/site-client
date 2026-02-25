@@ -12,7 +12,6 @@ import {
   BLOG_POST_SLUGS_QUERY,
 } from "@/lib/sanity/queries";
 import { BlogPost } from "@/lib/sanity/sanity";
-import { formatDate } from "@/lib/utils";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -126,7 +125,11 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
                   dateTime={blogPost.publishedAt}
                   className="block text-sm font-normal text-light-3"
                 >
-                  {formatDate(blogPost.publishedAt)}
+                  {new Date(blogPost.publishedAt).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
                 </time>
               )}
             </div>

@@ -29,10 +29,7 @@ interface GameHistory {
   rounds: ProvablyFair[];
   total: number;
 }
-interface ProvFairCase {
-  id: string;
-  amount: number;
-}
+
 
 interface SeedPair {
   currentSeed: {
@@ -50,6 +47,5 @@ export type {
   GameHistory,
   IBattleResult,
   ProvablyFair,
-  ProvFairCase,
   SeedPair,
 };

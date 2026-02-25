@@ -1,5 +1,5 @@
 import PageFooter from "@/components/page-footer";
-import { generateLayoutMetadata } from "@/lib/generate-layout";
+import { generateLayoutMetadata } from "@/lib/generate-metadata";
 import { Suspense } from "react";
 
 export async function generateMetadata() {
@@ -10,7 +10,7 @@ export async function generateMetadata() {
 
 export default function CasesLayout({
   children,
-}: {  
+}: {
   children: React.ReactNode;
 }) {
   return (

@@ -13,7 +13,7 @@ const coinDisplayerVariants = cva(
         md: "text-sm [&_svg]:size-3.5",
         lg: "text-base [&_svg]:size-4",
         xl: "gap-2.5 text-lg [&_svg]:size-[18px]",
-        "3xl": "[&_svg]:size-6.5 gap-3 text-4xl",
+        "3xl": "gap-3 text-4xl [&_svg]:size-[24px]",
       },
     },
     defaultVariants: {
@@ -22,7 +22,7 @@ const coinDisplayerVariants = cva(
   },
 );
 
-export interface CoinDisplayerProps extends VariantProps<
+interface CoinDisplayerProps extends VariantProps<
   typeof coinDisplayerVariants
 > {
   amount: number;

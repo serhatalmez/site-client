@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import PageFooter from "@/components/page-footer";
-import { generateLayoutMetadata } from "@/lib/generate-layout";
+import { generateLayoutMetadata } from "@/lib/generate-metadata";
 import { BattlesClient } from "./components/battles-client";
 
 export async function generateMetadata() {

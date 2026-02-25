@@ -12,7 +12,7 @@ import { motion, Transition, useMotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export type CarouselContextType = {
+type CarouselContextType = {
   index: number;
   setIndex: (newIndex: number) => void;
   itemsCount: number;
@@ -37,7 +37,7 @@ function useCarousel() {
   return context;
 }
 
-export type CarouselProviderProps = {
+type CarouselProviderProps = {
   children: ReactNode;
   initialIndex?: number;
   onIndexChange?: (newIndex: number) => void;
@@ -105,7 +105,7 @@ function CarouselProvider({
   );
 }
 
-export type CarouselProps = {
+type CarouselProps = {
   children: ReactNode;
   className?: string;
   initialIndex?: number;
@@ -167,7 +167,7 @@ function Carousel({
   );
 }
 
-export type CarouselNavigationProps = {
+type CarouselNavigationProps = {
   className?: string;
   classNameButton?: string;
   alwaysShow?: boolean;
@@ -241,7 +241,7 @@ function CarouselNavigation({
   );
 }
 
-export type CarouselIndicatorProps = {
+type CarouselIndicatorProps = {
   className?: string;
   classNameButton?: string;
 };
@@ -280,7 +280,7 @@ function CarouselIndicator({
   );
 }
 
-export type CarouselContentProps = {
+type CarouselContentProps = {
   children: ReactNode;
   className?: string;
   transition?: Transition;
@@ -426,7 +426,7 @@ function CarouselContent({
   );
 }
 
-export type CarouselItemProps = {
+type CarouselItemProps = {
   children: ReactNode;
   className?: string;
 };

@@ -1,6 +1,5 @@
 import { urlForImage } from "@/lib/sanity/image";
 import { BlogPost } from "@/lib/sanity/sanity";
-import { formatDate } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -33,7 +32,11 @@ export function BlogCard({ post }: BlogCardProps) {
               dateTime={post.publishedAt}
               className="mb-2 block text-sm text-light-3"
             >
-              {formatDate(post.publishedAt)}
+              {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
             </time>
           )}
 

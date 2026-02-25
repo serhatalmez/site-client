@@ -6,7 +6,6 @@ const siteConfig = getSiteConfig();
 
 const generateLayoutMetadata = async (page: string): Promise<Metadata> => {
   const data = await getPageBySlug(page);
-  // const data = {};
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -43,7 +42,7 @@ const generateLayoutMetadata = async (page: string): Promise<Metadata> => {
       title:
         data?.title || `${siteConfig.siteName} — Play CS2 (CS:GO) Cases, Spin`,
       description: data?.seo?.metaDescription || siteConfig.description,
-      creator: "@csgoldbet",
+      creator: "@csgodiamonds",
       images: [data?.seo?.ogImage || siteConfig.ogImage],
     },
     alternates: {

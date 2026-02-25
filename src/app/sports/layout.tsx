@@ -1,5 +1,5 @@
 import PageFooter from "@/components/page-footer";
-import { generateLayoutMetadata } from "@/lib/generate-layout";
+import { generateLayoutMetadata } from "@/lib/generate-metadata";
 
 export async function generateMetadata() {
   const data = await generateLayoutMetadata("/sports");

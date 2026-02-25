@@ -1,5 +1,3 @@
- 
- 
 import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
@@ -23,7 +21,7 @@ import { Toaster } from "@/components/toaster";
 import { UserHydrator } from "@/components/user-hydrator";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { getMeServer } from "@/features/user/server-domain";
-import { generateLayoutMetadata } from "@/lib/generate-layout";
+import { generateLayoutMetadata } from "@/lib/generate-metadata";
 import { getSiteConfig } from "@/lib/site-config";
 import { getServerLocale } from "@/utils/locale";
 import { settings } from "@/utils/settings";
@@ -138,7 +136,7 @@ async function AppContent({ children }: { children: React.ReactNode }) {
   return (
     <>
       <UserHydrator user={user} />
-    <CrispWithNoSSR />
+      <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen touch-manipulation max-md:overflow-x-hidden">
         {settings.themeName === "diamonds" && <AppSidebar />}
