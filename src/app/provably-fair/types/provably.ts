@@ -11,7 +11,10 @@ interface ProvablyFair {
   nonce?: number;
   result?: string | Partial<CaseSkinInterface> | IBattleResult;
   playerMode?: BattlePlayerMode;
-  cases?: ProvFairCase[];
+  cases?: {
+    id: number;
+    amount: number;
+  }[];
   caseOpened?: string;
   isHashed?: boolean;
   clientSeed?: string;

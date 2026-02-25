@@ -38,8 +38,7 @@ const BattleUserDisplay = ({ user }: BattleUserDisplayProps) => {
         <DisplayUser
           user={user}
           avatar={false}
-          rank={!user.isBot}
-          className="flex-col items-center"
+
         />
       )}
     </div>

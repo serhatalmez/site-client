@@ -23,6 +23,7 @@ type IShortUser = {
 
 const DisplayUser = ({
   user,
+  avatar = true,
   avatarOnly,
   noLevel,
   levelSize,
@@ -56,6 +57,7 @@ const DisplayUser = ({
   usernameClassName?: string;
   className?: string;
   nameRankClassName?: string;
+  avatar?: boolean;
   mobileBreak?: boolean;
   showLevel?: boolean;
   chatBadge?: boolean;
@@ -76,7 +78,7 @@ const DisplayUser = ({
       )}
     >
       <div className={twMerge("flex items-center gap-2", className)}>
-        {user.avatar && user.username && !isAnon && (
+        {avatar && user.avatar && user.username && !isAnon && (
           <Avatar
             onClick={onClick}
             style={{
@@ -98,20 +100,6 @@ const DisplayUser = ({
             />
             <AvatarFallback name={user.username} />
           </Avatar>
-          // <Image
-          //   src={
-          //   }
-          //   alt={user.username}
-          //   width={avatarSize || 32}
-          //   height={avatarSize || 32}
-          //   className={twMerge(
-          //     "overflow-hidden",
-          //     borderColor && `border border-${borderColor}`,
-          //     avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
-          //     onClick && "cursor-pointer",
-          //   )}
-          //   onClick={onClick}
-          // />
         )}
         {chatBadge && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(user.role || "") && !isAnon ? (
           <Verified className={cn(
