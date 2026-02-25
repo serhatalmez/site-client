@@ -530,25 +530,25 @@ const getGameInfoCards = () => ({
       },
       {
         nameId: "gameInfoCards.rain.rainsPerHour.1.name",
-        nameDefault: "0-30",
+        nameDefault: "0-100",
         descriptionId: "gameInfoCards.rain.rainsPerHour.1.description",
-        descriptionDefault: "2 rains per 24 hrs",
+        descriptionDefault: "5 rains per 24 hrs",
       },
       {
         nameId: "gameInfoCards.rain.rainsPerHour.2.name",
-        nameDefault: "30-100",
+        nameDefault: "100-500",
         descriptionId: "gameInfoCards.rain.rainsPerHour.2.description",
-        descriptionDefault: "3 rains per 24 hrs",
+        descriptionDefault: "6 rains per 24 hrs",
       },
       {
         nameId: "gameInfoCards.rain.rainsPerHour.3.name",
-        nameDefault: "Over 100",
+        nameDefault: "Over 500",
         descriptionId: "gameInfoCards.rain.rainsPerHour.3.description",
-        descriptionDefault: "min 4 rains per 24 hrs",
+        descriptionDefault: "min 6 rains per 24 hrs",
       },
       {
         nameId: "gameInfoCards.rain.rainsPerHour.4.name",
-        nameDefault: "Each additional 100 deposited = +1 entry",
+        nameDefault: "Each additional 500 deposited = +1 entry",
         description: "",
       },
     ],
@@ -556,4 +556,3 @@ const getGameInfoCards = () => ({
 });
 
 export { getGameInfoCards };
-
