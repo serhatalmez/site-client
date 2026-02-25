@@ -35,7 +35,6 @@ const PageWrapper = ({
   user: FullUser | null;
 }) => {
   const pathname = usePathname();
-  const [showAnnouncement, setShowAnnouncement] = React.useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const isMatchBetting =
@@ -78,27 +77,6 @@ const PageWrapper = ({
 
       <div className="sticky top-0 z-[99] flex w-full flex-col justify-center bg-transparent">
         <Header />
-        {pathname === "/" && showAnnouncement && (
-          <div className="w-full bg-[#00FF6A] p-3 ">
-            <div className="flex items-center justify-between">
-              <p className="pointer-events-none select-none text-xs font-bold text-dark-2">
-                CSGold has rebranded to CSGODiamonds, welcome to this exciting
-                new era! Try our platform today.
-              </p>
-
-              <Button
-                variant="link"
-                size="sm"
-                className="text-xs font-bold text-dark-2 hover:text-dark-1"
-                onClick={() => {
-                  setShowAnnouncement(false);
-                }}
-              >
-                <CloseIcon className="size-3.5" />
-              </Button>
-            </div>
-          </div>
-        )}
       </div>
 
       <LazyMotion features={domAnimation}>
@@ -123,3 +101,4 @@ const PageWrapper = ({
 };
 
 export { PageWrapper };
+
