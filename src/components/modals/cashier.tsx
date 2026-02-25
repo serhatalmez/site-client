@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import type { ComponentType } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FixedSizeListProps } from "react-window";
- 
+
 import { FixedSizeList as _FixedSizeList } from "react-window";
 import { useShallow } from "zustand/react/shallow";
 
@@ -420,7 +420,7 @@ const Cashier = () => {
     >
       <div
         className={cn(
-          "relative flex size-full h-full max-md:flex-col overflow-y-auto max-h-[90vh]",
+          "relative flex size-full h-full max-md:flex-col overflow-y-auto md:max-h-[90vh] max-md:max-h-[calc(100dvh-15rem)]",
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >

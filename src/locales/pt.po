@@ -154,11 +154,6 @@ msgstr "Criar"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
-#~ msgid "affiliate.banners.description"
-#~ msgstr "Alcance um público maior com gráficos CSGOLD personalizados."
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/overview-main.tsx
 #~ msgid "affiliate.banners.set_code"
 #~ msgstr "Por favor, defina o código de afiliado"
 
@@ -240,22 +235,7 @@ msgstr "Desbloqueado"
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.1"
-msgstr "Presenteie seus amigos com um bônus de 5% em todos os depósitos em dinheiro que eles fizerem e ganhe com o Programa de Afiliados da CSGOLD!"
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
-#~ msgid "affiliates.logged_out.description.2"
-#~ msgstr "Junte-se à comunidade da CSGOLD ao se cadastrar em CSGOLD.gg. Acesse o Painel de Afiliados da CSGOLD e crie seu código de indicação exclusivo para começar sua jornada."
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
-#~ msgid "affiliates.logged_out.description.3"
-#~ msgstr "Junte-se à comunidade CSGOLD cadastrando-se em CSGOLD.gg. Acesse o Painel de Afiliados da CSGOLD e crie seu código de indicação exclusivo para começar sua jornada."
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
-#~ msgid "affiliates.logged_out.description.4"
-#~ msgstr "Lucre com cada aposta feita usando o seu código. Ganhe até 15% do valor apostado pelos seus indicados e saque a qualquer momento."
+msgstr "Presenteie seus amigos com um bônus de 5% em todos os depósitos em dinheiro que eles fizerem e ganhe com o Programa de Afiliados da CSGODIAMONDS!"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-faq.tsx
@@ -4091,11 +4071,6 @@ msgstr "Gorjeta de chuva"
 #: src/app/leaderboard/components/leaderboard-top-three.tsx
 #~ msgid "top.three_points"
 #~ msgstr "Pontos"
-
-#. js-lingui-explicit-id
-#: src/app/tos/tos.tsx
-#~ msgid "tos.description.1"
-#~ msgstr "Usar o CSGOLD como plataforma de troca pode resultar no bloqueio da sua conta."
 
 #. js-lingui-explicit-id
 #: src/app/tos/tos.tsx

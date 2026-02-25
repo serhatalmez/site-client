@@ -110,7 +110,7 @@ const Bets: React.FC = () => {
         <CoinDisplayer amount={row.getValue<number>("amount")} />
       ),
       header: t`Amount`,
-      accessorKey: "betAmount",
+      accessorKey: "amount",
       enableSorting: true,
     },
     {

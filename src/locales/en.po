@@ -29,10 +29,6 @@ msgstr "Medium Risk"
 msgid "Why can't I claim rain or redeem a code?"
 msgstr "Why can't I claim rain or redeem a code?"
 
-#: src/app/faq/constants/questions.ts
-#~ msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
-#~ msgstr "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
-
 #: src/features/battles/constants.ts
 msgid "10 .00 - 25.00"
 msgstr "10 .00 - 25.00"
@@ -118,10 +114,6 @@ msgstr "Sports"
 msgid "User"
 msgstr "User"
 
-#: src/app/faq/constants/questions.ts
-#~ msgid "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
-#~ msgstr "To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP."
-
 #: src/app/cases/components/case-header.tsx
 #~ msgid "cases.header.volatility"
 #~ msgstr "Risk"
@@ -154,11 +146,6 @@ msgstr "Account Settings"
 #: src/app/affiliates/components/overview-main.tsx
 msgid "affiliate.banners.create"
 msgstr "Create"
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/overview-main.tsx
-#~ msgid "affiliate.banners.description"
-#~ msgstr "Reach bigger audiences with customised CSGOLD graphics."
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/overview-main.tsx
@@ -243,22 +230,7 @@ msgstr "Unlocked"
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/signedout-welcome.tsx
 msgid "affiliates.logged_out.description.1"
-msgstr "Gift your friends a 5% bonus on all their cash deposits and earn with CSGOLD's Affiliate Program!"
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
-#~ msgid "affiliates.logged_out.description.2"
-#~ msgstr "Join the CSGOLD community by signing up at CSGOLD.gg Access the CSGOLD Affiliate Dashboard and create your unique referral code to start your journey."
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
-#~ msgid "affiliates.logged_out.description.3"
-#~ msgstr "Join the CSGOLD community by signing up at CSGOLD.gg Access the CSGOLD Affiliate Dashboard and create your unique referral code to start your journey."
-
-#. js-lingui-explicit-id
-#: src/app/affiliates/components/signedout-welcome.tsx
-#~ msgid "affiliates.logged_out.description.4"
-#~ msgstr "Profit from each friends wager under your code. Earn up to 15% of bet value placed by your referrals and withdraw at any time."
+msgstr "Gift your friends a 5% bonus on all their cash deposits and earn with CSGODIAMONDS's Affiliate Program!"
 
 #. js-lingui-explicit-id
 #: src/app/affiliates/components/affiliate-faq.tsx
@@ -1340,14 +1312,6 @@ msgstr "Search {key}..."
 msgid "250.00 - 500.00"
 msgstr "250.00 - 500.00"
 
-#: src/app/faq/constants/questions.ts
-#~ msgid ""
-#~ "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
-#~ "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
-#~ msgstr ""
-#~ "Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking \"create a ticket\", within the ticket you have created, please post the following so a member of staff can help you straight away:\n"
-#~ "Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occurred."
-
 #: src/features/battles/constants.ts
 msgid "Most Popular"
 msgstr "Most Popular"
@@ -1668,10 +1632,6 @@ msgstr "Hidden Numbers Mode"
 msgid "hidden.numbers.mode.description"
 msgstr "Hide your site activity from other users"
 
-#: src/app/faq/constants/questions.ts
-#~ msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
-#~ msgstr "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
-
 #. js-lingui-explicit-id
 #: src/components/info-more-alternative.tsx
 #~ msgid "info_more.alt.show_less"
@@ -1709,58 +1669,8 @@ msgstr "The following information is regarding the current game as of opening of
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
-#~ msgid "infoMore.description.1"
-#~ msgstr "Want to earn while you play? Our affiliate program lets you do just that! By referring friends to CSGold, you can earn commissions based on their activity. They will also receive three cases for free after their first deposit,"
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.description.2"
-#~ msgstr "Sign up at csgold.gg to create your unique referral code and track your progress through the affiliate dashboard. You'll earn commissions starting at 5% as a Rookie with no unlock threshold, increasing to 10% as a High Roller after reaching 2,000, 15% as an Ace at 15,000, 20% as a Pit Boss at 50,000, 25% as a Jackpot at 250,000, and up to 30% as a Legend of Luck at 1 million. Each tier requires a minimum of 10 referrals."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.description.3"
-#~ msgstr "At CSGold, we believe in rewarding our users for their loyalty and engagement. Our rewards program is structured around ranks based on XP, or experience points, with each rank offering exclusive perks."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
 #~ msgid "infoMore.description.4"
 #~ msgstr "As a new user, you start at the Gladiator rank with 0 XP, gaining access to an exclusive Gladiator Case and 15% rakeback case right away. As you earn more XP, you'll climb to ranks like Archer, Centurion and Senator all offering their own exclusive cases and 15% rakeback. Reach Amethyst for additional perks like a 24/7 VIP host, tailored bonuses, and a custom lossback percentage, alongside an exclusive Amethyst Case. At the top, the Emperor rank includes an exclusive Emperor Case, 20% rakeback, and all the VIP benefits. "
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.description.5"
-#~ msgstr "CSGold supports a wide range of payment methods for your convenience, including credit cards, cryptocurrencies, and skin deposits."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.description.6"
-#~ msgstr "Our dedicated customer support team is available 24/7 to assist you with any questions or issues you may have. Reach out via live chat or email for prompt and professional assistance."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.description.7"
-#~ msgstr "We take fairness seriously at CSGold, implementing measures like provably fair algorithms and transparent odds to ensure a level playing field for all users."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.gameMode.battles"
-#~ msgstr "Engage in competitive case battles where 2-4 players compete, and the winner takes all the items. It's a high-stakes PvP mode that adds an extra layer of excitement."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.gameMode.cases"
-#~ msgstr "Open virtual cases to receive exclusive CS:GO skins. Each case holds the potential for rare and valuable items, making every opening a thrill."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.gameMode.spin"
-#~ msgstr "A luck-based game. Play on outcomes like Black, Gold, White, and Inferno! Come see if fortune favors you."
-
-#. js-lingui-explicit-id
-#: src/components/info-more.tsx
-#~ msgid "infoMore.title.1"
-#~ msgstr "CSGold: Your Ultimate Skin Gaming Platform"
 
 #. js-lingui-explicit-id
 #: src/components/info-more.tsx
@@ -2659,14 +2569,6 @@ msgstr "PNL"
 msgid "loading"
 msgstr "Loading..."
 
-#: src/app/faq/constants/questions.ts
-#~ msgid ""
-#~ "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
-#~ "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
-#~ msgstr ""
-#~ "There is an option to mute sounds or turn them slightly down in the profile page > settings.\n"
-#~ "If you cannot find how to do this, you can right click the domain header where it says (CSGold) and look for \"mute site\""
-
 #: src/app/profile/components/bets.tsx
 msgid "Game"
 msgstr "Game"
@@ -2894,16 +2796,6 @@ msgstr "Mines"
 msgid "How are bounties rewarded?"
 msgstr "How are bounties rewarded?"
 
-#: src/app/faq/constants/questions.ts
-#~ msgid ""
-#~ "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
-#~ "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
-#~ "No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
-#~ msgstr ""
-#~ "CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.\n"
-#~ "Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.\n"
-#~ "No one at the CSGold team know the outcome of the games before the round has come to an end. The system will always be provably fair."
-
 #: src/constants/rules-cards.ts
 msgid "6. Do not make trades outside the platform related to tips to avoid potential scams."
 msgstr "6. Do not make trades outside the platform related to tips to avoid potential scams."
@@ -3011,7 +2903,7 @@ msgstr "Unverified"
 #. js-lingui-explicit-id
 #: src/app/profile/components/verification.tsx
 msgid "profile.kyc.verificationChecks"
-msgstr "All verification checks and documents are stored and analysed by our verification partner, Sumsub.com. In some, rare cases of troubleshooting, an employee from CSGold will manually check them. CSGold or Sumsub.com will never sell your data."
+msgstr "All verification checks and documents are stored and analysed by our verification partner, Sumsub.com. In some, rare cases of troubleshooting, an employee from CSGODiamonds will manually check them. CSGODiamonds or Sumsub.com will never sell your data."
 
 #. js-lingui-explicit-id
 #: src/app/profile/components/verification.tsx
@@ -4106,11 +3998,6 @@ msgstr "Rain Tip"
 
 #. js-lingui-explicit-id
 #: src/app/tos/tos.tsx
-#~ msgid "tos.description.1"
-#~ msgstr "Using CSGOLD as a trading platform may result in your account being locked."
-
-#. js-lingui-explicit-id
-#: src/app/tos/tos.tsx
 #~ msgid "tos.title.1"
 #~ msgstr "Terms of Service"
 
@@ -4351,10 +4238,6 @@ msgstr "Case Contains"
 #: src/constants/rules-cards.ts
 msgid "Safe Environment"
 msgstr "Safe Environment"
-
-#: src/app/faq/constants/questions.ts
-#~ msgid "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
-#~ msgstr "This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #suppormsg"
 
 #: src/app/affiliates/components/referrals-columns.tsx
 msgid "Wagered"
