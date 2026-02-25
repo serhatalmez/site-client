@@ -11,7 +11,6 @@
     "lcompile": "lingui compile",
     "lextract": "lingui extract",
     "prebuild": "yarn typegen && yarn lextract && yarn lcompile",
-    "prepare": "husky install",
     "typegen": "sanity typegen generate",
     "start": "next start"
   },

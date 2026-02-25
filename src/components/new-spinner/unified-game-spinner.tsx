@@ -430,9 +430,6 @@ const GameSpinner = React.memo(function GameSpinner({
           if (!crate) return;
 
           log("Displaying winning item");
-          if (gameMode !== "case") {
-            setDisplaying(false);
-          }
 
           if (isCurrentItemGolden && !isGoldenSpinActiveRef.current) {
             log("Starting golden spin - switching to golden items");
@@ -511,27 +508,6 @@ const GameSpinner = React.memo(function GameSpinner({
         transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
       });
     } else {
-      if (gameMode !== "case") return;
-
-      displayItemControls.item_name.start({
-        opacity: 0,
-        y: -12,
-        scale: 0.8,
-        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
-      });
-      displayItemControls.price.start({
-        opacity: 0,
-        y: 12,
-        scale: 0.8,
-        transition: { duration: 0.2, ease: [0.08, 0.82, 0.17, 1] },
-      });
-    }
-  }, [displaying, displayItemControls]);
-
-  useEffect(() => {
-    if (drop) {
-      animationStateRef.current = "none";
-
       displayItemControls.item_name.set({
         opacity: 0,
         y: -12,
@@ -543,6 +519,12 @@ const GameSpinner = React.memo(function GameSpinner({
         y: 12,
         scale: 0.8,
       });
+    }
+  }, [displaying, displayItemControls]);
+
+  useEffect(() => {
+    if (drop) {
+      animationStateRef.current = "none";
 
       setDisplaying(false);
 
@@ -642,6 +624,7 @@ const GameSpinner = React.memo(function GameSpinner({
   useEffect(() => {
     if (winningItem && animationStateRef.current === "none") {
       const items = generateInitialItems();
+
       if (!items) return;
 
       log(`Triggering spin animation`);
@@ -712,7 +695,7 @@ const GameSpinner = React.memo(function GameSpinner({
           },
         ]}
       />
-      {winningItem && (
+      {winningItem && displaying && (
         <div
           className={`absolute top-1/2 z-[999] flex h-[calc(var(--spinner-item-size)+40px)] w-full -translate-y-1/2 flex-col items-center justify-between pb-2`}
         >
