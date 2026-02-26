@@ -26,6 +26,8 @@ import { Button } from "../ui/button";
 import { Loader } from "../loader";
 import { SidebarMenuSection } from "./sidebar-menu-section";
 import EventCardNew from "./event-card-new";
+import { useQuery } from "@tanstack/react-query";
+import { fetchInfoUser } from "@/features/rewards/domain";
 
 interface RewardsCase {
   id: string;
@@ -62,6 +64,12 @@ export function InnerSidebarOpen({
     rewards: false,
   });
 
+  const { data: userInfo, isLoading } = useQuery({
+    queryKey: ["userInfo"],
+    queryFn: fetchInfoUser,
+    refetchOnWindowFocus: true,
+  });
+
   // Merge all reward cases into a single array
   const allRewardsCases = useMemo((): RewardsCase[] => {
     const cases: RewardsCase[] = [];
@@ -78,6 +86,20 @@ export function InnerSidebarOpen({
         riskType: type,
       });
     });
+
+    // Bonus cases
+    if (userInfo?.data?.bonusCases && userInfo.data.bonusCases.length > 0) {
+      userInfo.data.bonusCases.forEach((bonusCase) => {
+        cases.push({
+          id: `bonus-${bonusCase.case.id}`,
+          type: "bonus",
+          caseId: bonusCase.case.id,
+          name: bonusCase.case.name,
+          imageUrl: bonusCase.case.imageUrl,
+          keysAmount: bonusCase.keysAmount || 0,
+        });
+      });
+    }
 
     return cases;
   }, []);

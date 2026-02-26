@@ -35,6 +35,7 @@ import User from "@/icons/user.svg";
 import Volume from "@/icons/volume.svg";
 
 import ProfileButtonItem from "./profile-button-item";
+import toast from "react-hot-toast";
 
 const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   const [tradeLink, setTradeLink] = useState("");
@@ -49,9 +50,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
     enabled: !!me,
   });
 
-  const [clientSeed, setClientSeed] = useState(
-    seedPair?.data?.currentSeed.clientSeed || "",
-  );
+  const [clientSeed, setClientSeed] = useState<string>();
 
   useEffect(() => {
     const updateVolume = () => setVolume(soundManager.getGlobalVolume());
@@ -85,8 +84,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
 
   const changeClientSeed = useMutation({
     mutationFn: patchClientSeed,
-    onSuccess: (res) => {
-      setClientSeed(res.data?.currentSeed.clientSeed || "");
+    onSuccess: () => {
+      setClientSeed(clientSeed);
+      toast.success("Client seed changed successfully");
     },
   });
 
@@ -222,7 +222,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 variant={"tertiary"}
                 className="h-12 w-full font-semibold"
                 onChange={(e) => setClientSeed(e.target.value)}
-                value={clientSeed}
+                value={clientSeed ?? seedPair?.data?.currentSeed.clientSeed ?? ""}
                 placeholder={i18n._(
                   t({
                     id: "client.seed.placeholder",
@@ -234,8 +234,11 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 variant="white"
                 size="sm"
                 className="h-full px-6 py-3 font-semibold"
+                disabled={!clientSeed || clientSeed.trim() === ""}
                 onClick={() => {
-                  changeClientSeed.mutate(clientSeed);
+                  if (clientSeed) {
+                    changeClientSeed.mutate(clientSeed);
+                  }
                 }}
               >
                 <Trans id="client.seed.save">Save</Trans>
