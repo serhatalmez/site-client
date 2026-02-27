@@ -69,6 +69,7 @@ type MessageAdditionalData =
       type: "BIG_WIN";
       game: {
         id?: number | string;
+        redirectTo?: string | null;
         type: GameType;
         caseName?: string;
       };
@@ -84,9 +85,10 @@ type EmbeddedBattleSummary = {
 
 export { EChatRoom, EMessageType };
 
-export type {
-  EmbeddedBattleSummary,
-  GameType,
-  IChatMessage,
-  MessageAdditionalData,
-};
+  export type {
+    EmbeddedBattleSummary,
+    GameType,
+    IChatMessage,
+    MessageAdditionalData
+  };
+

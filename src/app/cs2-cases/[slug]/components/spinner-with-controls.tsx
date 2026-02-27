@@ -37,7 +37,7 @@ const SpinnerWithControls = ({
   const [caseAmount, setCaseAmount] = useState(1);
 
   const [state, setState] = useState({
-    isGoldenSpin: false,
+    isGoldenSpin: true,
     isFastSpin: false,
     drops: [] as CaseSkinInterface[],
     round: 0,
@@ -306,3 +306,4 @@ const SpinnerWithControls = ({
 };
 
 export { SpinnerWithControls };
+
