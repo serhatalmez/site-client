@@ -118,7 +118,7 @@ const Footer = React.memo(({ user }: { user: FullUser | null }) => {
         <div className="mt-3 h-px w-full bg-dark-1" />
         <div className="flex w-full justify-between gap-3 max-lg:flex-col">
           <p className="text-xs font-semibold">
-            &copy; 2025{" "}
+            &copy; 2026{" "}
             <span onDoubleClick={toggle}>{siteConfig.siteName}</span> |{" "}
             <Trans id="footer.description.3">All rights reserved.</Trans>
           </p>
