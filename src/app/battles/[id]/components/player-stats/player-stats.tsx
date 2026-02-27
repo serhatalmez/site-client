@@ -93,6 +93,11 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
             facehashSize={18}
           />
 
+          {isBot && (
+            <div className="flex h-6 items-center justify-center rounded-full bg-green-5/10 px-2 text-xs font-semibold text-green-5 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]">
+              BOT
+            </div>
+          )}
           <div
             className={cn(
               "flex flex-col items-center truncate max-md:w-full md:flex-row gap-1",
@@ -100,7 +105,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
                 "justify-between",
             )}
           >
-            {!isUserEmpty && (
+            {!isUserEmpty && !isBot && (
               <LevelArea
                 level={XpToLevel(user.xp || 0)}
                 rank={isBot ? "Iron" : user.currentLevel.tier}
