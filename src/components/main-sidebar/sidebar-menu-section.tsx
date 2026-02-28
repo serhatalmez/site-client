@@ -2,7 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { i18n } from "@lingui/core";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { usePathname , useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -105,13 +105,7 @@ export function SidebarMenuSection({
                   onClick={(e) => {
                     if ((needsAuth || item.needsAuth) && !me) {
                       e.preventDefault();
-                      router.push("?m=sso_modal"); 
-                      return;
-                    }
-
-                    if (item.href === "?a=support") {
-                      e.preventDefault();
-                      item.action?.();
+                      router.push("?m=sso_modal");
                       return;
                     }
 
@@ -129,7 +123,7 @@ export function SidebarMenuSection({
                     <item.icon className="!size-3.5 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1" />
                   )}
                   <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
-                    {item.href === "?a=support" ? "Support" : i18n._(item.name)}
+                    {item.href === "/support" ? "Support" : i18n._(item.name)}
                   </span>
                 </Link>
               ))

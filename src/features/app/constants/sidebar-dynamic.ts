@@ -161,24 +161,6 @@ const buildMenuItems = (items: any[]): SidebarMenuItemType[] => {
       menuItem.needsAuth = true;
     }
 
-    if (item.hasAction && item.id === "support") {
-      menuItem.action = () => {
-        const isCrispOpen = useAppStore.getState().supportOpen;
-
-        useAppStore.setState((state) => ({
-          ...state,
-          supportOpen: !isCrispOpen,
-        }));
-
-        if (isCrispOpen) {
-          Crisp.chat.hide();
-        } else {
-          Crisp.chat.show();
-          Crisp.chat.open();
-        }
-      };
-    }
-
     return menuItem;
   });
 };

@@ -88,23 +88,8 @@ const More: SidebarMenuItemType[] = [
   },
   {
     name: defineMessage({ id: "sidebar.more.support", message: "Support" }),
-    href: "?a=support",
+    href: "/support",
     icon: SupportIcon,
-    action: () => {
-      const isCrispOpen = useAppStore.getState().supportOpen;
-
-      useAppStore.setState((state) => ({
-        ...state,
-        supportOpen: !isCrispOpen,
-      }));
-
-      if (isCrispOpen) {
-        Crisp.chat.hide();
-      } else {
-        Crisp.chat.show();
-        Crisp.chat.open();
-      }
-    },
   },
 ];
 
