@@ -112,7 +112,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     >
       <div
         className={cn(
-          "size-64 bg-radient-circle-c to-transparent absolute rounded-full",
+          "pointer-events-none size-64 bg-radient-circle-c to-transparent absolute rounded-full",
           user.username ? "from-green-1/10" : "from-light-3/10",
         )}
         style={{
@@ -142,24 +142,24 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           )}
         </span> */}
         {user.username ? (
-          <Check className="mt-4 size-8 text-green-1" />
+          <Check className="mt-4 size-8 text-green-1 relative z-10" />
         ) : (
           <Loader
             className={cn(
               user.username ? "text-green-1" : "text-light-3",
-              "size-8 mt-4 animate-slow-spin",
+              "size-8 mt-4 animate-slow-spin relative z-10",
             )}
           />
         )}
       </div>
       {user.username ? (
-        <div className="absolute top-[60%] mt-6 flex flex-col items-center gap-2 md:gap-4">
+        <div className="absolute left-0 w-full top-[60%] mt-6 flex flex-col items-center gap-2 md:gap-4 z-40 px-2">
           {localClientId === user.id && isSelf && playerCount !== slots && (
             <Button
               loading={loading}
               onClick={handleFillBots}
               variant={"green"}
-              className="max-md:!text-xs"
+              className="max-md:!text-xs relative z-50"
               size="sm"
             >
               <Bot className="size-[18px] max-md:hidden" />
@@ -170,7 +170,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           {localClientId === user.id && isSelf && playerCount === 1 && (
             <Button
               variant="link"
-              className="!font-medium"
+              className="!font-medium p-2 relative z-50"
               onClick={handleCancelBattle}
             >
               <Trans id="battles.cancel.battle">Cancel Battle</Trans>
@@ -178,7 +178,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           )}
         </div>
       ) : (
-        <div className="absolute top-[60%] mt-6 flex flex-col items-center gap-2 md:gap-4">
+        <div className="absolute left-0 w-full top-[60%] mt-6 flex flex-col items-center gap-2 md:gap-4 z-40 px-2">
           {/* {isSelf && isFunded && (
             <Button
               onClick={handleJoinBattle}
@@ -194,7 +194,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           <Button
             onClick={isSelf ? handleFillBotOnSeat : handleJoinBattle}
             size="sm"
-            className={cn("max-md:!text-xs px-4")}
+            className={cn("max-md:!text-xs px-4 relative z-50")}
             loading={loading}
           >
             {isSelf ? (
