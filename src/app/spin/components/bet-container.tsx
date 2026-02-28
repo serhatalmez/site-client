@@ -3,7 +3,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { rouletteColors } from "@/app/spin/constants/colors";
@@ -74,20 +74,15 @@ const BetContainer = ({
     },
   });
 
-  const [colorsThatPlayed, setColorsThatPlayed] = useState<IColorsThatPlayed[]>(
-    [],
-  );
+  const winningColor = useMemo(() => {
+    if (!round.result) return null;
+    return numberToColorWihoutBait(round.result).toUpperCase();
+  }, [round.result]);
 
-  const [winningColor, setWinningColor] = useState<string>("");
-  const [additionalWinningColor, setAdditionalWinningColor] =
-    useState<string>("");
-
-  useEffect(() => {
-    if (!round.result) return;
-
-    setWinningColor(numberToColorWihoutBait(round.result).toUpperCase());
-    setAdditionalWinningColor(getBaitAdditionalColor(round.result) || "");
-  }, [round]);
+  const additionalWinningColor = useMemo(() => {
+    if (!round.result) return null;
+    return getBaitAdditionalColor(round.result);
+  }, [round.result]);
 
   const handlePlaceBet = (amount: number, color: RouletteColorsEnum) => {
     trackButtonClick({
@@ -102,36 +97,27 @@ const BetContainer = ({
     });
   };
 
-  useEffect(() => {
-    if (!me) return;
-    if (!round) return;
+  const colorsThatPlayed = useMemo(() => {
+    if (!me) return [];
+    if (!round) return [];
 
-    if (round.state === RouletteStatesEnum.FINISHED) {
-      setTimeout(() => {
-        setColorsThatPlayed([]);
-      }, 2500);
-      return;
-    } else {
-      setColorsThatPlayed([]);
-    }
-
-    Object.values(RouletteColorsEnum).forEach((color) => {
+    const colors = Object.values(RouletteColorsEnum);
+    const playedColors: IColorsThatPlayed[] = [];
+    colors.forEach((color) => {
       const allBets = getBetsWithColor(color, round);
       if (allBets.length > 0) {
         allBets.forEach((bet) => {
           if (bet.id === me?.id) {
-            setColorsThatPlayed((prev) => [
-              ...prev,
-              {
-                color,
-                amount: bet.amount,
-              },
-            ]);
+            playedColors.push({
+              color,
+              amount: bet.amount,
+            });
           }
         });
       }
     });
-  }, [round]);
+    return playedColors;
+  }, [round, me]);
 
   return (
     <div className="mt-3 flex w-full flex-col gap-3 lg:mt-8">
@@ -149,6 +135,13 @@ const BetContainer = ({
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold" | "bait",
                   ),
+                  round.state === RouletteStatesEnum.FINISHED &&
+                    winningColor === color &&
+                    "disabled:!text-opacity-100 disabled:!brightness-100",
+
+                  round.state === RouletteStatesEnum.FINISHED &&
+                    additionalWinningColor === color &&
+                    "disabled:!text-opacity-100 disabled:!brightness-100",
                 )}
                 data-placed={colorsThatPlayed.some(
                   (bet) => bet.color === color,
