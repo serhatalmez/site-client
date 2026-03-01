@@ -44,6 +44,7 @@ interface InnerSidebarOpenProps {
   onRankCaseViewMutation: (caseId: number, keysAmount: number) => void;
   onToggleSidebar: () => void;
   pathname: string;
+  useAlternative?: boolean;
 }
 
 export function InnerSidebarOpen({
@@ -51,10 +52,19 @@ export function InnerSidebarOpen({
   onRankCaseViewMutation,
   onToggleSidebar,
   pathname,
+  useAlternative,
 }: InnerSidebarOpenProps) {
   const router = useRouter();
 
-  const Games = useMemo(() => getGames(), []);
+  const Games = useMemo(() => {
+    const defaultGames = getGames();
+    if (useAlternative) {
+      return defaultGames.filter((g) =>
+        ["/battles", "/upgrader", "/cs2-cases", "/cases"].includes(g.href)
+      );
+    }
+    return defaultGames;
+  }, [useAlternative]);
   const More = useMemo(() => getMore(), []);
   const sidebarEventsConfig = useMemo(() => getSidebarEvents(), []);
 
@@ -139,17 +149,23 @@ export function InnerSidebarOpen({
             className="h-10 flex-1 gap-1.5 rounded-lg text-xs font-semibold"
             size="xs"
           >
-            <TransMacro id="sidebar.header.casino">Casino</TransMacro>
+            {useAlternative ? (
+              <TransMacro id="sidebar.header.games">Games</TransMacro>
+            ) : (
+              <TransMacro id="sidebar.header.casino">Casino</TransMacro>
+            )}
           </Button>
 
-          <Button
-            variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
-            onClick={() => router.push("/sports")}
-            className="h-10 flex-1 gap-1.5 rounded-lg text-xs font-semibold"
-            size="xs"
-          >
-            <TransMacro id="sidebar.header.sports">Sports</TransMacro>
-          </Button>
+          {!useAlternative && (
+            <Button
+              variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
+              onClick={() => router.push("/sports")}
+              className="h-10 flex-1 gap-1.5 rounded-lg text-xs font-semibold"
+              size="xs"
+            >
+              <TransMacro id="sidebar.header.sports">Sports</TransMacro>
+            </Button>
+          )}
         </div>
       </div>
 

@@ -128,6 +128,7 @@ export function AppSidebar() {
           >
             <InnerSidebarOpen
               pathname={pathname}
+              useAlternative={pathname === "/play"}
               onDailyClaimMutation={(riskType) =>
                 claimDailyCaseMutation.mutate(riskType)
               }
@@ -138,6 +139,7 @@ export function AppSidebar() {
             />
             <InnerSidebarCollapsed
               pathname={pathname}
+              useAlternative={pathname === "/play"}
               onRewardsClick={() =>
                 useAppStore.setState((state) => ({
                   sidebarStates: {

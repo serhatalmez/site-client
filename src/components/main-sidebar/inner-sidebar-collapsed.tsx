@@ -21,15 +21,25 @@ interface InnerSidebarCollapsedProps {
   onRewardsClick: () => void;
   onToggleSidebar: () => void;
   pathname: string;
+  useAlternative?: boolean;
 }
 
 export function InnerSidebarCollapsed({
   onRewardsClick,
   onToggleSidebar,
   pathname,
+  useAlternative,
 }: InnerSidebarCollapsedProps) {
   const router = useRouter();
-  const Games = useMemo(() => getGames(), []);
+  const Games = useMemo(() => {
+    const defaultGames = getGames();
+    if (useAlternative) {
+      return defaultGames.filter((g) =>
+        ["/battles", "/upgrader", "/cs2-cases", "/cases"].includes(g.href)
+      );
+    }
+    return defaultGames;
+  }, [useAlternative]);
   const More = useMemo(() => getMore(), []);
 
   return (
@@ -55,14 +65,16 @@ export function InnerSidebarCollapsed({
             <LogoDice className="size-4" />
           </Button>
 
-          <Button
-            variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
-            onClick={() => router.push("/sports")}
-            className="!aspect-square size-auto"
-            size="xs"
-          >
-            <Sports className="size-4" />
-          </Button>
+          {!useAlternative && (
+            <Button
+              variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
+              onClick={() => router.push("/sports")}
+              className="!aspect-square size-auto"
+              size="xs"
+            >
+              <Sports className="size-4" />
+            </Button>
+          )}
         </div>
 
         {/* Rewards */}

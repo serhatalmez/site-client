@@ -73,10 +73,15 @@ const alternativeGameLinks = [
     mobileWeight: 99,
   },
   {
+    name: "Upgrader",
+    imagePath: "/assets/house_games/upgrader.webp",
+    path: "/upgrader",
+    mobileWeight: 0,  
+  },
+  {
     name: "Cases",
     imagePath: "/assets/house_games/cases.webp",
     path: "/cases",
-    isComingSoon: false,
     mobileWeight: 0,
   },
 ];
@@ -128,7 +133,11 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
 
         <CarouselCard
           mode="carousel"
-          carouselContent={["sports_betting", "leaderboard", "coldzera", "play_today", "proycon"]}
+          carouselContent={
+            useAlternative
+              ? ["leaderboard", "coldzera", "play_today", "proycon"]
+              : ["sports_betting", "leaderboard", "coldzera", "play_today", "proycon"]
+          }
         />
       </div>
 
