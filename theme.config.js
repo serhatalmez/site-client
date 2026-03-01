@@ -43,7 +43,7 @@ const themes = {
         { id: "leaderboard", href: "/leaderboard" },
         { id: "vault", href: "?m=vault", needsAuth: true },
         { id: "redeem_code", href: "?m=redeem_affiliate", needsAuth: true },
-        { id: "support", href: "?a=support", hasAction: true },
+        { id: "support", href: "/support", hasAction: true },
       ],
       // Event cards configuration
       events: {
@@ -168,7 +168,7 @@ const themes = {
         { id: "leaderboard", href: "/leaderboard" },
         { id: "vault", href: "?m=vault" },
         { id: "redeem_code", href: "?m=redeem_affiliate" },
-        { id: "support", href: "?a=support", hasAction: true },
+        { id: "support", href: "/support", hasAction: true },
       ],
       // Event cards configuration
       events: {

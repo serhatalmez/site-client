@@ -7,6 +7,8 @@ import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
+import { SlidingNumber } from "@/components/sliding-number";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
 import { BattleMode, BattlePlayerMode } from "@/features/battles/constants";
@@ -18,8 +20,6 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
-import { CoinDisplayer } from "@/components/coin-displayer";
-import { SlidingNumber } from "@/components/sliding-number";
 
 export function CreateBattleFooter() {
   const router = useRouter();
@@ -100,7 +100,7 @@ export function CreateBattleFooter() {
           selectedVersus: BattlePlayerMode.ONE_V_ONE,
           selectedMode: BattleMode.NORMAL,
           isPrivate: false,
-          isGoldenSpin: false,
+          isGoldenSpin: true,
           isFastSpin: false,
           isFunded: false,
           isDiscounted: false,

@@ -162,6 +162,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                   users={message.additionalData.users}
                   game={message.additionalData.game.type}
                   prize={message.additionalData.prize}
+                  redirectTo={message.additionalData.game.redirectTo}
                 />
               )}
 

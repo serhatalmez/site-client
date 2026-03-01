@@ -2682,7 +2682,7 @@ msgstr "You have received "
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx
 msgid "notification.leaderboard_reward_suffix"
-msgstr " for placing #{place} in the weekly leaderboard"
+msgstr " for placing #{place} in the leaderboard"
 
 #. js-lingui-explicit-id
 #: src/lib/parseNotification.tsx

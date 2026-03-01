@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { levelData } from "@/features/app/constants/level";
 import TierLocked from "@/icons/tier_locked.svg";
 import { cn } from "@/lib/utils";
-import { rankToColor } from "@/utils/role-to-color";
 import type { LevelInfo, LevelTier } from "@/types/level";
+import { rankToColor } from "@/utils/role-to-color";
 interface RankCase {
   id: string;
   name: string;
@@ -52,7 +52,7 @@ const RankCases: React.FC<RankCasesProps> = ({
         id: level.tier.toLowerCase(),
         name: level.tier,
         gradientColor: rankToColor(level.tier),
-        iconUrl: rankKeysData[level.tier.toLowerCase()]?.imageUrl,
+        iconUrl: `/assets/ranks/${level.level}.webp`,
         requirement: level.xp === 0 ? "New User" : String(level.xp),
         unlockXP: level.xp,
         rakebackPercentage: 15,

@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { i18n } from "@lingui/core";
 import Link from "next/link";
-import { usePathname , useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -35,7 +35,7 @@ export function SidebarMenuSectionThemeB({
   const { isDesktop } = useDeviceSize();
 
   const isMessageDescriptorTitle = isMessageDescriptor(title!);
-  
+
   return (
     <div className="space-y-2">
       {title && (
@@ -51,10 +51,7 @@ export function SidebarMenuSectionThemeB({
       <div className="space-y-1">
         {Array.isArray(items)
           ? items.map((item) => (
-              <div
-                key={item.name.id}
-                className="w-full"
-              >
+              <div key={item.name.id} className="w-full">
                 <Link
                   href={item.href}
                   className={cn(
@@ -76,16 +73,9 @@ export function SidebarMenuSectionThemeB({
                       : "false"
                   }
                   onClick={(e) => {
-                    
                     if ((needsAuth || item.needsAuth) && !me) {
                       e.preventDefault();
-                      router.push("?m=sso_modal"); 
-                      return;
-                    }
-
-                    if (item.href === "?a=support") {
-                      e.preventDefault();
-                      item.action?.();
+                      router.push("?m=sso_modal");
                       return;
                     }
 
@@ -114,9 +104,7 @@ export function SidebarMenuSectionThemeB({
                         "group-aria-[current=true]/section:text-primary",
                       )}
                     >
-                      {item.href === "?a=support"
-                        ? "Support"
-                        : i18n._(item.name)}
+                      {item.href === "/support" ? "Support" : i18n._(item.name)}
                     </span>
                     {item.description && (
                       <span className="truncate text-xs text-light-3">

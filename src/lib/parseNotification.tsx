@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 
+import { CoinDisplayer } from "@/components/coin-displayer";
 import { LevelArea } from "@/components/level-area";
 import {
   NOTIFICATION_CODE_TEXTS,
@@ -10,7 +11,6 @@ import { NotificationCodeEnum } from "@/features/notification/types";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 import { LevelToTier } from "@/utils/level-to-tier";
-import { CoinDisplayer } from "@/components/coin-displayer";
 
 const parseNotification = (notification: NotificationInterface) => {
   if (notification.additionalData) {
@@ -114,7 +114,7 @@ const parseNotification = (notification: NotificationInterface) => {
             <CoinDisplayer className="mx-1" amount={amount} size="sm" />
             <Trans id="notification.leaderboard_reward_suffix">
               {" "}
-              for placing #{place} in the weekly leaderboard
+              for placing #{place} in the leaderboard
             </Trans>
           </>
         );
