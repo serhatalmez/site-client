@@ -1,3 +1,4 @@
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import {
   CryptoTransactionMetadataInterface,
   FeaturedAndNormalMethodInterface,
@@ -32,8 +33,10 @@ const CashierDeposit = ({
     cryptoMethods,
   },
 }: CashierDepositProps) => {
+  const { isMobile } = useDeviceSize();
   if (currentMethod && currentMethod.category !== "CRYPTO") return null;
-
+  if (isMobile && currentMethod && currentMethod.category === "CRYPTO")
+    return null;
   return (
     <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
       <div className="flex animate-fade-in flex-col gap-4">

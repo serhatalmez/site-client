@@ -261,7 +261,6 @@ const Cashier = () => {
 
     setCurrentMethodId(targetMethodId);
   };
-  
 
   // Effects
   useEffect(() => {
@@ -549,7 +548,10 @@ const Cashier = () => {
           />
         )}
         {cashierType === "DEPOSIT" && currentMethod?.category === "CRYPTO" && (
-          <CryptoDeposit method={currentMethod as WalletCryptoMethodType} />
+          <CryptoDeposit
+            method={currentMethod as WalletCryptoMethodType}
+            onBack={() => setCurrentMethodId("")}
+          />
         )}
       </div>
     </Modal>
