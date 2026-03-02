@@ -51,6 +51,15 @@ export function AppChat() {
   });
 
   const chatContainerRef = useRef<HTMLDivElement>(null);
+  const isAtBottomRef = useRef<boolean>(true);
+
+  const handleScroll = useCallback(() => {
+    if (chatContainerRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = chatContainerRef.current;
+      const threshold = 50;
+      isAtBottomRef.current = scrollHeight - scrollTop - clientHeight <= threshold;
+    }
+  }, []);
 
   // we can add this to make a gay ah new message button like to scroll to the bottom
   const scrollToBottom = useCallback(
@@ -113,7 +122,7 @@ export function AppChat() {
   }, [messagesData]);
 
   useEffect(() => {
-    if (messages.length > 0) {
+    if (messages.length > 0 && isAtBottomRef.current) {
       scrollToBottom("instant");
     }
   }, [messages, scrollToBottom]);
@@ -213,6 +222,7 @@ export function AppChat() {
           <div className="relative flex w-full flex-col items-center gap-2 px-0">
             <div
               ref={chatContainerRef}
+              onScroll={handleScroll}
               className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
             >
               {messages.map((message, i) => (
