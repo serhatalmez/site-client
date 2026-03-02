@@ -3,6 +3,7 @@ import { Header } from "./components/header";
 import { CreationCase } from "../battles/create/components/creation-case";
 import Link from "next/link";
 import { msg } from "@lingui/core/macro";
+import { unstable_cache } from "next/cache";
 import {
   PRICE_RANGE_OPTIONS,
   RISK_OPTIONS,
@@ -17,7 +18,11 @@ export default async function CasesPage(props: {
     risk?: keyof typeof RISK_OPTIONS;
   }>;
 }) {
-  const data = await getCases();
+  const data = await unstable_cache(
+    () => getCases(),
+    ["cases"],
+    { revalidate: 300 }
+  )();
   const searchParams = await props.searchParams;
 
   const filteredAndSortedCases =
