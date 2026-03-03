@@ -19,36 +19,40 @@ import { cn } from "@/lib/utils";
 const offers = [
   {
     id: 1,
-    title: "+5% Deposit Bonus",
+    title: "Deposit Bonus",
     description:
       "Receive a 5% bonus on your first deposit and all future deposits.",
     image: "/assets/rewards/referral/deposit-bonus.png",
     type: "DEPOSIT_BONUS",
+    noButton: true,
   },
   {
     id: 2,
-    title: "Free Caramel Case",
+    title: "Caramel Case",
     description:
       "After your first deposit, receive a key to unlock this exclusive case! This offer is available once per account.",
     image: "https://cdn.csgold.bet/assets/v2/cases-compressed/caramel.webp",
     type: "FREE_CASE",
+    buttonAction: "caramel_case",
   },
   {
     id: 3,
-    title: "Free Golden Beach Case",
+    title: "Golden Beach Case",
     description:
       "After your first deposit, receive a key to unlock this exclusive case! This offer is available once per account.",
     image:
       "https://cdn.csgold.bet/assets/v2/cases-compressed/golden_beach.webp",
     type: "FREE_CASE",
+    buttonAction: "golden_beach_case",
   },
   {
     id: 4,
-    title: "Free Opulent Case",
+    title: "Opulent Case",
     description:
       "After your first deposit, receive a key to unlock this exclusive case! This offer is available once per account.",
     image: "https://cdn.csgold.bet/assets/v2/cases-compressed/opulent.webp",
     type: "FREE_CASE",
+    buttonAction: "opulent_case",
   },
 ];
 
@@ -192,35 +196,43 @@ const AffiliateCodePage = () => {
           {offers.map((offer, index) => (
             <div
               key={index}
-              className="flex flex-col items-center gap-3 rounded-lg bg-dark-1 p-3 xs:flex-row sm:gap-4"
+              className="flex items-center justify-between rounded-lg bg-dark-1 p-3"
             >
-              <div className="size-14 shrink-0 overflow-hidden">
-                <Image
-                  src={offer.image}
-                  alt={offer.title}
-                  width={200}
-                  height={165}
-                  // if its not first child, pb-2
-                  className={cn(
-                    "size-full scale-[1.35] object-contain",
-                    offer.type === "FREE_CASE" && "pb-3",
-                    offer.type === "DEPOSIT_BONUS" && "scale-100",
-                  )}
-                />
+              <div className="flex items-center gap-4">
+                <div className="size-14 shrink-0 overflow-hidden">
+                  <Image
+                    src={offer.image}
+                    alt={offer.title}
+                    width={200}
+                    height={165}
+                    // if its not first child, pb-2
+                    className={cn(
+                      "size-full scale-[1.35] object-contain",
+                      offer.type === "FREE_CASE" && "pb-3",
+                      offer.type === "DEPOSIT_BONUS" && "scale-100",
+                    )}
+                  />
+                </div>
+                <div className="flex flex-col gap-1 text-center xs:text-left sm:gap-2">
+                  <h3 className="text-sm font-bold">
+                    <span className="text-light-1">{offer.title}</span>
+                  </h3>
+                  <p className="text-xs font-semibold text-light-4">
+                    {offer.description}
+                  </p>
+                </div>
               </div>
-              <div className="flex flex-col gap-1 text-center xs:text-left sm:gap-2">
-                <h3 className="text-sm font-semibold sm:text-base">
-                  <span className="text-primary">
-                    {offer.title.split(" ")[0]}
-                  </span>{" "}
-                  <span className="text-light-1">
-                    {offer.title.split(" ").slice(1).join(" ")}
-                  </span>
-                </h3>
-                <p className="text-xs text-light-2 sm:text-sm">
-                  {offer.description}
-                </p>
-              </div>
+              {/* {!offer.noButton && (
+                <Button
+                  variant={"green"}
+                  onClick={handleRedeemCode}
+                  disabled={!affiliateCode.trim() || isSubmitting}
+                  loading={isSubmitting}
+                  className="px-6"
+                >
+                  Claim
+                </Button>
+              )} */}
             </div>
           ))}
         </div>
