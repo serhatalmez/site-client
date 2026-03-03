@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
+import { ChevronLeft, Loader2 } from "lucide-react";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
@@ -23,9 +23,10 @@ import WarningBanner from "./cashier-warning-banner";
 
 interface CryptoDepositProps {
   method: WalletCryptoMethodType;
+  onBack: () => void;
 }
 
-const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
+const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method, onBack }) => {
   const [selectedNetworkId, setSelectedNetworkId] = useState<string>(
     method.networks[0].id,
   );
@@ -56,9 +57,16 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
   }, [cryptoAddressQuery.data]);
 
   return (
-    <div className="flex h-auto animate-slide-in-right flex-col justify-between gap-4 bg-dark-2 p-4 max-md:order-1 max-md:pb-8 md:w-96">
+    <div className="flex h-auto animate-slide-in-right flex-col justify-between gap-4 bg-dark-2 p-4 max-md:order-1 max-md:-mt-4 max-md:pb-8 md:w-96">
+      <div className="flex md:hidden">
+        <Button variant="link" size="sm" onClick={onBack}>
+          <ChevronLeft />
+          Back
+        </Button>
+      </div>
+
       <div className="flex aspect-square items-center justify-center rounded-3xl border border-dark-1 bg-dark-3 p-6">
-        <div className="flex aspect-square size-[192px] items-center justify-center">
+        <div className="flex aspect-square size-[192px] items-center justify-center max-md:size-32">
           {cryptoAddressQuery.isLoading ? (
             <Loader2 className="size-12 animate-spin text-primary" />
           ) : (
