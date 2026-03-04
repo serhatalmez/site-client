@@ -92,8 +92,8 @@ export function SidebarMenuSectionThemeB({
                   {item.icon && (
                     <item.icon
                       className={cn(
-                        "!size-6 min-w-fit text-light-3 transition-colors",
-                        "group-hover/section:text-primary group-aria-[current=true]/section:text-primary group-data-[collapsible=icon]:!size-4",
+                        "size-6! min-w-fit text-light-3 transition-colors",
+                        "group-hover/section:text-primary group-aria-current/section:text-primary group-data-[collapsible=icon]:size-4!",
                       )}
                     />
                   )}
@@ -101,7 +101,7 @@ export function SidebarMenuSectionThemeB({
                     <span
                       className={cn(
                         "truncate text-sm font-bold text-light-1",
-                        "group-aria-[current=true]/section:text-primary",
+                        "group-aria-current/section:text-primary",
                       )}
                     >
                       {item.href === "/support" ? "Support" : i18n._(item.name)}

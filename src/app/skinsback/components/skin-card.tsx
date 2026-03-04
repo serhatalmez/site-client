@@ -120,7 +120,7 @@ const SkinCard = ({
 
   return (
     <div
-      className="duration-[400ms] group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-[linear-gradient(145deg,#14161e_0%,#1c1f2b_100%)] drop-shadow-sm transition-all hover:translate-y-[-4px] hover:[box-shadow:0_0_30px_color-mix(in_srgb,var(--rarity-color)_15%,transparent)]"
+      className="duration-400 group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-[linear-gradient(145deg,#14161e_0%,#1c1f2b_100%)] drop-shadow-xs transition-all hover:translate-y-[-4px] hover:[box-shadow:0_0_30px_color-mix(in_srgb,var(--rarity-color)_15%,transparent)]"
       onClick={() => addToCart(skin)}
       style={
         {
@@ -133,14 +133,14 @@ const SkinCard = ({
         <div className="absolute left-2.5 top-2.5 z-10 flex gap-1.5">
           {isStatTrak && (
             <span
-              className="rounded bg-[linear-gradient(135deg,#cf6a32,#e68a3e)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_2px_8px_rgba(207,106,50,0.4)]"
+              className="rounded-sm bg-[linear-gradient(135deg,#cf6a32,#e68a3e)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_2px_8px_rgba(207,106,50,0.4)]"
             >
               StatTrak™
             </span>
           )}
           {isSouvenir && (
             <span
-              className="rounded bg-[linear-gradient(135deg,#ffd700,#ffb800)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1a1a1a] shadow-[0_2px_8px_rgba(255,215,0,0.3)]"
+              className="rounded-sm bg-[linear-gradient(135deg,#ffd700,#ffb800)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1a1a1a] shadow-[0_2px_8px_rgba(255,215,0,0.3)]"
             >
               Souvenir
             </span>
@@ -149,9 +149,9 @@ const SkinCard = ({
       )}
 
       <div className="relative flex h-[160px] items-center justify-center overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 z-2 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
 
-        <div className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center">
+        <div className="pointer-events-none absolute inset-0 z-1 flex items-center justify-center">
           <span
             className="absolute size-[90px] rounded-full opacity-20 blur-2xl"
             style={{ backgroundColor: rarityColor }}
@@ -174,11 +174,11 @@ const SkinCard = ({
           }
           src={imageUrl}
           alt={skin.name}
-          className="relative z-[3] object-scale-down drop-shadow-[8px_8px_4px_#080808]"
+          className="relative z-3 object-scale-down drop-shadow-[8px_8px_4px_#080808]"
         />
 
         {skin.stickers && skin.stickers.length > 0 && (
-          <div className="absolute right-2 top-2 z-[3] flex flex-col gap-1">
+          <div className="absolute right-2 top-2 z-3 flex flex-col gap-1">
             {skin.stickers.map((sticker, index) => (
               <Image
                 key={index}

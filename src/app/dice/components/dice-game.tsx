@@ -105,7 +105,7 @@ const DiceGame = ({
       </div>
 
       {/* Main Dice Game Area */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center !pr-6">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center pr-6!">
         <div className="relative mt-4 h-16 w-full rounded-3xl border border-[#262A2F] bg-dark-6">
           <div className="flex h-full items-center justify-center px-4">
             <div
@@ -214,7 +214,7 @@ const DiceGame = ({
         </div>
       </div>
 
-      <div className="relative z-10 flex w-full items-end justify-between gap-2.5 !pr-6">
+      <div className="relative z-10 flex w-full items-end justify-between gap-2.5 pr-6!">
         <div className="flex w-full flex-col gap-3">
           <div className="text-xs font-semibold text-light-4">Multiplier</div>
           <div className="flex items-center gap-1 rounded-lg bg-dark-1 p-2 transition-colors duration-200 hover:bg-dark-6">

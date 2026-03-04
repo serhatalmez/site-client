@@ -7,7 +7,7 @@ import UserSafety from "@/icons/safe.svg";
 const GameRulesCards = {
   CHAT: {
     title: msg`Chat Rules`,
-    className: "md:!max-w-[610px]",
+    className: "md:max-w-[610px]!",
     features: [
       { icon: UserSafety, text: msg`Safe Environment` },
       { icon: Support, text: msg`24/7 Moderation` },

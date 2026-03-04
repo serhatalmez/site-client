@@ -6,7 +6,7 @@ import { memo } from "react";
 const ColorCounterSkeleton = memo(() => (
   <div className="flex items-center justify-between gap-1.5">
     <div className="size-4 animate-pulse rounded-full bg-dark-1" />
-    <div className="h-4 w-6 animate-pulse rounded bg-dark-1" />
+    <div className="h-4 w-6 animate-pulse rounded-sm bg-dark-1" />
   </div>
 ));
 

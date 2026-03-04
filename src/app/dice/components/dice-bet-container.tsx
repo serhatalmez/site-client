@@ -55,7 +55,7 @@ const DiceBetContainer = ({
   const minBet = 0.1;
 
   return (
-    <div className="flex w-full flex-col gap-6 p-6 md:!max-w-[360px] ">
+    <div className="flex w-full flex-col gap-6 p-6 md:max-w-[360px]! ">
       <Tabs
         tabs={[
           {
@@ -117,7 +117,7 @@ const DiceBetContainer = ({
                 containerClassName="w-full"
                 tabsClassName="h-fit"
                 disabled={inputDisabled}
-                buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
+                buttonClassName="h-9 py-0! px-3! grow-[unset]!"
                 currentIndex={autoBetSettings.onWin.action === "reset" ? 0 : 1}
                 onTabChange={(index: number) => {
                   setAutoBetSettings({
@@ -146,7 +146,7 @@ const DiceBetContainer = ({
                       },
                     });
                   }}
-                  className="w-full bg-dark-6  !p-0 text-center"
+                  className="w-full bg-dark-6  p-0! text-center"
                   disabled={inputDisabled || isAutoBetting}
                 />
               </div>
@@ -176,7 +176,7 @@ const DiceBetContainer = ({
                 disabled={inputDisabled}
                 containerClassName="w-full"
                 tabsClassName="h-fit"
-                buttonClassName="h-9 !py-0 !px-3 !flex-grow-[unset]"
+                buttonClassName="h-9 py-0! px-3! grow-[unset]!"
                 currentIndex={autoBetSettings.onLoss.action === "reset" ? 0 : 1}
                 onTabChange={(index: number) => {
                   setAutoBetSettings({
@@ -205,7 +205,7 @@ const DiceBetContainer = ({
                       },
                     });
                   }}
-                  className="w-full bg-dark-6  !p-0 text-center"
+                  className="w-full bg-dark-6  p-0! text-center"
                   disabled={inputDisabled || isAutoBetting}
                 />
               </div>
@@ -234,7 +234,7 @@ const DiceBetContainer = ({
         className={
           isAutoBetting
             ? "!bg-red-5 w-full rounded-lg"
-            : "w-full rounded-lg !bg-green-5"
+            : "w-full rounded-lg bg-green-5!"
         }
         loading={isPlaceBetLoading && !isAutoBetting}
         onClick={() => {

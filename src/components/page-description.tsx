@@ -21,7 +21,7 @@ export default function PageDescription({ data, faqData }: Props) {
   const rightBlocks = allBlocks.slice(midPoint);
 
   return (
-    <div className="group relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-dark-3 p-6 shadow-lg backdrop-blur-sm">
+    <div className="group relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-dark-3 p-6 shadow-lg backdrop-blur-xs">
       <input type="checkbox" id="desc-expand-toggle" className="hidden" />
 
       <div className="relative max-h-[200px] overflow-hidden transition-[max-height] duration-500 ease-in-out group-has-[#desc-expand-toggle:checked]:max-h-full">
@@ -76,7 +76,7 @@ export default function PageDescription({ data, faqData }: Props) {
         )}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-dark-3 to-transparent transition-opacity duration-300 group-has-[#desc-expand-toggle:checked]:opacity-0" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-dark-3 to-transparent transition-opacity duration-300 group-has-[#desc-expand-toggle:checked]:opacity-0" />
       </div>
 
       <div className="relative z-10 flex justify-center">

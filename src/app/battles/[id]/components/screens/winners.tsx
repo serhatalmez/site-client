@@ -22,7 +22,7 @@ export default function Winners({
   return (
     <div
       className={cn(
-        "z-[100] flex items-center gap-8 text-sm font-semibold text-white",
+        "z-100 flex items-center gap-8 text-sm font-semibold text-white",
         winnerUsers.length > 2 && "flex-wrap justify-center",
       )}
     >

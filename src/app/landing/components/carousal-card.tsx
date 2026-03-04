@@ -35,8 +35,8 @@ const CustomIndicator = () => {
             setIndex(i);
           }}
           className={cn(
-            "!h-2 !w-2 !min-w-0 !p-0 rounded-full transition-all duration-300",
-            index === i ? "!bg-white" : "!bg-white/40 hover:!bg-white/60",
+            "h-2! w-2! min-w-0! p-0! rounded-full transition-all duration-300",
+            index === i ? "bg-white!" : "bg-white/40! hover:bg-white/60!",
           )}
         />
       ))}
@@ -59,12 +59,12 @@ const CarouselCard = ({
       badge: {
         text: "Welcome",
         className:
-          "text-light-2 bg-light-2/10 shadow-[inset_0px_1px_0px_rgba(186,_206,_255,_0.1)]",
+          "text-light-2 bg-light-2/10 shadow-[inset_0px_1px_0px_rgba(186,206,255,0.1)]",
       },
       title: "The Best Unboxing Experience",
       button: {
         variant: "brokenWhite" as const,
-        icon: <Steam className="!size-[16px]" />,
+        icon: <Steam className="size-[16px]!" />,
         text: "Login",
         onClick: () => {
           loginModal.openModal({ mode: "login" });
@@ -79,7 +79,7 @@ const CarouselCard = ({
       badge: {
         text: "Now Live",
         className:
-          "text-green-5 bg-green-5/10 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]",
+          "text-green-5 bg-green-5/10 shadow-[inset_0px_1px_0px_rgba(0,255,106,0.1)]",
       },
       title: "Sports Betting",
       button: {
@@ -98,7 +98,7 @@ const CarouselCard = ({
       badge: {
         text: "Partnership",
         className:
-          "text-[#FF2F71] bg-[#FF0051]/10 shadow-[inset_0px_1px_0px_rgba(255,_63,_113,_0.1)]",
+          "text-[#FF2F71] bg-[#FF0051]/10 shadow-[inset_0px_1px_0px_rgba(255,63,113,0.1)]",
       },
       title: "Coldzera Official Partner",
       button: {
@@ -117,7 +117,7 @@ const CarouselCard = ({
       badge: {
         text: "Partnership",
         className:
-          "text-[#FFC12C] bg-[#E4A50C]/10 shadow-[inset_0px_1px_0px_rgba(255,_193,_44,_0.1)]",
+          "text-[#FFC12C] bg-[#E4A50C]/10 shadow-[inset_0px_1px_0px_rgba(255,193,44,0.1)]",
       },
       title: "Procyon Official Partner",
       button: {
@@ -136,7 +136,7 @@ const CarouselCard = ({
       badge: {
         text: "No Purchase Required",
         className:
-          "text-[#00FF6A] bg-[#00FF6A]/10 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]",
+          "text-[#00FF6A] bg-[#00FF6A]/10 shadow-[inset_0px_1px_0px_rgba(0,255,106,0.1)]",
         icon: <NoPurchase className="text-[#00FF6A]" />,
       },
       title: "Play For Free Today",
@@ -149,18 +149,18 @@ const CarouselCard = ({
       badge: {
         text: "Join Today",
         className:
-          "text-[#FFC12C] bg-[#FFC12C]/10 shadow-[inset_0px_1px_0px_rgba(255,_193,_44,_0.1)]",
+          "text-[#FFC12C] bg-[#FFC12C]/10 shadow-[inset_0px_1px_0px_rgba(255,193,44,0.1)]",
       },
       title: (
         <span className="flex items-center gap-2">
-          <Coin className="!size-4" />
+          <Coin className="size-4!" />
           150,000 Up For Grabs
         </span>
       ),
       button: {
         variant: "green" as const,
         text: "Enter Now",
-        rightIcon: <ChevronDown className="!size-4 -rotate-90" />,
+        rightIcon: <ChevronDown className="size-4! -rotate-90" />,
         onClick: () => {
           router.push("/leaderboard");
         },
@@ -193,7 +193,7 @@ const CarouselCard = ({
               alt="Sports Betting"
               layout="fill"
               objectFit="cover"
-              className="object-right-top"
+              className="object-top-right"
             />
           </div>
         )}
@@ -231,7 +231,7 @@ const CarouselCard = ({
   if (mode === "carousel" && carouselContent.length > 0) {
     return (
       <Carousel
-        className="size-full overflow-hidden !p-0"
+        className="size-full overflow-hidden p-0!"
         autoSlide={true}
         autoSlideInterval={5000}
       >

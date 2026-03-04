@@ -162,7 +162,7 @@ const Vault = () => {
 
   return (
     <Modal
-      className="md:!w-[25rem]"
+      className="md:w-100!"
       isOpen={isOpen}
       onClose={closeModal}
       title={<Trans id="vault.gemVault">Gem Vault</Trans>}
@@ -298,7 +298,7 @@ const Vault = () => {
                       </Button>
                     </div>
                     {isLocked() && (
-                      <span className="mt-3 flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
+                      <span className="mt-3 flex w-full items-center gap-3 rounded-sm bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
                         <Lock className="size-3 text-red-500" />{" "}
                         <Trans id="vault.lockedUntil">Locked until</Trans>{" "}
                         {new Date(lockUntil).toLocaleString()}
@@ -364,7 +364,7 @@ const Vault = () => {
                       </Button>
                     </div>
                     {isLocked() && (
-                      <span className="flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
+                      <span className="flex w-full items-center gap-3 rounded-sm bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
                         <Lock className="size-3 text-red-500" />{" "}
                         <Trans id="vault.lockedUntil">Locked until</Trans>{" "}
                         {new Date(lockUntil).toLocaleString()}

@@ -12,7 +12,7 @@ const VARIANT_COLORS = {
 } as const;
 
 const ARROW_BASE_CLASSES =
-  "absolute px-2 flex items-center justify-between [&>svg]:h-auto [&>svg]:!size-3.5 [&>svg]:text-[var(--spinner-selector-color)] ";
+  "absolute px-2 flex items-center justify-between [&>svg]:h-auto [&>svg]:size-3.5! [&>svg]:text-(--spinner-selector-color) ";
 
 interface SpinnerOverlayProps {
   variant?: "default" | "group" | "team" | "normal";
@@ -52,7 +52,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
       () =>
         cn(
           ARROW_BASE_CLASSES,
-          !vertical ? "h-full w-full flex-col" : "w-full h-full flex-row !py-4",
+          !vertical ? "h-full w-full flex-col" : "w-full h-full flex-row py-4!",
         ),
       [vertical],
     );
@@ -60,9 +60,9 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
     const contentClasses = useMemo(
       () =>
         cn(
-          "relative flex size-full items-center justify-center !overflow-hidden min-h-[350px] transition-height duration-300 ease-in-out",
+          "relative flex size-full items-center justify-center overflow-hidden! min-h-[350px] transition-height duration-300 ease-in-out",
           "flex-row",
-          twoRows && "grid !grid-cols-3",
+          twoRows && "grid grid-cols-3!",
         ),
       [],
     );
@@ -87,7 +87,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
                 <div
                   key={`divider-${index}`}
                   className={cn(
-                    "absolute w-px h-full bg-gradient-to-t from-transparent via-dark-1 to-transparent z-50",
+                    "absolute w-px h-full bg-linear-to-t from-transparent via-dark-1 to-transparent z-50",
                     hideSeparators && "hidden",
                   )}
                   style={{
@@ -104,7 +104,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
             //   <div
             //     key={`divider-${index}`}
             //     className={cn(
-            //       "w-px h-full bg-gradient-to-t from-transparent via-dark-1 to-transparent flex-shrink-0",
+            //       "w-px h-full bg-linear-to-t from-transparent via-dark-1 to-transparent shrink-0",
             //       hideSeparators && "hidden",
             //     )}
             //   />,
@@ -132,22 +132,22 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
           >
             <Arrow
               className={cn(
-                "absolute left-0 top-[25%] -translate-y-1/2 z-[999] rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
+                "absolute left-0 top-[25%] -translate-y-1/2 z-999 rotate-90 h-auto size-3.5! text-(--spinner-selector-color)",
               )}
             />
             <Arrow
               className={cn(
-                "absolute left-0 top-[75%] -translate-y-1/2 z-[999] rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
+                "absolute left-0 top-[75%] -translate-y-1/2 z-999 rotate-90 h-auto size-3.5! text-(--spinner-selector-color)",
               )}
             />
             <Arrow
               className={cn(
-                "absolute right-0 top-[25%] -translate-y-1/2 z-[999] -rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
+                "absolute right-0 top-[25%] -translate-y-1/2 z-999 -rotate-90 h-auto size-3.5! text-(--spinner-selector-color)",
               )}
             />
             <Arrow
               className={cn(
-                "absolute right-0 top-[75%] -translate-y-1/2 z-[999] -rotate-90 h-auto !size-3.5 text-[var(--spinner-selector-color)]",
+                "absolute right-0 top-[75%] -translate-y-1/2 z-999 -rotate-90 h-auto size-3.5! text-(--spinner-selector-color)",
               )}
             />
           </div>
@@ -156,10 +156,10 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
             <span className={arrowContainerClasses}>
               <Arrow
                 className={
-                  !vertical ? "z-[999] rotate-180" : "z-[999] rotate-90"
+                  !vertical ? "z-999 rotate-180" : "z-999 rotate-90"
                 }
               />
-              <Arrow className={!vertical ? "z-[999]" : "z-[999] -rotate-90"} />
+              <Arrow className={!vertical ? "z-999" : "z-999 -rotate-90"} />
             </span>
           </div>
         )}
@@ -171,7 +171,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
               {/* Horizontal divider for two rows */}
               <div
                 className={cn(
-                  "absolute left-0 top-1/2 w-full h-px bg-gradient-to-r from-transparent via-dark-1 to-transparent  z-50 -translate-y-1/2",
+                  "absolute left-0 top-1/2 w-full h-px bg-linear-to-r from-transparent via-dark-1 to-transparent  z-50 -translate-y-1/2",
                   hideSeparators && "hidden",
                 )}
               />

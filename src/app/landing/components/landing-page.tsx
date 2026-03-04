@@ -151,7 +151,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
             {(useAlternative ? alternativeGameLinks : gameLinks)
               .sort((a, b) => (isMobile ? b.mobileWeight - a.mobileWeight : 0))
               .map((game, index) => (
-                <CarouselItem key={index} className="flex-none !pt-2">
+                <CarouselItem key={index} className="flex-none pt-2!">
                   <GameCard
                     key={index}
                     title={game.name}

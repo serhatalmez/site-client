@@ -159,7 +159,7 @@ export function CreateBattleFooter() {
   };
 
   return (
-    <div className="flex size-full items-center justify-end rounded">
+    <div className="flex size-full items-center justify-end rounded-sm">
       <div className="flex gap-8">
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium text-light-3">

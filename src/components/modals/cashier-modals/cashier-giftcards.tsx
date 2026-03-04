@@ -130,7 +130,7 @@ const GiftcardContent = ({
                   </span>
                 </SelectValue>
               </SelectTrigger>
-              <SelectContent className="!w-[300px]">
+              <SelectContent className="w-[300px]!">
                 {GIFTCARD_PROVIDERS.slice(1, GIFTCARD_PROVIDERS.length).map(
                   (provider) => (
                     <SelectItem key={provider.name} value={provider.name}>

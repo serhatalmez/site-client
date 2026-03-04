@@ -286,7 +286,7 @@ export function BattlesClient() {
                   </span>
                 </div>
                 <div className="flex w-full items-center justify-end gap-2">
-                  <div className="flex items-center space-x-1 rounded p-1">
+                  <div className="flex items-center space-x-1 rounded-sm p-1">
                     <Button
                       aria-label="Go to previous page"
                       variant="ghost"
@@ -330,7 +330,7 @@ export function BattlesClient() {
               </div>
             </div>
           ) : (
-            <div className="flex h-40 w-full items-center justify-center rounded bg-dark-2">
+            <div className="flex h-40 w-full items-center justify-center rounded-sm bg-dark-2">
               <div className="text-center text-foreground">
                 <Trans id="battles.no_history">
                   There are no previous battles to show. Start by creating a new

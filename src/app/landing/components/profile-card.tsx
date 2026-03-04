@@ -54,7 +54,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ user }) => {
             <LevelArea
               level={user.currentLevel.level}
               rank={user.currentLevel.tier}
-              className="-ml-1.5 w-fit !p-0"
+              className="-ml-1.5 w-fit p-0!"
               showLevel
             />
           </div>

@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const switchVariants = cva(
-  "focus-visible:ring-ring peer inline-flex shrink-0 cursor-pointer items-center rounded-full bg-dark-1 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-green-4",
+  "focus-visible:ring-ring peer inline-flex shrink-0 cursor-pointer items-center rounded-full bg-dark-1 transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-green-4",
   {
     variants: {
       size: {

@@ -81,7 +81,7 @@ const RedeemCodeModal = () => {
       isOpen={redeemModal.isOpen}
       onClose={redeemModal.closeModal}
       title={t`Redeem Code`}
-      className="!overflow-hidden md:w-[390px]"
+      className="overflow-hidden! md:w-[390px]"
       contentClassName="overflow-hidden"
     >
       <Tabs
@@ -141,7 +141,7 @@ const RedeemCodeModal = () => {
                 </div>
 
                 <div className="z-50 flex w-full items-center gap-2">
-                  <div className="flex !max-h-10 flex-1 items-center rounded-lg bg-dark-2 p-3">
+                  <div className="flex max-h-10! flex-1 items-center rounded-lg bg-dark-2 p-3">
                     <Input
                       type="text"
                       onChange={(e) => setCode(e.target.value)}
@@ -198,7 +198,7 @@ const RedeemCodeModal = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="flex !max-h-10 flex-1 items-center rounded-lg bg-dark-2 p-3">
+                  <div className="flex max-h-10! flex-1 items-center rounded-lg bg-dark-2 p-3">
                     <Input
                       type="text"
                       onChange={(e) => setPromoCode(e.target.value)}

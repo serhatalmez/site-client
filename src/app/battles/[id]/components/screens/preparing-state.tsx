@@ -159,7 +159,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               loading={loading}
               onClick={handleFillBots}
               variant={"green"}
-              className="max-md:!text-xs relative z-50"
+              className="max-md:text-xs! relative z-50"
               size="sm"
             >
               <Bot className="size-[18px] max-md:hidden" />
@@ -170,7 +170,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           {localClientId === user.id && isSelf && playerCount === 1 && (
             <Button
               variant="link"
-              className="!font-medium p-2 relative z-50"
+              className="font-medium! p-2 relative z-50"
               onClick={handleCancelBattle}
             >
               <Trans id="battles.cancel.battle">Cancel Battle</Trans>
@@ -183,7 +183,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             <Button
               onClick={handleJoinBattle}
               size="sm"
-              className={cn(!isSelf && "md:min-w-24", "max-md:!text-xs")}
+              className={cn(!isSelf && "md:min-w-24", "max-md:text-xs!")}
               loading={loading}
             >
               <span className={cn(loading && "hidden")}>
@@ -194,7 +194,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           <Button
             onClick={isSelf ? handleFillBotOnSeat : handleJoinBattle}
             size="sm"
-            className={cn("max-md:!text-xs px-4 relative z-50")}
+            className={cn("max-md:text-xs! px-4 relative z-50")}
             loading={loading}
           >
             {isSelf ? (

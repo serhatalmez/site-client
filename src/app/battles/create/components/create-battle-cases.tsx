@@ -63,7 +63,7 @@ export function CreateBattleCases() {
         <Trans id="battle.create.cases">Cases</Trans>
       </span>
 
-      <div className="grid grid-cols-[repeat(auto-fill,_minmax(133px,_1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(160px,_1fr))]">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(133px,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(160px,1fr))]">
         <div
           className="relative z-10 flex h-[245.5px] w-full cursor-pointer flex-col items-center justify-center rounded-lg bg-dark-1 transition-all hover:bg-light-5"
           onClick={() => openModal("open")}

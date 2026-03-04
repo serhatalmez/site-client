@@ -94,7 +94,7 @@ const CreateBattleFormItemWPercentage = ({
       )}
     >
       {disabled && (
-        <div className="absolute left-0 top-0 z-50 flex size-full items-center justify-center rounded-lg bg-dark-2 p-4 text-center text-sm font-medium text-light-2 backdrop-blur">
+        <div className="absolute left-0 top-0 z-50 flex size-full items-center justify-center rounded-lg bg-dark-2 p-4 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
           {title}{" "}
           <Trans id="battle.item.percentage.create.mode_not_available">
             mode is not available.

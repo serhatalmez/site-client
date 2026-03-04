@@ -64,7 +64,7 @@ const SpinItem = ({
           className,
         )}
       >
-        <div className="absolute top-1/2 z-[100] mt-2 flex w-full items-center justify-center gap-1.5">
+        <div className="absolute top-1/2 z-100 mt-2 flex w-full items-center justify-center gap-1.5">
           {item.additionalData?.stickers?.map((sticker, index) => (
             <Imgproxy
               src={sticker.imageUrl}
@@ -94,7 +94,7 @@ const SpinItem = ({
           id={itemImgDivId}
           src={item.imageUrl}
           alt={`${item.name} skin`}
-          pictureClassName={"absolute z-[5] w-[56px] md:w-[130px]"}
+          pictureClassName={"absolute z-5 w-[56px] md:w-[130px]"}
         />
       </div>
     );
@@ -103,7 +103,7 @@ const SpinItem = ({
     <div className="flex items-center justify-center">
       <div
         className={cn(
-          "relative flex z-[9999] items-center justify-center h-[150px] w-[150px] rounded-full",
+          "relative flex z-9999 items-center justify-center h-[150px] w-[150px] rounded-full",
         )}
       >
         <video
@@ -116,8 +116,8 @@ const SpinItem = ({
           muted
           draggable={false}
           className={cn(
-            "absolute md:mt-0 mt-[-50px] z-[5] w-[66px] md:w-[130px]",
-            "invert-(0.02) absolute z-10 !bg-transparent",
+            "absolute md:mt-0 mt-[-50px] z-5 w-[66px] md:w-[130px]",
+            "invert-(0.02) absolute z-10 bg-transparent!",
           )}
           onLoadedMetadata={(e) => (e.currentTarget.currentTime = 0)}
           onEnded={(e) => {

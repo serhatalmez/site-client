@@ -17,7 +17,7 @@ export function ChatInputBattleBadge({
   return (
     <div
       className={cn(
-        "mx-1 p-2 rounded border",
+        "mx-1 p-2 rounded-sm border",
         !embedError && "bg-blue-500/10 border-blue-500/20",
         embedError && "bg-red-500/10 border-red-500/20",
       )}
@@ -25,7 +25,7 @@ export function ChatInputBattleBadge({
       <div className="flex items-center gap-2">
         <div
           className={cn(
-            "size-8 rounded flex items-center justify-center p-1",
+            "size-8 rounded-sm flex items-center justify-center p-1",
             !embedError && "bg-blue-500/20",
             embedError && "bg-red-500/20",
           )}

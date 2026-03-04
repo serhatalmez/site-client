@@ -105,7 +105,7 @@ function BattleFinished({
       </Button>
       <div
         className={
-          "absolute -top-[26rem] size-[36rem] rounded-full from-green-1/60 to-transparent bg-radient-circle-c"
+          "absolute -top-104 size-144 rounded-full from-green-1/60 to-transparent bg-radient-circle-c"
         }
         style={{
           WebkitMask:

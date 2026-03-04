@@ -43,7 +43,7 @@ const GameCardThemeC: React.FC<GameCardProps> = ({
             <ConfigurableSnow
               variant="4"
               size="small"
-              className="absolute left-0 top-1.5 z-0 !w-16 -translate-y-1/2"
+              className="absolute left-0 top-1.5 z-0 w-16! -translate-y-1/2"
             />
           )}
         </>
@@ -52,7 +52,7 @@ const GameCardThemeC: React.FC<GameCardProps> = ({
         src={imagePath}
         alt="Game mode"
         fill
-        className={`rounded-lg object-cover ${isComingSoon ? "blur-sm" : ""}`}
+        className={`rounded-lg object-cover ${isComingSoon ? "blur-xs" : ""}`}
       />
       {isComingSoon && (
         <div className="absolute inset-0 flex items-center justify-center rounded-lg ">

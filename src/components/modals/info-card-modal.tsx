@@ -127,7 +127,7 @@ const InfoCardModal = () => {
                   {gameInfo.features.map((feature, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex items-center justify-center gap-1.5 rounded bg-dark-1"
+                      className="shadow-gray flex items-center justify-center gap-1.5 rounded-sm bg-dark-1"
                     >
                       <feature.icon className="size-3.5 text-primary" />
                       <span className="text-xs leading-none text-light-2">
@@ -147,7 +147,7 @@ const InfoCardModal = () => {
                   {gameInfo.modes.map((mode, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-start justify-center rounded bg-dark-1 p-6 py-3"
+                      className="shadow-gray flex flex-col items-start justify-center rounded-sm bg-dark-1 p-6 py-3"
                     >
                       <p className="mb-1 text-white">
                         <Trans id={mode.nameId} message={mode.nameDefault} />
@@ -172,7 +172,7 @@ const InfoCardModal = () => {
                   {gameInfo.keyInfo.map((info, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
+                      className="shadow-gray flex flex-col items-center justify-center rounded-sm bg-dark-1"
                     >
                       <p className="mb-1 text-sm font-bold text-primary">
                         <Trans id={info.nameId} message={info.nameDefault} />
@@ -191,7 +191,7 @@ const InfoCardModal = () => {
                   {gameInfo.multipliers.map((mult, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
+                      className="shadow-gray flex flex-col items-center justify-center rounded-sm bg-dark-1"
                     >
                       <p className="text-sm text-white">
                         <Trans id={mult.nameId} message={mult.nameDefault} />
@@ -210,7 +210,7 @@ const InfoCardModal = () => {
                   {gameInfo.cards.map((card, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1 p-6 text-center"
+                      className="shadow-gray flex flex-col items-center justify-center rounded-sm bg-dark-1 p-6 text-center"
                     >
                       <p className="mb-1 text-sm text-white">
                         <Trans id={card.nameId} message={card.nameDefault} />
@@ -232,7 +232,7 @@ const InfoCardModal = () => {
                   {gameInfo.categories.map((category, index) => (
                     <div
                       key={index}
-                      className="shadow-gray rounded bg-dark-1 text-center"
+                      className="shadow-gray rounded-sm bg-dark-1 text-center"
                     >
                       <p className="text-sm text-white">
                         <Trans
@@ -263,7 +263,7 @@ const InfoCardModal = () => {
                   {gameInfo.pointSystem.map((info, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
+                      className="shadow-gray flex flex-col items-center justify-center rounded-sm bg-dark-1"
                     >
                       <p className="mb-1 text-sm font-bold text-primary">
                         <Trans id={info.nameId} message={info.nameDefault} />
@@ -314,7 +314,7 @@ const InfoCardModal = () => {
                   {gameInfo.tips.map((tip, index) => (
                     <div
                       key={index}
-                      className="shadow-gray flex flex-col items-center justify-center rounded bg-dark-1"
+                      className="shadow-gray flex flex-col items-center justify-center rounded-sm bg-dark-1"
                     >
                       <p className="text-sm text-white">
                         <Trans id={tip.nameId} message={tip.nameDefault} />
@@ -333,7 +333,7 @@ const InfoCardModal = () => {
                   {gameInfo.gameStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="rounded bg-dark-4 text-center transition-colors duration-200 hover:border-primary"
+                      className="rounded-sm bg-dark-4 text-center transition-colors duration-200 hover:border-primary"
                     >
                       <stat.icon className="mx-auto mb-2 size-5 text-primary" />
                       <p className="text-sm font-medium text-light-2">
@@ -350,7 +350,7 @@ const InfoCardModal = () => {
 
             {/* Rules */}
             {gameInfo.rules && (
-              <div className="shadow-gray flex flex-col gap-3 rounded bg-dark-1 p-6">
+              <div className="shadow-gray flex flex-col gap-3 rounded-sm bg-dark-1 p-6">
                 <Label className=" text-lg leading-none text-white">
                   <TransMacro id="info.card.modal.rules">Rules</TransMacro>
                 </Label>
@@ -386,14 +386,14 @@ const InfoCardModal = () => {
                   </TransMacro>
                 </p>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="shadow-gray rounded bg-dark-1 p-4">
+                  <div className="shadow-gray rounded-sm bg-dark-1 p-4">
                     <Label className="text-white">
                       {data.data.game || "Game"} ID
                     </Label>
                     <CopyableField text={data.data.id || ""} label="gameId" />
                   </div>
 
-                  <div className="shadow-gray rounded bg-dark-1 p-4">
+                  <div className="shadow-gray rounded-sm bg-dark-1 p-4">
                     <Label className="text-white"> EOS Block ID</Label>
                     <CopyableField
                       text={
@@ -405,7 +405,7 @@ const InfoCardModal = () => {
                   </div>
                 </div>
 
-                <div className="shadow-gray rounded bg-dark-1 p-4">
+                <div className="shadow-gray rounded-sm bg-dark-1 p-4">
                   <div className="space-y-2">
                     <div className="group">
                       <Label className="text-white">Server Seed</Label>

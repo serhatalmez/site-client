@@ -340,7 +340,7 @@ const ProbablyFair: React.FC = () => {
         <span className="text-2xl font-bold">Provably Fair</span>
       </div>
 
-      <div className="relative grid w-full grid-flow-row grid-cols-3 gap-3 rounded bg-dark-2 text-white shadow-dark-2-box lg:flex lg:w-fit lg:gap-2 lg:p-1">
+      <div className="relative grid w-full grid-flow-row grid-cols-3 gap-3 rounded-sm bg-dark-2 text-white shadow-dark-2-box lg:flex lg:w-fit lg:gap-2 lg:p-1">
         {verifiers.map((verifier, index) => (
           <Button
             variant={currentVerifierIndex === index ? "default" : "ghost"}

@@ -192,7 +192,7 @@ const SpinnerWithControls = ({
               name: `${i + 1}`,
               content: null,
             }))}
-            buttonClassName="!px-4"
+            buttonClassName="px-4!"
             containerClassName="w-full"
             variant="dark"
             disabled={state.isSpinning || isPending}

@@ -116,13 +116,13 @@ const DisplayUser = ({
               role={user.role}
               size={levelSize}
               showLevel={showLevel}
-              className="!bg-transparent !bg-[linear-gradient(180deg,_rgba(0%,_0%,_0%,_0%)_0%,_rgba(0%,_0%,_0%,_0%)_100%)] !p-0"
+              className="bg-transparent! bg-[linear-gradient(180deg,rgba(0%,0%,0%,0%)_0%,rgba(0%,0%,0%,0%)_100%)]! p-0!"
             />
           )
         )}
         {isAnon && (
           <div
-            className="flex aspect-square items-center justify-center rounded bg-gradient-to-b from-[#41485E] to-[#202430]"
+            className="flex aspect-square items-center justify-center rounded-sm bg-linear-to-b from-[#41485E] to-[#202430]"
             style={{
               width: avatarSize || 32,
             }}

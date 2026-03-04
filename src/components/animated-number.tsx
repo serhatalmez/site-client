@@ -85,7 +85,7 @@ export default function AnimatedNumber({
         showCoins && "mx-1",
       )}
     >
-      {showCoins && <Coin className="!size-3" />}
+      {showCoins && <Coin className="size-3!" />}
       {display}
     </div>
   );

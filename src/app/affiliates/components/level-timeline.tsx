@@ -25,9 +25,9 @@ function LevelTimeline({ affiliate }: { affiliate: IAffiliate }) {
           </>
         )}
       </div>
-      <div className="h-2 w-[200px] rounded bg-dark-1">
+      <div className="h-2 w-[200px] rounded-sm bg-dark-1">
         <div
-          className="h-2 rounded bg-[#EBB72B]"
+          className="h-2 rounded-sm bg-[#EBB72B]"
           style={{
             width: `${(affiliate.level || 1) * 20}%`,
           }}

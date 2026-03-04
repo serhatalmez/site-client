@@ -381,8 +381,8 @@ const Cashier = () => {
       }}
       showHeader={true}
       title={<Trans id="cashier.tittle.1">Wallet</Trans>}
-      className="max-w-[850px] overflow-visible !p-0 md:min-w-[850px]"
-      contentClassName="p-0 !overflow-visible"
+      className="max-w-[850px] overflow-visible p-0! md:min-w-[850px]"
+      contentClassName="p-0 overflow-visible!"
       fixed
       right={
         <Select value={region} onValueChange={setRegion}>
@@ -394,7 +394,7 @@ const Cashier = () => {
               </span>
             </SelectValue>
           </SelectTrigger>
-          <SelectContent className="!w-[300px]">
+          <SelectContent className="w-[300px]!">
             <FixedSizeList
               width={"100%"}
               height={400}

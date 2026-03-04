@@ -43,11 +43,11 @@ export function InnerSidebarCollapsed({
   const More = useMemo(() => getMore(), []);
 
   return (
-    <div className="flex h-full w-[var(--sidebar-close-width)] flex-col overflow-hidden">
+    <div className="flex h-full w-(--sidebar-close-width) flex-col overflow-hidden">
       {/* Header */}
       <div className="flex h-[80px] w-full shrink-0 flex-col items-center justify-center border-b border-dark-1 p-2 ">
         <Button variant="link" size="icon" onClick={onToggleSidebar}>
-          <SidebarIcon className="!size-4 text-light-3" />
+          <SidebarIcon className="size-4! text-light-3" />
         </Button>
       </div>
 
@@ -59,7 +59,7 @@ export function InnerSidebarCollapsed({
               !pathname?.startsWith("/sports") ? "white" : "ghost"
             }
             onClick={() => router.push("/")}
-            className="!aspect-square size-auto"
+            className="aspect-square! size-auto"
             size="xs"
           >
             <LogoDice className="size-4" />
@@ -69,7 +69,7 @@ export function InnerSidebarCollapsed({
             <Button
               variant={pathname?.startsWith("/sports") ? "white" : "ghost"}
               onClick={() => router.push("/sports")}
-              className="!aspect-square size-auto"
+              className="aspect-square! size-auto"
               size="xs"
             >
               <Sports className="size-4" />

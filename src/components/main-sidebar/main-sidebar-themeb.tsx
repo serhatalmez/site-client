@@ -108,7 +108,7 @@
 //       }
 //     >
 //       <Sidebar
-//         className="overflow-hidden bg-dark-3 !shadow-sidebarbox"
+//         className="overflow-hidden bg-dark-3 shadow-sidebarbox!"
 //         collapsible="icon"
 //         open={open}
 //         setOpen={(toggle) => toggleSidebar(toggle)}
@@ -116,20 +116,20 @@
 //       >
 //         <div
 //           className={cn(
-//             "flex h-[64px] flex-row items-center justify-end gap-3 px-6 w-full group-data-[collapsible=icon]:!px-2 transition-all duration-200",
+//             "flex h-[64px] flex-row items-center justify-end gap-3 px-6 w-full group-data-[collapsible=icon]:px-2! transition-all duration-200",
 //             "group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:gap-0",
 //           )}
 //         >
 //           <div className="flex h-[64px] gap-3 w-full items-center px-3 group-data-[collapsible=icon]:order-1">
 //             <Button variant="link" size="icon" onClick={() => toggleSidebar()}>
-//               <SidebarIcon className="!size-5" />
+//               <SidebarIcon className="size-5!" />
 //             </Button>
 //             <span className="text-sm text-light-2 group-data-[collapsible=icon]:hidden">
 //               Menu
 //             </span>
 //           </div>
 //         </div>
-//         <SidebarContent className="px-6 transition-all duration-200 group-data-[collapsible=icon]:!px-2">
+//         <SidebarContent className="px-6 transition-all duration-200 group-data-[collapsible=icon]:px-2!">
 //           <div
 //             className={cn(
 //               "hide-scrollbar overflow-y-auto overflow-x-hidden flex flex-col gap-4 pb-4",

@@ -102,7 +102,7 @@ const UpgraderItemsList = ({
             id: "upgrade.search.items",
             message: "Search items...",
           })}
-          className="h-fit w-full bg-dark-1 text-light-3 placeholder:text-light-4 focus:outline-none"
+          className="h-fit w-full bg-dark-1 text-light-3 placeholder:text-light-4 focus:outline-hidden"
           icon={Search}
           variant={"secondary"}
           value={searchQuery}

@@ -34,7 +34,7 @@ export const RISK_OPTIONS = {
   },
   LOW: {
     label: msg`Low Risk`,
-    selectedClassName: "focus:bg-green-4 !text-green-1",
+    selectedClassName: "focus:bg-green-4 text-green-1!",
     additionalData: {
       min: 0,
       max: 0.25,
@@ -43,7 +43,7 @@ export const RISK_OPTIONS = {
   },
   MEDIUM: {
     label: msg`Medium Risk`,
-    selectedClassName: "focus:bg-yellow-4  !text-yellow-1",
+    selectedClassName: "focus:bg-yellow-4  text-yellow-1!",
     additionalData: {
       min: 0.26,
       max: 0.5,
@@ -52,7 +52,7 @@ export const RISK_OPTIONS = {
   },
   HIGH: {
     label: msg`High Risk`,
-    selectedClassName: "focus:bg-orange-700 !text-orange-300",
+    selectedClassName: "focus:bg-orange-700 text-orange-300!",
     additionalData: {
       min: 0.51,
       max: 0.75,
@@ -61,7 +61,7 @@ export const RISK_OPTIONS = {
   },
   EXTREME: {
     label: msg`Extreme Risk`,
-    selectedClassName: "focus:bg-red-4 !text-red-2",
+    selectedClassName: "focus:bg-red-4 text-red-2!",
     additionalData: {
       min: 0.76,
       max: 1,

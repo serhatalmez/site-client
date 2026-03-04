@@ -71,7 +71,7 @@ export default function LeaderboardPage() {
                     0,
                   )}
                   animate
-                  className="max-md:!text-lg"
+                  className="max-md:text-lg!"
                   size={"3xl"}
                 />
                 <TextMorph as={"span"}>
@@ -79,7 +79,7 @@ export default function LeaderboardPage() {
                 </TextMorph>
               </h1>
 
-              <p className="max-w-screen-sm text-sm font-medium leading-6 text-light-4">
+              <p className="max-w-(--breakpoint-sm) text-sm font-medium leading-6 text-light-4">
                 {leaderboards[activeTab]?.metadata?.description ||
                   t`No description available.`}
               </p>

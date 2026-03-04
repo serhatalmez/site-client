@@ -175,7 +175,7 @@ const InspectRewardCard = () => {
       <SpinnerOverlay
         isSpinning={!data.inspecting}
         vertical={false}
-        className="!min-h-[270px]"
+        className="min-h-[270px]!"
       >
         {caseData && (
           <GameSpinner

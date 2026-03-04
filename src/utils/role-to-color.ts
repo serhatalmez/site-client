@@ -42,7 +42,7 @@ const rankToGradient = (rank: string) => {
     case "atlas":
       return "from-[#FF621E]";
     default:
-      return "from-[#fff]";
+      return "from-white";
   }
 };
 

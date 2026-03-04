@@ -108,7 +108,7 @@ const BattleBadges = ({
                 className={cn(
                   baseClass,
                   "size-[22px]",
-                  "bg-[#4EFFF3]/10 shadow-[inset_0_1px_0px_rgba(78,_255,_243,_0.1)]",
+                  "bg-[#4EFFF3]/10 shadow-[inset_0_1px_0px_rgba(78,255,243,0.1)]",
                 )}
               >
                 <Dice className="size-2.5 text-[#4EFFF3]" />

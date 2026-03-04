@@ -81,7 +81,7 @@ const RedeemCode = () => {
           onClick={() => {
             mutate(code);
           }}
-          className="-z-0 h-11"
+          className="z-0 h-11"
         >
           Redeem
         </Button>

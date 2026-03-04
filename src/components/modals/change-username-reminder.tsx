@@ -50,7 +50,7 @@ export default function ChangeUsernameReminder() {
 
   return (
     <Modal
-      className="md:w-[30rem]"
+      className="md:w-120"
       contentClassName="gap-1.5"
       isOpen={isOpen}
       onClose={() => {
@@ -80,7 +80,7 @@ export default function ChangeUsernameReminder() {
           <Button onClick={handleUsernameChange}>Change</Button>
         </div>
       </div>
-      <p className={"break-words text-xs font-medium text-light-4"}>
+      <p className={"wrap-break-word text-xs font-medium text-light-4"}>
         Your account is eligible for a username change. Please enter your new
         username. You will be able to change your username after 14 days.
       </p>

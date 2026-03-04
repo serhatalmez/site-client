@@ -62,7 +62,7 @@ const Rewards = () => {
     window.addEventListener("blur", handleWindowBlur);
 
     return () => {
-      window.removeEventListener("blur", handleWindowBlur);
+      window.removeEventListener("blur-sm", handleWindowBlur);
     };
   }, [inspectRewardCaseModal]);
 

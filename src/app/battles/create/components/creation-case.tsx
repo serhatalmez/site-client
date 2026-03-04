@@ -75,7 +75,7 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        `z-5 relative flex w-full min-w-0 flex-col !p-3 hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
+        `z-5 relative flex w-full min-w-0 flex-col p-3! hover:-translate-y-[3px] transition-transform duration-300 ease-in-out
         items-center cursor-pointer bg-dark-1 justify-center rounded-lg`,
         draggable && "cursor-move",
       )}
@@ -123,7 +123,7 @@ const CreationCase = ({
           {amount === undefined || amount <= 0 ? (
             <Button
               variant="default"
-              className="!h-8 w-full rounded-lg text-sm font-semibold"
+              className="h-8! w-full rounded-lg text-sm font-semibold"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
@@ -133,7 +133,7 @@ const CreationCase = ({
           ) : (
             <div
               className={twMerge(
-                "flex bg-dark-2 w-full items-center justify-between rounded-lg !h-9 min-w-0 p-2",
+                "flex bg-dark-2 w-full items-center justify-between rounded-lg h-9! min-w-0 p-2",
               )}
             >
               <Button
@@ -147,7 +147,7 @@ const CreationCase = ({
               <input
                 type="number"
                 value={amount || 0}
-                className="w-10 border-none bg-transparent text-center font-bold text-white outline-none"
+                className="w-10 border-none bg-transparent text-center font-bold text-white outline-hidden"
                 onChange={(e) => {
                   const newAmount = parseInt(e.target.value, 10);
 

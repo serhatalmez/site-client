@@ -385,7 +385,7 @@ const DebugContainer = ({
             type="checkbox"
             checked={toggle.checked}
             onChange={(e) => toggle.onChange(e.target.checked)}
-            className="size-3 rounded border-dark-3 bg-dark-2 text-primary focus:ring-primary"
+            className="size-3 rounded-sm border-dark-3 bg-dark-2 text-primary focus:ring-primary"
           />
           {toggle.label}
         </label>
@@ -400,7 +400,7 @@ const DebugContainer = ({
 
     const getButtonStyles = (variant: DebugButton["variant"] = "secondary") => {
       const baseStyles =
-        "px-2 py-1 text-xs font-medium rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+        "px-2 py-1 text-xs font-medium rounded-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
       switch (variant) {
         case "primary":
           return `${baseStyles} bg-blue-600 hover:bg-blue-700 text-white`;
@@ -433,7 +433,7 @@ const DebugContainer = ({
     <div
       ref={containerRef}
       className={cn(
-        "bg-dark-1/50 border border-dark-1 rounded-md backdrop-blur-sm z-50 pointer-events-auto text-gray-300 relative",
+        "bg-dark-1/50 border border-dark-1 rounded-md backdrop-blur-xs z-50 pointer-events-auto text-gray-300 relative",
         isDragging && "shadow-xl",
         isResizing && "shadow-lg select-none",
         className,
@@ -444,7 +444,7 @@ const DebugContainer = ({
       <div
         ref={titleRef}
         className={cn(
-          "sticky top-0 z-10 flex items-center justify-between rounded-t-md border-b border-dark-1 bg-dark-1/80 px-3 py-2 backdrop-blur-sm",
+          "sticky top-0 z-10 flex items-center justify-between rounded-t-md border-b border-dark-1 bg-dark-1/80 px-3 py-2 backdrop-blur-xs",
           draggable &&
             !isResizing &&
             (isDragging ? "cursor-grabbing" : "cursor-grab"),
@@ -545,7 +545,7 @@ const DebugContainer = ({
           {buttonList && (
             <div
               className={cn(
-                "sticky bottom-0 bg-dark-1/90 backdrop-blur-sm border-t border-gray-600 p-2 -m-3 mt-3 rounded-b-md",
+                "sticky bottom-0 bg-dark-1/90 backdrop-blur-xs border-t border-gray-600 p-2 -m-3 mt-3 rounded-b-md",
                 (data || (toggles && toggles.length > 0) || children) && "mt-3",
               )}
             >

@@ -135,7 +135,7 @@ function MinesClient() {
           <ConfigurableSnow
             variant="2" // center
             size="small"
-            className="absolute left-6 top-1 z-0 hidden !w-20 -translate-y-1/2 2xl:block"
+            className="absolute left-6 top-1 z-0 hidden w-20! -translate-y-1/2 2xl:block"
           />
         )}
         <div className="z-10 p-6 max-md:w-full md:min-w-[360px]">

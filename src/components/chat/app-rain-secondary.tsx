@@ -155,12 +155,12 @@ const RainPopupSecondary = () => {
 
   return (
     // box-shadow: 2px 0px 0px 0px #F33235 inset;
-    <div className="absolute top-14 z-20 flex w-full flex-col items-start border-light-2 bg-[#0A0D12] bg-[linear-gradient(0deg,_rgba(243,_50,_53,_0.15)_20%,_rgba(152,_158,_167,_0.1)_90.44%)] shadow-[2px_0px_0px_0px_#F33235_inset]">
+    <div className="absolute top-14 z-20 flex w-full flex-col items-start border-light-2 bg-[#0A0D12] bg-[linear-gradient(0deg,rgba(243,50,53,0.15)_20%,rgba(152,158,167,0.1)_90.44%)] shadow-[2px_0px_0px_0px_#F33235_inset]">
       {settings.eventMode === "xmas" && (
         <ConfigurableSnow
           variant="3" // center
           size="small"
-          className="absolute right-4 top-1 z-50 !w-24 -translate-y-1/2"
+          className="absolute right-4 top-1 z-50 w-24! -translate-y-1/2"
         />
       )}
       <div className="relative flex w-full items-start px-3 py-2">
@@ -186,7 +186,7 @@ const RainPopupSecondary = () => {
             <Coin />
             <AnimatedNumber
               value={rain.updatedPrize}
-              className="!mx-0 !text-sm"
+              className="mx-0! text-sm!"
             />
           </div>
         </div>

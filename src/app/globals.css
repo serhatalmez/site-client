@@ -1,270 +1,153 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@keyframes wiggleY {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
+@config '../../tailwind.config.js';
 
-:root {
-  --sb-track-color: transparent;
-  --sb-thumb-color: #ffffff;
-  --sb-size: 2px;
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
 
-  --ui-scale: 1;
-
-  --sidebar-close-width: 3.55rem;
-  --sidebar-open-width: 280px;
-  --chat-width: 320px;
-}
-
-::-webkit-scrollbar {
-  width: var(--sb-size);
-}
-
-::-webkit-scrollbar-track {
-  background: var(--sb-track-color);
-  border-radius: 16px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--sb-thumb-color);
-  border-radius: 16px;
-}
-
-/* on retina screens */
-@media (-webkit-min-device-pixel-ratio: 2) {
-  :root {
-    --sidebar-open-width: 260px;
-    --chat-width: 280px;
-  }
-}
-
-body,
-main {
-  scrollbar-gutter: stable;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  * {
-    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
-  }
-}
-
-html {
-  -webkit-font-smoothing: antialiased;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-body {
-  background: transparent;
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden !important;
-  text-rendering: optimizeLegibility !important;
-  -webkit-font-smoothing: antialiased !important;
-}
-
-::selection {
-  background: rgb(245, 190, 57);
-  color: black;
-  border-radius: 4px;
-}
-
-::-moz-selection {
-  background: rgb(245, 190, 57);
-  color: black;
-  border-radius: 4px;
-}
-
-* {
-  box-sizing: border-box;
-  outline: none !important;
-}
-
-img {
-  user-drag: none;
-  -webkit-user-drag: none;
-  user-select: none;
-}
-
-/* Line clamp utilities */
-.line-clamp-2 {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.line-clamp-3 {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-
-@keyframes blurPulse {
-  0% {
-    backdrop-filter: blur(2px);
-  }
-  30% {
-    backdrop-filter: blur(4px);
-  }
-  100% {
-    backdrop-filter: blur(3px);
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    transform: scale(0);
-    transform-origin: left;
-  }
-  to {
-    transform: scale(1);
-    transform-origin: left;
-  }
-}
-
-@keyframes scaleDownAndFadeIn {
-  from {
-    opacity: 0;
-    transform: scale(2);
-    transform-origin: center;
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-    transform-origin: center;
-  }
-}
-
-@keyframes scaleUpAndFadeOut {
-  from {
-    opacity: 1;
-    transform: scale(1);
-    transform-origin: center;
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.5);
-    transform-origin: center;
-  }
-}
-
-@keyframes floating {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-@keyframes scaleZeroAndFadeOut {
-  from {
-    opacity: 1;
-    transform: scale(1);
-    transform-origin: center;
-  }
-  to {
-    opacity: 0;
-    transform: scale(0);
-    transform-origin: center;
-  }
-}
-
-.blur-pulse {
-  animation: blurPulse 50ms linear;
-}
-
-@keyframes ripple {
-  0% {
-    transform: scale(0);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(2.5);
-    opacity: 0;
-  }
-}
-
-.ripple-effect {
-  animation: ripple 700ms linear;
-  pointer-events: none;
-  transform: scale(0);
-  position: absolute;
-  border-radius: 9999px;
-  background-color: rgba(99, 99, 99, 0.1);
-}
-
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
 @layer base {
-  :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 2%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 42 90% 59%;
-    --primary-foreground: 0 0% 7%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 42 90% 59%;
-    --accent-foreground: 0 0% 0%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 0 0% 6%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 2 90% 59%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
 }
 
-*:focus,
-input:focus,
-textarea:focus,
-select:focus,
-select {
-  outline: none;
-}
+@layer utilities {
+  @keyframes wiggleY {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
 
-input {
-  background: transparent;
-}
+  :root {
+    --sb-track-color: transparent;
+    --sb-thumb-color: #ffffff;
+    --sb-size: 2px;
 
-/* Chrome, Safari, Edge, Opera */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
+    --ui-scale: 1;
 
-/* Firefox */
-input[type="number"] {
-  -moz-appearance: textfield;
-  appearance: textfield;
+    --sidebar-close-width: 3.55rem;
+    --sidebar-open-width: 280px;
+    --chat-width: 320px;
+  }
+
+  ::-webkit-scrollbar {
+    width: var(--sb-size);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--sb-track-color);
+    border-radius: 16px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb-color);
+    border-radius: 16px;
+  }
+
+  /* on retina screens */
+  @media (-webkit-min-device-pixel-ratio: 2) {
+    :root {
+      --sidebar-open-width: 260px;
+      --chat-width: 280px;
+    }
+  }
+
+  body,
+  main {
+    scrollbar-gutter: stable;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    }
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden !important;
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+
+  ::selection {
+    background: rgb(245, 190, 57);
+    color: black;
+    border-radius: 4px;
+  }
+
+  ::-moz-selection {
+    background: rgb(245, 190, 57);
+    color: black;
+    border-radius: 4px;
+  }
+
+  * {
+    box-sizing: border-box;
+    outline: none !important;
+  }
+
+  img {
+    user-drag: none;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  @keyframes ripple {
+    0% {
+      transform: scale(0);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(2.5);
+      opacity: 0;
+    }
+  }
+
+  .ripple-effect {
+    animation: ripple 700ms linear;
+    pointer-events: none;
+    transform: scale(0);
+    position: absolute;
+    border-radius: 9999px;
+    background-color: rgba(99, 99, 99, 0.1);
+  }
 }
 
 .hide-scrollbar {
@@ -349,7 +232,6 @@ input[type="number"] {
 }
 
 @media (min-width: 1024px) {
-  
   .main-padding {
     max-width: 1280px;
     padding: 32px;
@@ -360,43 +242,6 @@ input[type="number"] {
   width: 100%;
   height: 100%;
   border: none;
-}
-
-.qr-border {
-  --b: 2px;
-  /* thickness of the border */
-  --c: #ffc91a;
-  /* color of the border */
-  --w: 30px;
-  /* width of border */
-  --r: 10px;
-  /* radius */
-  position: relative;
-}
-
-.qr-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--c, #ffc91a);
-  padding: var(--b);
-  border-radius: var(--r);
-  mask:
-    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) /
-      calc(100% - 2 * var(--w)) 100% repeat-y,
-    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100%
-      calc(100% - 2 * var(--w)) repeat-x,
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask:
-    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) /
-      calc(100% - 2 * var(--w)) 100% repeat-y,
-    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100%
-      calc(100% - 2 * var(--w)) repeat-x,
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
 }
 
 /* crisp-chatbox>div>div has data-chat-status with any data */
@@ -421,146 +266,4 @@ input[type="number"] {
   text-shadow:
     0 8px 0px #b2810a,
     0 -8px 0em #ffd753;
-}
-
-.mask-right {
-  mask-image: linear-gradient(to right, black, black 80%, transparent 100%);
-}
-
-.mask-down {
-  mask-image: linear-gradient(
-    to bottom,
-    black,
-    black 10%,
-    transparent 90%,
-    transparent 100%
-  );
-}
-
-/* http://meyerweb.com/eric/tools/css/reset/ 
-   v2.0 | 20110126
-   License: none (public domain)
-*/
-
-html,
-body,
-div,
-span,
-applet,
-object,
-iframe,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-blockquote,
-pre,
-a,
-abbr,
-acronym,
-address,
-big,
-cite,
-code,
-del,
-dfn,
-em,
-img,
-ins,
-kbd,
-q,
-s,
-samp,
-small,
-strike,
-strong,
-sub,
-sup,
-tt,
-var,
-b,
-u,
-i,
-center,
-dl,
-dt,
-dd,
-ol,
-ul,
-li,
-fieldset,
-form,
-label,
-legend,
-table,
-caption,
-tbody,
-tfoot,
-thead,
-tr,
-th,
-td,
-article,
-aside,
-canvas,
-details,
-embed,
-figure,
-figcaption,
-footer,
-header,
-hgroup,
-menu,
-nav,
-output,
-ruby,
-section,
-summary,
-time,
-mark,
-audio,
-video {
-  margin: 0;
-  padding: 0;
-  font-size: 100%;
-  font: inherit;
-}
-/* HTML5 display-role reset for older browsers */
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-hgroup,
-menu,
-nav,
-section {
-  display: block;
-}
-body {
-  line-height: 1;
-}
-ol,
-ul {
-  list-style: none;
-}
-blockquote,
-q {
-  quotes: none;
-}
-blockquote:before,
-blockquote:after,
-q:before,
-q:after {
-  content: "";
-  content: none;
-}
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
 }

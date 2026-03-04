@@ -25,7 +25,7 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
           <Trans id="chat.message.rain.tip.1">Rain</Trans>
         </span>
       </div>
-      <div className="z-10 flex flex-wrap items-center gap-x-1 break-words text-xs font-semibold text-light-1">
+      <div className="z-10 flex flex-wrap items-center gap-x-1 wrap-break-word text-xs font-semibold text-light-1">
         <div
           className="flex w-fit items-center justify-center gap-2 text-light-1"
           onClick={() =>
@@ -45,7 +45,7 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
         <span>
           <Trans id="chat.message.rain.tip.2">tipped</Trans>
         </span>
-        <div className="flex items-center gap-1 break-words text-white">
+        <div className="flex items-center gap-1 wrap-break-word text-white">
           <Coin />
           <span>{commafy(prize)}</span>
         </div>

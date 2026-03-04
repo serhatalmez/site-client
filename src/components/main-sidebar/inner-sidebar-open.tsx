@@ -123,11 +123,11 @@ export function InnerSidebarOpen({
   };
 
   return (
-    <div className="flex w-[var(--sidebar-open-width)] flex-col overflow-hidden">
+    <div className="flex w-(--sidebar-open-width) flex-col overflow-hidden">
       {/* Header */}
       <div
         className={cn(
-          "flex h-[80px] flex-row items-center justify-between gap-3 px-4 border-b border-dark-1 w-full flex-shrink-0",
+          "flex h-[80px] flex-row items-center justify-between gap-3 px-4 border-b border-dark-1 w-full shrink-0",
           "transition-all duration-200",
         )}
       >
@@ -137,7 +137,7 @@ export function InnerSidebarOpen({
           onClick={onToggleSidebar}
           className="ml-1 max-lg:hidden lg:block"
         >
-          <SidebarIcon className="!size-4 text-light-3" />
+          <SidebarIcon className="size-4! text-light-3" />
         </Button>
 
         <div className="flex w-full flex-nowrap gap-1 overflow-hidden rounded-[10px] bg-dark-1 p-1">
