@@ -57,7 +57,7 @@ const BattlesHeader = ({
             <ConfigurableSnow
               variant="2" // center
               size="small"
-              className="absolute left-28 top-1 z-50 hidden !w-16 -translate-y-1/2 2xl:block"
+              className="absolute left-28 top-1 z-50 hidden w-16! -translate-y-1/2 2xl:block"
             />
           )}
 

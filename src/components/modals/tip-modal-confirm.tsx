@@ -95,7 +95,7 @@ function TipModalConfirm({
         <Checkbox
           id="tip.confirmation.checkbox"
           className={cn(
-            "size-3 cursor-pointer rounded flex items-center justify-center bg-light-3",
+            "size-3 cursor-pointer rounded-sm flex items-center justify-center bg-light-3",
             tipCheckboxChecked && "bg-primary",
           )}
           checked={tipCheckboxChecked}

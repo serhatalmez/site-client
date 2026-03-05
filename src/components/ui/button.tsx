@@ -12,7 +12,7 @@ import { useShallow } from "zustand/react/shallow";
 import { useRouter } from "next/navigation";
 
 const buttonVariants = cva(
-  "ring-offset-background disabled:cursor-not-allowe z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors duration-200 ease-out focus-visible:outline-none disabled:pointer-events-none disabled:text-opacity-50 disabled:brightness-75 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "ring-offset-background disabled:cursor-not-allowed z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors duration-200 ease-out focus-visible:outline-hidden disabled:pointer-events-none disabled:text-opacity-50 disabled:brightness-75 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -35,7 +35,7 @@ const buttonVariants = cva(
         secondaryNew: "bg-dark-2 text-light-3 hover:bg-dark-1",
         select:
           "border border-transparent bg-dark-4 text-light-1 hover:border-dark-1 focus:border-dark-1",
-        link: "!size-auto bg-transparent !p-0 text-light-4 underline-offset-4 hover:text-light-1",
+        link: "size-auto! bg-transparent p-0! text-light-4 underline-offset-4 hover:text-light-1",
         gray: "bg-transparent text-light-4 hover:bg-light-4 hover:text-light-3 data-[active=true]:bg-light-4 data-[active=true]:text-light-3",
       },
       size: {
@@ -105,7 +105,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             if (needsAuth && !me) {
               e.preventDefault();
 
-              router.push("?m=sso_modal"); 
+              router.push("?m=sso_modal");
             }
           }}
         >
@@ -132,7 +132,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={(e) => {
           if (needsAuth && !me) {
             e.preventDefault();
-            router.push("?m=sso_modal"); 
+            router.push("?m=sso_modal");
           } else {
             props.onClick?.(e);
           }

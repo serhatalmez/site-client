@@ -100,7 +100,7 @@ const EventCard = (eventData: EventCardProps) => {
       }}
     >
       <div className="pointer-events-none absolute inset-0 group-data-[collapsible=icon]:hidden">
-        <div className="absolute left-[calc(50%-150px)] top-[calc(50%-50px)] size-[68px] rotate-[256deg] opacity-20 ">
+        <div className="absolute left-[calc(50%-150px)] top-[calc(50%-50px)] size-[68px] rotate-256 opacity-20 ">
           <SvgIcon
             alt="bg-icon"
             width={68}
@@ -108,7 +108,7 @@ const EventCard = (eventData: EventCardProps) => {
             className="size-full object-cover"
           />
         </div>
-        <div className="absolute left-[calc(50%+58px)] top-[calc(50%-90px)] size-[41px] rotate-[256deg] opacity-60">
+        <div className="absolute left-[calc(50%+58px)] top-[calc(50%-90px)] size-[41px] rotate-256 opacity-60">
           <SvgIcon
             alt="bg-icon"
             width={41}

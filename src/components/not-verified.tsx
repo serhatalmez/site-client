@@ -99,7 +99,7 @@ const NotVerified = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-dark-5/50">
+    <div className="fixed inset-0 z-999999 flex items-center justify-center bg-dark-5/50">
       <div className="flex w-full flex-col rounded-xl bg-dark-1 md:w-[390px]">
         <div className="flex w-full items-center justify-between gap-2 border-b border-light-5 p-4 ">
           <span className="font-semibold text-light-1">Verify Email</span>
@@ -108,9 +108,9 @@ const NotVerified = () => {
             onClick={() => {
               onClose();
             }}
-            className="!size-3 p-0"
+            className="size-3! p-0"
           >
-            <CloseIcon className="!size-3" />
+            <CloseIcon className="size-3!" />
           </Button>
         </div>
         <div className="flex w-full flex-col gap-4 p-4">

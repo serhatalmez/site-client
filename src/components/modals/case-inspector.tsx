@@ -25,7 +25,7 @@ const CaseInspector = () => {
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}
-      className="!p-0 md:w-[620px] lg:w-[960px]"
+      className="p-0! md:w-[620px] lg:w-[960px]"
     >
       <div className="flex w-full items-start justify-between gap-6 p-6">
         <div className="flex flex-row items-center gap-3">

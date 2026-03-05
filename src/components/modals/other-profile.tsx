@@ -144,7 +144,7 @@ const OtherProfile = () => {
                 }}
                 size={"sm"}
               >
-                <BlockIcon className="!size-5" />
+                <BlockIcon className="size-5!" />
                 {isBlocked ? (
                   <TransMacro id="profile.modal.unblock">Unblock</TransMacro>
                 ) : (
@@ -179,12 +179,12 @@ const OtherProfile = () => {
               <Button
                 variant={"ghost"}
                 size={"sm-icon"}
-                className="!p-0"
+                className="p-0!"
                 onClick={() => {
                   otherProfileModal.closeModal();
                 }}
               >
-                <XIcon className="!size-5 text-light-4" />
+                <XIcon className="size-5! text-light-4" />
               </Button>
             </div>
           </div>
@@ -207,7 +207,7 @@ const OtherProfile = () => {
                     <Checkbox
                       id="tip-amount"
                       className={cn(
-                        "size-3 cursor-pointer rounded flex items-center justify-center bg-light-3",
+                        "size-3 cursor-pointer rounded-sm flex items-center justify-center bg-light-3",
                         tipCheckboxChecked && "bg-green-5",
                       )}
                       checked={tipCheckboxChecked}

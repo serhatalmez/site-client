@@ -5,10 +5,11 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const switchVariants = cva(
-  "focus-visible:ring-ring peer inline-flex shrink-0 cursor-pointer items-center rounded-full bg-dark-1 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-green-4",
+  "focus-visible:ring-ring peer inline-flex shrink-0 cursor-pointer items-center rounded-full bg-dark-1 transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-green-4",
   {
     variants: {
       size: {
+        xs: "h-5 w-9",
         default: "h-6 w-11",
         sm: "h-6 w-10",
         lg: "h-10 w-20",
@@ -25,6 +26,7 @@ const thumbVariants = cva(
   {
     variants: {
       size: {
+        xs: "size-[14px] data-[state=checked]:translate-x-[18px] data-[state=unchecked]:translate-x-px",
         default:
           "size-[18px] data-[state=checked]:translate-x-[20px] data-[state=unchecked]:translate-x-px",
         sm: "size-[18px] data-[state=checked]:translate-x-[17px] data-[state=unchecked]:translate-x-px",

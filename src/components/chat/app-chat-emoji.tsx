@@ -9,7 +9,7 @@ interface IChatEmojiProps {
 
 const ChatEmoji = ({ insertEmoji }: IChatEmojiProps) => {
   return (
-    <div className="hide-scrollbar grid size-auto max-h-36 grid-cols-6 gap-3 overflow-x-hidden rounded">
+    <div className="hide-scrollbar grid size-auto max-h-36 grid-cols-6 gap-3 overflow-x-hidden rounded-sm">
       {emojis.map((emoji, index) => (
         <div
           key={`emoji-${index}`}

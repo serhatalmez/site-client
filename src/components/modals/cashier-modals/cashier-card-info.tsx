@@ -289,10 +289,10 @@ const CashierCardInfo = ({
         {message && (
           <div
             className={cn(
-              "flex h-fit w-full items-center justify-between p-4 rounded",
+              "flex h-fit w-full items-center justify-between p-4 rounded-sm",
               message?.type === "error"
-                ? "bg-gradient-to-r from-[#3c1d1d] to-[#311b1b] text-red-1"
-                : "bg-gradient-to-r from-[#132618] to-[#202430] text-green-1",
+                ? "bg-linear-to-r from-[#3c1d1d] to-[#311b1b] text-red-1"
+                : "bg-linear-to-r from-[#132618] to-[#202430] text-green-1",
             )}
           >
             <div className="flex w-full items-center gap-2">
@@ -313,7 +313,7 @@ const CashierCardInfo = ({
           </div>
         )}
         <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4">
-          <Info className="!size-5 text-light-4" />
+          <Info className="size-5! text-light-4" />
           <span className="text-sm font-medium text-light-4">
             Payment methods on NicheClear may carry a processing fee.
           </span>

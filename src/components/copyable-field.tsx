@@ -26,7 +26,7 @@ const CopyableField = ({
   label,
   iconSize,
   color,
-  className = "max-w-[22rem]",
+  className = "max-w-88",
   disabled = false,
   customString,
 }: CopyableFieldProps) => {

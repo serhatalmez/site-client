@@ -9,11 +9,11 @@ import { BattleStates } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import type { CaseBattleInterface } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
-import Coin from "@/icons/coin.svg";
 import Replay from "@/icons/refresh.svg";
 
-import Winners from "./winners";
 import { CoinDisplayer } from "@/components/coin-displayer";
+import { cn } from "@/lib/utils";
+import DisplayUser from "@/components/display-user";
 
 function BattleFinished({
   battle,
@@ -26,8 +26,6 @@ function BattleFinished({
 }) {
   const router = useRouter();
   const hasPlayedRef = React.useRef(false);
-
-  const containerRef = React.useRef<HTMLDivElement>(null);
 
   const createSameBattle = () => {
     if (!battle) return;
@@ -60,31 +58,40 @@ function BattleFinished({
     };
   }, [currentState]);
 
-  const amountWonPerUser = battle.winners?.amountPerUser || 0;
-  const amountOfUsers = battle.winners?.winningTeamUsers?.length || 1;
-
-  if (currentState !== BattleStates.FINISHED) return null;
+  const winnerUsers = battle.users.filter((user) =>
+    battle.winners?.winningTeamUsers.includes(user.id),
+  );
 
   return (
     <div
-      ref={containerRef}
-      className={`absolute z-20 flex size-full flex-col items-center justify-center gap-4 overflow-hidden bg-[#162722] animate-in`}
+      className={`absolute z-20 flex size-full flex-col items-center justify-center gap-4  bg-[#162722]`}
     >
+      <div className="absolute inset-0 bg-radial from-green-1/60 to-green-1/30 rounded-full size-96 blur-2xl top-48 -translate-x-1/2 left-1/2 via-transparent" />
       <div className="flex animate-fade-in-up flex-col items-center gap-5 opacity-0">
         <div className="text-xs font-semibold text-light-3">
           <Trans id="battle.finished.winners">WINNERS</Trans>
         </div>
 
         {battle.winners && (
-          <Winners users={battle.users} winners={battle.winners} />
+          <div
+            className={cn(
+              "z-100 flex items-center gap-8 text-sm font-semibold text-white",
+              winnerUsers.length > 2 && "flex-wrap justify-center",
+              "flex-wrap justify-center",
+            )}
+          >
+            {winnerUsers.map((user, index) => (
+              <DisplayUser
+                key={user.id}
+                user={user}
+                type="vertical"
+                className="flex items-center gap-2"
+              />
+            ))}
+          </div>
         )}
       </div>
 
-      <CoinDisplayer
-        amount={amountWonPerUser * amountOfUsers}
-        size={"3xl"}
-        animate
-      />
       <Button onClick={createSameBattle} variant="green">
         <Trans id="battle.finished.recreate">Recreate Battle for</Trans>
 
@@ -95,17 +102,13 @@ function BattleFinished({
           className="ml-1 text-black"
         />
       </Button>
-      <Button
-        onClick={handleReplayBattle}
-        variant="link"
-        className="animate-fade-in-up opacity-0 delay-300"
-      >
+      <Button onClick={handleReplayBattle} variant="link">
         <Replay className="size-4" />
         <Trans id="battle.finished.replay_battle">Replay Battle</Trans>
       </Button>
       <div
         className={
-          "absolute -top-[26rem] size-[36rem] rounded-full from-green-1/60 to-transparent bg-radient-circle-c"
+          "absolute -top-104 size-144 rounded-full from-green-1/60 to-transparent bg-radient-circle-c"
         }
         style={{
           WebkitMask:

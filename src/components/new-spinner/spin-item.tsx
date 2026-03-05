@@ -167,7 +167,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
       >
         {/* Stickers */}
         {!isGoldItem && item.additionalData?.stickers?.length && (
-          <div className="absolute top-1/2 z-[100] mt-2 flex w-full items-center justify-center gap-1.5">
+          <div className="absolute top-1/2 z-100 mt-2 flex w-full items-center justify-center gap-1.5">
             {item.additionalData.stickers.map((sticker, stickerIndex) => (
               <Imgproxy
                 src={sticker.imageUrl}
@@ -207,7 +207,7 @@ const SpinItem = forwardRef<SpinItemRefHandle, SpinItemProps>(
                 pause={!isWinning}
                 src={"/assets/goldspin_sprite.webp"}
                 frameDuration={30}
-                className="!size-36"
+                className="size-36!"
                 totalFrames={76}
                 width={200}
                 height={200}

@@ -184,7 +184,7 @@ export function DataTable<TData, TValue>({
               <TableRow onClick={() => handleClick(data[0])}>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-24 !text-center text-white"
+                  className="h-24 text-center! text-white"
                 >
                   {isLoading ? (
                     <Loader />
@@ -199,7 +199,7 @@ export function DataTable<TData, TValue>({
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
 
-      <div className="flex flex-col items-center justify-end gap-2 rounded sm:flex-row">
+      <div className="flex flex-col items-center justify-end gap-2 rounded-sm sm:flex-row">
         <div className="flex w-full items-center justify-between">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6 lg:gap-4">
             <div className="flex items-center space-x-2">

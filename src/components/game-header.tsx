@@ -43,7 +43,7 @@ export default function GameHeader({
       {left ? (
         left
       ) : (
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           {selectedTheme === "diamonds" ? (
             <gameProps.icon className="size-[18px] text-light-1" />
           ) : (

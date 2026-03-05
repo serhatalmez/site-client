@@ -205,7 +205,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           <div className="relative flex-1">
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 z-0 overflow-hidden whitespace-pre-wrap break-words text-sm font-medium"
+              className="pointer-events-none absolute inset-0 z-0 overflow-hidden whitespace-pre-wrap wrap-break-word text-sm font-medium"
             >
               {renderFormattedText()}
             </div>
@@ -213,7 +213,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             <textarea
               placeholder={placeHolderText}
               className={cn(
-                "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-none placeholder:text-[#383C44] text-light-2",
+                "relative z-10 flex size-full resize-none bg-transparent p-0 text-sm font-medium outline-hidden placeholder:text-[#383C44] text-light-2",
                 (!me || isSending) && "placeholder:text-light-4 caret-light-5",
               )}
               onChange={(e) => handleInputChange(e.target.value)}
@@ -234,12 +234,12 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           <Popover>
             <PopoverTrigger disabled={!me || isSending} asChild>
               <Button variant="link">
-                <Emoji className="!size-4" />
+                <Emoji className="size-4!" />
               </Button>
             </PopoverTrigger>
             <PopoverContent
               variant="secondary"
-              className="right-2 z-[99999] mb-4 mr-5 bg-none"
+              className="right-2 z-99999 mb-4 mr-5 bg-none"
             >
               <ChatEmoji insertEmoji={handleEmojiInsert} />
             </PopoverContent>
@@ -259,7 +259,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
           >
             <SendIcon
               className={cn(
-                "!size-4",
+                "size-4!",
                 hasUrl && !embedError && "text-blue-400",
                 hasUrl && embedError && "text-red-400",
               )}

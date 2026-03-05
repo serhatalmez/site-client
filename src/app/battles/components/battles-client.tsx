@@ -1,12 +1,18 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
-
-import { Button } from "@/components/ui/button";
 import {
+  useInfiniteQuery,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { AnimatePresence } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { socket } from "@/config/socket";
+import { ERoomType } from "@/features/app/constants/rooms";
+import {
+  BattleStates,
   BATTLE_LIST_SORT_OPTIONS,
   BATTLES_QUERY_KEYS,
 } from "@/features/battles/constants";
@@ -17,13 +23,44 @@ import type {
 } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
-import { getPaginationRange } from "@/utils/pagination";
 
 import BattlesHeader from "./battles-header";
-import { BattlesList } from "./battles-list";
-import Loading from "@/app/loading";
-import { socket } from "@/config/socket";
-import { ERoomType } from "@/features/app/constants/rooms";
+import BattleTile from "./battle-tile";
+
+const getBattleDelay = (index: number) => ((index % 10) + 1) * 0.1;
+
+const BattleTileAnimated = ({
+  battle,
+  index,
+  isHistory,
+}: {
+  battle: CaseBattleInterface;
+  index: number;
+  isHistory: boolean;
+}) => (
+  <motion.div
+    layout
+    initial={{ opacity: 0, y: 48, scale: 0.9 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    exit={{ opacity: 0, y: -48, scale: 1.1 }}
+    transition={{
+      duration: 0.6,
+      type: "spring",
+      delay: getBattleDelay(index),
+    }}
+    key={battle.id}
+  >
+    <BattleTile battle={battle} isHistory={isHistory} />
+  </motion.div>
+);
+
+const BattleSkeletons = ({ count = 10 }: { count?: number }) =>
+  Array.from({ length: count }).map((_, index) => (
+    <div
+      key={index}
+      className="h-28 animate-pulse rounded-lg bg-dark-3 max-md:h-48"
+    />
+  ));
 
 export function BattlesClient() {
   const queryClient = useQueryClient();
@@ -31,8 +68,7 @@ export function BattlesClient() {
   const [currentSort, setCurrentSort] =
     useState<keyof typeof BATTLE_LIST_SORT_OPTIONS>("LATEST");
   const [activeTab, setActiveTab] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(5);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     socket.emit("join_room", {
@@ -78,24 +114,54 @@ export function BattlesClient() {
     },
   });
 
-  const { data: historyData, isFetching: loadingHistory } = useQuery({
+  const {
+    data: historyData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetching: loadingHistory,
+  } = useInfiniteQuery({
     queryKey: [
       BATTLES_QUERY_KEYS.GET_BATTLE_HISTORY,
-      page,
-      pageSize,
       sortParams.sortBy,
       sortParams.sortType,
     ],
-    queryFn: async () => {
+    queryFn: async ({ pageParam = 0 }) => {
       return await getMeBattles(
-        page - 1,
-        pageSize,
+        pageParam,
+        10,
         sortParams.sortBy,
         sortParams.sortType,
       );
     },
-    // enabled: activeTab === 1,
+    getNextPageParam: (lastPage, allPages) => {
+      const loadedCount = allPages.reduce(
+        (acc, page) => acc + (page.data?.battles?.length || 0),
+        0,
+      );
+      const total = lastPage.data?.total || 0;
+      return loadedCount < total ? allPages.length : undefined;
+    },
+    initialPageParam: 0,
+    enabled: activeTab === 1,
   });
+
+  useEffect(() => {
+    if (activeTab !== 1 || !loadMoreRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) {
+          fetchNextPage();
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(loadMoreRef.current);
+
+    return () => observer.disconnect();
+  }, [activeTab, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const updateBattle = useCallback(
     (battle: CaseBattleInterface) => {
@@ -228,19 +294,25 @@ export function BattlesClient() {
     setActiveTab(tabIndex);
   };
 
-  const calculateTotalPages = () => {
-    if (!historyData?.data?.total) return 1;
-    return Math.max(1, Math.floor(historyData.data?.total / pageSize));
-  };
-
-  const isLoading = activeTab === 0 ? loadingActive : loadingHistory;
-
   const totalCount =
     activeTab === 0
       ? data?.data?.length || 0
-      : typeof historyData?.data === "object"
-        ? historyData?.data?.battles.length || 0
-        : 0;
+      : historyData?.pages?.[0]?.data?.total || 0;
+
+  const allHistoryBattles =
+    historyData?.pages?.flatMap((page) => page.data?.battles || []) || [];
+
+  const activeBattles = data?.data || [];
+  const sortedActiveBattles = [...activeBattles].sort((a, b) => {
+    const aIsEnded =
+      a.state === BattleStates.FINISHED || a.state === BattleStates.CANCELED;
+    const bIsEnded =
+      b.state === BattleStates.FINISHED || b.state === BattleStates.CANCELED;
+
+    if (aIsEnded === bIsEnded) return 0;
+
+    return aIsEnded ? 1 : -1;
+  });
 
   return (
     <div className="w-full flex-col gap-4">
@@ -253,94 +325,62 @@ export function BattlesClient() {
           currentIndex={activeTab}
         />
       </div>
-
-      {activeTab === 0 ? (
-        isLoading || !data?.data ? (
-          <Loading />
-        ) : (
-          <BattlesList battles={data?.data} />
-        )
-      ) : (
-        <>
-          {isLoading ? (
-            <Loading />
-          ) : historyData?.data && historyData.data?.battles.length > 0 ? (
-            <div className="flex flex-col gap-4">
-              <BattlesList
-                battles={historyData?.data.battles}
-                isHistory={true}
-              />
-              <div className="flex flex-col items-center justify-between sm:flex-row">
-                <div className="flex w-full items-center justify-between">
-                  <span className="text-sm font-medium text-light-4">
-                    {historyData?.data?.battles.length > 0 ? (
-                      <>
-                        <span className="font-semibold text-white">
-                          {historyData?.data?.battles.length}
-                        </span>{" "}
-                        <Trans id="battles.total">Total Battles</Trans>
-                      </>
-                    ) : (
-                      <Trans id="battles.no_entries">No entries found</Trans>
-                    )}
-                  </span>
-                </div>
-                <div className="flex w-full items-center justify-end gap-2">
-                  <div className="flex items-center space-x-1 rounded p-1">
-                    <Button
-                      aria-label="Go to previous page"
-                      variant="ghost"
-                      onClick={() => setPage(page > 1 ? page - 1 : 1)}
-                      disabled={page <= 1}
-                    >
-                      <ChevronLeftIcon className="size-4" aria-hidden="true" />
-                    </Button>
-                    {getPaginationRange(page, calculateTotalPages(), true).map(
-                      (pageNum, index) =>
-                        pageNum === -1 ? (
-                          <span
-                            key={`ellipsis-${index}`}
-                            className="px-2 text-light-4"
-                          >
-                            ...
-                          </span>
-                        ) : (
-                          <Button
-                            key={`page-${pageNum}`}
-                            variant={page === pageNum ? "secondary" : "ghost"}
-                            onClick={() => setPage(pageNum)}
-                            className="size-8 p-0"
-                          >
-                            {pageNum}
-                          </Button>
-                        ),
-                    )}
-                    <Button
-                      aria-label="Go to next page"
-                      variant="ghost"
-                      onClick={() => {
-                        setPage(page + 1);
-                      }}
-                      disabled={page >= calculateTotalPages()}
-                    >
-                      <ChevronRightIcon className="size-4" aria-hidden="true" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div className="flex flex-col gap-3">
+        <AnimatePresence mode="popLayout">
+          {activeTab === 0 ? (
+            <>
+              {loadingActive ? (
+                <>{BattleSkeletons({ count: 10 })}</>
+              ) : activeBattles.length > 0 ? (
+                sortedActiveBattles.map((battle, index) => (
+                  <BattleTileAnimated
+                    key={battle.id}
+                    battle={battle}
+                    index={index}
+                    isHistory={false}
+                  />
+                ))
+              ) : (
+                <></>
+              )}
+            </>
           ) : (
-            <div className="flex h-40 w-full items-center justify-center rounded bg-dark-2">
-              <div className="text-center text-foreground">
-                <Trans id="battles.no_history">
-                  There are no previous battles to show. Start by creating a new
-                  one.
-                </Trans>
-              </div>
-            </div>
+            <>
+              {loadingHistory && allHistoryBattles.length === 0 ? (
+                <>{BattleSkeletons({ count: 10 })}</>
+              ) : (
+                <>
+                  {allHistoryBattles.map((battle, index) => (
+                    <BattleTileAnimated
+                      key={battle.id}
+                      battle={battle}
+                      index={index}
+                      isHistory={true}
+                    />
+                  ))}
+                  {hasNextPage && (
+                    <div
+                      ref={loadMoreRef}
+                      className="flex items-center justify-center"
+                    >
+                      {isFetchingNextPage ? (
+                        Array.from({ length: 3 }).map((_, index) => (
+                          <div
+                            key={index}
+                            className="h-28 w-full animate-pulse rounded-lg bg-dark-3"
+                          />
+                        ))
+                      ) : (
+                        <div className="h-4" />
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+            </>
           )}
-        </>
-      )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

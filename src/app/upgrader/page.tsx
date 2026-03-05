@@ -219,7 +219,7 @@ export default function Upgrader() {
                 <ConfigurableSnow
                   variant="2" // center
                   size="small"
-                  className="absolute left-20 top-1 z-0 hidden !w-20 -translate-y-1/2 2xl:block"
+                  className="absolute left-20 top-1 z-0 hidden w-20! -translate-y-1/2 2xl:block"
                 />
               )}
               <UpgraderInput

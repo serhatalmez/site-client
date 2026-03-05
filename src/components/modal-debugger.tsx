@@ -97,7 +97,7 @@ const ModalDebugger = () => {
             {openModals.map(([modalType, _]) => (
               <div
                 key={modalType}
-                className="rounded border border-dark-3 bg-dark-2/50 p-2"
+                className="rounded-sm border border-dark-3 bg-dark-2/50 p-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
@@ -110,7 +110,7 @@ const ModalDebugger = () => {
                           <summary className="hover:text-gray-300">
                             View Data
                           </summary>
-                          <pre className="mt-1 max-h-20 overflow-auto rounded bg-dark-1/50 p-1 text-[9px]">
+                          <pre className="mt-1 max-h-20 overflow-auto rounded-sm bg-dark-1/50 p-1 text-[9px]">
                             {JSON.stringify(
                               datas[modalType as EModalType],
                               null,
@@ -123,7 +123,7 @@ const ModalDebugger = () => {
                   </div>
                   <button
                     onClick={() => closeModal(modalType as EModalType)}
-                    className="rounded bg-red-600 px-2 py-1 text-[10px] text-white transition-colors hover:bg-red-700"
+                    className="rounded-sm bg-red-600 px-2 py-1 text-[10px] text-white transition-colors hover:bg-red-700"
                   >
                     Close
                   </button>

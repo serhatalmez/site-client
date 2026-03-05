@@ -124,8 +124,6 @@ module.exports = {
         "switch-default":
           "0px 1.2px 0px 0px #444958, 0px 0.6px 0px 0px #7D859E inset",
 
-        // ADDITIONAL SHADOWS (theme-neutral)
-        sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         "dark-2-box":
           "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         "top-three":

@@ -50,7 +50,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t-2 border-light-5 font-medium [&>tr]:last:border-b-0",
+      "border-t-2 border-light-5 font-medium last:[&>tr]:border-b-0",
       className,
     )}
     {...props}
@@ -80,7 +80,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "pb-3 font-semibold uppercase text-xs py-2 text-light-1 [&:has([role=checkbox])]:pr-0 text-left [&:last-child]:text-right",
+      "pb-3 font-semibold uppercase text-xs py-2 text-light-1 [&:has([role=checkbox])]:pr-0 text-left last:text-right",
       className,
     )}
     {...props}
@@ -95,7 +95,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "py-4 align-middle font-medium [&:has([role=checkbox])]:pr-0 [&:last-child]:text-right text-left font-medium",
+      "py-4 align-middle font-medium [&:has([role=checkbox])]:pr-0 last:text-right text-left font-medium",
       className,
     )}
     {...props}

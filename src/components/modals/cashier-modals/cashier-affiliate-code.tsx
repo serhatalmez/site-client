@@ -20,6 +20,7 @@ import InfoFilled from "@/icons/info_filled.svg";
 
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input";
+import { Badge } from "@/components/ui/badge";
 
 const AffiliateCode = () => {
   const [code, setCode] = useState<string>("");
@@ -116,12 +117,12 @@ const AffiliateCode = () => {
           </TooltipProvider>
         </span>
         <div className="flex items-center gap-1">
-          <div className="rounded-full bg-green-5/10 px-3 py-1 text-xs font-medium text-green-5 shadow-[inset_0px_1px_0px_rgba(0,_255,_106,_0.1)]">
+          <Badge variant={"green"}>
             <Trans id="cashier.affiliate.depositBonus">2.5% Bonus</Trans>
-          </div>
-          <div className="rounded-full bg-[#4EFFF3]/10 px-3 py-1 text-xs font-medium text-[#4EFFF3] shadow-[inset_0px_1px_0px_rgba(78,_255,_243,_0.1)]">
+          </Badge>
+          <Badge variant={"cyan"}>
             <Trans id="cashier.affiliate.freeCases.1cls"> + 3 Free Cases</Trans>
-          </div>
+          </Badge>
         </div>
         <div className="ml-auto flex items-center gap-0.5 text-xs font-medium text-foreground">
           $1 = 1.64

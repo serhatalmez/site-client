@@ -8,14 +8,17 @@ import { BattlePlayerMode } from "@/features/battles/constants";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+
 interface CreateBattleFormItemWPercentageProps {
   title: string | React.ReactNode;
   description: string | React.ReactNode;
   state: boolean;
   glowColor: string;
   textColor: string;
+  bgColor?: string;
   Icon: React.ComponentType<{ className?: string }>;
   setState: () => void;
+  className?: string;
   currentPrice?: number;
   disabled?: boolean;
   percentage?: number;
@@ -35,6 +38,7 @@ const CreateBattleFormItemWPercentage = ({
   state,
   glowColor,
   textColor,
+  bgColor,
   Icon,
   currentPrice = 0,
   setState,
@@ -46,6 +50,7 @@ const CreateBattleFormItemWPercentage = ({
   minPercentage, // Default minimum percentage
   maxPercentage, // Default maximum percentage
   discountData,
+  className,
 }: CreateBattleFormItemWPercentageProps) => {
   const [battleCost, setBattleCost] = useState(currentPrice);
   const [costForThem, setCostForThem] = useState(0);
@@ -90,18 +95,25 @@ const CreateBattleFormItemWPercentage = ({
   return (
     <div
       className={cn(
-        "flex w-full h-full transition-all relative flex-col overflow-hidden duration-200 ease-out cursor-pointer rounded-lg bg-dark-1 hover:bg-light-5 md:col-span-2 2xl:col-span-4",
+        "relative flex size-full cursor-pointer flex-col overflow-hidden rounded-lg transition-all duration-200 ease-out",
+        className,
       )}
     >
       {disabled && (
-        <div className="absolute left-0 top-0 z-50 flex size-full items-center justify-center rounded-lg bg-dark-2 p-4 text-center text-sm font-medium text-light-2 backdrop-blur">
+        <div className="absolute left-0 top-0 z-50 flex size-full items-center justify-center rounded-lg bg-dark-2 p-4 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
           {title}{" "}
           <Trans id="battle.item.percentage.create.mode_not_available">
             mode is not available.
           </Trans>
         </div>
       )}
-      <div className="relative flex gap-4 overflow-hidden p-4">
+
+      <div
+        className={cn(
+          "relative flex gap-4 overflow-hidden bg-dark-1 px-4  py-6 hover:bg-light-5",
+          state && `${bgColor} hover:bg-[${bgColor}]`,
+        )}
+      >
         {state && (
           <div
             className={cn(
@@ -139,92 +151,94 @@ const CreateBattleFormItemWPercentage = ({
           />
         </div>
       </div>
-      {state && (
-        <div className="flex justify-between gap-12 rounded-b-lg bg-light-5 p-4 pl-8 max-md:flex-col">
-          <div className="flex flex-col gap-3">
-            <div className="text-sm font-semibold text-light-1">
-              {title} <Trans id="battle.create.amount">Amount</Trans>
-            </div>
-            <div className="flex items-center gap-4">
-              <Slider
-                className="w-48 max-md:w-full"
-                value={[percentage]}
-                onValueChange={(value) => setPercentage(value[0])}
-                min={minPercentage}
-                max={maxPercentage}
-                step={0.01}
-                defaultValue={[0]}
-                disabled={disabled}
-              />
-              <span className="text-sm font-semibold text-light-1">
-                {percentage >= 0 && <>{(percentage * 100).toFixed(0)}%</>}
-              </span>
-            </div>
+
+      <div
+        className={cn(
+          "flex flex-col justify-between rounded-b-lg bg-light-5 max-md:flex-col transition-opacity",
+          state ? "opacity-100" : "opacity-30",
+        )}
+      >
+        <div className="flex w-full flex-row items-center gap-3 bg-dark-3 p-4 py-2">
+          <div className="shrink-0 text-xs font-semibold text-light-4">
+            {title} <Trans id="battle.create.amount">Amount</Trans>
           </div>
-          <div className="flex items-center gap-6 rounded-lg bg-dark-1 px-6 py-4 max-md:flex-col">
-            {isFunded ? (
-              <>
-                <span className="flex items-center gap-3 max-md:w-full max-md:justify-between">
-                  <span className="text-xs font-medium text-light-3 max-md:w-full">
-                    <Trans id="battle.create.cost_for_you">Cost for you</Trans>
-                  </span>
-                  <ChevronRight className="hidden size-[18px] min-w-[18px] text-light-4 max-md:block" />
-                  <span className="flex items-center gap-1 max-md:w-full max-md:justify-end">
-                    <Coin className="size-[14px] text-light-2" />
-                    <span
-                      className={cn(
-                        "relative text-sm font-bold text-light-1",
-                        discountData?.isDiscounted && "text-green-2",
-                      )}
-                    >
-                      {commafy(costForYou)}
-                      {discountData?.isDiscounted && (
-                        <span className="absolute -right-4 -top-3.5 rotate-6 text-[10px] font-medium text-light-4 line-through">
-                          {commafy(battleCost)}
-                        </span>
-                      )}
-                    </span>
-                  </span>
+          <div className="flex w-full items-center gap-4">
+            <Slider
+              className="w-full"
+              value={[percentage]}
+              onValueChange={(value) => setPercentage(value[0])}
+              min={minPercentage}
+              max={maxPercentage}
+              step={0.01}
+              defaultValue={[0]}
+              disabled={disabled}
+            />
+            <span className="text-sm font-semibold text-light-1 tabular-nums">
+              {percentage >= 0 && <>{(percentage * 100).toFixed(0)}%</>}
+            </span>
+          </div>
+        </div>
+        <div className="flex items-center gap-6 rounded-b-lg bg-dark-1 p-4 py-2 max-md:flex-col">
+          {isFunded ? (
+            <>
+              <span className="flex items-center gap-3 max-md:w-full max-md:justify-between">
+                <span className="text-xs font-medium text-light-3 max-md:w-full">
+                  <Trans id="battle.create.cost_for_you">Cost for you</Trans>
                 </span>
-                <ChevronRight className="size-[18px] text-light-4 max-md:hidden" />
-                <span className="flex items-center gap-3 max-md:w-full max-md:justify-between">
-                  <span className="text-xs font-medium text-light-3 max-md:w-full">
-                    <Trans id="battle.create.cost_for_them">
-                      Cost for them
-                    </Trans>
-                  </span>
-                  <ChevronRight className="hidden size-[18px] min-w-[18px] text-light-4 max-md:block" />
-                  <span className="flex items-center gap-1 max-md:w-full max-md:justify-end">
-                    <Coin className="size-[14px] text-light-2" />
-                    <span className="relative text-sm font-bold text-green-2">
-                      {commafy(costForThem)}
+                <ChevronRight className="hidden size-[18px] min-w-[18px] text-light-4 max-md:block" />
+                <span className="flex items-center gap-1.5 max-md:w-full max-md:justify-end">
+                  <Coin className="size-[12px] text-light-2" />
+                  <span
+                    className={cn(
+                      "relative text-xs font-bold text-light-1",
+                      discountData?.isDiscounted && "text-green-2",
+                    )}
+                  >
+                    {commafy(costForYou)}
+                    {discountData?.isDiscounted && (
                       <span className="absolute -right-4 -top-3.5 rotate-6 text-[10px] font-medium text-light-4 line-through">
                         {commafy(battleCost)}
                       </span>
+                    )}
+                  </span>
+                </span>
+              </span>
+              <ChevronRight className="size-3.5 text-light-4 max-md:hidden" />
+              <span className="flex items-center gap-3 max-md:w-full max-md:justify-between">
+                <span className="text-xs font-medium text-light-3 max-md:w-full">
+                  <Trans id="battle.create.cost_for_them">Cost for them</Trans>
+                </span>
+                <ChevronRight className="hidden size-[18px] min-w-[18px] text-light-4 max-md:block" />
+                <span className="flex items-center gap-1.5 max-md:w-full max-md:justify-end">
+                  <Coin className="size-[12px] text-light-2" />
+                  <span className="relative text-xs font-bold text-green-2">
+                    {commafy(costForThem)}
+                    <span className="absolute -right-4 -top-3.5 rotate-6 text-[10px] font-medium text-light-4 line-through">
+                      {commafy(battleCost)}
                     </span>
                   </span>
                 </span>
-              </>
-            ) : (
-              <span className="flex w-fit items-start gap-3 max-md:flex-col max-md:gap-1 max-md:text-left">
-                <span className="text-sm font-medium text-light-3 max-md:leading-8">
-                  <Trans id="battle.create.on_win_you_receive">
-                    On win, you receive{" "}
-                  </Trans>
-                  <span className="font-semibold tabular-nums text-primary">
-                    {percentage >= 0 && (
-                      <>{((1 - percentage) * 100).toFixed(0)}%</>
-                    )}
-                  </span>{" "}
-                  <Trans id="battle.create.total_of_winnings">
-                    total of winnings
-                  </Trans>
-                </span>
               </span>
-            )}
-          </div>
+            </>
+          ) : (
+            <span className="flex w-fit items-start gap-3 max-md:flex-col max-md:gap-1 max-md:text-left">
+              <span className="text-xs font-medium text-light-3 max-md:leading-8">
+                <Trans id="battle.create.on_win_you_receive">
+                  On win, you receive{" "}
+                </Trans>
+                <span className="font-semibold tabular-nums text-primary">
+                  {percentage >= 0 && (
+                    <>{((1 - percentage) * 100).toFixed(0)}%</>
+                  )}
+                </span>{" "}
+                <Trans id="battle.create.total_of_winnings">
+                  total of winnings
+                </Trans>
+              </span>
+            </span>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

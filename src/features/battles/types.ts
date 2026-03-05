@@ -231,6 +231,26 @@ type BattleGamemodeFormType = {
   }[];
 };
 
+interface BadgeConfig {
+  key: string;
+  condition: (battle: CaseBattleInterface) => boolean;
+  icon: React.FC<React.SVGProps<SVGSVGElement>>;
+  variant:
+    | "green"
+    | "orange"
+    | "gray"
+    | "cyan"
+    | "blue"
+    | "red"
+    | "purple"
+    | "pink"
+    | "yellow";
+  tooltipId: string;
+  tooltipDefault: string;
+  customContent?: (battle: CaseBattleInterface) => React.ReactNode;
+}
+
+
 export type {
   BattleGamemodeFormType,
   BattlesStore,
@@ -253,4 +273,5 @@ export type {
   DailyCaseOpenResponse,
   RankCaseRedeemResponse,
   VolatilityLevel,
+  BadgeConfig 
 };

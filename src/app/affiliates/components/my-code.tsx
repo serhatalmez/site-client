@@ -73,7 +73,7 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
         </Button>
       </div>
       {/* <div className="flex items-center justify-between gap-3">
-        <div className="flex h-10 w-full items-center gap-4 rounded bg-dark-4 p-4">
+        <div className="flex h-10 w-full items-center gap-4 rounded-sm bg-dark-4 p-4">
           <div className="text-xs text-light-3">
             <Trans id="affiliate.code">Code</Trans>
           </div>
@@ -89,7 +89,7 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
         </div>
         <Button
           variant={"secondary"}
-          className="h-full !w-[100px] min-w-[100px] px-4"
+          className="h-full w-[100px]! min-w-[100px] px-4"
           onClick={() => changeAffiliateCode(affiliateCode)}
         >
           <span className="hidden md:block">
@@ -101,14 +101,14 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
         </Button>
       </div>
       <div className="flex items-center justify-between gap-3">
-        <div className="flex size-full h-10 items-center gap-4 rounded bg-dark-4 p-4">
+        <div className="flex size-full h-10 items-center gap-4 rounded-sm bg-dark-4 p-4">
           <div className="text-xs text-light-3 md:text-sm">
             https://<span className="text-white">csgold.gg/r/</span>
             <span className="text-primary">{affiliate.code}</span>
           </div>
         </div>
         <Button
-          className="h-full !w-[100px] min-w-[100px] px-4"
+          className="h-full w-[100px]! min-w-[100px] px-4"
           onClick={handleCopy}
         >
           <div className="flex items-center gap-2">

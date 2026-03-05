@@ -12,7 +12,7 @@ const BigWin = () => {
 
   return (
     <Modal
-      className="flex !max-w-lg flex-col items-center justify-center rounded-xl border border-dark-1 bg-dark-2"
+      className="flex max-w-lg! flex-col items-center justify-center rounded-xl border border-dark-1 bg-dark-2"
       isOpen={bigWinModal.isOpen}
       onClose={bigWinModal.closeModal}
       showHeader={false}

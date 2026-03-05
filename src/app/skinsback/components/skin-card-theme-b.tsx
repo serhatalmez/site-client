@@ -38,7 +38,7 @@ const SkinCardThemeB = ({
 
   return (
     <div
-      className="duration-[400ms] group relative flex min-h-[240px] cursor-pointer flex-col justify-center gap-4 overflow-hidden rounded p-4 drop-shadow-sm transition-all hover:translate-y-[-10px] hover:border-primary hover:shadow-lg"
+      className="duration-400 group relative flex min-h-[240px] cursor-pointer flex-col justify-center gap-4 overflow-hidden rounded-sm p-4 drop-shadow-xs transition-all hover:translate-y-[-10px] hover:border-primary hover:shadow-lg"
       onClick={() => addToCart(skin)}
       style={
         {

@@ -83,7 +83,7 @@ export function LanguageSelector({
           </SelectValue>
         </SelectTrigger>
 
-        <SelectContent className="!w-[175px] items-center">
+        <SelectContent className="w-[175px]! items-center">
           {LANGUAGES.map((language) => (
             <SelectItem
               key={language.code}

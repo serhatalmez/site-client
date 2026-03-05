@@ -152,7 +152,7 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method, onBack }) => {
       </div>
       <div className="flex flex-col gap-2">
         <span className="text-sm font-medium text-light-3">Address</span>
-        <div className="flex items-center rounded bg-dark-4">
+        <div className="flex items-center rounded-sm bg-dark-4">
           <Input
             value={
               cryptoAddressQuery.isLoading
@@ -160,7 +160,7 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method, onBack }) => {
                 : cryptoAddress?.address
             }
             readOnly
-            className="!h-full w-full truncate font-semibold text-light-3 placeholder:text-light-3"
+            className="h-full! w-full truncate font-semibold text-light-3 placeholder:text-light-3"
           />
           <Button
             size="icon"

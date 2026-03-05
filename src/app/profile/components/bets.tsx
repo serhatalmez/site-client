@@ -156,7 +156,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <span className="w-full !text-right text-sm text-light-4">
+        <span className="w-full text-right! text-sm text-light-4">
           {row.original.createdAt
             ? formatTransactionTime(
                 row.original.createdAt instanceof Date
@@ -305,7 +305,7 @@ const Bets: React.FC = () => {
 
         data.data[3].rows[0].content = (
           <CoinDisplayer
-            className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
+            className={cn("text-green-5", row.profit < 0 && "text-red-2!")}
             amount={row.profit}
           />
         );
@@ -336,7 +336,7 @@ const Bets: React.FC = () => {
         };
         data.data[3].rows[0].content = (
           <CoinDisplayer
-            className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
+            className={cn("text-green-5", row.profit < 0 && "text-red-2!")}
             amount={row.profit}
           />
         );
@@ -367,7 +367,7 @@ const Bets: React.FC = () => {
         };
         data.data[3].rows[0].content = (
           <CoinDisplayer
-            className={cn("text-green-5", row.profit < 0 && "!text-red-2")}
+            className={cn("text-green-5", row.profit < 0 && "text-red-2!")}
             amount={row.profit}
           />
         );
@@ -397,7 +397,7 @@ const Bets: React.FC = () => {
           onSortingChange={onSortingChange}
           sortFields={sortFields}
           onClick={handleRowClick}
-          headClassName="text-light-2 !font-normal"
+          headClassName="text-light-2 font-normal!"
         />
       </div>
     </div>

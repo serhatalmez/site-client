@@ -81,7 +81,7 @@ const ChatUserWon = ({ game, users, prize, redirectTo }: IChatUserWon) => {
   if (!gameMode) return null;
   return (
     <div
-      className="relative flex w-full flex-col gap-4 rounded-lg border-l-2 border-green-5 bg-gradient-to-r from-[#114730] to-dark-1 p-3 pl-14"
+      className="relative flex w-full flex-col gap-4 rounded-lg border-l-2 border-green-5 bg-linear-to-r from-[#114730] to-dark-1 p-3 pl-14"
       onClick={handleRedirect}
     >
       <div className="absolute left-0 top-0 h-full w-[52px]">

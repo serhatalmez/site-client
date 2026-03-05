@@ -72,7 +72,7 @@ const Safety: React.FC = () => {
                   <Button
                     variant={selectedTime === item.value ? "default" : "ghost"}
                     key={item.value}
-                    className="!w-full max-md:p-0"
+                    className="w-full! max-md:p-0"
                     onClick={() => setSelectedTime(item.value)}
                   >
                     {item.label}

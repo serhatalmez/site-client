@@ -101,7 +101,7 @@ const Footer = React.memo(({ user }: { user: FullUser | null }) => {
                           key={item.href}
                           className="flex items-center gap-2 lg:gap-3"
                         >
-                          {item.icon && <item.icon className="!size-[18px]" />}
+                          {item.icon && <item.icon className="size-[18px]!" />}
                           <span>{i18n._(item.name)}</span>
                           {/* {item.external && (
                             <ExternalLinkIcon className="size-4" />

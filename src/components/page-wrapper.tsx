@@ -40,7 +40,7 @@ const PageWrapper = ({
   const isMatchBetting =
     pathname.startsWith("/sports") || pathname.startsWith("/ehweb");
 
-  const paddingYClass = isMatchBetting ? "!p-0" : "";
+  const paddingYClass = isMatchBetting ? "p-0!" : "";
 
   useEffect(() => {
     if (containerRef.current) {
@@ -75,7 +75,7 @@ const PageWrapper = ({
           </div>
         ))}
 
-      <div className="sticky top-0 z-[99] flex w-full flex-col justify-center bg-transparent">
+      <div className="sticky top-0 z-99 flex w-full flex-col justify-center bg-transparent">
         <Header />
       </div>
 

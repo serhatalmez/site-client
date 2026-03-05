@@ -32,7 +32,7 @@ const parseNotification = (notification: NotificationInterface) => {
               {amount > 0 ? " of " : ""} is in progress.
             </Trans>
             {amount > 0 && (
-              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+              <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
             )}
           </>
         );
@@ -54,7 +54,7 @@ const parseNotification = (notification: NotificationInterface) => {
               {amount > 0 ? " of " : ""} has been credited.
             </Trans>
             {amount > 0 && (
-              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+              <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
             )}
           </>
         );
@@ -76,7 +76,7 @@ const parseNotification = (notification: NotificationInterface) => {
               {amount > 0 ? " of " : ""} has failed.
             </Trans>
             {amount > 0 && (
-              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+              <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
             )}
           </>
         );
@@ -98,7 +98,7 @@ const parseNotification = (notification: NotificationInterface) => {
               {amount > 0 ? " of " : ""} is pending manual approval.
             </Trans>
             {amount > 0 && (
-              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+              <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
             )}
           </>
         );
@@ -111,7 +111,7 @@ const parseNotification = (notification: NotificationInterface) => {
             <Trans id="notification.leaderboard_reward">
               You have received{" "}
             </Trans>
-            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+            <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
             <Trans id="notification.leaderboard_reward_suffix">
               {" "}
               for placing #{place} in the leaderboard
@@ -124,7 +124,7 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <>
             <Trans id="notification.raffle_reward">You have received </Trans>
-            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+            <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
 
             <Trans id="notification.raffle_reward_suffix">
               {" "}
@@ -140,7 +140,7 @@ const parseNotification = (notification: NotificationInterface) => {
             <Trans id="notification.promocode">
               You have received a promo code worth{" "}
             </Trans>
-            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+            <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
           </>
         );
       }
@@ -151,7 +151,7 @@ const parseNotification = (notification: NotificationInterface) => {
             <Trans id="notification.staff_credit">
               You have received staff credit worth{" "}
             </Trans>
-            <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+            <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
           </>
         );
       }
@@ -162,7 +162,7 @@ const parseNotification = (notification: NotificationInterface) => {
           <>
             <Trans id="notification.tip_received">You have received a </Trans>
             {amount > 0 && (
-              <CoinDisplayer className="mx-1" amount={amount} size="sm" />
+              <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
             )}
             <Trans id="notification.tip_received_suffix">
               {" "}
@@ -177,10 +177,7 @@ const parseNotification = (notification: NotificationInterface) => {
         return (
           <>
             <Trans id="notification.tip_sent">You have sent </Trans>
-            <Coin className="mb-0.5 ml-1 inline size-3" />
-            <span className="mx-1 text-xs font-semibold text-light-1">
-              {commafy(amount)}
-            </span>{" "}
+            <CoinDisplayer className="mx-0.5" amount={amount} size="sm" />
             <Trans id="notification.tip_sent_suffix">
               {" "}
               as a tip to {username}
@@ -191,7 +188,7 @@ const parseNotification = (notification: NotificationInterface) => {
       case NotificationCodeEnum.LEVEL_UNLOCKED: {
         const level = notification.additionalData.level;
         return (
-          <div className="flex items-center gap-1 text-xs font-medium text-light-3">
+          <div className="flex items-center gap-0.5 text-xs font-medium text-light-3">
             <Trans id="notification.level_unlocked">
               You`&apos;`ve just reached level{" "}
             </Trans>

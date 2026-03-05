@@ -686,7 +686,7 @@
 //   return (
 //     <div
 //       className={cn(
-//         "relative grow-1 size-full fanimate-fade-in-up overflow-hidden",
+//         "relative grow size-full fanimate-fade-in-up overflow-hidden",
 //       )}
 //       style={containerStyle}
 //       ref={spinnerContainer}
@@ -713,14 +713,14 @@
 //       />
 //       {winningItem && (
 //         <motion.div
-//           className={`absolute top-1/2 z-[999] mt-[calc(var(--spinner-item-size)/2-8px)] flex w-full -translate-y-1/2 flex-col items-center justify-center gap-1`}
+//           className={`absolute top-1/2 z-999 mt-[calc(var(--spinner-item-size)/2-8px)] flex w-full -translate-y-1/2 flex-col items-center justify-center gap-1`}
 //           animate={displayItemControls}
 //           initial={{ opacity: 0, y: 20 }}
 //         >
 //           {/* Only show item details if not showing gold dummy */}
 //           {winDisplay && (
 //             <>
-//               <div className="relative z-[999] flex w-auto overflow-hidden truncate">
+//               <div className="relative z-999 flex w-auto overflow-hidden truncate">
 //                 <ItemName
 //                   spinItem
 //                   name={winningItem.name}
@@ -728,8 +728,8 @@
 //                   //   displayWearContainer={true}
 //                 />
 //               </div>
-//               <div className="relative z-[999] flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white max-md:text-sm">
-//                 <Coin className="!size-3.5" />
+//               <div className="relative z-999 flex items-center justify-center gap-1.5 text-base font-bold leading-none text-white max-md:text-sm">
+//                 <Coin className="size-3.5!" />
 //                 {commafy(winningItem.price)}
 //               </div>
 //             </>
@@ -738,9 +738,9 @@
 //       )}
 //       <motion.div
 //         className={cn(
-//           "flex h-full w-full items-center justify-start top-0 gap-[var(--spinner-item-gap)]",
+//           "flex h-full w-full items-center justify-start top-0 gap-(--spinner-item-gap)",
 //           orientation === "horizontal" ? "flex-row" : "flex-col",
-//           "*:relative *:shrink-0 *:flex *:items-center *:justify-center *:size-[var(--spinner-item-size)]",
+//           "*:relative *:shrink-0 *:flex *:items-center *:justify-center *:size-(--spinner-item-size)",
 //         )}
 //         animate={controls}
 //       >
@@ -760,23 +760,23 @@
 //           {/* Top vignette */}
 //           <div
 //             className={cn(
-//               "pointer-events-none absolute inset-x-0 top-0 z-[200]",
+//               "pointer-events-none absolute inset-x-0 top-0 z-200",
 //               "h-[calc(var(--spinner-item-size)*0.8)]",
-//               "bg-gradient-to-b from-dark-3 via-dark-3/20 to-transparent",
+//               "bg-linear-to-b from-dark-3 via-dark-3/20 to-transparent",
 //             )}
 //           />
 //           {/* Bottom vignette */}
 //           <div
 //             className={cn(
-//               "pointer-events-none absolute inset-x-0 bottom-0 z-[200]",
+//               "pointer-events-none absolute inset-x-0 bottom-0 z-200",
 //               "h-[calc(var(--spinner-item-size)*0.8)]",
-//               "bg-gradient-to-t from-dark-3 via-dark-3/20 to-transparent",
+//               "bg-linear-to-t from-dark-3 via-dark-3/20 to-transparent",
 //             )}
 //           />
 //           {/* Center Brightness */}
 //           <div
 //             className={cn(
-//               "pointer-events-none absolute inset-x-0 top-1/2 z-[220] -translate-y-1/2",
+//               "pointer-events-none absolute inset-x-0 top-1/2 z-220 -translate-y-1/2",
 //               "h-[calc(var(--spinner-item-size)*2)]",
 //             )}
 //             style={{
@@ -792,7 +792,7 @@
 //           {/* On reveal vignette increase*/}
 //           <motion.div
 //             className={cn(
-//               "pointer-events-none absolute inset-x-0 top-1/2 z-[221] -translate-y-1/2",
+//               "pointer-events-none absolute inset-x-0 top-1/2 z-221 -translate-y-1/2",
 //               "h-[calc(var(--spinner-item-size)*2)]",
 //             )}
 //             animate={vignetteControls}
@@ -809,17 +809,17 @@
 //           <motion.div animate={vignetteControls} initial={{ opacity: 0 }}>
 //             <div
 //               className={cn(
-//                 "pointer-events-none absolute inset-x-0 top-0 z-[200]",
+//                 "pointer-events-none absolute inset-x-0 top-0 z-200",
 //                 "h-[calc(var(--spinner-item-size)*1.2)]",
-//                 "bg-gradient-to-b from-dark-3 via-dark-3/80 to-transparent",
+//                 "bg-linear-to-b from-dark-3 via-dark-3/80 to-transparent",
 //               )}
 //             />
 //             {/* Bottom vignette */}
 //             <div
 //               className={cn(
-//                 "pointer-events-none absolute inset-x-0 bottom-0 z-[200]",
+//                 "pointer-events-none absolute inset-x-0 bottom-0 z-200",
 //                 "h-[calc(var(--spinner-item-size)*1.2)]",
-//                 "bg-gradient-to-t from-dark-3 via-dark-3/80 to-transparent",
+//                 "bg-linear-to-t from-dark-3 via-dark-3/80 to-transparent",
 //               )}
 //             />
 //           </motion.div>

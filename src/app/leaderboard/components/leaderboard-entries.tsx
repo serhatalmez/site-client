@@ -31,14 +31,11 @@ const LeaderboardEntryComponent = ({
             user={entry.user}
             avatarSize={32}
             avatarRounded="full"
-            usernameClassName="font-medium text-base text-light-1"
             onClick={() => {
               if (!entry.user.isAnon && !entry.user.placeholder) {
                 userProfileModal.openModal({ userId: entry.user.id });
               }
             }}
-            className="gap-3"
-            nameRankClassName="gap-3"
           />
           <div className="font-semibold text-light-1">{entry.rank}</div>
         </div>
@@ -65,7 +62,7 @@ const LeaderboardEntryComponent = ({
           entry.rank === 1 && "bg-green-1 text-dark-5",
           entry.rank === 2 && "text-light-2",
           entry.rank === 3 && "bg-[#5B3A1E] text-[#FF8433]",
-          entry.rank > 0 && entry.rank < 10 && "!aspect-square size-6",
+          entry.rank > 0 && entry.rank < 10 && "aspect-square! size-6",
         )}
       >
         {entry.rank === -1 ? "N/A" : entry.rank}
@@ -81,8 +78,6 @@ const LeaderboardEntryComponent = ({
               userProfileModal.openModal({ userId: entry.user.id });
             }
           }}
-          className="gap-3"
-          nameRankClassName="gap-3"
         />
       </div>
       <div>

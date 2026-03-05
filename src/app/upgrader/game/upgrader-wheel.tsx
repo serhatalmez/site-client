@@ -183,7 +183,7 @@ const UpgraderWheel = ({
   }, [oddsShown, rollType]);
 
   return (
-    <div className="flex justify-center rounded-t-2xl bg-dark-1 p-6 2xl:order-none 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
+    <div className="flex justify-center rounded-t-2xl bg-dark-1 p-6 2xl:order-0 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
       <div className="relative aspect-square w-full max-w-96 2xl:size-72">
         <div className="mx-auto aspect-square 2xl:absolute 2xl:left-1/2 2xl:top-1/2 2xl:size-[130%] 2xl:-translate-x-1/2 2xl:-translate-y-1/2">
           <div
@@ -376,15 +376,15 @@ const UpgraderWheel = ({
               <div className="relative size-full rounded-full bg-dark-1 p-1">
                 {/* Wheel pointer */}
                 <div className="absolute left-0 top-0 size-full">
-                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-lg rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent border-b-black blur-sm"></div>
-                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 rounded-xl rounded-t-full border-x-[14px] border-b-[24px] border-x-transparent border-b-white"></div>
+                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 scale-105 rounded-lg rounded-t-full border-x-14 border-b-24 border-x-transparent border-b-black blur-xs"></div>
+                  <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1.5 rounded-xl rounded-t-full border-x-14 border-b-24 border-x-transparent border-b-white"></div>
                 </div>
 
                 {/* Spinning wheel */}
                 <div className="relative size-full rounded-full bg-dark-1 p-0.5">
                   <div className="absolute inset-px overflow-hidden rounded-full bg-dark-3">
                     <div
-                      className="!h-full !w-full rounded-full"
+                      className="h-full! w-full! rounded-full"
                       style={{
                         position: "relative",
                         width: "400px",

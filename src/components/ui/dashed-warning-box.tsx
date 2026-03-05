@@ -18,7 +18,7 @@ const DashedWarningBox = ({
       className={cn(
         "rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4 text-sm font-medium",
         "flex items-center gap-3 text-light-3",
-        variant === "new" && "!bg-light-5 !border-none text-light-4",
+        variant === "new" && "bg-light-5! border-none! text-light-4",
       )}
     >
       <div className={cn("flex items-center gap-3")}>

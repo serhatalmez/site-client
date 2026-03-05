@@ -53,7 +53,7 @@ function ProvablyFairModal() {
           <Trans id="provably-fair-modal.title">Information</Trans>
         </>
       }
-      className="!w-[400px]"
+      className="w-[400px]!"
     >
       <div>
         {seedPair?.data ? (

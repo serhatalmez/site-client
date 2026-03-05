@@ -143,12 +143,12 @@ const EnableTwoFactor = () => {
             {!isLoading ? (
               <Image
                 alt="qr-code"
-                className="rounded"
+                className="rounded-sm"
                 src={data?.qrCode || ""}
                 fill
               />
             ) : (
-              <div className="flex size-full items-center justify-center rounded bg-white">
+              <div className="flex size-full items-center justify-center rounded-sm bg-white">
                 <Loader />
               </div>
             )}

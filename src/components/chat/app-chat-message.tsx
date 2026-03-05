@@ -47,8 +47,8 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 
     const messageClassNames = twMerge(
       `relative cursor-pointer transition-all duration-300 ease-in-out`,
-      message.type === EMessageType.RAIN && "!p-0",
-      message.type === EMessageType.BIG_WIN && "!p-0",
+      message.type === EMessageType.RAIN && "p-0!",
+      message.type === EMessageType.BIG_WIN && "p-0!",
     );
 
     const isMessageUserOrSystem = useMemo(() => {
@@ -106,7 +106,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 
             {!isCurrentUser && message.type === EMessageType.USER && (
               <PopoverContent
-                className="flex w-fit flex-row rounded border border-light-5 bg-dark-1 p-1"
+                className="flex w-fit flex-row rounded-sm border border-light-5 bg-dark-1 p-1"
                 variant="ghost"
               >
                 <Button

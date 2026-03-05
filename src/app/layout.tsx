@@ -1,3 +1,4 @@
+import "./reset.css";
 import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";

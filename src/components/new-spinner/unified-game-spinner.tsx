@@ -670,7 +670,7 @@ const GameSpinner = React.memo(function GameSpinner({
   return (
     <div
       className={cn(
-        "relative grow-1 size-full fanimate-fade-in-up overflow-hidden h-[350px]",
+        "relative grow size-full fanimate-fade-in-up overflow-hidden h-[350px]",
       )}
       style={containerStyle}
       ref={spinnerContainer}
@@ -697,13 +697,13 @@ const GameSpinner = React.memo(function GameSpinner({
       />
       {winningItem && displaying && (
         <div
-          className={`absolute top-1/2 z-[999] flex h-[calc(var(--spinner-item-size)+40px)] w-full -translate-y-1/2 flex-col items-center justify-between pb-2`}
+          className={`absolute top-1/2 z-999 flex h-[calc(var(--spinner-item-size)+40px)] w-full -translate-y-1/2 flex-col items-center justify-between pb-2`}
         >
           <>
             <motion.div
               animate={displayItemControls.item_name}
               initial={{ opacity: 0, y: -12, scale: 0.8 }}
-              className="relative z-[999] flex w-auto overflow-hidden"
+              className="relative z-999 flex w-auto overflow-hidden"
             >
               <ItemName
                 spinItem
@@ -714,7 +714,7 @@ const GameSpinner = React.memo(function GameSpinner({
             <motion.div
               animate={displayItemControls.price}
               initial={{ opacity: 0, y: -12, scale: 0.8 }}
-              className="relative z-[999]"
+              className="relative z-999"
             >
               <CoinDisplayer
                 amount={
@@ -730,9 +730,9 @@ const GameSpinner = React.memo(function GameSpinner({
       )}
       <motion.div
         className={cn(
-          "flex h-full w-full items-center justify-start top-0 gap-[var(--spinner-item-gap)]",
+          "flex h-full w-full items-center justify-start top-0 gap-(--spinner-item-gap)",
           orientation === "horizontal" ? "flex-row" : "flex-col",
-          "*:relative *:shrink-0 *:flex *:items-center *:justify-center *:size-[var(--spinner-item-size)]",
+          "*:relative *:shrink-0 *:flex *:items-center *:justify-center *:size-(--spinner-item-size)",
         )}
         animate={controls}
       >

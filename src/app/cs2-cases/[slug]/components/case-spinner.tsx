@@ -520,7 +520,7 @@
 //   return (
 //     <div
 //       className={cn(
-//         "relative grow-1 flex h-full w-full items-center justify-center animate-fade-in-up",
+//         "relative grow flex h-full w-full items-center justify-center animate-fade-in-up",
 //         orientation === "horizontal" ? "flex-row" : "flex-col",
 //       )}
 //       ref={spinnerHolderRef}
@@ -536,18 +536,18 @@
 //       />
 //       <div
 //         id={`spinner-item-info-${spinnerIndex}`}
-//         className={`absolute top-1/4 z-[999] flex size-full -translate-y-1/2 flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8] md:top-[30%]`}
+//         className={`absolute top-1/4 z-999 flex size-full -translate-y-1/2 flex-col items-center justify-center gap-2 opacity-0 max-md:scale-[0.8] md:top-[30%]`}
 //       >
 //         {displayedItem && (
 //           <>
-//             <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate  md:mt-0">
+//             <div className=" relative z-999 mt-[-100px] flex w-auto overflow-hidden truncate  md:mt-0">
 //               <ItemName
 //                 spinItem
 //                 name={displayedItem.name}
 //                 displayWearContainer={true}
 //               />
 //             </div>
-//             <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
+//             <div className="relative z-999 flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
 //               <AnimatedNumber
 //                 value={displayedItem.price}
 //                 animate={false}

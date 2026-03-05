@@ -221,7 +221,7 @@ const Game = ({
           }}
         >
           <div
-            className={cn("z-[5] flex min-w-fit items-center mt-1")}
+            className={cn("z-5 flex min-w-fit items-center mt-1")}
             ref={scope}
           >
             {replicators}

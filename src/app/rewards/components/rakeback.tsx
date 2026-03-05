@@ -115,7 +115,7 @@ const Rakeback: React.FC<RakebackProps> = ({ rakeAmount }) => {
               </Tooltip>
             </TooltipProvider>
           </p>
-          <Button variant="link" className="!px-4">
+          <Button variant="link" className="px-4!">
             <Trans id="rewards.rakeback.coming_soon">Coming Soon</Trans>
           </Button>
         </div>

@@ -2,8 +2,14 @@ import { msg } from "@lingui/core/macro";
 
 import BattleGroup from "@/icons/battle_group.svg";
 import BattleTeam from "@/icons/battle_normal.svg";
+import BattleCursed from "@/icons/battle_cursed.svg";
 import CasesIcon from "@/icons/cases.svg";
 import Clover from "@/icons/clover.svg";
+import Bolt from "@/icons/bolt.svg";
+import Dice from "@/icons/dice.svg";
+import DiscountIcon from "@/icons/discount.svg";
+import PortionIcon from "@/icons/portion.svg";
+import TierLocked from "@/icons/tier_locked.svg";
 import SortHighPrice from "@/icons/highest_price.svg";
 import LowPrice from "@/icons/lowest_price.svg";
 import MostPopularIcon from "@/icons/most_popular.svg";
@@ -11,7 +17,8 @@ import NewestIcon from "@/icons/newest.svg";
 import Warning from "@/icons/warning.svg";
 
 import { StaticSelectOptionsType } from "../app/types/select";
-import type { BattleGamemodeFormType, VolatilityLevel } from "./types";
+import type { BadgeConfig, BattleGamemodeFormType, VolatilityLevel } from "./types";
+import type { CaseBattleInterface } from "./types";
 
 export const VOLATILITY_LEVELS: VolatilityLevel[] = ["L", "M", "H", "E"];
 
@@ -34,7 +41,7 @@ export const RISK_OPTIONS = {
   },
   LOW: {
     label: msg`Low Risk`,
-    selectedClassName: "focus:bg-green-4 !text-green-1",
+    selectedClassName: "focus:bg-green-4 text-green-1!",
     additionalData: {
       min: 0,
       max: 0.25,
@@ -43,7 +50,7 @@ export const RISK_OPTIONS = {
   },
   MEDIUM: {
     label: msg`Medium Risk`,
-    selectedClassName: "focus:bg-yellow-4  !text-yellow-1",
+    selectedClassName: "focus:bg-yellow-4  text-yellow-1!",
     additionalData: {
       min: 0.26,
       max: 0.5,
@@ -52,7 +59,7 @@ export const RISK_OPTIONS = {
   },
   HIGH: {
     label: msg`High Risk`,
-    selectedClassName: "focus:bg-orange-700 !text-orange-300",
+    selectedClassName: "focus:bg-orange-700 text-orange-300!",
     additionalData: {
       min: 0.51,
       max: 0.75,
@@ -61,7 +68,7 @@ export const RISK_OPTIONS = {
   },
   EXTREME: {
     label: msg`Extreme Risk`,
-    selectedClassName: "focus:bg-red-4 !text-red-2",
+    selectedClassName: "focus:bg-red-4 text-red-2!",
     additionalData: {
       min: 0.76,
       max: 1,
@@ -224,7 +231,7 @@ export const BattleModeTexts = {
 export const BattleModeColors = {
   [BattleMode.NORMAL]: "text-[#FFC91A]",
   [BattleMode.GROUP]: "text-[#58F67B]",
-  [BattleMode.TERMINAL]: "text-[#FF7676]",
+  [BattleMode.TERMINAL]: "text-[#FF4D4D]",
   [BattleMode.JACKPOT]: "text-[#58F67B]",
   [BattleMode.TEAM]: "text-[#FF4D4D]",
   CURSED: "text-[#9C7BFF]",
@@ -233,8 +240,6 @@ export const BattleModeColors = {
 export const BattleModeIcons = {
   [BattleMode.NORMAL]: CasesIcon,
   [BattleMode.GROUP]: BattleGroup,
-  [BattleMode.TERMINAL]: Warning,
-  [BattleMode.JACKPOT]: Clover,
   [BattleMode.TEAM]: BattleTeam,
 };
 
@@ -381,3 +386,82 @@ export const GRADE_TO_COLORS = {
     main: "#FFFFFFAF",
   },
 };
+
+export const BATTLE_BADGES: BadgeConfig[] = [
+  {
+    key: "fastSpin",
+    condition: (battle) => battle.isFastSpin,
+    icon: Bolt,
+    variant: "yellow",
+    tooltipId: "battle.badge.fastSpin",
+    tooltipDefault: "Fast Spin",
+  },
+  {
+    key: "isPrivate",
+    condition: (battle) => battle.isPrivate,
+    icon: TierLocked,
+    variant: "red",
+    tooltipId: "battle.badge.private",
+    tooltipDefault: "Private Battle",
+  },
+  {
+    key: "isCrazy",
+    condition: (battle) => battle.isCrazy,
+    icon: BattleCursed,
+    variant: "purple",
+    tooltipId: "battle.badge.cursed",
+    tooltipDefault: "Cursed Mode",
+  },
+  {
+    key: "terminalMode",
+    condition: (battle) => battle.battleMode === BattleMode.TERMINAL,
+    icon: Warning,
+    variant: "yellow",
+    tooltipId: "battle.badge.terminal",
+    tooltipDefault: "Terminal Mode",
+  },
+  {
+    key: "jackpotMode",
+    condition: (battle) => battle.battleMode === BattleMode.JACKPOT,
+    icon: Clover,
+    variant: "green",
+    tooltipId: "battle.badge.jackpot",
+    tooltipDefault: "Jackpot Mode",
+  },
+  {
+    key: "isGoldenSpin",
+    condition: (battle) => battle.isGoldenSpin,
+    icon: Dice,
+    variant: "cyan",
+    tooltipId: "battle.badge.goldenSpin",
+    tooltipDefault: "Diamond Spin",
+  },
+  {
+    key: "isFunded",
+    condition: (battle) => battle.isFunded,
+    icon: PortionIcon,
+    variant: "blue",
+    tooltipId: "battle.badge.sponsored",
+    tooltipDefault: "Sponsored Mode",
+    customContent: (battle) => (
+      <>
+        Sponsored Mode, some user paid {(battle.percentFunded * 100).toFixed(0)}
+        % of the battle cost.
+      </>
+    ),
+  },
+  {
+    key: "percentPaid",
+    condition: (battle) => battle.percentPaid < 1,
+    icon: DiscountIcon,
+    variant: "blue",
+    tooltipId: "battle.badge.discount",
+    tooltipDefault: "Discount Mode",
+    customContent: (battle) => (
+      <>
+        Discount Mode, you will receive {(battle.percentPaid * 100).toFixed(0)}%
+        of the prize.
+      </>
+    ),
+  },
+];

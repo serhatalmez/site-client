@@ -46,7 +46,7 @@ const SwappedIframe = ({
         <div className="relative w-full">
           <iframe
             src={widget?.data?.url}
-            className={`h-[560px] w-full rounded border-0 ${isMobile ? "h-[calc(100dvh-220px)]" : ""} ${isTablet ? "h-[calc(100dvh-240px)]" : ""}`}
+            className={`h-[560px] w-full rounded-sm border-0 ${isMobile ? "h-[calc(100dvh-220px)]" : ""} ${isTablet ? "h-[calc(100dvh-240px)]" : ""}`}
             allow="accelerometer; autoplay; camera; encrypted-media; gyroscope; payment; clipboard-read; clipboard-write"
           />
         </div>
