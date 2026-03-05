@@ -2,9 +2,9 @@
 import { useAppStore } from "@/features/app/store";
 import Verified from "@/icons/verified.svg";
 
-import { Avatar, AvatarFallback, AvatarImage } from "facehash";
-import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import { cva, type VariantProps } from "class-variance-authority";
+import { Avatar, AvatarFallback, AvatarImage } from "facehash";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelInfo } from "@/types/level";
@@ -55,7 +55,7 @@ const avatarImageVariants = cva("overflow-hidden", {
 });
 
 const usernameContainerVariants = cva(
-  "flex items-center min-w-0 gap-2 text-xs w-fit",
+  "flex w-fit min-w-0 items-center gap-2 text-xs",
   {
     variants: {
       type: {
@@ -63,7 +63,7 @@ const usernameContainerVariants = cva(
         horizontal: "",
       },
       usernameType: {
-        col: "flex-col gap-2 mt-0",
+        col: "mt-0 flex-col gap-2",
         row: "",
       },
     },
@@ -71,7 +71,7 @@ const usernameContainerVariants = cva(
 );
 
 const usernameVariants = cva(
-  "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold tracking-normal",
+  "flex-1 truncate text-sm font-semibold tracking-normal text-white",
   {
     variants: {
       isClickable: {
@@ -143,8 +143,8 @@ const DisplayUser = ({
 
   return (
     <div className={cn(containerVariants({ type, mobileBreak }), className)}>
-      <div className={avatarContainerVariants()}>
-        {avatar && user.avatar && user.username && (
+      {avatar && user.avatar && user.username && (
+        <div className={avatarContainerVariants()}>
           <Avatar
             onClick={onClick}
             style={{
@@ -173,8 +173,8 @@ const DisplayUser = ({
             />
             <AvatarFallback name={user.username} />
           </Avatar>
-        )}
-      </div>
+        </div>
+      )}
 
       {!avatarOnly && (
         <>
