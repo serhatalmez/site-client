@@ -1,15 +1,91 @@
 "use client";
 import { useAppStore } from "@/features/app/store";
-import Anon from "@/icons/anonymous.svg";
 import Verified from "@/icons/verified.svg";
+
 import { Avatar, AvatarFallback, AvatarImage } from "facehash";
-import Image from "next/image";
-import { twMerge } from "tailwind-merge";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelInfo } from "@/types/level";
 import { LevelArea } from "./level-area";
+
+const containerVariants = cva("flex items-center gap-2", {
+  variants: {
+    type: {
+      vertical: "flex-col",
+      horizontal: "items-center",
+    },
+    mobileBreak: {
+      true: "max-lg:flex-col",
+    },
+  },
+});
+
+const avatarContainerVariants = cva("flex items-center gap-2", {
+  variants: {},
+});
+
+const avatarImageVariants = cva("overflow-hidden", {
+  variants: {
+    rounded: {
+      full: "rounded-full",
+      sm: "rounded-sm",
+      md: "rounded-md",
+      lg: "rounded-lg",
+      xl: "rounded-xl",
+    },
+    hasBorder: {
+      true: "border",
+    },
+    borderColor: {
+      "yellow-2": "border-yellow-2",
+      "gray-800": "border-gray-800",
+    },
+    isClickable: {
+      true: "cursor-pointer",
+    },
+  },
+  compoundVariants: [
+    {
+      rounded: undefined,
+      className: "rounded-full",
+    },
+  ],
+});
+
+const usernameContainerVariants = cva(
+  "flex items-center min-w-0 gap-2 text-xs w-fit",
+  {
+    variants: {
+      type: {
+        vertical: "mt-3",
+        horizontal: "",
+      },
+      usernameType: {
+        col: "flex-col gap-2 mt-0",
+        row: "",
+      },
+    },
+  },
+);
+
+const usernameVariants = cva(
+  "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold tracking-normal",
+  {
+    variants: {
+      isClickable: {
+        true: "cursor-pointer",
+      },
+      maxWidth: {
+        full: "max-w-[120px]",
+      },
+      mobileBreak: {
+        true: "max-md:max-w-[50px]",
+      },
+    },
+  },
+);
 
 type IShortUser = {
   id?: string;
@@ -20,6 +96,24 @@ type IShortUser = {
   role?: string;
   placeholder?: boolean;
 };
+
+interface DisplayUserProps extends VariantProps<typeof containerVariants> {
+  user: IShortUser;
+  avatarOnly?: boolean;
+  noLevel?: boolean;
+  levelSize?: "sm";
+  usernameType?: "col" | "row";
+  avatarSize?: number;
+  avatarRounded?: "full" | "sm" | "md" | "lg" | "xl";
+  onClick?: () => void;
+  extra?: React.ReactNode;
+  borderColor?: "yellow-2" | "gray-800";
+  truncateAt?: number;
+  className?: string;
+  avatar?: boolean;
+  showLevel?: boolean;
+  chatBadge?: boolean;
+}
 
 const DisplayUser = ({
   user,
@@ -32,53 +126,25 @@ const DisplayUser = ({
   avatarSize,
   avatarRounded,
   onClick,
-  borderColor,
   extra,
+  borderColor,
   truncateAt,
-  usernameClassName,
   className,
-  nameRankClassName,
   mobileBreak,
   showLevel,
   chatBadge,
-}: {
-  user: IShortUser;
-  avatarOnly?: boolean;
-  noLevel?: boolean;
-  levelSize?: "sm";
-  type?: "vertical" | "horizontal";
-  usernameType?: "col" | "row";
-  avatarSize?: number;
-  avatarRounded?: string;
-  onClick?: () => void;
-  extra?: React.ReactNode;
-  borderColor?: "yellow-2" | "gray-800";
-  truncateAt?: number;
-  usernameClassName?: string;
-  className?: string;
-  nameRankClassName?: string;
-  avatar?: boolean;
-  mobileBreak?: boolean;
-  showLevel?: boolean;
-  chatBadge?: boolean;
-}) => {
+}: DisplayUserProps) => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   if (!user) return null;
 
   const isAnon = user.isAnon && me?.id !== user.id;
+  const isClickable = onClick && !isAnon;
 
   return (
-    <div
-      className={twMerge(
-        "flex items-center gap-2",
-        type === "vertical" && "flex-col",
-        mobileBreak && "max-lg:flex-col",
-        className,
-      )}
-    >
-      <div className={twMerge("flex items-center gap-2", className)}>
-        {avatar && user.avatar && user.username && !isAnon && (
+    <div className={cn(containerVariants({ type, mobileBreak }), className)}>
+      <div className={avatarContainerVariants()}>
+        {avatar && user.avatar && user.username && (
           <Avatar
             onClick={onClick}
             style={{
@@ -91,64 +157,64 @@ const DisplayUser = ({
               alt={user.username}
               width={avatarSize || 24}
               height={avatarSize || 24}
-              className={twMerge(
-                "overflow-hidden",
-                borderColor && `border border-${borderColor}`,
-                avatarRounded ? `rounded-${avatarRounded}` : "rounded-full",
-                onClick && "cursor-pointer",
+              className={cn(
+                avatarImageVariants({
+                  rounded:
+                    (avatarRounded as "full" | "sm" | "md" | "lg" | "xl") ||
+                    "full",
+                  hasBorder: !!borderColor,
+                  borderColor: borderColor as
+                    | "yellow-2"
+                    | "gray-800"
+                    | undefined,
+                  isClickable,
+                }),
               )}
             />
             <AvatarFallback name={user.username} />
           </Avatar>
         )}
-        {chatBadge && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(user.role || "") && !isAnon ? (
-          <Verified className={cn(
-            "size-[18px] shrink-0",
-            user.role === "MODERATOR" && "text-green-1",
-            user.role === "ADMINISTRATOR" && "text-yellow-1",
-            user.role === "OWNER" && "text-red-1"
-          )} />
-        ) : (
-          !noLevel && user.currentLevel && !isAnon && !user.placeholder && (
-            <LevelArea
-              level={user.currentLevel.level}
-              rank={user.currentLevel.tier}
-              role={user.role}
-              size={levelSize}
-              showLevel={showLevel}
-              className="bg-transparent! bg-[linear-gradient(180deg,rgba(0%,0%,0%,0%)_0%,rgba(0%,0%,0%,0%)_100%)]! p-0!"
-            />
-          )
-        )}
-        {isAnon && (
-          <div
-            className="flex aspect-square items-center justify-center rounded-sm bg-linear-to-b from-[#41485E] to-[#202430]"
-            style={{
-              width: avatarSize || 32,
-            }}
-          >
-            <Anon style={{ width: (avatarSize || 32) - 12 }} />
-          </div>
-        )}
       </div>
 
       {!avatarOnly && (
-        <div className="flex min-w-0 flex-col">
+        <>
           <div
-            className={twMerge(
-              "flex items-center min-w-0 gap-1 text-xs w-fit",
-              type === "vertical" && "mt-3",
-              usernameType === "col" && "flex-col gap-1 mt-0",
-              nameRankClassName,
-            )}
+            className={cn(usernameContainerVariants({ type, usernameType }))}
             style={{ maxWidth: truncateAt }}
           >
+            {chatBadge &&
+            ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(user.role || "") &&
+            !isAnon ? (
+              <Verified
+                className={cn(
+                  "size-4 shrink-0",
+                  user.role === "MODERATOR" && "text-green-2",
+                  user.role === "ADMINISTRATOR" && "text-yellow-2",
+                  user.role === "OWNER" && "text-red-2",
+                )}
+              />
+            ) : (
+              !noLevel &&
+              user.currentLevel &&
+              !isAnon &&
+              !user.placeholder && (
+                <LevelArea
+                  level={user.currentLevel.level}
+                  rank={user.currentLevel.tier}
+                  role={user.role}
+                  size={levelSize}
+                  showLevel={showLevel}
+                  className="bg-transparent! bg-[linear-gradient(180deg,rgba(0%,0%,0%,0%)_0%,rgba(0%,0%,0%,0%)_100%)]! p-0!"
+                />
+              )
+            )}
             <span
-              className={twMerge(
-                "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold tracking-normal",
-                "max-w-[120px] max-md:max-w-[50px]",
-                onClick && !isAnon && "cursor-pointer",
-                usernameClassName,
+              className={cn(
+                usernameVariants({
+                  isClickable,
+                  maxWidth: "full",
+                  mobileBreak: true,
+                }),
               )}
               onClick={isAnon ? undefined : onClick}
             >
@@ -156,7 +222,7 @@ const DisplayUser = ({
             </span>
           </div>
           {extra}
-        </div>
+        </>
       )}
     </div>
   );

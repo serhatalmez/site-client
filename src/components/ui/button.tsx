@@ -12,7 +12,7 @@ import { useShallow } from "zustand/react/shallow";
 import { useRouter } from "next/navigation";
 
 const buttonVariants = cva(
-  "ring-offset-background disabled:cursor-not-allowe z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors duration-200 ease-out focus-visible:outline-hidden disabled:pointer-events-none disabled:text-opacity-50 disabled:brightness-75 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "ring-offset-background disabled:cursor-not-allowed z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors duration-200 ease-out focus-visible:outline-hidden disabled:pointer-events-none disabled:text-opacity-50 disabled:brightness-75 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -105,7 +105,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             if (needsAuth && !me) {
               e.preventDefault();
 
-              router.push("?m=sso_modal"); 
+              router.push("?m=sso_modal");
             }
           }}
         >
@@ -132,7 +132,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={(e) => {
           if (needsAuth && !me) {
             e.preventDefault();
-            router.push("?m=sso_modal"); 
+            router.push("?m=sso_modal");
           } else {
             props.onClick?.(e);
           }

@@ -244,11 +244,11 @@ const CaseSelector = () => {
             ))}
           </div>
         </div>
-        <div className="bg-0 z-30 flex w-full flex-col gap-3 sm:flex-row md:justify-between">
-          <div className="flex w-full justify-between gap-8 max-sm:mb-2">
+        <div className="z-30 flex w-full flex-col gap-3 sm:flex-row md:justify-between">
+          <div className="flex w-full items-center justify-between gap-8 max-sm:mb-2">
             <span className="text-xs font-semibold text-light-4">
               <Trans id="case.selector.rounds">Rounds</Trans>
-              <span className="text-sm font-bold text-white">
+              <span className="ml-1 text-sm font-bold text-white">
                 {totalRounds}
               </span>
             </span>
@@ -258,7 +258,7 @@ const CaseSelector = () => {
                 {" "}
                 <Trans id="case.selector.joinCost">Join Cost</Trans>
               </span>
-              <CoinDisplayer amount={totalCost} />
+              <CoinDisplayer amount={totalCost} animate />
             </div>
           </div>
 
@@ -270,7 +270,7 @@ const CaseSelector = () => {
             >
               <Trans id="case.selector.clear">Clear</Trans>
             </Button>
-            <Button onClick={closeModal} className=" f h-10 w-full ">
+            <Button onClick={closeModal} className="h-10 w-full ">
               <Trans id="case.selector.addCases">Add Cases</Trans>
             </Button>
           </div>

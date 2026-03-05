@@ -1,19 +1,16 @@
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { Check, Loader, Loader2 } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { callBot, cancelBattle, joinBattle } from "@/features/battles/domain";
 import type { DetailedBattleUserInterface } from "@/features/battles/types";
 import Bot from "@/icons/bot.svg";
-import Checkbox from "@/icons/check.svg";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { formatName } from "@/utils/format-name";
-import BattleUserDisplay from "./battle-user-display";
+
 
 interface PreparingStateProps {
   battleId?: string;

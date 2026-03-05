@@ -1,4 +1,3 @@
- 
 "use client";
 
 import { Trans } from "@lingui/react/macro";
@@ -38,15 +37,18 @@ const CreationCase = ({
     return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
   }, [selectedCases, content.id]);
 
+  const isAdded = selectedCases.some((c) => c.id === content.id);
+
   const addCase = (newCrate: CaseWithSkinsInterface) => {
     if (!haveAmount) return;
     const newCases = [...selectedCases, newCrate];
     useBattlesStore.setState({ selectedCases: newCases });
   };
 
-  const updateAmount = (newAmount: number) => {
+  const updateAmount = (newAmount: number, resetToAdd = false) => {
     if (!haveAmount) return;
-    if (newAmount === 0) {
+
+    if (newAmount === 0 && resetToAdd) {
       const newCases = selectedCases.filter(
         (battleCase) => battleCase.id !== content.id,
       );
@@ -67,7 +69,7 @@ const CreationCase = ({
   return (
     <div
       onClick={() => {
-        if (amount === undefined || amount <= 0) {
+        if (!isAdded) {
           addCase({
             ...content,
             amount: 1,
@@ -120,12 +122,15 @@ const CreationCase = ({
 
       {haveAmount && (
         <div className="relative mt-4 flex h-8 w-full min-w-0 items-center justify-center">
-          {amount === undefined || amount <= 0 ? (
+          {!isAdded ? (
             <Button
               variant="default"
               className="h-8! w-full rounded-lg text-sm font-semibold"
               onClick={() => {
-                updateAmount(amount + 1);
+                addCase({
+                  ...content,
+                  amount: 1,
+                });
               }}
             >
               <Trans id="case.selector.add">Add</Trans>
@@ -139,28 +144,45 @@ const CreationCase = ({
               <Button
                 variant="link"
                 onClick={() => {
-                  updateAmount(amount !== 0 ? amount - 1 : 0);
+                  if (amount === 1) {
+                    updateAmount(0, true);
+                  } else {
+                    updateAmount(amount - 1);
+                  }
                 }}
               >
                 <Minus />
               </Button>
               <input
                 type="number"
-                value={amount || 0}
-                className="w-10 border-none bg-transparent text-center font-bold text-white outline-hidden"
+                value={amount || ""}
+                className="w-10 border-none bg-transparent text-center font-bold text-white outline-none"
                 onChange={(e) => {
-                  const newAmount = parseInt(e.target.value, 10);
+                  const inputValue = e.target.value;
+
+                  // User deleted all characters - keep input visible with amount 0
+                  if (inputValue === "") {
+                    updateAmount(0, false);
+                    return;
+                  }
+
+                  const newAmount = parseInt(inputValue, 10);
 
                   if (newAmount < 0 || newAmount > 100) {
                     return;
                   }
 
                   if (isNaN(newAmount)) {
-                    updateAmount(0);
                     return;
                   }
 
-                  updateAmount(newAmount);
+                  // User explicitly typed 0 - reset to Add state
+                  if (newAmount === 0) {
+                    updateAmount(0, true);
+                    return;
+                  }
+
+                  updateAmount(newAmount, false);
                 }}
               />
 

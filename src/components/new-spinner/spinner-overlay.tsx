@@ -17,6 +17,7 @@ const ARROW_BASE_CLASSES =
 interface SpinnerOverlayProps {
   variant?: "default" | "group" | "team" | "normal";
   vertical?: boolean;
+  loading?: boolean;
   overlay?: React.ReactNode;
   children?: React.ReactNode;
   twoRows?: boolean;
@@ -29,6 +30,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
   ({
     overlay,
     children,
+    loading,
     twoRows = false,
     variant = "default",
     vertical = false,
@@ -45,7 +47,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
           "relative overflow-hidden rounded-lg bg-dark-3 transition-all duration-300 ease-in-out",
           className,
         ),
-      [twoRows, isSpinning, className],
+      [className],
     );
 
     const arrowContainerClasses = useMemo(
@@ -87,7 +89,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
                 <div
                   key={`divider-${index}`}
                   className={cn(
-                    "absolute w-px h-full bg-linear-to-t from-transparent via-dark-1 to-transparent z-50",
+                    "absolute w-px h-full bg-linear-to-t from-transparent via-light-5 to-transparent z-50",
                     hideSeparators && "hidden",
                   )}
                   style={{
@@ -100,15 +102,15 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
             }
           } else {
             // For flex layout, add vertical dividers between items
-            // result.push(
-            //   <div
-            //     key={`divider-${index}`}
-            //     className={cn(
-            //       "w-px h-full bg-linear-to-t from-transparent via-dark-1 to-transparent shrink-0",
-            //       hideSeparators && "hidden",
-            //     )}
-            //   />,
-            // );
+            result.push(
+              <div
+                key={`divider-${index}`}
+                className={cn(
+                  "w-0.5 h-full bg-linear-to-t from-transparent via-dark-1 to-transparent shrink-0",
+                  hideSeparators && "hidden",
+                )}
+              />,
+            );
           }
         }
       });

@@ -130,4 +130,3 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
 LevelArea.displayName = "LevelArea";
 
 export { LevelArea };
-

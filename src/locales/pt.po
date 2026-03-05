@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "100.00 - 250.00"
 msgstr ""
 
@@ -21,7 +21,7 @@ msgstr ""
 msgid "Bugs that affect the security, stability, or functionality of our platform are eligible for a bounty. This includes but is not limited to security vulnerabilities, exploits, and critical functionality issues."
 msgstr "Bugs que afetam a segurança, a estabilidade ou a funcionalidade da nossa plataforma são elegíveis a uma recompensa. Isso inclui, mas não se limita a, vulnerabilidades de segurança, exploits e problemas críticos de funcionalidade."
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Medium Risk"
 msgstr "Risco médio"
 
@@ -33,7 +33,7 @@ msgstr ""
 #~ msgid "To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings."
 #~ msgstr "Para reportar um bug, por favor entre no Discord da CSGold e crie um ticket. Forneça uma descrição detalhada do bug, as etapas para reproduzi-lo e quaisquer capturas de tela ou gravações de vídeo relevantes."
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "10 .00 - 25.00"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr "Tipo"
 msgid "Spin"
 msgstr "Roleta"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "High Risk"
 msgstr "Alto risco"
 
@@ -79,10 +79,10 @@ msgid "This may be due to having a private steam profile or not having completed
 msgstr ""
 
 #: src/app/battles/components/detail-overlay.tsx
-msgid "Odds"
-msgstr "Probabilidades"
+#~ msgid "Odds"
+#~ msgstr "Probabilidades"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Lowest Prize"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgstr "Caixas"
 msgid "Finished"
 msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "25.00 - 100.00"
 msgstr ""
 
@@ -367,7 +367,7 @@ msgstr "Mínimo de indicações para resgatar"
 #~ msgid "affiliates.tittle.3"
 #~ msgstr "TOTAL DEPOSITADO"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -402,53 +402,53 @@ msgstr "Oculte sua atividade no site dos demais usuários"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.battleCost"
-msgstr "do custo da batalha."
+#~ msgid "battle.badge.battleCost"
+#~ msgstr "do custo da batalha."
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.cursed"
-msgstr "Modo Amaldiçoado"
+#~ msgid "battle.badge.cursed"
+#~ msgstr "Modo Amaldiçoado"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.discount"
-msgstr "Modo de desconto"
+#~ msgid "battle.badge.discount"
+#~ msgstr "Modo de desconto"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.fastSpin"
-msgstr "Giro Rápido"
+#~ msgid "battle.badge.fastSpin"
+#~ msgstr "Giro Rápido"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.goldenSpin"
-msgstr "Giro de Ouro"
+#~ msgid "battle.badge.goldenSpin"
+#~ msgstr "Giro de Ouro"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.jackpot"
-msgstr "Modo Jackpot"
+#~ msgid "battle.badge.jackpot"
+#~ msgstr "Modo Jackpot"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.private"
-msgstr "Partida privada"
+#~ msgid "battle.badge.private"
+#~ msgstr "Partida privada"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.prize"
-msgstr "do prêmio."
+#~ msgid "battle.badge.prize"
+#~ msgstr "do prêmio."
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.sponsored"
-msgstr "Modo patrocinado, algum usuário pagou"
+#~ msgid "battle.badge.sponsored"
+#~ msgstr "Modo patrocinado, algum usuário pagou"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battle-badges.tsx
-msgid "battle.badge.terminal"
-msgstr "Modo Terminal"
+#~ msgid "battle.badge.terminal"
+#~ msgstr "Modo Terminal"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/cases.tsx
@@ -758,13 +758,13 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-client.tsx
-msgid "battles.no_entries"
-msgstr "Nenhuma entrada encontrada"
+#~ msgid "battles.no_entries"
+#~ msgstr "Nenhuma entrada encontrada"
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-client.tsx
-msgid "battles.no_history"
-msgstr "Não há batalhas anteriores para mostrar. Comece criando uma nova."
+#~ msgid "battles.no_history"
+#~ msgstr "Não há batalhas anteriores para mostrar. Comece criando uma nova."
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/preparing-state.tsx
@@ -788,8 +788,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/battles/components/battles-client.tsx
-msgid "battles.total"
-msgstr "Total de batalhas"
+#~ msgid "battles.total"
+#~ msgstr "Total de batalhas"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/countdown.tsx
@@ -1263,20 +1263,20 @@ msgstr "Transforme seus melhores momentos no cassino em recompensas. Compartilhe
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
-#~ msgid "creatorProgram.discordInfo"
-#~ msgstr "Entre no nosso Discord para mais informações"
+msgid "creatorProgram.discordInfo"
+msgstr "Entre no nosso Discord para mais informações"
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
-msgid "creatorProgram.emailInfo"
-msgstr ""
+#~ msgid "creatorProgram.emailInfo"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/rewards/components/footer.tsx
 msgid "creatorProgram.title"
 msgstr "Programa de Criadores"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Normal"
 msgstr "Normal"
 
@@ -1306,7 +1306,7 @@ msgstr "Pesquisar..."
 msgid "data.table.search.placeholder"
 msgstr "Pesquisar {key}..."
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "250.00 - 500.00"
 msgstr ""
 
@@ -1318,7 +1318,7 @@ msgstr ""
 #~ "Por favor, certifique-se de que seu perfil da Steam é público e que seu link de troca está atualizado e válido. Se isso não funcionar e você ainda estiver com problemas, entre em contato com um de nossos funcionários no Discord da CSGold indo para a aba #support e clicando em \"criar um ticket\", dentro do ticket que você criou, por favor poste o seguinte para que um membro da equipe possa ajudá-lo imediatamente:\n"
 #~ "Link do perfil da Steam / Steam ID 64 - e uma explicação detalhada do problema e do que ocorreu."
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Most Popular"
 msgstr ""
 
@@ -1369,7 +1369,7 @@ msgstr ""
 msgid "diceBetContainer.stopAutobet"
 msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Newest"
 msgstr ""
 
@@ -1755,11 +1755,13 @@ msgstr "As informações a seguir dizem respeito ao jogo atual no momento em que
 #~ msgid "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
 #~ msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Low Risk"
 msgstr "Baixo risco"
 
 #. placeholder {0}: NOTIFICATION_CODE_TEXTS[notification.code]
+#. placeholder {0}: badge.tooltipDefault
+#: src/app/battles/components/battle-badges.tsx
 #: src/lib/parseNotification.tsx
 msgid "{0}"
 msgstr "{0}"
@@ -1784,11 +1786,11 @@ msgstr "Regras do chat"
 msgid "Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward."
 msgstr "Sim, você pode reportar bugs anonimamente. No entanto, fornecer informações de contato pode nos ajudar a entrar em contato com você para obter mais detalhes e garantir que você receba a recompensa adequada."
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Team"
 msgstr "Equipe"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Lowest Price"
 msgstr ""
 
@@ -1796,7 +1798,7 @@ msgstr ""
 msgid "Starting"
 msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Group"
 msgstr "Grupo"
 
@@ -2639,7 +2641,7 @@ msgstr "Carregando..."
 msgid "Game"
 msgstr "Jogo"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "5.00 - 10.00"
 msgstr ""
 
@@ -2711,7 +2713,7 @@ msgstr ""
 #~ msgstr "Multiplicador"
 
 #: src/app/upgrader/game/upgrader-items-list.tsx
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "All"
 msgstr "Tudo"
 
@@ -2846,7 +2848,7 @@ msgstr ""
 #~ msgid "If you have deposited items or currency to obtain site tokens and have not received them, please create a support ticket on the CSGODiamonds discord in #support, describe the situation in the ticket and provide all proof and knowledge, wether this be recipes or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens."
 #~ msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Extreme Risk"
 msgstr "Risco extremo"
 
@@ -3162,7 +3164,7 @@ msgstr ""
 msgid "provably-fair-modal.title"
 msgstr "Informações"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "500.00+"
 msgstr ""
 
@@ -3170,11 +3172,11 @@ msgstr ""
 msgid "A bug bounty is a reward offered to individuals for reporting bugs, especially those related to security vulnerabilities, in our system. This helps us improve the security and reliability of our platform."
 msgstr "Um bug bounty é uma recompensa oferecida a pessoas por reportarem bugs, especialmente aqueles relacionados a vulnerabilidades de segurança, no nosso sistema. Isso nos ajuda a melhorar a segurança e a confiabilidade da nossa plataforma."
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Highest Prize"
 msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "0.50 - 5.00"
 msgstr ""
 
@@ -3735,9 +3737,9 @@ msgstr "Casino"
 #~ msgstr "Eventos"
 
 #. js-lingui-explicit-id
-#: src/components/main-sidebar/main-sidebar.tsx
-#~ msgid "sidebar.header.games"
-#~ msgstr "Jogos"
+#: src/components/main-sidebar/inner-sidebar-open.tsx
+msgid "sidebar.header.games"
+msgstr "Jogos"
 
 #. js-lingui-explicit-id
 #: src/components/main-sidebar/inner-sidebar-open.tsx
@@ -3963,7 +3965,7 @@ msgstr "Página {0} de {1}"
 msgid "table.showing"
 msgstr "{0} a {1} de {totalItems}"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Any Risk"
 msgstr "Qualquer risco"
 
@@ -4303,7 +4305,7 @@ msgstr "1. Use uma linguagem adequada e mantenha uma comunicação respeitosa o 
 #~ msgid "Why can't I claim faucet or redeem a code?"
 #~ msgstr "Por que não consigo receber do faucet ou resgatar um código?"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Latest"
 msgstr ""
 
@@ -4331,7 +4333,7 @@ msgstr "Que tipos de bugs são elegíveis a uma recompensa?"
 msgid "Why can't I deposit?"
 msgstr "Por que não consigo depositar?"
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Jackpot"
 msgstr "Prêmio acumulado"
 
@@ -4340,8 +4342,8 @@ msgid "Try adjusting your filters"
 msgstr ""
 
 #: src/app/battles/components/detail-overlay.tsx
-msgid "Ticket Range"
-msgstr "Intervalo de ingressos"
+#~ msgid "Ticket Range"
+#~ msgstr "Intervalo de ingressos"
 
 #: src/features/affiliates/constants.ts
 msgid "Only referrals that are under your affiliate code and have deposited at least once in the last 30 days are counted."
@@ -4351,10 +4353,10 @@ msgstr ""
 msgid "Game Rules"
 msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Oldest"
 msgstr ""
 
-#: src/features/battles/constants.ts
+#: src/features/battles/constants.tsx
 msgid "Highest Price"
 msgstr ""

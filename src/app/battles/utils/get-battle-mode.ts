@@ -18,7 +18,7 @@ const getBattleMode = (battle: CaseBattleInterface) => {
     return BattleMode.TEAM;
   }
 
-  return battleMode;
+  return battleMode === BattleMode.GROUP ? BattleMode.GROUP : BattleMode.NORMAL;
 };
 
 export { getBattleMode };
