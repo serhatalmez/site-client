@@ -115,7 +115,6 @@ function BattleFinished({
                   <CoinDisplayer
                     amount={battle.winners?.amountPerUser || 0}
                     size={"sm"}
-                    className="gap-1"
                   />
                 </Badge>
               </div>

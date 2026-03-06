@@ -10,7 +10,7 @@ import { useShallow } from "zustand/react/shallow";
 import { LevelInfo } from "@/types/level";
 import { LevelArea } from "./level-area";
 
-const containerVariants = cva("flex items-center gap-2", {
+const containerVariants = cva("flex items-center gap-2 text-white", {
   variants: {
     type: {
       vertical: "flex-col",
@@ -71,7 +71,7 @@ const usernameContainerVariants = cva(
 );
 
 const usernameVariants = cva(
-  "flex-1 truncate text-sm font-semibold tracking-normal text-white",
+  "flex-1 truncate text-sm font-semibold tracking-normal",
   {
     variants: {
       isClickable: {
