@@ -1,17 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useAnimation } from "framer-motion";
-import { useShallow } from "zustand/react/shallow";
 import { cva } from "class-variance-authority";
+import { motion, useAnimation } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { getPlayerModeTileColor } from "@/app/battles/utils/color-utils";
+import DisplayUser from "@/components/display-user";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import type { BattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import Arrow from "@/icons/arrow.svg";
 import { cn } from "@/lib/utils";
-import DisplayUser from "@/components/display-user";
 
 interface PostGameSpinnerProps {
   users: TieBreakerUserInterface[];
@@ -223,6 +225,8 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
     // Track which user is closest to the center and update arrow color
     if (!tieHolderRef.current) return;
 
+    let lastArrowColor = "";
+
     const monitorClosest = () => {
       if (!tieHolderRef.current) return;
 
@@ -252,7 +256,11 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
       if (closestSection && arrowRef.current) {
         // @ts-ignore
         const color = getPlayerModeTileColor(mode, closestSection.user.seat);
-        arrowRef.current.style.color = color;
+        if (color !== lastArrowColor) {
+          arrowRef.current.style.color = color;
+          lastArrowColor = color;
+          soundManager.play(SOUND_KEYS.BATTLES_CLICK);
+        }
       }
     };
 
@@ -300,55 +308,52 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         <Arrow className="size-6 -rotate-180" />
         <Arrow className="size-6" />
       </motion.div>
-      {/* {displayWinner && (
-        <motion.div
-          initial={{
-            opacity: 0,
-            scale: 0,
-            filter: "blur(8px) brightness(0.5)",
-          }}
-          animate={winnerGlowControls}
-          className="absolute left-1/2 top-[750px] z-0 h-[900px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[256px]"
-          style={{
-            background: winnerColor,
-          }}
-        />
-      )} */}
-      <motion.div
-        animate={tieControls}
-        className="absolute flex w-full items-center justify-start"
-      >
-        {userSections.map((section, idx) => {
-          const color = getPlayerModeTileColor(mode, section.user.seat);
 
-          return (
-            <motion.div
-              key={`${section.id}-${section.duplicateIndex}-${idx}`}
-              data-user-section={idx}
-              data-user-id={section.id}
-              className={cn(
-                "flex items-center justify-center shrink-0 relative h-16",
-              )}
-              style={{
-                width: `${section.width}px`,
-                backgroundColor: color,
-              }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.1 }}
-            >
-              <div className="flex flex-col items-center justify-center gap-2">
-                <DisplayUser
-                  user={section.user}
-                  avatarSize={24}
-                  avatarOnly={!displayWinner || !section.isWinner}
-                  className="text-black!"
-                />
-              </div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+      <div
+        className="absolute inset-0 flex items-center overflow-hidden"
+        style={{
+          maskImage:
+            "linear-gradient(270deg, transparent 0%, #14171a 20%, #14171a 80%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(270deg, transparent 0%, #14171a 20%, #14171a 80%, transparent 100%)",
+        }}
+      >
+        <motion.div
+          animate={tieControls}
+          className="absolute flex w-full items-center justify-start"
+        >
+          {userSections.map((section, idx) => {
+            const color = getPlayerModeTileColor(mode, section.user.seat);
+
+            return (
+              <motion.div
+                key={`${section.id}-${section.duplicateIndex}-${idx}`}
+                data-user-section={idx}
+                data-user-id={section.id}
+                className={cn(
+                  "flex items-center justify-center shrink-0 relative h-16",
+                )}
+                style={{
+                  width: `${section.width}px`,
+                  backgroundColor: color,
+                }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.1 }}
+              >
+                <div className="flex flex-col items-center justify-center gap-2">
+                  <DisplayUser
+                    user={section.user}
+                    avatarSize={24}
+                    avatarOnly={!displayWinner || !section.isWinner}
+                    className="text-black!"
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
     </motion.div>
   );
 };

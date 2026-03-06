@@ -123,14 +123,14 @@ function BattleFinished({
         )}
       </div>
 
-      <span className="flex gap-1 text-xs font-semibold text-[#D9E0F4]">
+      {/* <span className="flex gap-1 text-xs font-semibold text-[#D9E0F4]">
         <span>WON WITH A</span>
         <span className="text-green-5">
           <AnimatedNumber value={31} />
           {"%"}
         </span>
         <span>CHANCE</span>
-      </span>
+      </span> */}
 
       <Button onClick={createSameBattle} variant="green" className="gap-2">
         <Trans id="battle.finished.recreate_battle">Recreate Battle</Trans>
