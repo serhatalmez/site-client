@@ -66,7 +66,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
           "flex-row",
           twoRows && "grid grid-cols-3!",
         ),
-      [],
+      [twoRows],
     );
 
     // Create children with dividers
@@ -157,9 +157,7 @@ export const SpinnerOverlay = memo<SpinnerOverlayProps>(
           <div className={cn(!isSpinning && "opacity-0", "absolute size-full")}>
             <span className={arrowContainerClasses}>
               <Arrow
-                className={
-                  !vertical ? "z-999 rotate-180" : "z-999 rotate-90"
-                }
+                className={!vertical ? "z-999 rotate-180" : "z-999 rotate-90"}
               />
               <Arrow className={!vertical ? "z-999" : "z-999 -rotate-90"} />
             </span>

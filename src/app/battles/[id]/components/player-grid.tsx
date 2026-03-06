@@ -122,6 +122,8 @@ const PlayerCard = React.memo(
           <div
             className={cn(
               "flex w-full flex-col items-center md:flex-row gap-2",
+              battle.userMode === BattlePlayerMode.THREE_V_THREE &&
+                "justify-center items-center px-3 py-2",
             )}
           >
             <UserAvatar
@@ -136,7 +138,7 @@ const PlayerCard = React.memo(
 
             <div
               className={cn(
-                "flex flex-col items-center truncate max-md:w-full md:flex-row gap-2",
+                "flex flex-col items-center truncate max-md:w-full md:flex-row gap-1",
                 battle.userMode === BattlePlayerMode.THREE_V_THREE &&
                   "justify-between",
               )}
@@ -151,7 +153,7 @@ const PlayerCard = React.memo(
 
               <span
                 className={cn(
-                  "w-full truncate max-w-24 text-xs font-semibold text-light-1 max-md:px-2 max-md:text-center md:justify-start md:text-sm",
+                  "truncate max-w-24 text-xs font-semibold text-light-1 max-md:px-2 max-md:text-center md:justify-start md:text-sm",
                   isUserEmpty && "text-light-3",
                 )}
               >
