@@ -248,10 +248,41 @@ export default function BattleClient() {
         if (!userDrops) return total;
         return (
           total +
-          userDrops.reduce((userTotal, drop) => {
-            if (!drop) return userTotal;
+          userDrops.reduce((userTotal, drop, index) => {
+            const isPastRound =
+              battle.state === BattleStates.PLAYING &&
+              activeRound - 1 !== index;
+
+            const shouldShow =
+              battle.state === BattleStates.FINISHED || isPastRound;
+
+            if (!drop || !shouldShow) return userTotal;
             return userTotal + drop.price;
           }, 0)
+        );
+      }, 0) || 0
+    );
+  }, [battle?.users, filledDrops]);
+
+  const totalInvertedWinnings = useMemo(() => {
+    return (
+      battle?.users.reduce((total, user) => {
+        const userDrops = filledDrops[user.seat];
+        if (!userDrops) return total;
+        return (
+          total +
+          1 /
+            userDrops.reduce((userTotal, drop, index) => {
+              const isPastRound =
+                battle.state === BattleStates.PLAYING &&
+                activeRound - 1 !== index;
+
+              const shouldShow =
+                battle.state === BattleStates.FINISHED || isPastRound;
+
+              if (!drop || !shouldShow) return userTotal;
+              return userTotal + drop.price;
+            }, 0)
         );
       }, 0) || 0
     );
@@ -299,40 +330,13 @@ export default function BattleClient() {
       }, 0);
 
       if (battle.isCrazy) {
-        // For cursed mode, calculate based on inverted values (1 / totalValue)
-
-        const totalInvertedScore = Object.values(filledDrops).reduce(
-          (acc, drops) => {
-            if (!drops) return acc;
-
-            const playerTotal = drops.reduce((total, drop, index) => {
-              const isPastRound =
-                battle.state === BattleStates.PLAYING &&
-                activeRound - 1 !== index;
-
-              const shouldShow =
-                battle.state === BattleStates.FINISHED || isPastRound;
-
-              if (!shouldShow) return total;
-
-              if (!drop) return total;
-              return total + drop.price;
-            }, 0);
-
-            return acc + (playerTotal > 0 ? 1 / playerTotal : 0);
-          },
-          0,
-        );
-
-        if (totalInvertedScore === 0 || userTotal === 0) return 0;
-
-        return (1 / userTotal / totalInvertedScore) * 100;
+        return (1 / userTotal / totalInvertedWinnings) * 100;
       } else {
         // For normal mode, calculate based on direct values
         return (userTotal / totalWinnings) * 100;
       }
     },
-    [battle, filledDrops, totalWinnings],
+    [battle, filledDrops, totalWinnings, totalInvertedWinnings],
   );
 
   const calculateAmountWon = useCallback(
