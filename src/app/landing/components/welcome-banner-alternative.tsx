@@ -60,7 +60,7 @@ const WelcomeBannerAlternative = () => {
   }, [isMobile]);
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-between gap-6 rounded border border-white/10 bg-affiliates-banner p-6 md:h-44 md:flex-row md:gap-0 md:pl-56">
+    <div className="relative flex w-full flex-col items-center justify-between gap-6 rounded-sm border border-white/10 bg-affiliates-banner p-6 md:h-44 md:flex-row md:gap-0 md:pl-56">
       <div className="absolute -top-4 left-8 hidden h-[calc(100%+16px)] w-40 md:block">
         <Image
           src="https://cdn.csgold.bet/assets/v2/landing/alternative-artwork.png"
@@ -100,7 +100,7 @@ const WelcomeBannerAlternative = () => {
             {CarousalData.map((data, index) => (
               <div
                 key={index}
-                className="flex h-full w-52 flex-col justify-between rounded bg-dark-2 px-6 py-5"
+                className="flex h-full w-52 flex-col justify-between rounded-sm bg-dark-2 px-6 py-5"
               >
                 <div className="flex items-center gap-2.5">
                   <data.icon className="text-primary" />
@@ -113,7 +113,7 @@ const WelcomeBannerAlternative = () => {
             ))}
           </>
         ) : (
-          <div className="flex size-full flex-col justify-between gap-6 rounded bg-dark-2 px-6 py-5">
+          <div className="flex size-full flex-col justify-between gap-6 rounded-sm bg-dark-2 px-6 py-5">
             <div className="flex flex-col justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 {createElement(CarousalData[mobileActiveElement].icon, {
@@ -127,8 +127,8 @@ const WelcomeBannerAlternative = () => {
                 {CarousalData[mobileActiveElement].description}
               </div>
             </div>
-            <div className="h-1 w-full rounded bg-dark-1">
-              <div className="h-full rounded bg-light-5" ref={progressBarRef} />
+            <div className="h-1 w-full rounded-sm bg-dark-1">
+              <div className="h-full rounded-sm bg-light-5" ref={progressBarRef} />
             </div>
           </div>
         )}

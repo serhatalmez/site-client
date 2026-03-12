@@ -35,9 +35,6 @@ const ParticipantEntry = ({ index, item, prize }: ParticipantEntryProps) => {
             currentLevel: item.user.currentLevel,
           }}
           avatarSize={24}
-          usernameClassName="!font-semibold text-light-1 text-base w-full !max-w-full"
-          className="gap-3"
-          nameRankClassName="gap-3"
         />
       </td>
 

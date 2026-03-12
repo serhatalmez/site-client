@@ -179,7 +179,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
                   }
                 }}
                 className={twMerge(
-                  "font-semibold !h-7",
+                  "font-semibold h-7!",
                   (!isValid || !isSelectable) &&
                     "opacity-50 cursor-not-allowed",
                   !shouldHighlight && "text-light-4",

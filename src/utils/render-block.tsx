@@ -69,7 +69,7 @@ const renderBlock = (block: any) => {
               break;
             case "code":
               content = (
-                <code key={span._key} className="rounded bg-dark-1 px-1">
+                <code key={span._key} className="rounded-sm bg-dark-1 px-1">
                   {content}
                 </code>
               );

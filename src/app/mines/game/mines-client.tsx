@@ -41,52 +41,6 @@ function MinesClient() {
   });
   const [isBusting, setIsBusting] = useState(false);
 
-  const { data: sessionResponse } = useQuery({
-    enabled: !!me,
-    queryKey: ["MINES_CURRENT_SESSION"],
-    queryFn: getCurrentSession,
-  });
-
-  const { mutate: selectTile } = useMutation({
-    mutationFn: selectMinesTile,
-    onSuccess: (result: { data: MinesInterface | null }) => {
-      if (result.data) {
-        const gameState: MinesInterface | null = result.data;
-
-        if (gameState.state === MinesGameStates.FINISHED) {
-          soundManager.play(SOUND_KEYS.MINES_POSTGAME_BUST);
-        } else {
-          soundManager.play(SOUND_KEYS.MINES_TILE_REVEAL);
-        }
-
-        updateRound(gameState);
-      }
-    },
-  });
-
-  useEffect(() => {
-    if (!sessionResponse?.data) {
-      return;
-    }
-
-    updateRound(sessionResponse.data);
-  }, [sessionResponse]);
-
-  useEffect(() => {
-    if (isBusting) {
-      const timer = setTimeout(() => {
-        setRound((prev) => ({
-          ...prev,
-          state: MinesGameStates.FINISHED,
-          isPostGame: true,
-        }));
-        setIsBusting(false);
-      }, 300);
-
-      return () => clearTimeout(timer);
-    }
-  }, [isBusting]);
-
   function updateRound(gameInfo: MinesInterface | null, cashout = false) {
     if (!gameInfo) return;
 
@@ -123,6 +77,54 @@ function MinesClient() {
     }));
   }
 
+  const { data: sessionResponse } = useQuery({
+    enabled: !!me,
+    queryKey: ["MINES_CURRENT_SESSION"],
+    queryFn: getCurrentSession,
+  });
+
+  const { mutate: selectTile } = useMutation({
+    mutationFn: selectMinesTile,
+    onSuccess: (result: { data: MinesInterface | null }, variables) => {
+      if (result.data) {
+        const gameState: MinesInterface | null = result.data;
+        const pickedTile = variables.field;
+        if (gameState.state === MinesGameStates.FINISHED) {
+          if (gameState.mines.includes(pickedTile)) {
+            soundManager.play(SOUND_KEYS.MINES_POSTGAME_BUST);
+          }
+        } else {
+          soundManager.play(SOUND_KEYS.MINES_TILE_REVEAL);
+        }
+
+        updateRound(gameState);
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (!sessionResponse?.data) {
+      return;
+    }
+
+    updateRound(sessionResponse.data);
+  }, [sessionResponse]);
+
+  useEffect(() => {
+    if (isBusting) {
+      const timer = setTimeout(() => {
+        setRound((prev) => ({
+          ...prev,
+          state: MinesGameStates.FINISHED,
+          isPostGame: true,
+        }));
+        setIsBusting(false);
+      }, 300);
+
+      return () => clearTimeout(timer);
+    }
+  }, [isBusting]);
+
   return (
     <div className="relative flex w-full flex-col gap-4 transition-all">
       <link rel="preload" href="/assets/mines/images/fish.webp" as="image" />
@@ -135,7 +137,7 @@ function MinesClient() {
           <ConfigurableSnow
             variant="2" // center
             size="small"
-            className="absolute left-6 top-1 z-0 hidden !w-20 -translate-y-1/2 2xl:block"
+            className="absolute left-6 top-1 z-0 hidden w-20! -translate-y-1/2 2xl:block"
           />
         )}
         <div className="z-10 p-6 max-md:w-full md:min-w-[360px]">

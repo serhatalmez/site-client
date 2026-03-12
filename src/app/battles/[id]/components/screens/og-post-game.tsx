@@ -1,18 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { cva } from "class-variance-authority";
 import { motion, useAnimation } from "framer-motion";
-import seedrandom from "seedrandom";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { getPlayerModeTileColor } from "@/app/battles/utils/color-utils";
+import DisplayUser from "@/components/display-user";
+import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import type { BattlePlayerMode } from "@/features/battles/constants";
 import type { TieBreakerUserInterface } from "@/features/battles/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import Arrow from "@/icons/arrow.svg";
 import { cn } from "@/lib/utils";
-
-import TieBreakerUser from "./tie-breaker-user";
 
 interface PostGameSpinnerProps {
   users: TieBreakerUserInterface[];
@@ -23,10 +24,17 @@ interface PostGameSpinnerProps {
   isJackpot?: boolean;
 }
 
-export const LANDING_TILE = 58;
-export const TILE_WIDTH = 120;
-const TILE_GAP = 0;
-const TILE_AMOUNT = 70;
+interface UserSection {
+  id: string;
+  user: TieBreakerUserInterface;
+  width: number;
+  isWinner: boolean;
+  duplicateIndex: number;
+}
+
+const VIEWPORT_WIDTH = 1400;
+const DUPLICATE_COUNT = 50;
+const WINNER_POSITION = 35; // 0-based index for 36th item
 
 export const GameTie: React.FC<PostGameSpinnerProps> = ({
   users,
@@ -44,61 +52,146 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
 
   const tieHolderRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tieControls = useAnimation();
-  const winnerGlowControls = useAnimation();
 
-  const [tieBreakerUsers, setTieBreakerUsers] = useState<
-    TieBreakerUserInterface[]
-  >([]);
-
+  const [userSections, setUserSections] = useState<UserSection[]>([]);
   const [winningUser, setWinningUser] = useState<string>();
   const [displayWinner, setDisplayWinner] = useState(false);
+  const [winnerColor, setWinnerColor] = useState<string>("white");
+  const [viewportWidth, setViewportWidth] = useState<number>(VIEWPORT_WIDTH);
 
   useEffect(() => {
     if (winners.length > 0) {
-      const winnerId = winners[0];
-      setWinningUser(winnerId);
+      setWinningUser(winners[0]);
     }
-  }, [winners, users]);
+  }, [winners]);
+
+  // Measure viewport width from container
+  useEffect(() => {
+    if (tieHolderRef.current) {
+      const width = tieHolderRef.current.getBoundingClientRect().width;
+      setViewportWidth(width);
+    }
+  }, []);
+
+  const calculateUserSections = useCallback(
+    (winnerId: string) => {
+      const chances = isJackpot
+        ? userChances
+        : users.map((user) => ({
+            id: user.id,
+            chance: 100 / users.length,
+          }));
+
+      // Generate random sections with no adjacent same colors
+      const sections: UserSection[] = [];
+      let lastColor = "";
+      const winnerUser = users.find((u) => u.id === winnerId);
+
+      // Helper recursive function to find a user section not matching the last color
+      const getRandomSectionWithNewColor = (
+        lastColor: string,
+      ): TieBreakerUserInterface => {
+        if (users.length <= 1) return users[0]; // Fallback if only 1 user exists
+
+        const randomIndex = Math.floor(Math.random() * users.length);
+        const selected = users[randomIndex];
+        const color = getPlayerModeTileColor(mode, selected.seat);
+
+        // Check if all available users happen to have the same color mathematically
+        const hasDifferentColorAvailable = users.some(
+          (u) => getPlayerModeTileColor(mode, u.seat) !== lastColor,
+        );
+
+        if (color === lastColor && hasDifferentColorAvailable) {
+          return getRandomSectionWithNewColor(lastColor);
+        }
+        return selected;
+      };
+
+      for (let i = 0; i < DUPLICATE_COUNT; i++) {
+        // If this is the winner position, place the winner
+        if (i === WINNER_POSITION && winnerUser) {
+          const color = getPlayerModeTileColor(mode, winnerUser.seat);
+          const chance =
+            chances.find((c) => c.id === winnerUser.id)?.chance || 0;
+          sections.push({
+            id: winnerUser.id,
+            user: winnerUser,
+            width: Math.max((chance / 100) * viewportWidth, 100), // Minimum width for visibility
+            isWinner: true,
+            duplicateIndex: i,
+          });
+
+          lastColor = color;
+          continue;
+        }
+
+        // Pick a random section avoiding consecutive matching colors
+        const selectedSection = getRandomSectionWithNewColor(lastColor);
+        const color = getPlayerModeTileColor(mode, selectedSection.seat);
+
+        const chance =
+          chances.find((c) => c.id === selectedSection.id)?.chance || 0;
+        sections.push({
+          id: selectedSection.id,
+          user: selectedSection,
+          width: Math.max((chance / 100) * viewportWidth, 100), // Minimum width for visibility
+          isWinner: false,
+          duplicateIndex: i,
+        });
+
+        lastColor = color;
+      }
+
+      return sections;
+    },
+    [users, userChances, isJackpot, mode, viewportWidth],
+  );
 
   const runAnimation = useCallback(
-    async (middlePos: number) => {
-      const rngOffset = seedrandom(seed);
-      const randomOffset = Math.floor(rngOffset() * TILE_WIDTH);
-      const spinDuration = serverInfo?.caseTimings.POST_GAME_SPIN || 4000;
+    async (sections: UserSection[], winnerId: string) => {
+      if (!tieHolderRef.current) return;
 
-      // Initial position with blur/brightness effect
-      await tieControls.set({
-        x: -(TILE_WIDTH + TILE_GAP) * 11,
-        filter: "blur(0px) brightness(1)",
+      const spinDuration = serverInfo?.caseTimings.POST_GAME_SPIN || 4000;
+      const containerCenter = tieHolderRef.current.offsetWidth / 2;
+
+      // Calculate total width of all sections
+      let cumulativeWidth = 0;
+      let winnerStart = 0;
+      let winnerWidth = 0;
+
+      for (const section of sections) {
+        if (section.isWinner) {
+          winnerStart = cumulativeWidth;
+          winnerWidth = section.width;
+          console.log(section);
+        }
+        cumulativeWidth += section.width;
+      }
+
+      const itemPosition = winnerStart + winnerWidth / 2;
+      const exactPosition = itemPosition - containerCenter;
+
+      tieControls.set({
+        x: -120,
       });
 
       // Small delay
       await new Promise((resolve) => setTimeout(resolve, 300));
 
-      // Add initial blur during startup
+      // Main spin animation - long spin with overshoot
       await tieControls.start({
-        filter: "blur(1px) brightness(1.2)",
-        transition: {
-          duration: 0.2,
-          ease: "easeOut",
-        },
-      });
-
-      // Main spin animation with sophisticated easing
-      await tieControls.start({
-        x: -((TILE_WIDTH + TILE_GAP) * LANDING_TILE + randomOffset),
-        filter: "blur(0px) brightness(1)",
+        x: -exactPosition - 10, // Small overshoot
         transition: {
           duration: spinDuration / 1000,
-          ease: [0.1, -0.1, 0.25, 1], // Same as unified spinner
+          ease: [0.1, 0, 0.25, 1],
         },
       });
 
       // Correction animation with spring physics
       await tieControls.start({
-        x: -middlePos,
+        x: -exactPosition,
         transition: {
           type: "spring",
           stiffness: 350,
@@ -111,192 +204,83 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
       // Show winner with delay
       setTimeout(() => {
         setDisplayWinner(true);
-
-        // Trigger winner glow animation
-        winnerGlowControls.start({
-          opacity: 0.5,
-          scale: 1,
-          filter: "blur(0px) brightness(1.3)",
-          transition: {
-            duration: 0.6,
-            ease: [0.08, 0.82, 0.17, 1], // Same as unified spinner display items
-          },
-        });
       }, 150);
     },
-    [
-      seed,
-      serverInfo?.caseTimings.POST_GAME_SPIN,
-      tieControls,
-      winnerGlowControls,
-    ],
+    [serverInfo?.caseTimings.POST_GAME_SPIN, tieControls, viewportWidth],
   );
 
   useEffect(() => {
-    if (!seed || tieBreakerUsers.length > 0 || !winningUser) return;
+    if (!seed || !winningUser || users.length === 0) return;
 
-    const { tiebreakerPlayers, middlePos } = generateTieBreakerUsers({
-      seed: seed,
-      winner: winningUser,
-      users: users as TieBreakerUserInterface[],
-      userChances: isJackpot
-        ? userChances
-        : users.map((user) => ({
-            id: user.id,
-            chance: 100 / users.length,
-          })),
-    });
+    const sections = calculateUserSections(winningUser);
+    setUserSections(sections);
 
-    setTieBreakerUsers(tiebreakerPlayers);
+    // Set winner color
+    const winner = sections.find((s) => s.isWinner);
+    if (winner) {
+      const color = getPlayerModeTileColor(mode, winner.user.seat);
+      setWinnerColor(color);
+    }
 
-    runAnimation(middlePos);
+    // Track which user is closest to the center and update arrow color
+    if (!tieHolderRef.current) return;
 
-    const monitorClosest = (tieBreakerUsers: TieBreakerUserInterface[]) => {
-      if (!tieHolderRef.current || tieBreakerUsers.length === 0) return;
+    let lastArrowColor = "";
+
+    const monitorClosest = () => {
+      if (!tieHolderRef.current) return;
+
       const marker = tieHolderRef.current;
       const markerRect = marker.getBoundingClientRect();
       const markerCenter = markerRect.left + markerRect.width / 2;
 
-      itemRefs.current.forEach((ref, index) => {
-        if (!ref || !tieBreakerUsers[index]) return;
-        const rect = ref.getBoundingClientRect();
-        const user = tieBreakerUsers[index];
+      let closestSection: UserSection | null = null;
+      let closestDistance = Infinity;
 
+      const sectionElements = tieHolderRef.current.querySelectorAll(
+        "[data-user-section]",
+      );
+
+      sectionElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
         const itemCenter = rect.left + rect.width / 2;
         const distance = Math.abs(itemCenter - markerCenter);
-        const shouldScale = distance < (TILE_WIDTH * user.repeatCount!) / 2;
 
-        if (shouldScale) {
-          if (user) {
-            const color = getPlayerModeTileColor(mode, user.seat);
-            if (arrowRef.current) {
-              arrowRef.current.style.color = color;
-            }
-          }
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          const userId = el.getAttribute("data-user-id");
+          closestSection = sections.find((s) => s.id === userId) || null;
         }
       });
+
+      if (closestSection && arrowRef.current) {
+        // @ts-ignore
+        const color = getPlayerModeTileColor(mode, closestSection.user.seat);
+        if (color !== lastArrowColor) {
+          arrowRef.current.style.color = color;
+          lastArrowColor = color;
+          soundManager.play(SOUND_KEYS.BATTLES_CLICK);
+        }
+      }
     };
 
-    monitorClosest(tiebreakerPlayers);
+    monitorClosest();
 
-    const intervalId = setInterval(() => {
-      monitorClosest(tiebreakerPlayers);
-    }, 1000 / 32);
+    const intervalId = setInterval(monitorClosest, 1000 / 32);
 
-    setTimeout(
-      () => {
-        clearInterval(intervalId);
-      },
-      (serverInfo?.caseTimings?.POST_GAME_SPIN || 4000) + 1000,
-    );
-  }, [
-    seed,
-    winningUser,
-    users,
-    tieBreakerUsers,
-    isJackpot,
-    userChances,
-    runAnimation,
-    mode,
-    serverInfo?.caseTimings?.POST_GAME_SPIN,
-  ]);
+    runAnimation(sections, winningUser);
 
-  const generateTieBreakerUsers = ({
-    seed,
-    winner,
-    users,
-    userChances,
-  }: {
-    seed: string;
-    winner: string;
-    users: TieBreakerUserInterface[];
-    userChances: { id: string; chance: number }[];
-  }) => {
-    const rng = seedrandom(seed);
-    const tieBreakerUsersArray: TieBreakerUserInterface[] = [];
-
-    // Build a weighted array of users based on userChances
-    // GENERATED BY AI, IDK REALLY ANYTHING ABOUT THIS XD
-    const weightedUsers: TieBreakerUserInterface[] = [];
-    users.forEach((user) => {
-      const chanceObj = userChances.find((uc) => uc.id === user.id);
-      const chance = chanceObj ? chanceObj.chance : 0;
-      for (let i = 0; i < Math.round(chance); i++) {
-        weightedUsers.push(user);
-      }
-    });
-
-    for (let i = 0; i < TILE_AMOUNT; i++) {
-      if (weightedUsers.length > 0) {
-        const randomIndex = Math.floor(rng() * weightedUsers.length);
-        tieBreakerUsersArray.push(weightedUsers[randomIndex]);
-      } else {
-        const randomIndex = Math.floor(rng() * users.length);
-        tieBreakerUsersArray.push(users[randomIndex]);
-      }
-    }
-
-    if (winner) {
-      tieBreakerUsersArray[LANDING_TILE] = users.find(
-        (user) => user.id === winner,
-      )!;
-      tieBreakerUsersArray[LANDING_TILE].isWinner = true;
-    }
-
-    const processedArray: TieBreakerUserInterface[] = [];
-
-    let i = 0;
-    let pos = 0;
-    let middlePos = 0;
-
-    const landingPos = (TILE_WIDTH + TILE_GAP) * LANDING_TILE;
-
-    while (i < tieBreakerUsersArray.length) {
-      const currentUser = { ...tieBreakerUsersArray[i] };
-      let repeatCount = 1;
-
-      // Count consecutive same users
-      while (
-        i + repeatCount < tieBreakerUsersArray.length &&
-        tieBreakerUsersArray[i + repeatCount].id === currentUser.id
-      ) {
-        if (tieBreakerUsersArray[i + repeatCount].isWinner) {
-          currentUser.isWinner = true;
-        }
-        repeatCount++;
-      }
-
-      currentUser.isWinner = false;
-
-      if (
-        landingPos >= pos &&
-        landingPos < pos + repeatCount * (TILE_WIDTH + TILE_GAP)
-      ) {
-        middlePos = pos + (repeatCount * (TILE_WIDTH + TILE_GAP)) / 2;
-
-        currentUser.isWinner = true;
-      }
-
-      if (repeatCount > 1) {
-        currentUser.repeatCount = repeatCount;
-      }
-
-      pos += repeatCount * (TILE_WIDTH + TILE_GAP);
-
-      processedArray.push(currentUser);
-      i += repeatCount;
-    }
-
-    return { tiebreakerPlayers: processedArray, middlePos };
-  };
+    return () => {
+      clearInterval(intervalId);
+    };
+  }, [seed, winningUser, users, calculateUserSections, runAnimation, mode]);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{
         opacity: 1,
         y: 0,
-        filter: "blur(0px)",
       }}
       transition={{
         duration: 0.6,
@@ -324,50 +308,52 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
         <Arrow className="size-6 -rotate-180" />
         <Arrow className="size-6" />
       </motion.div>
-      {displayWinner && (
-        <motion.div
-          initial={{
-            opacity: 0,
-            scale: 0,
-            filter: "blur(8px) brightness(0.5)",
-          }}
-          animate={winnerGlowControls}
-          className="absolute left-1/2 top-[750px] z-0 h-[900px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[256px]"
-          style={{
-            background: `${arrowRef.current?.style.color || "white"}`,
-          }}
-        />
-      )}
-      <motion.div
-        animate={tieControls}
-        initial={{ filter: "blur(0px) brightness(1)" }}
-        className={cn(
-          "absolute flex items-center justify-center left-1/2",
-          displayWinner ? "translate-x-[-50%]" : "translate-x-[-616px]"
-        )}
-      >
-        {tieBreakerUsers.map((user, index) => (
-          <TieBreakerUser
-            key={`user-${index}-${user.seat}-tie-breaker`}
-            ref={(el) => {
-              if (el) itemRefs.current[index] = el;
-            }}
-            user={user}
-            mode={mode}
-            displayWinner={displayWinner}
-          />
-        ))}
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-        className={cn("absolute inset-0 pointer-events-none size-full")}
+
+      <div
+        className="absolute inset-0 flex items-center overflow-hidden"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, #161B20, transparent 20%, transparent 80%, #161B20)",
+          maskImage:
+            "linear-gradient(270deg, transparent 0%, #14171a 20%, #14171a 80%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(270deg, transparent 0%, #14171a 20%, #14171a 80%, transparent 100%)",
         }}
-      />
+      >
+        <motion.div
+          animate={tieControls}
+          className="absolute flex w-full items-center justify-start"
+        >
+          {userSections.map((section, idx) => {
+            const color = getPlayerModeTileColor(mode, section.user.seat);
+
+            return (
+              <motion.div
+                key={`${section.id}-${section.duplicateIndex}-${idx}`}
+                data-user-section={idx}
+                data-user-id={section.id}
+                className={cn(
+                  "flex items-center justify-center shrink-0 relative h-16",
+                )}
+                style={{
+                  width: `${section.width}px`,
+                  backgroundColor: color,
+                }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.1 }}
+              >
+                <div className="flex flex-col items-center justify-center gap-2">
+                  <DisplayUser
+                    user={section.user}
+                    avatarSize={24}
+                    avatarOnly={!displayWinner || !section.isWinner}
+                    className="text-black!"
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
     </motion.div>
   );
 };

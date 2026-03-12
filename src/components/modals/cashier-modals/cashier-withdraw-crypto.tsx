@@ -191,8 +191,8 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
                   </div>
                 ),
               }))}
-            containerClassName="w-full rounded"
-            buttonClassName="h-8 md:!w-[150px] border-none"
+            containerClassName="w-full rounded-sm"
+            buttonClassName="h-8 md:w-[150px]! border-none"
             tabsClassName="w-full bg-dark-4 max-md:flex-col gap-1 flex-nowrap"
             showContent={false}
             currentIndex={

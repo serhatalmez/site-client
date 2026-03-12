@@ -75,7 +75,7 @@ const WelcomeBanner = () => {
   const nextXP = me ? me.nextTier.xp.toLocaleString("en") : 6969;
 
   return (
-    <div className="relative flex h-32 w-full rounded border border-white/10 bg-dark-1 max-md:h-auto">
+    <div className="relative flex h-32 w-full rounded-sm border border-white/10 bg-dark-1 max-md:h-auto">
       {/* Glow */}
       <div className="absolute z-10 grid size-full grid-cols-3 overflow-hidden">
         <div className="ml-16 size-16 bg-white blur-3xl"></div>
@@ -93,7 +93,7 @@ const WelcomeBanner = () => {
         <div
           className={cn(
             "flex w-full  flex-col items-center gap-2 text-white md:col-span-2 ",
-            !me && "grayscale-[100%] pointer-events-none blur-sm",
+            !me && "grayscale-100 pointer-events-none blur-xs",
           )}
         >
           <div className="relative grid w-full grid-cols-landing-grid items-center justify-center text-center">
@@ -152,7 +152,7 @@ const WelcomeBanner = () => {
           />
           <Button
             variant="green"
-            className="min-md:max-w-32 flex items-center justify-center truncate max-md:w-full"
+            className="md:max-w-32 flex items-center justify-center truncate max-md:w-full"
             size="sm"
             onClick={() => router.push("/rewards")}
           >

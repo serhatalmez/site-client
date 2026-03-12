@@ -101,7 +101,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
         className={cn(
           "w-full text-left text-sm font-semibold leading-6 text-light-3",
 
-          currentTheme.sidebarTheme === "themeB" && "p-2 !font-normal",
+          currentTheme.sidebarTheme === "themeB" && "p-2 font-normal!",
         )}
         style={{
           wordBreak: "break-word",

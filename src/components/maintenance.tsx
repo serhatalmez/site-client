@@ -14,7 +14,7 @@ const MaintenancePage = () => {
   return (
     <div
       className={twMerge(
-        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-maintenance-bg",
+        "fixed z-99999999 flex h-screen w-screen items-center justify-center bg-maintenance-bg",
       )}
     >
       <div className="relative flex size-full justify-center py-16 max-md:py-8">
@@ -51,7 +51,7 @@ const MaintenancePage = () => {
               </div>
             </div>
           ))} */}
-          <div className="z-[99999999] mt-2.5 flex items-center justify-center gap-2">
+          <div className="z-99999999 mt-2.5 flex items-center justify-center gap-2">
             <Button
               variant={"secondary"}
               size={"icon"}
@@ -62,7 +62,7 @@ const MaintenancePage = () => {
                 );
               }}
             >
-              <Discord className="!size-6" />
+              <Discord className="size-6!" />
             </Button>
             <Button
               variant={"secondary"}
@@ -71,7 +71,7 @@ const MaintenancePage = () => {
                 window.open("https://x.com/csgodiamondscom", "_blank");
               }}
             >
-              <Twitter className="!size-6" />
+              <Twitter className="size-6!" />
             </Button>
             <Button
               variant={"secondary"}
@@ -83,7 +83,7 @@ const MaintenancePage = () => {
                 );
               }}
             >
-              <Instagram className="!size-6" />
+              <Instagram className="size-6!" />
             </Button>
           </div>
         </div>

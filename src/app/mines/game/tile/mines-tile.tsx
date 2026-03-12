@@ -29,7 +29,7 @@ function MinesTile({
       className={cn(
         `group aspect-square translate-y-0 cursor-pointer transition duration-200 hover:-translate-y-[2px] active:translate-y-1`,
         isRevealed &&
-          "cursor-default hover:-translate-y-0 active:translate-y-0",
+          "cursor-default hover:translate-y-0 active:translate-y-0",
       )}
       onClick={() => {
         if (!isRevealed && !isPending) {
@@ -58,7 +58,7 @@ function MinesTile({
             ease: "easeInOut",
             delay: roundEnded ? index! * 0.02 : 0,
           }}
-          className={cn("size-full flex items-center justify-center z-[20]")}
+          className={cn("size-full flex items-center justify-center z-20")}
         >
           {iconMap[type]}
         </motion.div>

@@ -39,7 +39,7 @@ const EventCardNew = (eventData: EventCardNewProps) => {
       className={cn(
         "flex h-24 max-h-24 w-full items-center justify-between gap-2 rounded-lg border border-dark-1 p-2",
         size === "icon" &&
-          "h-10 p-1 justify-center !bg-[linear-gradient(180deg,#15171F_0%,#B03535_100%)] cursor-pointer",
+          "h-10 p-1 justify-center bg-[linear-gradient(180deg,#15171F_0%,#B03535_100%)]! cursor-pointer",
       )}
       onClick={handleClick}
       style={{
@@ -68,7 +68,7 @@ const EventCardNew = (eventData: EventCardNewProps) => {
             <Button
               variant="secondary"
               size="sm"
-              className="h-8 gap-1 rounded font-bold text-white"
+              className="h-8 gap-1 rounded-sm font-bold text-white"
             >
               <ValueIcon className="size-[14px]" />
               {commafyNoDecimal(prizePool)}
@@ -77,7 +77,7 @@ const EventCardNew = (eventData: EventCardNewProps) => {
           <Button
             variant={enterButtonVariant}
             size="sm"
-            className="h-8 w-full gap-1 rounded font-bold"
+            className="h-8 w-full gap-1 rounded-sm font-bold"
           >
             Enter
           </Button>

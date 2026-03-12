@@ -33,7 +33,7 @@ const CreateBattleFormItem = ({
       onClick={setState}
     >
       {disabled && (
-        <div className="absolute left-0 top-0 flex size-full items-center justify-center rounded bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
+        <div className="absolute left-0 top-0 flex size-full items-center justify-center rounded-sm bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-xs">
           {/* Cursed mode is not available in group battles. */}
           {title}{" "}
           <Trans id="battle.create.item.mode_not_available">

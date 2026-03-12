@@ -129,7 +129,7 @@ const Tabs = ({
             <button
               key={"tab.name" + index}
               className={cn(
-                "flex-grow relative cursor-pointer select-none h-10 p-3 font-semibold rounded-lg flex items-center justify-center gap-2 outline-none",
+                "grow relative cursor-pointer select-none h-10 p-3 font-semibold rounded-lg flex items-center justify-center gap-2 outline-hidden",
                 "transition-colors duration-150",
                 "text-black",
                 "group",
@@ -157,7 +157,7 @@ const Tabs = ({
               type="button"
             >
               {tab.icon && (
-                <tab.icon className={cn("!size-4", tabNameClassName)} />
+                <tab.icon className={cn("size-4!", tabNameClassName)} />
               )}
               <span
                 className={cn(

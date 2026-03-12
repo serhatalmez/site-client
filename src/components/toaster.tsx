@@ -132,7 +132,7 @@ const Toaster = () => {
                   className="absolute right-5 top-4"
                   onClick={() => toast.dismiss(t.id)}
                 >
-                  <Close className="!size-3 text-light-4" />
+                  <Close className="size-3! text-light-4" />
                 </Button>
               </div>
               <ToastTimer id={t.id} createdAt={t.createdAt} type={type} />

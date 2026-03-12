@@ -95,7 +95,7 @@ const UpgraderRollChanger = ({
             contentEditable={!disabled}
             suppressContentEditableWarning={true}
             style={{ textAlign: "left" }}
-            className="z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-4 outline-none"
+            className="z-20 -ml-3 min-h-8 w-full min-w-[10px] whitespace-nowrap rounded-lg px-6 py-2 pl-3 text-sm font-semibold text-light-4 outline-hidden"
             onBlur={(e) => {
               const value = e.currentTarget.textContent || "";
               const numValue = parseFloat(value);

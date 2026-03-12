@@ -143,7 +143,7 @@ const Market = () => {
       {isTablet && (
         <div className="block">
           <div
-            className="fixed bottom-[10vh] right-0 z-[99999] flex max-h-[44px] max-w-[40px] items-center justify-center rounded-l-lg bg-dark-4 p-[10px] text-white"
+            className="fixed bottom-[10vh] right-0 z-99999 flex max-h-[44px] max-w-[40px] items-center justify-center rounded-l-lg bg-dark-4 p-[10px] text-white"
             onClick={mobileCartModal.openModal}
           >
             <FaCartArrowDown size={20} color="#9999BB" />
@@ -176,7 +176,7 @@ const Market = () => {
                 placeholder={<Trans id="sort.order">Sort Order</Trans>}
               />
             </SelectTrigger>
-            <SelectContent className="z-[100]">
+            <SelectContent className="z-100">
               {[
                 "All",
                 "500.00+",
@@ -206,7 +206,7 @@ const Market = () => {
                 placeholder={<Trans id="sort.order">Sort Order</Trans>}
               />
             </SelectTrigger>
-            <SelectContent className="z-[100]">
+            <SelectContent className="z-100">
               {["Ascending", "Descending"].map((row) => (
                 <SelectItem key={row} value={row.toString()}>
                   {row}

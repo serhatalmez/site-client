@@ -21,7 +21,7 @@ const getGameInfoCards = () => ({
   BATTLES: {
     titleId: "gameInfoCards.battles.title",
     titleDefault: "Case Battles",
-    className: "md:!max-w-[800px]",
+    className: "md:max-w-[800px]!",
     descriptionId: "gameInfoCards.battles.description",
     descriptionDefault:
       "Compete in thrilling case openings against other players. Choose from multiple battle modes and test your luck in 1v1, 1v1v1, or team battles. Each mode offers a unique twist on the classic case opening experience.",
@@ -219,7 +219,7 @@ const getGameInfoCards = () => ({
   ROULETTE: {
     titleId: "gameInfoCards.roulette.title",
     titleDefault: "Classic Spin",
-    className: "md:!max-w-[660px]",
+    className: "md:max-w-[660px]!",
     descriptionId: "gameInfoCards.roulette.description",
     descriptionDefault:
       "Experience the thrill of our premium online spin, featuring instant results and provably fair technology.",
@@ -441,7 +441,7 @@ const getGameInfoCards = () => ({
   CHAT: {
     titleId: "gameInfoCards.chat.title",
     titleDefault: "Chat Rules",
-    className: "md:!max-w-[800px]",
+    className: "md:max-w-[800px]!",
     descriptionId: "gameInfoCards.chat.description",
     descriptionDefault:
       "Ensure a positive and respectful environment for all users. Our chat system is designed to foster meaningful interactions while maintaining community standards. Follow these guidelines to keep conversations constructive and enjoyable for everyone.",

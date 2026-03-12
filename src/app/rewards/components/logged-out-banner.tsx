@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 function LoggedOutBanner() {
   return (
-    <div className="relative mt-4 flex flex-col gap-4 rounded md:overflow-hidden">
+    <div className="relative mt-4 flex flex-col gap-4 rounded-sm md:overflow-hidden">
       <div className="z-50 text-2xl font-semibold">
         <Trans id="rewards.loggedOut.title.1">Enjoy Premier Rewards at </Trans>
         CSGODIAMONDS!

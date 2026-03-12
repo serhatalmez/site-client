@@ -45,28 +45,28 @@ const VolatilityDisplayer = ({
         <div className="mt-2 flex w-full gap-0.5 *:flex *:w-full *:items-center *:justify-center *:text-[10px] *:font-bold *:text-light-4">
           <span
             className={cn({
-              "!text-light-1": level === "L",
+              "text-light-1!": level === "L",
             })}
           >
             L
           </span>
           <span
             className={cn({
-              "!text-light-1": level === "M",
+              "text-light-1!": level === "M",
             })}
           >
             M
           </span>
           <span
             className={cn({
-              "!text-light-1": level === "H",
+              "text-light-1!": level === "H",
             })}
           >
             H
           </span>
           <span
             className={cn({
-              "!text-light-1": level === "E",
+              "text-light-1!": level === "E",
             })}
           >
             E

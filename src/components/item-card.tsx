@@ -50,7 +50,7 @@ const ItemCard = React.memo<ItemCardProps>(
       if (!item?.additionalData?.stickers?.length) return null;
 
       return (
-        <div className="absolute -top-1/2 z-[100] flex w-full items-center justify-center gap-1.5">
+        <div className="absolute -top-1/2 z-100 flex w-full items-center justify-center gap-1.5">
           {item.additionalData.stickers.map(
             (sticker: { imageUrl: string; name: string }, index: number) => (
               <Imgproxy
@@ -106,7 +106,7 @@ const ItemCard = React.memo<ItemCardProps>(
           className={cn(
             "group relative z-10 bg-dark-3 flex h-[230px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg py-3 transition-all hover:brightness-110",
             className,
-            index === 0 && "!rounded-t-none",
+            index === 0 && "rounded-t-none!",
           )}
           style={customStyles}
         >
@@ -128,14 +128,14 @@ const ItemCard = React.memo<ItemCardProps>(
         <div className="flex w-full cursor-pointer items-center justify-center py-3">
           {ticketDisplay}
 
-          <div className="relative z-[100] flex aspect-[106/97] h-[90px] w-full max-w-[120px] items-center justify-center">
-            <div className="absolute size-10 rounded-full bg-[var(--main-color)] opacity-50 blur-lg" />
+          <div className="relative z-100 flex aspect-106/97 h-[90px] w-full max-w-[120px] items-center justify-center">
+            <div className="absolute size-10 rounded-full bg-(--main-color) opacity-50 blur-lg" />
 
             <Imgproxy
               id={`item-card-${item.id}`}
               src={item.imageUrl}
               alt="item"
-              className="absolute inset-0 size-full object-contain saturate-[150%]"
+              className="absolute inset-0 size-full object-contain saturate-150"
             />
           </div>
         </div>

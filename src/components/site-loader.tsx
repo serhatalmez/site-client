@@ -12,13 +12,13 @@ const SiteLoader = () => {
   return (
     <div
       className={twMerge(
-        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-dark-4",
+        "fixed z-99999999 flex h-screen w-screen items-center justify-center bg-dark-4",
       )}
     >
       <SpriteSheetAnimation
         src={"/assets/logo_sprite.webp"}
         frameDuration={30}
-        className="!size-96"
+        className="size-96!"
         totalFrames={76}
         width={384}
         height={384}

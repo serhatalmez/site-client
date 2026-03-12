@@ -183,7 +183,7 @@ const RainPopup = () => {
           {me && (
             <Button
               variant="ghost"
-              className="!h-8"
+              className="h-8!"
               size={"sm-icon"}
               onClick={() => {
                 if (rainTipModal) {
@@ -197,7 +197,7 @@ const RainPopup = () => {
           <Button
             variant={"green"}
             size={"sm"}
-            className="!h-8 !px-4"
+            className="h-8! px-4!"
             onClick={handleJoinRain}
             disabled={playerJoined}
             needsAuth

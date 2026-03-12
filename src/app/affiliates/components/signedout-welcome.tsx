@@ -23,12 +23,12 @@ function SignedoutWelcome() {
               className="object-cover"
             />
           </div>
-          <div className="z-[51] text-xl font-bold text-white">
+          <div className="z-51 text-xl font-bold text-white">
             <Trans id="affiliates.logged_out.title.1">
               Invite your friends and earn up to 30% on referrals!
             </Trans>
           </div>
-          <div className="z-[51] text-xs font-medium text-light-4">
+          <div className="z-51 text-xs font-medium text-light-4">
             <Trans id="affiliates.logged_out.description.1">
               Gift your friends a 5% bonus on all their cash deposits and earn
               with CSGODIAMONDS&apos;s Affiliate Program!
@@ -49,7 +49,7 @@ function SignedoutWelcome() {
               </div>
               <div className="flex flex-col gap-4 bg-dark-1 p-4">
                 <div className="flex items-center gap-2.5">
-                  <Code className="!size-4 text-light-3" />
+                  <Code className="size-4! text-light-3" />
                   <p className="text-lg font-bold text-light-1">Create Code</p>
                 </div>
                 <p className="text-sm font-semibold text-light-3">
@@ -64,7 +64,7 @@ function SignedoutWelcome() {
               </div>
               <div className="flex flex-col gap-4 bg-dark-1 p-4">
                 <div className="flex items-center gap-2.5">
-                  <Link className="!size-4 text-light-3" />
+                  <Link className="size-4! text-light-3" />
                   <p className="text-lg font-bold text-light-1">
                     Share with Friends
                   </p>
@@ -81,7 +81,7 @@ function SignedoutWelcome() {
               </div>
               <div className="flex flex-col gap-4 bg-dark-1 p-4">
                 <div className="flex items-center gap-2.5">
-                  <Tip className="!size-4 text-light-3" />
+                  <Tip className="size-4! text-light-3" />
                   <p className="text-lg font-bold text-light-1">
                     Earn Commission
                   </p>

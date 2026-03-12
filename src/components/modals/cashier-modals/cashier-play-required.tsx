@@ -27,9 +27,9 @@ const PlayRequired = ({ wagered, wagerToWithdraw }: PlayRequiredProps) => {
           </div>
         </div>
       </div>
-      <div className="h-1.5 w-full rounded bg-light-5">
+      <div className="h-1.5 w-full rounded-sm bg-light-5">
         <div
-          className="h-full rounded bg-yellow-3"
+          className="h-full rounded-sm bg-yellow-3"
           style={{
             width: `${(wagered / wagerToWithdraw) * 100}%`,
           }}

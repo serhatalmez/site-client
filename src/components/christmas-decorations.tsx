@@ -3,7 +3,7 @@ import Image from "next/image";
 const ChristmasDecorations = () => {
   return (
     <>
-      <div className="absolute left-0 top-0 -z-0 h-[50vh] w-full overflow-hidden">
+      <div className="absolute left-0 top-0 z-0 h-[50vh] w-full overflow-hidden">
         <Image
           src="https://cdn.csgold.bet/assets/v2/advent-2025/bg.webp"
           alt="Advent Calendar Background"
@@ -30,7 +30,7 @@ const ChristmasDecorations = () => {
           }}
         />
 
-        <div className="absolute -left-16 -top-0 h-[20vh] w-[30%] -rotate-2">
+        <div className="absolute -left-16 top-0 h-[20vh] w-[30%] -rotate-2">
           <Image
             src="https://cdn.csgold.bet/assets/v2/advent-2025/lights-2.webp"
             alt="Advent Calendar Lights 1"
@@ -39,7 +39,7 @@ const ChristmasDecorations = () => {
           />
         </div>
 
-        <div className="absolute -right-16 -top-0 h-[20vh] w-[30%] rotate-2">
+        <div className="absolute -right-16 top-0 h-[20vh] w-[30%] rotate-2">
           <Image
             src="https://cdn.csgold.bet/assets/v2/advent-2025/lights-1.webp"
             alt="Advent Calendar Lights 1"

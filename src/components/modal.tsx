@@ -47,7 +47,7 @@ const Modal = memo(
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="fixed inset-0 z-[100] flex items-end justify-center bg-dark-5/50 text-white max-md:top-[80px] md:items-center"
+                className="fixed inset-0 z-100 flex items-end justify-center bg-dark-5/50 text-white max-md:top-[80px] md:items-center"
               />
             </Dialog.Overlay>
             <Dialog.Content forceMount asChild>
@@ -66,7 +66,7 @@ const Modal = memo(
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className={cn(
-                  `fixed left-1/2 z-[100] bg-dark-1 overflow-hidden flex flex-col rounded-t-xl md:rounded-xl
+                  `fixed left-1/2 z-100 bg-dark-1 overflow-hidden flex flex-col rounded-t-xl md:rounded-xl
                   -translate-x-1/2 max-md:w-full max-md:bottom-0 max-md:max-h-[calc(100dvh-12rem)]`,
                   fixed ? "md:top-20" : "md:top-1/2 md:-translate-y-1/2",
                   className,
@@ -94,9 +94,9 @@ const Modal = memo(
                             onClick={() => {
                               onClose();
                             }}
-                            className="!size-3 p-0"
+                            className="size-3! p-0"
                           >
-                            <CloseIcon className="!size-3" />
+                            <CloseIcon className="size-3!" />
                           </Button>
                         </Dialog.Close>
                       </div>

@@ -94,6 +94,11 @@ export function CreateBattleForm() {
     0,
   );
 
+  const elegibleForFunded =
+    me?.role == UserRoles.YOUTUBER ||
+    me?.role == UserRoles.ADMINISTRATOR ||
+    me?.role == UserRoles.OWNER;
+
   return (
     <div className="flex h-auto w-full flex-col items-center gap-8">
       <div className="flex w-full flex-col gap-3">
@@ -138,7 +143,7 @@ export function CreateBattleForm() {
       <CreateBattleCases />
 
       <div className="flex w-full flex-col gap-3">
-        <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
+        <div className="flex w-full flex-row items-end justify-between gap-3 max-md:flex-col">
           <span className="text-xs font-semibold text-light-3">
             <Trans id="battle.options">Battle Options</Trans>
           </span>
@@ -147,7 +152,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-3.5 text-light-3" />
+                    <InfoFilled className="size-3 text-light-3" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -158,7 +163,7 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold text-light-3">
+              <Label className="text-xs font-semibold text-light-3">
                 <Trans id="battle.options.golden.spin">Golden Spin</Trans>
               </Label>
               <Switch
@@ -166,14 +171,14 @@ export function CreateBattleForm() {
                 onCheckedChange={() => {
                   useBattlesStore.setState({ isGoldenSpin: !isGoldenSpin });
                 }}
-                size={"sm"}
+                size={"xs"}
               />
             </div>
             <div className="flex flex-row items-center gap-2">
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-3.5 text-light-3" />
+                    <InfoFilled className="size-3 text-light-3" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -184,7 +189,7 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm font-semibold text-light-3">
+              <Label className="text-xs font-semibold text-light-3">
                 <Trans id="battle.options.fast.spin.2">Fast Spin</Trans>
               </Label>
               <Switch
@@ -192,23 +197,9 @@ export function CreateBattleForm() {
                 onCheckedChange={() => {
                   useBattlesStore.setState({ isFastSpin: !isFastSpin });
                 }}
-                size={"sm"}
+                size={"xs"}
               />
             </div>
-
-            {/* OLD Funded mode switch */}
-            {/* {me?.role == UserRoles.YOUTUBER && (
-              <div className="flex flex-row items-center gap-2">
-                <Label className="text-sm">Funded Battle</Label>
-                <Switch
-                  checked={isFunded}
-                  onCheckedChange={() => {
-                    useBattlesStore.setState({ isFunded: !isFunded });
-                  }}
-                  size={"sm"}
-                />
-              </div>
-            )} */}
           </div>
         </div>
 
@@ -286,7 +277,7 @@ export function CreateBattleForm() {
             }
             description={
               <Trans id="battle.options.jackpot.mode">
-                Compete for the jackpot prize pool.
+                Raise your percentage and compete for the jackpot prizepool.
               </Trans>
             }
             state={selectedMode === BattleMode.JACKPOT}
@@ -314,8 +305,10 @@ export function CreateBattleForm() {
             }
             state={isDiscounted}
             glowColor="bg-[#47A6FF]"
+            bgColor="bg-[#172B3F]"
             textColor="text-[#47A6FF]"
             Icon={DiscountIcon}
+            className={!elegibleForFunded ? "md:col-span-4" : "md:col-span-2"}
             minPercentage={0.2}
             maxPercentage={0.8}
             disabled={false}
@@ -332,9 +325,7 @@ export function CreateBattleForm() {
               useBattlesStore.setState({ discountPercentage: value });
             }}
           />
-          {(me?.role == UserRoles.YOUTUBER ||
-            me?.role == UserRoles.ADMINISTRATOR ||
-            me?.role == UserRoles.OWNER) && (
+          {elegibleForFunded && (
             <CreateBattleFormItemWPercentage
               title={
                 <Trans id="battle.options.sponsored.title">Sponsored</Trans>
@@ -348,6 +339,8 @@ export function CreateBattleForm() {
               isFunded={true}
               glowColor="bg-[#FF8433]"
               textColor="text-[#FF8433]"
+              bgColor="bg-[#3F2417]"
+              className="md:col-span-2"
               Icon={PortionIcon}
               minPercentage={0.2}
               maxPercentage={1.0}

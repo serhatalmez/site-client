@@ -2,6 +2,8 @@
 
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { AnimatePresence } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
@@ -76,7 +78,7 @@ const alternativeGameLinks = [
     name: "Upgrader",
     imagePath: "/assets/house_games/upgrader.webp",
     path: "/upgrader",
-    mobileWeight: 0,  
+    mobileWeight: 0,
   },
   {
     name: "Cases",
@@ -89,6 +91,8 @@ const alternativeGameLinks = [
 interface LandingProps {
   useAlternative?: boolean;
 }
+
+const getBattleDelay = (index: number) => ((index % 10) + 1) * 0.1;
 
 const LandingTheme = ({ useAlternative = false }: LandingProps) => {
   const { me } = useAppStore(
@@ -107,6 +111,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
   });
 
   const battles = data?.data?.slice(0, 3) || [];
+
   return (
     <div className="relative flex w-full flex-col gap-8">
       {!me && (
@@ -136,13 +141,19 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           carouselContent={
             useAlternative
               ? ["leaderboard", "coldzera", "play_today", "proycon"]
-              : ["sports_betting", "leaderboard", "coldzera", "play_today", "proycon"]
+              : [
+                  "sports_betting",
+                  "leaderboard",
+                  "coldzera",
+                  "play_today",
+                  "proycon",
+                ]
           }
         />
       </div>
 
       <div className="relative flex h-max flex-col gap-1">
-        <p className="text-xs font-semibold text-light-3">  
+        <p className="text-xs font-semibold text-light-3">
           <Trans id="landing.title.1.theme-c">Games</Trans>
         </p>
 
@@ -151,7 +162,7 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
             {(useAlternative ? alternativeGameLinks : gameLinks)
               .sort((a, b) => (isMobile ? b.mobileWeight - a.mobileWeight : 0))
               .map((game, index) => (
-                <CarouselItem key={index} className="flex-none !pt-2">
+                <CarouselItem key={index} className="flex-none pt-2!">
                   <GameCard
                     key={index}
                     title={game.name}
@@ -168,11 +179,24 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           <Trans id="landing.title.3.theme-c">Battles Highlights</Trans>
         </p>
         <div className="flex w-full flex-col gap-3">
-          {battles.map((battle, index) => (
-            <div key={`battle-${battle.id}-${index}`}>
-              <BattleTile battle={battle} isHistory={false} />
-            </div>
-          ))}
+          <AnimatePresence mode="popLayout">
+            {battles.map((battle, index) => (
+              <motion.div
+                key={battle.id}
+                layout
+                initial={{ opacity: 0, y: 48, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -48, scale: 1.1 }}
+                transition={{
+                  duration: 0.6,
+                  type: "spring",
+                  delay: getBattleDelay(index),
+                }}
+              >
+                <BattleTile battle={battle} isHistory={false} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </div>
 

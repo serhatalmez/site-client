@@ -178,7 +178,7 @@ const MarketThemeB = () => {
                 placeholder={<Trans id="sort.order">Sort Order</Trans>}
               />
             </SelectTrigger>
-            <SelectContent className="z-[100]">
+            <SelectContent className="z-100">
               {[
                 "All",
                 "500.00+",
@@ -208,7 +208,7 @@ const MarketThemeB = () => {
                 placeholder={<Trans id="sort.order">Sort Order</Trans>}
               />
             </SelectTrigger>
-            <SelectContent className="z-[100]">
+            <SelectContent className="z-100">
               {["Ascending", "Descending"].map((row) => (
                 <SelectItem key={row} value={row.toString()}>
                   {row}

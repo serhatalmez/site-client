@@ -21,12 +21,14 @@ export default function Cases({
   isTile: boolean;
 }) {
   const { isMobile } = useDeviceSize();
-  const roundsToMove = isTile ? (isMobile ? 2 : 6) : isMobile ? 5 : 7;
-  const caseSize = isTile ? 94 : 60;
+  const roundsToMove = isTile ? (isMobile ? 2 : 6) : isMobile ? 5 : 6;
+  const caseSize = isTile ? 96 : 62;
 
   return (
     <div
-      className={"relative flex h-full justify-start overflow-hidden truncate"}
+      className={
+        "relative flex size-full justify-start overflow-hidden truncate"
+      }
     >
       {battle?.state === BattleStates.PLAYING && (
         <div className="absolute right-1.5 top-1 z-50 rounded-lg bg-dark-1 p-1 px-2 text-xs font-semibold text-light-4">
@@ -38,7 +40,7 @@ export default function Cases({
 
       <div
         className={cn(
-          "flex left-0 flex-row items-center justify-start transition-all duration-300 ease-in-out truncate relative shrink-0 p-1",
+          "flex left-0 gap-1 flex-row items-center justify-start transition-all duration-300 ease-in-out truncate relative shrink-0 p-1",
         )}
         style={
           currentRound >= roundsToMove
@@ -56,7 +58,9 @@ export default function Cases({
               key={index}
               index={index}
               battleCase={battleCase}
-              currentRound={currentRound}
+              currentRound={
+                battle?.state === BattleStates.PLAYING ? currentRound : -1
+              }
               isTile={isTile}
             />
           );

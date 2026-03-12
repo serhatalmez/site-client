@@ -48,9 +48,6 @@ interface Leaderboard {
   prizeDistribution: number[];
   name: string;
   type: EventVariant;
-  metadata?: {
-    description?: string;
-  };
 }
 
 interface LeaderboardMinDetails {
@@ -97,9 +94,7 @@ interface TicketInfo {
 }
 
 export type {
-  EventVariant,
-  CreatorLeaderboard,
-  IParticipant,
+  CreatorLeaderboard, EventVariant, IParticipant,
   Leaderboard,
   LeaderboardEntry,
   LeaderboardEntryForTable,
@@ -107,5 +102,6 @@ export type {
   LeaderboardRaffle,
   LeaderboardRaffleEntry,
   LeaderboardRaffleMinDetails,
-  TicketInfo,
+  TicketInfo
 };
+

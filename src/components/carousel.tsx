@@ -157,7 +157,7 @@ function Carousel({
 
         <div
           className={cn(
-            "pointer-events-none absolute left-0 opacity-0 top-0 transition-opacity duration-200 h-full w-12 bg-gradient-to-r from-dark-2 to-transparent",
+            "pointer-events-none absolute left-0 opacity-0 top-0 transition-opacity duration-200 h-full w-12 bg-linear-to-r from-dark-2 to-transparent",
             edgeGradientClassName,
             edgeGradient && currentIndex > 0 && "opacity-100",
           )}
@@ -197,7 +197,7 @@ function CarouselNavigation({
             : "opacity-0 group-hover/hover:opacity-100",
           alwaysShow
             ? "disabled:opacity-40"
-            : "group-hover/hover:disabled:opacity-40",
+            : "disabled:group-hover/hover:opacity-40",
           classNameButton,
         )}
         disabled={index === 0}
@@ -221,7 +221,7 @@ function CarouselNavigation({
             : "opacity-0 group-hover/hover:opacity-100",
           alwaysShow
             ? "disabled:opacity-40"
-            : "group-hover/hover:disabled:opacity-40",
+            : "disabled:group-hover/hover:opacity-40",
           classNameButton,
         )}
         aria-label="Next slide"

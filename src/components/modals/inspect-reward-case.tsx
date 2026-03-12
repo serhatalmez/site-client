@@ -1,15 +1,13 @@
 import { Trans } from "@lingui/react/macro";
 import { Key } from "lucide-react";
 import Image from "next/image";
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import {
-  openDailyCaseForUser,
-  reedemRankOrBonusCase,
-} from "@/features/rewards/domain";
 import ItemCard from "@/components/item-card";
 import { Modal } from "@/components/modal";
+import { SpinnerOverlay } from "@/components/new-spinner/spinner-overlay";
+import GameSpinner from "@/components/new-spinner/unified-game-spinner";
 import { useAppStore } from "@/features/app/store";
 import type {
   CaseSkinInterface,
@@ -17,11 +15,13 @@ import type {
   DailyCaseRiskType,
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
+import {
+  openDailyCaseForUser,
+  reedemRankOrBonusCase,
+} from "@/features/rewards/domain";
 import { useModal } from "@/hooks/useModal";
 import Clock from "@/icons/clock.svg";
 import { getPriceColorKey } from "@/utils/price-to-color";
-import GameSpinner from "@/components/new-spinner/unified-game-spinner";
-import { SpinnerOverlay } from "@/components/new-spinner/spinner-overlay";
 
 import { Button } from "../ui/button";
 
@@ -175,7 +175,7 @@ const InspectRewardCard = () => {
       <SpinnerOverlay
         isSpinning={!data.inspecting}
         vertical={false}
-        className="!min-h-[270px]"
+        className="min-h-[270px]!"
       >
         {caseData && (
           <GameSpinner

@@ -84,11 +84,7 @@ const TopThree = ({ entries }: { entries: LeaderboardEntryForTable[] }) => {
                 <p className="text-xs font-medium text-light-4 max-md:hidden">
                   User
                 </p>
-                <DisplayUser
-                  user={entry.user || entry}
-                  className="gap-3 max-md:hidden"
-                  nameRankClassName="gap-3"
-                />
+                <DisplayUser user={entry.user || entry} />
                 <p className="hidden truncate text-xs font-semibold text-light-4 max-md:block">
                   {entry.user.username}
                 </p>

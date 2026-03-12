@@ -56,7 +56,7 @@ const RankCard = ({ rank }: RankCardProps) => {
   return (
     <div
       className={cn(
-        `relative overflow-hidden w-72 min-w-72 flex flex-col gap-4 rounded`,
+        `relative overflow-hidden w-72 min-w-72 flex flex-col gap-4 rounded-sm`,
       )}
     >
       <div className="flex h-8 w-full">

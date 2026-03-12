@@ -205,7 +205,7 @@ const Header = () => {
   }, []);
 
   return (
-    <div className="sticky top-0 z-0 mb-0 flex h-[80px] !max-h-[80px] w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding will-change-transform">
+    <div className="sticky top-0 z-0 mb-0 flex h-[80px] max-h-[80px]! w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding will-change-transform">
       <div
         className={
           "main-padding flex h-[80px] w-full flex-row items-center justify-between"
@@ -215,7 +215,7 @@ const Header = () => {
           <Button
             variant="link"
             size="icon"
-            className="flex !size-10 max-lg:hidden lg:block xl:hidden"
+            className="flex size-10! max-lg:hidden lg:block xl:hidden"
             onClick={() =>
               useAppStore.setState((state) => ({
                 sidebarStates: {
@@ -225,7 +225,7 @@ const Header = () => {
               }))
             }
           >
-            <SidebarIcon className="!size-5" />
+            <SidebarIcon className="size-5!" />
           </Button>
           <HeaderLogo />
         </div>
@@ -255,7 +255,7 @@ const Header = () => {
                 className=" flex md:hidden"
                 onClick={handleDepositPress}
               >
-                <Plus className="!size-3" />
+                <Plus className="size-3!" />
               </Button>
               <Button
                 variant="green"
@@ -266,7 +266,7 @@ const Header = () => {
                   <ConfigurableSnow
                     variant="2" // center
                     size="small"
-                    className="absolute left-1/2 top-1 z-0 !w-16 -translate-x-1/2 -translate-y-1/2"
+                    className="absolute left-1/2 top-1 z-0 w-16! -translate-x-1/2 -translate-y-1/2"
                   />
                 )}
                 <Trans id="header.button.deposit">Deposit</Trans>

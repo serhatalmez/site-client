@@ -50,7 +50,7 @@ export function SidebarMenuSection({
         <ConfigurableSnow
           variant="1" // center
           size="small"
-          className="absolute left-1.5 top-1 z-0 !w-10 -translate-y-1/2"
+          className="absolute left-1.5 top-1 z-0 w-10! -translate-y-1/2"
         />
       )}
       <div
@@ -97,7 +97,7 @@ export function SidebarMenuSection({
             ? items.map((item) => (
                 <Link
                   href={item.href}
-                  className="group/section flex w-full items-center justify-start !gap-2 overflow-hidden px-4 py-2 text-sm text-light-4 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out first:pt-0 last:pb-4 group-data-[collapsible=icon]:!px-3"
+                  className="group/section flex w-full items-center justify-start gap-2! overflow-hidden px-4 py-2 text-sm text-light-4 transition-all duration-200 *:transition-colors *:duration-150 *:ease-in-out first:pt-0 last:pb-4 group-data-[collapsible=icon]:px-3!"
                   aria-current={
                     pathname.startsWith(item.href) ? "true" : "false"
                   }
@@ -120,9 +120,9 @@ export function SidebarMenuSection({
                   }}
                 >
                   {item.icon && (
-                    <item.icon className="!size-3.5 min-w-fit group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1" />
+                    <item.icon className="size-3.5! min-w-fit group-hover/section:text-light-1 group-aria-current/section:text-light-1" />
                   )}
-                  <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-[current=true]/section:text-light-1">
+                  <span className="truncate font-semibold group-hover/section:text-light-1 group-aria-current/section:text-light-1">
                     {item.href === "/support" ? "Support" : i18n._(item.name)}
                   </span>
                 </Link>

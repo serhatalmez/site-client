@@ -56,7 +56,6 @@ const BetItem = ({
         }}
         avatarSize={24}
         levelSize="sm"
-        usernameClassName="text-xs"
         mobileBreak
       />
       <div className="flex items-center gap-1">

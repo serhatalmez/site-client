@@ -83,7 +83,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
 
   return (
     <Modal
-      className="h-[640px] w-[800px] border-0 bg-dark-1 !p-0 max-md:max-h-[70dvh]"
+      className="h-[640px] w-[800px] border-0 bg-dark-1 p-0! max-md:max-h-[70dvh]"
       isOpen={isOpen}
       onClose={closeModal}
       contentClassName="p-0"

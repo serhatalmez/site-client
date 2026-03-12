@@ -150,7 +150,7 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Article Content */}
           {blogPost.content && (
             <div className="prose prose-invert prose-lg max-w-none">
-              <div className="leading-relaxed text-light-2 [&>*]:mb-1.5 [&>h1]:text-light-1 [&>h2]:text-light-1 [&>h3]:text-light-1 [&>h4]:text-light-1 [&>h5]:text-light-1 [&>h6]:text-light-1">
+              <div className="leading-relaxed text-light-2 *:mb-1.5 [&>h1]:text-light-1 [&>h2]:text-light-1 [&>h3]:text-light-1 [&>h4]:text-light-1 [&>h5]:text-light-1 [&>h6]:text-light-1">
                 <PortableText
                   value={blogPost.content}
                   components={portableTextComponents}

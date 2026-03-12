@@ -5,7 +5,7 @@ import { AccordionItem } from "@/components/accordion";
 
 export default function FAQPage() {
   return (
-    <div className="flex w-full max-w-screen-md flex-col gap-6">
+    <div className="flex w-full max-w-(--breakpoint-md) flex-col gap-6">
       <h1 className="text-3xl font-bold text-white">
         {/* {t({
             id: "faq.title.1",

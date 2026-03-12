@@ -23,7 +23,7 @@ export default function PageFAQ({ data }: Props) {
       >
         <h1 className="font-bold text-light-1">{data.faqTitle}</h1>
         <Button variant="link" size={"icon"}>
-          <ChevronDown className="!size-5" />
+          <ChevronDown className="size-5!" />
         </Button>
       </label>
 

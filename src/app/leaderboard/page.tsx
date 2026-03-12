@@ -62,7 +62,7 @@ export default function LeaderboardPage() {
               ]}
             />
           </div>
-          <div className="flex w-full justify-between gap-3">
+          <div className="flex w-full justify-between items-center gap-3">
             <div className="flex flex-col gap-3 md:gap-6">
               <h1 className="inline-flex font-bold text-light-1 max-md:flex-col md:gap-2.5 md:text-4xl">
                 <CoinDisplayer
@@ -71,18 +71,13 @@ export default function LeaderboardPage() {
                     0,
                   )}
                   animate
-                  className="max-md:!text-lg"
+                  className="max-md:text-lg!"
                   size={"3xl"}
                 />
                 <TextMorph as={"span"}>
                   {leaderboards[activeTab]?.name || t`Leaderboard`}
                 </TextMorph>
               </h1>
-
-              <p className="max-w-screen-sm text-sm font-medium leading-6 text-light-4">
-                {leaderboards[activeTab]?.metadata?.description ||
-                  t`No description available.`}
-              </p>
             </div>
 
             <LBHeaderTimer endDate={leaderboards[activeTab]?.endDate || null} />

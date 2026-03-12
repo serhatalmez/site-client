@@ -77,7 +77,7 @@ const MinesManualBetContainer = ({
 
       <Button
         variant={isActiveGame ? "green" : "white"}
-        className={cn("w-full rounded-lg !bg-green-5")}
+        className={cn("w-full rounded-lg bg-green-5!")}
         loading={isCashoutLoading || isPlaceBetLoading}
         onClick={handlePlay}
         disabled={

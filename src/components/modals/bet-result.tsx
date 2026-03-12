@@ -168,8 +168,8 @@ const BetResult = () => {
                                     breakLine
                                     name={item.name || ""}
                                     className="w-full items-start gap-2 text-white"
-                                    itemNameStyles="justify-start !text-light-4"
-                                    skinNameStyles="px-0 text-left !text-light-2"
+                                    itemNameStyles="justify-start text-light-4!"
+                                    skinNameStyles="px-0 text-left text-light-2!"
                                   />
                                 </div>
                               </div>

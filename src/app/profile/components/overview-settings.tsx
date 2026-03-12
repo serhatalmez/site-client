@@ -262,8 +262,8 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
             icon={<Volume className="size-4 text-light-2" />}
             content={
               <div className="flex w-full items-center gap-3">
-                <MuteIcon className="!size-[18px] text-light-3" />
-                <VolumeSliderSimple className="!h-px" />
+                <MuteIcon className="size-[18px]! text-light-3" />
+                <VolumeSliderSimple className="h-px!" />
                 <span className="text-sm font-semibold tabular-nums text-light-3">
                   {Math.round(volume * 100)}%
                 </span>

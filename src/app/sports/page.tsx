@@ -87,7 +87,7 @@ export default function MatchBettingCatchAll() {
       betSlipOffsetTop: 60,
       betSlipOffsetRight: chatOpen ? 320 : 0,
       betSlipOffsetBottom,
-      stickyTop: 61,
+      stickyTop: 80,
       betslipZIndex: 99999,
       onLogin: () => {
         loginModal.openModal();

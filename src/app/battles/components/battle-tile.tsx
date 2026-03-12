@@ -53,18 +53,10 @@ const BattleInfo = memo(({ battle }: { battle: CaseBattleInterface }) => (
 
 BattleInfo.displayName = "BattleInfo";
 
-const BorderColorsForBattleMode = {
-  NORMAL: "#FFC91A",
-  GROUP: "#71E42A",
-  TEAM: "#FF4D4D",
-  CURSED: "#9C7BFF",
-  TERMINAL: "#FF4D4D",
-};
-
 const WinLossIndicator = memo(({ isWinner }: { isWinner: boolean }) => (
   <div
     className={cn(
-      "flex items-center justify-center rounded-lg w-full p-2 md:p-0",
+      "flex items-center justify-center max-md:w-full max-md:rounded-b-lg md:rounded-l-lg p-2 md:p-0",
       isWinner ? "bg-green-4" : "bg-red-4",
     )}
   >
@@ -83,9 +75,13 @@ WinLossIndicator.displayName = "WinLossIndicator";
 const BattleTile = ({
   battle,
   isHistory,
+  style,
+  className,
 }: {
   battle: CaseBattleInterface;
   isHistory?: boolean;
+  style?: React.CSSProperties;
+  className?: string;
 }) => {
   const users = battle.users?.flat() ?? [];
   const { me } = useAppStore();
@@ -119,38 +115,30 @@ const BattleTile = ({
 
   const mode = getBattleMode(battle);
 
-  const borderColor =
-    BorderColorsForBattleMode[mode as keyof typeof BorderColorsForBattleMode] ||
-    "#FFC91A";
-
-  const siteTheme = process.env.NEXT_PUBLIC_SITE_THEME;
-
-  const tileStyle = isHistory
-    ? {}
-    : {
-        borderLeft: `0px solid ${borderColor}`,
-      };
-
   const isWinner = useMemo(() => {
     if (!battle.winners || !me) return false;
     return battle?.winners?.winningTeamUsers?.includes(me.id || "");
   }, [battle.winners, me]);
 
   return (
-    <div className="flex size-full min-w-0 flex-row gap-2 overflow-hidden">
-      {isHistory && (
-        <div className="hidden md:flex">
-          <WinLossIndicator isWinner={isWinner} />
-        </div>
+    <div
+      style={style}
+      className={cn(
+        className,
+        "flex size-full min-w-0 max-md:flex-col-reverse flex-row",
       )}
+    >
+      {isHistory && <WinLossIndicator isWinner={isWinner} />}
 
       <div
         className={cn(
-          "relative flex flex-col md:flex-row w-full min-w-0 max-md:items-center md:items-center justify-between rounded-lg bg-dark-1",
+          "relative flex flex-col md:flex-row w-full min-w-0 max-md:items-center md:items-center justify-between rounded-lg",
           "md:px-6 px-4 py-4 md:py-2 gap-4 md:gap-8",
-          isHistory && "bg-dark-1/50 ",
+          isHistory && "max-md:rounded-b-none md:rounded-l-none",
+          isHistory || battle.state === BattleStates.FINISHED
+            ? "bg-dark-1/50"
+            : "bg-dark-1",
         )}
-        style={tileStyle}
       >
         <div className="w-52 shrink-0 max-md:w-full">
           <BattleUsers
@@ -163,7 +151,7 @@ const BattleTile = ({
         <div className="relative z-20 flex size-full min-w-0 items-start justify-start overflow-hidden rounded-xl bg-dark-4 max-md:items-center">
           <Cases
             flatCases={flatCases}
-            currentRound={currentRound - 1}
+            currentRound={currentRound}
             battle={battle}
             isHistory={isHistory}
             isTile

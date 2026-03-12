@@ -22,7 +22,7 @@ const BlockedPage = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-dark-4/25 backdrop-blur-sm">
+    <div className="fixed inset-0 z-999999 flex items-center justify-center bg-dark-4/25 backdrop-blur-xs">
       <div className="border-modal-b rounded-md border bg-dark-4 p-6 text-center shadow-md">
         <Image
           src="https://cdn.csgold.bet/assets/v2/logo.svg"
@@ -33,7 +33,7 @@ const BlockedPage = () => {
           priority
         />
 
-        <div className="my-7 flex flex-col gap-2 border border-error-toast bg-gradient-to-t from-transparent to-error-toast/10 px-1 py-2">
+        <div className="my-7 flex flex-col gap-2 border border-error-toast bg-linear-to-t from-transparent to-error-toast/10 px-1 py-2">
           <div className="text-xl text-white">
             {siteConfig.brandName} is not available in your country.
           </div>

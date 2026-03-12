@@ -73,7 +73,7 @@ const LBHeaderTimer = ({
         <ConfigurableSnow
           variant="2" // center
           size="small"
-          className="absolute left-1/2 top-1 z-0 !w-20 -translate-x-1/2 -translate-y-1/2"
+          className="absolute left-1/2 top-1 z-0 w-20! -translate-x-1/2 -translate-y-1/2"
         />
       )}
       {showText && (
