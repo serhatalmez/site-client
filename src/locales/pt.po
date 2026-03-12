@@ -532,8 +532,13 @@ msgstr "total de ganhos"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/battle-finished.tsx
-msgid "battle.finished.recreate"
-msgstr "Recriar batalha"
+#~ msgid "battle.finished.recreate"
+#~ msgstr "Recriar batalha"
+
+#. js-lingui-explicit-id
+#: src/app/battles/[id]/components/screens/battle-finished.tsx
+msgid "battle.finished.recreate_battle"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/battle-finished.tsx
@@ -552,8 +557,8 @@ msgstr "Ver batalha"
 
 #. js-lingui-explicit-id
 #: src/app/battles/[id]/components/screens/battle-finished.tsx
-msgid "battle.finished.winners"
-msgstr "VENCEDORES"
+#~ msgid "battle.finished.winners"
+#~ msgstr "VENCEDORES"
 
 #. js-lingui-explicit-id
 #: src/app/battles/create/components/create-battle-footer.tsx
@@ -691,7 +696,7 @@ msgstr "Modo Terminal"
 #~ msgstr "Entrar"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/player-stats/player-stats.tsx
+#: src/app/battles/[id]/components/player-grid.tsx
 msgid "battle.unknown_user"
 msgstr "Usuário desconhecido"
 
@@ -701,7 +706,7 @@ msgstr "Usuário desconhecido"
 #~ msgstr "Ver"
 
 #. js-lingui-explicit-id
-#: src/app/battles/[id]/components/player-stats/player-stats.tsx
+#: src/app/battles/[id]/components/player-grid.tsx
 msgid "battle.waiting"
 msgstr ""
 
@@ -4126,8 +4131,8 @@ msgid "Status"
 msgstr "Status"
 
 #: src/app/leaderboard/page.tsx
-msgid "No description available."
-msgstr ""
+#~ msgid "No description available."
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx

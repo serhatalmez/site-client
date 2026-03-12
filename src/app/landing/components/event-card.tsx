@@ -142,9 +142,9 @@ const EventCard = ({
             <span>{leaderboard.name}</span>
           </h1>
 
-          <div className="mt-2 text-xs font-medium text-light-4">
+          {/* <div className="mt-2 text-xs font-medium text-light-4">
             {leaderboard.metadata?.description || config.description}
-          </div>
+          </div> */}
         </div>
         <div className="flex w-full items-center justify-between gap-1">
           <Button
