@@ -20,6 +20,7 @@ const GameRulesCards = {
       msg`4. Report any suspicious behavior or rule violations to moderators.`,
       msg`5. No harassment, spam, or offensive content.`,
       msg`6. Do not make trades outside the platform related to tips to avoid potential scams.`,
+      msg`7. Begging for money will result in a mute.`,
     ],
   },
 };
