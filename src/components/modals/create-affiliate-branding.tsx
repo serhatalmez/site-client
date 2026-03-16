@@ -39,7 +39,6 @@ export default function CreateAffiliateBranding() {
       await loadScript(
         "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
       );
-
       const html2canvas = window.html2canvas;
       const JSZip = window.JSZip;
 
@@ -47,7 +46,6 @@ export default function CreateAffiliateBranding() {
         alert("Required libraries failed to load.");
         return;
       }
-
       const wrappers = document.querySelectorAll(".capture-wrapper");
       const zip = new JSZip();
 
@@ -66,6 +64,46 @@ export default function CreateAffiliateBranding() {
           const canvas = await html2canvas(wrapper, {
             scale: 4,
             backgroundColor: "transparent",
+            onclone: (clonedDoc: Document) => {
+              // html2canvas can't parse lab()/oklch()/oklab()/lch() color functions from Tailwind v4.
+              // Replace them with "transparent" in all CSS text so html2canvas never sees them.
+              const colorFnRegex = /\b(?:lab|oklch|oklab|lch)\([^)]*\)/g;
+
+              // Fix inline <style> tags
+              clonedDoc.querySelectorAll("style").forEach((style) => {
+                if (colorFnRegex.test(style.textContent || "")) {
+                  style.textContent = (style.textContent || "").replace(
+                    colorFnRegex,
+                    "transparent",
+                  );
+                }
+              });
+
+              // Fix <link> stylesheets by converting to inline <style> with replacements
+              clonedDoc
+                .querySelectorAll('link[rel="stylesheet"]')
+                .forEach((link) => {
+                  try {
+                    const sheet = Array.from(clonedDoc.styleSheets).find(
+                      (s) => s.ownerNode === link,
+                    );
+                    if (!sheet) return;
+                    let cssText = "";
+                    for (const rule of Array.from(sheet.cssRules)) {
+                      cssText += rule.cssText + "\n";
+                    }
+                    if (colorFnRegex.test(cssText)) {
+                      cssText = cssText.replace(colorFnRegex, "transparent");
+                    }
+                    const inlineStyle = clonedDoc.createElement("style");
+                    inlineStyle.textContent = cssText;
+                    link.parentNode?.insertBefore(inlineStyle, link);
+                    link.remove();
+                  } catch {
+                    // Cross-origin sheets can't be read — leave them as-is
+                  }
+                });
+            },
           });
 
           if (overlay) {
@@ -74,7 +112,7 @@ export default function CreateAffiliateBranding() {
 
           const dataUrl = canvas.toDataURL("image/png");
           const base64 = dataUrl.split(",")[1];
-          zip.file(`csgold-affiliates-brand-${index + 1}.png`, base64, {
+          zip.file(`csgodiamonds-affiliates-brand-${index + 1}.png`, base64, {
             base64: true,
           });
         },
@@ -85,11 +123,12 @@ export default function CreateAffiliateBranding() {
       const blob = await zip.generateAsync({ type: "blob" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = "csgold-affiliates.zip";
+      link.download = "csgodiamonds-affiliates.zip";
       link.click();
 
       URL.revokeObjectURL(link.href);
     } catch (error) {
+      console.error("Error generating images:", error);
       toast.error("An error occurred. Contact support if the issue persists.");
     }
   };

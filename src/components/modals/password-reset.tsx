@@ -38,18 +38,15 @@ const PasswordReset = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   return (
-    <Modal
-      className="h-[640px] w-[800px] border-0 bg-dark-3 p-0 "
-      isOpen={isOpen}
-      onClose={closeModal}
-    >
+    <Modal className="w-96" isOpen={isOpen} onClose={closeModal}>
       <div className="relative h-full max-md:flex max-md:flex-col">
-        <div className="flex h-full flex-col justify-between gap-3 p-8 max-md:order-2">
+        <div className="flex h-full flex-col gap-3 max-md:order-2">
           {(!signature || isLinking || isLinkingWithEmail) && (
             <div className="flex flex-col gap-3">
               <Label>Old Password</Label>
               <Input
                 placeholder={"Enter your old password"}
+                variant={"tertiary"}
                 type="password"
                 name="oldPassword"
                 value={oldPassword}
@@ -63,6 +60,7 @@ const PasswordReset = () => {
             <Label>New Password</Label>
             <Input
               placeholder={"Enter your new password"}
+              variant={"tertiary"}
               type="password"
               name="newPassword"
               value={newPassword}
@@ -75,6 +73,7 @@ const PasswordReset = () => {
             <Label>Confirm New Password</Label>
             <Input
               placeholder={"Confirm your new password"}
+              variant={"tertiary"}
               type="password"
               name="confirmPassword"
               value={confirmPassword}
@@ -105,4 +104,4 @@ const PasswordReset = () => {
   );
 };
 
-export { PasswordReset };
+export default PasswordReset;

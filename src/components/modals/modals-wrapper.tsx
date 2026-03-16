@@ -82,6 +82,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.LEADERBOARD_DETAILS]: dynamic(() =>
       import("./leaderboard-details").then((m) => m.default),
     ),
+    [EModalType.PASSWORD_RESET]: dynamic(() =>
+      import("./password-reset").then((m) => m.default),
+    ),
   };
 
 export default function ModalsWrapper() {

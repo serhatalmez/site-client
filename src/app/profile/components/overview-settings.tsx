@@ -34,8 +34,8 @@ import MuteIcon from "@/icons/mute.svg";
 import User from "@/icons/user.svg";
 import Volume from "@/icons/volume.svg";
 
-import ProfileButtonItem from "./profile-button-item";
 import toast from "react-hot-toast";
+import ProfileButtonItem from "./profile-button-item";
 
 const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   const [tradeLink, setTradeLink] = useState("");
@@ -165,14 +165,26 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                     : ""
                 }
               />
-              <Button
-                variant="white"
-                size="sm"
-                className="h-full px-6 py-3 font-semibold max-md:w-full"
-                onClick={updateUsername}
-              >
-                <Trans id="username.change">Change Username</Trans>
-              </Button>
+              <div className="flex items-center gap-3">
+                <Button
+                  variant="white"
+                  size="sm"
+                  className="h-full px-6 py-3 font-semibold max-md:w-full"
+                  onClick={updateUsername}
+                >
+                  <Trans id="username.change">Change Username</Trans>
+                </Button>
+                {me.primaryAuthMethod === "CSGOLD" && (
+                  <Button
+                    variant="white"
+                    size="sm"
+                    className="h-full px-6 py-3 font-semibold max-md:w-full"
+                    onClick={() => resetPasswordModal.openModal()}
+                  >
+                    <Trans id="password.change">Reset Password</Trans>
+                  </Button>
+                )}
+              </div>
             </div>
           </div>
           <div className="flex flex-col gap-2">
@@ -222,7 +234,9 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 variant={"tertiary"}
                 className="h-12 w-full font-semibold"
                 onChange={(e) => setClientSeed(e.target.value)}
-                value={clientSeed ?? seedPair?.data?.currentSeed.clientSeed ?? ""}
+                value={
+                  clientSeed ?? seedPair?.data?.currentSeed.clientSeed ?? ""
+                }
                 placeholder={i18n._(
                   t({
                     id: "client.seed.placeholder",
