@@ -7,6 +7,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import { Modal } from "../modal";
+import PasswordRequirements from "../password-requirements";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -25,7 +26,7 @@ const CSGoldLink = () => {
       : false;
 
   const [email, setEmail] = useState("");
-  const [newPassword, setNewPassword] = useState("");
+  const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
   return (
@@ -51,21 +52,22 @@ const CSGoldLink = () => {
           )}
 
           <div className="flex flex-col gap-3">
-            <Label>New Password</Label>
+            <Label>Password</Label>
             <Input
-              placeholder={"Enter your new password"}
+              placeholder={"Password"}
               type="password"
-              name="newPassword"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
+              name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               inputSize={"lg"}
             />
+            <PasswordRequirements password={password} />
           </div>
 
           <div className="flex flex-col gap-3">
-            <Label>Confirm New Password</Label>
+            <Label>Repeat Password</Label>
             <Input
-              placeholder={"Confirm your new password"}
+              placeholder={"Repeat Password"}
               type="password"
               name="confirmPassword"
               value={confirmPassword}
@@ -79,18 +81,20 @@ const CSGoldLink = () => {
             onClick={async () => {
               const success = await csgoldLink(
                 !isLinkingWithEmail ? email : (me?.email ?? ""),
-                newPassword,
+                password,
               );
 
               if (success) {
-                await queryClient.invalidateQueries({
-                  queryKey: ["checkEmail", "GET_ME"],
-                });
+                await Promise.all([
+                  queryClient.invalidateQueries({ queryKey: ["checkEmail"] }),
+                  queryClient.invalidateQueries({ queryKey: ["GET_ME"] }),
+                ]);
+
                 closeModal();
                 toast.success("Account linked successfully");
               }
             }}
-            disabled={newPassword === "" || newPassword !== confirmPassword}
+            disabled={password === "" || password !== confirmPassword}
           >
             Link
           </Button>

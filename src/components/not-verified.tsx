@@ -12,7 +12,7 @@ import CloseIcon from "@/icons/close.svg";
 import Logout from "@/icons/logout.svg";
 import Mail from "@/icons/mail.svg";
 import { Trans } from "@lingui/react/macro";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -22,6 +22,8 @@ import { Input } from "./ui/input";
 const NotVerified = () => {
   const { me, emailData } = useAppStore();
   const [timer, setTimer] = useState(0);
+
+  const queryClient = useQueryClient();
 
   const logoutMutation = useMutation({
     mutationFn: logout,
@@ -121,6 +123,8 @@ const NotVerified = () => {
                 className="mr-1 flex h-10 cursor-pointer items-center justify-center text-sm font-semibold text-white"
                 onClick={async () => {
                   await removeEmail();
+
+                  await queryClient.invalidateQueries({ queryKey: ["GET_ME"] });
 
                   refetch();
                 }}
