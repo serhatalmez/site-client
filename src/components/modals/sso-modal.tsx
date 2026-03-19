@@ -22,6 +22,7 @@ import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Switch } from "../ui/switch";
 import toast from "react-hot-toast";
+import PasswordRequirements from "../password-requirements";
 
 type SSOInputs = {
   email: string;
@@ -339,6 +340,9 @@ const Register = ({
             onChange={handleChange}
             inputSize={"xl"}
           />
+          {field.name === "password" && (
+            <PasswordRequirements password={inputs.password} />
+          )}
         </div>
       ))}
       <div className="flex w-full items-center justify-between">

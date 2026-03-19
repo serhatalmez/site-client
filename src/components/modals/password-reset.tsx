@@ -9,6 +9,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import { Modal } from "../modal";
+import PasswordRequirements from "../password-requirements";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -67,6 +68,7 @@ const PasswordReset = () => {
               onChange={(e) => setNewPassword(e.target.value)}
               inputSize={"lg"}
             />
+            <PasswordRequirements password={newPassword} />
           </div>
 
           <div className="flex flex-col gap-3">
