@@ -126,14 +126,15 @@ const NotVerified = () => {
             disabled
             className="h-12 disabled:text-opacity-100"
             right={
-              <div
+              <Button
                 className="mr-1 flex h-10 cursor-pointer items-center justify-center text-sm font-semibold text-light-4"
                 onClick={() => {
                   handleTabChange("remove");
                 }}
+                variant={"red"}
               >
                 Remove
-              </div>
+              </Button>
             }
           />
           {modalType === "remove" && (
@@ -193,10 +194,22 @@ const NotVerified = () => {
             </Button>
           )}
         </div>
+
+        <Button
+          variant="ghost"
+          className="flex items-center gap-2 hover:text-red-500"
+          onClick={() => logoutMutation.mutate()}
+          loading={logoutMutation.isPending}
+          size="sm"
+        >
+          <Logout />
+          <span className="text-sm font-semibold">
+            <Trans id="profile.overview.logout">Log Out</Trans>
+          </span>
+        </Button>
       </div>
     </div>
   );
 };
 
 export { NotVerified };
-

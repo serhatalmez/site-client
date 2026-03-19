@@ -85,6 +85,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.PASSWORD_RESET]: dynamic(() =>
       import("./password-reset").then((m) => m.default),
     ),
+    [EModalType.CSGOLD_LINK]: dynamic(() =>
+      import("./csgold-link").then((m) => m.default),
+    ),
   };
 
 export default function ModalsWrapper() {
@@ -95,21 +98,25 @@ export default function ModalsWrapper() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    const signature = searchParams.get("signature");
     const modal = searchParams.get("m")?.toUpperCase();
-    if (!modal || !(modal in EModalType)) return;
 
-    open(modal as EModalType);
+    if (signature) {
+      open(EModalType.PASSWORD_RESET, { signature });
+    }
 
-    // Remove the query parameter from the URL without refreshing the page
-    const params = new URLSearchParams(window.location.search);
+    if (modal && modal in EModalType) {
+      open(modal as EModalType);
+    }
 
-    params.delete("m");
-    const newUrl =
-      window.location.pathname +
-      (params.toString() ? `?${params.toString()}` : "") +
-      window.location.hash;
+    if (signature || modal) {
+      const params = new URLSearchParams(searchParams);
+      params.delete("m");
+      params.delete("signature");
 
-    window.history.replaceState({}, "", newUrl);
+      const newUrl = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
+      window.history.replaceState({}, "", newUrl);
+    }
   }, [searchParams, open]);
 
   useEffect(() => {

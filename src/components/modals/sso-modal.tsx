@@ -7,7 +7,11 @@ import React, { useMemo, useState } from "react";
 import { FaGoogle, FaSteam } from "react-icons/fa";
 
 import { Modal } from "@/components/modal";
-import { csgoldLogin, csgoldRegister } from "@/features/auth/domain";
+import {
+  csgoldLogin,
+  csgoldRegister,
+  requestPasswordReset,
+} from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { trackSignup } from "@/utils/google";
@@ -17,6 +21,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Switch } from "../ui/switch";
+import toast from "react-hot-toast";
 
 type SSOInputs = {
   email: string;
@@ -32,7 +37,8 @@ type SSOModalProps = {
 
 const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
   const { isOpen, closeModal } = useModal(EModalType.SSO_MODAL);
-  const [isLogin, setIsLogin] = useState<boolean>(mode !== "register");
+  const [isLogin, setIsLogin] = useState<boolean>(true);
+  const [showForgotPassword, setShowForgotPassword] = useState<boolean>(false);
 
   const [inputs, setInputs] = useState<SSOInputs>({
     email: "",
@@ -81,6 +87,59 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
     });
   };
 
+  const handleResetPassword = async (email: string) => {
+    const { success } = await requestPasswordReset(email);
+    if (success) {
+      toast("If the email exists, a password reset link will be sent.");
+      setShowForgotPassword(false);
+    } else {
+      toast.error("Failed to send password reset email. Please try again.");
+    }
+  };
+
+  if (showForgotPassword) {
+    return (
+      <Modal
+        isOpen={isOpen}
+        onClose={closeModal}
+        title="Reset Password"
+        className="bg-dark-3 border-0"
+      >
+        <div className="flex flex-col gap-3 py-2">
+          <Label>Email</Label>
+          <Input
+            placeholder="Enter your email"
+            type="email"
+            name="email"
+            value={inputs.email}
+            onChange={(e) =>
+              setInputs((prev) => ({ ...prev, email: e.target.value }))
+            }
+            inputSize={"lg"}
+          />
+          <p className="text-xs font-medium text-light-4">
+            Enter your email address and we'll send you a link to reset your
+            password.
+          </p>
+
+          <Button
+            className="w-full"
+            onClick={() => handleResetPassword(inputs.email)}
+          >
+            Recover Password
+          </Button>
+
+          <div
+            onClick={() => setShowForgotPassword(false)}
+            className="mt-2 w-full cursor-pointer text-center text-light-4"
+          >
+            Back to <span className="font-medium text-white">Login</span>
+          </div>
+        </div>
+      </Modal>
+    );
+  }
+
   return (
     <Modal
       className="h-[640px] w-[800px] border-0 bg-dark-1 p-0! max-md:max-h-[70dvh]"
@@ -113,7 +172,13 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
                 tabs={[
                   {
                     name: "Login",
-                    content: <Login inputs={inputs} setInputs={setInputs} />,
+                    content: (
+                      <Login
+                        inputs={inputs}
+                        setInputs={setInputs}
+                        setShowForgotPassword={setShowForgotPassword}
+                      />
+                    ),
                     onClick: () => {
                       if (!isLogin) toggleMode();
                     },
@@ -296,9 +361,11 @@ const Register = ({
 const Login = ({
   inputs,
   setInputs,
+  setShowForgotPassword,
 }: {
   inputs: SSOInputs;
   setInputs: React.Dispatch<React.SetStateAction<SSOInputs>>;
+  setShowForgotPassword: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -334,6 +401,15 @@ const Login = ({
             onChange={handleChange}
             inputSize={"xl"}
           />
+          {field.name === "password" && (
+            <button
+              onClick={() => setShowForgotPassword(true)}
+              className="text-sm text-light-4 hover:text-light-2 text-left -mt-2"
+              type="button"
+            >
+              Forgot your password?
+            </button>
+          )}
         </div>
       ))}
     </div>

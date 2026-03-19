@@ -2,7 +2,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { useAppStore } from "@/features/app/store";
-import { csgoldLink } from "@/features/auth/domain";
+import { checkEmail, csgoldLink } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
@@ -10,16 +10,18 @@ import { Modal } from "../modal";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import { useQueryClient } from "@tanstack/react-query";
 
 const CSGoldLink = () => {
   const { me } = useAppStore();
   const { isOpen, closeModal, data } = useModal(EModalType.CSGOLD_LINK);
+  const queryClient = useQueryClient();
 
   const isLinkingWithEmail =
     data &&
-    "linkingWithEmail" in data &&
-    typeof data.linkingWithEmail === "boolean"
-      ? (data.linkingWithEmail as boolean)
+    "isLinkingWithEmail" in data &&
+    typeof data.isLinkingWithEmail === "boolean"
+      ? (data.isLinkingWithEmail as boolean)
       : false;
 
   const [email, setEmail] = useState("");
@@ -81,6 +83,9 @@ const CSGoldLink = () => {
               );
 
               if (success) {
+                await queryClient.invalidateQueries({
+                  queryKey: ["checkEmail", "GET_ME"],
+                });
                 closeModal();
                 toast.success("Account linked successfully");
               }
@@ -95,4 +100,4 @@ const CSGoldLink = () => {
   );
 };
 
-export { CSGoldLink };
+export default CSGoldLink;
