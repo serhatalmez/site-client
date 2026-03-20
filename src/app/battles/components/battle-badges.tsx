@@ -31,11 +31,9 @@ const BadgeTooltip = ({
           </Badge>
         </TooltipTrigger>
         <TooltipContent>
-          {badge.customContent ? (
-            badge.customContent(battle)
-          ) : (
-            <Trans id={badge.tooltipId}>{badge.tooltipDefault}</Trans>
-          )}
+          {badge.customContent
+            ? badge.customContent(battle)
+            : badge.tooltipDefault}
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
