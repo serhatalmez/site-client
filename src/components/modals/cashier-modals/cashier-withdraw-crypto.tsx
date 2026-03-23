@@ -19,6 +19,13 @@ import { commafy } from "@/utils/commafy";
 import { CoinDisplayer } from "@/components/coin-displayer";
 import { Tabs } from "../../tabs";
 import WarningBanner from "./cashier-warning-banner";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import InfoFilled from "@/icons/info_filled.svg";
 
 interface CryptoWithdrawProps {
   method: WalletCryptoMethodType;
@@ -117,7 +124,33 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
         </div>
       </div>
       <div className="flex w-full flex-col gap-4">
-        <span className="text-sm font-semibold text-light-2">Amount</span>
+        <span className="text-sm font-semibold text-light-2">Amount
+          <TooltipProvider delayDuration={100}>
+            <Tooltip>
+              <TooltipTrigger className="cursor-pointer">
+                <InfoFilled className="size-3 text-light-4" />
+              </TooltipTrigger>
+              <TooltipContent
+                side="top"
+                align="center"
+                className="max-w-96 border border-light-5 bg-dark-1 p-0 shadow-lg"
+              >
+                <div className="flex flex-col gap-2 p-3">
+                  <span className="font-semibold text-white">
+                    Cross-Crypto Fee
+                  </span>
+                  <p className="text-sm text-light-3">
+                    Depositing with one cryptocurrency and withdrawing with
+                    another will incur a{" "}
+                    <span className="font-medium text-white">2% conversion fee</span>.
+                    To avoid this fee, simply withdraw using the same crypto you
+                    deposited with.
+                  </p>
+                </div>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        </span>
 
         <div className="flex w-full items-center gap-4">
           <Input
