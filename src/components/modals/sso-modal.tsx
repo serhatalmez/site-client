@@ -14,9 +14,9 @@ import {
 } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { trackSignup } from "@/utils/google";
-
+import User from "@/icons/user.svg";
 import { cn } from "@/lib/utils";
+import { trackSignup } from "@/utils/google";
 import toast from "react-hot-toast";
 import PasswordRequirements from "../password-requirements";
 import { Tabs } from "../tabs";
@@ -90,6 +90,10 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
   };
 
   const handleResetPassword = async (email: string) => {
+    if (!email) {
+      toast.error("Please enter your email address.");
+      return;
+    }
     const { success } = await requestPasswordReset(email);
     if (success) {
       toast("If the email exists, a password reset link will be sent.");
@@ -103,26 +107,26 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
     return (
       <Modal
         isOpen={isOpen}
-        onClose={closeModal}
+        onClose={() => setShowForgotPassword(false)}
         title="Reset Password"
-        className="bg-dark-3 border-0"
+        className="w-97"
       >
-        <div className="flex flex-col gap-3 py-2">
-          <Label>Email</Label>
+        <div className="flex flex-col gap-4">
+          <p className="text-xs font-medium text-light-4">
+            Enter the email address associated with your account
+          </p>
           <Input
             placeholder="Enter your email"
+            variant={"tertiary"}
             type="email"
             name="email"
             value={inputs.email}
             onChange={(e) =>
               setInputs((prev) => ({ ...prev, email: e.target.value }))
             }
-            inputSize={"lg"}
+            inputSize={"xl"}
+            icon={User}
           />
-          <p className="text-xs font-medium text-light-4">
-            Enter your email address and we'll send you a link to reset your
-            password.
-          </p>
 
           <Button
             className="w-full"
@@ -130,13 +134,6 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
           >
             Recover Password
           </Button>
-
-          <div
-            onClick={() => setShowForgotPassword(false)}
-            className="mt-2 w-full cursor-pointer text-center text-light-4"
-          >
-            Back to <span className="font-medium text-white">Login</span>
-          </div>
         </div>
       </Modal>
     );
