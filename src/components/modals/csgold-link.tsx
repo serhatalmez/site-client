@@ -6,12 +6,12 @@ import { checkEmail, csgoldLink } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { Modal } from "../modal";
 import PasswordRequirements from "../password-requirements";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import { useQueryClient } from "@tanstack/react-query";
 
 const CSGoldLink = () => {
   const { me } = useAppStore();
@@ -31,48 +31,52 @@ const CSGoldLink = () => {
 
   return (
     <Modal
-      className="h-[640px] w-[800px] border-0 bg-dark-3 p-0 "
+      className="w-100"
       isOpen={isOpen}
       onClose={closeModal}
+      title="Link CSGODiamonds Account"
     >
       <div className="relative h-full max-md:flex max-md:flex-col">
-        <div className="flex h-full flex-col justify-between gap-3 p-8 max-md:order-2">
+        <div className="flex h-full flex-col justify-between gap-3 max-md:order-2">
           {!isLinkingWithEmail && (
             <div className="flex flex-col gap-3">
               <Label>Email</Label>
               <Input
                 placeholder={"Enter your email"}
+                variant={"tertiary"}
                 type="email"
                 name="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                inputSize={"lg"}
+                inputSize={"xl"}
               />
             </div>
           )}
 
           <div className="flex flex-col gap-3">
-            <Label>Password</Label>
+            <Label>New Password</Label>
             <Input
-              placeholder={"Password"}
+              placeholder={"Enter your new password"}
+              variant={"tertiary"}
               type="password"
               name="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              inputSize={"lg"}
+              inputSize={"xl"}
             />
             <PasswordRequirements password={password} />
           </div>
 
           <div className="flex flex-col gap-3">
-            <Label>Repeat Password</Label>
+            <Label>Repeat New Password</Label>
             <Input
-              placeholder={"Repeat Password"}
+              placeholder={"Repeat New Password"}
               type="password"
               name="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              inputSize={"lg"}
+              inputSize={"xl"}
+              variant={"tertiary"}
             />
           </div>
 
@@ -96,7 +100,7 @@ const CSGoldLink = () => {
             }}
             disabled={password === "" || password !== confirmPassword}
           >
-            Link
+            Link Account
           </Button>
         </div>
       </div>
