@@ -16,13 +16,14 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { trackSignup } from "@/utils/google";
 
+import { cn } from "@/lib/utils";
+import toast from "react-hot-toast";
+import PasswordRequirements from "../password-requirements";
 import { Tabs } from "../tabs";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Switch } from "../ui/switch";
-import toast from "react-hot-toast";
-import PasswordRequirements from "../password-requirements";
 
 type SSOInputs = {
   email: string;
@@ -393,8 +394,22 @@ const Login = ({
         ] as const
       ).map((field) => (
         <div className="flex flex-col gap-3" key={field.name}>
-          <Label className="text-xs font-semibold text-light-3">
+          <Label
+            className={cn(
+              "text-xs font-semibold text-light-3",
+              field.name === "password" && "flex items-center justify-between",
+            )}
+          >
             {field.placeholder}
+            {field.name === "password" && (
+              <Button
+                onClick={() => setShowForgotPassword(true)}
+                className="text-[10px] text-light-3 hover:text-light-4 text-right underline font-semibold"
+                variant={"link"}
+              >
+                Forgot your password?
+              </Button>
+            )}
           </Label>
           <Input
             variant={"tertiary"}
@@ -405,15 +420,6 @@ const Login = ({
             onChange={handleChange}
             inputSize={"xl"}
           />
-          {field.name === "password" && (
-            <button
-              onClick={() => setShowForgotPassword(true)}
-              className="text-sm text-light-4 hover:text-light-2 text-left -mt-2"
-              type="button"
-            >
-              Forgot your password?
-            </button>
-          )}
         </div>
       ))}
     </div>
