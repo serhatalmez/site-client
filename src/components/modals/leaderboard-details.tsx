@@ -32,9 +32,9 @@ const LeaderboardDetailsModal = () => {
   const [leaderboardData, setLeaderboardData] = useState(data?.leaderboard);
 
   const [myData, setMyData] = useState({
-    position: 1,
-    winnings: 123123,
-    points: 123123,
+    position: -1,
+    winnings: 0,
+    points: 0,
   });
 
   useEffect(() => {
@@ -45,13 +45,13 @@ const LeaderboardDetailsModal = () => {
       ) as LeaderboardEntry | undefined;
       if (myEntry) {
         setMyData({
-          position: myEntry.rank || 0,
+          position: myEntry.rank || -1,
           winnings: 0,
           points: myEntry.totalPoints || 0,
         });
       } else {
         setMyData({
-          position: 0,
+          position: -1,
           winnings: 0,
           points: 0,
         });
@@ -97,9 +97,7 @@ const LeaderboardDetailsModal = () => {
           <div className="flex items-center gap-2 text-base">
             <Trophy className="size-4 text-green-5" />
             <p className="font-semibold text-light-1">
-              {myData.position !== -1 && myData.position !== 0
-                ? myData.position
-                : "N/A"}
+              {myData.position !== -1 ? myData.position : "N/A"}
             </p>
           </div>
         </div>

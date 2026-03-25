@@ -195,50 +195,51 @@ const InspectRewardCard = () => {
       </SpinnerOverlay>
 
       {!data?.inspecting && (
-        <div className="mt-4 flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
-          <Button
-            onClick={handleRedeem}
-            className="w-full sm:absolute sm:left-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2"
-            disabled={
-              isRedeeming ||
-              isSpinning ||
-              timeRemaining > 0 ||
-              (data?.isDepositCase && (!data?.keys || data?.keys === 0)) ||
-              (!data?.isDepositCase &&
-                !data?.rank &&
-                !data?.isDaily &&
-                data?.keys === 0)
-            }
-          >
-            <Trans id="case.contains.open">Open Case</Trans>
-          </Button>
-          <div className="flex w-full items-center justify-between sm:mt-0">
+        <div className="flex w-full flex-col h-10  items-center sm:relative sm:flex-row sm:justify-between">
+          <div className="flex w-full items-center justify-between h-full">
+            <Button
+              onClick={handleRedeem}
+              className="w-fit"
+              disabled={
+                isRedeeming ||
+                isSpinning ||
+                timeRemaining > 0 ||
+                (data?.isDepositCase && (!data?.keys || data?.keys === 0)) ||
+                (!data?.isDepositCase &&
+                  !data?.rank &&
+                  !data?.isDaily &&
+                  data?.keys === 0)
+              }
+            >
+              {timeRemaining > 0 ? (
+                <div className="flex items-center gap-1">
+                  <Clock className="size-4" />
+                  <span>
+                    {timeRemaining >= 3600
+                      ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m`
+                      : `${Math.floor(timeRemaining / 60)}m ${timeRemaining % 60}s`}
+                  </span>
+                </div>
+              ) : (
+                <Trans id="case.contains.open">Open Case</Trans>
+              )}
+            </Button>
             {(data?.rank || data?.isDepositCase) && (
-              <div className="flex items-center gap-3 rounded-lg bg-dark-2 px-4 py-2 text-sm font-semibold text-light-4">
+              <div className="flex items-center gap-3 rounded-lg bg-light-5 px-4 h-full text-sm font-semibold text-light-4">
                 <span>
                   <Trans id="case.contains.keys">Keys</Trans>
                 </span>
                 <span className="flex items-center gap-2 text-green-1">
                   <Key className="size-4" />
-                  {data?.keys ?? 0}
+                  <span className="text-light-1">{data?.keys ?? 0}</span>
                 </span>
               </div>
-            )}
-            {(timeRemaining > 0 || data?.initialTimer) && (
-              <span className="flex items-center gap-2 text-sm font-semibold text-light-4">
-                <Clock className="size-4" />
-                {timeRemaining > 0
-                  ? timeRemaining >= 3600
-                    ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m`
-                    : `${Math.floor(timeRemaining / 60)}m ${timeRemaining % 60}s`
-                  : "Available"}
-              </span>
             )}
           </div>
         </div>
       )}
 
-      <div className="mt-4 flex w-full flex-col gap-3">
+      <div className="flex w-full flex-col gap-3">
         <span className="text-xs font-semibold text-light-4">
           <Trans id="case.rewards.contains.items">Items in this case</Trans>
         </span>
