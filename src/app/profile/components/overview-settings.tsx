@@ -174,14 +174,13 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 >
                   <Trans id="username.change">Change Username</Trans>
                 </Button>
-                {me.primaryAuthMethod === "CSGOLD" && (
+                {me.hasPassword && (
                   <Button
-                    variant="white"
-                    size="sm"
-                    className="h-full px-6 py-3 font-semibold max-md:w-full"
                     onClick={() => resetPasswordModal.openModal()}
+                    size={"sm"}
+                    className="h-full px-6 py-3 max-md:w-full"
                   >
-                    <Trans id="password.change">Reset Password</Trans>
+                    Change Password
                   </Button>
                 )}
               </div>

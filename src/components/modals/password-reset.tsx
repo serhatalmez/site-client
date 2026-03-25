@@ -1,14 +1,16 @@
-import { useState } from "react";
-import toast from "react-hot-toast";
-
 import {
   changePassword,
   changePasswordBySignature,
 } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Eye from "@/icons/eye.svg";
+import Hidden from "@/icons/hidden.svg";
+import { useState } from "react";
+import toast from "react-hot-toast";
 
 import { Modal } from "../modal";
+import PasswordRequirements from "../password-requirements";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -36,69 +38,124 @@ const PasswordReset = () => {
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showOldPassword, setShowOldPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   return (
-    <Modal className="w-96" isOpen={isOpen} onClose={closeModal}>
-      <div className="relative h-full max-md:flex max-md:flex-col">
-        <div className="flex h-full flex-col gap-3 max-md:order-2">
-          {(!signature || isLinking || isLinkingWithEmail) && (
-            <div className="flex flex-col gap-3">
-              <Label>Old Password</Label>
-              <Input
-                placeholder={"Enter your old password"}
-                variant={"tertiary"}
-                type="password"
-                name="oldPassword"
-                value={oldPassword}
-                onChange={(e) => setOldPassword(e.target.value)}
-                inputSize={"lg"}
-              />
-            </div>
-          )}
-
+    <Modal
+      className="w-98"
+      isOpen={isOpen}
+      onClose={closeModal}
+      title="Reset Password"
+    >
+      <p className="text-xs font-medium text-light-4">
+        Create a new password for your account
+      </p>
+      <div className="relative h-full flex flex-col gap-4">
+        {(!signature || isLinking || isLinkingWithEmail) && (
           <div className="flex flex-col gap-3">
-            <Label>New Password</Label>
+            <Label className="font-semibold text-xs text-light-4">
+              Old Password
+            </Label>
             <Input
-              placeholder={"Enter your new password"}
+              placeholder={"Enter your old password"}
               variant={"tertiary"}
-              type="password"
-              name="newPassword"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              inputSize={"lg"}
-            />
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <Label>Confirm New Password</Label>
-            <Input
-              placeholder={"Confirm your new password"}
-              variant={"tertiary"}
-              type="password"
-              name="confirmPassword"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              inputSize={"lg"}
-            />
-          </div>
-
-          <Button
-            className="w-full"
-            onClick={async () => {
-              const success = signature
-                ? await changePasswordBySignature(signature, newPassword)
-                : await changePassword(oldPassword, newPassword);
-
-              if (success) {
-                closeModal();
-                toast.success("Password changed successfully");
+              type={showOldPassword ? "text" : "password"}
+              name="oldPassword"
+              value={oldPassword}
+              onChange={(e) => setOldPassword(e.target.value)}
+              inputSize={"xl"}
+              right={
+                <button
+                  type="button"
+                  onClick={() => setShowOldPassword(!showOldPassword)}
+                  className="cursor-pointer"
+                >
+                  {showOldPassword ? (
+                    <Hidden className="size-4" />
+                  ) : (
+                    <Eye className="size-4" />
+                  )}
+                </button>
               }
-            }}
-            disabled={newPassword === "" || newPassword !== confirmPassword}
-          >
-            Reset Password
-          </Button>
+            />
+          </div>
+        )}
+
+        <div className="flex flex-col gap-3">
+          <Label className="font-semibold text-xs text-light-4">
+            New Password
+          </Label>
+          <Input
+            placeholder={"Enter your new password"}
+            variant={"tertiary"}
+            type={showNewPassword ? "text" : "password"}
+            name="newPassword"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            inputSize={"xl"}
+            right={
+              <button
+                type="button"
+                onClick={() => setShowNewPassword(!showNewPassword)}
+                className="cursor-pointer"
+              >
+                {showNewPassword ? (
+                  <Hidden className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
+              </button>
+            }
+          />
+          <PasswordRequirements password={newPassword} />
         </div>
+
+        <div className="flex flex-col gap-3">
+          <Label className="font-semibold text-xs text-light-4">
+            Confirm New Password
+          </Label>
+          <Input
+            placeholder={"Confirm your new password"}
+            variant={"tertiary"}
+            type={showConfirmPassword ? "text" : "password"}
+            name="confirmPassword"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            inputSize={"xl"}
+            right={
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                className="cursor-pointer"
+              >
+                {showConfirmPassword ? (
+                  <Hidden className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
+              </button>
+            }
+          />
+        </div>
+
+        <Button
+          className="w-full"
+          onClick={async () => {
+            const success = signature
+              ? await changePasswordBySignature(signature, newPassword)
+              : await changePassword(oldPassword, newPassword);
+
+            if (success) {
+              closeModal();
+              toast.success("Password changed successfully");
+            }
+          }}
+          disabled={newPassword === "" || newPassword !== confirmPassword}
+        >
+          Change Password
+        </Button>
       </div>
     </Modal>
   );
