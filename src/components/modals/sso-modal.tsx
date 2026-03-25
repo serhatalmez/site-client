@@ -1,10 +1,12 @@
 "use client";
 
 import CloseIcon from "@/icons/close.svg";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useMemo, useState } from "react";
 import { FaGoogle, FaSteam } from "react-icons/fa";
+import useMeasure from "react-use-measure";
 
 import { Modal } from "@/components/modal";
 import {
@@ -41,6 +43,7 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
   const { isOpen, closeModal } = useModal(EModalType.SSO_MODAL);
   const [isLogin, setIsLogin] = useState<boolean>(true);
   const [showForgotPassword, setShowForgotPassword] = useState<boolean>(false);
+  const [measureRef, { height }] = useMeasure();
 
   const [inputs, setInputs] = useState<SSOInputs>({
     email: "",
@@ -141,136 +144,146 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
 
   return (
     <Modal
-      className="h-[640px] w-[800px] border-0 bg-dark-1 p-0! max-md:max-h-[70dvh]"
+      className="w-200 border-0 bg-dark-1 p-0! max-md:max-h-[70dvh]"
       isOpen={isOpen}
       onClose={closeModal}
       contentClassName="p-0"
+      fixed
     >
-      <div className="relative grid h-full grid-cols-8 max-md:flex max-md:flex-col">
-        <div className="col-span-5 flex h-full flex-col max-md:order-2">
-          <div className="flex items-center justify-between border-b border-[#303942] p-4">
-            <div className="flex items-center gap-2">
-              <p className="font-semibold leading-none text-white">
-                {isLogin ? "Welcome Back" : "Register"}
-              </p>
-            </div>
-            <Button
-              variant="link"
-              onClick={() => {
-                closeModal();
-              }}
-              className="size-[34px]"
-            >
-              <CloseIcon className="size-4" />
-            </Button>
-          </div>
-
-          <div className="flex h-full flex-col justify-between gap-1 p-4">
-            <div className="flex flex-col gap-4">
-              <Tabs
-                tabs={[
-                  {
-                    name: "Login",
-                    content: (
-                      <Login
-                        inputs={inputs}
-                        setInputs={setInputs}
-                        setShowForgotPassword={setShowForgotPassword}
-                      />
-                    ),
-                    onClick: () => {
-                      if (!isLogin) toggleMode();
-                    },
-                  },
-                  {
-                    name: "Register",
-                    content: <Register inputs={inputs} setInputs={setInputs} />,
-                    onClick: () => {
-                      if (isLogin) toggleMode();
-                    },
-                  },
-                ]}
-                variant="gray"
-                currentIndex={isLogin ? 0 : 1}
-                buttonClassName="h-8"
-              />
-              <p className="text-xs font-medium text-light-4">
-                By accessing the site you confirm that you are at least 18 years
-                old and accept the
-                <Link href="/legal?tab=tos" className="text-white">
-                  {" "}
-                  Terms of Service
-                </Link>
-                .
-              </p>
+      <div className="relative grid grid-cols-8 max-md:flex max-md:flex-col">
+        <motion.div
+          className="col-span-5 flex flex-col overflow-hidden max-md:order-2"
+          animate={{ height: height || "auto" }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div ref={measureRef} className="flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#303942] p-4">
+              <div className="flex items-center gap-2">
+                <p className="font-semibold leading-none text-white">
+                  {isLogin ? "Welcome Back" : "Register"}
+                </p>
+              </div>
               <Button
-                variant={"green"}
-                className="w-full"
-                disabled={isSubmitDisabled}
-                onClick={async () => {
-                  let success = false;
-
-                  if (isLogin) {
-                    success = (await csgoldLogin(inputs.email, inputs.password))
-                      .success;
-                  } else {
-                    trackSignup("email");
-                    success = (
-                      await csgoldRegister(
-                        inputs.username!,
-                        inputs.password!,
-                        inputs.email!,
-                        inputs.isSubscribed!,
-                      )
-                    ).success;
-                  }
-
-                  if (success) {
-                    window.location.reload();
-                  }
+                variant="link"
+                onClick={() => {
+                  closeModal();
                 }}
+                className="size-[34px]"
               >
-                {isLogin ? "Login" : "Register"}
+                <CloseIcon className="size-4" />
               </Button>
             </div>
-            <div className="flex flex-col gap-4">
-              <div className="my-2 flex h-px w-full items-center justify-center gap-2.5 ">
-                <div className="h-px w-full bg-[#303942]"></div>
-                <span className="whitespace-nowrap text-xs font-semibold text-light-4">
-                  OR
-                  {!isLogin && <span className="ml-1">⬇︎</span>}
-                </span>
-                <div className="h-px w-full bg-[#303942]"></div>
+
+            <div className="flex h-full flex-col justify-between gap-1 p-4">
+              <div className="flex flex-col gap-4">
+                <Tabs
+                  tabs={[
+                    {
+                      name: "Login",
+                      content: (
+                        <Login
+                          inputs={inputs}
+                          setInputs={setInputs}
+                          setShowForgotPassword={setShowForgotPassword}
+                        />
+                      ),
+                      onClick: () => {
+                        if (!isLogin) toggleMode();
+                      },
+                    },
+                    {
+                      name: "Register",
+                      content: (
+                        <Register inputs={inputs} setInputs={setInputs} />
+                      ),
+                      onClick: () => {
+                        if (isLogin) toggleMode();
+                      },
+                    },
+                  ]}
+                  variant="gray"
+                  currentIndex={isLogin ? 0 : 1}
+                  buttonClassName="h-8"
+                />
+                <p className="text-xs font-medium text-light-4">
+                  By accessing the site you confirm that you are at least 18
+                  years old and accept the
+                  <Link href="/legal?tab=tos" className="text-white">
+                    {" "}
+                    Terms of Service
+                  </Link>
+                  .
+                </p>
+                <Button
+                  variant={"green"}
+                  className="w-full"
+                  disabled={isSubmitDisabled}
+                  onClick={async () => {
+                    let success = false;
+
+                    if (isLogin) {
+                      success = (
+                        await csgoldLogin(inputs.email, inputs.password)
+                      ).success;
+                    } else {
+                      trackSignup("email");
+                      success = (
+                        await csgoldRegister(
+                          inputs.username!,
+                          inputs.password!,
+                          inputs.email!,
+                          inputs.isSubscribed!,
+                        )
+                      ).success;
+                    }
+
+                    if (success) {
+                      window.location.reload();
+                    }
+                  }}
+                >
+                  {isLogin ? "Login" : "Register"}
+                </Button>
               </div>
-              <div className="flex gap-2 [&_button]:w-full">
-                <Button
-                  variant="default"
-                  onClick={() => {
-                    navigateTo(
-                      `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=GOOGLE&redirect=${window.location.origin}`,
-                      false,
-                    );
-                    if (!isLogin) trackSignup("google");
-                  }}
-                >
-                  <FaGoogle /> Google
-                </Button>
-                <Button
-                  variant="default"
-                  onClick={() => {
-                    navigateTo(
-                      `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM&redirect=${window.location.origin}`,
-                      false,
-                    );
-                    if (!isLogin) trackSignup("steam");
-                  }}
-                >
-                  <FaSteam /> Steam
-                </Button>
+              <div className="flex flex-col gap-4">
+                <div className="my-2 flex h-px w-full items-center justify-center gap-2.5 ">
+                  <div className="h-px w-full bg-[#303942]"></div>
+                  <span className="whitespace-nowrap text-xs font-semibold text-light-4">
+                    OR
+                    {!isLogin && <span className="ml-1">⬇︎</span>}
+                  </span>
+                  <div className="h-px w-full bg-[#303942]"></div>
+                </div>
+                <div className="flex gap-2 [&_button]:w-full">
+                  <Button
+                    variant="default"
+                    onClick={() => {
+                      navigateTo(
+                        `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=GOOGLE&redirect=${window.location.origin}`,
+                        false,
+                      );
+                      if (!isLogin) trackSignup("google");
+                    }}
+                  >
+                    <FaGoogle /> Google
+                  </Button>
+                  <Button
+                    variant="default"
+                    onClick={() => {
+                      navigateTo(
+                        `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM&redirect=${window.location.origin}`,
+                        false,
+                      );
+                      if (!isLogin) trackSignup("steam");
+                    }}
+                  >
+                    <FaSteam /> Steam
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
         <div className="relative col-span-3 h-56 overflow-hidden rounded-t-md max-md:order-1 md:h-full md:rounded-br-md md:rounded-tl-none">
           <Image
             src="/assets/auth.webp"
