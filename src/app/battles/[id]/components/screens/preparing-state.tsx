@@ -85,7 +85,6 @@ const PreparingState: React.FC<PreparingStateProps> = ({
 
   function handleFillBotOnSeat() {
     if (!battleId || !user) return;
-
     const id = battleId;
 
     callBotsMutation.mutate({ id, seat: user.seat });
