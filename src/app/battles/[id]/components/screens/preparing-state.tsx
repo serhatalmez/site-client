@@ -11,7 +11,6 @@ import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
-
 interface PreparingStateProps {
   battleId?: string;
   user?: DetailedBattleUserInterface;
