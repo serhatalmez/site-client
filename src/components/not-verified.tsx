@@ -12,7 +12,7 @@ import CloseIcon from "@/icons/close.svg";
 import Logout from "@/icons/logout.svg";
 import Mail from "@/icons/mail.svg";
 import { Trans } from "@lingui/react/macro";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -22,11 +22,8 @@ import { Input } from "./ui/input";
 const NotVerified = () => {
   const { me, emailData } = useAppStore();
   const [timer, setTimer] = useState(0);
-  const [closeForNow, setCloseForNow] = useState(false);
-  const [modalType, setModalType] = useState<"resend" | "remove">("resend");
-  const onClose = () => {
-    setCloseForNow(true);
-  };
+
+  const queryClient = useQueryClient();
 
   const logoutMutation = useMutation({
     mutationFn: logout,
@@ -76,10 +73,6 @@ const NotVerified = () => {
     return () => clearInterval(interval);
   }, [timer]);
 
-  const handleTabChange = (type: "resend" | "remove") => {
-    setModalType(type);
-  };
-
   if (me === null) {
     return null;
   }
@@ -92,26 +85,11 @@ const NotVerified = () => {
     return null;
   }
 
-  console.log({ emailData, me });
-
-  if (closeForNow) {
-    return null;
-  }
-
   return (
     <div className="fixed inset-0 z-999999 flex items-center justify-center bg-dark-5/50">
       <div className="flex w-full flex-col rounded-xl bg-dark-1 md:w-[390px]">
         <div className="flex w-full items-center justify-between gap-2 border-b border-light-5 p-4 ">
           <span className="font-semibold text-light-1">Verify Email</span>
-          <Button
-            variant="link"
-            onClick={() => {
-              onClose();
-            }}
-            className="size-3! p-0"
-          >
-            <CloseIcon className="size-3!" />
-          </Button>
         </div>
         <div className="flex w-full flex-col gap-4 p-4">
           <span className="text-xs font-medium text-light-4">
@@ -119,54 +97,44 @@ const NotVerified = () => {
               Please verify your email in order to continue
             </Trans>
           </span>
+
           <Input
             variant={"tertiary"}
             value={me.email || ""}
             icon={Mail}
             disabled
             className="h-12 disabled:text-opacity-100"
-            right={
-              <div
-                className="mr-1 flex h-10 cursor-pointer items-center justify-center text-sm font-semibold text-light-4"
-                onClick={() => {
-                  handleTabChange("remove");
-                }}
-              >
-                Remove
-              </div>
-            }
           />
-          {modalType === "remove" && (
-            <>
-              {me.primaryAuthMethod !== "GOOGLE" &&
-                me.primaryAuthMethod !== "CSGOLD" && (
-                  <Button
-                    onClick={async () => {
-                      await removeEmail();
 
-                      refetch();
-                    }}
-                  >
-                    Remove email
-                  </Button>
-                )}
-            </>
-          )}
+          <Button
+            onClick={async () => {
+              await resendVerificationEmail();
 
-          {modalType === "resend" && (
-            <Button
-              onClick={async () => {
-                await resendVerificationEmail();
+              refetch();
+            }}
+            disabled={timer > 0}
+          >
+            {timer > 0 ? `Resend email in ${timer}s` : "Resend email"}
+          </Button>
 
-                refetch();
-              }}
-              disabled={timer > 0}
-            >
-              {timer > 0 ? `Resend email in ${timer}s` : "Resend email"}
-            </Button>
-          )}
+          {me.primaryAuthMethod !== "CSGOLD" &&
+            me.primaryAuthMethod !== "GOOGLE" && (
+              <Button
+                className="mr-1 flex h-10 cursor-pointer items-center justify-center text-sm font-semibold text-white"
+                onClick={async () => {
+                  await removeEmail();
 
-          {modalType === "resend" && (
+                  await queryClient.invalidateQueries({ queryKey: ["GET_ME"] });
+
+                  refetch();
+                }}
+                variant={"red"}
+              >
+                Remove email
+              </Button>
+            )}
+
+          {me.primaryAuthMethod === "CSGOLD" && (
             <Button
               variant="link"
               className="flex items-center gap-2 hover:text-red-500"
@@ -180,18 +148,6 @@ const NotVerified = () => {
               </span>
             </Button>
           )}
-
-          {modalType === "remove" && (
-            <Button
-              variant="link"
-              onClick={() => {
-                handleTabChange("resend");
-              }}
-              className="w-full p-0 text-center"
-            >
-              Cancel
-            </Button>
-          )}
         </div>
       </div>
     </div>
@@ -199,4 +155,3 @@ const NotVerified = () => {
 };
 
 export { NotVerified };
-

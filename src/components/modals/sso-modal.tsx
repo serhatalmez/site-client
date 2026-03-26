@@ -7,11 +7,18 @@ import React, { useMemo, useState } from "react";
 import { FaGoogle, FaSteam } from "react-icons/fa";
 
 import { Modal } from "@/components/modal";
-import { csgoldLogin, csgoldRegister } from "@/features/auth/domain";
+import {
+  csgoldLogin,
+  csgoldRegister,
+  requestPasswordReset,
+} from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import User from "@/icons/user.svg";
+import { cn } from "@/lib/utils";
 import { trackSignup } from "@/utils/google";
-
+import toast from "react-hot-toast";
+import PasswordRequirements from "../password-requirements";
 import { Tabs } from "../tabs";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -32,7 +39,8 @@ type SSOModalProps = {
 
 const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
   const { isOpen, closeModal } = useModal(EModalType.SSO_MODAL);
-  const [isLogin, setIsLogin] = useState<boolean>(mode !== "register");
+  const [isLogin, setIsLogin] = useState<boolean>(true);
+  const [showForgotPassword, setShowForgotPassword] = useState<boolean>(false);
 
   const [inputs, setInputs] = useState<SSOInputs>({
     email: "",
@@ -81,6 +89,56 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
     });
   };
 
+  const handleResetPassword = async (email: string) => {
+    if (!email) {
+      toast.error("Please enter your email address.");
+      return;
+    }
+    const { success } = await requestPasswordReset(email);
+    if (success) {
+      toast("If the email exists, a password reset link will be sent.");
+      setShowForgotPassword(false);
+    } else {
+      toast.error("Failed to send password reset email. Please try again.");
+    }
+  };
+
+  if (showForgotPassword) {
+    return (
+      <Modal
+        isOpen={isOpen}
+        onClose={() => setShowForgotPassword(false)}
+        title="Reset Password"
+        className="w-97"
+      >
+        <div className="flex flex-col gap-4">
+          <p className="text-xs font-medium text-light-4">
+            Enter the email address associated with your account
+          </p>
+          <Input
+            placeholder="Enter your email"
+            variant={"tertiary"}
+            type="email"
+            name="email"
+            value={inputs.email}
+            onChange={(e) =>
+              setInputs((prev) => ({ ...prev, email: e.target.value }))
+            }
+            inputSize={"xl"}
+            icon={User}
+          />
+
+          <Button
+            className="w-full"
+            onClick={() => handleResetPassword(inputs.email)}
+          >
+            Recover Password
+          </Button>
+        </div>
+      </Modal>
+    );
+  }
+
   return (
     <Modal
       className="h-[640px] w-[800px] border-0 bg-dark-1 p-0! max-md:max-h-[70dvh]"
@@ -113,7 +171,13 @@ const SSOModal: React.FC<SSOModalProps> = ({ mode }) => {
                 tabs={[
                   {
                     name: "Login",
-                    content: <Login inputs={inputs} setInputs={setInputs} />,
+                    content: (
+                      <Login
+                        inputs={inputs}
+                        setInputs={setInputs}
+                        setShowForgotPassword={setShowForgotPassword}
+                      />
+                    ),
                     onClick: () => {
                       if (!isLogin) toggleMode();
                     },
@@ -274,6 +338,9 @@ const Register = ({
             onChange={handleChange}
             inputSize={"xl"}
           />
+          {field.name === "password" && (
+            <PasswordRequirements password={inputs.password} />
+          )}
         </div>
       ))}
       <div className="flex w-full items-center justify-between">
@@ -296,9 +363,11 @@ const Register = ({
 const Login = ({
   inputs,
   setInputs,
+  setShowForgotPassword,
 }: {
   inputs: SSOInputs;
   setInputs: React.Dispatch<React.SetStateAction<SSOInputs>>;
+  setShowForgotPassword: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -322,8 +391,22 @@ const Login = ({
         ] as const
       ).map((field) => (
         <div className="flex flex-col gap-3" key={field.name}>
-          <Label className="text-xs font-semibold text-light-3">
+          <Label
+            className={cn(
+              "text-xs font-semibold text-light-3",
+              field.name === "password" && "flex items-center justify-between",
+            )}
+          >
             {field.placeholder}
+            {field.name === "password" && (
+              <Button
+                onClick={() => setShowForgotPassword(true)}
+                className="text-[10px] text-light-3 hover:text-light-4 text-right underline font-semibold"
+                variant={"link"}
+              >
+                Forgot your password?
+              </Button>
+            )}
           </Label>
           <Input
             variant={"tertiary"}

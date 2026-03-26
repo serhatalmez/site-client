@@ -10,6 +10,8 @@ import { useModal } from "@/hooks/useModal";
 import DiscordIcon from "@/icons/discord.svg";
 import GoogleIcon from "@/icons/google.svg";
 import SteamNew from "@/icons/steam_new.svg";
+import CSGODiamondsIcon from "@/icons/csdiamonds.svg";
+
 const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
   const csgoldLinkModal = useModal(EModalType.CSGOLD_LINK);
 
@@ -44,6 +46,16 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
     },
+    {
+      type: "CSGODiamonds",
+      icon: CSGODiamondsIcon,
+      color: "#4A3D13",
+      secondaryColor: "#FFC91A",
+      buttonTextColor: "#000000",
+      connected: Boolean(me.email && me.hasPassword),
+      isActive: true,
+      url: "",
+    },
   ];
 
   return (
@@ -72,7 +84,7 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
               size="sm"
               className="px-4 py-5"
               onClick={() => {
-                if (account.type !== "CSGold") {
+                if (account.type !== "CSGODiamonds") {
                   window.open(account.url, "_self")?.focus();
                 }
 

@@ -2,11 +2,13 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 import { useAppStore } from "@/features/app/store";
-import { csgoldLink } from "@/features/auth/domain";
+import { checkEmail, csgoldLink } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { Modal } from "../modal";
+import PasswordRequirements from "../password-requirements";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -14,36 +16,39 @@ import { Label } from "../ui/label";
 const CSGoldLink = () => {
   const { me } = useAppStore();
   const { isOpen, closeModal, data } = useModal(EModalType.CSGOLD_LINK);
+  const queryClient = useQueryClient();
 
   const isLinkingWithEmail =
     data &&
-    "linkingWithEmail" in data &&
-    typeof data.linkingWithEmail === "boolean"
-      ? (data.linkingWithEmail as boolean)
+    "isLinkingWithEmail" in data &&
+    typeof data.isLinkingWithEmail === "boolean"
+      ? (data.isLinkingWithEmail as boolean)
       : false;
 
   const [email, setEmail] = useState("");
-  const [newPassword, setNewPassword] = useState("");
+  const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
   return (
     <Modal
-      className="h-[640px] w-[800px] border-0 bg-dark-3 p-0 "
+      className="w-100"
       isOpen={isOpen}
       onClose={closeModal}
+      title="Link CSGODiamonds Account"
     >
       <div className="relative h-full max-md:flex max-md:flex-col">
-        <div className="flex h-full flex-col justify-between gap-3 p-8 max-md:order-2">
+        <div className="flex h-full flex-col justify-between gap-3 max-md:order-2">
           {!isLinkingWithEmail && (
             <div className="flex flex-col gap-3">
               <Label>Email</Label>
               <Input
                 placeholder={"Enter your email"}
+                variant={"tertiary"}
                 type="email"
                 name="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                inputSize={"lg"}
+                inputSize={"xl"}
               />
             </div>
           )}
@@ -52,23 +57,26 @@ const CSGoldLink = () => {
             <Label>New Password</Label>
             <Input
               placeholder={"Enter your new password"}
+              variant={"tertiary"}
               type="password"
-              name="newPassword"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              inputSize={"lg"}
+              name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              inputSize={"xl"}
             />
+            <PasswordRequirements password={password} />
           </div>
 
           <div className="flex flex-col gap-3">
-            <Label>Confirm New Password</Label>
+            <Label>Repeat New Password</Label>
             <Input
-              placeholder={"Confirm your new password"}
+              placeholder={"Repeat New Password"}
               type="password"
               name="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              inputSize={"lg"}
+              inputSize={"xl"}
+              variant={"tertiary"}
             />
           </div>
 
@@ -77,17 +85,22 @@ const CSGoldLink = () => {
             onClick={async () => {
               const success = await csgoldLink(
                 !isLinkingWithEmail ? email : (me?.email ?? ""),
-                newPassword,
+                password,
               );
 
               if (success) {
+                await Promise.all([
+                  queryClient.invalidateQueries({ queryKey: ["checkEmail"] }),
+                  queryClient.invalidateQueries({ queryKey: ["GET_ME"] }),
+                ]);
+
                 closeModal();
                 toast.success("Account linked successfully");
               }
             }}
-            disabled={newPassword === "" || newPassword !== confirmPassword}
+            disabled={password === "" || password !== confirmPassword}
           >
-            Link
+            Link Account
           </Button>
         </div>
       </div>
@@ -95,4 +108,4 @@ const CSGoldLink = () => {
   );
 };
 
-export { CSGoldLink };
+export default CSGoldLink;
