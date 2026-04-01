@@ -1,5 +1,3 @@
-"use client";
-
 import { getCases } from "@/features/battles/domain";
 import { Header } from "./components/header";
 import { CreationCase } from "../battles/create/components/creation-case";
