@@ -4160,18 +4160,18 @@ msgstr "Valor para jogar"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.roll.over"
-msgstr "ACIMA"
+#~ msgid "upgrader.roll.over"
+#~ msgstr "ACIMA"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.roll.under"
-msgstr "ABAIXO"
+#~ msgid "upgrader.roll.under"
+#~ msgstr "ABAIXO"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.rolltype"
-msgstr "Tipo de Rolo"
+#~ msgid "upgrader.rolltype"
+#~ msgstr "Tipo de Rolo"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-header.tsx

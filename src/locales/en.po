@@ -4084,18 +4084,18 @@ msgstr "Bet Amount"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.roll.over"
-msgstr "OVER"
+#~ msgid "upgrader.roll.over"
+#~ msgstr "OVER"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.roll.under"
-msgstr "UNDER"
+#~ msgid "upgrader.roll.under"
+#~ msgstr "UNDER"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.rolltype"
-msgstr "Roll Type"
+#~ msgid "upgrader.rolltype"
+#~ msgstr "Roll Type"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-header.tsx

@@ -7,8 +7,6 @@ import Rounds from "@/icons/rounds.svg";
 import { calculateWager } from "@/utils/calculate-wager";
 
 const UpgraderRollChanger = ({
-  rollType,
-  setRollType,
   odds = 0,
   disabled,
   setOdds,
@@ -16,8 +14,6 @@ const UpgraderRollChanger = ({
   maxBet,
   skinValue,
 }: {
-  rollType: "UNDER" | "OVER";
-  setRollType: (type: "UNDER" | "OVER") => void;
   odds?: number;
   disabled: boolean;
   setOdds: (odds: number) => void;

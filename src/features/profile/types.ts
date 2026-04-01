@@ -7,7 +7,6 @@ import { BattleMode, BattlePlayerMode } from "../battles/constants";
 import { CaseSkinInterface, CaseWithSkinsInterface } from "../battles/types";
 import { RollType } from "../dice/types";
 import { RouletteColorsEnum } from "../spin/types";
-import { RollType as RollTypeUpgrader } from "../upgrader/types";
 import type { MinUser, FullUser } from "../user/types";
 
 interface IGameTransaction {
@@ -128,8 +127,9 @@ type GameDetailsType =
       type: "UPGRADER";
       amount: number;
       multiplier: number;
-      rollType: RollTypeUpgrader;
       winChance: number;
+      minTicket: number;
+      maxTicket: number;
       skin: {
         name: string;
         image: string;
@@ -261,6 +261,5 @@ export type {
   SetSettingsPayloadInterface,
   SetSettingsResponseInterface,
   TransactionDetailsType,
-  TransactionStatus
+  TransactionStatus,
 };
-

@@ -16,8 +16,6 @@ const UpgraderInput = ({
   amount,
   setAmount,
   disabled,
-  rollType,
-  setRollType,
   odds,
   skinValue,
   handlePlay,
@@ -55,8 +53,6 @@ const UpgraderInput = ({
       </div>
 
       <UpgraderRollChanger
-        rollType={rollType}
-        setRollType={setRollType}
         odds={odds}
         disabled={disabled}
         setOdds={setOdds}

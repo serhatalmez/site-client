@@ -155,21 +155,36 @@ async function AppContent({ children }: { children: React.ReactNode }) {
   );
 }
 
-import { MaintenancePage } from "@/components/maintenance";
-
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getServerLocale();
+
+  i18n.activate(locale);
+
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body
         className={`${primaryFont.className} ${bungee.variable} ${primaryFont.variable} relative min-h-screen bg-site-background`}
         data-mode="dark"
       >
-        <Providers locale="en">
-          <MaintenancePage />
+        <Providers locale={locale}>
+          <GoogleTagManager
+            gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-56NNL4NG"}
+          />
+          <SpeedInsights />
+          <SkinsbackContextProvider>
+            {/* <WDYRWrapper> */}
+            <BlockedPage />
+            <NotVerified />
+
+            <Suspense fallback={<SiteLoader />}>
+              <AppContent>{children}</AppContent>
+            </Suspense>
+            {/* </WDYRWrapper> */}
+          </SkinsbackContextProvider>
         </Providers>
       </body>
     </html>

@@ -14,5 +14,15 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
-  return null;
+  return (
+    <div className="main-padding flex w-full flex-col gap-4">
+      {settings.theme.homeRoute === "landing" && (
+        <Landing useAlternative={false} />
+      )}
+      {settings.theme.homeRoute === "marketplace" && <Marketplace />}
+      <Suspense>
+        <PageFooter page="/" />
+      </Suspense>
+    </div>
+  );
 }
