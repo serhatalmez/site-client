@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import GameHeader from "@/components/game-header";
@@ -13,7 +13,6 @@ import { soundManager } from "@/features/sound/sound-manager";
 import { UPGRADER_QUERY_KEYS } from "@/features/upgrader/constants";
 import { getUpgraderSkins, placeUpgraderBet } from "@/features/upgrader/domain";
 import type {
-  RollType,
   UpgraderBet,
   UpgraderBetResponseInterface,
   UpgraderGameInfo,
@@ -31,7 +30,6 @@ import UpgraderWheel from "./game/upgrader-wheel";
 
 export default function Upgrader() {
   const [playAmount, setPlayAmount] = useState(0);
-  const [rollType, setRollType] = useState<RollType>("OVER");
   const [selectedSkin, setSelectedSkin] =
     useState<UpgraderSkinInterface | null>(null);
   const [gameInfo, setGameInfo] = useState<UpgraderGameInfo>({
@@ -47,6 +45,10 @@ export default function Upgrader() {
   });
   const [fastMode, setFastMode] = useState(false);
   const [resultType, setResultType] = useState<UpgraderResultType>("empty");
+  const [tickets, setTickets] = useState<{ min: number; max: number }>({
+    min: 0,
+    max: 0,
+  });
 
   const { mutate: placeBet, isPending: isPlacingBet } = useMutation({
     mutationFn: placeUpgraderBet,
@@ -156,14 +158,18 @@ export default function Upgrader() {
     });
   };
 
+  const handleTicketsChange = (min: number, max: number) => {
+    setTickets({ min, max });
+  };
+
   const handlePlay = async () => {
     if (!selectedSkin || selectedSkin.price === null || playAmount <= 0) return;
     setResultType("selected");
     const isFastAnim = fastMode;
     const bet: UpgraderBet = {
-      amount: playAmount,
       targetSkinId: selectedSkin.id,
-      rollType,
+      minTicket: tickets.min,
+      maxTicket: tickets.max,
       fastAnimation: isFastAnim,
     };
 
@@ -205,12 +211,12 @@ export default function Upgrader() {
             <div className="order-1 2xl:order-2">
               <UpgraderWheel
                 odds={odds}
-                rollType={rollType}
                 gameInfo={gameInfo}
                 resultType={resultType}
                 skinValue={selectedSkin?.price}
                 resetUpgraderWheel={resetUpgraderWheel}
                 onSpinEnd={handleSpinEnd}
+                onTicketsChange={handleTicketsChange}
               />
             </div>
 
@@ -228,8 +234,6 @@ export default function Upgrader() {
                 minBet={minMaxBet.min}
                 maxBet={minMaxBet.max}
                 disabled={disabled}
-                rollType={rollType}
-                setRollType={setRollType}
                 odds={odds}
                 skinValue={selectedSkin?.price}
                 handlePlay={handlePlay}
