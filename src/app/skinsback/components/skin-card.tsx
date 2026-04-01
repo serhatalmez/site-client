@@ -50,11 +50,7 @@ const SkinCard = ({
     game === "cs2" ? 730 : game === "dota2" ? 570 : 252490
   }/${skin.classid}/200x200`;
 
-  const rarityColor = rarityToColor(
-    skin.extra.rarity ?? "",
-    skin.extra.quality ?? "",
-    skin.price,
-  );
+  const rarityColor = rarityToColor("", "", skin.price);
 
   if (inCart) {
     return (
@@ -70,12 +66,8 @@ const SkinCard = ({
         <div className="relative flex h-full w-[100px] shrink-0 items-center justify-center">
           <div className="relative">
             <Image
-              height={
-                (skin.extra.type ?? "").toLowerCase() === "gloves" ? 87.5 : 80
-              }
-              width={
-                (skin.extra.type ?? "").toLowerCase() === "gloves" ? 87.5 : 80
-              }
+              height={"".toLowerCase() === "gloves" ? 87.5 : 80}
+              width={"".toLowerCase() === "gloves" ? 87.5 : 80}
               src={imageUrl}
               alt={skin.name}
               className="relative z-10 object-scale-down drop-shadow-[10px_10px_5px_#080808]"
@@ -132,16 +124,12 @@ const SkinCard = ({
       {(isStatTrak || isSouvenir) && (
         <div className="absolute left-2.5 top-2.5 z-10 flex gap-1.5">
           {isStatTrak && (
-            <span
-              className="rounded-sm bg-[linear-gradient(135deg,#cf6a32,#e68a3e)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_2px_8px_rgba(207,106,50,0.4)]"
-            >
+            <span className="rounded-sm bg-[linear-gradient(135deg,#cf6a32,#e68a3e)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_2px_8px_rgba(207,106,50,0.4)]">
               StatTrak™
             </span>
           )}
           {isSouvenir && (
-            <span
-              className="rounded-sm bg-[linear-gradient(135deg,#ffd700,#ffb800)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1a1a1a] shadow-[0_2px_8px_rgba(255,215,0,0.3)]"
-            >
+            <span className="rounded-sm bg-[linear-gradient(135deg,#ffd700,#ffb800)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1a1a1a] shadow-[0_2px_8px_rgba(255,215,0,0.3)]">
               Souvenir
             </span>
           )}
@@ -166,18 +154,14 @@ const SkinCard = ({
         </div>
 
         <Image
-          height={
-            (skin.extra.type ?? "").toLowerCase() === "gloves" ? 130 : 150
-          }
-          width={
-            (skin.extra.type ?? "").toLowerCase() === "gloves" ? 130 : 150
-          }
+          height={"".toLowerCase() === "gloves" ? 130 : 150}
+          width={"".toLowerCase() === "gloves" ? 130 : 150}
           src={imageUrl}
           alt={skin.name}
           className="relative z-3 object-scale-down drop-shadow-[8px_8px_4px_#080808]"
         />
 
-        {skin.stickers && skin.stickers.length > 0 && (
+        {/* {skin.stickers && skin.stickers.length > 0 && (
           <div className="absolute right-2 top-2 z-3 flex flex-col gap-1">
             {skin.stickers.map((sticker, index) => (
               <Image
@@ -190,7 +174,7 @@ const SkinCard = ({
               />
             ))}
           </div>
-        )}
+        )} */}
       </div>
 
       <div className="relative flex flex-1 flex-col gap-1 p-4">
@@ -220,12 +204,10 @@ const SkinCard = ({
                 />
               )}
             </div>
-            <span className="shrink-0 whitespace-nowrap text-[10px] text-light-3">
+            {/* <span className="shrink-0 whitespace-nowrap text-[10px] text-light-3">
               {wearShort}
-              {skin.float
-                ? ` · ${parseFloat(skin.float).toFixed(3)}`
-                : ""}
-            </span>
+              {skin.float ? ` · ${parseFloat(skin.float).toFixed(3)}` : ""}
+            </span> */}
           </div>
         )}
 

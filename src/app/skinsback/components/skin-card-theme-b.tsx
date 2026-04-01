@@ -30,11 +30,7 @@ const SkinCardThemeB = ({
     game === "cs2" ? 730 : game === "dota2" ? 570 : 252490
   }/${skin.classid}/200x200`;
 
-  const rarityColor = rarityToColor(
-    skin.extra.rarity ?? "",
-    skin.extra.quality ?? "",
-    skin.price,
-  );
+  const rarityColor = rarityToColor("", "", skin.price);
 
   return (
     <div
@@ -53,12 +49,8 @@ const SkinCardThemeB = ({
           <div className="relative flex items-center justify-center">
             <div className="relative">
               <Image
-                height={
-                  (skin.extra.type ?? "").toLowerCase() === "gloves" ? 155 : 175
-                }
-                width={
-                  (skin.extra.type ?? "").toLowerCase() === "gloves" ? 155 : 175
-                }
+                height={"".toLowerCase() === "gloves" ? 155 : 175}
+                width={"".toLowerCase() === "gloves" ? 155 : 175}
                 src={imageUrl}
                 alt={skin.name}
                 style={{
@@ -101,4 +93,3 @@ const SkinCardThemeB = ({
 };
 
 export { SkinCardThemeB };
-
