@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import AnimatedNumber from "@/components/animated-number";
@@ -6,30 +6,29 @@ import { SOUND_KEYS } from "@/features/app/constants/sounds";
 import { useAppStore } from "@/features/app/store";
 import { soundManager } from "@/features/sound/sound-manager";
 import type {
-  RollType,
   UpgraderGameInfo,
   UpgraderResultType,
 } from "@/features/upgrader/types";
-import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
-import { commafy } from "@/utils/commafy";
+
+const TOTAL_TICKETS = 10_000;
 
 const UpgraderWheel = ({
   odds,
-  rollType,
-  gameInfo,
+  gameInfo: { rolled, rolling, winningGame, fastAnimation },
   resultType,
   skinValue,
   resetUpgraderWheel,
   onSpinEnd,
+  onTicketsChange,
 }: {
   odds: number;
-  rollType: RollType;
   gameInfo: UpgraderGameInfo;
   resultType: UpgraderResultType;
   skinValue?: number | null;
   resetUpgraderWheel: () => void;
   onSpinEnd?: () => void;
+  onTicketsChange: (min: number, max: number) => void;
 }) => {
   const { serverInfo } = useAppStore(
     useShallow((state) => ({
@@ -41,9 +40,8 @@ const UpgraderWheel = ({
   const [isDragging, setIsDragging] = useState(false);
   const [lastAngle, setLastAngle] = useState(0);
   const wheelRef = useRef<SVGSVGElement>(null);
-  const isRolling = gameInfo.rolling;
-  const isWinning = gameInfo.winningGame;
-  const spinDuration = gameInfo.fastAnimation
+
+  const spinDuration = fastAnimation
     ? serverInfo?.upgraderTimings.FAST_SPIN
     : serverInfo?.upgraderTimings.NORMAL_SPIN;
 
@@ -62,7 +60,7 @@ const UpgraderWheel = ({
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
-      if (isRolling) return;
+      if (rolling) return;
 
       e.preventDefault();
       setIsDragging(true);
@@ -72,17 +70,20 @@ const UpgraderWheel = ({
         wheelRef.current.setPointerCapture(e.pointerId);
       }
     },
-    [isRolling, getAngleFromCenter],
+    [rolling, getAngleFromCenter],
   );
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!isDragging || isRolling) return;
+      if (!isDragging || rolling) return;
+
       if (resultType !== "selected") {
         setCurrentRotation(0);
         resetUpgraderWheel();
       }
+
       e.preventDefault();
+
       const newAngle = getAngleFromCenter(e.clientX, e.clientY);
       const deltaAngle = newAngle - lastAngle;
       const newRotation = currentRotation + deltaAngle;
@@ -97,7 +98,7 @@ const UpgraderWheel = ({
     },
     [
       isDragging,
-      isRolling,
+      rolling,
       lastAngle,
       currentRotation,
       getAngleFromCenter,
@@ -119,6 +120,23 @@ const UpgraderWheel = ({
     [isDragging],
   );
 
+  const tickets = useMemo(() => {
+    const winningTickets = Math.round((oddsShown / 100) * TOTAL_TICKETS);
+
+    const normalizedRotation = ((currentRotation % 360) + 360) % 360;
+    const minTicket = Math.round((normalizedRotation / 360) * TOTAL_TICKETS);
+    let maxTicket = (minTicket + winningTickets) % (TOTAL_TICKETS + 1);
+
+    return {
+      min: Math.max(0, Math.min(TOTAL_TICKETS, minTicket)),
+      max: Math.max(0, Math.min(TOTAL_TICKETS, maxTicket)),
+    };
+  }, [currentRotation, oddsShown]);
+
+  useEffect(() => {
+    onTicketsChange(tickets.min, tickets.max);
+  }, [tickets]);
+
   useEffect(() => {
     const newOdds = odds * 100;
     const clampedOdds = Math.max(0, Math.min(100, newOdds));
@@ -129,21 +147,21 @@ const UpgraderWheel = ({
     if (wheelRef.current) {
       const wheel = wheelRef.current;
 
-      if (isRolling) {
+      if (rolling) {
         let angle = 0;
         wheel.style.transition = "none";
         wheel.style.transform = `rotate(${currentRotation}deg)`;
-        if (gameInfo.rolled === null) return;
-        const rolled = gameInfo.rolled / 10000;
-        let effectiveRolled = rolled;
-        // AI GEN - PROLLY BETTER THAN MY OLD CODE
-        if (rollType === "OVER") {
-          const oddsVal = oddsShown / 100;
-          effectiveRolled = rolled - (1 - oddsVal);
-        }
+        if (rolled === null) return;
 
-        const segmentAngle = 360 * effectiveRolled;
-        angle = 360 - segmentAngle;
+        const normalizedRot = ((currentRotation % 360) + 360) % 360;
+        const minTicket = Math.round((normalizedRot / 360) * TOTAL_TICKETS);
+
+        const relativePosition =
+          (rolled - minTicket + TOTAL_TICKETS) % TOTAL_TICKETS;
+
+        const relativeAngle = (relativePosition / TOTAL_TICKETS) * 360;
+
+        angle = 360 - relativeAngle;
 
         soundManager.play(SOUND_KEYS.UPGRADER_SPIN);
 
@@ -163,14 +181,13 @@ const UpgraderWheel = ({
       }
     }
   }, [
-    isRolling,
-    isWinning,
+    rolling,
+    winningGame,
     oddsShown,
-    rollType,
     spinDuration,
     currentRotation,
     onSpinEnd,
-    gameInfo.rolled,
+    rolled,
   ]);
 
   useEffect(() => {
@@ -180,7 +197,7 @@ const UpgraderWheel = ({
       wheel.style.transition = "none";
       setCurrentRotation(0);
     }
-  }, [oddsShown, rollType]);
+  }, [oddsShown]);
 
   return (
     <div className="flex justify-center rounded-t-2xl bg-dark-1 p-6 2xl:order-0 2xl:rounded-t-none 2xl:border-0 2xl:p-0">
@@ -189,7 +206,7 @@ const UpgraderWheel = ({
           <div
             className={cn(
               "size-full rounded-full bg-dark-3 p-0",
-              isRolling
+              rolling
                 ? "cursor-not-allowed"
                 : isDragging
                   ? "cursor-grabbing"
@@ -459,9 +476,7 @@ const UpgraderWheel = ({
                     </div>
 
                     <p className="text-sm font-bold text-light-2">
-                      {rollType === "OVER"
-                        ? `${(100 - oddsShown).toFixed(4)} - 100.0000`
-                        : `0.0000 - ${oddsShown.toFixed(4)}`}
+                      {tickets.min} - {tickets.max}
                     </p>
 
                     {/* {skinValue !== null && skinValue !== undefined && (
