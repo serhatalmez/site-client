@@ -38,7 +38,7 @@ const makeSkinsbackWithdraw = async (
 ) => {
   return (
     await api.post<APIResponse<SkinsbackPostWithdrawResponse>>(
-      `/skinsback/withdraw`,
+      `/skinsback/withdraw?method=${game.toUpperCase()}`,
       {
         skinIds,
         method: game,
