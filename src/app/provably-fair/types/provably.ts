@@ -22,6 +22,9 @@ interface ProvablyFair {
   rolled?: number;
   roll?: string;
   multiplier?: number;
+  minTicket?: number;
+  maxTicket?: number;
+  price?: number;
 }
 
 interface IBattleResult {

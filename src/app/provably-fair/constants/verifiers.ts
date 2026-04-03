@@ -84,7 +84,8 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
 <strong>Seed components</strong><br />
 • <strong>Server Seed</strong>: Securely generated and kept secret until rotation (shown as a SHA‑256 hash beforehand).<br />
 • <strong>Client Seed</strong>: Chosen by you (public).<br />
-• <strong>Nonce</strong>: Starts at 1 and increases by 1 for each bet within the same seed pair.<br /><br />
+• <strong>Nonce</strong>: Starts at 1 and increases by 1 for each bet within the same seed pair.<br />
+• <strong>Minimum and maximum ticket</strong>: Related to where you rotate the wheel during the game. You can confirm this values under the percentage indicator<br /><br />
 
 <strong>Payouts</strong><br />
 • On win: payout = playAmount × multiplier.<br />
