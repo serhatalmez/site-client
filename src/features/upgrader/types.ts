@@ -1,5 +1,4 @@
 type UpgraderResultType = "selected" | "success" | "fail" | "empty";
-type RollType = "UNDER" | "OVER";
 
 interface UpgraderInputProps {
   // bet related props
@@ -9,8 +8,6 @@ interface UpgraderInputProps {
   maxBet: number;
   disabled: boolean;
   // roll related props
-  rollType: RollType;
-  setRollType: (type: RollType) => void;
   odds?: number;
   fastMode: boolean;
   setFastMode: (value: boolean) => void;
@@ -24,9 +21,9 @@ interface UpgraderInputProps {
 }
 
 interface UpgraderBet {
-  amount: number;
   targetSkinId: number;
-  rollType: RollType;
+  minTicket: number;
+  maxTicket: number;
   fastAnimation: boolean;
 }
 
@@ -41,12 +38,14 @@ interface UpgraderGameInfo {
 interface UpgraderBetResponseInterface {
   id: number;
   won: boolean;
-  rolled: number;
   multiplier: number;
   targetPrice: number;
   targetSkinId: number;
-  roll: RollType;
+  minTicket: number;
+  maxTicket: number;
+  rolled: number;
   amount: number;
+  transactionId: number;
 }
 
 interface UpgraderSkinInterface {
@@ -58,7 +57,6 @@ interface UpgraderSkinInterface {
 }
 
 export type {
-  RollType,
   UpgraderBet,
   UpgraderBetResponseInterface,
   UpgraderGameInfo,

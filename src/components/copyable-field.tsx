@@ -63,7 +63,7 @@ const CopyableField = ({
   };
 
   return (
-    <div className="group flex w-full items-center justify-between gap-1">
+    <div className="group flex w-auto items-center justify-start gap-1">
       <p
         className={cn(
           "truncate text-sm font-semibold",

@@ -41,6 +41,7 @@ const makeSkinsbackWithdraw = async (
       `/skinsback/withdraw?method=${game.toUpperCase()}`,
       {
         skinIds,
+        method: game,
       },
     )
   ).data;

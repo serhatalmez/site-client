@@ -61,6 +61,18 @@ const EventCard = ({
       hasBackgroundImage: true,
       imagePath: "/assets/landing/blue-event-card.png",
     },
+    CUSTOM: {
+      primaryColor: "#595EFF",
+      borderColor: "border-[#2065DC]/10 hover:border-[#2065DC]/20",
+      active: "border-[#2065DC]/30",
+      description: "Finish your day with a banger, my guy!",
+      button: {
+        variant: "white" as const,
+        text: "Learn More",
+      },
+      hasBackgroundImage: true,
+      imagePath: "/assets/landing/blue-event-card.png",
+    },
   };
 
   const config = variants[leaderboard.type];
@@ -135,7 +147,10 @@ const EventCard = ({
         <div className="flex size-full flex-col">
           <h1 className="inline-flex gap-1 text-lg font-bold text-light-1">
             <CoinDisplayer
-              amount={leaderboard.type === "DAILY" ? 2500 : 25000}
+              amount={leaderboard.prizeDistribution.reduce(
+                (acc, prize) => acc + prize,
+                0,
+              )}
               animate
               size={"xl"}
             />

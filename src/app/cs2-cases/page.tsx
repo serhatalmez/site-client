@@ -18,11 +18,9 @@ export default async function CasesPage(props: {
     risk?: keyof typeof RISK_OPTIONS;
   }>;
 }) {
-  const data = await unstable_cache(
-    () => getCases(),
-    ["cases"],
-    { revalidate: 300 }
-  )();
+  const data = await unstable_cache(() => getCases(), ["cases"], {
+    revalidate: 300,
+  })();
   const searchParams = await props.searchParams;
 
   const filteredAndSortedCases =

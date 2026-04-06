@@ -1,35 +1,19 @@
 import type { MinUser } from "@/features/user/types";
 import type { LevelInfo } from "@/types/level";
 
-type EventVariant = "DAILY" | "WEEKLY";
+type EventVariant = "DAILY" | "WEEKLY" | "CUSTOM";
 
 interface LeaderboardEntry {
   totalWager: number;
   totalPoints: number;
-  user: {
-    id: string;
-    username: string;
-    avatar: string;
-    xp: number;
-    currentLevel: LevelInfo;
-    isAnon: boolean;
-    placeholder?: boolean;
-  };
+  user: MinUser & { placeholder?: boolean };
   rank: number;
 }
 
 interface LeaderboardRaffleEntry {
   tickets: number;
   totalWager: number;
-  user: {
-    id: string;
-    username: string;
-    avatar: string;
-    xp: number;
-    currentLevel: LevelInfo;
-    isAnon: boolean;
-    placeholder?: boolean;
-  };
+  user: MinUser & { placeholder?: boolean };
 }
 
 interface LeaderboardEntryForTable
@@ -43,11 +27,20 @@ export interface LeaderboardStore {
 }
 
 interface Leaderboard {
+  id: string;
   entries: LeaderboardEntry[];
+  ownEntry: {
+    totalWager: number;
+    totalPOints: number;
+    rank: number;
+  } | null;
   endDate: string;
   prizeDistribution: number[];
   name: string;
   type: EventVariant;
+  metadata: {
+    owner?: MinUser;
+  };
 }
 
 interface LeaderboardMinDetails {
@@ -94,7 +87,9 @@ interface TicketInfo {
 }
 
 export type {
-  CreatorLeaderboard, EventVariant, IParticipant,
+  CreatorLeaderboard,
+  EventVariant,
+  IParticipant,
   Leaderboard,
   LeaderboardEntry,
   LeaderboardEntryForTable,
@@ -102,6 +97,5 @@ export type {
   LeaderboardRaffle,
   LeaderboardRaffleEntry,
   LeaderboardRaffleMinDetails,
-  TicketInfo
+  TicketInfo,
 };
-

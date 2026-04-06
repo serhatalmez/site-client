@@ -58,12 +58,11 @@ type MessageAdditionalData =
     ))
   | {
       type: "EMBEDDED_BATTLE";
-      battleData: {
-        battleID: string;
-        userMode: BattlePlayerMode;
-        gameMode: BattleMode;
-        joinCost: number;
-      };
+      battleId: string;
+      userMode: BattlePlayerMode;
+      battleMode: BattleMode;
+      casesCount: number;
+      joinCost: number;
     }
   | {
       type: "BIG_WIN";
@@ -81,14 +80,14 @@ type EmbeddedBattleSummary = {
   userMode: BattlePlayerMode;
   gameMode: BattleMode;
   joinCost: number;
+  casesCount: number;
 };
 
 export { EChatRoom, EMessageType };
 
-  export type {
-    EmbeddedBattleSummary,
-    GameType,
-    IChatMessage,
-    MessageAdditionalData
-  };
-
+export type {
+  EmbeddedBattleSummary,
+  GameType,
+  IChatMessage,
+  MessageAdditionalData,
+};

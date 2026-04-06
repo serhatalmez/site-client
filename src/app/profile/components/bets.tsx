@@ -354,8 +354,9 @@ const Bets: React.FC = () => {
         data.data[0].rows[0].content = (
           <CoinDisplayer amount={rowData.amount} />
         );
-        data.data[1].rows[0].content = rowData.rollType;
-        data.data[1].rows[1].content = rowData.winChance;
+        data.data[1].rows[0].content = rowData.minTicket;
+        data.data[1].rows[1].content = rowData.maxTicket;
+        data.data[1].rows[2].content = rowData.winChance;
         data.data[2].rows[0].content = {
           item: [
             {

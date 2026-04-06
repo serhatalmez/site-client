@@ -170,7 +170,7 @@ const ProbablyFair: React.FC = () => {
         cell: ({ row }) => (
           <CopyableField
             text={row.original.serverSeed}
-            label={""}
+            label="server-seed"
             color={row.original.isHashed ? "text-red-500" : "text-foreground"}
             disabled={row.original.isHashed}
           ></CopyableField>
@@ -184,7 +184,7 @@ const ProbablyFair: React.FC = () => {
         cell: ({ row }) => (
           <CopyableField
             text={row.original.publicSeed}
-            label=""
+            label="public-seed"
             disabled={row.original.isHashed}
           ></CopyableField>
         ),
@@ -197,10 +197,46 @@ const ProbablyFair: React.FC = () => {
         cell: ({ row }) => (
           <CopyableField
             text={row.original.clientSeed ?? ""}
-            label=""
+            label="client-seed"
           ></CopyableField>
         ),
         header: "Client Seed",
+      });
+    }
+    
+    if (data.some((row) => row.minTicket !== undefined)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.minTicket?.toString() ?? ""}
+            label="min-ticket"
+          ></CopyableField>
+        ),
+        header: "Min Ticket",
+      });
+    }
+    
+    if (data.some((row) => row.maxTicket !== undefined)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.maxTicket?.toString() ?? ""}
+            label="max-ticket"
+          ></CopyableField>
+        ),
+        header: "Max Ticket",
+      });
+    }
+
+    if (data.some((row) => row.price !== undefined)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.price?.toString() ?? ""}
+            label="target-price"
+          ></CopyableField>
+        ),
+        header: "Target Price",
       });
     }
 

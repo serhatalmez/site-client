@@ -21,16 +21,6 @@ interface SkinsbackSkin {
   price: number;
   classid: string;
   instanceid: string;
-  assetid: string;
-  steamid: string;
-  link: string;
-  float: string;
-  stickers: SkinsbackSticker[];
-  name_tag: string | null;
-  paint_index: number;
-  paint_seed: number;
-  extra: SkinsbackExtraInfo;
-  source_id: number;
 }
 
 interface SkinsbackGetWithdrawResponse {

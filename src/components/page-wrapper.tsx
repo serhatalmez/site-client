@@ -16,6 +16,7 @@ import ChristmasDecorations from "./christmas-decorations";
 import DebugPanel from "./debug-panel";
 import Footer from "./footer";
 import { Header } from "./header/header";
+//import { SiteWarningBanner } from "./site-warning-banner";
 import { Button } from "./ui/button";
 const hasChristmasDecorations = [
   // "/",
@@ -77,6 +78,7 @@ const PageWrapper = ({
 
       <div className="sticky top-0 z-99 flex w-full flex-col justify-center bg-transparent">
         <Header />
+        {/* <SiteWarningBanner /> - use this for any warning*/}
       </div>
 
       <LazyMotion features={domAnimation}>

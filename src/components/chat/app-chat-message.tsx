@@ -169,11 +169,12 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             {message.type === EMessageType.USER &&
               message.additionalData?.type === "EMBEDDED_BATTLE" && (
                 <ChatEmbeddedBattle
-                  url={`https://csgodiamonds.com/battles/${message.additionalData.battleData.battleID}`}
+                  url={`https://csgodiamonds.com/battles/${message.additionalData.battleId}`}
                   summary={{
-                    userMode: message.additionalData.battleData.userMode,
-                    gameMode: message.additionalData.battleData.gameMode,
-                    joinCost: message.additionalData.battleData.joinCost,
+                    userMode: message.additionalData.userMode,
+                    gameMode: message.additionalData.battleMode,
+                    joinCost: message.additionalData.joinCost,
+                    casesCount: message.additionalData.casesCount,
                   }}
                 />
               )}
@@ -187,4 +188,3 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 ChatMessage.displayName = "ChatMessage";
 
 export { ChatMessage };
-

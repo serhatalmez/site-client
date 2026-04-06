@@ -54,6 +54,8 @@ const Leaderboard = ({ data }: LeaderboardProps) => {
         },
         isAnon: false,
         xp: 0,
+        role: "USER",
+        steamId: null,
       },
     })) as LeaderboardEntryForTable[];
 

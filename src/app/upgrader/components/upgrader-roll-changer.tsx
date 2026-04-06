@@ -7,8 +7,6 @@ import Rounds from "@/icons/rounds.svg";
 import { calculateWager } from "@/utils/calculate-wager";
 
 const UpgraderRollChanger = ({
-  rollType,
-  setRollType,
   odds = 0,
   disabled,
   setOdds,
@@ -16,8 +14,6 @@ const UpgraderRollChanger = ({
   maxBet,
   skinValue,
 }: {
-  rollType: "UNDER" | "OVER";
-  setRollType: (type: "UNDER" | "OVER") => void;
   odds?: number;
   disabled: boolean;
   setOdds: (odds: number) => void;
@@ -60,31 +56,6 @@ const UpgraderRollChanger = ({
 
   return (
     <div className="flex w-full flex-row gap-2">
-      <div className="flex w-full flex-col gap-3">
-        <div className="text-xs font-semibold text-light-4">
-          <Trans id="upgrader.rolltype">Roll Type</Trans>
-        </div>
-        <div className="flex h-12 w-full items-center justify-between gap-2 rounded-lg bg-dark-2 p-2 pl-4 max-md:justify-between">
-          <div className="pointer-events-none w-12 select-none text-xs font-semibold text-light-4">
-            {rollType === "UNDER" ? (
-              <Trans id="upgrader.roll.under">UNDER</Trans>
-            ) : (
-              <Trans id="upgrader.roll.over">OVER</Trans>
-            )}
-          </div>
-
-          <Button
-            variant={"grayNew"}
-            size={"md-icon"}
-            onClick={() => setRollType(rollType === "UNDER" ? "OVER" : "UNDER")}
-            className="shrink-0"
-            disabled={disabled}
-          >
-            <Rounds />
-          </Button>
-        </div>
-      </div>
-
       <div className="flex w-full flex-col gap-3">
         <div className="text-xs font-semibold text-light-4">
           <Trans id="upgrader.winpercentage">Win Percentage</Trans>

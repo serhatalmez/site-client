@@ -4134,6 +4134,10 @@ msgstr "Status"
 #~ msgid "No description available."
 #~ msgstr ""
 
+#: src/constants/rules-cards.ts
+msgid "7. Begging for money will result in a mute."
+msgstr "7. Pedir dinheiro resultará em um mute."
+
 #. js-lingui-explicit-id
 #: src/app/upgrader/game/upgrader-items-list.tsx
 msgid "upgrade.noItemsFound"
@@ -4156,18 +4160,18 @@ msgstr "Valor para jogar"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.roll.over"
-msgstr "ACIMA"
+#~ msgid "upgrader.roll.over"
+#~ msgstr "ACIMA"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.roll.under"
-msgstr "ABAIXO"
+#~ msgid "upgrader.roll.under"
+#~ msgstr "ABAIXO"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-roll-changer.tsx
-msgid "upgrader.rolltype"
-msgstr "Tipo de Rolo"
+#~ msgid "upgrader.rolltype"
+#~ msgstr "Tipo de Rolo"
 
 #. js-lingui-explicit-id
 #: src/app/upgrader/components/upgrader-header.tsx
