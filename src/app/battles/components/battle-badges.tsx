@@ -30,11 +30,11 @@ const BadgeTooltip = ({
             <Icon className="size-2.5" />
           </Badge>
         </TooltipTrigger>
-        <TooltipContent>
-          {badge.customContent
-            ? badge.customContent(battle)
-            : badge.tooltipDefault}
-        </TooltipContent>
+        {badge.customContent ? (
+          <TooltipContent>{badge.customContent(battle)}</TooltipContent>
+        ) : (
+          <TooltipContent>{badge.tooltipDefault}</TooltipContent>
+        )}
       </Tooltip>
     </TooltipProvider>
   );
