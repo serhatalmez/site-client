@@ -74,9 +74,12 @@ const LeaderboardDetailsModal = () => {
           <CoinDisplayer amount={leaderboardData?.prizePool || 0} size="xl" />
           <p className="text-xs font-medium text-light-3">
             <Trans id="leaderboard.modal.description">
-              A small description of how verifying the results and stuff like
-              that works. A small description of how verifying the results and
-              stuff like that works
+              You get points for the leaderboard when you wager, the amount of
+              points you get depends on the house edge of the game you play and
+              the amount you wager. The more points you get, the higher your
+              position on the leaderboard and the better your rewards! Avoid
+              wagering solely on lower edge game modes as this will lead to
+              disqualification from the leaderboard.
             </Trans>
           </p>
         </div>

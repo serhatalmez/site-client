@@ -73,11 +73,11 @@ const XPBreakdown = () => {
       className="overflow-scroll md:max-w-[755px]"
     >
       <div className="flex w-full flex-col gap-4">
-        <span className="text-xs font-medium text-light-4">
+        {/* <span className="text-xs font-medium text-light-4">
           A small description of how verifying the results and stuff like that
           works. A small description of how verifying the results and stuff like
           that works
-        </span>
+        </span> */}
         <div className="flex flex-col overflow-hidden rounded-lg bg-dark-3">
           <div className="max-h-[50vh] overflow-y-auto overflow-x-hidden">
             <div className="sticky top-0 z-10 grid grid-cols-5 rounded-t-lg bg-dark-3 text-xs font-medium text-light-4">
