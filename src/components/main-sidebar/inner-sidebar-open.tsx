@@ -1,17 +1,17 @@
 "use client";
 
-import type { DailyCaseRiskType } from "@/features/battles/types";
 import {
   getGames,
   getMore,
   getSidebarEvents,
 } from "@/features/app/constants/sidebar-dynamic";
+import type { DailyCaseRiskType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { DAILY_CASE_IMAGES } from "@/features/rewards/constants";
 import { useModal } from "@/hooks/useModal";
 import GiftIcon from "@/icons/gift_filled.svg";
-import SidebarIcon from "@/icons/sidebar.svg";
 import LogoDice from "@/icons/logo_dice.svg";
+import SidebarIcon from "@/icons/sidebar.svg";
 import Sports from "@/icons/sports.svg";
 import { cn } from "@/lib/utils";
 import { defineMessage } from "@lingui/core/macro";
@@ -23,11 +23,11 @@ import React, { useMemo, useState } from "react";
 
 import { Button } from "../ui/button";
 
-import { Loader } from "../loader";
-import { SidebarMenuSection } from "./sidebar-menu-section";
-import EventCardNew from "./event-card-new";
-import { useQuery } from "@tanstack/react-query";
 import { fetchInfoUser } from "@/features/rewards/domain";
+import { useQuery } from "@tanstack/react-query";
+import { Loader } from "../loader";
+import EventCardNew from "./event-card-new";
+import { SidebarMenuSection } from "./sidebar-menu-section";
 
 interface RewardsCase {
   id: string;
@@ -60,7 +60,7 @@ export function InnerSidebarOpen({
     const defaultGames = getGames();
     if (useAlternative) {
       return defaultGames.filter((g) =>
-        ["/battles", "/upgrader", "/cs2-cases", "/cases"].includes(g.href)
+        ["/battles", "/upgrader", "/cs2-cases", "/cases"].includes(g.href),
       );
     }
     return defaultGames;
@@ -83,7 +83,6 @@ export function InnerSidebarOpen({
   // Merge all reward cases into a single array
   const allRewardsCases = useMemo((): RewardsCase[] => {
     const cases: RewardsCase[] = [];
-
     // Daily cases
     (["low", "medium", "high"] as DailyCaseRiskType[]).forEach((type) => {
       cases.push({
@@ -96,10 +95,10 @@ export function InnerSidebarOpen({
         riskType: type,
       });
     });
-
     // Bonus cases
     if (userInfo?.data?.bonusCases && userInfo.data.bonusCases.length > 0) {
       userInfo.data.bonusCases.forEach((bonusCase) => {
+        if (!bonusCase.keysAmount || bonusCase.keysAmount <= 0) return;
         cases.push({
           id: `bonus-${bonusCase.case.id}`,
           type: "bonus",
@@ -112,7 +111,7 @@ export function InnerSidebarOpen({
     }
 
     return cases;
-  }, []);
+  }, [userInfo]);
 
   const handleCaseClick = (rewardsCase: RewardsCase) => {
     if (rewardsCase.type === "daily") {
@@ -142,9 +141,7 @@ export function InnerSidebarOpen({
 
         <div className="flex w-full flex-nowrap gap-1 overflow-hidden rounded-[10px] bg-dark-1 p-1">
           <Button
-            variant={
-              !pathname?.startsWith("/sports") ? "white" : "ghost"
-            }
+            variant={!pathname?.startsWith("/sports") ? "white" : "ghost"}
             onClick={() => router.push("/")}
             className="h-10 flex-1 gap-1.5 rounded-lg text-xs font-semibold"
             size="xs"
