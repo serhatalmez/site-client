@@ -6,7 +6,7 @@ import Points from "@/icons/points.svg";
 import Trophy from "@/icons/trophy.svg";
 import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { AccordionItem } from "../accordion";
 import AnimatedNumber from "../animated-number";
@@ -31,6 +31,13 @@ const LeaderboardDetailsModal = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const [leaderboardData, setLeaderboardData] = useState(data?.leaderboard);
 
+  const prizePool = useMemo(() => {
+    if (!leaderboardData) return 0;
+    return Object.values(leaderboardData.prizeDistribution || {}).reduce(
+      (acc: number, curr: unknown) => acc + (curr as number),
+      0,
+    );
+  }, [leaderboardData]);
   const [myData, setMyData] = useState({
     position: -1,
     winnings: 0,
@@ -40,13 +47,13 @@ const LeaderboardDetailsModal = () => {
   useEffect(() => {
     if (data?.leaderboard) {
       setLeaderboardData(data.leaderboard);
-      const myEntry = data.leaderboard.entries.find(
-        (entry: LeaderboardEntry) => entry.user.id === me?.id,
-      ) as LeaderboardEntry | undefined;
+      const myEntry = data.leaderboard.ownEntry as LeaderboardEntry | null;
       if (myEntry) {
         setMyData({
           position: myEntry.rank || -1,
-          winnings: 0,
+          winnings: leaderboardData?.prizePool
+            ? leaderboardData.prizePool[myEntry.rank || -1] || 0
+            : 0,
           points: myEntry.totalPoints || 0,
         });
       } else {
@@ -64,14 +71,14 @@ const LeaderboardDetailsModal = () => {
       title={leaderboardData?.name || "Leaderboard Details"}
       isOpen={isOpen}
       onClose={closeModal}
-      className="w-full md:max-w-[511px]"
+      className="w-full md:max-w-127.75"
     >
       <div className="flex gap-4">
         <div className="flex flex-col gap-4">
           <p className="text-[10px] font-bold text-light-2">
             <Trans id="leaderboard.modal.prizepool">PRIZE POOL</Trans>
           </p>
-          <CoinDisplayer amount={leaderboardData?.prizePool || 0} size="xl" />
+          <CoinDisplayer amount={prizePool} size="xl" />
           <p className="text-xs font-medium text-light-3">
             <Trans id="leaderboard.modal.description">
               A small description of how verifying the results and stuff like

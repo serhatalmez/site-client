@@ -41,7 +41,7 @@ export const CreatorLeaderboard = () => {
         <p className="text-xs font-semibold text-light-3">
           <Trans id="landing.title.2.theme-c">Events</Trans>
         </p>
-        <div className="grid w-full grid-cols-1 items-center gap-2.5 md:h-[186px] md:grid-cols-3">
+        <div className="grid w-full grid-cols-1 items-center gap-2.5 md:h-46.5 md:grid-cols-3">
           {leaderboards.map((lb, index) => (
             <EventCard
               key={lb.name}
