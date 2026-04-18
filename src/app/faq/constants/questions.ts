@@ -53,4 +53,16 @@ If you cannot find how to do this, you can right click the domain header where i
     title: msg`Can I report bugs anonymously?`,
     answer: msg`Yes, you can report bugs anonymously. However, providing contact information can help us follow up with you for more details and ensure you receive the appropriate reward.`,
   },
+  {
+    title: msg`Why is there a 2% fee on some crypto withdrawals?`,
+    answer: msg`A 2% conversion fee applies when you withdraw using a different cryptocurrency than the one you deposited with. For example, if you deposited Bitcoin and withdraw Ethereum, the portion of your balance that came from cross-crypto deposits will incur a 2% fee. This fee does not apply to the portion of your balance that was deposited using the same cryptocurrency you are withdrawing with.`,
+  },
+  {
+    title: msg`How do I avoid the 2% crypto withdrawal fee?`,
+    answer: msg`To avoid the fee entirely, simply withdraw using the same cryptocurrency you deposited with. Your fee-free amount shown in the withdrawal window reflects exactly how much you can withdraw without any conversion fee.`,
+  },
+  {
+    title: msg`How do I clear my uncleared balance and remove the withdrawal fee?`,
+    answer: msg`Your uncleared balance is the portion of your funds deposited via a different cryptocurrency. To clear it and remove the fee, you need to wager 4x the uncleared amount. For example, if your uncleared balance is 100 coins, wagering 400 coins will fully clear it. Once cleared, you can withdraw that balance with no fee regardless of which crypto you choose.`,
+  },
 ];

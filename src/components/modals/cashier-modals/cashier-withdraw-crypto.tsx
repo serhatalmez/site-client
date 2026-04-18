@@ -38,6 +38,8 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
     mutationKey: ["MAKE_CRYPTO_WITHDRAW"],
   });
 
+  console.log(method);
+
   const rate = useMemo(() => {
     if (method && method.coinData) {
       return method.coinData.coinPrice;
@@ -124,7 +126,8 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
         </div>
       </div>
       <div className="flex w-full flex-col gap-4">
-        <span className="text-sm font-semibold text-light-2">Amount
+        <span className="text-sm font-semibold text-light-2">
+          Amount
           <TooltipProvider delayDuration={100}>
             <Tooltip>
               <TooltipTrigger className="cursor-pointer">
@@ -142,9 +145,11 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
                   <p className="text-sm text-light-3">
                     Depositing with one cryptocurrency and withdrawing with
                     another will incur a{" "}
-                    <span className="font-medium text-white">2% conversion fee</span>.
-                    To avoid this fee, simply withdraw using the same crypto you
-                    deposited with.
+                    <span className="font-medium text-white">
+                      2% conversion fee
+                    </span>
+                    . To avoid this fee, simply withdraw using the same crypto
+                    you deposited with.
                   </p>
                 </div>
               </TooltipContent>
@@ -203,6 +208,56 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method, onBack }) => {
         method={method}
         networkName={selectedNetwork?.name}
       />
+
+      {/* Fee Info Banner */}
+      {method?.withdrawFeeInfo?.hasFee && (
+        <div className="flex w-full flex-col gap-3 overflow-hidden rounded-lg border border-dashed border-yellow-500/30 bg-yellow-500/5 p-4">
+          <div className="flex items-center gap-2">
+            <InfoFilled className="size-3.5 text-yellow-400" />
+            <span className="text-sm font-medium text-yellow-400">
+              Withdrawal Fee Notice
+            </span>
+          </div>
+          <div className="flex flex-col gap-2 text-xs text-light-3">
+            <div className="flex items-center justify-between">
+              <span>Free to withdraw</span>
+              <span className="flex items-center gap-1 font-semibold text-white">
+                <CoinDisplayer
+                  amount={method.withdrawFeeInfo.freeAmount}
+                  animate
+                />
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>
+                Uncleared balance{" "}
+                <span className="text-yellow-400">(2% fee on withdrawal)</span>
+              </span>
+              <span className="flex items-center gap-1 font-semibold text-yellow-400">
+                <CoinDisplayer
+                  amount={method.withdrawFeeInfo.unclearedAmount}
+                  animate
+                />
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Wager required to clear fee</span>
+              <span className="flex items-center gap-1 font-semibold text-white">
+                <CoinDisplayer
+                  amount={method.withdrawFeeInfo.unclearedAmount * 4}
+                  animate
+                />
+              </span>
+            </div>
+            {method.withdrawFeeInfo.sameMethodRemaining > 0 && (
+              <div className="mt-1 rounded-md border border-green-500/20 bg-green-500/10 p-2 text-xs text-green-400">
+                Withdraw with the same crypto you deposited with to avoid the 2%
+                fee on the uncleared balance.
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Withdraw Speed Tabs*/}
       <div className="flex w-full items-center justify-between gap-2 max-md:flex-wrap max-md:gap-6">

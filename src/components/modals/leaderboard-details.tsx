@@ -51,8 +51,8 @@ const LeaderboardDetailsModal = () => {
       if (myEntry) {
         setMyData({
           position: myEntry.rank || -1,
-          winnings: leaderboardData?.prizePool
-            ? leaderboardData.prizePool[myEntry.rank || -1] || 0
+          winnings: leaderboardData?.prizeDistribution
+            ? (leaderboardData.prizeDistribution[myEntry.rank - 1] ?? 0)
             : 0,
           points: myEntry.totalPoints || 0,
         });

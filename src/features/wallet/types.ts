@@ -69,6 +69,12 @@ type MethodType = {
     onWithdraw: number;
     onDeposit: number;
   };
+  withdrawFeeInfo?: {
+    hasFee: boolean;
+    freeAmount: number;
+    unclearedAmount: number;
+    sameMethodRemaining: number;
+  };
   metadata: TransactionMetadataType;
 };
 
