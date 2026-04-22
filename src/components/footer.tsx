@@ -66,7 +66,7 @@ const Footer = React.memo(({ user }: { user: FullUser | null }) => {
                 <div className="rounded-lg bg-dark-2 p-1.5 px-6" key={provider}>
                   <Imgproxy
                     key={provider}
-                    src={`https://cdn.csgold.gg/providers/${provider}`}
+                    src={provider}
                     alt="Payment Provider"
                     className="h-6 w-auto grayscale"
                   />
