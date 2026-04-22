@@ -157,13 +157,13 @@ const FooterMenu = [
 ];
 
 const PaymentProviders = [
-  "paypal-provider.webp",
-  "google-pay-provider.webp",
-  "eth-provider.webp",
-  "ltc-provider.webp",
-  "btc-provider.webp",
-  "usdt-provider.webp",
-  "usdc-provider.webp",
+  "https://cdn.csgold.bet/providers/paypal.webp",
+  // "google-pay-provider.webp",
+  "https://cdn.csgold.bet/assets/v2/cashier/providers-v.2.3/eth-provider.webp",
+  "https://cdn.csgold.bet/assets/v2/cashier/providers-v.2.3/ltc-provider.webp",
+  "https://cdn.csgold.bet/assets/v2/cashier/providers-v.2.3/btc-provider.webp",
+  "https://cdn.csgold.bet/assets/v2/cashier/providers-v.2.3/usdt-provider.webp",
+  "https://cdn.csgold.bet/assets/v2/cashier/providers-v.2.3/usdc-provider.webp",
 ];
 
 export { FooterMenu, PaymentProviders };
