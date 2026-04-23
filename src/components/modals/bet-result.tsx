@@ -79,7 +79,7 @@ const BetResult = () => {
       isOpen={isOpen}
       onClose={closeModal}
       contentClassName="p-0"
-      className="w-full md:w-[600px]"
+      className="w-full md:w-150"
     >
       <div className="flex w-full flex-col">
         <div className="flex items-center justify-between border-b border-light-5 p-4">
@@ -231,35 +231,23 @@ const BetResult = () => {
                       row.content &&
                       typeof row.content === "object" &&
                       "cases" in row.content && (
-                        <div className="flex gap-2 overflow-hidden">
-                          {row.content.cases
-                            ?.slice(0, 9)
-                            .map((caseItem, caseIndex) => (
+                        <div className="w-full overflow-x-auto hide-scrollbar overflow-y-hidden">
+                          <div className="flex w-max items-center gap-2 pr-1">
+                            {row.content.cases?.map((caseItem, caseIndex) => (
                               <div
-                                className="flex w-full items-center justify-between"
+                                className="relative h-8.75 min-h-8.75 w-14 min-w-14 shrink-0"
                                 key={caseIndex}
+                                onClick={() => handleCaseClick(caseItem)}
                               >
-                                {caseIndex !== 8 ? (
-                                  <div className="relative h-[35px] min-h-[35px] w-[56px] min-w-[56px]">
-                                    <Image
-                                      src={caseItem.image}
-                                      alt={caseItem.name}
-                                      fill
-                                      className="scale-150"
-                                    />
-                                  </div>
-                                ) : (
-                                  <p className="text-xs text-light-4">
-                                    +{" "}
-                                    {row.content &&
-                                    typeof row.content === "object" &&
-                                    "cases" in row.content
-                                      ? (row.content.cases?.length ?? 0) - 9
-                                      : 0}
-                                  </p>
-                                )}
+                                <Image
+                                  src={caseItem.image}
+                                  alt={caseItem.name}
+                                  fill
+                                  className="scale-150 cursor-pointer"
+                                />
                               </div>
                             ))}
+                          </div>
                         </div>
                       )}
                   </div>
