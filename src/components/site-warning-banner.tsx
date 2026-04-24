@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { cn } from "@/lib/utils";
-import { Button } from "./ui/button";
 import X from "@/icons/x.svg";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { Button } from "./ui/button";
 
 const SiteWarningBanner = () => {
   const [dismissed, setDismissed] = useState(false);
@@ -13,13 +13,12 @@ const SiteWarningBanner = () => {
   return (
     <div
       className={cn(
-        "relative flex w-full items-center justify-start bg-yellow-2 px-4 py-2.5"
+        "relative flex w-full items-center justify-start bg-yellow-2 px-4 py-2.5",
       )}
     >
       <p className="text-sm font-bold text-dark-2">
-        Crypto deposits are currently experiencing delays due to a provider
-        disruption. All credits will be processed once service is fully
-        restored.
+        The site will enter maintenance on Sunday, April 26, following the end
+        of the weekly race.
       </p>
       <Button
         onClick={() => setDismissed(true)}
@@ -33,3 +32,4 @@ const SiteWarningBanner = () => {
 };
 
 export { SiteWarningBanner };
+
