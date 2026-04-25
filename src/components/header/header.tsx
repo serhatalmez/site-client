@@ -1,15 +1,16 @@
 "use client";
 
-import { motion } from "motion/react";
 import { Trans } from "@lingui/react/macro";
 import { sendGTMEvent } from "@next/third-parties/google";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
+import { logout } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { SITE_QUERY_KEYS } from "@/features/site/constants";
 import { getServerInfo } from "@/features/site/domain";
@@ -19,6 +20,7 @@ import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
+import Logout from "@/icons/logout.svg";
 import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
@@ -26,14 +28,13 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
 import { settings } from "@/utils/settings";
-
 import AnimatedNumber from "../animated-number";
+import { CoinDisplayer } from "../coin-displayer";
 import DisplayUser from "../display-user";
+import { GlowEffect } from "../glow-effect";
 import { ConfigurableSnow } from "../snow-assets";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
-import { CoinDisplayer } from "../coin-displayer";
-import { GlowEffect } from "../glow-effect";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
@@ -80,6 +81,14 @@ const Header = () => {
       });
     }
   }, [getServerInfoQuery.data]);
+
+  const logoutMutation = useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      useAppStore.setState({ me: null });
+      router.refresh();
+    },
+  });
 
   useEffect(() => {
     if (getMeQuery.data) {
@@ -286,7 +295,15 @@ const Header = () => {
         <div className="flow-row flex gap-2">
           {me ? (
             <div className="flex flex-row items-center gap-2">
-              <NotificationsContainer />
+              <Button
+                variant="link"
+                className="flex items-center gap-2 hover:text-red-500 mr-2"
+                onClick={() => logoutMutation.mutate()}
+                loading={logoutMutation.isPending}
+                size="sm"
+              >
+                <Logout />
+              </Button>
               <div
                 onClick={() => {
                   router.push("/profile");
@@ -330,3 +347,4 @@ const Header = () => {
 };
 
 export { Header };
+

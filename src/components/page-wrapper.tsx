@@ -90,7 +90,7 @@ const PageWrapper = ({
           exit={{ opacity: 0, translateY: 20, transition: { duration: 0 } }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
           className={cn(
-            "hide-scrollbar flex min-h-[calc(100vh-30px)] w-full justify-center",
+            "hide-scrollbar flex w-full justify-center",
             paddingYClass,
           )}
         >
@@ -98,7 +98,6 @@ const PageWrapper = ({
           <DebugPanel />
         </m.div>
       </LazyMotion>
-      <Footer user={user} />
     </div>
   );
 };
