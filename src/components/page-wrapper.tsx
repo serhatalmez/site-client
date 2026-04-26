@@ -65,13 +65,14 @@ const PageWrapper = ({
         hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
 
       {pathname === "/" && (
-        <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20">
+        <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20 z-0 bg-black/40">
           <Image
             src="/assets/landing-bg.png"
             alt="Landing Background"
             layout="fill"
             objectFit="cover"
             objectPosition="top"
+            className="opacity-20"
           />
         </div>
       )}

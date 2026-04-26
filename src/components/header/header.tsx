@@ -301,19 +301,21 @@ const Header = () => {
               <Button
                 variant={"ghost"}
                 onClick={handleContactSupport}
-                size="sm-icon"
+                size="md-icon"
+                className="hover:text-green-5"
               >
                 <Support className="size-4!" />
               </Button>
               <Button
-                variant="link"
-                className="flex items-center gap-2 hover:text-red-500 mr-2"
+                variant="ghost"
+                className="flex items-center hover:text-red-500"
                 onClick={() => logoutMutation.mutate()}
                 loading={logoutMutation.isPending}
-                size="sm"
+                size="md-icon"
               >
                 <Logout />
               </Button>
+              <NotificationsContainer />
               <div className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110">
                 <DisplayUser
                   user={me}
