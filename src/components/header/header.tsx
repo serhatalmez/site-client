@@ -268,20 +268,6 @@ const Header = () => {
               </Button>
               <Button
                 variant="green"
-                className="relative   hidden px-6 md:flex"
-                onClick={handleDepositPress}
-              >
-                {settings.eventMode === "xmas" && (
-                  <ConfigurableSnow
-                    variant="2" // center
-                    size="small"
-                    className="absolute left-1/2 top-1 z-0 w-16! -translate-x-1/2 -translate-y-1/2"
-                  />
-                )}
-                <Trans id="header.button.deposit">Deposit</Trans>
-              </Button>
-              <Button
-                variant="ghost"
                 className="hidden px-4 md:flex "
                 onClick={handleWithdrawPress}
               >
