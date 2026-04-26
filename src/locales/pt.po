@@ -1599,8 +1599,8 @@ msgstr "Plataforma"
 
 #. js-lingui-explicit-id
 #: src/components/header/header.tsx
-msgid "header.button.deposit"
-msgstr "Depósito"
+#~ msgid "header.button.deposit"
+#~ msgstr "Depósito"
 
 #. js-lingui-explicit-id
 #: src/components/header/header.tsx
