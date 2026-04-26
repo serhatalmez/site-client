@@ -62,14 +62,14 @@ const More: SidebarMenuItemType[] = [
     href: "/rewards",
     icon: Rewards,
   },
-  {
-    name: defineMessage({
-      id: "sidebar.more.leaderboard",
-      message: "Leaderboard",
-    }),
-    href: "/leaderboard",
-    icon: Leaderboard,
-  },
+  // {
+  //   name: defineMessage({
+  //     id: "sidebar.more.leaderboard",
+  //     message: "Leaderboard",
+  //   }),
+  //   href: "/leaderboard",
+  //   icon: Leaderboard,
+  // },
   {
     name: defineMessage({
       id: "sidebar.more.vault",
@@ -94,4 +94,3 @@ const More: SidebarMenuItemType[] = [
 ];
 
 export { Games, More };
-

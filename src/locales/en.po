@@ -1536,8 +1536,8 @@ msgstr "FAQ"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.leaderboard"
-msgstr "Leaderboard"
+#~ msgid "footer.links.leaderboard"
+#~ msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -3701,13 +3701,13 @@ msgstr "Earn by referring"
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
 #: src/features/app/constants/sidebar.ts
-msgid "sidebar.more.leaderboard"
-msgstr "Leaderboard"
+#~ msgid "sidebar.more.leaderboard"
+#~ msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
-msgid "sidebar.more.leaderboard.desc"
-msgstr "Top players"
+#~ msgid "sidebar.more.leaderboard.desc"
+#~ msgstr "Top players"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts

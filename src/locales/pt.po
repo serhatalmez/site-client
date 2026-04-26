@@ -1540,8 +1540,8 @@ msgstr "Perguntas frequentes"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.leaderboard"
-msgstr "Classificação"
+#~ msgid "footer.links.leaderboard"
+#~ msgstr "Classificação"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -3777,13 +3777,13 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
 #: src/features/app/constants/sidebar.ts
-msgid "sidebar.more.leaderboard"
-msgstr "Ranking"
+#~ msgid "sidebar.more.leaderboard"
+#~ msgstr "Ranking"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
-msgid "sidebar.more.leaderboard.desc"
-msgstr ""
+#~ msgid "sidebar.more.leaderboard.desc"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts

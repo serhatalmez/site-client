@@ -40,7 +40,7 @@ const themes = {
       platform: [
         { id: "rewards", href: "/rewards" },
         { id: "affiliates", href: "/affiliates" },
-        { id: "leaderboard", href: "/leaderboard" },
+        // { id: "leaderboard", href: "/leaderboard" },
         { id: "vault", href: "?m=vault", needsAuth: true },
         { id: "redeem_code", href: "?m=redeem_affiliate", needsAuth: true },
         { id: "support", href: "/support", hasAction: true },
