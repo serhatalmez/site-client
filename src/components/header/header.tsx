@@ -1,15 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Trans } from "@lingui/react/macro";
-import { sendGTMEvent } from "@next/third-parties/google";
-import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
-
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
+import { logout } from "@/features/auth/domain";
 import { EModalType } from "@/features/modal/types";
 import { SITE_QUERY_KEYS } from "@/features/site/constants";
 import { getServerInfo } from "@/features/site/domain";
@@ -19,21 +12,30 @@ import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
+import Logout from "@/icons/logout.svg";
 import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
+import Support from "@/icons/support.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
 import { settings } from "@/utils/settings";
-
+import { Trans } from "@lingui/react/macro";
+import { sendGTMEvent } from "@next/third-parties/google";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { Crisp } from "crisp-sdk-web";
+import { motion } from "motion/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import AnimatedNumber from "../animated-number";
+import { CoinDisplayer } from "../coin-displayer";
 import DisplayUser from "../display-user";
+import { GlowEffect } from "../glow-effect";
 import { ConfigurableSnow } from "../snow-assets";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
-import { CoinDisplayer } from "../coin-displayer";
-import { GlowEffect } from "../glow-effect";
 
 const Header = () => {
   const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
@@ -80,6 +82,14 @@ const Header = () => {
       });
     }
   }, [getServerInfoQuery.data]);
+
+  const logoutMutation = useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      useAppStore.setState({ me: null });
+      router.refresh();
+    },
+  });
 
   useEffect(() => {
     if (getMeQuery.data) {
@@ -204,6 +214,22 @@ const Header = () => {
     };
   }, []);
 
+  const handleContactSupport = () => {
+    const isCrispOpen = useAppStore.getState().supportOpen;
+
+    useAppStore.setState((state) => ({
+      ...state,
+      supportOpen: !isCrispOpen,
+    }));
+
+    if (isCrispOpen) {
+      Crisp.chat.hide();
+    } else {
+      Crisp.chat.show();
+      Crisp.chat.open();
+    }
+  };
+
   return (
     <div className="sticky top-0 z-0 mb-0 flex h-[80px] max-h-[80px]! w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding will-change-transform">
       <div
@@ -259,20 +285,6 @@ const Header = () => {
               </Button>
               <Button
                 variant="green"
-                className="relative   hidden px-6 md:flex"
-                onClick={handleDepositPress}
-              >
-                {settings.eventMode === "xmas" && (
-                  <ConfigurableSnow
-                    variant="2" // center
-                    size="small"
-                    className="absolute left-1/2 top-1 z-0 w-16! -translate-x-1/2 -translate-y-1/2"
-                  />
-                )}
-                <Trans id="header.button.deposit">Deposit</Trans>
-              </Button>
-              <Button
-                variant="ghost"
                 className="hidden px-4 md:flex "
                 onClick={handleWithdrawPress}
               >
@@ -286,13 +298,25 @@ const Header = () => {
         <div className="flow-row flex gap-2">
           {me ? (
             <div className="flex flex-row items-center gap-2">
-              <NotificationsContainer />
-              <div
-                onClick={() => {
-                  router.push("/profile");
-                }}
-                className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
+              <Button
+                variant={"ghost"}
+                onClick={handleContactSupport}
+                size="md-icon"
+                className="hover:text-green-5"
               >
+                <Support className="size-4!" />
+              </Button>
+              <Button
+                variant="ghost"
+                className="flex items-center hover:text-red-500"
+                onClick={() => logoutMutation.mutate()}
+                loading={logoutMutation.isPending}
+                size="md-icon"
+              >
+                <Logout />
+              </Button>
+              <NotificationsContainer />
+              <div className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110">
                 <DisplayUser
                   user={me}
                   className="gap-2"
@@ -305,6 +329,13 @@ const Header = () => {
             </div>
           ) : (
             <div className="flex items-center">
+              <Button
+                variant={"ghost"}
+                onClick={handleContactSupport}
+                size="sm-icon"
+              >
+                <Support className="size-4!" />
+              </Button>
               <Button
                 variant="ghost"
                 className="relative h-9 px-6"
@@ -330,3 +361,4 @@ const Header = () => {
 };
 
 export { Header };
+

@@ -1,28 +1,13 @@
-import { default as Landing } from "@/app/landing/components/landing-page";
-import PageFooter from "@/components/page-footer";
-import { generateLayoutMetadata } from "@/lib/generate-metadata";
-
-import { settings } from "@/utils/settings";
-import { Suspense } from "react";
-import LandingPage from "./landing/page";
-import Marketplace from "./marketplace/page";
-
-export async function generateMetadata() {
-  const data = await generateLayoutMetadata("/");
-
-  return data;
-}
-
+"use client";
+import Maintenance from "@/icons/maintenance.svg";
 export default function Home() {
   return (
-    <div className="main-padding flex w-full flex-col gap-4">
-      {settings.theme.homeRoute === "landing" && (
-        <Landing useAlternative={false} />
-      )}
-      {settings.theme.homeRoute === "marketplace" && <Marketplace />}
-      <Suspense>
-        <PageFooter page="/" />
-      </Suspense>
+    <div className="main-padding items-center justify-center flex w-full flex-col gap-4 mt-16 z-50">
+      <div className="flex flex-col items-center gap-4">
+        <Maintenance className="size-6 text-light-1" />
+        <p className="text-light-1">Site Under Maintenance</p>
+        <p className="text-light-4">Cashier is still operational</p>
+      </div>
     </div>
   );
 }

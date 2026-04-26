@@ -139,17 +139,11 @@ async function AppContent({ children }: { children: React.ReactNode }) {
       <CrispWithNoSSR />
 
       <div className="max-w-screen relative z-10 flex min-h-screen touch-manipulation max-md:overflow-x-hidden">
-        {settings.themeName === "diamonds" && <AppSidebar />}
-
         <Suspense fallback={null}>
           <ModalsWrapper />
         </Suspense>
         <Toaster />
         <PageWrapper user={user}>{children}</PageWrapper>
-
-        <AppChat />
-
-        <AppMobileNavbar />
       </div>
     </>
   );

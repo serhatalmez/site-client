@@ -64,22 +64,22 @@ const PageWrapper = ({
       {settings.eventMode === "xmas" &&
         hasChristmasDecorations.includes(pathname) && <ChristmasDecorations />}
 
-      {pathname === "/" ||
-        (pathname === "/rewards" && (
-          <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20">
-            <Image
-              src="/assets/landing-bg.png"
-              alt="Landing Background"
-              layout="fill"
-              objectFit="cover"
-              objectPosition="top"
-            />
-          </div>
-        ))}
+      {pathname === "/" && (
+        <div className="pointer-events-none absolute left-0 top-0 h-screen w-full md:top-20 z-0 bg-black/40">
+          <Image
+            src="/assets/landing-bg.png"
+            alt="Landing Background"
+            layout="fill"
+            objectFit="cover"
+            objectPosition="top"
+            className="opacity-20"
+          />
+        </div>
+      )}
 
       <div className="sticky top-0 z-99 flex w-full flex-col justify-center bg-transparent">
         <Header />
-        <SiteWarningBanner />
+        {/* <SiteWarningBanner /> */}
       </div>
 
       <LazyMotion features={domAnimation}>
@@ -90,7 +90,7 @@ const PageWrapper = ({
           exit={{ opacity: 0, translateY: 20, transition: { duration: 0 } }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
           className={cn(
-            "hide-scrollbar flex min-h-[calc(100vh-30px)] w-full justify-center",
+            "hide-scrollbar flex w-full justify-center",
             paddingYClass,
           )}
         >
@@ -98,7 +98,6 @@ const PageWrapper = ({
           <DebugPanel />
         </m.div>
       </LazyMotion>
-      <Footer user={user} />
     </div>
   );
 };
