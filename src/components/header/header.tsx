@@ -1,13 +1,5 @@
 "use client";
 
-import { Trans } from "@lingui/react/macro";
-import { sendGTMEvent } from "@next/third-parties/google";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { motion } from "motion/react";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
-
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
 import { logout } from "@/features/auth/domain";
@@ -23,11 +15,20 @@ import Coin from "@/icons/coin.svg";
 import Logout from "@/icons/logout.svg";
 import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
+import Support from "@/icons/support.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick, trackDeposit } from "@/utils/google";
 import { settings } from "@/utils/settings";
+import { Trans } from "@lingui/react/macro";
+import { sendGTMEvent } from "@next/third-parties/google";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { Crisp } from "crisp-sdk-web";
+import { motion } from "motion/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import AnimatedNumber from "../animated-number";
 import { CoinDisplayer } from "../coin-displayer";
 import DisplayUser from "../display-user";
@@ -213,6 +214,22 @@ const Header = () => {
     };
   }, []);
 
+  const handleContactSupport = () => {
+    const isCrispOpen = useAppStore.getState().supportOpen;
+
+    useAppStore.setState((state) => ({
+      ...state,
+      supportOpen: !isCrispOpen,
+    }));
+
+    if (isCrispOpen) {
+      Crisp.chat.hide();
+    } else {
+      Crisp.chat.show();
+      Crisp.chat.open();
+    }
+  };
+
   return (
     <div className="sticky top-0 z-0 mb-0 flex h-[80px] max-h-[80px]! w-full justify-center border-b border-dark-1 bg-header-background bg-clip-padding will-change-transform">
       <div
@@ -282,6 +299,13 @@ const Header = () => {
           {me ? (
             <div className="flex flex-row items-center gap-2">
               <Button
+                variant={"ghost"}
+                onClick={handleContactSupport}
+                size="sm-icon"
+              >
+                <Support className="size-4!" />
+              </Button>
+              <Button
                 variant="link"
                 className="flex items-center gap-2 hover:text-red-500 mr-2"
                 onClick={() => logoutMutation.mutate()}
@@ -303,6 +327,13 @@ const Header = () => {
             </div>
           ) : (
             <div className="flex items-center">
+              <Button
+                variant={"ghost"}
+                onClick={handleContactSupport}
+                size="sm-icon"
+              >
+                <Support className="size-4!" />
+              </Button>
               <Button
                 variant="ghost"
                 className="relative h-9 px-6"
@@ -328,3 +359,4 @@ const Header = () => {
 };
 
 export { Header };
+
