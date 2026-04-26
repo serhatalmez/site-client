@@ -304,12 +304,7 @@ const Header = () => {
               >
                 <Logout />
               </Button>
-              <div
-                onClick={() => {
-                  router.push("/profile");
-                }}
-                className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
-              >
+              <div className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110">
                 <DisplayUser
                   user={me}
                   className="gap-2"
@@ -347,4 +342,3 @@ const Header = () => {
 };
 
 export { Header };
-

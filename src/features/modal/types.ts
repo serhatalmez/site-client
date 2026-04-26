@@ -1,6 +1,4 @@
- 
-
-import { BetResultModalData } from "@/components/modals/bet-result";
+// import { BetResultModalData } from "@/components/modals/bet-result";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
@@ -93,7 +91,7 @@ type IModalData = {
   [EModalType.CREATE_AFFILIATE_BRANDING]: {
     code: string | null;
   };
-  [EModalType.BET_RESULT]: BetResultModalData;
+  // [EModalType.BET_RESULT]: BetResultModalData;
 
   [EModalType.LEADERBOARD_DETAILS]: {
     leaderboard: Leaderboard;
@@ -121,4 +119,3 @@ interface ModalStore {
 }
 
 export { EModalType, type IModalData, type ModalStore };
-

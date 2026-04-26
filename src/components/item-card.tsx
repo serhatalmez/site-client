@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React, { useMemo } from "react";
 
-import { ItemName } from "@/app/battles/components/item-name";
+// import { ItemName } from "@/app/battles/components/item-name";
 import { Imgproxy } from "@/components/imgproxy";
 import { GRADE_TO_COLORS } from "@/features/battles/constants";
 import type { CaseSkinInterface } from "@/features/battles/types";
@@ -144,12 +144,12 @@ const ItemCard = React.memo<ItemCardProps>(
           {/* Stickers */}
           {stickersElement}
 
-          <ItemName
+          {/* <ItemName
             breakLine
             name={item.name}
             color={item.color}
             className="mb-1 w-full text-center"
-          />
+          /> */}
 
           <CoinDisplayer amount={item.price} />
         </div>
