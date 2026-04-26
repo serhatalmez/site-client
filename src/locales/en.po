@@ -1536,8 +1536,8 @@ msgstr "FAQ"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.leaderboard"
-msgstr "Leaderboard"
+#~ msgid "footer.links.leaderboard"
+#~ msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -1821,8 +1821,8 @@ msgstr "Games"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-leaderboard.tsx
-msgid "landing.title.2.theme-c"
-msgstr "Events"
+#~ msgid "landing.title.2.theme-c"
+#~ msgstr "Events"
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
@@ -1846,48 +1846,48 @@ msgstr "Welcome back,"
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.description"
-msgstr "A small description of how verifying the results and stuff like that works. A small description of how verifying the results and stuff like that works"
+#~ msgid "leaderboard.modal.description"
+#~ msgstr "A small description of how verifying the results and stuff like that works. A small description of how verifying the results and stuff like that works"
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.prizepool"
-msgstr "PRIZE POOL"
+#~ msgid "leaderboard.modal.prizepool"
+#~ msgstr "PRIZE POOL"
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.yourpoints"
-msgstr "Your Points"
+#~ msgid "leaderboard.modal.yourpoints"
+#~ msgstr "Your Points"
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.yourposition"
-msgstr "Your Position"
+#~ msgid "leaderboard.modal.yourposition"
+#~ msgstr "Your Position"
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.yourrewards"
-msgstr "Your Rewards"
+#~ msgid "leaderboard.modal.yourrewards"
+#~ msgstr "Your Rewards"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.days"
-msgstr "Days"
+#~ msgid "leaderboard.timer.days"
+#~ msgstr "Days"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.hours"
-msgstr "Hours"
+#~ msgid "leaderboard.timer.hours"
+#~ msgstr "Hours"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.minutes"
-msgstr "Mins"
+#~ msgid "leaderboard.timer.minutes"
+#~ msgstr "Mins"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.seconds"
-msgstr "Seconds"
+#~ msgid "leaderboard.timer.seconds"
+#~ msgstr "Seconds"
 
 #. js-lingui-explicit-id
 #: src/app/legal/components/faq.tsx
@@ -3706,13 +3706,13 @@ msgstr "Earn by referring"
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
 #: src/features/app/constants/sidebar.ts
-msgid "sidebar.more.leaderboard"
-msgstr "Leaderboard"
+#~ msgid "sidebar.more.leaderboard"
+#~ msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
-msgid "sidebar.more.leaderboard.desc"
-msgstr "Top players"
+#~ msgid "sidebar.more.leaderboard.desc"
+#~ msgstr "Top players"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
@@ -3899,8 +3899,8 @@ msgid "Any Risk"
 msgstr "Any Risk"
 
 #: src/app/leaderboard/page.tsx
-msgid "Leaderboard"
-msgstr "Leaderboard"
+#~ msgid "Leaderboard"
+#~ msgstr "Leaderboard"
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx

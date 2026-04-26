@@ -59,10 +59,10 @@ const labelMap: Record<string, any> = {
     message: "Affiliates",
   }),
   rewards: defineMessage({ id: "sidebar.more.rewards", message: "Rewards" }),
-  leaderboard: defineMessage({
-    id: "sidebar.more.leaderboard",
-    message: "Leaderboard",
-  }),
+  // leaderboard: defineMessage({
+  //   id: "sidebar.more.leaderboard",
+  //   message: "Leaderboard",
+  // }),
   vault: defineMessage({ id: "sidebar.more.vault", message: "Vault" }),
   redeem_code: defineMessage({
     id: "sidebar.more.redeem_code",
@@ -113,10 +113,10 @@ const descriptionMap: Record<string, any> = {
     id: "sidebar.more.rewards.desc",
     message: "Claim free rewards",
   }),
-  leaderboard: defineMessage({
-    id: "sidebar.more.leaderboard.desc",
-    message: "Top players",
-  }),
+  // leaderboard: defineMessage({
+  //   id: "sidebar.more.leaderboard.desc",
+  //   message: "Top players",
+  // }),
   vault: defineMessage({
     id: "sidebar.more.vault.desc",
     message: "Store your items",

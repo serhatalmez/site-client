@@ -1,6 +1,11 @@
 import Image from "next/image";
 
-import { Carousel, CarouselContent, CarouselItem, useCarousel } from "@/components/carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  useCarousel,
+} from "@/components/carousel";
 import { Button } from "@/components/ui/button";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -11,7 +16,12 @@ import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-type CardVariant = "welcome" | "sports_betting" | "coldzera" | "proycon" | "play_today" | "leaderboard";
+type CardVariant =
+  | "welcome"
+  | "sports_betting"
+  | "coldzera"
+  | "proycon"
+  | "play_today";
 
 interface CarouselCardProps {
   variant?: CardVariant;
@@ -143,31 +153,6 @@ const CarouselCard = ({
       hasBlur: false,
       hasBackgroundImage: true,
       imagePath: "/assets/cards/play_today.webp",
-    },
-    leaderboard: {
-      background: "bg-[#242B32]",
-      badge: {
-        text: "Join Today",
-        className:
-          "text-[#FFC12C] bg-[#FFC12C]/10 shadow-[inset_0px_1px_0px_rgba(255,193,44,0.1)]",
-      },
-      title: (
-        <span className="flex items-center gap-2">
-          <Coin className="size-4!" />
-          150,000 Up For Grabs
-        </span>
-      ),
-      button: {
-        variant: "green" as const,
-        text: "Enter Now",
-        rightIcon: <ChevronDown className="size-4! -rotate-90" />,
-        onClick: () => {
-          router.push("/leaderboard");
-        },
-      },
-      hasBlur: false,
-      hasBackgroundImage: true,
-      imagePath: "/assets/cards/leaderboard.webp",
     },
   };
 

@@ -60,7 +60,7 @@ export function InnerSidebarOpen({
     const defaultGames = getGames();
     if (useAlternative) {
       return defaultGames.filter((g) =>
-        ["/battles", "/upgrader", "/cs2-cases", "/cases"].includes(g.href)
+        ["/battles", "/upgrader", "/cs2-cases", "/cases"].includes(g.href),
       );
     }
     return defaultGames;
@@ -142,9 +142,7 @@ export function InnerSidebarOpen({
 
         <div className="flex w-full flex-nowrap gap-1 overflow-hidden rounded-[10px] bg-dark-1 p-1">
           <Button
-            variant={
-              !pathname?.startsWith("/sports") ? "white" : "ghost"
-            }
+            variant={!pathname?.startsWith("/sports") ? "white" : "ghost"}
             onClick={() => router.push("/")}
             className="h-10 flex-1 gap-1.5 rounded-lg text-xs font-semibold"
             size="xs"
@@ -232,16 +230,6 @@ export function InnerSidebarOpen({
           hasSnow={true}
           setOpen={(open) => setStates((prev) => ({ ...prev, games: open }))}
         />
-
-        {sidebarEventsConfig.raffle && (
-          <EventCardNew
-            route={sidebarEventsConfig.raffle.raffleRoute}
-            icon={sidebarEventsConfig.raffle.raffleIcon}
-            background={sidebarEventsConfig.raffle.raffleBackground}
-            enterButtonVariant="red"
-            size="default"
-          />
-        )}
 
         <SidebarMenuSection
           title={defineMessage({

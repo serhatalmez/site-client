@@ -1540,8 +1540,8 @@ msgstr "Perguntas frequentes"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
-msgid "footer.links.leaderboard"
-msgstr "Classificação"
+#~ msgid "footer.links.leaderboard"
+#~ msgstr "Classificação"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/footer.ts
@@ -1879,8 +1879,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-leaderboard.tsx
-msgid "landing.title.2.theme-c"
-msgstr ""
+#~ msgid "landing.title.2.theme-c"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/landing/components/landing-page.tsx
@@ -1904,48 +1904,48 @@ msgstr "Bem-vindo de volta,"
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.description"
-msgstr ""
+#~ msgid "leaderboard.modal.description"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.prizepool"
-msgstr ""
+#~ msgid "leaderboard.modal.prizepool"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.yourpoints"
-msgstr ""
+#~ msgid "leaderboard.modal.yourpoints"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.yourposition"
-msgstr ""
+#~ msgid "leaderboard.modal.yourposition"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/leaderboard-details.tsx
-msgid "leaderboard.modal.yourrewards"
-msgstr ""
+#~ msgid "leaderboard.modal.yourrewards"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.days"
-msgstr "Dias"
+#~ msgid "leaderboard.timer.days"
+#~ msgstr "Dias"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.hours"
-msgstr "Horas"
+#~ msgid "leaderboard.timer.hours"
+#~ msgstr "Horas"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.minutes"
-msgstr "min"
+#~ msgid "leaderboard.timer.minutes"
+#~ msgstr "min"
 
 #. js-lingui-explicit-id
 #: src/app/leaderboard/components/leaderboard-timer.tsx
-msgid "leaderboard.timer.seconds"
-msgstr "Segundos"
+#~ msgid "leaderboard.timer.seconds"
+#~ msgstr "Segundos"
 
 #. js-lingui-explicit-id
 #: src/app/legal/components/faq.tsx
@@ -3782,13 +3782,13 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
 #: src/features/app/constants/sidebar.ts
-msgid "sidebar.more.leaderboard"
-msgstr "Ranking"
+#~ msgid "sidebar.more.leaderboard"
+#~ msgstr "Ranking"
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
-msgid "sidebar.more.leaderboard.desc"
-msgstr ""
+#~ msgid "sidebar.more.leaderboard.desc"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/features/app/constants/sidebar-dynamic.ts
@@ -3975,8 +3975,8 @@ msgid "Any Risk"
 msgstr "Qualquer risco"
 
 #: src/app/leaderboard/page.tsx
-msgid "Leaderboard"
-msgstr ""
+#~ msgid "Leaderboard"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/components/modals/other-profile.tsx

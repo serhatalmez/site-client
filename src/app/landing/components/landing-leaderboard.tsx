@@ -1,68 +1,39 @@
-import { Trans } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { useShallow } from "zustand/react/shallow";
+// import { Trans } from "@lingui/react/macro";
+// import { useQuery } from "@tanstack/react-query";
+// import { useState } from "react";
+// import { useShallow } from "zustand/react/shallow";
 
-import { LeaderboardEntriesTable } from "@/app/leaderboard/components/leaderboard-entries";
-import { useAppStore } from "@/features/app/store";
-import { getLeaderboards } from "@/features/leaderboard/domain";
-import type {
-  Leaderboard,
-  LeaderboardEntryForTable,
-} from "@/features/leaderboard/types";
+// // import { LeaderboardEntriesTable } from "@/app/leaderboard/components/leaderboard-entries";
+// import { useAppStore } from "@/features/app/store";
+// import { getLeaderboards } from "@/features/leaderboard/domain";
+// import type {
+//   Leaderboard,
+//   LeaderboardEntryForTable,
+// } from "@/features/leaderboard/types";
 
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
-import EventCard from "./event-card";
+// import { EModalType } from "@/features/modal/types";
+// import { useModal } from "@/hooks/useModal";
+// // import EventCard from "./event-card";
 
-export const CreatorLeaderboard = () => {
-  const [currentTab, setCurrentTab] = useState(0);
-  const leaderboardDetailsModal = useModal(EModalType.LEADERBOARD_DETAILS);
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
+// export const CreatorLeaderboard = () => {
+//   const [currentTab, setCurrentTab] = useState(0);
+//   const leaderboardDetailsModal = useModal(EModalType.LEADERBOARD_DETAILS);
+//   const { me } = useAppStore(
+//     useShallow((state) => ({
+//       me: state.me,
+//     })),
+//   );
 
-  const { data: leaderboardResponse } = useQuery({
-    queryKey: ["leaderboards"],
-    queryFn: getLeaderboards,
-  });
+//   const { data: leaderboardResponse } = useQuery({
+//     queryKey: ["leaderboards"],
+//     queryFn: getLeaderboards,
+//   });
 
-  const leaderboards = leaderboardResponse?.data || [];
+//   const leaderboards = leaderboardResponse?.data || [];
 
-  const handleLearnMoreClick = (leaderboard: Leaderboard) => {
-    leaderboardDetailsModal.openModal({ leaderboard });
-  };
+//   const handleLearnMoreClick = (leaderboard: Leaderboard) => {
+//     leaderboardDetailsModal.openModal({ leaderboard });
+//   };
 
-  return (
-    <div className="flex w-full flex-col gap-4">
-      <div className="relative flex h-max flex-col gap-3">
-        <p className="text-xs font-semibold text-light-3">
-          <Trans id="landing.title.2.theme-c">Events</Trans>
-        </p>
-        <div className="grid w-full grid-cols-1 items-center gap-2.5 md:h-[186px] md:grid-cols-3">
-          {leaderboards.map((lb, index) => (
-            <EventCard
-              key={lb.name}
-              onClick={() => setCurrentTab(index)}
-              leaderboard={lb}
-              isActive={currentTab === index}
-              onLearnMore={() => handleLearnMoreClick(lb)}
-            />
-          ))}
-        </div>
-      </div>
-
-      <LeaderboardEntriesTable
-        entries={
-          (leaderboards[currentTab]?.entries.map((entry, index) => ({
-            ...entry,
-            rank: "rank" in entry ? entry.rank : index + 1,
-            prize: leaderboards[currentTab]?.prizeDistribution?.[index],
-          })) as LeaderboardEntryForTable[]) || []
-        }
-      />
-    </div>
-  );
-};
+//   return <div></div>;
+// };

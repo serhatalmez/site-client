@@ -58,9 +58,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.CASHIER]: dynamic(() =>
       import("./cashier").then((m) => m.default),
     ),
-    [EModalType.PAST_RAFFLE_WINNERS]: dynamic(() =>
-      import("./past-raffle-winners").then((m) => m.default),
-    ),
+    // [EModalType.PAST_RAFFLE_WINNERS]: dynamic(() =>
+    //   import("./past-raffle-winners").then((m) => m.default),
+    // ),
     [EModalType.REDEEM_AFFILIATE]: dynamic(() =>
       import("./redeem-code").then((m) => m.default),
     ),
@@ -79,9 +79,9 @@ const modalRegistry: Partial<Record<EModalType, React.ComponentType<object>>> =
     [EModalType.CASE_SELECTOR]: dynamic(() =>
       import("./case-selector").then((m) => m.default),
     ),
-    [EModalType.LEADERBOARD_DETAILS]: dynamic(() =>
-      import("./leaderboard-details").then((m) => m.default),
-    ),
+    // [EModalType.LEADERBOARD_DETAILS]: dynamic(() =>
+    //   import("./leaderboard-details").then((m) => m.default),
+    // ),
     [EModalType.PASSWORD_RESET]: dynamic(() =>
       import("./password-reset").then((m) => m.default),
     ),

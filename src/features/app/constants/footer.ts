@@ -92,13 +92,13 @@ const Links: FooterMenuItemType[] = [
     href: "?m=redeem_affiliate",
     needsAuth: true,
   },
-  {
-    name: defineMessage({
-      id: "footer.links.leaderboard",
-      message: "Leaderboard",
-    }),
-    href: "/leaderboard",
-  },
+  // {
+  //   name: defineMessage({
+  //     id: "footer.links.leaderboard",
+  //     message: "Leaderboard",
+  //   }),
+  //   href: "/leaderboard",
+  // },
   {
     name: defineMessage({ id: "footer.links.profile", message: "Profile" }),
     href: "/profile",
@@ -167,4 +167,3 @@ const PaymentProviders = [
 ];
 
 export { FooterMenu, PaymentProviders };
-

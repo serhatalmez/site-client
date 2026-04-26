@@ -16,9 +16,7 @@ import { getBattleHighlights } from "@/features/battles/domain";
 import DiamondsLogo from "@/icons/diamonds.svg";
 import { cn } from "@/lib/utils";
 import CarouselCard from "./carousal-card";
-import EventCard from "./event-card";
 import { default as GameCard, default as GameCardThemeC } from "./gamecard";
-import { CreatorLeaderboard } from "./landing-leaderboard";
 import ProfileCard from "./profile-card";
 import WinsFeed from "./wins-feed";
 
@@ -140,14 +138,8 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           mode="carousel"
           carouselContent={
             useAlternative
-              ? ["leaderboard", "coldzera", "play_today", "proycon"]
-              : [
-                  "sports_betting",
-                  "leaderboard",
-                  "coldzera",
-                  "play_today",
-                  "proycon",
-                ]
+              ? ["coldzera", "play_today", "proycon"]
+              : ["sports_betting", "coldzera", "play_today", "proycon"]
           }
         />
       </div>
@@ -199,8 +191,6 @@ const LandingTheme = ({ useAlternative = false }: LandingProps) => {
           </AnimatePresence>
         </div>
       </div>
-
-      <CreatorLeaderboard />
     </div>
   );
 };
